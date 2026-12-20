@@ -1,0 +1,32 @@
+/* The trail board. Colors only from --board-* variables; light theme only. */
+
+.trail {
+  display: block;
+  width: 100%;
+  outline: none;
+}
+
+.trail__clue-disc {
+  fill: var(--board-clue-bg);
+  stroke: var(--board-clue-ink);
+  stroke-width: 0.04;
+}
+
+.trail__clue-num {
+  fill: var(--board-clue-ink);
+  pointer-events: none;
+}
+
+.trail__clue--reached .trail__clue-disc {
+  fill: var(--board-path);
+  stroke: var(--board-path);
+}
+
+.trail__clue--reached .trail__clue-num {
+  fill: var(--board-cell);
+}
+
+.trail[data-state="review"] .bf-cell,
+.trail[data-state="solved"] .bf-cell {
+  cursor: default;
+}

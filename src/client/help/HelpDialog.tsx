@@ -1,0 +1,117 @@
+import type { ComponentType } from "preact";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { useLocale, useT } from "../i18n";
+import { useModal } from "../modal";
+import type { ClientType, GuideProps } from "../types/registry";
+import { Button } from "../ui/Button";
+import { Icon } from "../ui/Icon";
+import { markSeen } from "./seen";
+import { StepsContext } from "./steps";
+import "./help.css";
+import "../level/strings";
+
+// "How to play": a modal with a short animated guide per puzzle type, opened by
+// the level's "?" button and by itself the first time a type is played. The
+// dialog opens in the click's frame with a same-shape placeholder; the guide
+// (its scene and CSS) is a lazy chunk per type, loaded when the dialog opens.
+
+type Props = {
+  /** The type's name: marked as seen when the dialog closes, any way it does. */
+  type: string;
+  guide: ClientType["guide"];
+  /** The guide has steps: Back and Next show. */
+  complex?: boolean;
+  /** A countdown runs while the guide is open: say so in one line. */
+  clockRuns?: boolean;
+  onClose(): void;
+};
+
+export function HelpDialog({
+  type,
+  guide,
+  complex,
+  clockRuns,
+  onClose,
+}: Props) {
+  const t = useT();
+  const locale = useLocale();
+  const ref = useRef<HTMLDivElement>(null);
+  const [Guide, setGuide] = useState<ComponentType<GuideProps> | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [step, setStep] = useState(0);
+  const [count, setCount] = useState(1);
+  useModal(ref, onClose);
+
+  useEffect(() => {
+    let live = true;
+    guide().then(
+      (m) => live && setGuide(() => m.default),
+      () => live && setFailed(true),
+    );
+    return () => {
+      live = false;
+      markSeen(type);
+    };
+  }, [type, guide]);
+
+  const steps = useMemo(() => ({ step, setCount }), [step]);
+  const last = step >= count - 1;
+  return (
+    <div class="help-backdrop">
+      <div
+        ref={ref}
+        class="help-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="help-title"
+        tabIndex={-1}
+      >
+        <div class="help-head">
+          <h2 id="help-title">{t("level.help")}</h2>
+          <button
+            type="button"
+            class="help-close"
+            aria-label={t("common.close")}
+            onClick={onClose}
+          >
+            <Icon name="close" size={20} />
+          </button>
+        </div>
+        <div class="help-body">
+          {Guide ? (
+            <StepsContext.Provider value={steps}>
+              <Guide locale={locale} />
+            </StepsContext.Provider>
+          ) : failed ? (
+            <p class="help-placeholder" role="alert">
+              {t("help.error")}
+            </p>
+          ) : (
+            <div class="help-placeholder">
+              <span class="wait" role="status" aria-label={t("common.loading")}>
+                <span class="spinner" />
+              </span>
+            </div>
+          )}
+        </div>
+        {clockRuns && <p class="help-note">{t("help.clockRuns")}</p>}
+        <div class="help-actions">
+          {complex && Guide && (
+            <Button
+              variant="secondary"
+              disabled={step === 0}
+              onClick={() => setStep(step - 1)}
+            >
+              {t("help.prev")}
+            </Button>
+          )}
+          {complex && Guide && !last ? (
+            <Button onClick={() => setStep(step + 1)}>{t("help.next")}</Button>
+          ) : (
+            <Button onClick={onClose}>{t("help.done")}</Button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

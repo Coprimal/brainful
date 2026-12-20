@@ -24,6 +24,7 @@ const PATHS = {
   calendar:
     "M7 5h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM4 10h16M8 3v4M16 3v4",
   user: "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 20a7.5 7.5 0 0 1 15 0",
+  trail: "M4 19h6v-6h5V7h5M4 19h.01M20 7h.01",
   check: "M5 12.5l4.5 4.5L19 7.5",
 } as const;
 

@@ -1,0 +1,295 @@
+/* "How to play" dialog and the guide demo frame. Tokens only; motion is transform and opacity. */
+
+.help-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgb(29 29 27 / 0.4);
+  animation: help-fade var(--dur-base) var(--ease-out) both;
+}
+
+.help-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 420px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  animation: help-pop var(--dur-base) var(--ease-out) both;
+}
+
+.help-dialog:focus {
+  outline: none;
+}
+
+@keyframes help-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes help-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.help-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.help-head h2 {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+}
+
+.help-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.help-close:active {
+  transform: scale(0.95);
+}
+
+.help-body {
+  min-width: 0;
+}
+
+/* Same shape as the guide, so nothing jumps when it arrives */
+.help-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 280px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  color: var(--muted);
+}
+
+.help-note {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--sun-50);
+  font-size: var(--text-sm);
+}
+
+.help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+/* Demo frame */
+.demo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.demo-caption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.demo-picto {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--type-accent, var(--navy));
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.demo-stage {
+  position: relative;
+  min-height: 240px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--navy-50);
+}
+
+.demo-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.demo-rules {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.demo-hand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.5rem;
+  height: 3rem;
+  margin: -0.125rem 0 0 -1.125rem; /* the fingertip sits on the point */
+  opacity: 0;
+}
+
+.demo-hand.is-shown {
+  opacity: 1;
+}
+
+.demo-hand.is-placed {
+  transition:
+    transform calc(var(--dur-slow) + var(--dur-base)) var(--ease-in-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.demo-glove {
+  display: block;
+  transform-origin: 45% 5%;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.is-held .demo-glove {
+  transform: scale(0.9);
+}
+
+.demo-glove svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 3px rgb(29 29 27 / 0.2));
+}
+
+.demo-lip {
+  fill: var(--navy-200);
+}
+
+.demo-body {
+  fill: var(--surface);
+}
+
+.demo-shine {
+  fill: none;
+  stroke: var(--navy-50);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.demo-glove.is-tap {
+  animation: demo-press var(--dur-slow) var(--ease-in-out) var(--dur-slow) both;
+}
+
+.demo-ring {
+  position: absolute;
+  width: 3rem;
+  height: 3rem;
+  margin: -1.5rem 0 0 -1.5rem;
+  border: 4px solid var(--sun);
+  border-radius: var(--radius-full);
+  opacity: 0;
+  animation: demo-ripple calc(var(--dur-slow) * 2) var(--ease-out)
+    calc(var(--dur-slow) + var(--dur-press)) both;
+}
+
+@keyframes demo-press {
+  50% {
+    transform: translateY(3px) scale(0.85);
+  }
+}
+
+@keyframes demo-ripple {
+  from {
+    opacity: 1;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.demo-replay {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--navy);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.demo-replay svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.demo-replay:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .demo-replay:hover,
+  .help-close:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* Reduced motion: the still frame, the hand resting on its target */
+.demo.is-still .demo-hand,
+.demo.is-still .demo-glove {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-glove.is-tap,
+  .demo-ring {
+    animation: none;
+  }
+
+  .demo-ring {
+    display: none;
+  }
+}

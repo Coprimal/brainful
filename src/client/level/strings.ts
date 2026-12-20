@@ -18,6 +18,11 @@ addMessages({
     "level.review": "Review",
     "level.timeLeft": "Time left",
     "level.elapsed": "Time",
+    "help.done": "Got it",
+    "help.next": "Next",
+    "help.prev": "Back",
+    "help.error": "The guide could not load.",
+    "help.clockRuns": "The clock keeps running while you read.",
   },
   vi: {
     "level.notFound": "Không tìm thấy màn chơi",
@@ -36,5 +41,10 @@ addMessages({
     "level.review": "Xem lại",
     "level.timeLeft": "Thời gian còn lại",
     "level.elapsed": "Thời gian",
+    "help.done": "Đã hiểu",
+    "help.next": "Tiếp",
+    "help.prev": "Quay lại",
+    "help.error": "Không tải được hướng dẫn.",
+    "help.clockRuns": "Đồng hồ vẫn chạy trong lúc bạn đọc.",
   },
 });

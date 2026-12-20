@@ -11,7 +11,7 @@
     "dev": "cloudflare dev",
     "build": "cloudflare build",
     "typecheck": "cloudflare workers types && tsc -b",
-    "lint": "biome check .",
+    "lint": "biome check . && node scripts/check-type-names.ts",
     "test": "vitest run",
     "levels:check": "node scripts/check-levels.ts"
   },

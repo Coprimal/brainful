@@ -3,8 +3,8 @@ import { useEffect, useState } from "preact/hooks";
 import { LocationProvider, Route, Router } from "preact-iso";
 import { LOCALES, type Locale, setLocale, useLocale, useT } from "./i18n";
 import "./pages/pages.css";
+import { Home } from "./pages/Home";
 import { Button } from "./ui/Button";
-import { DifficultyChip } from "./ui/Chip";
 import { Toaster } from "./ui/Toast";
 
 const LOCALE_NAMES: Record<Locale, string> = { en: "EN", vi: "VI" };
@@ -99,37 +99,6 @@ function TopBar() {
       </a>
       <LanguageSwitch />
     </header>
-  );
-}
-
-const SAMPLE_LEVELS = [
-  { id: "t-e01", difficulty: "easy" },
-  { id: "t-m01", difficulty: "medium" },
-  { id: "t-h01", difficulty: "hard" },
-] as const;
-
-/** Phase-3 placeholder; the real Home arrives in phase 5. */
-function Home() {
-  const t = useT();
-  return (
-    <section class="page-body home">
-      <img class="home__logo" src="/logo.png" alt="" width="96" height="96" />
-      <h1 class="home__title">{t("app.name")}</h1>
-      <p class="home__tagline">{t("app.tagline")}</p>
-      <ul class="home__list">
-        {SAMPLE_LEVELS.map((l) => (
-          <li key={l.id}>
-            <a class="home__link" href={`/play/${l.id}`}>
-              <span>{l.id}</span>
-              <DifficultyChip difficulty={l.difficulty} />
-            </a>
-          </li>
-        ))}
-      </ul>
-      <a class="home__more" href="/styleguide">
-        {t("nav.styleguide")}
-      </a>
-    </section>
   );
 }
 

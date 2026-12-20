@@ -2,6 +2,7 @@ import type { ComponentType } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { type Level as LevelData, LevelId } from "../../core/level.ts";
 import type { LevelType } from "../../core/registry.ts";
+import { shouldAutoOpen } from "../help/seen";
 import { useT } from "../i18n";
 import { LevelShell } from "../level/LevelShell";
 import "../level/strings";
@@ -12,6 +13,8 @@ type Loaded = {
   core: LevelType;
   client: ClientType | undefined;
   View: ComponentType<ViewProps> | undefined;
+  /** First play of this type: the guide opens by itself. */
+  autoHelp: boolean;
 };
 
 /** Looks the level up; every module loads lazily so a click never waits on them. */
@@ -27,7 +30,8 @@ async function load(id: string | undefined): Promise<Loaded | "missing"> {
   if (!level || !core) return "missing";
   const client = clientType(level.type);
   const View = client && (await client.view()).default;
-  return { level, core, client, View };
+  const autoHelp = !!client && shouldAutoOpen(level.type);
+  return { level, core, client, View, autoHelp };
 }
 
 export function Level({ id }: { id?: string }) {
@@ -68,13 +72,21 @@ export function Level({ id }: { id?: string }) {
       </section>
     );
   }
-  const { level, core, client, View } = state;
+  const { level, core, client, View, autoHelp } = state;
   return (
     <LevelShell
       key={level.id}
       level={level}
       typeName={client?.name}
       accent={client?.accent}
+      help={
+        client && {
+          type: level.type,
+          guide: client.guide,
+          complex: client.complexGuide,
+          auto: autoHelp,
+        }
+      }
       verify={(submission) => core.verify(level, submission)}
     >
       {(api) => View && <View level={level} {...api} />}

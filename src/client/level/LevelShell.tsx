@@ -2,8 +2,9 @@ import type { ComponentChildren } from "preact";
 import { useCallback, useMemo, useState } from "preact/hooks";
 import type { Level, LocaleText } from "../../core/level.ts";
 import type { VerifyResult } from "../../core/types/common.ts";
+import { HelpDialog } from "../help/HelpDialog";
 import { type Locale, useLocale, useT } from "../i18n";
-import type { ViewProps } from "../types/registry";
+import type { ClientType, ViewProps } from "../types/registry";
 import { Button } from "../ui/Button";
 import { DifficultyChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
@@ -90,6 +91,13 @@ type ShellProps = {
   /** The type's display name; the raw `type` shows when there is no entry. */
   typeName?: LocaleText;
   accent?: string;
+  /** The type's guide; "?" opens it, `auto` opens it on the first play. */
+  help?: {
+    type: string;
+    guide: ClientType["guide"];
+    complex?: boolean;
+    auto: boolean;
+  };
   verify(submission: unknown): VerifyResult;
   /** The board slot; empty until a type has a client entry. */
   children?: (api: BoardApi) => ComponentChildren;
@@ -99,6 +107,7 @@ export function LevelShell({
   level,
   typeName,
   accent,
+  help,
   verify,
   children,
 }: ShellProps) {
@@ -112,13 +121,25 @@ export function LevelShell({
   const [hintsShown, setHintsShown] = useState(1);
   const [solved, setSolved] = useState<unknown>(undefined);
   const [done, setDone] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(!!help?.auto);
+  // The clock starts only after an auto-opened guide is closed.
+  const [started, setStarted] = useState(!help?.auto);
 
   const limit = level.timeLimit;
+  // A count-up clock waits while the guide is open; a countdown never does.
   // The clock halts by itself at the limit, until "Play again".
-  const seconds = useClock(done, runKey, limit);
+  const seconds = useClock(
+    done || !started || (helpOpen && limit === undefined),
+    runKey,
+    limit,
+  );
   const timeUp = !done && limit !== undefined && seconds >= limit;
 
   const soon = () => toast(t("level.soon"));
+  const closeHelp = () => {
+    setHelpOpen(false);
+    setStarted(true);
+  };
   const hints = level.hints ?? [];
 
   const onSubmit = useCallback(
@@ -162,7 +183,7 @@ export function LevelShell({
         difficulty={level.difficulty}
         timer={<Timer seconds={seconds} limit={limit} />}
         onHeart={soon}
-        onHelp={soon}
+        onHelp={help ? () => setHelpOpen(true) : soon}
         onShare={soon}
       />
       <h1 class="shell__title">{level.title[locale]}</h1>
@@ -213,6 +234,15 @@ export function LevelShell({
           {t("common.hint")}
         </Button>
       </div>
+      {helpOpen && help && (
+        <HelpDialog
+          type={help.type}
+          guide={help.guide}
+          complex={help.complex}
+          clockRuns={limit !== undefined && started && !done}
+          onClose={closeHelp}
+        />
+      )}
       {hintsOpen && (
         <HintsSheet
           hints={hints}

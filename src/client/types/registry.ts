@@ -3,10 +3,10 @@ import type { Level, LocaleText } from "../../core/level.ts";
 import type { VerifyResult } from "../../core/types/common.ts";
 import type { Locale } from "../i18n";
 import type { IconName } from "../ui/Icon";
+import { trail } from "./trail/entry.ts";
 
 // Client side of the puzzle types: one folder per type (`<type>/`), its view
-// and guide loaded lazily so the entry bundle never carries them. Empty until
-// phase 5 adds the first entries.
+// and guide loaded lazily so the entry bundle never carries them.
 
 /** What the shell gives every view. Views never verify on their own. */
 export type ViewProps = {
@@ -42,7 +42,7 @@ export type ClientType = {
   complexGuide?: boolean;
 };
 
-export const clientTypes = {} satisfies Record<string, ClientType>;
+export const clientTypes = { trail } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */
 export function clientType(type: string): ClientType | undefined {
