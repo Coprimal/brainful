@@ -1,0 +1,116 @@
+{
+  "id": "t-h01",
+  "type": "trail",
+  "difficulty": "hard",
+  "timeLimit": 180,
+  "title": {
+    "en": "Walled maze",
+    "vi": "Mê cung có tường"
+  },
+  "prompt": {
+    "en": "Draw one path through every cell, visiting the numbers in order. Walls block the way.",
+    "vi": "Vẽ một đường đi qua mọi ô, ghé các số theo đúng thứ tự. Tường sẽ chắn lối."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-20",
+  "hints": [
+    {
+      "en": "Walls remove exits: a cell with two walls beside it has only two ways in or out, so both are forced.",
+      "vi": "Tường làm mất lối đi: ô có hai bên là tường chỉ còn hai đường ra vào, nên cả hai đều bắt buộc."
+    },
+    {
+      "en": "Fill the border first; corners and walls tell you where the path has to run along the edge.",
+      "vi": "Hãy xử lý phần rìa trước; các góc và tường cho biết đường đi phải chạy dọc theo mép ở đâu."
+    }
+  ],
+  "data": {
+    "w": 7,
+    "h": 7,
+    "clues": [
+      {
+        "x": 2,
+        "y": 6,
+        "n": 1
+      },
+      {
+        "x": 1,
+        "y": 5,
+        "n": 2
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "n": 3
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "n": 4
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "n": 5
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "n": 6
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "n": 7
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "n": 8
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "n": 9
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "n": 10
+      }
+    ],
+    "walls": [
+      {
+        "x": 2,
+        "y": 4,
+        "side": "d"
+      },
+      {
+        "x": 4,
+        "y": 6,
+        "side": "r"
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "side": "r"
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "side": "r"
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "side": "r"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "side": "r"
+      }
+    ]
+  }
+}

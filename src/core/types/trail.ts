@@ -1,0 +1,57 @@
+import { z } from "zod";
+import type { Level } from "../level.ts";
+import type { VerifyResult } from "./common.ts";
+import type * as sim from "./trail-sim.ts";
+import { check, levelProblem, MAX_SIDE } from "./trail-sim.ts";
+
+export { unique } from "./trail-solve.ts";
+
+// The schema side of the trail type. The rules live in trail-sim.ts without
+// zod; `levelProblem` and `check` stay the authority.
+
+const Side = z.int().min(3).max(MAX_SIDE);
+const Coord = z
+  .int()
+  .min(0)
+  .max(MAX_SIDE - 1);
+
+export const schema = z
+  .strictObject({
+    w: Side,
+    h: Side,
+    clues: z
+      .array(z.strictObject({ x: Coord, y: Coord, n: z.int().min(1).max(64) }))
+      .min(2)
+      .max(64),
+    walls: z
+      .array(z.strictObject({ x: Coord, y: Coord, side: z.enum(["r", "d"]) }))
+      .max(128)
+      .optional(),
+  })
+  .superRefine((d, ctx) => {
+    const problem = levelProblem(d);
+    if (problem) ctx.addIssue({ code: "custom", message: problem });
+  });
+
+// Each step is [x, y]; whether it is on this board is checked in check.
+export const submissionSchema = z.strictObject({
+  path: z.array(z.tuple([Coord, Coord])).max(MAX_SIDE * MAX_SIDE),
+});
+
+export const allowsTimeLimit = true;
+
+export type TrailData = z.infer<typeof schema>;
+export type TrailSubmission = z.infer<typeof submissionSchema>;
+
+// The parsed shape must stay exactly trail-sim's plain type.
+type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+const sameShapes: [Same<TrailData, sim.TrailData>] = [true];
+void sameShapes;
+
+export function verify(level: Level, submission: unknown): VerifyResult {
+  const data = schema.safeParse(level.data);
+  if (!data.success) return { ok: false, reason: "invalid-level" };
+  const sub = submissionSchema.safeParse(submission);
+  if (!sub.success) return { ok: false, reason: "invalid-submission" };
+  return check(data.data, sub.data.path);
+}

@@ -1,0 +1,58 @@
+{
+  "id": "t-e01",
+  "type": "trail",
+  "difficulty": "easy",
+  "title": {
+    "en": "First steps",
+    "vi": "Những bước đầu tiên"
+  },
+  "prompt": {
+    "en": "Draw one path through every cell, visiting the numbers in order.",
+    "vi": "Vẽ một đường đi qua mọi ô, ghé các số theo đúng thứ tự."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-20",
+  "hints": [
+    {
+      "en": "Start at the 1 and look at corners: a corner cell has only two exits.",
+      "vi": "Bắt đầu từ số 1 và để ý các góc: ô ở góc chỉ có hai lối đi."
+    },
+    {
+      "en": "A cell with only one free neighbour left must be the end of the path or the next step.",
+      "vi": "Ô chỉ còn một ô kề trống thì phải là điểm cuối hoặc bước kế tiếp của đường đi."
+    }
+  ],
+  "data": {
+    "w": 4,
+    "h": 4,
+    "clues": [
+      {
+        "x": 1,
+        "y": 2,
+        "n": 1
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "n": 2
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "n": 3
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "n": 4
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "n": 5
+      }
+    ]
+  }
+}

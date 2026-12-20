@@ -1,0 +1,21 @@
+import type { z } from "zod";
+import type { Level } from "./level.ts";
+import type { VerifyResult } from "./types/common.ts";
+import * as trail from "./types/trail.ts";
+
+export type LevelType = {
+  schema: z.ZodType;
+  verify(level: Level, submission: unknown): VerifyResult;
+  allowsTimeLimit: boolean;
+  unique?(data: unknown): "unique" | "none" | "multiple" | "unknown";
+};
+
+/** A new mechanic is one line here (plus its view in src/client). */
+export const registry = { trail } satisfies Record<string, LevelType>;
+
+export type TypeName = keyof typeof registry;
+
+/** Own keys only, so a level `type` like "toString" is unknown, not a crash. */
+export function levelType(type: string): LevelType | undefined {
+  return Object.hasOwn(registry, type) ? registry[type as TypeName] : undefined;
+}

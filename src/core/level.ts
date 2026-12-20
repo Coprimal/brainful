@@ -1,0 +1,78 @@
+import { z } from "zod";
+
+export const LevelId = z.string().regex(/^[a-z][a-z0-9-]{2,31}$/);
+
+export const LocaleText = z.object({
+  en: z.string().min(1),
+  vi: z.string().min(1),
+});
+
+export const Credit = z.object({
+  name: z.string().min(1),
+  url: z.url({ protocol: /^https?$/ }).optional(),
+});
+
+// A hint: written by the level's author, at most 200 characters per language,
+// never the answer.
+export const Hint = z.object({
+  en: z.string().min(1).max(200),
+  vi: z.string().min(1).max(200),
+});
+
+export const Difficulty = z.enum(["easy", "medium", "hard"]);
+
+export const DIFFICULTY_ORDER: Readonly<Record<Difficulty, number>> = {
+  easy: 0,
+  medium: 1,
+  hard: 2,
+};
+
+/** "YYYY-MM-DD" that is a real calendar date (rejects 2026-02-31). */
+const CalendarDate = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/)
+  .refine((s) => {
+    const d = new Date(`${s}T00:00:00Z`);
+    return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+  }, "not a real calendar date");
+
+export const Level = z.object({
+  id: LevelId,
+  type: z.string().min(1),
+  difficulty: Difficulty,
+  title: LocaleText,
+  prompt: LocaleText.optional(),
+  credit: Credit,
+  added: CalendarDate,
+  timeLimit: z.int().min(30).max(3600).optional(),
+  hints: z.array(Hint).min(1).max(3).optional(),
+  data: z.unknown(),
+});
+
+export const Track = z.object({
+  type: z.string().min(1),
+  levels: z.array(LevelId).min(1, "empty track"),
+});
+
+/** One track per type, in play order; a level ID appears in one track only. */
+export const Manifest = z.object({
+  tracks: z
+    .array(Track)
+    .refine(
+      (ts) => new Set(ts.map((t) => t.type)).size === ts.length,
+      "duplicate track type",
+    )
+    .refine((ts) => {
+      const ids = ts.flatMap((t) => t.levels);
+      return new Set(ids).size === ids.length;
+    }, "duplicate level id"),
+});
+
+export type LevelId = z.infer<typeof LevelId>;
+export type LocaleText = z.infer<typeof LocaleText>;
+export type Credit = z.infer<typeof Credit>;
+export type Hint = z.infer<typeof Hint>;
+export type Difficulty = z.infer<typeof Difficulty>;
+export type Level = z.infer<typeof Level>;
+export type Track = z.infer<typeof Track>;
+export type Manifest = z.infer<typeof Manifest>;

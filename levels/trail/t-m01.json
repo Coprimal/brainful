@@ -1,0 +1,68 @@
+{
+  "id": "t-m01",
+  "type": "trail",
+  "difficulty": "medium",
+  "title": {
+    "en": "Around the garden",
+    "vi": "Vòng quanh khu vườn"
+  },
+  "prompt": {
+    "en": "Draw one path through every cell, visiting the numbers in order.",
+    "vi": "Vẽ một đường đi qua mọi ô, ghé các số theo đúng thứ tự."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-20",
+  "hints": [
+    {
+      "en": "Work between two neighbouring numbers: the path must also cover the cells around them.",
+      "vi": "Hãy xét từng đoạn giữa hai số liền nhau: đường đi còn phải phủ các ô xung quanh chúng."
+    },
+    {
+      "en": "Never leave a lone cell behind: if a cell would be cut off from the rest, change the route.",
+      "vi": "Đừng bỏ lại ô nào đơn độc: nếu một ô bị tách khỏi phần còn lại, hãy đổi hướng đi."
+    }
+  ],
+  "data": {
+    "w": 6,
+    "h": 6,
+    "clues": [
+      {
+        "x": 1,
+        "y": 3,
+        "n": 1
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "n": 2
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "n": 3
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "n": 4
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "n": 5
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "n": 6
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "n": 7
+      }
+    ]
+  }
+}
