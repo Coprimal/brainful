@@ -1,0 +1,174 @@
+/* Buttons, icons, chips, toast. Imported by each component (Vite bundles it once). */
+
+.icon {
+  flex: none;
+}
+
+/* Button */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn--sm {
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+
+/* Keeps the tap target at 44px tall */
+.btn--sm::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+.btn--primary {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.btn--secondary {
+  background: var(--surface);
+  border-color: var(--line-strong);
+}
+
+.btn--icon {
+  width: 44px;
+  padding: 0;
+  border-radius: var(--radius-full);
+}
+
+.btn--icon.btn--sm {
+  width: 36px;
+}
+
+.btn--icon.btn--sm::after {
+  inset: -4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover:not(:disabled) {
+    background: var(--navy-600);
+  }
+
+  .btn--secondary:hover:not(:disabled) {
+    background: var(--page);
+    border-color: var(--navy-200);
+  }
+
+  .btn--ghost:hover:not(:disabled),
+  .btn--icon:hover:not(:disabled) {
+    background: var(--navy-50);
+  }
+}
+
+/* Chip */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  white-space: nowrap;
+}
+
+.chip__time {
+  font-variant-numeric: tabular-nums;
+}
+
+.chip--easy {
+  background: var(--mint-100);
+  border-color: var(--mint-200);
+}
+
+.chip--medium {
+  background: var(--sun-100);
+  border-color: var(--sun-200);
+}
+
+.chip--hard {
+  background: var(--coral-100);
+  border-color: var(--coral-200);
+}
+
+.chip--timed {
+  background: var(--navy-50);
+  border-color: var(--navy-100);
+  color: var(--navy-600);
+}
+
+/* Toast */
+.toaster {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-4)
+    calc(var(--space-4) + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+/* Closed state is also the exit state: the exit is faster than the enter */
+.toast {
+  max-width: min(100%, 420px);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.toast--in {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}

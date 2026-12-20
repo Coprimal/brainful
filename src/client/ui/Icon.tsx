@@ -1,0 +1,68 @@
+import "./ui.css";
+
+// 24x24, stroke 2, round caps and joins; drawn with currentColor.
+const PATHS = {
+  star: "M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z",
+  heart:
+    "M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z",
+  flame:
+    "M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.3 2-4.3.3 1.3 1 2 1.8 2.3C10.5 8 11 5.5 12 3z",
+  snowflake: "M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9",
+  clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",
+  bulb: "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z",
+  help: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8M12 17h.01",
+  share: "M12 15V4M8 7.5l4-4 4 4M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7",
+  back: "M15 5l-7 7 7 7",
+  close: "M6 6l12 12M18 6L6 18",
+  undo: "M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3",
+  reset: "M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5",
+  trophy:
+    "M8 4h8v6a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8",
+  badge: "M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM8.5 14L7 21l5-3 5 3-1.5-7",
+  shuffle:
+    "M3 7h3c4 0 5 10 9 10h5M17 14l3 3-3 3M3 17h3c1 0 1.8-.5 2.5-1.3M14 8.5C14.7 7.6 15.7 7 17 7h3M17 4l3 3-3 3",
+  calendar:
+    "M7 5h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM4 10h16M8 3v4M16 3v4",
+  user: "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 20a7.5 7.5 0 0 1 15 0",
+  check: "M5 12.5l4.5 4.5L19 7.5",
+} as const;
+
+export type IconName = keyof typeof PATHS;
+
+type IconProps = {
+  name: IconName;
+  size?: number;
+  /** Fills the shape (used for the favorite heart). */
+  filled?: boolean;
+  /** Accessible name; without it the icon is decorative (aria-hidden). */
+  title?: string;
+  class?: string;
+};
+
+export function Icon({
+  name,
+  size = 24,
+  filled,
+  title,
+  class: cls,
+}: IconProps) {
+  return (
+    <svg
+      class={cls ? `icon ${cls}` : "icon"}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill={filled ? "currentColor" : "none"}
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      role={title ? "img" : undefined}
+      aria-label={title}
+      aria-hidden={title ? undefined : "true"}
+      focusable="false"
+    >
+      <path d={PATHS[name]} />
+    </svg>
+  );
+}

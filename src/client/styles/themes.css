@@ -1,0 +1,76 @@
+/* Board colors come only from --board-* variables */
+:root {
+  --board-cell: var(--surface);
+  --board-cell-alt: var(--page);
+  --board-line: var(--line);
+  --board-line-strong: var(--navy-200);
+  --board-fill-1: var(--sky-100);
+  --board-fill-2: var(--mint-100);
+  --board-fill-3: var(--sun-100);
+  --board-fill-4: var(--coral-100);
+  --board-accent: var(--sky);
+  --board-ink: var(--ink);
+  --board-wall: var(--navy);
+  --board-clue-bg: var(--navy-50);
+  --board-clue-ink: var(--navy-600);
+  --board-path: var(--sky);
+  --board-path-glow: var(--sky-200);
+  --board-error: var(--coral-600);
+}
+
+[data-board-theme="mint"] {
+  --board-cell: #fbfefc;
+  --board-cell-alt: #eef8f3;
+  --board-line: #d3e8de;
+  --board-line-strong: #a7cfbd;
+  --board-fill-1: #d3f1e6;
+  --board-fill-2: #dcefd2;
+  --board-fill-3: #e8f4cf;
+  --board-fill-4: #cdeee8;
+  --board-accent: #1f9a72;
+  --board-ink: #1c2a24;
+  --board-wall: #2f5b4a;
+  --board-clue-bg: #e1f1ea;
+  --board-clue-ink: #1f6b50;
+  --board-path: #32b78b;
+  --board-path-glow: #a7e3cd;
+  --board-error: #d9435d;
+}
+
+[data-board-theme="peach"] {
+  --board-cell: #fffdfb;
+  --board-cell-alt: #fdf2ea;
+  --board-line: #f0dccd;
+  --board-line-strong: #e2bfa5;
+  --board-fill-1: #fde3d1;
+  --board-fill-2: #fdecc9;
+  --board-fill-3: #fbd9d6;
+  --board-fill-4: #f9e4c4;
+  --board-accent: #e8774a;
+  --board-ink: #2b2019;
+  --board-wall: #6a4a3a;
+  --board-clue-bg: #f9e8dc;
+  --board-clue-ink: #9a4a26;
+  --board-path: #f08a5d;
+  --board-path-glow: #f8c8ae;
+  --board-error: #c93a52;
+}
+
+[data-board-theme="lilac"] {
+  --board-cell: #fdfcff;
+  --board-cell-alt: #f3f0fa;
+  --board-line: #e1dbf0;
+  --board-line-strong: #c4b9e2;
+  --board-fill-1: #e4dcf7;
+  --board-fill-2: #dbe4f9;
+  --board-fill-3: #f2dcf0;
+  --board-fill-4: #d9ecf6;
+  --board-accent: #7b63d1;
+  --board-ink: #221d33;
+  --board-wall: #4a3f78;
+  --board-clue-bg: #ebe6f7;
+  --board-clue-ink: #54449a;
+  --board-path: #8f78e0;
+  --board-path-glow: #cfc3f2;
+  --board-error: #d9435d;
+}

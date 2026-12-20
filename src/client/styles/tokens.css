@@ -1,0 +1,152 @@
+@import "@fontsource/be-vietnam-pro/latin-400.css";
+@import "@fontsource/be-vietnam-pro/latin-500.css";
+@import "@fontsource/be-vietnam-pro/latin-600.css";
+@import "@fontsource/be-vietnam-pro/latin-700.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-400.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-500.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-600.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-700.css";
+
+:root {
+  /* Palette sampled from assets/logo.png (mid-gradient values) */
+  --coral: #f46a80;
+  --coral-50: #fef0f3;
+  --coral-100: #fddde3;
+  --coral-200: #fabac6;
+  --coral-600: #d9435d;
+
+  --sky: #4c9ef5;
+  --sky-50: #eef6fe;
+  --sky-100: #d9eafd;
+  --sky-200: #b3d5fb;
+  --sky-600: #2b7fd9;
+
+  --sun: #fcc251;
+  --sun-50: #fff8e8;
+  --sun-100: #feefcb;
+  --sun-200: #fde0a0;
+  --sun-600: #d9971a;
+
+  --mint: #32b78b;
+  --mint-50: #ebf8f3;
+  --mint-100: #d3f1e6;
+  --mint-200: #a7e3cd;
+  --mint-600: #1f9a72;
+
+  --navy: #375272;
+  --navy-50: #eef1f5;
+  --navy-100: #dbe2ea;
+  --navy-200: #b6c3d3;
+  --navy-600: #263d58;
+
+  /* Neutrals */
+  --page: #f6f4f0;
+  --surface: #ffffff;
+  --line: #e4e0d8;
+  --line-strong: #cfc9bd;
+  --muted: #6b6a66;
+  --ink: #1d1d1b;
+
+  /* One accent per puzzle type */
+  --accent-trail: var(--sky);
+  --accent-sudoku6: var(--navy);
+  --accent-balance: var(--sun);
+  --accent-gems: var(--coral);
+  --accent-blocks: var(--mint);
+  --accent-lights: var(--sun-600);
+  --accent-nonogram: var(--sky-600);
+  --accent-maze: var(--mint-600);
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* Very soft shadows */
+  --shadow-sm: 0 1px 2px rgb(29 29 27 / 0.05);
+  --shadow-md: 0 4px 12px rgb(29 29 27 / 0.06);
+
+  /* Type */
+  --font-sans:
+    "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Focus */
+  --focus-ring: 0 0 0 3px var(--sky-200), 0 0 0 5px var(--sky-600);
+  --focus-color: var(--sky-600);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
