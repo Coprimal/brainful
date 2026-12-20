@@ -1,6 +1,14 @@
 import type { ComponentChildren } from "preact";
-import { useRef, useState } from "preact/hooks";
-import { addMessages, useT } from "../i18n";
+import { useEffect, useRef, useState } from "preact/hooks";
+import type { Hint } from "../../core/level.ts";
+import { Grid } from "../board/Grid";
+import { type PathCell, PathLayer } from "../board/PathLayer";
+import { type RegionMap, Regions } from "../board/Regions";
+import { addMessages, useLocale, useT } from "../i18n";
+import { Celebrate } from "../level/Celebrate";
+import { HintsSheet } from "../level/Hints";
+import { ReviewBadge, ShellTopBar, TimeUpCard } from "../level/LevelShell";
+import { Timer } from "../level/Timer";
 import { useModal } from "../modal";
 import { Button } from "../ui/Button";
 import { DifficultyChip, TimedChip } from "../ui/Chip";
@@ -25,6 +33,15 @@ addMessages({
     "styleguide.typeSample": "Little puzzles for a calm mind",
     "styleguide.disabled": "Disabled",
     "styleguide.favorite": "Favorite",
+    "styleguide.regions": "Grid with regions",
+    "styleguide.path": "Path layer",
+    "styleguide.shellBar": "Shell top bar",
+    "styleguide.hints": "Hint sheet",
+    "styleguide.openHints": "Open hint sheet",
+    "styleguide.cards": "Time's up, celebrate, review",
+    "styleguide.hint1": "Start from the disc with the highest number.",
+    "styleguide.hint2": "Corners often have only one way out.",
+    "styleguide.sampleTitle": "Sample board",
   },
   vi: {
     "styleguide.title": "Hướng dẫn kiểu dáng",
@@ -42,6 +59,15 @@ addMessages({
     "styleguide.typeSample": "Những câu đố nhỏ cho tâm trí thư thái",
     "styleguide.disabled": "Vô hiệu",
     "styleguide.favorite": "Yêu thích",
+    "styleguide.regions": "Lưới có vùng",
+    "styleguide.path": "Lớp đường đi",
+    "styleguide.shellBar": "Thanh trên của màn chơi",
+    "styleguide.hints": "Bảng gợi ý",
+    "styleguide.openHints": "Mở bảng gợi ý",
+    "styleguide.cards": "Hết giờ, chúc mừng, xem lại",
+    "styleguide.hint1": "Bắt đầu từ vòng tròn có số lớn nhất.",
+    "styleguide.hint2": "Góc thường chỉ có một lối ra.",
+    "styleguide.sampleTitle": "Bàn chơi mẫu",
   },
 });
 
@@ -366,18 +392,190 @@ function Motion() {
 }
 
 const THEMES = ["default", "mint", "peach", "lilac"];
-const CELLS = Array.from({ length: 16 }, (_, i) => i);
 
-function cellClass(i: number): string {
-  if (i === 5 || i === 6 || i === 10) return "bcell bcell--path";
-  if (i === 0) return "bcell bcell--clue";
-  if (i === 15) return "bcell bcell--wall";
-  if (i === 3) return "bcell bcell--error";
-  if (i === 8) return "bcell bcell--f1";
-  if (i === 9) return "bcell bcell--f2";
-  if (i === 12) return "bcell bcell--f3";
-  if (i === 13) return "bcell bcell--f4";
-  return (i + Math.floor(i / 4)) % 2 ? "bcell bcell--alt" : "bcell";
+const REGIONS: RegionMap = [
+  [0, 0, 1, 1],
+  [0, 0, 1, 1],
+  [2, 2, 3, 3],
+  [2, 2, 3, 3],
+];
+
+/** A snake over a 5x5 Trail-like board; the numbered discs sit on it. */
+const TRAIL: PathCell[] = [
+  [0, 0],
+  [1, 0],
+  [2, 0],
+  [3, 0],
+  [4, 0],
+  [4, 1],
+  [3, 1],
+  [2, 1],
+  [1, 1],
+  [0, 1],
+  [0, 2],
+  [1, 2],
+  [2, 2],
+];
+const DISCS: Record<string, number> = {
+  "0,0": 1,
+  "4,0": 2,
+  "0,1": 3,
+  "2,2": 4,
+};
+
+function disc(x: number, y: number) {
+  const n = DISCS[`${x},${y}`];
+  if (n === undefined) return null;
+  return (
+    <g>
+      <circle
+        cx={0.5}
+        cy={0.5}
+        r={0.34}
+        style={{
+          fill: "var(--board-clue-bg)",
+          stroke: "var(--board-clue-ink)",
+        }}
+        stroke-width={0.04}
+      />
+      <text
+        x={0.5}
+        y={0.5}
+        text-anchor="middle"
+        dominant-baseline="central"
+        font-size={0.36}
+        font-weight={700}
+        style={{ fill: "var(--board-clue-ink)" }}
+      >
+        {n}
+      </text>
+    </g>
+  );
+}
+
+function TrailBoard({ cells = TRAIL }: { cells?: PathCell[] }) {
+  return (
+    <Grid w={5} h={5} renderCell={disc} label="Trail">
+      <PathLayer cells={cells} animate={false} />
+    </Grid>
+  );
+}
+
+function RegionsSection() {
+  const t = useT();
+  return (
+    <Section title={t("styleguide.regions")}>
+      <div class="sg-board">
+        <Grid w={4} h={4} regions={REGIONS} label={t("styleguide.regions")}>
+          <Regions map={REGIONS} />
+        </Grid>
+      </div>
+    </Section>
+  );
+}
+
+/** Mounts with a short path, then grows it, so the new segments animate. */
+function GrowingTrail() {
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setFull(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
+  return (
+    <Grid w={5} h={5} renderCell={disc} label="Trail">
+      <PathLayer cells={full ? TRAIL : TRAIL.slice(0, 3)} />
+    </Grid>
+  );
+}
+
+/** Remounts its children on each replay (key), never layout animation. */
+function Replayable({ children }: { children: ComponentChildren }) {
+  const t = useT();
+  const [run, setRun] = useState(0);
+  return (
+    <div class="sg-replay">
+      <div key={run}>{children}</div>
+      <Button variant="secondary" size="sm" onClick={() => setRun(run + 1)}>
+        {t("styleguide.replay")}
+      </Button>
+    </div>
+  );
+}
+
+function PathSection() {
+  const t = useT();
+  return (
+    <Section title={t("styleguide.path")}>
+      <Replayable>
+        <div class="sg-board">
+          <GrowingTrail />
+        </div>
+      </Replayable>
+    </Section>
+  );
+}
+
+function ShellBarSection() {
+  const t = useT();
+  const noop = () => {};
+  return (
+    <Section title={t("styleguide.shellBar")}>
+      <ShellTopBar
+        typeName="Trail"
+        difficulty="medium"
+        timer={<Timer seconds={60} limit={180} />}
+        onHeart={noop}
+        onHelp={noop}
+        onShare={noop}
+      />
+    </Section>
+  );
+}
+
+function HintsDemo() {
+  const t = useT();
+  const locale = useLocale();
+  const [open, setOpen] = useState(false);
+  const [shown, setShown] = useState(1);
+  const hints: Hint[] = [
+    { en: t("styleguide.hint1"), vi: t("styleguide.hint1") },
+    { en: t("styleguide.hint2"), vi: t("styleguide.hint2") },
+  ];
+  return (
+    <Section title={t("styleguide.hints")}>
+      <Button variant="secondary" icon="bulb" onClick={() => setOpen(true)}>
+        {t("styleguide.openHints")}
+      </Button>
+      {open && (
+        <HintsSheet
+          hints={hints}
+          locale={locale}
+          shown={shown}
+          onNext={() => setShown(Math.min(shown + 1, hints.length))}
+          onClose={() => setOpen(false)}
+        />
+      )}
+    </Section>
+  );
+}
+
+function CardsSection() {
+  const t = useT();
+  return (
+    <Section title={t("styleguide.cards")}>
+      <div class="sg-stack">
+        <Replayable>
+          <TimeUpCard onPlayAgain={() => {}} />
+        </Replayable>
+        <Replayable>
+          <Celebrate seconds={95} />
+        </Replayable>
+        <div class="row">
+          <ReviewBadge />
+        </div>
+      </div>
+    </Section>
+  );
 }
 
 function BoardThemes() {
@@ -386,15 +584,12 @@ function BoardThemes() {
     <Section title={t("styleguide.boardThemes")}>
       <div class="themes">
         {THEMES.map((name) => (
-          <div class="theme" key={name}>
-            <div
-              class="bgrid"
-              data-board-theme={name === "default" ? undefined : name}
-            >
-              {CELLS.map((i) => (
-                <span key={i} class={cellClass(i)} />
-              ))}
-            </div>
+          <div
+            class="theme"
+            key={name}
+            data-board-theme={name === "default" ? undefined : name}
+          >
+            <TrailBoard />
             <code>{name}</code>
           </div>
         ))}
@@ -416,6 +611,11 @@ export function Styleguide() {
       <ToastSection />
       <ModalSection />
       <Motion />
+      <RegionsSection />
+      <PathSection />
+      <ShellBarSection />
+      <HintsDemo />
+      <CardsSection />
       <BoardThemes />
     </div>
   );

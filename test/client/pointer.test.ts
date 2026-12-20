@@ -1,0 +1,58 @@
+import { describe, expect, it } from "vitest";
+import { cellAt, cellsBetween } from "../../src/client/board/pointer.ts";
+
+// 5x5 grid, rect 100px wide: viewBox spans 5.08 units, pad 0.04.
+const rect = { left: 10, top: 20, width: 508, height: 508 };
+const at = (ux: number, uy: number) => ({
+  x: rect.left + (ux + 0.04) * 100,
+  y: rect.top + (uy + 0.04) * 100,
+});
+
+describe("cellAt", () => {
+  it("maps points to cells", () => {
+    expect(cellAt(rect, at(0.5, 0.5), 5, 5)).toEqual({ x: 0, y: 0 });
+    expect(cellAt(rect, at(2.5, 3.9), 5, 5)).toEqual({ x: 2, y: 3 });
+    expect(cellAt(rect, at(4.99, 4.99), 5, 5)).toEqual({ x: 4, y: 4 });
+  });
+  it("ignores the pad and points outside", () => {
+    expect(cellAt(rect, at(-0.02, 1), 5, 5)).toBeNull();
+    expect(cellAt(rect, at(5.01, 1), 5, 5)).toBeNull();
+    expect(cellAt(rect, { x: 0, y: 0 }, 5, 5)).toBeNull();
+    expect(cellAt(rect, at(1, 6), 5, 5)).toBeNull();
+  });
+  it("handles an empty rect", () => {
+    expect(
+      cellAt({ left: 0, top: 0, width: 0, height: 0 }, { x: 0, y: 0 }, 5, 5),
+    ).toBeNull();
+  });
+});
+
+describe("cellsBetween", () => {
+  it("is empty for the same cell", () => {
+    expect(cellsBetween({ x: 1, y: 1 }, { x: 1, y: 1 })).toEqual([]);
+  });
+  it("fills a fast horizontal swipe in order", () => {
+    expect(cellsBetween({ x: 0, y: 2 }, { x: 4, y: 2 })).toEqual([
+      { x: 1, y: 2 },
+      { x: 2, y: 2 },
+      { x: 3, y: 2 },
+      { x: 4, y: 2 },
+    ]);
+  });
+  it("fills a diagonal and a reverse vertical", () => {
+    expect(cellsBetween({ x: 0, y: 0 }, { x: 2, y: 2 })).toEqual([
+      { x: 1, y: 1 },
+      { x: 2, y: 2 },
+    ]);
+    expect(cellsBetween({ x: 3, y: 4 }, { x: 3, y: 1 })).toEqual([
+      { x: 3, y: 3 },
+      { x: 3, y: 2 },
+      { x: 3, y: 1 },
+    ]);
+  });
+  it("ends at the target with one-step moves for shallow lines", () => {
+    const out = cellsBetween({ x: 0, y: 0 }, { x: 5, y: 2 });
+    expect(out.at(-1)).toEqual({ x: 5, y: 2 });
+    expect(out).toHaveLength(5);
+  });
+});

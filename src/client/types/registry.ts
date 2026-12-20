@@ -1,0 +1,52 @@
+import type { ComponentType } from "preact";
+import type { Level, LocaleText } from "../../core/level.ts";
+import type { VerifyResult } from "../../core/types/common.ts";
+import type { Locale } from "../i18n";
+import type { IconName } from "../ui/Icon";
+
+// Client side of the puzzle types: one folder per type (`<type>/`), its view
+// and guide loaded lazily so the entry bundle never carries them. Empty until
+// phase 5 adds the first entries.
+
+/** What the shell gives every view. Views never verify on their own. */
+export type ViewProps = {
+  level: Level;
+  locale: Locale;
+  mode: "play" | "review";
+  /** The solved submission (review mode); each type narrows `unknown`. */
+  submission: unknown;
+  /** On `ok: false` the view keeps its state and plays `shake` on the board. */
+  onSubmit(submission: unknown): VerifyResult;
+  /** Changes: the view clears its state. Only "Play again" and Reset bump it. */
+  resetKey: number;
+  /** Bumped once per Undo press: the view undoes one step. */
+  undoKey: number;
+  /** Tells the shell whether Undo is possible (enables the button). */
+  onCanUndo(can: boolean): void;
+};
+
+export type GuideProps = { locale: Locale };
+
+export type ViewModule = { default: ComponentType<ViewProps> };
+export type GuideModule = { default: ComponentType<GuideProps> };
+
+export type ClientType = {
+  name: LocaleText;
+  /** A CSS color, normally a token such as "var(--accent-trail)". */
+  accent: string;
+  /** An icon name for the type cards (drawn by <Icon />, never as markup). */
+  icon: IconName;
+  view(): Promise<ViewModule>;
+  guide(): Promise<GuideModule>;
+  /** The guide needs more than a caption (opens as a full page). */
+  complexGuide?: boolean;
+};
+
+export const clientTypes = {} satisfies Record<string, ClientType>;
+
+/** Own keys only, so a level `type` like "toString" is unknown, not a crash. */
+export function clientType(type: string): ClientType | undefined {
+  return Object.hasOwn(clientTypes, type)
+    ? (clientTypes as Record<string, ClientType>)[type]
+    : undefined;
+}

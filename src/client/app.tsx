@@ -58,6 +58,11 @@ const Styleguide = lazyPage(
   "styleguide-wait",
 );
 
+const PlayPage = lazyPage(
+  () => import("./pages/Level").then((m) => m.Level),
+  "styleguide-wait",
+);
+
 function LanguageSwitch() {
   const t = useT();
   const locale = useLocale();
@@ -128,19 +133,6 @@ function Home() {
   );
 }
 
-/** Placeholder; the real play page arrives in phase 4. */
-function Play({ id }: { id?: string }) {
-  const t = useT();
-  return (
-    <section class="page-body">
-      <a class="back" href="/">
-        {t("common.back")}
-      </a>
-      <h1 class="page-title">{id}</h1>
-    </section>
-  );
-}
-
 function NotFound() {
   const t = useT();
   return (
@@ -161,7 +153,7 @@ export function App() {
         <Router>
           <Route path="/" component={Home} />
           <Route path="/styleguide" component={Styleguide} />
-          <Route path="/play/:id" component={Play} />
+          <Route path="/play/:id" component={PlayPage} />
           <Route default component={NotFound} />
         </Router>
       </main>

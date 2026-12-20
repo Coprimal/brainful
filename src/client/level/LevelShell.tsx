@@ -1,0 +1,227 @@
+import type { ComponentChildren } from "preact";
+import { useCallback, useMemo, useState } from "preact/hooks";
+import type { Level, LocaleText } from "../../core/level.ts";
+import type { VerifyResult } from "../../core/types/common.ts";
+import { type Locale, useLocale, useT } from "../i18n";
+import type { ViewProps } from "../types/registry";
+import { Button } from "../ui/Button";
+import { DifficultyChip } from "../ui/Chip";
+import { Icon } from "../ui/Icon";
+import { toast } from "../ui/Toast";
+import { Celebrate } from "./Celebrate";
+import { HintsSheet } from "./Hints";
+import { Timer, useClock } from "./Timer";
+import "./shell.css";
+import "./strings";
+
+type TopBarProps = {
+  typeName: string;
+  difficulty: Level["difficulty"];
+  /** The timer node (a <Timer /> in the shell). */
+  timer: ComponentChildren;
+  onHeart(): void;
+  onHelp(): void;
+  onShare(): void;
+};
+
+export function ShellTopBar(props: TopBarProps) {
+  const t = useT();
+  return (
+    <header class="shell__bar">
+      <div class="shell__bar-row">
+        <a
+          class="shell__back btn btn--icon btn--ghost"
+          href="/"
+          aria-label={t("common.back")}
+        >
+          <Icon name="back" size={20} />
+        </a>
+        <span class="shell__type">{props.typeName}</span>
+        <DifficultyChip difficulty={props.difficulty} />
+        <span class="shell__spacer" />
+        {props.timer}
+        <Button
+          variant="icon"
+          icon="heart"
+          label={t("level.favorite")}
+          onClick={props.onHeart}
+        />
+        <Button
+          variant="icon"
+          icon="share"
+          label={t("level.share")}
+          onClick={props.onShare}
+        />
+        <Button
+          variant="icon"
+          icon="help"
+          label={t("level.help")}
+          onClick={props.onHelp}
+        />
+      </div>
+    </header>
+  );
+}
+
+export function TimeUpCard({ onPlayAgain }: { onPlayAgain(): void }) {
+  const t = useT();
+  return (
+    <section class="card timeup anim-pop" role="alert">
+      <h2 class="card__title">{t("level.timeUp")}</h2>
+      <p>{t("level.timeUpText")}</p>
+      <Button onClick={onPlayAgain}>{t("level.playAgain")}</Button>
+    </section>
+  );
+}
+
+export function ReviewBadge() {
+  const t = useT();
+  return <span class="chip review-badge">{t("level.review")}</span>;
+}
+
+/** What the shell hands the board slot; spread most of it into the view. */
+export type BoardApi = Pick<
+  ViewProps,
+  "mode" | "submission" | "onSubmit" | "resetKey" | "undoKey" | "onCanUndo"
+> & { locale: Locale };
+
+type ShellProps = {
+  level: Level;
+  /** The type's display name; the raw `type` shows when there is no entry. */
+  typeName?: LocaleText;
+  accent?: string;
+  verify(submission: unknown): VerifyResult;
+  /** The board slot; empty until a type has a client entry. */
+  children?: (api: BoardApi) => ComponentChildren;
+};
+
+export function LevelShell({
+  level,
+  typeName,
+  accent,
+  verify,
+  children,
+}: ShellProps) {
+  const t = useT();
+  const locale = useLocale();
+  const [resetKey, setResetKey] = useState(0);
+  const [runKey, setRunKey] = useState(0); // restarts the clock
+  const [undoKey, setUndoKey] = useState(0);
+  const [canUndo, setCanUndo] = useState(false);
+  const [hintsOpen, setHintsOpen] = useState(false);
+  const [hintsShown, setHintsShown] = useState(1);
+  const [solved, setSolved] = useState<unknown>(undefined);
+  const [done, setDone] = useState(false);
+
+  const limit = level.timeLimit;
+  // The clock halts by itself at the limit, until "Play again".
+  const seconds = useClock(done, runKey, limit);
+  const timeUp = !done && limit !== undefined && seconds >= limit;
+
+  const soon = () => toast(t("level.soon"));
+  const hints = level.hints ?? [];
+
+  const onSubmit = useCallback(
+    (submission: unknown): VerifyResult => {
+      const result = verify(submission);
+      if (result.ok) {
+        setSolved(submission);
+        setDone(true);
+      }
+      return result;
+    },
+    [verify],
+  );
+  const playAgain = () => {
+    setRunKey(runKey + 1);
+    setResetKey(resetKey + 1);
+    setCanUndo(false);
+  };
+  // Stable between clock ticks, so the view does not re-render every second.
+  const api = useMemo<BoardApi>(
+    () => ({
+      locale,
+      mode: done ? "review" : "play",
+      submission: solved,
+      onSubmit,
+      resetKey,
+      undoKey,
+      onCanUndo: setCanUndo,
+    }),
+    [locale, done, solved, onSubmit, resetKey, undoKey],
+  );
+  const frozen = timeUp || done;
+
+  return (
+    <section
+      class="shell"
+      style={accent ? `--type-accent:${accent}` : undefined}
+    >
+      <ShellTopBar
+        typeName={typeName ? typeName[locale] : level.type}
+        difficulty={level.difficulty}
+        timer={<Timer seconds={seconds} limit={limit} />}
+        onHeart={soon}
+        onHelp={soon}
+        onShare={soon}
+      />
+      <h1 class="shell__title">{level.title[locale]}</h1>
+      {level.prompt && <p class="shell__prompt">{level.prompt[locale]}</p>}
+      {done && <ReviewBadge />}
+      <div class="shell__stage">
+        <div
+          class="shell__board"
+          data-hidden={timeUp ? "" : undefined}
+          inert={timeUp}
+          aria-hidden={timeUp ? "true" : undefined}
+        >
+          {children?.(api)}
+        </div>
+        {timeUp && (
+          <div class="shell__overlay">
+            <TimeUpCard onPlayAgain={playAgain} />
+          </div>
+        )}
+      </div>
+      {done && <Celebrate seconds={seconds} />}
+      <div class="shell__actions">
+        <Button
+          variant="secondary"
+          icon="undo"
+          disabled={frozen || !canUndo}
+          onClick={() => setUndoKey(undoKey + 1)}
+        >
+          {t("common.undo")}
+        </Button>
+        <Button
+          variant="secondary"
+          icon="reset"
+          disabled={frozen}
+          onClick={() => {
+            setResetKey(resetKey + 1);
+            setCanUndo(false);
+          }}
+        >
+          {t("common.reset")}
+        </Button>
+        <Button
+          variant="secondary"
+          icon="bulb"
+          disabled={frozen || hints.length === 0}
+          onClick={() => setHintsOpen(true)}
+        >
+          {t("common.hint")}
+        </Button>
+      </div>
+      {hintsOpen && (
+        <HintsSheet
+          hints={hints}
+          locale={locale}
+          shown={hintsShown}
+          onNext={() => setHintsShown(Math.min(hintsShown + 1, hints.length))}
+          onClose={() => setHintsOpen(false)}
+        />
+      )}
+    </section>
+  );
+}

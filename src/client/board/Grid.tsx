@@ -1,0 +1,129 @@
+import type { ComponentChildren, JSX, Ref, SVGAttributes } from "preact";
+import { useId } from "preact/hooks";
+import type { RegionMap } from "./Regions.tsx";
+import "./board.css";
+
+export type GridWall = { x: number; y: number; side: "r" | "d" };
+export type CellAttrs = SVGAttributes<SVGGElement> & Record<string, unknown>;
+
+type GridProps = {
+  w: number;
+  h: number;
+  /** SVG nodes drawn in cell (x, y), in cell units (0..1). */
+  renderCell?: (x: number, y: number) => ComponentChildren;
+  /** Extra attributes for each cell group (tabindex, aria-label, data-x, data-y ...). */
+  cellProps?: (x: number, y: number) => CellAttrs;
+  /** Thick borders wherever adjacent cells differ. */
+  regions?: RegionMap;
+  walls?: GridWall[];
+  label?: string;
+  /** Root element, for hit-testing with getBoundingClientRect. */
+  rootRef?: Ref<SVGSVGElement>;
+  /** Layers under the cell content (Regions, PathLayer). */
+  children?: ComponentChildren;
+  class?: string;
+};
+
+const PAD = 0.04; // room for the outer border stroke, in cell units
+
+export function Grid(props: GridProps): JSX.Element {
+  const {
+    w,
+    h,
+    renderCell,
+    cellProps,
+    regions,
+    walls,
+    label,
+    rootRef,
+    children,
+  } = props;
+  const clip = useId();
+  const xs = Array.from({ length: w }, (_, i) => i);
+  const ys = Array.from({ length: h }, (_, i) => i);
+  const rid = (x: number, y: number) => regions?.[y]?.[x];
+
+  const borders: JSX.Element[] = [];
+  if (regions) {
+    for (const y of ys)
+      for (const x of xs) {
+        if (x < w - 1 && rid(x, y) !== rid(x + 1, y))
+          borders.push(
+            <line key={`r${x},${y}`} x1={x + 1} y1={y} x2={x + 1} y2={y + 1} />,
+          );
+        if (y < h - 1 && rid(x, y) !== rid(x, y + 1))
+          borders.push(
+            <line key={`d${x},${y}`} x1={x} y1={y + 1} x2={x + 1} y2={y + 1} />,
+          );
+      }
+  }
+
+  return (
+    <svg
+      ref={rootRef}
+      class={props.class ? `bf-grid ${props.class}` : "bf-grid"}
+      viewBox={`${-PAD} ${-PAD} ${w + 2 * PAD} ${h + 2 * PAD}`}
+      style={{ aspectRatio: `${w + 2 * PAD} / ${h + 2 * PAD}` }}
+      role="application"
+      aria-label={label}
+      data-cols={w}
+      data-rows={h}
+    >
+      <defs>
+        <clipPath id={clip}>
+          <rect width={w} height={h} rx={0.16} />
+        </clipPath>
+      </defs>
+      <g clip-path={`url(#${clip})`}>
+        <rect class="bf-bg" width={w} height={h} />
+        {children}
+        <g class="bf-lines">
+          {xs.slice(1).map((x) => (
+            <line key={`vx${x}`} x1={x} y1={0} x2={x} y2={h} />
+          ))}
+          {ys.slice(1).map((y) => (
+            <line key={`hy${y}`} x1={0} y1={y} x2={w} y2={y} />
+          ))}
+        </g>
+        {borders.length > 0 && <g class="bf-regions-border">{borders}</g>}
+      </g>
+      {walls && (
+        <g class="bf-walls">
+          {walls.map(({ x, y, side }) =>
+            side === "r" ? (
+              <line
+                key={`wr${x},${y}`}
+                x1={x + 1}
+                y1={y}
+                x2={x + 1}
+                y2={y + 1}
+              />
+            ) : (
+              <line
+                key={`wd${x},${y}`}
+                x1={x}
+                y1={y + 1}
+                x2={x + 1}
+                y2={y + 1}
+              />
+            ),
+          )}
+        </g>
+      )}
+      <rect class="bf-outline" width={w} height={h} rx={0.16} />
+      {ys.flatMap((y) =>
+        xs.map((x) => (
+          <g
+            key={`${x},${y}`}
+            class="bf-cell"
+            transform={`translate(${x} ${y})`}
+            {...(cellProps?.(x, y) as object)}
+          >
+            <rect class="bf-hit" width={1} height={1} />
+            {renderCell?.(x, y)}
+          </g>
+        )),
+      )}
+    </svg>
+  );
+}

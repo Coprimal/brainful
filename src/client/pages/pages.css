@@ -443,3 +443,22 @@ code {
 .bcell--error {
   background: var(--board-error);
 }
+
+/* Board and shell specimens */
+.sg-board {
+  width: min(100%, 320px);
+  margin-inline: auto;
+}
+
+.sg-replay,
+.sg-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.sg-replay > div {
+  width: 100%;
+}

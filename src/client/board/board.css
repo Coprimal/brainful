@@ -1,0 +1,91 @@
+/* Board styles. Colors come only from --board-* variables; units are cell units. */
+.bf-grid {
+  display: block;
+  width: min(100%, 520px);
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bf-bg {
+  fill: var(--board-cell);
+}
+
+.bf-fill-1 {
+  fill: var(--board-fill-1);
+}
+.bf-fill-2 {
+  fill: var(--board-fill-2);
+}
+.bf-fill-3 {
+  fill: var(--board-fill-3);
+}
+.bf-fill-4 {
+  fill: var(--board-fill-4);
+}
+
+.bf-lines line {
+  stroke: var(--board-line);
+  stroke-width: 0.02;
+}
+
+.bf-regions-border line {
+  stroke: var(--board-line-strong);
+  stroke-width: 0.06;
+  stroke-linecap: round;
+}
+
+.bf-walls line {
+  stroke: var(--board-wall);
+  stroke-width: 0.09;
+  stroke-linecap: round;
+}
+
+.bf-outline {
+  fill: none;
+  stroke: var(--board-line-strong);
+  stroke-width: 0.05;
+}
+
+.bf-path-tint {
+  fill: var(--board-path-glow);
+  opacity: 0.55;
+}
+
+.bf-path {
+  stroke: var(--board-path);
+  stroke-width: 0.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.bf-path-head {
+  fill: var(--board-cell);
+  stroke: var(--board-path);
+  stroke-width: 0.06;
+}
+
+.bf-cell {
+  outline: none;
+}
+
+.bf-hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 0.05;
+}
+
+.bf-cell:focus-visible .bf-hit {
+  stroke: var(--board-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bf-cell:hover .bf-hit {
+    fill: var(--board-cell-alt);
+  }
+}
