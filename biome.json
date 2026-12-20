@@ -1,0 +1,77 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "**",
+      "!pnpm-workspace.yaml",
+      "!docs",
+      "!assets"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2
+  },
+  "json": {
+    "formatter": {
+      "expand": "always"
+    }
+  },
+  "markdown": {
+    "formatter": {
+      "enabled": false
+    }
+  },
+  "linter": {
+    "rules": {
+      "preset": "recommended"
+    }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "src/core/**"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "preact": "src/core must stay framework-free: no Preact.",
+                  "preact-iso": "src/core must stay framework-free: no Preact."
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "preact/*"
+                    ],
+                    "message": "src/core must stay framework-free: no Preact."
+                  },
+                  {
+                    "group": [
+                      "@preact/*"
+                    ],
+                    "message": "src/core must stay framework-free: no Preact."
+                  },
+                  {
+                    "group": [
+                      "cloudflare:*"
+                    ],
+                    "message": "src/core must run anywhere: no Workers runtime imports."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

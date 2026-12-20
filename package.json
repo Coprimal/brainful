@@ -1,0 +1,36 @@
+{
+  "name": "brainful",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": "^22.23.0 || ^24.22.0 || ^26.12.0"
+  },
+  "scripts": {
+    "dev": "cloudflare dev",
+    "build": "cloudflare build",
+    "typecheck": "cloudflare workers types && tsc -b",
+    "lint": "biome check .",
+    "test": "vitest run",
+    "levels:check": "node scripts/check-levels.ts"
+  },
+  "dependencies": {
+    "preact": "^11.2.0",
+    "preact-iso": "^2.12.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@cloudflare/config": "1.2.0",
+    "@cloudflare/vite-plugin": "2.1.1",
+    "@cloudflare/vitest-plugin": "1.12.1",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^22.20.7",
+    "cf": "1.1.0",
+    "miniflare": "5.20261210.1",
+    "typescript": "^7.0.2",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
+  }
+}
