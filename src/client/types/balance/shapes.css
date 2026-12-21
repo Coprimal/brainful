@@ -1,0 +1,56 @@
+/* The balance symbols and marks (Shapes.tsx), for the view and the guide.
+   Colors only from --board-* variables. */
+
+.balance__sym {
+  pointer-events: none;
+}
+
+/* Symbols: the circle and the square in the theme's two colors; a given is
+   a shade darker, the player's are the plain color. */
+.balance__a {
+  fill: var(--board-sym-a);
+}
+
+.balance__b {
+  fill: var(--board-sym-b);
+}
+
+.balance__sym.is-given .balance__a {
+  fill: color-mix(in oklab, var(--board-sym-a) 78%, var(--board-ink));
+}
+
+.balance__sym.is-given .balance__b {
+  fill: color-mix(in oklab, var(--board-sym-b) 78%, var(--board-ink));
+}
+
+/* A symbol that breaks a rule keeps its shape and color, ringed in red */
+.balance__sym[data-err] .balance__a,
+.balance__sym[data-err] .balance__b {
+  stroke: var(--board-error);
+  stroke-width: 0.07;
+}
+
+/* Marks: a small = or x centered on the edge, on a cell-colored backdrop the
+   grid line passes under */
+.balance__marks {
+  pointer-events: none;
+}
+
+.balance__mark-bg {
+  fill: var(--board-cell);
+}
+
+.balance__mark-glyph {
+  fill: none;
+  stroke: var(--board-given);
+  stroke-width: 0.045;
+  stroke-linecap: round;
+}
+
+.balance__mark[data-err] .balance__mark-bg {
+  fill: var(--board-error-bg);
+}
+
+.balance__mark[data-err] .balance__mark-glyph {
+  stroke: var(--board-error);
+}

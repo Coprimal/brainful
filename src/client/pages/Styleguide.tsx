@@ -139,6 +139,7 @@ const ICONS: IconName[] = [
   "check",
   "globe",
   "sudoku",
+  "balance",
   "erase",
 ];
 

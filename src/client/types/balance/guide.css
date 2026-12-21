@@ -1,0 +1,71 @@
+/* The balance guide's scene. Board colors only from --board-* variables; the
+   "complete" flash of a band uses --success, like the guide's check. */
+
+.balg {
+  --balg-cell: 34px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+/* A compact copy of the game board: 4 small cells (plus the border's room) */
+.balg-board {
+  width: calc(var(--balg-cell) * 4.1);
+}
+
+/* A tap target: clear, with the game's soft hover tint while pressed */
+.balg-tap {
+  fill: transparent;
+}
+
+.balg-tap.is-pressed {
+  fill: var(--bf-hover);
+}
+
+/* A band: the rule's cells, tinted under the symbols; on "done" the tint
+   hands over to a soft green, then the whole band fades out (help.css). */
+.balg-band__on {
+  fill: var(--board-accent);
+  fill-opacity: 0.16;
+}
+
+.balg-band__done {
+  fill: var(--success);
+  fill-opacity: 0.26;
+  opacity: 0;
+}
+
+.balg-band__on,
+.balg-band__done {
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.balg-band.is-done .balg-band__on {
+  opacity: 0;
+}
+
+.balg-band.is-done .balg-band__done {
+  opacity: 1;
+}
+
+/* The band's tag: one fixed slot over the board, the tags stacked in it */
+.balg-tags {
+  display: grid;
+  place-items: center;
+  height: 1.25rem;
+}
+
+.balg-tag {
+  grid-area: 1 / 1;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: color-mix(in oklab, var(--board-accent) 14%, transparent);
+  color: color-mix(in oklab, var(--board-accent) 60%, var(--board-ink));
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  line-height: 1.25rem;
+  white-space: nowrap;
+}

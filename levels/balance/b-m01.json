@@ -1,0 +1,68 @@
+{
+  "id": "b-m01",
+  "type": "balance",
+  "difficulty": "medium",
+  "title": {
+    "en": "Even halves",
+    "vi": "Chia đôi đều"
+  },
+  "prompt": {
+    "en": "Fill the grid so each row and column has as many circles as squares, with no three alike in a line; = means same, × means different.",
+    "vi": "Điền lưới sao cho mỗi hàng và cột có số hình tròn bằng số hình vuông, không có ba hình giống nhau liền nhau; = nghĩa là giống nhau, × nghĩa là khác nhau."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-20",
+  "hints": [
+    {
+      "en": "Start at a mark next to a filled cell: = copies its symbol, × flips it.",
+      "vi": "Bắt đầu từ dấu nằm cạnh một ô đã điền: dấu = giữ nguyên hình của ô đó, dấu × đổi sang hình kia."
+    },
+    {
+      "en": "Two alike with one cell between them? That middle cell takes the other symbol.",
+      "vi": "Hai hình giống nhau cách nhau đúng một ô? Ô ở giữa phải là hình còn lại."
+    },
+    {
+      "en": "Keep counting each row and column: when one symbol reaches half, fill the rest with the other.",
+      "vi": "Luôn đếm từng hàng và cột: khi một hình đã đủ một nửa, điền các ô còn lại bằng hình kia."
+    }
+  ],
+  "data": {
+    "n": 6,
+    "givens": [
+      "..0...",
+      "......",
+      "......",
+      "..0...",
+      "1..1..",
+      "...1.."
+    ],
+    "marks": [
+      {
+        "x": 4,
+        "y": 1,
+        "side": "r",
+        "kind": "x"
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "side": "r",
+        "kind": "x"
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "side": "d",
+        "kind": "="
+      },
+      {
+        "x": 2,
+        "y": 5,
+        "side": "r",
+        "kind": "x"
+      }
+    ]
+  }
+}

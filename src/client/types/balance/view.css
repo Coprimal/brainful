@@ -1,0 +1,109 @@
+/* The balance board. Colors only from --board-* variables. */
+
+.balance {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  outline: none;
+}
+
+/* A long press cycles back: no callout or selection on touch */
+.balance .bf-grid {
+  -webkit-touch-callout: none;
+}
+
+/* Cell tints on the inset hit area (under the symbols, off the grid lines):
+   a given sits on a soft tint, a broken rule tints over it. */
+.balance .bf-cell[data-given] .bf-hit {
+  fill: var(--board-highlight);
+}
+
+.balance .bf-cell[data-err] .bf-hit {
+  fill: var(--board-error-bg);
+}
+
+.balance[data-state="review"] .bf-cell {
+  cursor: default;
+}
+
+.balance__sym,
+.balance__nudge,
+.balance__settle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* A symbol just put down settles in */
+.balance__settle.is-on {
+  animation: balance-settle var(--dur-fast) var(--ease-out);
+}
+
+@keyframes balance-settle {
+  from {
+    opacity: 0.4;
+    transform: scale(0.92);
+  }
+}
+
+/* A cell that just started to break a rule: one soft nudge, in cell units
+   (an SVG px is a cell) */
+.balance__nudge.is-on {
+  animation: balance-nudge var(--dur-base) var(--ease-in-out);
+}
+
+@keyframes balance-nudge {
+  25% {
+    transform: translateX(-0.05px);
+  }
+
+  50% {
+    transform: translateX(0.05px);
+  }
+
+  75% {
+    transform: translateX(-0.025px);
+  }
+}
+
+/* Solved: a diagonal wave of small lifts, one symbol after another */
+.balance__sym.is-solved {
+  animation: balance-pop var(--dur-slow) var(--ease-out)
+    calc(var(--i, 0) * var(--stagger));
+}
+
+@keyframes balance-pop {
+  45% {
+    transform: scale(1.12);
+  }
+}
+
+/* Hint: a soft ring on the cell the hint just filled, pulsing once. Ends
+   invisible, so reduced motion (a still last frame) shows no ring. */
+.balance__hint {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: balance-hint var(--dur-slow) var(--ease-out) both;
+}
+
+@keyframes balance-hint {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}

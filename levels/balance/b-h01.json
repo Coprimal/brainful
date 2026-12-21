@@ -1,0 +1,73 @@
+{
+  "id": "b-h01",
+  "type": "balance",
+  "difficulty": "hard",
+  "timeLimit": 360,
+  "title": {
+    "en": "Fine balance",
+    "vi": "Cân bằng tinh tế"
+  },
+  "prompt": {
+    "en": "Fill the grid so each row and column has as many circles as squares, with no three alike in a line; = means same, × means different.",
+    "vi": "Điền lưới sao cho mỗi hàng và cột có số hình tròn bằng số hình vuông, không có ba hình giống nhau liền nhau; = nghĩa là giống nhau, × nghĩa là khác nhau."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-20",
+  "hints": [
+    {
+      "en": "Work the marks and the counts together: each new cell can unlock a neighbor across a mark.",
+      "vi": "Kết hợp các dấu với việc đếm: mỗi ô vừa điền có thể mở khóa ô bên cạnh qua một dấu."
+    },
+    {
+      "en": "When nothing is forced, try one symbol in a tight spot and follow it: if a rule breaks, the cell holds the other.",
+      "vi": "Khi không còn ô nào bắt buộc, thử một hình ở chỗ chật rồi lần theo: nếu có luật bị vi phạm, ô đó là hình còn lại."
+    }
+  ],
+  "data": {
+    "n": 8,
+    "givens": [
+      "........",
+      "....1...",
+      "......0.",
+      ".11.....",
+      "........",
+      "........",
+      ".0.11...",
+      "....00.0"
+    ],
+    "marks": [
+      {
+        "x": 7,
+        "y": 0,
+        "side": "d",
+        "kind": "="
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "side": "r",
+        "kind": "="
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "side": "d",
+        "kind": "="
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "side": "r",
+        "kind": "x"
+      },
+      {
+        "x": 2,
+        "y": 7,
+        "side": "r",
+        "kind": "x"
+      }
+    ]
+  }
+}

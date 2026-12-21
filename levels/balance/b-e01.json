@@ -1,0 +1,44 @@
+{
+  "id": "b-e01",
+  "type": "balance",
+  "difficulty": "easy",
+  "title": {
+    "en": "Small balance",
+    "vi": "Cân bằng nhỏ"
+  },
+  "prompt": {
+    "en": "Fill the grid so each row and column has as many circles as squares, with no three alike in a line; = means same, × means different.",
+    "vi": "Điền lưới sao cho mỗi hàng và cột có số hình tròn bằng số hình vuông, không có ba hình giống nhau liền nhau; = nghĩa là giống nhau, × nghĩa là khác nhau."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-20",
+  "hints": [
+    {
+      "en": "Two alike side by side? The cells at both ends of the pair take the other symbol.",
+      "vi": "Hai hình giống nhau nằm cạnh nhau? Hai ô ở hai đầu cặp đó phải là hình còn lại."
+    },
+    {
+      "en": "Once a row or column holds half its cells of one symbol, the rest are the other.",
+      "vi": "Khi một hàng hoặc cột đã có đủ một nửa là cùng một hình, các ô còn lại là hình kia."
+    }
+  ],
+  "data": {
+    "n": 4,
+    "givens": [
+      "1...",
+      "....",
+      ".00.",
+      "...."
+    ],
+    "marks": [
+      {
+        "x": 0,
+        "y": 1,
+        "side": "r",
+        "kind": "="
+      }
+    ]
+  }
+}
