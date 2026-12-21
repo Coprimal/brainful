@@ -105,10 +105,12 @@ export function HelpDialog({
           )}
           {Guide && keys.length > 0 && (
             // Shown on computers only (help.css): hover and a fine pointer.
-            <section class="help-keys" aria-labelledby="help-keys-title">
-              <h3 id="help-keys-title" class="help-keys__title">
+            // Collapsed by default; the summary opens and closes the list.
+            <details class="help-keys">
+              <summary class="help-keys__title">
+                <Icon name="next" size={14} class="help-keys__chevron" />
                 {t("help.keys")}
-              </h3>
+              </summary>
               <ul class="help-keys__list">
                 {keys.map((row) => (
                   <li key={row.keys.join(" ")} class="help-keys__row">
@@ -123,7 +125,7 @@ export function HelpDialog({
                   </li>
                 ))}
               </ul>
-            </section>
+            </details>
           )}
           {clockRuns && <p class="help-note">{t("help.clockRuns")}</p>}
         </div>
