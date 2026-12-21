@@ -23,7 +23,7 @@ addMessages({
 export const streakNow = ({ daySolves, ledger }: GameState) =>
   streakOf(Object.keys(daySolves), freezeDays(ledger), utcDay(Date.now()));
 
-/** The top bar's stars and streak, once there are any, and who is playing. */
+/** The top bar's stars, the streak once there is one, and who is playing. */
 export function PlayerBar() {
   const t = useT();
   const me = useMe();
@@ -33,42 +33,38 @@ export function PlayerBar() {
   const streak = String(current);
   return (
     <div class="player">
-      {(me || game.ledger.length > 0) && (
-        <a class="player__link" href="/profile">
-          {game.ledger.length > 0 && (
-            <span class="player__stat">
-              <Icon
-                name="star"
-                size={16}
-                filled
-                class="stat__star"
-                title={t("player.stars", { n: stars })}
-              />
-              <span aria-hidden="true">{stars}</span>
-            </span>
-          )}
-          {current > 0 && (
-            <span class="player__stat">
-              <Icon
-                name="flame"
-                size={16}
-                filled
-                class="stat__flame"
-                title={t("player.streak", { n: streak })}
-              />
-              <span aria-hidden="true">{streak}</span>
-            </span>
-          )}
-          {me && (
-            <span class="player__avatar" aria-hidden="true">
-              {[...me.nickname][0]?.toUpperCase()}
-            </span>
-          )}
-          <span class="sr-only">
-            {t("player.profile")} {me?.nickname}
+      <a class="player__link" href="/profile">
+        <span class="player__stat player__stars">
+          <Icon
+            name="star"
+            size={16}
+            filled
+            class="stat__star"
+            title={t("player.stars", { n: stars })}
+          />
+          <span aria-hidden="true">{stars}</span>
+        </span>
+        {current > 0 && (
+          <span class="player__stat">
+            <Icon
+              name="flame"
+              size={16}
+              filled
+              class="stat__flame"
+              title={t("player.streak", { n: streak })}
+            />
+            <span aria-hidden="true">{streak}</span>
           </span>
-        </a>
-      )}
+        )}
+        {me && (
+          <span class="player__avatar" aria-hidden="true">
+            {[...me.nickname][0]?.toUpperCase()}
+          </span>
+        )}
+        <span class="sr-only">
+          {t("player.profile")} {me?.nickname}
+        </span>
+      </a>
       {!me && (
         <Button
           variant="secondary"

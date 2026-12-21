@@ -3,6 +3,10 @@
 /* Shell */
 /* Safe areas: the bar clears the notch, the column clears rounded corners */
 .topbar {
+  /* Stays while the page scrolls; under the dialogs (50) */
+  position: sticky;
+  top: 0;
+  z-index: 40;
   padding-top: env(safe-area-inset-top);
   border-bottom: 1px solid var(--line);
   background: var(--surface);
@@ -1162,6 +1166,17 @@ code {
   display: inline-flex;
   align-items: center;
   gap: 2px;
+}
+
+/* A small gold pill: the balance is easy to find */
+.player__stars {
+  gap: var(--space-1);
+  padding: 3px 10px 3px var(--space-2);
+  border: 1px solid var(--sun-200);
+  border-radius: var(--radius-full);
+  background: var(--sun-50);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
 }
 
 .stat__star {
