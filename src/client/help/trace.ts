@@ -130,8 +130,22 @@ export function runTrace(
   clock: TraceClock,
   onFrame: (frame: TraceFrame) => void,
 ): () => void {
+  return runFrames((ms) => frameAt(ms, length), STILL_FRAME, clock, onFrame);
+}
+
+/**
+ * Any demo's loop on one clock: `onFrame(at(ms))` now, then once per
+ * animation frame, or `still` once under reduced motion. Each frame counts
+ * at most MAX_STEP_MS, so a hidden tab pauses in place. Returns the stop.
+ */
+export function runFrames<F>(
+  at: (ms: number) => F,
+  still: F,
+  clock: TraceClock,
+  onFrame: (frame: F) => void,
+): () => void {
   if (clock.still) {
-    onFrame(STILL_FRAME);
+    onFrame(still);
     return () => {};
   }
   let ms = 0;
@@ -141,10 +155,10 @@ export function runTrace(
     if (last !== undefined)
       ms += Math.min(Math.max(now - last, 0), MAX_STEP_MS);
     last = now;
-    onFrame(frameAt(ms, length));
+    onFrame(at(ms));
     id = clock.raf(tick);
   };
-  onFrame(frameAt(0, length));
+  onFrame(at(0));
   id = clock.raf(tick);
   return () => clock.caf(id);
 }

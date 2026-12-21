@@ -1,0 +1,136 @@
+/* The sudoku6 board and its pad. Colors only from --board-* variables. */
+
+.sudoku {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  outline: none;
+}
+
+/* Highlights on the inset hit area (under the digits, off the grid lines):
+   the box, row and column of the selected cell, its digit elsewhere, the
+   cell itself; a clash tints over all of them. */
+.sudoku .bf-cell[data-hl="peer"] .bf-hit {
+  fill: var(--board-highlight);
+}
+
+.sudoku .bf-cell[data-hl="same"] .bf-hit {
+  fill: var(--board-same);
+}
+
+.sudoku .bf-cell[data-hl="sel"] .bf-hit {
+  fill: var(--board-select);
+}
+
+.sudoku .bf-cell[data-err] .bf-hit {
+  fill: var(--board-error-bg);
+}
+
+.sudoku[data-state="review"] .bf-cell {
+  cursor: default;
+}
+
+/* Digits: givens bold and dark, the player's lighter and calmer */
+.sudoku__digit {
+  pointer-events: none;
+}
+
+.sudoku__digit text {
+  font-variant-numeric: tabular-nums;
+}
+
+.sudoku__digit.is-given text {
+  fill: var(--board-given);
+  font-weight: 700;
+}
+
+.sudoku__digit.is-user text {
+  fill: var(--board-user);
+  font-weight: 500;
+}
+
+.sudoku__digit[data-err] text {
+  fill: var(--board-error);
+}
+
+.sudoku__digit,
+.sudoku__nudge,
+.sudoku__settle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* A digit just put down settles in */
+.sudoku__settle.is-on {
+  animation: sudoku-settle var(--dur-fast) var(--ease-out);
+}
+
+@keyframes sudoku-settle {
+  from {
+    opacity: 0.4;
+    transform: scale(0.92);
+  }
+}
+
+/* A digit that clashes: one soft nudge, in cell units (an SVG px is a cell) */
+.sudoku__nudge.is-on {
+  animation: sudoku-nudge var(--dur-slow) var(--ease-in-out);
+}
+
+@keyframes sudoku-nudge {
+  25% {
+    transform: translateX(-0.05px);
+  }
+
+  50% {
+    transform: translateX(0.05px);
+  }
+
+  75% {
+    transform: translateX(-0.025px);
+  }
+}
+
+/* Solved: a diagonal wave of small lifts, one digit after another */
+.sudoku__digit.is-solved {
+  animation: sudoku-pop var(--dur-slow) var(--ease-out)
+    calc(var(--i, 0) * var(--stagger));
+}
+
+@keyframes sudoku-pop {
+  45% {
+    transform: scale(1.12);
+  }
+}
+
+/* Hint: a soft ring on the cell the hint just filled, pulsing once. Ends
+   invisible, so reduced motion (a still last frame) shows no ring. */
+.sudoku__hint {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: sudoku-hint var(--dur-slow) var(--ease-out) both;
+}
+
+@keyframes sudoku-hint {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}

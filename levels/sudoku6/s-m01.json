@@ -1,0 +1,37 @@
+{
+  "id": "s-m01",
+  "type": "sudoku6",
+  "difficulty": "medium",
+  "title": {
+    "en": "Six by six",
+    "vi": "Sáu nhân sáu"
+  },
+  "prompt": {
+    "en": "Fill the grid so each row, column and 2×3 box holds 1 to 6 once.",
+    "vi": "Điền lưới sao cho mỗi hàng, cột và khối 2×3 có đủ các số từ 1 đến 6, mỗi số một lần."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-20",
+  "hints": [
+    {
+      "en": "For an empty cell, rule out every digit already in its row, column and box; sometimes only one is left.",
+      "vi": "Với một ô trống, loại mọi số đã có trong hàng, cột và khối 2×3 của nó; đôi khi chỉ còn lại một số."
+    },
+    {
+      "en": "Each digit must appear once in every row: find where a digit can still go in a row and place it when there is one spot.",
+      "vi": "Mỗi số phải có mặt một lần ở mỗi hàng: tìm chỗ một số còn đặt được trong hàng, và điền khi chỉ còn một chỗ."
+    }
+  ],
+  "data": {
+    "givens": [
+      ".5.3.2",
+      "3.6..5",
+      "1..536",
+      "5..1..",
+      "2....1",
+      "..52.."
+    ]
+  }
+}

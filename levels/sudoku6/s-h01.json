@@ -1,0 +1,42 @@
+{
+  "id": "s-h01",
+  "type": "sudoku6",
+  "difficulty": "hard",
+  "timeLimit": 420,
+  "title": {
+    "en": "Sparse grid",
+    "vi": "Lưới thưa"
+  },
+  "prompt": {
+    "en": "Fill the grid so each row, column and 2×3 box holds 1 to 6 once.",
+    "vi": "Điền lưới sao cho mỗi hàng, cột và khối 2×3 có đủ các số từ 1 đến 6, mỗi số một lần."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-20",
+  "hints": [
+    {
+      "en": "With few givens, work digit by digit: follow where each digit is blocked across the boxes.",
+      "vi": "Khi ít số cho sẵn, hãy xét từng số: lần theo những chỗ mỗi số bị chặn qua các khối 2×3."
+    },
+    {
+      "en": "Each new digit you place opens new eliminations, so recheck its row, column and box right away.",
+      "vi": "Mỗi số vừa điền mở ra những loại trừ mới, nên hãy xem lại ngay hàng, cột và khối 2×3 của nó."
+    },
+    {
+      "en": "A box spans two rows: if a digit already sits in one of those rows outside the box, inside the box it must go in the other row.",
+      "vi": "Mỗi khối 2×3 trải trên hai hàng: nếu một số đã có ở một trong hai hàng đó (ngoài khối), thì trong khối nó phải nằm ở hàng còn lại của khối."
+    }
+  ],
+  "data": {
+    "givens": [
+      "..52..",
+      "62.1..",
+      ".3....",
+      "....64",
+      "...4..",
+      "1...2."
+    ]
+  }
+}

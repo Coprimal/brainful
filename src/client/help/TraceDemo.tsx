@@ -178,8 +178,8 @@ export function TraceDemo({
   );
 }
 
-/** The demo's hand: a glove pointing up, the fingertip at the top. */
-function Glove() {
+/** The demo's hand (also TapDemo's): a glove pointing up, the fingertip at the top. */
+export function Glove() {
   return (
     <span class="demo-glove">
       <svg viewBox="0 0 40 48" aria-hidden="true">

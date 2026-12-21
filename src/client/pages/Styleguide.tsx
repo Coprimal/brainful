@@ -138,6 +138,8 @@ const ICONS: IconName[] = [
   "user",
   "check",
   "globe",
+  "sudoku",
+  "erase",
 ];
 
 function Palette() {

@@ -188,3 +188,58 @@
 .demo.is-still .demo-check__badge {
   transition: none;
 }
+
+/* Tap demo (TapDemo.tsx): the frames write the press scale, so no transition */
+.demo-tap-glove {
+  display: block;
+  transform-origin: 45% 5%;
+  will-change: transform;
+}
+
+/* A ring spreads from each tap (the frames write transform and opacity) */
+.demo-ripple {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 2px solid var(--board-accent);
+  border-radius: var(--radius-full);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* What a tap puts down settles in; it leaves with the loop's fade */
+.demo [data-after],
+.demo [data-during] {
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.demo [data-after] {
+  transform: scale(0.92);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.demo [data-after].is-on,
+.demo [data-during].is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.demo .is-pressed {
+  transform: scale(0.94);
+}
+
+.demo [data-tap] {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}

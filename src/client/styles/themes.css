@@ -15,6 +15,14 @@
   --board-path: var(--sky);
   --board-path-2: var(--mint);
   --board-path-glow: var(--sky-200);
+  /* Digit boards (sudoku): given and player digits, clashes, selection */
+  --board-given: var(--navy-600);
+  --board-user: #2369b8;
+  --board-error: var(--coral-600);
+  --board-error-bg: var(--coral-50);
+  --board-highlight: var(--navy-50);
+  --board-same: var(--sky-100);
+  --board-select: var(--sky-200);
 }
 
 [data-board-theme="mint"] {
@@ -33,6 +41,13 @@
   --board-path: #32b78b;
   --board-path-2: #2f9fc0;
   --board-path-glow: #a7e3cd;
+  --board-given: #1c3d31;
+  --board-user: #1d7083;
+  --board-error: #c2414f;
+  --board-error-bg: #fdecee;
+  --board-highlight: #edf6f1;
+  --board-same: #d3f1e6;
+  --board-select: #b3e2d0;
 }
 
 [data-board-theme="peach"] {
@@ -51,6 +66,13 @@
   --board-path: #f08a5d;
   --board-path-2: #e46a8c;
   --board-path-glow: #f8c8ae;
+  --board-given: #4a2e20;
+  --board-user: #a8481f;
+  --board-error: #cf2c5a;
+  --board-error-bg: #fdeaef;
+  --board-highlight: #fbf1ea;
+  --board-same: #fde3d1;
+  --board-select: #f8cdb0;
 }
 
 [data-board-theme="lilac"] {
@@ -69,4 +91,11 @@
   --board-path: #8f78e0;
   --board-path-2: #d07ab9;
   --board-path-glow: #cfc3f2;
+  --board-given: #2c2350;
+  --board-user: #5f45bd;
+  --board-error: #c93a63;
+  --board-error-bg: #fcebf0;
+  --board-highlight: #f3f0fb;
+  --board-same: #e4dcf7;
+  --board-select: #cfc3f2;
 }

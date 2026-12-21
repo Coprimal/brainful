@@ -1,0 +1,40 @@
+import { z } from "zod";
+import type { Level } from "../level.ts";
+import type { VerifyResult } from "./common.ts";
+import type * as sim from "./sudoku6-sim.ts";
+import { check, levelProblem, SIZE } from "./sudoku6-sim.ts";
+
+export { unique } from "./sudoku6-solve.ts";
+
+// The schema side of the sudoku6 type. The rules live in sudoku6-sim.ts
+// without zod; `levelProblem` and `check` stay the authority.
+
+// One row: 6 chars, each a digit 1-6 or `.` (empty).
+const Row = z.string().regex(/^[1-6.]{6}$/);
+const Grid = z.array(Row).length(SIZE);
+
+export const schema = z.strictObject({ givens: Grid }).superRefine((d, ctx) => {
+  const problem = levelProblem(d);
+  if (problem) ctx.addIssue({ code: "custom", message: problem });
+});
+
+// Empty cells (`.`) parse, so an unfinished grid reaches check as "not-full".
+export const submissionSchema = z.strictObject({ grid: Grid });
+
+export const allowsTimeLimit = true;
+
+export type Sudoku6Data = z.infer<typeof schema>;
+export type Sudoku6Submission = z.infer<typeof submissionSchema>;
+
+// The parsed shape must stay exactly sudoku6-sim's plain type.
+type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+const sameShapes: [Same<Sudoku6Data, sim.Sudoku6Data>] = [true];
+void sameShapes;
+
+export function verify(level: Level, submission: unknown): VerifyResult {
+  const data = schema.safeParse(level.data);
+  if (!data.success) return { ok: false, reason: "invalid-level" };
+  const sub = submissionSchema.safeParse(submission);
+  if (!sub.success) return { ok: false, reason: "invalid-submission" };
+  return check(data.data, sub.data.grid);
+}

@@ -116,7 +116,7 @@ describe("levels:check", () => {
   it("passes the real levels", () => {
     const r = check(fixture());
     expect(r.status, r.stderr).toBe(0);
-    expect(r.stdout).toContain("levels:check: OK (3 levels");
+    expect(r.stdout).toMatch(/levels:check: OK \(\d+ levels/);
   });
 
   it("never prints a line starting with :: for a hostile key", () => {
@@ -213,10 +213,21 @@ describe("levels:check base", () => {
     const dir = fixture();
     commitBase(dir);
     trail(dir, "t-new1");
-    tracks(dir, [["trail", ["t-new1", "t-e01", "t-m01", "t-h01"]]]);
+    // Every real track stays; the new level goes first in the trail track.
+    const real: { tracks: { type: string; levels: string[] }[] } = JSON.parse(
+      readFileSync(join(dir, "levels", "manifest.json"), "utf8"),
+    );
+    tracks(
+      dir,
+      real.tracks.map(({ type, levels }) => [
+        type,
+        type === "trail" ? ["t-new1", ...levels] : levels,
+      ]),
+    );
+    const count = real.tracks.reduce((n, t) => n + t.levels.length, 1);
     const r = check(dir, { BASE_REF: "HEAD" });
     expect(r.status, r.stderr).toBe(0);
-    expect(r.stdout).toContain("4 levels");
+    expect(r.stdout).toContain(`OK (${count} levels`);
   });
 
   it("fails in CI without BASE_REF", () => {

@@ -1,0 +1,141 @@
+import { runFrames, type TraceClock } from "./trace.ts";
+
+// The pure part of a tap demo (no DOM): the hand glides from target to target
+// on a smooth ease, presses, and each tap lands at the bottom of its press;
+// then the solved board rests with the check, fades, and the loop restarts.
+// One clock drives it all (runFrames). TapDemo.tsx draws it.
+
+export type Pt = readonly [number, number];
+
+/** The hand fades in on its start point. */
+export const APPEAR_MS = 240;
+/** One glide from a point to the next target. */
+export const GLIDE_MS = 560;
+/** One tap: down and up again; it lands half way. */
+export const PRESS_MS = 240;
+/** A short rest on the target after a tap, before the next glide. */
+export const REST_MS = 160;
+/** The ring that spreads from a tap, from the moment it lands. */
+export const RIPPLE_MS = 420;
+/** Rest on the solved board with the check, before the fade out. */
+export const HOLD_MS = 1100;
+/** Board, hand and check fade out together, then the loop restarts. */
+export const FADE_MS = 240;
+
+const BLOCK_MS = GLIDE_MS + PRESS_MS + REST_MS;
+/** When a tap lands, from the start of its block. */
+const LAND_MS = GLIDE_MS + PRESS_MS / 2;
+
+export type TapPhase = "appear" | "glide" | "press" | "rest" | "hold" | "fade";
+
+export type TapFrame = {
+  /** The target the hand is on or gliding to; it comes from the one before (-1: start). */
+  to: number;
+  /** Glide progress toward `to`, eased, 0 to 1. */
+  k: number;
+  /** How many taps have landed. */
+  taps: number;
+  /** Press depth, 0 (up) to 1 (down). */
+  press: number;
+  /** The last tap's spreading ring, 0 to 1, or -1 when there is none. */
+  ripple: number;
+  /** Hand (and, in the fade, board state) opacity, 0 to 1. */
+  opacity: number;
+  phase: TapPhase;
+};
+
+/** Every tap landed, the hand resting on the last target: the reduced-motion still. */
+export function stillFrame(n: number): TapFrame {
+  return {
+    to: Math.max(0, n - 1),
+    k: 1,
+    taps: n,
+    press: 0,
+    ripple: -1,
+    opacity: 1,
+    phase: "hold",
+  };
+}
+
+/** Cubic ease-in-out: still at both ends, so a glide never jerks. */
+export function glideEase(t: number): number {
+  const u = Math.min(Math.max(t, 0), 1);
+  return u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2;
+}
+
+/** The loop's length for `n` taps. */
+export const loopMs = (n: number): number =>
+  APPEAR_MS + n * BLOCK_MS + HOLD_MS + FADE_MS;
+
+/** The frame at `ms` into the loop, for `n` taps. */
+export function tapFrameAt(ms: number, n: number): TapFrame {
+  const total = loopMs(n);
+  const m = ((ms % total) + total) % total;
+  const base = { press: 0, ripple: -1, opacity: 1 };
+  if (m < APPEAR_MS)
+    return {
+      ...base,
+      to: 0,
+      k: 0,
+      taps: 0,
+      opacity: m / APPEAR_MS,
+      phase: "appear",
+    };
+  const t = m - APPEAR_MS;
+  const i = Math.min(Math.floor(t / BLOCK_MS), n);
+  const u = t - i * BLOCK_MS;
+  let frame: TapFrame;
+  if (i >= n) {
+    const fade = u - HOLD_MS;
+    frame = {
+      ...stillFrame(n),
+      opacity: fade > 0 ? 1 - fade / FADE_MS : 1,
+      phase: fade > 0 ? "fade" : "hold",
+    };
+  } else if (u < GLIDE_MS) {
+    frame = {
+      ...base,
+      to: i,
+      k: glideEase(u / GLIDE_MS),
+      taps: i,
+      phase: "glide",
+    };
+  } else if (u < GLIDE_MS + PRESS_MS) {
+    const p = (u - GLIDE_MS) / PRESS_MS;
+    frame = {
+      ...base,
+      to: i,
+      k: 1,
+      taps: p >= 0.5 ? i + 1 : i,
+      press: Math.sin(Math.PI * p),
+      phase: "press",
+    };
+  } else {
+    frame = { ...base, to: i, k: 1, taps: i + 1, phase: "rest" };
+  }
+  if (frame.taps > 0) {
+    const since = t - ((frame.taps - 1) * BLOCK_MS + LAND_MS);
+    if (since >= 0 && since < RIPPLE_MS) frame.ripple = since / RIPPLE_MS;
+  }
+  return frame;
+}
+
+/** Where the hand is: from the target before `to` (or `start`) toward `to`. */
+export function handAt(
+  start: Pt,
+  targets: readonly Pt[],
+  f: Pick<TapFrame, "to" | "k">,
+): [number, number] {
+  const from = f.to > 0 ? (targets[f.to - 1] ?? start) : start;
+  const to = targets[f.to] ?? from;
+  return [from[0] + (to[0] - from[0]) * f.k, from[1] + (to[1] - from[1]) * f.k];
+}
+
+/** Loops a tap demo of `n` taps on one clock (see runFrames). Returns the stop. */
+export function runTap(
+  n: number,
+  clock: TraceClock,
+  onFrame: (frame: TapFrame) => void,
+): () => void {
+  return runFrames((ms) => tapFrameAt(ms, n), stillFrame(n), clock, onFrame);
+}

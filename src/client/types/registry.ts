@@ -3,6 +3,7 @@ import type { Level, LocaleText } from "../../core/level.ts";
 import type { VerifyResult } from "../../core/types/common.ts";
 import type { Locale } from "../i18n";
 import type { IconName } from "../ui/Icon";
+import { sudoku6 } from "./sudoku6/entry.ts";
 import { trail } from "./trail/entry.ts";
 
 // Client side of the puzzle types: one folder per type (`<type>/`), its view
@@ -57,7 +58,10 @@ export type ClientType = {
   art: ComponentType<ArtProps>;
 };
 
-export const clientTypes = { trail } satisfies Record<string, ClientType>;
+export const clientTypes = { trail, sudoku6 } satisfies Record<
+  string,
+  ClientType
+>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */
 export function clientType(type: string): ClientType | undefined {

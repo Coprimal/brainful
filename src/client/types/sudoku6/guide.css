@@ -1,0 +1,38 @@
+/* The sudoku6 guide's scene. Board colors only from --board-* variables. */
+
+.s6g {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.s6g-board {
+  width: 100%;
+}
+
+.s6g-given {
+  fill: var(--board-given);
+  font-weight: 700;
+}
+
+.s6g-user {
+  fill: var(--board-user);
+  font-weight: 500;
+}
+
+.s6g-sel {
+  fill: var(--board-select);
+}
+
+.s6g-pad {
+  grid-template-columns: repeat(6, 30px);
+  gap: 5px;
+  width: auto;
+}
+
+.s6g-pad .bf-pad__key {
+  font-size: var(--text-sm);
+  cursor: default;
+}

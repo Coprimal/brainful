@@ -1,6 +1,7 @@
 import type { z } from "zod";
 import type { Level } from "./level.ts";
 import type { VerifyResult } from "./types/common.ts";
+import * as sudoku6 from "./types/sudoku6.ts";
 import * as trail from "./types/trail.ts";
 
 export type LevelType = {
@@ -11,7 +12,7 @@ export type LevelType = {
 };
 
 /** A new mechanic is one line here (plus its view in src/client). */
-export const registry = { trail } satisfies Record<string, LevelType>;
+export const registry = { trail, sudoku6 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;
 
