@@ -1,0 +1,53 @@
+{
+  "id": "l-h01",
+  "type": "lights",
+  "difficulty": "hard",
+  "timeLimit": 240,
+  "title": {
+    "en": "Smiling lanterns",
+    "vi": "Đèn lồng mỉm cười"
+  },
+  "prompt": {
+    "en": "Tap the lanterns until the board matches the picture, within the taps you have.",
+    "vi": "Chạm vào các đèn cho đến khi bảng giống hình mẫu, trong số lượt chạm bạn có."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-21",
+  "hints": [
+    {
+      "en": "Work down: for each lantern in a row that differs from the picture, tap the lantern just below it. Then only the bottom row is left.",
+      "vi": "Đi từ trên xuống: với mỗi đèn trong một hàng khác hình mẫu, chạm vào đèn ngay bên dưới nó. Khi đó chỉ còn lại hàng cuối."
+    },
+    {
+      "en": "If the bottom row is still wrong, change which lanterns you tap in the top row, then work down again.",
+      "vi": "Nếu hàng cuối vẫn sai, hãy đổi các đèn bạn chạm ở hàng trên cùng, rồi đi từ trên xuống lại."
+    },
+    {
+      "en": "Each lantern needs one tap at most; tapping one again to take it back spends two taps, so plan before you tap.",
+      "vi": "Mỗi đèn chỉ cần chạm nhiều nhất một lần; chạm lại một đèn để gỡ sẽ tốn hai lượt, nên hãy tính trước khi chạm."
+    }
+  ],
+  "data": {
+    "w": 6,
+    "h": 6,
+    "start": [
+      "**.***",
+      "***.**",
+      "*****.",
+      "..***.",
+      "**...*",
+      ".*.***"
+    ],
+    "target": [
+      "......",
+      ".*..*.",
+      "......",
+      "*....*",
+      ".****.",
+      "......"
+    ],
+    "maxTaps": 13
+  }
+}

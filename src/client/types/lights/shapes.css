@@ -1,0 +1,71 @@
+/* The lantern and the goal picture (Shapes.tsx), for the view and the guide.
+   Colors only from --board-* variables. */
+
+/* A dark lantern: soft paper, clearly duller than a lit one in every theme */
+.lights__body {
+  fill: color-mix(in oklab, var(--board-ink) 9%, var(--board-cell));
+  stroke: color-mix(in oklab, var(--board-ink) 30%, var(--board-cell));
+  stroke-width: 0.025;
+}
+
+.lights__ribs {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 22%, var(--board-cell));
+  stroke-width: 0.02;
+  stroke-linecap: round;
+}
+
+.lights__caps {
+  fill: color-mix(in oklab, var(--board-ink) 55%, var(--board-cell));
+}
+
+/* The lit layer: a warm body in a soft glow. It fades and settles in (never
+   from nothing: scale 0.9), on transitions so a quick re-tap just turns it
+   around. */
+.lights__lit {
+  opacity: 0;
+  transform: scale(0.9);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.lights__lit.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.lights__glow {
+  fill: var(--board-lit-glow);
+}
+
+.lights__body.is-lit {
+  fill: var(--board-lit);
+  stroke: color-mix(in oklab, var(--board-ink) 18%, var(--board-lit));
+}
+
+.lights__ribs.is-lit {
+  stroke: color-mix(in oklab, var(--board-ink) 22%, var(--board-lit));
+}
+
+/* The goal picture: a dot per lantern, warm when lit */
+.lights-goal {
+  display: block;
+  flex: none;
+}
+
+.lights-goal__bg {
+  fill: var(--board-cell);
+  stroke: var(--board-line-strong);
+  stroke-width: 0.08;
+}
+
+.lights-goal__dot {
+  fill: color-mix(in oklab, var(--board-ink) 18%, var(--board-cell));
+}
+
+.lights-goal__dot.is-lit {
+  fill: var(--board-lit);
+}

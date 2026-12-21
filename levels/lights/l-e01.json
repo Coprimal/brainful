@@ -1,0 +1,41 @@
+{
+  "id": "l-e01",
+  "type": "lights",
+  "difficulty": "easy",
+  "title": {
+    "en": "Lights out for the night",
+    "vi": "Tắt đèn đi ngủ"
+  },
+  "prompt": {
+    "en": "Switch every lantern off, like the picture.",
+    "vi": "Hãy tắt hết đèn, giống như hình mẫu."
+  },
+  "credit": {
+    "name": "Riddle Garden"
+  },
+  "added": "2026-12-21",
+  "hints": [
+    {
+      "en": "A tap switches the lantern you tap and its neighbours above, below, left and right.",
+      "vi": "Mỗi lần chạm sẽ đổi chiếc đèn bạn chạm và các đèn ở trên, dưới, trái, phải của nó."
+    },
+    {
+      "en": "Look at the shape the lit lanterns make. One tap can make the same shape.",
+      "vi": "Hãy nhìn hình mà các đèn đang sáng tạo thành. Chỉ một lần chạm cũng tạo ra đúng hình đó."
+    }
+  ],
+  "data": {
+    "w": 3,
+    "h": 3,
+    "start": [
+      ".*.",
+      "***",
+      ".*."
+    ],
+    "target": [
+      "...",
+      "...",
+      "..."
+    ]
+  }
+}

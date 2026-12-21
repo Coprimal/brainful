@@ -1,0 +1,105 @@
+/* The lanterns guide's scene: the rules list. Board colors only from
+   --board-* variables; a row's "complete" flash uses --success, like the
+   guide's check. */
+
+.lgtg {
+  --lgtg-cell: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+/* One rule: the board (and its goal) in a fixed-width slot, so the texts
+   line up, then its words. The lit layer sits under both. */
+.lgtg-rule {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--lgtg-cell) * 5.3) 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-2);
+}
+
+.lgtg-rule__lit,
+.lgtg-rule__on,
+.lgtg-rule__done {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+.lgtg-rule__on {
+  background: color-mix(in oklab, var(--board-accent) 12%, transparent);
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.lgtg-rule__done {
+  background: color-mix(in oklab, var(--success) 16%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.lgtg-rule__lit.is-done .lgtg-rule__on {
+  opacity: 0;
+}
+
+.lgtg-rule__lit.is-done .lgtg-rule__done {
+  opacity: 1;
+}
+
+.lgtg-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lgtg-board {
+  flex: none;
+  width: calc(var(--lgtg-cell) * (var(--w) + 0.1));
+}
+
+.lgtg-rule__text {
+  position: relative;
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  text-align: left;
+}
+
+/* A tap target: clear, with the game's soft hover tint while pressed */
+.lgtg-tap {
+  fill: transparent;
+}
+
+.lgtg-tap.is-pressed {
+  fill: var(--bf-hover);
+}
+
+/* Visually hidden, read by assistive tech */
+.lgtg-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Narrow phones: smaller boards leave the words room */
+@media (max-width: 360px) {
+  .lgtg {
+    --lgtg-cell: 17px;
+  }
+
+  .lgtg-rule {
+    gap: var(--space-2);
+  }
+}

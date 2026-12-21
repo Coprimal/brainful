@@ -1,0 +1,43 @@
+{
+  "id": "l-m01",
+  "type": "lights",
+  "difficulty": "medium",
+  "title": {
+    "en": "A heart of lanterns",
+    "vi": "Trái tim đèn lồng"
+  },
+  "prompt": {
+    "en": "Tap the lanterns until the board matches the picture.",
+    "vi": "Chạm vào các đèn cho đến khi bảng giống hình mẫu."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-21",
+  "hints": [
+    {
+      "en": "The order of taps never matters, and a lantern tapped twice is as if untapped: each lantern needs one tap at most.",
+      "vi": "Thứ tự chạm không quan trọng, và chạm một đèn hai lần cũng như chưa chạm: mỗi đèn chỉ cần chạm nhiều nhất một lần."
+    },
+    {
+      "en": "A corner lantern is switched by only three taps: its own and its two neighbours'. Start from the corners.",
+      "vi": "Một đèn ở góc chỉ bị đổi bởi ba lần chạm: chạm vào chính nó và vào hai đèn bên cạnh. Hãy bắt đầu từ các góc."
+    }
+  ],
+  "data": {
+    "w": 5,
+    "h": 4,
+    "start": [
+      "*.***",
+      ".....",
+      "..*..",
+      "**.*."
+    ],
+    "target": [
+      ".*.*.",
+      "*****",
+      ".***.",
+      "..*.."
+    ]
+  }
+}

@@ -38,6 +38,9 @@
   --board-region-8: #b0eaf4;
   --board-region-9: #ddd8ff;
   --board-gem: #1f7bff;
+  /* Lantern boards (lights): a lit lantern and its soft glow */
+  --board-lit: #f6a823;
+  --board-lit-glow: #fde3a6;
 }
 
 [data-board-theme="mint"] {
@@ -75,6 +78,8 @@
   --board-region-8: #b4ebf2;
   --board-region-9: #dcdbfc;
   --board-gem: #1f7bff;
+  --board-lit: #f2a22a;
+  --board-lit-glow: #fbe2ad;
 }
 
 [data-board-theme="peach"] {
@@ -112,6 +117,8 @@
   --board-region-8: #b9e9f0;
   --board-region-9: #e1d9f9;
   --board-gem: #1f7bff;
+  --board-lit: #f5a41f;
+  --board-lit-glow: #fcdca0;
 }
 
 [data-board-theme="lilac"] {
@@ -149,4 +156,6 @@
   --board-region-8: #b6e8f4;
   --board-region-9: #ded8fe;
   --board-gem: #1f7bff;
+  --board-lit: #f3a42c;
+  --board-lit-glow: #fbe1b4;
 }

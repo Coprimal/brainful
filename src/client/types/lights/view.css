@@ -1,0 +1,169 @@
+/* The lanterns board: the goal picture and the counter above the board on a
+   phone, beside it on a wider screen. Colors only from --board-* variables
+   (the words use the page's ink). */
+
+.lights {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  outline: none;
+}
+
+/* The board's own width (set inline from boardSize), so it keeps its size
+   in a row; never wider than the screen */
+.lights__board {
+  width: var(--lights-board-w);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.lights .bf-grid {
+  -webkit-touch-callout: none;
+}
+
+.lights[data-state="review"] .bf-cell {
+  cursor: default;
+}
+
+/* Goal and counter: one row lined up with the board's edges */
+.lights__side {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: var(--lights-board-w);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.lights__goal {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.lights__goal-label {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+}
+
+.lights__status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.lights__count {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Under the count when the level caps the taps */
+.lights__left {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+}
+
+/* Room for two short lines, kept even when empty: nothing moves when the
+   cap message comes */
+.lights__line {
+  min-height: calc(2 * var(--leading-tight) * var(--text-xs));
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+}
+
+.lights__cap {
+  display: block;
+  animation: fade-in var(--dur-base) var(--ease-out);
+}
+
+/* Wide: the board stays centred under the title and the buttons; the goal
+   and counter sit in the free column to its right */
+@media (min-width: 560px) {
+  .lights {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .lights__board {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .lights__side {
+    grid-column: 3;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    width: auto;
+    max-width: 9.5rem;
+  }
+
+  .lights__goal {
+    align-items: flex-start;
+  }
+}
+
+/* A lantern under a press dips a little; it flips on release */
+.lights__lantern {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.lights__lantern.is-pressed {
+  transform: scale(0.97);
+}
+
+/* Solved: a diagonal wave of small lifts, one lantern after another */
+.lights__lantern.is-solved {
+  animation: lights-pop var(--dur-slow) var(--ease-out)
+    calc(var(--i, 0) * var(--stagger));
+}
+
+@keyframes lights-pop {
+  45% {
+    transform: scale(1.1);
+  }
+}
+
+/* Hint: a soft ring on one lantern of the shortest way to the goal. It
+   pulses in once and stays until the next tap (the hint taps nothing), so
+   reduced motion (a still last frame) still shows it. */
+.lights__hint {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lights-hint var(--dur-slow) var(--ease-out) both;
+}
+
+@keyframes lights-hint {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
