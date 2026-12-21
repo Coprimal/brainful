@@ -59,6 +59,47 @@
   }
 }
 
+/* An empty board leaves no gap */
+.home__aside:empty {
+  display: none;
+}
+
+/* Room beside the page's column: the week's top moves there and stays in view.
+   The column itself keeps its place, under the top bar's. */
+@media (min-width: 1200px) {
+  .home {
+    position: relative;
+  }
+
+  .home__aside {
+    position: absolute;
+    inset-block: 0;
+    left: calc(100% + var(--space-5));
+    /* From the 688px column to the window's edge, less the gaps */
+    width: min(280px, 50vw - 344px - 56px);
+  }
+
+  .home__top {
+    position: sticky;
+    top: calc(48px + env(safe-area-inset-top) + var(--space-5));
+  }
+
+  /* Too narrow for the words: the arrow says it */
+  .home__top .more span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .home__top .more {
+    position: relative;
+    padding: var(--space-1);
+  }
+}
+
 /* Puzzle types: 2 columns on a phone, 4 wider */
 .tcards {
   display: grid;

@@ -71,7 +71,9 @@ export function Home() {
       <Favorites levels={levels} />
       <Progress levels={levels} />
       {levels && <Badges few={4} />}
-      <TopFive />
+      <aside class="home__aside">
+        <TopFive />
+      </aside>
       <SiteStats levels={levels} />
     </section>
   );

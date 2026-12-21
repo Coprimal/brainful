@@ -226,17 +226,20 @@ export function Favorites({ levels }: { levels: Levels }) {
   );
 }
 
-/** The week's top 5; nothing while the board is empty or out of reach. */
+/**
+ * The week's top 5, beside the page where there is room; nothing while the
+ * board is empty or out of reach.
+ */
 export function TopFive() {
   const t = useT();
   const { rows } = useBoard("stars-week");
   if (!rows || rows.length === 0) return null;
   return (
-    <section class="home__part">
+    <section class="home__part home__top">
       <h2 class="section-title">
         {t("home.board")}
         <a class="more" href="/leaderboards">
-          {t("home.boards")}
+          <span>{t("home.boards")}</span>
           <Icon name="next" size={14} />
         </a>
       </h2>
