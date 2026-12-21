@@ -1,15 +1,20 @@
-/* The sudoku6 guide's scene. Board colors only from --board-* variables. */
+/* The sudoku6 guide's scene. Board colors only from --board-* variables; the
+   "complete" flash of a band uses --success, like the guide's check. */
 
 .s6g {
+  --s6g-cell: 25px;
+
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   width: 100%;
 }
 
+/* A compact copy of the game board: 6 small cells (plus the border's room) */
 .s6g-board {
-  width: 100%;
+  width: calc(var(--s6g-cell) * 6.1);
+  margin-bottom: var(--space-1);
 }
 
 .s6g-given {
@@ -24,6 +29,50 @@
 
 .s6g-sel {
   fill: var(--board-select);
+}
+
+/* A band: the unit's cells, tinted under the digits; on "done" the tint
+   hands over to a soft green, then the whole band fades out (help.css). */
+.s6g-band__on {
+  fill: var(--board-accent);
+  fill-opacity: 0.16;
+}
+
+.s6g-band__done {
+  fill: var(--success);
+  fill-opacity: 0.26;
+  opacity: 0;
+}
+
+.s6g-band__on,
+.s6g-band__done {
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.s6g-band.is-done .s6g-band__on {
+  opacity: 0;
+}
+
+.s6g-band.is-done .s6g-band__done {
+  opacity: 1;
+}
+
+/* The band's tag: one fixed slot over the board, the tags stacked in it */
+.s6g-tags {
+  display: grid;
+  place-items: center;
+  height: 1.25rem;
+}
+
+.s6g-tag {
+  grid-area: 1 / 1;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: color-mix(in oklab, var(--board-accent) 14%, transparent);
+  color: color-mix(in oklab, var(--board-accent) 60%, var(--board-ink));
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  line-height: 1.25rem;
 }
 
 .s6g-pad {

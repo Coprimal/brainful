@@ -232,6 +232,17 @@
   transform: none;
 }
 
+/* A band lights a part of the scene, then goes (the frames toggle .is-on);
+   the scene styles its .is-done look with opacity layers */
+.demo [data-band] {
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.demo [data-band].is-on {
+  opacity: 1;
+}
+
 .demo .is-pressed {
   transform: scale(0.94);
 }

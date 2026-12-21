@@ -1,23 +1,49 @@
 import type { DemoText } from "../../help/script.ts";
+import type { Band } from "../../help/tap.ts";
+import type { Locale } from "../../i18n";
 
-// The pure part of the sudoku6 guide: one made-up 2x3 box of the game with
-// two empty cells, the two digits the hand puts in, and the instruction. No
+// The pure part of the sudoku6 guide: a made-up board (not a level), solved
+// but for three cells, each the only empty cell of its row, its column or its
+// box. The hand fills them one unit at a time while that unit lights up. No
 // DOM, no i18n runtime.
 
-/** The box, row by row; "." is empty. */
-export const BOX = ["1.3", "45."];
+export type Unit = "row" | "col" | "box";
 
-/** The digits put down, in order: each one taps its cell, then its pad key. */
-export const FILLS = [
-  { x: 1, y: 0, d: "2" },
-  { x: 2, y: 1, d: "6" },
+/** The board, row by row; "." is empty. */
+export const BOARD = [
+  "6.4523",
+  "352146",
+  "235614",
+  "4613.2",
+  "146235",
+  "52.461",
 ] as const;
 
-/** Tap targets in order: cell, key, cell, key. */
+/** The digits put down, in order, and the unit each one completes: each one
+ * taps its cell, then its pad key, while its unit is lit. */
+export const FILLS = [
+  { x: 1, y: 0, d: "1", unit: "row" },
+  { x: 4, y: 3, d: "5", unit: "col" },
+  { x: 2, y: 5, d: "3", unit: "box" },
+] as const satisfies readonly { x: number; y: number; d: string; unit: Unit }[];
+
+/** Tap targets in order: cell, key, cell, key ... */
 export const TAPS = FILLS.flatMap((f) => [`c${f.x}${f.y}`, `k${f.d}`]);
+
+/** One band per fill: lit from the glide to its cell until its digit lands. */
+export const BANDS: readonly Band[] = FILLS.map((_, k) => ({
+  from: 2 * k,
+  to: 2 * k + 1,
+}));
+
+/** The small tag shown with each band. */
+export const UNIT_LABEL: Record<Locale, Record<Unit, string>> = {
+  en: { row: "Row", col: "Column", box: "Box" },
+  vi: { row: "Hàng", col: "Cột", box: "Khối" },
+};
 
 /** The instruction: one short sentence under the demo. */
 export const TEXT: DemoText = {
-  en: "Fill each row, column and box with 1 to 6.",
-  vi: "Điền 1 đến 6 vào mỗi hàng, cột và khối.",
+  en: "Every row, column and 2×3 box holds 1 to 6 once.",
+  vi: "Mỗi hàng, cột và khối 2×3 có đủ 1 đến 6.",
 };

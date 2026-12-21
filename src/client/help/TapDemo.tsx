@@ -5,7 +5,7 @@ import { Icon } from "../ui/Icon";
 import { type DemoText, prefersStill } from "./script";
 import { StepsContext } from "./steps";
 import { Glove } from "./TraceDemo";
-import { handAt, type Pt, runTap, type TapFrame } from "./tap";
+import { type Band, handAt, type Pt, runTap, type TapFrame } from "./tap";
 import "./help.css";
 
 // A tap demo for pick-and-place boards: the hand glides from target to target,
@@ -15,20 +15,29 @@ import "./help.css";
 //   data-tap="id"    a target (its centre), tapped in the order of `taps`;
 //   data-after="i"   on (.is-on) once tap i has landed, until the fade;
 //   data-during="i"  on from tap i until the next tap lands (a selection);
+//   data-band="i"    band i of `bands`: .is-on while lit (fades in and out),
+//                    .is-done from its "done" flash until the loop restarts;
 //   data-check-at    the check pops in over this element (else the stage).
 // Solved: the green check pops in, the loop fades and restarts. Reduced
-// motion: every tap landed, the hand on the last target, the check, no frames.
+// motion: every tap landed, the hand on the last target, the check, no bands,
+// no frames.
+
+const NO_BANDS: readonly Band[] = [];
 
 export function TapDemo({
   locale,
   text,
   taps,
+  bands = NO_BANDS,
   children,
 }: {
   locale: Locale;
   text: DemoText;
   /** The `data-tap` ids of the targets, in tap order. */
   taps: readonly string[];
+  /** Runs of taps that light a part of the scene (`data-band`), then flash
+   * done; each gets a pause after its last tap. A stable reference. */
+  bands?: readonly Band[];
   /** The scene: a board and its pad, with the data attributes above. */
   children: ComponentChildren;
 }) {
@@ -53,6 +62,7 @@ export function TapDemo({
       );
     const after = all("data-after");
     const during = all("data-during");
+    const lit = all("data-band");
     const targets = taps.map((id) =>
       st.querySelector<Element>(`[data-tap="${id}"]`),
     );
@@ -128,6 +138,11 @@ export function TapDemo({
           el.classList.toggle("is-on", f.taps > i && !fading);
         for (const [el, i] of during)
           el.classList.toggle("is-on", f.taps === i + 1 && !fading);
+        for (const [el, i] of lit) {
+          const b = f.bands[i];
+          el.classList.toggle("is-on", b === "on" || b === "done");
+          el.classList.toggle("is-done", b === "done" || b === "after");
+        }
         targets.forEach((el, i) => {
           el?.classList.toggle(
             "is-pressed",
@@ -138,12 +153,13 @@ export function TapDemo({
         ok.style.opacity = done ? String(f.opacity) : "0";
         ok.classList.toggle("is-on", done);
       },
+      bands,
     );
     return () => {
       stop();
       ro?.disconnect();
     };
-  }, [replay, taps, calm]);
+  }, [replay, taps, bands, calm]);
 
   return (
     <div class={`demo${calm ? " is-still" : ""}`}>

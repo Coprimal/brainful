@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   APPEAR_MS,
+  BAND_REST_MS,
   FADE_MS,
+  FLASH_MS,
   GLIDE_MS,
   glideEase,
   HOLD_MS,
@@ -11,6 +13,7 @@ import {
   type Pt,
   REST_MS,
   runTap,
+  SETTLE_MS,
   stillFrame,
   tapFrameAt,
 } from "../../src/client/help/tap.ts";
@@ -87,6 +90,82 @@ describe("tapFrameAt", () => {
       prev = taps;
     }
     expect(prev).toBe(n);
+  });
+});
+
+describe("tapFrameAt with bands", () => {
+  const n = 4;
+  const bands = [
+    { from: 0, to: 1 },
+    { from: 2, to: 3 },
+  ];
+  const BAND_BLOCK = BLOCK + BAND_REST_MS;
+  // Tap i lands after i blocks, a pause for each band ended before it (taps
+  // 1 and 3), its glide and half its press.
+  const land = (i: number) =>
+    APPEAR_MS +
+    i * BLOCK +
+    Math.floor(i / 2) * BAND_REST_MS +
+    GLIDE_MS +
+    PRESS_MS / 2;
+
+  it("leaves a loop without bands as it was", () => {
+    expect(loopMs(n, [])).toBe(loopMs(n));
+    expect(tapFrameAt(1234, n, []).bands).toEqual([]);
+    expect(stillFrame(n).bands).toEqual([]);
+  });
+
+  it("pauses after each band's last tap", () => {
+    expect(loopMs(n, bands)).toBe(loopMs(n) + 2 * BAND_REST_MS);
+    // The second tap's block is longer, so the third glide starts later.
+    const third = APPEAR_MS + 2 * BLOCK + BAND_REST_MS;
+    expect(tapFrameAt(third - 1, n, bands)).toMatchObject({
+      phase: "rest",
+      taps: 2,
+    });
+    expect(tapFrameAt(third + 1, n, bands)).toMatchObject({
+      phase: "glide",
+      to: 2,
+      taps: 2,
+    });
+  });
+
+  it("lights a band from its glide until its last tap lands, then done, then gone", () => {
+    expect(tapFrameAt(APPEAR_MS - 1, n, bands).bands).toEqual([
+      "before",
+      "before",
+    ]);
+    expect(tapFrameAt(APPEAR_MS + 1, n, bands).bands).toEqual(["on", "before"]);
+    const done = land(1) + SETTLE_MS;
+    expect(tapFrameAt(done - 1, n, bands).bands[0]).toBe("on");
+    expect(tapFrameAt(done + 1, n, bands).bands[0]).toBe("done");
+    expect(tapFrameAt(done + FLASH_MS + 1, n, bands).bands).toEqual([
+      "after",
+      "before",
+    ]);
+    // Gone before the next band lights up.
+    const next = APPEAR_MS + BAND_BLOCK + BLOCK;
+    expect(done + FLASH_MS).toBeLessThan(next);
+    expect(tapFrameAt(next + 1, n, bands).bands).toEqual(["after", "on"]);
+  });
+
+  it("holds the solved board with every band gone, and restarts them", () => {
+    const end = APPEAR_MS + 2 * BAND_BLOCK + 2 * BLOCK;
+    expect(tapFrameAt(end + HOLD_MS / 2, n, bands)).toMatchObject({
+      phase: "hold",
+      bands: ["after", "after"],
+    });
+    expect(tapFrameAt(loopMs(n, bands), n, bands)).toEqual(
+      tapFrameAt(0, n, bands),
+    );
+    expect(stillFrame(n, bands).bands).toEqual(["after", "after"]);
+  });
+
+  it("spreads each ring from its own landing, past a band's pause", () => {
+    const after = tapFrameAt(land(2) + 1, n, bands);
+    expect(after.taps).toBe(3);
+    expect(after.ripple).toBeGreaterThan(0);
+    expect(after.ripple).toBeLessThan(0.1);
   });
 });
 
