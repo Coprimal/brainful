@@ -14,7 +14,7 @@
 
 /* Sections and padding come from the shared .dialog (pages.css) */
 .dialog.help-dialog {
-  max-width: 360px;
+  max-width: 520px;
   max-height: 90dvh;
 }
 

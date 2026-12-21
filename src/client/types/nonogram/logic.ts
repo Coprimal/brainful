@@ -251,7 +251,7 @@ export function applyHint(marks: Marks, hint: Hint): Mark[] {
 /** The clue numbers' largest size, as a share of a cell. */
 export const FONT_MAX = 0.6;
 /** The clue numbers' largest size in px (on a board's biggest cells). */
-const FONT_PX = 18;
+const FONT_PX = 15;
 /** A digit's advance, as a share of the font size (tabular figures). */
 const DIGIT = 0.66;
 /** The room between two numbers of a row, as a share of the font size. */

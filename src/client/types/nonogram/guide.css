@@ -9,7 +9,7 @@
   flex-direction: column;
   gap: var(--space-1);
   width: 100%;
-  max-width: 340px;
+  max-width: none;
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -130,14 +130,20 @@
   white-space: nowrap;
 }
 
-/* Narrow phones: smaller boards leave the words room */
+/* Narrow phones: smaller boards, and the words go under the board so a
+   rule is not a tall column of words beside it */
 @media (max-width: 360px) {
   .pxg {
     --pxg-cell: 17px;
   }
 
   .pxg-rule {
+    grid-template-columns: 1fr;
     gap: var(--space-2);
+  }
+
+  .pxg-slot {
+    width: calc(var(--pxg-cell) * var(--pxg-slot));
   }
 }
 

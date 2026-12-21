@@ -219,7 +219,7 @@ describe("nonogram logic: the layout", () => {
       const d = dataOf(l);
       const { maxWidth, font } = layoutOf(d);
       expect(maxWidth).toBeLessThanOrEqual(BOARD_MAX);
-      expect(font).toBeGreaterThan(0.3);
+      expect(font).toBeGreaterThan(0.25);
     }
   });
 });
