@@ -4,6 +4,7 @@ import { TapDemo } from "../../help/TapDemo";
 import type { GuideProps } from "../registry";
 import {
   BANDS,
+  CROSS_NOTE,
   crossesOf,
   dataOf,
   FIRST_TAP,
@@ -175,6 +176,7 @@ export default function NonogramGuide({ locale }: GuideProps) {
           ))}
         </ul>
       </TapDemo>
+      <p class="pxg-note">{CROSS_NOTE[locale]}</p>
     </>
   );
 }

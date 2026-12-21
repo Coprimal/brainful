@@ -140,3 +140,10 @@
     gap: var(--space-2);
   }
 }
+
+/* What the cross is for, under the instruction: a quieter second line */
+.pxg-note {
+  margin-top: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}

@@ -3,6 +3,7 @@ import { checkText } from "../../src/client/help/script.ts";
 import {
   BANDS,
   boardsOf,
+  CROSS_NOTE,
   crossesOf,
   dataOf,
   givenOf,
@@ -97,5 +98,9 @@ describe("nonogram guide data", () => {
     expect(checkText(TEXT)).toEqual([]);
     for (const l of ["en", "vi"] as const)
       for (const s of STRIPS) expect(RULE_TEXT[l][s.rule]).not.toBe("");
+  });
+
+  it("explains the cross in both languages", () => {
+    for (const l of ["en", "vi"] as const) expect(CROSS_NOTE[l]).toContain("✕");
   });
 });

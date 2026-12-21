@@ -203,3 +203,9 @@ export const TEXT: DemoText = {
   en: "Tap to fill, tap again to mark ✕, again to clear.",
   vi: "Chạm để tô, chạm lại để gạch ✕, lần nữa để xoá.",
 };
+
+/** Under the instruction: what the cross is for (it is only a note). */
+export const CROSS_NOTE: Record<Locale, string> = {
+  en: "✕ marks a cell you know is empty. It counts as empty; it is just a note to help you think.",
+  vi: "Dấu ✕ đánh dấu ô bạn chắc chắn để trống. Nó được tính như ô trống, chỉ là ghi chú nháp giúp bạn suy luận.",
+};
