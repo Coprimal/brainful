@@ -28,7 +28,7 @@ import {
 } from "./Shapes.tsx";
 import "./guide.css";
 
-// The "nonogram" guide: the three rules as a short list, each next to a tiny
+// The "nonogram" guide: the two rules as a short list, each next to a tiny
 // board drawn with the game's own Grid, tiles and numbers. One row at a time
 // lights up and the hand taps as the game plays: a wrong try turns its line's
 // numbers red (as the game does) until the hand taps it again into a cross,
@@ -36,12 +36,10 @@ import "./guide.css";
 // tap on (`data-after`), or for one tap only when it is tapped again
 // (`data-during`); a cross shows from its tap on.
 
-/** A strip's row-number gutter, in cell units (none when they are hidden). */
-const leftOf = (s: Strip) =>
-  s.showRows ? guttersAt(dataOf(s), FONT_MAX).left : 0;
-
 /** Each board's slot, in cell units: the widest board with its row numbers. */
-const SLOT = Math.max(...STRIPS.map((s) => leftOf(s) + s.w + 0.1));
+const SLOT = Math.max(
+  ...STRIPS.map((s) => guttersAt(dataOf(s), FONT_MAX).left + s.w + 0.1),
+);
 
 /** A tap target over the cell: a soft tint while it is pressed. */
 function Target({ id }: { id: string }) {
@@ -60,8 +58,7 @@ function Target({ id }: { id: string }) {
 function Board({ strip, k }: { strip: Strip; k: number }) {
   const first = FIRST_TAP[k] ?? 0;
   const d = dataOf(strip);
-  const { top } = guttersAt(d, FONT_MAX);
-  const left = leftOf(strip);
+  const { left, top } = guttersAt(d, FONT_MAX);
   const given = givenOf(strip);
   const tiles = tilesOf(strip);
   const crosses = crossesOf(strip);
@@ -122,12 +119,12 @@ function Board({ strip, k }: { strip: Strip; k: number }) {
       class="pxg-board"
       style={{
         width: `calc(var(--pxg-cell) * ${left + across})`,
-        gridTemplateColumns: left > 0 ? `${left}fr ${across}fr` : "1fr",
+        gridTemplateColumns: `${left}fr ${across}fr`,
       }}
     >
       {strip.showCols && (
         <>
-          {left > 0 && <span />}
+          <span />
           <ColGutter w={strip.w} top={top}>
             {strip.cols.map((c, x) =>
               clue(strip.h + x, (extra) => (
@@ -137,15 +134,13 @@ function Board({ strip, k }: { strip: Strip; k: number }) {
           </ColGutter>
         </>
       )}
-      {left > 0 && (
-        <RowGutter h={strip.h} left={left}>
-          {strip.rows.map((c, y) =>
-            clue(y, (extra) => (
-              <RowClue clue={c} k={y} font={font} left={left} {...extra} />
-            )),
-          )}
-        </RowGutter>
-      )}
+      <RowGutter h={strip.h} left={left}>
+        {strip.rows.map((c, y) =>
+          clue(y, (extra) => (
+            <RowClue clue={c} k={y} font={font} left={left} {...extra} />
+          )),
+        )}
+      </RowGutter>
       <Grid w={strip.w} h={strip.h} renderCell={renderCell} />
     </div>
   );

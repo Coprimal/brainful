@@ -94,7 +94,7 @@ describe("nonogram guide data", () => {
   });
 
   it("covers each rule once, says how to play, and words every rule", () => {
-    expect(new Set(STRIPS.map((s) => s.rule)).size).toBe(3);
+    expect(new Set(STRIPS.map((s) => s.rule)).size).toBe(2);
     expect(checkText(TEXT)).toEqual([]);
     for (const l of ["en", "vi"] as const)
       for (const s of STRIPS) expect(RULE_TEXT[l][s.rule]).not.toBe("");
