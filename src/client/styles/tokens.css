@@ -40,12 +40,20 @@
   --navy-600: #263d58;
 
   /* Neutrals */
-  --page: #f6f4f0;
+  --page: #ffffff;
   --surface: #ffffff;
-  --line: #e4e0d8;
-  --line-strong: #cfc9bd;
-  --muted: #6b6a66;
-  --ink: #1d1d1b;
+  --subtle: #f5f5f5;
+  --line: #e5e5e5;
+  --line-strong: #d4d4d4;
+  --muted: #737373;
+  --ink: #0a0a0a;
+  --ring: #737373;
+  /* Behind every modal */
+  --scrim: rgb(0 0 0 / 0.4);
+  /* Status: a countdown's last seconds */
+  --warning: var(--coral-600);
+  /* Status: done, solved (the guide's success check) */
+  --success: var(--mint-600);
 
   /* One accent per puzzle type */
   --accent-trail: var(--sky);
@@ -68,14 +76,14 @@
   --space-8: 64px;
 
   /* Radius */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
   --radius-full: 999px;
 
   /* Very soft shadows */
-  --shadow-sm: 0 1px 2px rgb(29 29 27 / 0.05);
-  --shadow-md: 0 4px 12px rgb(29 29 27 / 0.06);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.08);
 
   /* Type */
   --font-sans:
@@ -83,10 +91,10 @@
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.375rem;
-  --text-2xl: 1.75rem;
-  --text-3xl: 2.25rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
   --leading-tight: 1.2;
   --leading-snug: 1.35;
   --leading-normal: 1.5;
@@ -95,9 +103,15 @@
   --weight-semibold: 600;
   --weight-bold: 700;
 
-  /* Focus */
-  --focus-ring: 0 0 0 3px var(--sky-200), 0 0 0 5px var(--sky-600);
-  --focus-color: var(--sky-600);
+  /* Focus: one ring everywhere (2px outline, 2px off the element) */
+  --focus-color: var(--ring);
+  --ring-width: 2px;
+  --ring-offset: 2px;
+
+  /* Page content column; header and level bars use it too */
+  --content-max: 720px;
+  --control-h: 36px;
+  --control-h-sm: 32px;
 }
 
 *,
@@ -118,11 +132,27 @@ body {
   background: var(--page);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
   font-weight: var(--weight-regular);
   line-height: var(--leading-normal);
   -webkit-tap-highlight-color: transparent;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--sky-100);
+  color: var(--ink);
+}
+
+/* Links never underline (also styled as buttons); focus shows a ring */
+a,
+a:hover,
+a:focus,
+a:focus-visible,
+a:active {
+  text-decoration: none;
 }
 
 h1,
@@ -147,6 +177,6 @@ svg {
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus-color);
-  outline-offset: 2px;
+  outline: var(--ring-width) solid var(--focus-color);
+  outline-offset: var(--ring-offset);
 }

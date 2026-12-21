@@ -5,6 +5,7 @@ import { useModal } from "../modal";
 import type { ClientType, GuideProps } from "../types/registry";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
+import { prefersStill } from "./script";
 import { markSeen } from "./seen";
 import { StepsContext } from "./steps";
 import "./help.css";
@@ -40,6 +41,8 @@ export function HelpDialog({
   const [failed, setFailed] = useState(false);
   const [step, setStep] = useState(0);
   const [count, setCount] = useState(1);
+  const [replay, setReplay] = useState(0);
+  const [calm] = useState(prefersStill);
   useModal(ref, onClose);
 
   useEffect(() => {
@@ -54,30 +57,32 @@ export function HelpDialog({
     };
   }, [type, guide]);
 
-  const steps = useMemo(() => ({ step, setCount }), [step]);
+  const steps = useMemo(() => ({ step, replay, setCount }), [step, replay]);
   const last = step >= count - 1;
   return (
     <div class="help-backdrop">
       <div
         ref={ref}
-        class="help-dialog"
+        class="dialog help-dialog"
         role="dialog"
         aria-modal="true"
         aria-labelledby="help-title"
         tabIndex={-1}
       >
-        <div class="help-head">
-          <h2 id="help-title">{t("level.help")}</h2>
+        <div class="dialog__header">
+          <h2 id="help-title" class="dialog__title">
+            {t("level.help")}
+          </h2>
           <button
             type="button"
-            class="help-close"
+            class="dialog__close"
             aria-label={t("common.close")}
             onClick={onClose}
           >
-            <Icon name="close" size={20} />
+            <Icon name="close" size={16} />
           </button>
         </div>
-        <div class="help-body">
+        <div class="dialog__body">
           {Guide ? (
             <StepsContext.Provider value={steps}>
               <Guide locale={locale} />
@@ -93,12 +98,24 @@ export function HelpDialog({
               </span>
             </div>
           )}
+          {clockRuns && <p class="help-note">{t("help.clockRuns")}</p>}
         </div>
-        {clockRuns && <p class="help-note">{t("help.clockRuns")}</p>}
-        <div class="help-actions">
+        <div class="dialog__footer">
+          {Guide && !calm && (
+            <Button
+              variant="ghost"
+              size="sm"
+              icon="reset"
+              class="help-replay"
+              onClick={() => setReplay((n) => n + 1)}
+            >
+              {t("help.replay")}
+            </Button>
+          )}
           {complex && Guide && (
             <Button
               variant="secondary"
+              size="sm"
               disabled={step === 0}
               onClick={() => setStep(step - 1)}
             >
@@ -106,9 +123,13 @@ export function HelpDialog({
             </Button>
           )}
           {complex && Guide && !last ? (
-            <Button onClick={() => setStep(step + 1)}>{t("help.next")}</Button>
+            <Button size="sm" onClick={() => setStep(step + 1)}>
+              {t("help.next")}
+            </Button>
           ) : (
-            <Button onClick={onClose}>{t("help.done")}</Button>
+            <Button size="sm" onClick={onClose}>
+              {t("help.done")}
+            </Button>
           )}
         </div>
       </div>

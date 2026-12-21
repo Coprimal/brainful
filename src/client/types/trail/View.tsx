@@ -1,14 +1,16 @@
 import type { RefObject } from "preact";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { TrailData } from "../../../core/types/trail-sim.ts";
 import { check } from "../../../core/types/trail-sim.ts";
 import { type CellAttrs, Grid } from "../../board/Grid";
+import { tick } from "../../board/haptic";
 import { useBoardKeys } from "../../board/keys";
-import { PathLayer } from "../../board/PathLayer";
-import { type Cell, useBoardPointer } from "../../board/pointer";
+import { PathLayer, type TailHandle } from "../../board/PathLayer";
+import { mixStyle, tailPoint } from "../../board/pathStyle.ts";
+import { type Cell, type Point, useBoardPointer } from "../../board/pointer";
 import { addMessages, useT } from "../../i18n";
 import type { ViewProps } from "../registry";
-import { enter, full, type Path, undo } from "./path.ts";
+import { canStep, enter, full, nextHint, type Path, undo } from "./path.ts";
 import "./view.css";
 
 addMessages({
@@ -40,7 +42,8 @@ function reviewPath(data: TrailData, submission: unknown): Path {
 }
 
 export default function TrailView(props: ViewProps) {
-  const { level, mode, onSubmit, resetKey, undoKey, onCanUndo } = props;
+  const { level, mode, onSubmit, resetKey, undoKey, onCanUndo, hintKey } =
+    props;
   const data = level.data as TrailData;
   const t = useT();
   const review = mode === "review";
@@ -49,18 +52,58 @@ export default function TrailView(props: ViewProps) {
   );
   const pathRef = useRef<Path>(path);
   const [shake, setShake] = useState(false);
+  // The cell the last hint drew, pulsed once (keyed by the hint count).
+  const [hinted, setHinted] = useState<{
+    cell: Path[number];
+    n: number;
+  } | null>(null);
   const drawing = useRef(false);
+  // A drag is on (the head's halo breathes); just solved (sheen and pops).
+  const [dragging, setDragging] = useState(false);
+  const [solved, setSolved] = useState(false);
   const rootRef = useRef<SVGSVGElement>(null) as RefObject<SVGSVGElement>;
+  // The live tail: the finger in board units while drawing, and the layer's handle.
+  const finger = useRef<Point | null>(null);
+  const tail = useRef<TailHandle | null>(null);
+  // The last change came from a drag (the tail drew it already: no draw anim).
+  const byDrag = useRef(false);
 
-  const apply = (next: Path) => {
+  const endTail = () => {
+    finger.current = null;
+    tail.current?.release();
+  };
+  const paintTail = () => {
+    const p = finger.current;
+    const cur = pathRef.current;
+    const head = cur[cur.length - 1];
+    if (!p || !head || !drawing.current) return;
+    const can = (c: Path[number]) => canStep(data, cur, c);
+    tail.current?.move(tailPoint(head, p, can, cur[cur.length - 2]));
+  };
+
+  const apply = (next: Path, hint?: number, drag = false) => {
     if (next === pathRef.current) return;
+    const head = next[next.length - 1];
+    setHinted(hint !== undefined && head ? { cell: head, n: hint } : null);
+    // Only one step is ever drawn or retracted by the tail beforehand; a longer
+    // cut (the finger crossed an older path cell) still fades out.
+    byDrag.current =
+      drag && Math.abs(next.length - pathRef.current.length) === 1;
     pathRef.current = next;
     setPath(next);
     if (!full(data, next)) return;
-    if (!onSubmit({ path: next }).ok) setShake(true);
+    if (onSubmit({ path: next }).ok) {
+      // Solved: the drawing stops here and the last step settles in full.
+      drawing.current = false;
+      endTail();
+      setSolved(true);
+    } else setShake(true);
   };
-  const step = (x: number, y: number) =>
-    apply(enter(data, pathRef.current, [x, y]));
+  const step = (x: number, y: number, drag = false) =>
+    apply(enter(data, pathRef.current, [x, y]), undefined, drag);
+
+  // After each new path, redraw the tail from the new head before paint.
+  useLayoutEffect(paintTail, [path]);
 
   // Review shows the solved path with no input; leaving it for play never happens.
   useEffect(() => {
@@ -77,9 +120,12 @@ export default function TrailView(props: ViewProps) {
       first.current = false;
       return;
     }
+    byDrag.current = false;
     pathRef.current = [];
     setPath([]);
     setShake(false);
+    setHinted(null);
+    setSolved(false);
   }, [resetKey]);
 
   const firstUndo = useRef(true);
@@ -91,12 +137,22 @@ export default function TrailView(props: ViewProps) {
     if (!review) apply(undo(pathRef.current));
   }, [undoKey]); // eslint-disable-line
 
+  // Each Hint press draws the next correct cell (repairing a wrong path first).
+  const lastHint = useRef(hintKey);
+  useEffect(() => {
+    if (hintKey === lastHint.current) return;
+    lastHint.current = hintKey;
+    if (!review) apply(nextHint(data, pathRef.current), hintKey);
+  }, [hintKey]); // eslint-disable-line
+
   useEffect(() => {
     onCanUndo(!review && path.length > 0);
   }, [path, review, onCanUndo]);
 
   const clueAt = new Map(data.clues.map((c) => [`${c.x},${c.y}`, c.n]));
-  const onPath = new Set(path.map(([x, y]) => `${x},${y}`));
+  // Each path cell's step, for the colour at that point of the path.
+  const onPath = new Map(path.map(([x, y], i) => [`${x},${y}`, i]));
+  const last = data.w * data.h - 1;
 
   useBoardPointer(rootRef, {
     cols: data.w,
@@ -109,13 +165,25 @@ export default function TrailView(props: ViewProps) {
         cur.length === 0
           ? clueAt.get(`${c.x},${c.y}`) === 1
           : onPath.has(`${c.x},${c.y}`);
+      setDragging(drawing.current);
       if (drawing.current) step(c.x, c.y);
     },
-    onEnter: (c: Cell) => {
-      if (drawing.current) step(c.x, c.y);
+    onEnter: (c: Cell, pointerType: string, p: Point) => {
+      if (!drawing.current) return;
+      finger.current = p;
+      const before = pathRef.current.length;
+      step(c.x, c.y, true);
+      if (pathRef.current.length > before) tick(pointerType);
+    },
+    onTrack: (p: Point) => {
+      if (!drawing.current) return;
+      finger.current = p;
+      paintTail();
     },
     onUp: () => {
       drawing.current = false;
+      endTail();
+      setDragging(false);
     },
   });
 
@@ -159,21 +227,31 @@ export default function TrailView(props: ViewProps) {
   const renderCell = (x: number, y: number) => {
     const n = clueAt.get(`${x},${y}`);
     if (n === undefined) return null;
-    const reached = onPath.has(`${x},${y}`);
+    const at = onPath.get(`${x},${y}`);
+    const cls = at === undefined ? "trail__clue" : "trail__clue is-reached";
+    // Outer group: the solve pop (staggered by the number); inner: the settle.
     return (
-      <g class={reached ? "trail__clue trail__clue--reached" : "trail__clue"}>
-        <circle class="trail__clue-disc" cx={0.5} cy={0.5} r={0.34} />
-        <text
-          class="trail__clue-num"
-          x={0.5}
-          y={0.5}
-          text-anchor="middle"
-          dominant-baseline="central"
-          font-size={0.36}
-          font-weight={700}
-        >
-          {n}
-        </text>
+      <g
+        class={solved ? `${cls} is-solved` : cls}
+        style={{
+          ...(at === undefined ? {} : mixStyle(at, last)),
+          "--i": String(n - 1),
+        }}
+      >
+        <g class="trail__clue-body">
+          <circle class="trail__clue-disc" cx={0.5} cy={0.5} r={0.29} />
+          <text
+            class="trail__clue-num"
+            x={0.5}
+            y={0.5}
+            text-anchor="middle"
+            dominant-baseline="central"
+            font-size={0.3}
+            font-weight={700}
+          >
+            {n}
+          </text>
+        </g>
       </g>
     );
   };
@@ -201,7 +279,24 @@ export default function TrailView(props: ViewProps) {
             : (keys.cellProps as (x: number, y: number) => CellAttrs)
         }
       >
-        <PathLayer cells={path} animate={!review} />
+        <PathLayer
+          cells={path}
+          animate={!review}
+          total={data.w * data.h}
+          active={dragging}
+          sheen={solved}
+          instant={byDrag.current}
+          tailRef={review ? undefined : tail}
+        />
+        {hinted && !review && (
+          <circle
+            key={hinted.n}
+            class="trail__hint"
+            cx={hinted.cell[0] + 0.5}
+            cy={hinted.cell[1] + 0.5}
+            r={0.42}
+          />
+        )}
       </Grid>
     </div>
   );

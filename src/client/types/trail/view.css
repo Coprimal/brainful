@@ -9,7 +9,7 @@
 .trail__clue-disc {
   fill: var(--board-clue-bg);
   stroke: var(--board-clue-ink);
-  stroke-width: 0.04;
+  stroke-width: 0.035;
 }
 
 .trail__clue-num {
@@ -17,16 +17,82 @@
   pointer-events: none;
 }
 
-.trail__clue--reached .trail__clue-disc {
-  fill: var(--board-path);
-  stroke: var(--board-path);
+/* A reached disc takes the path colour at its step (--bf-mix, set inline)
+   and settles in; on solve each disc pops once, staggered by its number. */
+.trail__clue,
+.trail__clue-body {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-.trail__clue--reached .trail__clue-num {
+.trail__clue.is-reached {
+  --clue-fill: color-mix(
+    in oklab,
+    var(--board-path-2) var(--bf-mix, 0%),
+    var(--board-path)
+  );
+}
+
+.trail__clue.is-reached .trail__clue-disc {
+  fill: var(--clue-fill);
+  stroke: var(--clue-fill);
+}
+
+.trail__clue.is-reached .trail__clue-num {
   fill: var(--board-cell);
 }
 
-.trail[data-state="review"] .bf-cell,
-.trail[data-state="solved"] .bf-cell {
+.trail__clue.is-reached .trail__clue-body {
+  animation: trail-settle var(--dur-fast) var(--ease-out);
+}
+
+.trail__clue.is-solved {
+  animation: trail-pop var(--dur-slow) var(--ease-out)
+    calc(var(--i, 0) * var(--stagger));
+}
+
+@keyframes trail-settle {
+  from {
+    transform: scale(0.92);
+  }
+}
+
+@keyframes trail-pop {
+  40% {
+    transform: scale(0.94);
+  }
+}
+
+.trail[data-state="review"] .bf-cell {
   cursor: default;
+}
+
+/* Hint: one soft pulse on the cell the hint just drew. Ends invisible, so
+   reduced motion (animation cut to a still last frame) shows no ring. */
+.trail__hint {
+  fill: var(--board-path-glow);
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: trail-hint var(--dur-slow) var(--ease-out) both;
+}
+
+@keyframes trail-hint {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  40% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
 }

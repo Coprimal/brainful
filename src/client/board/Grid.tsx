@@ -1,6 +1,7 @@
 import type { ComponentChildren, JSX, Ref, SVGAttributes } from "preact";
 import { useId } from "preact/hooks";
-import type { RegionMap } from "./Regions.tsx";
+import { type RegionMap, Regions } from "./Regions.tsx";
+import { boardSize } from "./size";
 import "./board.css";
 
 export type GridWall = { x: number; y: number; side: "r" | "d" };
@@ -24,7 +25,7 @@ type GridProps = {
   class?: string;
 };
 
-const PAD = 0.04; // room for the outer border stroke, in cell units
+const PAD = 0.05; // room for the outer border stroke, in cell units
 
 export function Grid(props: GridProps): JSX.Element {
   const {
@@ -39,6 +40,7 @@ export function Grid(props: GridProps): JSX.Element {
     children,
   } = props;
   const clip = useId();
+  const { cell } = boardSize(w, h, Number.POSITIVE_INFINITY);
   const xs = Array.from({ length: w }, (_, i) => i);
   const ys = Array.from({ length: h }, (_, i) => i);
   const rid = (x: number, y: number) => regions?.[y]?.[x];
@@ -63,7 +65,10 @@ export function Grid(props: GridProps): JSX.Element {
       ref={rootRef}
       class={props.class ? `bf-grid ${props.class}` : "bf-grid"}
       viewBox={`${-PAD} ${-PAD} ${w + 2 * PAD} ${h + 2 * PAD}`}
-      style={{ aspectRatio: `${w + 2 * PAD} / ${h + 2 * PAD}` }}
+      style={{
+        aspectRatio: `${w + 2 * PAD} / ${h + 2 * PAD}`,
+        maxWidth: `${Math.round((w + 2 * PAD) * cell)}px`,
+      }}
       role="application"
       aria-label={label}
       data-cols={w}
@@ -76,7 +81,27 @@ export function Grid(props: GridProps): JSX.Element {
       </defs>
       <g clip-path={`url(#${clip})`}>
         <rect class="bf-bg" width={w} height={h} />
-        {children}
+        {regions && <Regions map={regions} />}
+        <g class="bf-cells">
+          {ys.flatMap((y) =>
+            xs.map((x) => (
+              <g
+                key={`${x},${y}`}
+                class="bf-cell"
+                transform={`translate(${x} ${y})`}
+                {...(cellProps?.(x, y) as object)}
+              >
+                <rect
+                  class="bf-hit"
+                  x={0.04}
+                  y={0.04}
+                  width={0.92}
+                  height={0.92}
+                />
+              </g>
+            )),
+          )}
+        </g>
         <g class="bf-lines">
           {xs.slice(1).map((x) => (
             <line key={`vx${x}`} x1={x} y1={0} x2={x} y2={h} />
@@ -86,43 +111,46 @@ export function Grid(props: GridProps): JSX.Element {
           ))}
         </g>
         {borders.length > 0 && <g class="bf-regions-border">{borders}</g>}
+        {children}
+        {walls && (
+          <g class="bf-walls">
+            {walls
+              .filter(({ x, y, side }) =>
+                side === "r" ? x < w - 1 : y < h - 1,
+              )
+              .map(({ x, y, side }) =>
+                side === "r" ? (
+                  <line
+                    key={`wr${x},${y}`}
+                    x1={x + 1}
+                    y1={y}
+                    x2={x + 1}
+                    y2={y + 1}
+                  />
+                ) : (
+                  <line
+                    key={`wd${x},${y}`}
+                    x1={x}
+                    y1={y + 1}
+                    x2={x + 1}
+                    y2={y + 1}
+                  />
+                ),
+              )}
+          </g>
+        )}
       </g>
-      {walls && (
-        <g class="bf-walls">
-          {walls.map(({ x, y, side }) =>
-            side === "r" ? (
-              <line
-                key={`wr${x},${y}`}
-                x1={x + 1}
-                y1={y}
-                x2={x + 1}
-                y2={y + 1}
-              />
-            ) : (
-              <line
-                key={`wd${x},${y}`}
-                x1={x}
-                y1={y + 1}
-                x2={x + 1}
-                y2={y + 1}
-              />
-            ),
+      <rect class="bf-outline" width={w} height={h} rx={0.16} />
+      {renderCell && (
+        <g class="bf-content">
+          {ys.flatMap((y) =>
+            xs.map((x) => (
+              <g key={`${x},${y}`} transform={`translate(${x} ${y})`}>
+                {renderCell(x, y)}
+              </g>
+            )),
           )}
         </g>
-      )}
-      <rect class="bf-outline" width={w} height={h} rx={0.16} />
-      {ys.flatMap((y) =>
-        xs.map((x) => (
-          <g
-            key={`${x},${y}`}
-            class="bf-cell"
-            transform={`translate(${x} ${y})`}
-            {...(cellProps?.(x, y) as object)}
-          >
-            <rect class="bf-hit" width={1} height={1} />
-            {renderCell?.(x, y)}
-          </g>
-        )),
       )}
     </svg>
   );

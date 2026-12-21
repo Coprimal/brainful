@@ -1,21 +1,30 @@
 /* App shell, placeholder pages and /styleguide. Tokens only. */
 
 /* Shell */
+/* Safe areas: the bar clears the notch, the column clears rounded corners */
 .topbar {
+  padding-top: env(safe-area-inset-top);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.topbar__in {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
+  width: 100%;
+  max-width: var(--content-max);
+  height: 48px;
+  margin: 0 auto;
+  padding: 0 max(var(--space-4), env(safe-area-inset-right)) 0
+    max(var(--space-4), env(safe-area-inset-left));
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: 44px;
   color: var(--ink);
   text-decoration: none;
 }
@@ -25,51 +34,23 @@
 }
 
 .brand__name {
-  font-size: var(--text-lg);
-  font-weight: var(--weight-bold);
-}
-
-.lang {
-  display: inline-flex;
-  padding: 2px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-full);
-}
-
-.lang__btn {
-  min-width: 44px;
-  min-height: 36px;
-  position: relative;
-  padding: 0 var(--space-3);
-  border: 0;
-  border-radius: var(--radius-full);
-  background: transparent;
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-weight: var(--weight-semibold);
-  cursor: pointer;
-  touch-action: manipulation;
-  transition:
-    background-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
-}
-
-/* Grow the tap area to 44px high without growing the pill */
-.lang__btn::after {
-  content: "";
-  position: absolute;
-  inset: -4px 0;
-}
-
-.lang__btn[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--surface);
 }
 
 .page {
   width: 100%;
-  max-width: 720px;
+  max-width: var(--content-max);
   margin: 0 auto;
-  padding: var(--space-5) var(--space-4) var(--space-8);
+  padding: var(--space-5) max(var(--space-4), env(safe-area-inset-right))
+    calc(var(--space-7) + env(safe-area-inset-bottom))
+    max(var(--space-4), env(safe-area-inset-left));
+}
+
+/* The level page (and its skeleton) starts with its own full-width bar */
+.page:has(> .shell),
+.page:has(> .skel-level) {
+  padding-top: 0;
 }
 
 .page-body {
@@ -90,15 +71,34 @@
 .home__more {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--control-h);
   align-self: flex-start;
-  color: var(--sky-600);
-  font-weight: var(--weight-semibold);
+  color: var(--muted);
+  font-weight: var(--weight-medium);
   text-decoration: none;
 }
 
+.back:hover,
+.back:focus-visible,
+.home__more:hover,
+.home__more:focus-visible {
+  text-decoration: none;
+}
+
+.back:focus-visible,
+.home__more:focus-visible {
+  border-radius: var(--radius-sm);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .back:hover,
+  .home__more:hover {
+    color: var(--ink);
+  }
+}
+
 /* Lazy placeholder: same shape at once; the spinner fades in after 150 ms */
-.styleguide-wait {
+.page-wait {
   min-height: 60dvh;
 }
 
@@ -111,10 +111,10 @@
 }
 
 .spinner {
-  width: 28px;
-  height: 28px;
-  border: 3px solid var(--line);
-  border-top-color: var(--navy);
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--line);
+  border-top-color: var(--ink);
   border-radius: var(--radius-full);
   animation: spin calc(var(--dur-slow) * 3) linear infinite;
 }
@@ -125,86 +125,309 @@
   }
 }
 
-/* Home placeholder */
-.home {
+/* Level skeleton: the shell's shape, softly shimmering (opacity only) */
+.skel-level {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.skel-level__bar {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  border-bottom: 1px solid var(--line);
+  background: var(--subtle);
+}
+
+.skel-level__row {
+  display: flex;
   align-items: center;
+  gap: var(--space-2);
+  max-width: var(--content-max);
+  min-height: 56px;
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-4);
+}
+
+.skel-level__spacer {
+  flex: 1 1 0;
+}
+
+.skel {
+  display: block;
+  flex: none;
+  border-radius: var(--radius-sm);
+  background: var(--subtle);
+  animation: skel-shimmer calc(var(--dur-slow) * 4) var(--ease-in-out) infinite;
+}
+
+.skel-level__bar .skel {
+  background: var(--line);
+}
+
+.skel--icon {
+  width: 24px;
+  height: 24px;
+  margin-inline: var(--space-2);
+}
+
+.skel--word {
+  width: 56px;
+  height: 14px;
+}
+
+.skel--chip {
+  width: 44px;
+  height: 18px;
+  border-radius: var(--radius-full);
+}
+
+.skel--title {
+  width: 45%;
+  height: 24px;
+}
+
+.skel--line {
+  width: 70%;
+  height: 14px;
+}
+
+.skel--board {
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
+}
+
+.skel--button {
+  width: 88px;
+  height: var(--control-h);
+  border-radius: var(--radius-md);
+}
+
+.skel-level__stage {
+  position: relative;
+}
+
+.skel-level__stage .wait {
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  padding: 0;
+}
+
+.skel-level__actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+@keyframes skel-shimmer {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Home: a compact hero, then the level cards in play order */
+.home {
+  gap: var(--space-5);
+}
+
+.home__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
   text-align: center;
 }
 
 .home__logo {
-  border-radius: var(--radius-lg);
-}
-
-.home__title {
-  font-size: var(--text-3xl);
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-tight);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
 }
 
 .home__tagline {
-  color: var(--muted);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
+/* Responsive: 1 column on a phone, 2 to 3 wider (inside --content-max) */
 .home__list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: var(--space-3);
-  width: 100%;
-  margin: var(--space-4) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.home__link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  min-height: 56px;
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--card-accent, var(--line));
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  color: var(--ink);
-  font-weight: var(--weight-semibold);
-  text-align: start;
-  text-decoration: none;
-  transition: transform var(--dur-press) var(--ease-out);
+/* Enter stagger on the item; press and lift on the card (no pinned transform) */
+.home__item {
+  --rise: 6px;
+  animation: fade-up var(--dur-slow) var(--ease-out)
+    calc(var(--i, 0) * var(--stagger)) backwards;
 }
 
-.home__text {
+/* One link per card: a tinted header strip (type art + name), then the body */
+.home__card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: start;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.home__card:focus-visible {
+  outline-offset: var(--ring-offset);
+}
+
+.home__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 76px;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid
+    color-mix(in oklab, var(--card-accent, var(--line-strong)) 14%, var(--line));
+  background: color-mix(
+    in oklab,
+    var(--card-accent, var(--line-strong)) 7%,
+    var(--surface)
+  );
+}
+
+/* The tile sits on the strip with a hairline ring, so it reads as a tile */
+.home__art {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 22%;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px
+    color-mix(in oklab, var(--card-accent, var(--ink)) 12%, transparent),
+    var(--shadow-sm);
 }
 
 .home__type {
-  color: var(--muted);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-regular);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.home__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.home__title {
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  overflow-wrap: anywhere;
 }
 
 .home__chips {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: var(--space-2);
+  gap: var(--space-1);
 }
 
-.home__link:active {
-  transform: scale(0.97);
+/* The Play affordance: looks like an outline button, part of the one link */
+.home__play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: var(--control-h-sm);
+  margin-top: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font-weight: var(--weight-medium);
+}
+
+.home__go {
+  color: var(--muted);
+}
+
+/* Hover: the card lifts on a soft shadow, the tile tilts, the Play arrow
+   nudges right. Transform and opacity only. */
+.home__item {
+  position: relative;
+}
+
+.home__item::before {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.home__art,
+.home__go {
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .home__link:hover {
-    transform: translateY(-2px);
+  .home__item:hover::before {
+    opacity: 1;
+    transform: translateY(-3px);
   }
+
+  .home__card:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-3px);
+  }
+
+  .home__card:hover .home__art {
+    transform: rotate(-4deg) scale(1.06);
+  }
+
+  .home__card:hover .home__play {
+    background: var(--subtle);
+  }
+
+  .home__card:hover .home__go {
+    color: var(--ink);
+    transform: translateX(3px);
+  }
+}
+
+.home__card:active {
+  transform: scale(0.98);
 }
 
 /* Styleguide */
 .styleguide {
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 
 .sg-section {
@@ -217,8 +440,9 @@
 .sg-h {
   padding-bottom: var(--space-2);
   border-bottom: 1px solid var(--line);
-  font-size: var(--text-xl);
-  font-weight: var(--weight-bold);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
 }
 
 .sg-sub {
@@ -247,8 +471,8 @@ code {
 
 .swatches {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
-  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: var(--space-2);
 }
 
 .swatch {
@@ -259,7 +483,7 @@ code {
 }
 
 .swatch__chip {
-  height: 40px;
+  height: 32px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
 }
@@ -281,21 +505,31 @@ code {
 
 .icons {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
-  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: var(--space-2);
 }
 
 .icon-cell {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
   min-width: 0;
-  padding: var(--space-3) var(--space-1);
+  padding: var(--space-2) var(--space-1);
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: var(--surface);
   text-align: center;
+}
+
+.sg-art {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
 }
 
 /* Modal */
@@ -314,39 +548,116 @@ code {
   inset: 0;
   padding: 0;
   border: 0;
-  background: rgb(29 29 27 / 0.4);
+  background: var(--scrim);
   cursor: default;
+  animation: fade-in var(--dur-base) var(--ease-out) both;
 }
 
+/* Dialog: header (title + close), body, footer (actions), each with its own
+   padding. The body scrolls; header and footer stay put. */
 .dialog {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
   width: 100%;
-  max-width: 360px;
-  padding: var(--space-5);
+  max-width: 380px;
+  max-height: calc(100dvh - 2 * var(--space-4));
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-md);
-  animation: pop var(--dur-base) var(--ease-out) both;
+  animation: dialog-in var(--dur-base) var(--ease-out) both;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
 }
 
 .dialog:focus {
   outline: none;
 }
 
+.dialog__header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 52px;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
 .dialog__title {
-  font-size: var(--text-xl);
-  font-weight: var(--weight-bold);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.dialog__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.dialog__close:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dialog__close:hover {
+    background: var(--subtle);
+    color: var(--ink);
+  }
+}
+
+.dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-4);
+}
+
+.dialog__footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--line);
 }
 
 /* Motion samples */
 .samples {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
-  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: var(--space-2);
+}
+
+/* Demos run ~1.5x slower than the real UI so each step can be seen */
+@media (prefers-reduced-motion: no-preference) {
+  .sample__stage {
+    --dur-press: 180ms;
+    --dur-fast: 240ms;
+    --dur-base: 330ms;
+    --dur-slow: 480ms;
+    --dur-draw: 420ms;
+  }
 }
 
 .sample {
@@ -354,9 +665,9 @@ code {
   flex-direction: column;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-3);
+  padding: var(--space-2);
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: var(--surface);
 }
 
@@ -365,12 +676,12 @@ code {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 72px;
+  height: 64px;
 }
 
 .dot {
-  width: 32px;
-  height: 32px;
+  width: 24px;
+  height: 24px;
   border-radius: var(--radius-full);
   background: var(--sky);
 }
@@ -410,60 +721,6 @@ code {
   align-items: center;
 }
 
-.bgrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  width: 100%;
-  max-width: 160px;
-  aspect-ratio: 1;
-  border: 2px solid var(--board-line-strong);
-  border-radius: var(--radius-sm);
-  background: var(--board-line);
-  gap: 1px;
-  overflow: hidden;
-}
-
-.bcell {
-  background: var(--board-cell);
-}
-
-.bcell--alt {
-  background: var(--board-cell-alt);
-}
-
-.bcell--f1 {
-  background: var(--board-fill-1);
-}
-
-.bcell--f2 {
-  background: var(--board-fill-2);
-}
-
-.bcell--f3 {
-  background: var(--board-fill-3);
-}
-
-.bcell--f4 {
-  background: var(--board-fill-4);
-}
-
-.bcell--path {
-  background: var(--board-path);
-}
-
-.bcell--clue {
-  background: var(--board-clue-bg);
-  box-shadow: inset 0 0 0 3px var(--board-clue-ink);
-}
-
-.bcell--wall {
-  background: var(--board-wall);
-}
-
-.bcell--error {
-  background: var(--board-error);
-}
-
 /* Board and shell specimens */
 .sg-board {
   width: min(100%, 320px);
@@ -481,4 +738,33 @@ code {
 
 .sg-replay > div {
   width: 100%;
+}
+
+/* Same look as the trail view's .trail__hint (that file is the type's own) */
+.sg-hint {
+  fill: var(--board-path-glow);
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: sg-hint var(--dur-slow) var(--ease-out) both;
+}
+
+@keyframes sg-hint {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  40% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
 }

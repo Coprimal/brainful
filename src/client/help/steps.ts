@@ -7,11 +7,14 @@ import { useContext, useEffect } from "preact/hooks";
 
 export type GuideSteps = {
   step: number;
+  /** Bumped by the dialog's Replay button: the demo restarts. */
+  replay: number;
   setCount(count: number): void;
 };
 
 export const StepsContext = createContext<GuideSteps>({
   step: 0,
+  replay: 0,
   setCount: () => {},
 });
 

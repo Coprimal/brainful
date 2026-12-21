@@ -1,7 +1,8 @@
 import { useEffect, useState } from "preact/hooks";
 
-export type Locale = "en" | "vi";
-export const LOCALES: readonly Locale[] = ["en", "vi"];
+import { LOCALE_LIST, LOCALES, type Locale, pickLocale } from "./locales";
+
+export { LOCALE_LIST, LOCALES, type Locale };
 
 const STORAGE_KEY = "brainful.locale";
 
@@ -74,18 +75,14 @@ export function addMessages(more: Record<Locale, Record<string, string>>) {
   for (const l of LOCALES) Object.assign(dictionaries[l], more[l]);
 }
 
-function isLocale(value: unknown): value is Locale {
-  return LOCALES.includes(value as Locale);
-}
-
 function initialLocale(): Locale {
+  let stored: string | null = null;
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (isLocale(stored)) return stored;
+    stored = localStorage.getItem(STORAGE_KEY);
   } catch {
     // Storage blocked: fall back to the browser language.
   }
-  return navigator.language.toLowerCase().startsWith("vi") ? "vi" : "en";
+  return pickLocale(stored, navigator.language);
 }
 
 let current = initialLocale();

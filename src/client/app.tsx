@@ -1,18 +1,18 @@
 import type { ComponentType } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { LocationProvider, Route, Router } from "preact-iso";
-import { LOCALES, type Locale, setLocale, useLocale, useT } from "./i18n";
+import { useT } from "./i18n";
 import "./pages/pages.css";
 import { Home } from "./pages/Home";
+import { LevelSkeleton } from "./pages/LevelSkeleton";
 import { Button } from "./ui/Button";
+import { LanguageMenu } from "./ui/LanguageMenu";
 import { Toaster } from "./ui/Toast";
-
-const LOCALE_NAMES: Record<Locale, string> = { en: "EN", vi: "VI" };
 
 /** Loads a page chunk; a same-shape placeholder shows at once, its spinner fades in after ~150 ms. */
 function lazyPage<P extends object>(
   load: () => Promise<ComponentType<P>>,
-  cls: string,
+  Placeholder: ComponentType,
 ) {
   return (props: P) => {
     const t = useT();
@@ -28,7 +28,7 @@ function lazyPage<P extends object>(
     if (Page) return <Page {...props} />;
     if (failed) {
       return (
-        <section class={`page-body ${cls}`}>
+        <section class="page-body">
           <p role="alert">{t("common.notFound")}</p>
           <Button
             variant="secondary"
@@ -43,61 +43,48 @@ function lazyPage<P extends object>(
         </section>
       );
     }
-    return (
-      <section class={`page-body ${cls}`} aria-busy="true">
-        <span class="wait" role="status" aria-label={t("common.loading")}>
-          <span class="spinner" />
-        </span>
-      </section>
-    );
+    return <Placeholder />;
   };
+}
+
+function PageWait() {
+  const t = useT();
+  return (
+    <section class="page-body page-wait" aria-busy="true">
+      <span class="wait" role="status" aria-label={t("common.loading")}>
+        <span class="spinner" />
+      </span>
+    </section>
+  );
 }
 
 const Styleguide = lazyPage(
   () => import("./pages/Styleguide").then((m) => m.Styleguide),
-  "styleguide-wait",
+  PageWait,
 );
 
 const PlayPage = lazyPage(
   () => import("./pages/Level").then((m) => m.Level),
-  "styleguide-wait",
+  LevelSkeleton,
 );
-
-function LanguageSwitch() {
-  const t = useT();
-  const locale = useLocale();
-  return (
-    <nav class="lang" aria-label={t("nav.language")}>
-      {LOCALES.map((l) => (
-        <button
-          key={l}
-          type="button"
-          class="lang__btn"
-          aria-pressed={l === locale}
-          onClick={() => setLocale(l)}
-        >
-          {LOCALE_NAMES[l]}
-        </button>
-      ))}
-    </nav>
-  );
-}
 
 function TopBar() {
   const t = useT();
   return (
     <header class="topbar">
-      <a class="brand" href="/">
-        <img
-          class="brand__logo"
-          src="/logo.png"
-          alt=""
-          width="32"
-          height="32"
-        />
-        <span class="brand__name">{t("app.name")}</span>
-      </a>
-      <LanguageSwitch />
+      <div class="topbar__in">
+        <a class="brand" href="/">
+          <img
+            class="brand__logo"
+            src="/logo.png"
+            alt=""
+            width="24"
+            height="24"
+          />
+          <span class="brand__name">{t("app.name")}</span>
+        </a>
+        <LanguageMenu />
+      </div>
     </header>
   );
 }

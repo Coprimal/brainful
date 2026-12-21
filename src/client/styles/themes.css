@@ -1,7 +1,6 @@
 /* Board colors come only from --board-* variables */
 :root {
   --board-cell: var(--surface);
-  --board-cell-alt: var(--page);
   --board-line: var(--line);
   --board-line-strong: var(--navy-200);
   --board-fill-1: var(--sky-100);
@@ -14,13 +13,12 @@
   --board-clue-bg: var(--navy-50);
   --board-clue-ink: var(--navy-600);
   --board-path: var(--sky);
+  --board-path-2: var(--mint);
   --board-path-glow: var(--sky-200);
-  --board-error: var(--coral-600);
 }
 
 [data-board-theme="mint"] {
   --board-cell: #fbfefc;
-  --board-cell-alt: #eef8f3;
   --board-line: #d3e8de;
   --board-line-strong: #a7cfbd;
   --board-fill-1: #d3f1e6;
@@ -33,13 +31,12 @@
   --board-clue-bg: #e1f1ea;
   --board-clue-ink: #1f6b50;
   --board-path: #32b78b;
+  --board-path-2: #2f9fc0;
   --board-path-glow: #a7e3cd;
-  --board-error: #d9435d;
 }
 
 [data-board-theme="peach"] {
   --board-cell: #fffdfb;
-  --board-cell-alt: #fdf2ea;
   --board-line: #f0dccd;
   --board-line-strong: #e2bfa5;
   --board-fill-1: #fde3d1;
@@ -52,13 +49,12 @@
   --board-clue-bg: #f9e8dc;
   --board-clue-ink: #9a4a26;
   --board-path: #f08a5d;
+  --board-path-2: #e46a8c;
   --board-path-glow: #f8c8ae;
-  --board-error: #c93a52;
 }
 
 [data-board-theme="lilac"] {
   --board-cell: #fdfcff;
-  --board-cell-alt: #f3f0fa;
   --board-line: #e1dbf0;
   --board-line-strong: #c4b9e2;
   --board-fill-1: #e4dcf7;
@@ -71,6 +67,6 @@
   --board-clue-bg: #ebe6f7;
   --board-clue-ink: #54449a;
   --board-path: #8f78e0;
+  --board-path-2: #d07ab9;
   --board-path-glow: #cfc3f2;
-  --board-error: #d9435d;
 }

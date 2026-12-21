@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { cellAt, cellsBetween } from "../../src/client/board/pointer.ts";
+import {
+  boardPoint,
+  cellAt,
+  cellsBetween,
+} from "../../src/client/board/pointer.ts";
 
 // 5x5 grid, rect 100px wide: viewBox spans 5.08 units, pad 0.04.
 const rect = { left: 10, top: 20, width: 508, height: 508 };
@@ -54,5 +58,30 @@ describe("cellsBetween", () => {
     const out = cellsBetween({ x: 0, y: 0 }, { x: 5, y: 2 });
     expect(out.at(-1)).toEqual({ x: 5, y: 2 });
     expect(out).toHaveLength(5);
+  });
+});
+
+describe("boardPoint", () => {
+  // 5x5 grid with the default pad 0.05: 510px span 5.1 units, 100px per cell.
+  const r = { left: 0, top: 0, width: 510, height: 510 };
+  it("maps client points to board units, unfloored", () => {
+    const p = boardPoint(r, { x: 255, y: 105 }, 5, 5);
+    expect(p?.x).toBeCloseTo(2.5);
+    expect(p?.y).toBeCloseTo(1);
+  });
+  it("keeps points outside the grid (the tail clamps, never freezes)", () => {
+    const p = boardPoint(r, { x: -95, y: 600 }, 5, 5);
+    expect(p?.x).toBeCloseTo(-1);
+    expect(p?.y).toBeCloseTo(5.95);
+  });
+  it("is null for an empty rect", () => {
+    expect(
+      boardPoint(
+        { left: 0, top: 0, width: 0, height: 0 },
+        { x: 1, y: 1 },
+        5,
+        5,
+      ),
+    ).toBeNull();
   });
 });

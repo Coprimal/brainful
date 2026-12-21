@@ -5,8 +5,10 @@ import type { LevelType } from "../../core/registry.ts";
 import { shouldAutoOpen } from "../help/seen";
 import { useT } from "../i18n";
 import { LevelShell } from "../level/LevelShell";
+import { nextLevelId } from "../level/order.ts";
 import "../level/strings";
 import type { ClientType, ViewProps } from "../types/registry";
+import { LevelSkeleton } from "./LevelSkeleton";
 
 type Loaded = {
   level: LevelData;
@@ -15,23 +17,26 @@ type Loaded = {
   View: ComponentType<ViewProps> | undefined;
   /** First play of this type: the guide opens by itself. */
   autoHelp: boolean;
+  next: string | undefined;
 };
 
 /** Looks the level up; every module loads lazily so a click never waits on them. */
 async function load(id: string | undefined): Promise<Loaded | "missing"> {
   if (!LevelId.safeParse(id).success || id === undefined) return "missing";
-  const [{ levels }, { levelType }, { clientType }] = await Promise.all([
-    import("~levels"),
-    import("../../core/registry.ts"),
-    import("../types/registry"),
-  ]);
+  const [{ levels, manifest }, { levelType }, { clientType }] =
+    await Promise.all([
+      import("~levels"),
+      import("../../core/registry.ts"),
+      import("../types/registry"),
+    ]);
   const level = levels.get(id);
   const core = level && levelType(level.type);
   if (!level || !core) return "missing";
   const client = clientType(level.type);
   const View = client && (await client.view()).default;
   const autoHelp = !!client && shouldAutoOpen(level.type);
-  return { level, core, client, View, autoHelp };
+  const next = nextLevelId(manifest, levels, id);
+  return { level, core, client, View, autoHelp, next };
 }
 
 export function Level({ id }: { id?: string }) {
@@ -61,24 +66,15 @@ export function Level({ id }: { id?: string }) {
       </section>
     );
   }
-  if (state === null) {
-    return (
-      <section class="shell shell--wait" aria-busy="true">
-        <div class="shell__stage">
-          <span class="wait" role="status" aria-label={t("common.loading")}>
-            <span class="spinner" />
-          </span>
-        </div>
-      </section>
-    );
-  }
-  const { level, core, client, View, autoHelp } = state;
+  if (state === null) return <LevelSkeleton />;
+  const { level, core, client, View, autoHelp, next } = state;
   return (
     <LevelShell
       key={level.id}
       level={level}
       typeName={client?.name}
       accent={client?.accent}
+      boardHint={!!client?.boardHint}
       help={
         client && {
           type: level.type,
@@ -88,6 +84,7 @@ export function Level({ id }: { id?: string }) {
         }
       }
       verify={(submission) => core.verify(level, submission)}
+      next={next}
     >
       {(api) => View && <View level={level} {...api} />}
     </LevelShell>

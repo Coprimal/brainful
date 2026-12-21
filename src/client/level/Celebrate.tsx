@@ -1,40 +1,44 @@
+import type { Level } from "../../core/level.ts";
 import { useT } from "../i18n";
+import { DifficultyChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
 import "./strings";
 import { formatClock } from "./Timer";
 
-// Eight particles, each flying out along its own direction.
-const PARTICLES = [
-  [0, -56],
-  [40, -40],
-  [56, 0],
-  [40, 40],
-  [0, 56],
-  [-40, 40],
-  [-56, 0],
-  [-40, -40],
-] as const;
+type Props = {
+  seconds: number;
+  difficulty: Level["difficulty"];
+  /** The next level's ID in play order; none: only Home. */
+  next?: string;
+};
 
-export function Celebrate({ seconds }: { seconds: number }) {
+/** Rises after the board's solve sheen (shell.css): time, difficulty, what next. */
+export function Celebrate({ seconds, difficulty, next }: Props) {
   const t = useT();
   return (
-    <section class="card celebrate anim-pop" aria-live="polite">
-      <div class="celebrate__burst" aria-hidden="true">
-        <Icon name="trophy" size={40} />
-        {PARTICLES.map(([x, y], i) => (
-          <span
-            key={i}
-            class={`celebrate__dot celebrate__dot--${i % 4} anim-burst`}
-            style={`--burst-x:${x}px;--burst-y:${y}px`}
-          />
-        ))}
-      </div>
-      <h2 class="card__title">
-        {t("level.solvedIn", { time: formatClock(seconds) })}
+    <section class="card celebrate" aria-live="polite">
+      <h2 class="celebrate__label">
+        <Icon name="check" size={16} />
+        {t("level.solved")}
       </h2>
-      <a class="btn btn--primary" href="/">
-        {t("nav.home")}
-      </a>
+      <p class="celebrate__time">{formatClock(seconds)}</p>
+      <DifficultyChip difficulty={difficulty} />
+      <div class="celebrate__actions">
+        <a
+          class={
+            next ? "btn btn--secondary btn--md" : "btn btn--primary btn--md"
+          }
+          href="/"
+        >
+          {t("nav.home")}
+        </a>
+        {next && (
+          <a class="btn btn--primary btn--md" href={`/play/${next}`}>
+            {t("level.nextLevel")}
+            <Icon name="next" size={16} />
+          </a>
+        )}
+      </div>
     </section>
   );
 }

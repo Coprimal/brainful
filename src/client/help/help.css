@@ -8,82 +8,21 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-4);
-  background: rgb(29 29 27 / 0.4);
-  animation: help-fade var(--dur-base) var(--ease-out) both;
+  background: var(--scrim);
+  animation: fade-in var(--dur-base) var(--ease-out) both;
 }
 
-.help-dialog {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  width: 100%;
-  max-width: 420px;
+/* Sections and padding come from the shared .dialog (pages.css) */
+.dialog.help-dialog {
+  max-width: 360px;
   max-height: 90dvh;
-  overflow-y: auto;
-  padding: var(--space-4);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-md);
-  animation: help-pop var(--dur-base) var(--ease-out) both;
-}
-
-.help-dialog:focus {
-  outline: none;
-}
-
-@keyframes help-fade {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes help-pop {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-}
-
-.help-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-
-.help-head h2 {
-  font-size: var(--text-xl);
-  font-weight: var(--weight-bold);
-}
-
-.help-close {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  transition: transform var(--dur-press) var(--ease-out);
-}
-
-.help-close:active {
-  transform: scale(0.95);
-}
-
-.help-body {
-  min-width: 0;
 }
 
 /* Same shape as the guide, so nothing jumps when it arrives */
 .help-placeholder {
   display: grid;
   place-items: center;
-  min-height: 280px;
+  min-height: 200px;
   border: 1px dashed var(--line-strong);
   border-radius: var(--radius-md);
   color: var(--muted);
@@ -96,11 +35,9 @@
   font-size: var(--text-sm);
 }
 
-.help-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: var(--space-3);
+/* Footer: Replay on the left, Back / Next / Got it on the right */
+.help-replay {
+  margin-right: auto;
 }
 
 /* Demo frame */
@@ -112,33 +49,20 @@
   min-width: 0;
 }
 
-.demo-caption {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 2.5rem;
-  font-size: var(--text-lg);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
-}
-
-.demo-picto {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: var(--type-accent, var(--navy));
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+/* The instruction: one short sentence under the stage */
+.demo-text {
+  font-size: var(--text-sm);
+  text-align: center;
 }
 
 .demo-stage {
   position: relative;
-  min-height: 240px;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
   overflow: hidden;
   border-radius: var(--radius-md);
-  background: var(--navy-50);
+  background: var(--subtle);
 }
 
 .demo-layer {
@@ -147,29 +71,83 @@
   pointer-events: none;
 }
 
-.demo-rules {
-  color: var(--muted);
-  font-size: var(--text-sm);
-}
-
+/* Every frame writes the hand's transform and opacity, so no transition */
 .demo-hand {
   position: absolute;
   top: 0;
   left: 0;
-  width: 2.5rem;
-  height: 3rem;
-  margin: -0.125rem 0 0 -1.125rem; /* the fingertip sits on the point */
+  width: 1.5rem;
+  height: 1.8rem;
+  margin: -0.1rem 0 0 -0.675rem; /* the fingertip sits on the point */
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.demo-trace {
   opacity: 0;
 }
 
-.demo-hand.is-shown {
-  opacity: 1;
+/* The game's path colour by step (--bf-mix inline), read by .bf-path */
+.demo-seg,
+.demo-tint {
+  --bf-path: color-mix(
+    in oklab,
+    var(--board-path-2) var(--bf-mix, 0%),
+    var(--board-path)
+  );
 }
 
-.demo-hand.is-placed {
+.demo-seg {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.demo-tint {
+  fill: var(--bf-path);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.demo-tint.is-on {
+  opacity: 0.14;
+}
+
+/* Solved: a green check pops in over the board for the rest, then fades out
+   with the path (the frame writes the wrapper's opacity). Only the on state
+   transitions, so the check never flashes back at the loop's restart. */
+.demo-check {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+}
+
+.demo-check__badge {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--surface);
+  border-radius: var(--radius-full);
+  background: var(--success);
+  color: var(--surface);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.demo-check__badge svg {
+  stroke-width: 3;
+}
+
+.demo-check.is-on .demo-check__badge {
+  opacity: 1;
+  transform: scale(1);
   transition:
-    transform calc(var(--dur-slow) + var(--dur-base)) var(--ease-in-out),
-    opacity var(--dur-fast) var(--ease-out);
+    transform var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
 }
 
 .demo-glove {
@@ -178,7 +156,8 @@
   transition: transform var(--dur-fast) var(--ease-out);
 }
 
-.is-held .demo-glove {
+/* Pressed while it draws */
+.demo-hand.is-held .demo-glove {
   transform: scale(0.9);
 }
 
@@ -186,7 +165,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 3px 3px rgb(29 29 27 / 0.2));
+  filter: drop-shadow(var(--shadow-md));
 }
 
 .demo-lip {
@@ -204,92 +183,8 @@
   stroke-linecap: round;
 }
 
-.demo-glove.is-tap {
-  animation: demo-press var(--dur-slow) var(--ease-in-out) var(--dur-slow) both;
-}
-
-.demo-ring {
-  position: absolute;
-  width: 3rem;
-  height: 3rem;
-  margin: -1.5rem 0 0 -1.5rem;
-  border: 4px solid var(--sun);
-  border-radius: var(--radius-full);
-  opacity: 0;
-  animation: demo-ripple calc(var(--dur-slow) * 2) var(--ease-out)
-    calc(var(--dur-slow) + var(--dur-press)) both;
-}
-
-@keyframes demo-press {
-  50% {
-    transform: translateY(3px) scale(0.85);
-  }
-}
-
-@keyframes demo-ripple {
-  from {
-    opacity: 1;
-    transform: scale(0.95);
-  }
-
-  to {
-    opacity: 0;
-    transform: scale(1.5);
-  }
-}
-
-.demo-replay {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: var(--surface);
-  color: var(--navy);
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
-  transition: transform var(--dur-press) var(--ease-out);
-}
-
-.demo-replay svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.demo-replay:active {
-  transform: scale(0.95);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .demo-replay:hover,
-  .help-close:hover {
-    transform: translateY(-1px);
-  }
-}
-
 /* Reduced motion: the still frame, the hand resting on its target */
-.demo.is-still .demo-hand,
-.demo.is-still .demo-glove {
+.demo.is-still .demo-glove,
+.demo.is-still .demo-check__badge {
   transition: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .demo-glove.is-tap,
-  .demo-ring {
-    animation: none;
-  }
-
-  .demo-ring {
-    display: none;
-  }
 }

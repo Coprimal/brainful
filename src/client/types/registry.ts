@@ -23,9 +23,17 @@ export type ViewProps = {
   undoKey: number;
   /** Tells the shell whether Undo is possible (enables the button). */
   onCanUndo(can: boolean): void;
+  /**
+   * Bumped once per Hint press when the type has `boardHint`: the view shows
+   * one hint on the board itself (for trail: draws the next correct cell).
+   */
+  hintKey: number;
 };
 
 export type GuideProps = { locale: Locale };
+
+/** The art tile's size in px (square); small sizes drop fine detail. */
+export type ArtProps = { size?: number };
 
 export type ViewModule = { default: ComponentType<ViewProps> };
 export type GuideModule = { default: ComponentType<GuideProps> };
@@ -40,6 +48,13 @@ export type ClientType = {
   guide(): Promise<GuideModule>;
   /** The guide needs more than a caption (opens as a full page). */
   complexGuide?: boolean;
+  /** Hint shows on the board (the view handles `hintKey`), not as text. */
+  boardHint?: boolean;
+  /**
+   * The type's signature tile for Home and the styleguide: a tiny inline SVG,
+   * eager (never a level's board, so it spoils nothing). Decorative.
+   */
+  art: ComponentType<ArtProps>;
 };
 
 export const clientTypes = { trail } satisfies Record<string, ClientType>;

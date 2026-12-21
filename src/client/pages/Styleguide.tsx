@@ -1,15 +1,14 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import type { Hint } from "../../core/level.ts";
 import { Grid } from "../board/Grid";
 import { type PathCell, PathLayer } from "../board/PathLayer";
-import { type RegionMap, Regions } from "../board/Regions";
+import type { RegionMap } from "../board/Regions";
 import { addMessages, useLocale, useT } from "../i18n";
 import { Celebrate } from "../level/Celebrate";
-import { HintsSheet } from "../level/Hints";
 import { ReviewBadge, ShellTopBar, TimeUpCard } from "../level/LevelShell";
 import { Timer } from "../level/Timer";
 import { useModal } from "../modal";
+import { clientTypes } from "../types/registry";
 import { Button } from "../ui/Button";
 import { DifficultyChip, TimedChip } from "../ui/Chip";
 import { Icon, type IconName } from "../ui/Icon";
@@ -36,12 +35,10 @@ addMessages({
     "styleguide.regions": "Grid with regions",
     "styleguide.path": "Path layer",
     "styleguide.shellBar": "Shell top bar",
-    "styleguide.hints": "Hint sheet",
-    "styleguide.openHints": "Open hint sheet",
+    "styleguide.hints": "In-board hint",
     "styleguide.cards": "Time's up, celebrate, review",
-    "styleguide.hint1": "Start from the disc with the highest number.",
-    "styleguide.hint2": "Corners often have only one way out.",
     "styleguide.sampleTitle": "Sample board",
+    "styleguide.typeArt": "Type art (56, 48, 24 px)",
   },
   vi: {
     "styleguide.title": "Hướng dẫn kiểu dáng",
@@ -62,12 +59,10 @@ addMessages({
     "styleguide.regions": "Lưới có vùng",
     "styleguide.path": "Lớp đường đi",
     "styleguide.shellBar": "Thanh trên của màn chơi",
-    "styleguide.hints": "Bảng gợi ý",
-    "styleguide.openHints": "Mở bảng gợi ý",
+    "styleguide.hints": "Gợi ý trên bàn chơi",
     "styleguide.cards": "Hết giờ, chúc mừng, xem lại",
-    "styleguide.hint1": "Bắt đầu từ vòng tròn có số lớn nhất.",
-    "styleguide.hint2": "Góc thường chỉ có một lối ra.",
     "styleguide.sampleTitle": "Bàn chơi mẫu",
+    "styleguide.typeArt": "Hình của từng loại (56, 48, 24 px)",
   },
 });
 
@@ -97,7 +92,16 @@ function Swatch({ token }: { token: string }) {
 
 const HUES = ["coral", "sky", "sun", "mint", "navy"];
 const STEPS = ["", "-50", "-100", "-200", "-600"];
-const NEUTRALS = ["page", "surface", "line", "line-strong", "muted", "ink"];
+const NEUTRALS = [
+  "page",
+  "surface",
+  "subtle",
+  "line",
+  "line-strong",
+  "muted",
+  "ink",
+  "ring",
+];
 const ACCENTS = [
   "trail",
   "sudoku6",
@@ -123,6 +127,7 @@ const ICONS: IconName[] = [
   "help",
   "share",
   "back",
+  "next",
   "close",
   "undo",
   "reset",
@@ -132,6 +137,7 @@ const ICONS: IconName[] = [
   "calendar",
   "user",
   "check",
+  "globe",
 ];
 
 function Palette() {
@@ -220,12 +226,13 @@ function Buttons() {
 
 function Icons() {
   const t = useT();
+  const locale = useLocale();
   return (
     <Section title={t("styleguide.icons")}>
       <div class="icons">
         {ICONS.map((n) => (
           <div class="icon-cell" key={n}>
-            <Icon name={n} />
+            <Icon name={n} size={20} />
             <code>{n}</code>
           </div>
         ))}
@@ -233,6 +240,17 @@ function Icons() {
           <Icon name="heart" filled title={t("styleguide.favorite")} />
           <code>heart filled</code>
         </div>
+      </div>
+      <h3 class="sg-sub">{t("styleguide.typeArt")}</h3>
+      <div class="row">
+        {Object.entries(clientTypes).map(([key, type]) => (
+          <div class="sg-art" key={key}>
+            <type.art size={56} />
+            <type.art size={48} />
+            <type.art size={24} />
+            <code>{type.name[locale]}</code>
+          </div>
+        ))}
       </div>
     </Section>
   );
@@ -288,11 +306,23 @@ function Dialog({ onClose }: { onClose: () => void }) {
         aria-labelledby="sg-dialog-title"
         tabIndex={-1}
       >
-        <h2 id="sg-dialog-title" class="dialog__title">
-          {t("styleguide.modalTitle")}
-        </h2>
-        <p>{t("styleguide.modalText")}</p>
-        <div class="row">
+        <div class="dialog__header">
+          <h2 id="sg-dialog-title" class="dialog__title">
+            {t("styleguide.modalTitle")}
+          </h2>
+          <button
+            type="button"
+            class="dialog__close"
+            aria-label={t("common.close")}
+            onClick={onClose}
+          >
+            <Icon name="close" size={16} />
+          </button>
+        </div>
+        <div class="dialog__body">
+          <p>{t("styleguide.modalText")}</p>
+        </div>
+        <div class="dialog__footer">
           <Button variant="secondary" size="sm">
             {t("common.hint")}
           </Button>
@@ -431,7 +461,7 @@ function disc(x: number, y: number) {
       <circle
         cx={0.5}
         cy={0.5}
-        r={0.34}
+        r={0.29}
         style={{
           fill: "var(--board-clue-bg)",
           stroke: "var(--board-clue-ink)",
@@ -443,7 +473,7 @@ function disc(x: number, y: number) {
         y={0.5}
         text-anchor="middle"
         dominant-baseline="central"
-        font-size={0.36}
+        font-size={0.3}
         font-weight={700}
         style={{ fill: "var(--board-clue-ink)" }}
       >
@@ -456,7 +486,7 @@ function disc(x: number, y: number) {
 function TrailBoard({ cells = TRAIL }: { cells?: PathCell[] }) {
   return (
     <Grid w={5} h={5} renderCell={disc} label="Trail">
-      <PathLayer cells={cells} animate={false} />
+      <PathLayer cells={cells} animate={false} total={25} />
     </Grid>
   );
 }
@@ -466,9 +496,7 @@ function RegionsSection() {
   return (
     <Section title={t("styleguide.regions")}>
       <div class="sg-board">
-        <Grid w={4} h={4} regions={REGIONS} label={t("styleguide.regions")}>
-          <Regions map={REGIONS} />
-        </Grid>
+        <Grid w={4} h={4} regions={REGIONS} label={t("styleguide.regions")} />
       </div>
     </Section>
   );
@@ -483,7 +511,7 @@ function GrowingTrail() {
   }, []);
   return (
     <Grid w={5} h={5} renderCell={disc} label="Trail">
-      <PathLayer cells={full ? TRAIL : TRAIL.slice(0, 3)} />
+      <PathLayer cells={full ? TRAIL : TRAIL.slice(0, 3)} total={25} />
     </Grid>
   );
 }
@@ -528,33 +556,43 @@ function ShellBarSection() {
         onHelp={noop}
         onShare={noop}
       />
+      <div class="row">
+        <Timer seconds={175} limit={180} />
+      </div>
     </Section>
   );
 }
 
+/** Hint draws the next cell on the board and pulses it once (like trail). */
 function HintsDemo() {
   const t = useT();
-  const locale = useLocale();
-  const [open, setOpen] = useState(false);
-  const [shown, setShown] = useState(1);
-  const hints: Hint[] = [
-    { en: t("styleguide.hint1"), vi: t("styleguide.hint1") },
-    { en: t("styleguide.hint2"), vi: t("styleguide.hint2") },
-  ];
+  const [n, setN] = useState(3);
+  const head = TRAIL[n - 1] as PathCell;
   return (
     <Section title={t("styleguide.hints")}>
-      <Button variant="secondary" icon="bulb" onClick={() => setOpen(true)}>
-        {t("styleguide.openHints")}
-      </Button>
-      {open && (
-        <HintsSheet
-          hints={hints}
-          locale={locale}
-          shown={shown}
-          onNext={() => setShown(Math.min(shown + 1, hints.length))}
-          onClose={() => setOpen(false)}
-        />
-      )}
+      <div class="sg-stack">
+        <div class="sg-board">
+          <Grid w={5} h={5} renderCell={disc} label="Trail">
+            <PathLayer cells={TRAIL.slice(0, n)} total={25} />
+            {n > 3 && (
+              <circle
+                key={n}
+                class="sg-hint"
+                cx={head[0] + 0.5}
+                cy={head[1] + 0.5}
+                r={0.42}
+              />
+            )}
+          </Grid>
+        </div>
+        <Button
+          variant="secondary"
+          icon="bulb"
+          onClick={() => setN(n >= TRAIL.length ? 3 : n + 1)}
+        >
+          {t("common.hint")}
+        </Button>
+      </div>
     </Section>
   );
 }
@@ -568,7 +606,7 @@ function CardsSection() {
           <TimeUpCard onPlayAgain={() => {}} />
         </Replayable>
         <Replayable>
-          <Celebrate seconds={95} />
+          <Celebrate seconds={95} difficulty="medium" next="t-m01" />
         </Replayable>
         <div class="row">
           <ReviewBadge />

@@ -13,6 +13,7 @@ const PATHS = {
   help: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8M12 17h.01",
   share: "M12 15V4M8 7.5l4-4 4 4M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7",
   back: "M15 5l-7 7 7 7",
+  next: "M9 5l7 7-7 7",
   close: "M6 6l12 12M18 6L6 18",
   undo: "M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3",
   reset: "M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5",
@@ -26,6 +27,8 @@ const PATHS = {
   user: "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 20a7.5 7.5 0 0 1 15 0",
   trail: "M4 19h6v-6h5V7h5M4 19h.01M20 7h.01",
   check: "M5 12.5l4.5 4.5L19 7.5",
+  globe:
+    "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3z",
 } as const;
 
 export type IconName = keyof typeof PATHS;
@@ -55,7 +58,7 @@ export function Icon({
       viewBox="0 0 24 24"
       fill={filled ? "currentColor" : "none"}
       stroke="currentColor"
-      stroke-width="2"
+      stroke-width="1.6"
       stroke-linecap="round"
       stroke-linejoin="round"
       role={title ? "img" : undefined}

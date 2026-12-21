@@ -52,6 +52,8 @@ type TimerProps = {
 export function Timer({ seconds, limit }: TimerProps) {
   const t = useT();
   const left = limit === undefined ? undefined : Math.max(0, limit - seconds);
+  // The last 10 s of a countdown: warning colour, one soft pulse per second
+  // (the digits remount on each new second, which replays the animation).
   const low = left !== undefined && left <= 10;
   return (
     <span
@@ -59,7 +61,9 @@ export function Timer({ seconds, limit }: TimerProps) {
       role="timer"
       aria-label={t(left === undefined ? "level.elapsed" : "level.timeLeft")}
     >
-      {formatClock(left ?? seconds)}
+      <span key={low ? left : "clock"} class="timer__digits">
+        {formatClock(left ?? seconds)}
+      </span>
     </span>
   );
 }

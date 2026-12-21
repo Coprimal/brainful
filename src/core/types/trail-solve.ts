@@ -9,15 +9,10 @@ const DIRS: Cell[] = [
   [0, -1],
 ];
 
-/**
- * Count the solutions of a trail level, up to 2. Invalid data gives "none"
- * (it has no solution); a spent step budget gives "unknown".
- */
-export function unique(
-  data: unknown,
-): "unique" | "none" | "multiple" | "unknown" {
-  if (levelProblem(data) !== undefined) return "none";
-  const d = data as TrailData;
+type Search = { found: number; spent: boolean; first: Cell[] | undefined };
+
+/** Depth-first search for up to `limit` solutions; keeps the first one found. */
+function search(d: TrailData, limit: number): Search {
   const { w, h } = d;
   const k = d.clues.length;
   const clue: number[] = new Array(w * h).fill(0);
@@ -54,11 +49,16 @@ export function unique(
 
   let steps = 0;
   let found = 0;
+  let first: Cell[] | undefined;
+  const stack: number[] = [];
   const go = (head: number, count: number, next: number): void => {
-    if (found > 1 || steps > BUDGET) return;
+    if (found >= limit || steps > BUDGET) return;
     steps++;
     if (count === w * h) {
-      if (next === k && clue[head] === k) found++;
+      if (next === k && clue[head] === k) {
+        found++;
+        first ??= stack.map((i) => [i % w, Math.floor(i / w)] as Cell);
+      }
       return;
     }
     if (!reachesAll(head, w * h - count)) return;
@@ -67,15 +67,36 @@ export function unique(
       const n = clue[j] as number;
       if (n !== 0 && n !== next + 1) continue;
       seen[j] = true;
+      stack.push(j);
       go(j, count + 1, n === 0 ? next : n);
+      stack.pop();
       seen[j] = false;
     }
   };
 
   const start = clue.indexOf(1);
   seen[start] = true;
+  stack.push(start);
   go(start, 1, 1);
+  return { found, spent: steps > BUDGET, first };
+}
+
+/**
+ * Count the solutions of a trail level, up to 2. Invalid data gives "none"
+ * (it has no solution); a spent step budget gives "unknown".
+ */
+export function unique(
+  data: unknown,
+): "unique" | "none" | "multiple" | "unknown" {
+  if (levelProblem(data) !== undefined) return "none";
+  const { found, spent } = search(data as TrailData, 2);
   if (found > 1) return "multiple";
-  if (steps > BUDGET) return "unknown";
+  if (spent) return "unknown";
   return found === 1 ? "unique" : "none";
+}
+
+/** The first solution path found (the only one of a unique level), or undefined. */
+export function solve(data: unknown): Cell[] | undefined {
+  if (levelProblem(data) !== undefined) return undefined;
+  return search(data as TrailData, 1).first;
 }

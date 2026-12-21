@@ -1,8 +1,8 @@
 import type { TrailData } from "../../../core/types/trail-sim.ts";
-import type { DemoBeat } from "../../help/script.ts";
+import type { DemoText } from "../../help/script.ts";
 
 // The pure part of the trail guide: a made-up 3x3 board, the moves of its one
-// walk and the beat script. No DOM, no i18n runtime. The path is built by
+// walk and the instruction. No DOM, no i18n runtime. The path is built by
 // applying moves from the first clue and is checked by the core rule, so the
 // guide never draws a walk the game would refuse.
 
@@ -43,38 +43,8 @@ export function buildPath(data: TrailData, moves: Move[]): [number, number][] {
 
 export const PATH = buildPath(LEVEL, MOVES);
 
-/** The selector the hand aims at: the cell group's data attribute. */
-export const cellSelector = (x: number, y: number): string =>
-  `[data-cell='${x},${y}']`;
-
-const ORDER = {
-  en: "Connect the numbers in order",
-  vi: "Nối các số theo thứ tự",
+/** The instruction: one short sentence under the demo. */
+export const TEXT: DemoText = {
+  en: "Connect the numbers in order and fill every cell.",
+  vi: "Nối các số theo thứ tự và đi qua mọi ô.",
 };
-const FILL = { en: "Fill every cell", vi: "Đi qua mọi ô" };
-
-/** Index in PATH of the clue 2 cell: up to it the caption is about order. */
-const TWO = PATH.findIndex(([x, y]) =>
-  LEVEL.clues.some((c) => c.n === 2 && c.x === x && c.y === y),
-);
-
-/** One beat per cell: the path up to that cell is drawn, the hand drags in. */
-export const SCRIPT: DemoBeat[] = PATH.map(([x, y], i) => {
-  const prev = PATH[i - 1];
-  const last = i === PATH.length - 1;
-  return {
-    ms: last ? 1100 : 760,
-    caption: i <= TWO ? ORDER : FILL,
-    hand: prev
-      ? {
-          from: cellSelector(prev[0], prev[1]),
-          to: cellSelector(x, y),
-          action: "drag" as const,
-        }
-      : { to: cellSelector(x, y) },
-  };
-});
-
-/** The cells drawn in a beat. */
-export const pathAt = (beat: number): [number, number][] =>
-  PATH.slice(0, beat + 1);

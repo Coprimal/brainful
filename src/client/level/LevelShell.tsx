@@ -31,7 +31,7 @@ export function ShellTopBar(props: TopBarProps) {
     <header class="shell__bar">
       <div class="shell__bar-row">
         <a
-          class="shell__back btn btn--icon btn--ghost"
+          class="shell__back btn btn--icon btn--md btn--ghost"
           href="/"
           aria-label={t("common.back")}
         >
@@ -83,7 +83,13 @@ export function ReviewBadge() {
 /** What the shell hands the board slot; spread most of it into the view. */
 export type BoardApi = Pick<
   ViewProps,
-  "mode" | "submission" | "onSubmit" | "resetKey" | "undoKey" | "onCanUndo"
+  | "mode"
+  | "submission"
+  | "onSubmit"
+  | "resetKey"
+  | "undoKey"
+  | "onCanUndo"
+  | "hintKey"
 > & { locale: Locale };
 
 type ShellProps = {
@@ -91,6 +97,8 @@ type ShellProps = {
   /** The type's display name; the raw `type` shows when there is no entry. */
   typeName?: LocaleText;
   accent?: string;
+  /** Hint draws on the board (bumps `hintKey`); else the text hints sheet. */
+  boardHint?: boolean;
   /** The type's guide; "?" opens it, `auto` opens it on the first play. */
   help?: {
     type: string;
@@ -99,6 +107,8 @@ type ShellProps = {
     auto: boolean;
   };
   verify(submission: unknown): VerifyResult;
+  /** The next level's ID in play order (the celebrate card links to it). */
+  next?: string;
   /** The board slot; empty until a type has a client entry. */
   children?: (api: BoardApi) => ComponentChildren;
 };
@@ -107,8 +117,10 @@ export function LevelShell({
   level,
   typeName,
   accent,
+  boardHint,
   help,
   verify,
+  next,
   children,
 }: ShellProps) {
   const t = useT();
@@ -117,6 +129,8 @@ export function LevelShell({
   const [runKey, setRunKey] = useState(0); // restarts the clock
   const [undoKey, setUndoKey] = useState(0);
   const [canUndo, setCanUndo] = useState(false);
+  // Counts every Hint press; never goes back, so a reset never fires a hint.
+  const [hintKey, setHintKey] = useState(0);
   const [hintsOpen, setHintsOpen] = useState(false);
   const [hintsShown, setHintsShown] = useState(1);
   const [solved, setSolved] = useState<unknown>(undefined);
@@ -168,8 +182,9 @@ export function LevelShell({
       resetKey,
       undoKey,
       onCanUndo: setCanUndo,
+      hintKey,
     }),
-    [locale, done, solved, onSubmit, resetKey, undoKey],
+    [locale, done, solved, onSubmit, resetKey, undoKey, hintKey],
   );
   const frozen = timeUp || done;
 
@@ -188,7 +203,6 @@ export function LevelShell({
       />
       <h1 class="shell__title">{level.title[locale]}</h1>
       {level.prompt && <p class="shell__prompt">{level.prompt[locale]}</p>}
-      {done && <ReviewBadge />}
       <div class="shell__stage">
         <div
           class="shell__board"
@@ -204,7 +218,15 @@ export function LevelShell({
           </div>
         )}
       </div>
-      {done && <Celebrate seconds={seconds} />}
+      {/* Below the board, so the board never moves at the solve moment */}
+      {done && <ReviewBadge />}
+      {done && (
+        <Celebrate
+          seconds={seconds}
+          difficulty={level.difficulty}
+          next={next}
+        />
+      )}
       <div class="shell__actions">
         <Button
           variant="secondary"
@@ -228,8 +250,10 @@ export function LevelShell({
         <Button
           variant="secondary"
           icon="bulb"
-          disabled={frozen || hints.length === 0}
-          onClick={() => setHintsOpen(true)}
+          disabled={frozen || (!boardHint && hints.length === 0)}
+          onClick={() =>
+            boardHint ? setHintKey(hintKey + 1) : setHintsOpen(true)
+          }
         >
           {t("common.hint")}
         </Button>

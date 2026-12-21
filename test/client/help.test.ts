@@ -1,10 +1,5 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import {
-  checkScript,
-  type DemoBeat,
-  LOOP_PAUSE,
-  runScript,
-} from "../../src/client/help/script.ts";
+import { afterEach, describe, expect, it } from "vitest";
+import { checkText, type DemoText } from "../../src/client/help/script.ts";
 import {
   markSeen,
   resetSeenHere,
@@ -25,14 +20,10 @@ const memory = (initial?: string) => {
   };
 };
 
-const beat = (ms: number, en = "Go"): DemoBeat => ({
-  ms,
-  caption: { en, vi: en },
-});
+const text = (en: string): DemoText => ({ en, vi: en });
 
 afterEach(() => {
   resetSeenHere();
-  vi.useRealTimers();
 });
 
 describe("seen set", () => {
@@ -63,41 +54,15 @@ describe("seen set", () => {
   });
 });
 
-describe("runScript", () => {
-  it("loops through the beats and stops on cleanup", () => {
-    vi.useFakeTimers();
-    const seen: string[] = [];
-    const stop = runScript(
-      [beat(100), beat(200)],
-      { still: false },
-      (i, loop) => seen.push(`${i}:${loop}`),
-    );
-    vi.advanceTimersByTime(100);
-    vi.advanceTimersByTime(200 + LOOP_PAUSE);
-    expect(seen).toEqual(["0:0", "1:0", "0:1"]);
-    stop();
-    expect(vi.getTimerCount()).toBe(0);
-  });
-
-  it("shows only the last beat, with no timers, when still", () => {
-    vi.useFakeTimers();
-    const seen: number[] = [];
-    runScript([beat(100), beat(200)], { still: true }, (i) => seen.push(i));
-    expect(seen).toEqual([1]);
-    expect(vi.getTimerCount()).toBe(0);
-  });
-});
-
-describe("checkScript", () => {
-  it("accepts a short script and flags long captions and a third caption", () => {
-    expect(checkScript([beat(100, "Connect"), beat(100, "Fill")])).toEqual([]);
+describe("checkText", () => {
+  it("accepts a short sentence and flags a long or missing one", () => {
+    expect(checkText(text("Connect and fill"))).toEqual([]);
+    expect(checkText(text("a b c d e f g h i j k l"))).toEqual([]);
     expect(
-      checkScript([beat(100, "a b c d e f g h")]).some((p) =>
+      checkText(text("a b c d e f g h i j k l m")).some((p) =>
         p.includes("words"),
       ),
     ).toBe(true);
-    expect(checkScript([beat(1, "a"), beat(1, "b"), beat(1, "c")])).toContain(
-      "more than 2 captions",
-    );
+    expect(checkText({ en: "Go", vi: " " })).toEqual(["no vi text"]);
   });
 });

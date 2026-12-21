@@ -1,14 +1,32 @@
 /* Board styles. Colors come only from --board-* variables; units are cell units. */
 .bf-grid {
   display: block;
-  width: min(100%, 520px);
+  width: 100%; /* max-width comes from boardSize() in Grid */
   height: auto;
   margin-inline: auto;
   overflow: visible;
   touch-action: none;
+  overscroll-behavior: contain;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+.bf-grid {
+  /* Derived from the cell's own colour: a soft ink overlay darkens whatever is under it. */
+  --bf-hover: color-mix(in oklab, var(--board-ink) 7%, transparent);
+  --bf-wall-w: 0.08;
+}
+
+.bf-bg,
+.bf-regions,
+.bf-lines,
+.bf-regions-border,
+.bf-path-layer,
+.bf-walls,
+.bf-outline,
+.bf-content {
+  pointer-events: none;
 }
 
 .bf-bg {
@@ -41,33 +59,95 @@
 
 .bf-walls line {
   stroke: var(--board-wall);
-  stroke-width: 0.09;
+  stroke-width: var(--bf-wall-w);
   stroke-linecap: round;
 }
 
 .bf-outline {
   fill: none;
   stroke: var(--board-line-strong);
-  stroke-width: 0.05;
+  stroke-width: var(--bf-wall-w);
+}
+
+/* Path colour: --board-path to --board-path-2 by step (--bf-mix, set inline) */
+.bf-path-layer > * {
+  --bf-path: color-mix(
+    in oklab,
+    var(--board-path-2) var(--bf-mix, 0%),
+    var(--board-path)
+  );
 }
 
 .bf-path-tint {
-  fill: var(--board-path-glow);
-  opacity: 0.55;
+  fill: var(--bf-path);
+  opacity: 0.14;
 }
 
 .bf-path {
-  stroke: var(--board-path);
-  stroke-width: 0.3;
+  stroke: var(--bf-path, var(--board-path));
+  stroke-width: 0.26;
   stroke-linecap: round;
   stroke-linejoin: round;
   fill: none;
 }
 
-.bf-path-head {
+/* Live tail of a drag: drawn from the head toward the finger every frame
+   (PathLayer writes its geometry). Pointing back, it replaces the last
+   segment, shortened, so a retract is seen before the cell is left. */
+.bf-path-tail:not([data-on]),
+.bf-path-layer[data-retract] .bf-path[data-last] {
+  visibility: hidden;
+}
+
+/* The head: a soft halo (breathes while a drag is on) and a pen-tip dot.
+   It glides to the next cell in step with the segment that draws there. */
+.bf-path-head--glide {
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.bf-path-halo {
+  fill: var(--bf-path);
+  opacity: 0.18;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bf-path-halo.is-live {
+  animation: bf-breathe calc(var(--dur-slow) * 5) var(--ease-in-out) infinite;
+}
+
+@keyframes bf-breathe {
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+.bf-path-dot {
   fill: var(--board-cell);
-  stroke: var(--board-path);
+  stroke: var(--bf-path);
   stroke-width: 0.06;
+}
+
+/* Solve sheen: one light dash runs the full path once (offsets set inline) */
+.bf-path-sheen {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 0.12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.5;
+  stroke-dashoffset: var(--sheen-to);
+  animation: bf-sheen var(--dur-sheen) var(--ease-in-out) both;
+}
+
+@keyframes bf-sheen {
+  from {
+    stroke-dashoffset: var(--sheen-from);
+  }
+
+  to {
+    stroke-dashoffset: var(--sheen-to);
+  }
 }
 
 .bf-cell {
@@ -75,17 +155,45 @@
 }
 
 .bf-hit {
+  /* Inset (see Grid) so hover and focus never touch the grid lines or the border. */
   fill: transparent;
-  stroke: transparent;
-  stroke-width: 0.05;
+  stroke: none;
 }
 
 .bf-cell:focus-visible .bf-hit {
+  fill: var(--bf-hover);
   stroke: var(--board-accent);
+  stroke-width: 0.04;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .bf-cell:hover .bf-hit {
-    fill: var(--board-cell-alt);
+    fill: var(--bf-hover);
+  }
+}
+
+.bf-path.anim-draw {
+  animation-duration: var(--dur-press);
+}
+
+.bf-path--leaving {
+  stroke-dasharray: none;
+  animation: bf-retract var(--dur-press) var(--ease-out) both;
+}
+
+@keyframes bf-retract {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bf-path--leaving,
+  .bf-path-sheen {
+    display: none;
   }
 }

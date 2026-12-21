@@ -1,10 +1,13 @@
 import type { ClientType } from "../registry.ts";
+import { TrailArt } from "./Art.tsx";
 
-// The trail type's eager entry (registry.ts): its name and lazy loaders.
+// The trail type's eager entry (registry.ts): its name, art tile and lazy loaders.
 export const trail: ClientType = {
   name: { en: "Trail", vi: "Lối đi" },
   accent: "var(--accent-trail)",
   icon: "trail",
+  art: TrailArt,
   view: () => import("./View.tsx"),
   guide: () => import("./Guide.tsx"),
+  boardHint: true,
 };

@@ -35,7 +35,7 @@ export function Button(props: ButtonProps) {
       class={className}
       aria-label={iconOnly ? label : rest["aria-label"]}
     >
-      {icon && <Icon name={icon} size={size === "sm" ? 18 : 20} />}
+      {icon && <Icon name={icon} size={16} />}
       {iconOnly ? null : props.children}
     </button>
   );

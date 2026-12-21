@@ -1,12 +1,11 @@
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useRef } from "preact/hooks";
 import type { Hint } from "../../core/level.ts";
 import type { Locale } from "../i18n";
 import { useT } from "../i18n";
 import { useModal } from "../modal";
 import { Button } from "../ui/Button";
+import { Icon } from "../ui/Icon";
 import "./strings";
-
-const EXIT_MS = 120; // a little under --dur-fast: the exit is faster
 
 type HintsProps = {
   hints: readonly Hint[];
@@ -17,7 +16,7 @@ type HintsProps = {
   onClose(): void;
 };
 
-/** Bottom sheet: reveals the hints one at a time. Hint text is plain text. */
+/** Text hints for types without a board hint, one at a time. Plain text only. */
 export function HintsSheet({
   hints,
   locale,
@@ -27,67 +26,58 @@ export function HintsSheet({
 }: HintsProps) {
   const t = useT();
   const ref = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(false);
-  const closing = useRef(false);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const close = () => {
-    if (closing.current) return;
-    closing.current = true;
-    setOpen(false);
-    timer.current = setTimeout(onClose, EXIT_MS);
-  };
-  useModal(ref, close);
-  useEffect(() => {
-    // Two frames so the closed state is painted and the transition runs.
-    let inner = 0;
-    const outer = requestAnimationFrame(() => {
-      inner = requestAnimationFrame(() => setOpen(true));
-    });
-    return () => {
-      cancelAnimationFrame(outer);
-      cancelAnimationFrame(inner);
-      clearTimeout(timer.current);
-    };
-  }, []);
+  useModal(ref, onClose);
   const visible = hints.slice(0, shown);
   return (
-    <div class={open ? "sheet sheet--open" : "sheet"}>
+    <div class="backdrop">
       <button
         type="button"
-        class="sheet__bg"
+        class="backdrop__bg"
         tabIndex={-1}
         aria-hidden="true"
-        onClick={close}
+        onClick={onClose}
       />
       <div
         ref={ref}
-        class="sheet__panel"
+        class="dialog"
         role="dialog"
         aria-modal="true"
         aria-labelledby="hints-title"
         tabIndex={-1}
       >
-        <h2 id="hints-title" class="sheet__title">
-          {t("level.hintsTitle")}
-        </h2>
-        {visible.length === 0 ? (
-          <p class="sheet__empty">{t("level.noHints")}</p>
-        ) : (
-          <ol class="sheet__list" aria-live="polite">
-            {visible.map((h, i) => (
-              <li key={i} class="sheet__hint">
-                <span class="sheet__count">
-                  {t("level.hintOf", {
-                    n: String(i + 1),
-                    total: String(hints.length),
-                  })}
-                </span>
-                {h[locale]}
-              </li>
-            ))}
-          </ol>
-        )}
-        <div class="sheet__actions">
+        <div class="dialog__header">
+          <h2 id="hints-title" class="dialog__title">
+            {t("level.hintsTitle")}
+          </h2>
+          <button
+            type="button"
+            class="dialog__close"
+            aria-label={t("common.close")}
+            onClick={onClose}
+          >
+            <Icon name="close" size={16} />
+          </button>
+        </div>
+        <div class="dialog__body">
+          {visible.length === 0 ? (
+            <p class="hints__empty">{t("level.noHints")}</p>
+          ) : (
+            <ol class="hints__list" aria-live="polite">
+              {visible.map((h, i) => (
+                <li key={i} class="hints__item">
+                  <span class="hints__count">
+                    {t("level.hintOf", {
+                      n: String(i + 1),
+                      total: String(hints.length),
+                    })}
+                  </span>
+                  {h[locale]}
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+        <div class="dialog__footer">
           <Button
             variant="secondary"
             size="sm"
@@ -96,7 +86,7 @@ export function HintsSheet({
           >
             {t("level.nextHint")}
           </Button>
-          <Button size="sm" onClick={close}>
+          <Button size="sm" onClick={onClose}>
             {t("common.close")}
           </Button>
         </div>
