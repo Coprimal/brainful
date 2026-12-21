@@ -24,9 +24,8 @@ pnpm build
 
 ## Puzzle types
 
-- Built (v0): `trail`
-- Planned (Plan B): `sudoku6`, `balance`, `gems`, `blocks`, `lights`,
-  `nonogram`, `maze`
+`trail`, `sudoku6`, `balance`, `gems`, `blocks`, `lights` (Lanterns),
+`nonogram` (Pixel) and `maze`.
 
 Each type lives in `src/client/types/<type>/` and `src/core/types/<type>.ts`,
 and is named only there and in the two registries
