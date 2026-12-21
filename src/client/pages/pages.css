@@ -652,6 +652,30 @@ code {
   }
 }
 
+/* Closing (modal.ts adds .is-closing, then unmounts after the animation):
+   quicker than the entrance, back toward where it came from */
+.dialog.is-closing {
+  animation: dialog-out var(--dur-fast) var(--ease-out) both;
+  pointer-events: none;
+}
+
+.is-closing > .backdrop__bg {
+  animation: fade-out var(--dur-fast) var(--ease-out) both;
+}
+
+@keyframes dialog-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
 .dialog:focus {
   outline: none;
 }

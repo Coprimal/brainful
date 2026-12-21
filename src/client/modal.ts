@@ -4,16 +4,29 @@ import { useEffect, useLayoutEffect, useRef } from "preact/hooks";
 // The modal rules shared by every dialog: the page stops scrolling, the focus
 // moves into the dialog and stays inside (Tab and Shift+Tab wrap), Esc calls
 // `onClose`, the focus returns to the opener on close, and keys never reach
-// the page underneath.
+// the page underneath. Closing plays the exit (the dialog shrinks a little
+// and fades, the scrim fades) before `onClose` unmounts it: Esc does it, and
+// the dialog's own buttons and backdrop call the returned `close`.
 
 const FOCUSABLE =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
 
-/** `ref` = the dialog element (`tabIndex={-1}`); call once per dialog. */
+/** The exit's length in ms, read from the dialog's own animation (0 under reduced motion). */
+function exitMs(el: Element): number {
+  const d = getComputedStyle(el).animationDuration.split(",")[0]?.trim() ?? "";
+  const n = Number.parseFloat(d);
+  if (!Number.isFinite(n)) return 0;
+  return d.endsWith("ms") ? n : n * 1000;
+}
+
+/**
+ * `ref` = the dialog element (`tabIndex={-1}`); call once per dialog. Returns
+ * `close`: plays the exit, then calls `onClose` (once, however often it is called).
+ */
 export function useModal(
   ref: RefObject<HTMLElement | null>,
   onClose: () => void,
-): void {
+): () => void {
   // Layout-effect cleanups run before passive ones, so the focusin trap is
   // still attached when the opener is refocused: this flag disarms it first.
   const closing = useRef(false);
@@ -34,6 +47,22 @@ export function useModal(
   // (a click on the backdrop focuses the body).
   const close = useRef(onClose);
   close.current = onClose;
+  const leaving = useRef(false);
+  const exit = useRef(() => {
+    if (leaving.current) return;
+    leaving.current = true;
+    const dialog = ref.current;
+    const backdrop = dialog?.parentElement;
+    if (!dialog) {
+      close.current();
+      return;
+    }
+    dialog.classList.add("is-closing");
+    backdrop?.classList.add("is-closing");
+    const ms = exitMs(dialog);
+    if (ms <= 0) close.current();
+    else setTimeout(() => close.current(), ms);
+  });
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
@@ -42,7 +71,7 @@ export function useModal(
       const inside = at instanceof Node && dialog.contains(at);
       if (e.key === "Escape") {
         e.preventDefault();
-        close.current();
+        exit.current();
       } else if (e.key === "Tab") {
         const items = [
           ...dialog.querySelectorAll<HTMLElement>(FOCUSABLE),
@@ -74,4 +103,6 @@ export function useModal(
       document.removeEventListener("focusin", onFocus);
     };
   }, []);
+
+  return exit.current;
 }

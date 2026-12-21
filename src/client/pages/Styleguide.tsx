@@ -297,7 +297,7 @@ function ToastSection() {
 function Dialog({ onClose }: { onClose: () => void }) {
   const t = useT();
   const ref = useRef<HTMLDivElement>(null);
-  useModal(ref, onClose);
+  const close = useModal(ref, onClose);
   return (
     <div class="backdrop">
       <button
@@ -305,7 +305,7 @@ function Dialog({ onClose }: { onClose: () => void }) {
         class="backdrop__bg"
         tabIndex={-1}
         aria-hidden="true"
-        onClick={onClose}
+        onClick={close}
       />
       <div
         ref={ref}
@@ -323,7 +323,7 @@ function Dialog({ onClose }: { onClose: () => void }) {
             type="button"
             class="dialog__close"
             aria-label={t("common.close")}
-            onClick={onClose}
+            onClick={close}
           >
             <Icon name="close" size={16} />
           </button>
@@ -335,7 +335,7 @@ function Dialog({ onClose }: { onClose: () => void }) {
           <Button variant="secondary" size="sm">
             {t("common.hint")}
           </Button>
-          <Button size="sm" onClick={onClose}>
+          <Button size="sm" onClick={close}>
             {t("common.close")}
           </Button>
         </div>

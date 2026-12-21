@@ -45,7 +45,7 @@ export function HelpDialog({
   const [count, setCount] = useState(1);
   const [replay, setReplay] = useState(0);
   const [calm] = useState(prefersStill);
-  useModal(ref, onClose);
+  const close = useModal(ref, onClose);
 
   useEffect(() => {
     let live = true;
@@ -73,7 +73,7 @@ export function HelpDialog({
         class="backdrop__bg"
         tabIndex={-1}
         aria-hidden="true"
-        onClick={onClose}
+        onClick={close}
       />
       <div
         ref={ref}
@@ -91,7 +91,7 @@ export function HelpDialog({
             type="button"
             class="dialog__close"
             aria-label={t("common.close")}
-            onClick={onClose}
+            onClick={close}
           >
             <Icon name="close" size={16} />
           </button>
@@ -150,7 +150,7 @@ export function HelpDialog({
               {t("help.next")}
             </Button>
           ) : (
-            <Button size="sm" onClick={onClose}>
+            <Button size="sm" onClick={close}>
               {t("help.done")}
             </Button>
           )}

@@ -26,7 +26,7 @@ export function HintsSheet({
 }: HintsProps) {
   const t = useT();
   const ref = useRef<HTMLDivElement>(null);
-  useModal(ref, onClose);
+  const close = useModal(ref, onClose);
   const visible = hints.slice(0, shown);
   return (
     <div class="backdrop">
@@ -35,7 +35,7 @@ export function HintsSheet({
         class="backdrop__bg"
         tabIndex={-1}
         aria-hidden="true"
-        onClick={onClose}
+        onClick={close}
       />
       <div
         ref={ref}
@@ -53,7 +53,7 @@ export function HintsSheet({
             type="button"
             class="dialog__close"
             aria-label={t("common.close")}
-            onClick={onClose}
+            onClick={close}
           >
             <Icon name="close" size={16} />
           </button>
@@ -86,7 +86,7 @@ export function HintsSheet({
           >
             {t("level.nextHint")}
           </Button>
-          <Button size="sm" onClick={onClose}>
+          <Button size="sm" onClick={close}>
             {t("common.close")}
           </Button>
         </div>
