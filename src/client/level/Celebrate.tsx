@@ -1,20 +1,38 @@
+import type { Earned } from "../../core/economy/solve.ts";
 import type { Level } from "../../core/level.ts";
 import { useT } from "../i18n";
+import { Button } from "../ui/Button";
 import { DifficultyChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
+import { Stars } from "./Hints";
 import "./strings";
 import { formatClock } from "./Timer";
 
 type Props = {
   seconds: number;
   difficulty: Level["difficulty"];
+  /** Undefined until the solve is saved; null when it was not. */
+  earned: Earned | null | undefined;
   /** The next level's ID in play order; none: only Home. */
   next?: string;
+  onShare(): void;
 };
 
-/** Rises after the board's solve sheen (shell.css): time, difficulty, what next. */
-export function Celebrate({ seconds, difficulty, next }: Props) {
+/** What the stars were for, beyond solving the level. */
+const BONUSES = ["noHint", "daily", "trio", "streak"] as const;
+
+/** Rises after the board's solve sheen (shell.css): time, stars, what next. */
+export function Celebrate({
+  seconds,
+  difficulty,
+  earned,
+  next,
+  onShare,
+}: Props) {
   const t = useT();
+  const total = earned
+    ? earned.base + BONUSES.reduce((n, k) => n + earned[k], 0)
+    : 0;
   return (
     <section class="card celebrate" aria-live="polite">
       <h2 class="celebrate__label">
@@ -25,6 +43,28 @@ export function Celebrate({ seconds, difficulty, next }: Props) {
       </h2>
       <p class="celebrate__time">{formatClock(seconds)}</p>
       <DifficultyChip difficulty={difficulty} />
+      {/* Keeps its height while the solve is being saved */}
+      {earned !== null && (
+        <div class="celebrate__stars">
+          {earned && total > 0 && (
+            <>
+              <strong class="celebrate__total">
+                <Stars n={total} plus />
+              </strong>
+              <span class="celebrate__bonuses">
+                {BONUSES.filter((k) => earned[k] > 0).map((k) => (
+                  <span key={k}>
+                    {t(`bonus.${k}`)} +{earned[k]}
+                  </span>
+                ))}
+              </span>
+            </>
+          )}
+          {earned && total === 0 && (
+            <span class="note">{t("level.practice")}</span>
+          )}
+        </div>
+      )}
       <div class="celebrate__actions">
         <a
           class={
@@ -41,6 +81,9 @@ export function Celebrate({ seconds, difficulty, next }: Props) {
           </a>
         )}
       </div>
+      <Button variant="ghost" size="sm" icon="share" onClick={onShare}>
+        {t("level.share")}
+      </Button>
     </section>
   );
 }

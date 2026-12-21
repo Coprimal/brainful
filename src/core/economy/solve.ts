@@ -8,7 +8,7 @@ import {
   streakEarn,
   trioEarn,
 } from "./ledger.ts";
-import { STREAK_STARS } from "./rules.ts";
+import { NO_HINT_STARS, STREAK_STARS } from "./rules.ts";
 import { earnFor } from "./stars.ts";
 import { freezeDays, streakOf } from "./streak.ts";
 
@@ -83,4 +83,31 @@ export function solveEntries(
     }
   }
   return out;
+}
+
+/** What a solve earned, by kind; all 0 for a practice solve that completes nothing. */
+export type Earned = {
+  base: number;
+  noHint: number;
+  daily: number;
+  trio: number;
+  streak: number;
+};
+
+/** The parts of the rows `solveEntries` gave for one solve. */
+export function earnedOf(
+  rows: readonly LedgerEntry[],
+  hinted: boolean,
+): Earned {
+  const sum = (reason: LedgerEntry["reason"]) =>
+    rows.reduce((n, e) => (e.reason === reason ? n + e.amount : n), 0);
+  const solve = sum("solve");
+  const noHint = solve > 0 && !hinted ? NO_HINT_STARS : 0;
+  return {
+    base: solve - noHint,
+    noHint,
+    daily: sum("daily"),
+    trio: sum("trio"),
+    streak: sum("streak"),
+  };
 }

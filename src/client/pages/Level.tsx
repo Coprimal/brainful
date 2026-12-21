@@ -1,5 +1,6 @@
 import type { ComponentType } from "preact";
 import { useEffect, useState } from "preact/hooks";
+import { useLocation } from "preact-iso";
 import { type Level as LevelData, LevelId } from "../../core/level.ts";
 import type { LevelType } from "../../core/registry.ts";
 import { useAdmin } from "../admin.ts";
@@ -42,6 +43,8 @@ async function load(id: string | undefined): Promise<Loaded | "missing"> {
 export function Level({ id }: { id?: string }) {
   const t = useT();
   const admin = useAdmin();
+  // ?play=1: play even a solved level; ?day=: a past Puzzle of the Day.
+  const { play, day } = useLocation().query;
   const [state, setState] = useState<Loaded | "missing" | "failed" | null>(
     null,
   );
@@ -67,11 +70,12 @@ export function Level({ id }: { id?: string }) {
       </section>
     );
   }
-  if (state === null) return <LevelSkeleton />;
+  // Never the old level under a new address.
+  if (state === null || state.level.id !== id) return <LevelSkeleton />;
   const { level, core, client, View, autoHelp, next } = state;
   return (
     <LevelShell
-      key={level.id}
+      key={`${level.id} ${play} ${day}`}
       level={level}
       typeName={client?.name}
       accent={client?.accent}
@@ -86,6 +90,8 @@ export function Level({ id }: { id?: string }) {
       }
       verify={(submission) => core.verify(level, submission)}
       next={next}
+      replay={play === "1"}
+      dailyDay={day}
       solution={admin ? () => core.solution(level.data) : undefined}
     >
       {(api) => View && <View level={level} {...api} />}

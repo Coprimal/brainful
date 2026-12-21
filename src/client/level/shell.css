@@ -62,6 +62,7 @@
 
 .shell__type {
   margin-inline: var(--space-1);
+  color: inherit;
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
 }
@@ -137,6 +138,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* The "+30 s" button in a countdown's last seconds */
+.shell__extend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-h-sm);
+}
+
+.shell__extend .btn {
+  --rise: 4px;
+  animation: fade-up var(--dur-base) var(--ease-out);
+}
+
+/* A favorite: the heart fills */
+.btn.is-hearted .icon {
+  fill: currentColor;
+  color: var(--coral);
 }
 
 /* Admin mode only */
@@ -303,34 +323,60 @@
   flex: 1 1 0;
 }
 
-/* Text hints (types without a board hint), inside the shared .dialog */
-.hints__list {
+/* The stars a solve earned; the height is kept while it is being saved */
+.celebrate__stars {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.hints__item {
-  display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: var(--space-1);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--sun-50);
-  overflow-wrap: anywhere;
+  min-height: 48px;
 }
 
-.hints__count {
-  color: var(--muted);
-  font-size: var(--text-xs);
+.celebrate__total {
+  font-size: var(--text-xl);
   font-weight: var(--weight-semibold);
 }
 
-.hints__empty {
+.celebrate__bonuses {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-3);
   color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stars__icon {
+  color: var(--sun);
+}
+
+.hint__balance {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--weight-medium);
+}
+
+.share__text {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--subtle);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.share__sites {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
 }
 
 /* The bar's last tool: its glyph on the column's end edge (see .shell__back) */

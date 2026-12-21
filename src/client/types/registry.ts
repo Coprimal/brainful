@@ -41,6 +41,12 @@ export type ViewProps = {
    * one hint on the board itself (for trail: draws the next correct cell).
    */
   hintKey: number;
+  /**
+   * Tells the shell that the next hint would show nothing new (no way on, or a
+   * step shown before), so it is free. Only for a view whose hint may leave
+   * the board as it is.
+   */
+  onHintIdle(idle: boolean): void;
 };
 
 export type GuideProps = { locale: Locale };

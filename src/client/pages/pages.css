@@ -250,7 +250,7 @@
   }
 }
 
-/* Home: a compact hero, then the level cards in play order */
+/* Home: a compact hero, then the level cards */
 .home {
   gap: var(--space-5);
 }
@@ -279,7 +279,7 @@
 }
 
 /* Responsive: 1 column on a phone, 2 to 3 wider (inside --content-max) */
-.home__list {
+.lcards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: var(--space-3);
@@ -288,7 +288,7 @@
   list-style: none;
 }
 
-.home__failed {
+.load-failed {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -296,14 +296,14 @@
 }
 
 /* Enter stagger on the item; press and lift on the card (no pinned transform) */
-.home__item {
+.lcard__item {
   --rise: 6px;
   animation: fade-up var(--dur-slow) var(--ease-out)
     calc(var(--i, 0) * var(--stagger)) backwards;
 }
 
 /* One link per card: a tinted header strip (type art, then "<Type> #n" over the difficulty chip and a timed clock), then a body holding only Play */
-.home__card {
+.lcard__card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -319,11 +319,11 @@
   transition: transform var(--dur-base) var(--ease-out);
 }
 
-.home__card:focus-visible {
+.lcard__card:focus-visible {
   outline-offset: var(--ring-offset);
 }
 
-.home__head {
+.lcard__head {
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -339,7 +339,7 @@
 }
 
 /* The tile sits on the strip with a hairline ring, so it reads as a tile */
-.home__art {
+.lcard__art {
   display: grid;
   flex: none;
   place-items: center;
@@ -354,14 +354,14 @@
 }
 
 /* Right of the tile: the type's name, then the level's chips */
-.home__meta {
+.lcard__meta {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
   min-width: 0;
 }
 
-.home__type {
+.lcard__type {
   font-size: var(--text-base);
   font-weight: var(--weight-medium);
   line-height: var(--leading-tight);
@@ -370,7 +370,7 @@
 }
 
 /* Below the strip: only the Play affordance */
-.home__body {
+.lcard__body {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
@@ -378,11 +378,11 @@
   padding: var(--space-3) var(--space-4);
 }
 
-.home__no {
+.lcard__no {
   color: var(--muted);
 }
 
-.home__chips {
+.lcard__chips {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -390,7 +390,7 @@
 }
 
 /* Timed levels: a clock only; hovering it shows "Timed" (not the limit) */
-.home__timed {
+.lcard__timed {
   position: relative;
   display: inline-flex;
   padding: 2px;
@@ -398,7 +398,7 @@
 }
 
 /* Our own tooltip (the native title is slow and plain): below the clock and ending at it, so the pointer (which points down-right) does not cover it; above would cover the title */
-.home__tip {
+.lcard__tip {
   position: absolute;
   top: calc(100% + 4px);
   right: 0;
@@ -420,14 +420,14 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .home__timed:hover .home__tip {
+  .lcard__timed:hover .lcard__tip {
     opacity: 1;
     transform: none;
   }
 }
 
 /* The Play affordance: looks like an outline button, part of the one link */
-.home__play {
+.lcard__play {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -440,17 +440,17 @@
   font-weight: var(--weight-medium);
 }
 
-.home__go {
+.lcard__go {
   color: var(--muted);
 }
 
 /* Hover: the card lifts on a soft shadow, the tile tilts, the Play arrow
    nudges right. Transform and opacity only. */
-.home__item {
+.lcard__item {
   position: relative;
 }
 
-.home__item::before {
+.lcard__item::before {
   position: absolute;
   inset: 0;
   border-radius: var(--radius-lg);
@@ -463,58 +463,58 @@
     transform var(--dur-base) var(--ease-out);
 }
 
-.home__art,
-.home__go {
+.lcard__art,
+.lcard__go {
   transition: transform var(--dur-base) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .home__item:hover::before {
+  .lcard__item:hover::before {
     opacity: 1;
     transform: translateY(-3px);
   }
 
-  .home__card:hover {
+  .lcard__card:hover {
     border-color: var(--line-strong);
     transform: translateY(-3px);
   }
 
-  .home__card:hover .home__art {
+  .lcard__card:hover .lcard__art {
     transform: rotate(-4deg) scale(1.06);
   }
 
-  .home__card:hover .home__play {
+  .lcard__card:hover .lcard__play {
     background: var(--subtle);
   }
 
-  .home__card:hover .home__go {
+  .lcard__card:hover .lcard__go {
     color: var(--ink);
     transform: translateX(3px);
   }
 }
 
-.home__card:active {
+.lcard__card:active {
   transform: scale(0.98);
 }
 
 /* Solved here: the card fades back a little (full on hover or focus) and a
    green check sits on its top corner, outside the faded card */
-.home__item.is-solved .home__card {
+.lcard__item.is-solved .lcard__card {
   opacity: 0.6;
   transition:
     transform var(--dur-base) var(--ease-out),
     opacity var(--dur-base) var(--ease-out);
 }
 
-.home__item.is-solved .home__card:focus-visible {
+.lcard__item.is-solved .lcard__card:focus-visible {
   opacity: 1;
 }
 
-.home__item.is-solved .home__head {
+.lcard__item.is-solved .lcard__head {
   padding-inline-end: calc(var(--space-3) + 30px);
 }
 
-.home__done {
+.lcard__done {
   position: absolute;
   top: var(--space-3);
   inset-inline-end: var(--space-3);
@@ -530,7 +530,7 @@
   transition: transform var(--dur-base) var(--ease-out);
 }
 
-.home__sr {
+.lcard__sr {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -542,13 +542,106 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .home__item.is-solved:hover .home__card {
+  .lcard__item.is-solved:hover .lcard__card {
     opacity: 1;
   }
 
-  .home__item.is-solved:hover .home__done {
+  .lcard__item.is-solved:hover .lcard__done {
     transform: translateY(-3px);
   }
+}
+
+/* A favorite's heart, among the card's marks */
+.lcard__timed.is-heart {
+  color: var(--coral);
+}
+
+/* The levels of one type */
+.levels__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.levels__title {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.levels__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* One choice of a few, as links */
+.segments {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--radius-md);
+  background: var(--subtle);
+}
+
+.segments__item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.segments__item[aria-current] {
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .segments__item:hover {
+    color: var(--ink);
+  }
+}
+
+@media (pointer: coarse) {
+  .segments__item {
+    min-height: 40px;
+  }
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.pager__at {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Guests: a slim note under the top bar */
+.banner {
+  border-bottom: 1px solid var(--line);
+  background: var(--sun-50);
+  font-size: var(--text-sm);
+}
+
+.banner__in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-1) max(var(--space-4), env(safe-area-inset-right))
+    var(--space-1) max(var(--space-4), env(safe-area-inset-left));
 }
 
 /* Styleguide */
@@ -790,6 +883,18 @@ code {
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
   border-top: 1px solid var(--line);
+}
+
+/* The first visit's welcome: centered, no header or footer */
+.welcome .dialog__body {
+  align-items: stretch;
+  padding: var(--space-5);
+  text-align: center;
+}
+
+.welcome img {
+  align-self: center;
+  border-radius: var(--radius-md);
 }
 
 /* Motion samples */

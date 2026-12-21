@@ -1,9 +1,5 @@
 import { monthStart, weekStart } from "../day.ts";
-import {
-  DIFFICULTY_ORDER,
-  type Difficulty,
-  type LevelEntry,
-} from "../level.ts";
+import type { Difficulty, LevelEntry } from "../level.ts";
 
 // The daily, weekly and monthly picks: the same for everyone, worked out from
 // the date alone. A pick only looks at levels added before its period starts,
@@ -97,7 +93,7 @@ export function trio<T extends Pickable>(
   day: string,
 ): T[] {
   const next = random(`trio:${day}`);
-  const pools = (Object.keys(DIFFICULTY_ORDER) as Difficulty[])
+  const pools = (["easy", "medium", "hard"] as const)
     .map((d) => poolFor(levels, day, day, d))
     .filter((pool) => pool.length > 0);
   const types = pools.map((pool) => {

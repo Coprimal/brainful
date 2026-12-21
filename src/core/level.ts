@@ -1,6 +1,7 @@
 import { z } from "zod";
+import { LEVEL_ID } from "./level-id.ts";
 
-export const LevelId = z.string().regex(/^[a-z][a-z0-9-]{2,31}$/);
+export const LevelId = z.string().regex(LEVEL_ID);
 
 export const LocaleText = z.object({
   en: z.string().min(1),

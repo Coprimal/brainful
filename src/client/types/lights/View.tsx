@@ -76,6 +76,7 @@ const HintRing = () => (
 export default function LightsView(props: ViewProps) {
   const { level, mode, onSubmit, resetKey, undoKey, onCanUndo, hintKey } =
     props;
+  const { onHintIdle } = props;
   const data = level.data as LightsData;
   const { w, h } = data;
   const t = useT();
@@ -93,6 +94,8 @@ export default function LightsView(props: ViewProps) {
   const [pressed, setPressed] = useState<number | null>(null);
   const [refused, setRefused] = useState(0);
   const count = useRef(0);
+  // The boards (their taps) a hint was shown on since the last reset.
+  const hintedAt = useRef(new Set<string>());
   const rootRef = useRef<SVGSVGElement>(null) as RefObject<SVGSVGElement>;
 
   const show = (next: readonly number[]) => {
@@ -143,6 +146,7 @@ export default function LightsView(props: ViewProps) {
     setShake(false);
     markSolved(false);
     setHinted(null);
+    hintedAt.current.clear();
     setPressed(null);
     setRefused(0);
   }, [resetKey]); // eslint-disable-line
@@ -165,12 +169,24 @@ export default function LightsView(props: ViewProps) {
     if (review || solvedRef.current) return;
     const used = tapsRef.current;
     const hnt = hintFrom(data, boardOf(data, used), used.length);
-    if (hnt?.kind === "cell") setHinted({ i: hnt.i, n: ++count.current });
-    else if (hnt?.kind === "stuck") {
+    if (hnt?.kind === "cell") {
+      setHinted({ i: hnt.i, n: ++count.current });
+      hintedAt.current.add(used.join());
+    } else if (hnt?.kind === "stuck") {
       setHinted(null);
       toast(t("lights.stuck"));
     }
   }, [hintKey]); // eslint-disable-line
+
+  // A stuck board has no hint, and the same board always the same one.
+  useEffect(() => {
+    onHintIdle(
+      !review &&
+        !solved &&
+        (hintedAt.current.has(taps.join()) ||
+          hintFrom(data, boardOf(data, taps), taps.length)?.kind === "stuck"),
+    );
+  }, [taps, hinted, review, solved, data, onHintIdle]);
 
   useEffect(() => {
     onCanUndo(!review && taps.length > 0);

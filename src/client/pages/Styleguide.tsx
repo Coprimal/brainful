@@ -614,10 +614,16 @@ function CardsSection() {
     <Section title={t("styleguide.cards")}>
       <div class="sg-stack">
         <Replayable>
-          <TimeUpCard onPlayAgain={() => {}} />
+          <TimeUpCard onPlayAgain={() => {}} onMoreTime={() => {}} />
         </Replayable>
         <Replayable>
-          <Celebrate seconds={95} difficulty="medium" next="t-m01" />
+          <Celebrate
+            seconds={95}
+            difficulty="medium"
+            earned={{ base: 2, noHint: 1, daily: 3, trio: 0, streak: 0 }}
+            next="t-m01"
+            onShare={() => {}}
+          />
         </Replayable>
         <div class="row">
           <ReviewBadge />

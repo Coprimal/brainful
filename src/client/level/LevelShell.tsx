@@ -1,9 +1,18 @@
 import type { ComponentChildren } from "preact";
-import { useCallback, useMemo, useState } from "preact/hooks";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "preact/hooks";
+import { TIME_BONUS_MS, TIME_PRICE } from "../../core/economy/rules.ts";
+import type { Earned } from "../../core/economy/solve.ts";
 import type { Level, LocaleText } from "../../core/level.ts";
 import type { VerifyResult } from "../../core/types/common.ts";
 import { HelpDialog } from "../help/HelpDialog";
 import { type Locale, useLocale, useT } from "../i18n";
+import { game, type Solve, useGame } from "../store/game.ts";
 import type { ClientType, ViewProps } from "../types/registry";
 import { Button } from "../ui/Button";
 import { DifficultyChip, NumberChip } from "../ui/Chip";
@@ -11,19 +20,24 @@ import { Icon } from "../ui/Icon";
 import { toast } from "../ui/Toast";
 import { Celebrate } from "./Celebrate";
 import { levelCode } from "./code.ts";
-import { HintsSheet } from "./Hints";
-import { markSolved } from "./solved.ts";
-import { Timer, useClock } from "./Timer";
+import { HintSheet, Stars } from "./Hints";
+import { type ShareData, ShareSheet, systemShare } from "./Share";
+import { SolvedView } from "./SolvedView";
+import { formatClock, Timer, useClock } from "./Timer";
 import "./shell.css";
 import "./strings";
 
 type TopBarProps = {
   typeName: string;
+  /** The list of this type's levels. */
+  typeHref?: string;
   difficulty: Level["difficulty"];
   /** The level's number within its type, shown as a "#n" chip. */
   no?: number;
   /** The timer node (a <Timer /> in the shell). */
   timer: ComponentChildren;
+  /** Among the player's favorites. */
+  hearted?: boolean;
   onHeart(): void;
   onHelp(): void;
   onShare(): void;
@@ -41,7 +55,9 @@ export function ShellTopBar(props: TopBarProps) {
         >
           <Icon name="back" size={20} />
         </a>
-        <span class="shell__type">{props.typeName}</span>
+        <a class="shell__type" href={props.typeHref}>
+          {props.typeName}
+        </a>
         {props.no !== undefined && <NumberChip no={props.no} />}
         <DifficultyChip difficulty={props.difficulty} />
         <span class="shell__spacer" />
@@ -51,6 +67,8 @@ export function ShellTopBar(props: TopBarProps) {
           <Button
             variant="icon"
             icon="heart"
+            class={props.hearted ? "is-hearted" : undefined}
+            aria-pressed={!!props.hearted}
             label={t("level.favorite")}
             onClick={props.onHeart}
           />
@@ -72,13 +90,32 @@ export function ShellTopBar(props: TopBarProps) {
   );
 }
 
-export function TimeUpCard({ onPlayAgain }: { onPlayAgain(): void }) {
+/** Buys 30 more seconds of a timed level. */
+function MoreTime({ onClick }: { onClick(): void }) {
+  const t = useT();
+  return (
+    <Button variant="secondary" size="sm" icon="clock" onClick={onClick}>
+      {t("level.moreTime", { n: String(TIME_BONUS_MS / 1000) })}
+      <Stars n={TIME_PRICE} />
+    </Button>
+  );
+}
+
+export function TimeUpCard({
+  onPlayAgain,
+  onMoreTime,
+}: {
+  onPlayAgain(): void;
+  /** Absent without the stars for it. */
+  onMoreTime?(): void;
+}) {
   const t = useT();
   return (
     <section class="card timeup anim-pop" role="alert">
       <h2 class="card__title">{t("level.timeUp")}</h2>
       <p>{t("level.timeUpText")}</p>
       <Button onClick={onPlayAgain}>{t("level.playAgain")}</Button>
+      {onMoreTime && <MoreTime onClick={onMoreTime} />}
     </section>
   );
 }
@@ -99,6 +136,7 @@ export type BoardApi = Pick<
   | "undoKey"
   | "onCanUndo"
   | "hintKey"
+  | "onHintIdle"
 > & { locale: Locale };
 
 type ShellProps = {
@@ -106,7 +144,7 @@ type ShellProps = {
   /** The type's display name; the raw `type` shows when there is no entry. */
   typeName?: LocaleText;
   accent?: string;
-  /** Hint draws on the board (bumps `hintKey`); else the text hints sheet. */
+  /** Hint draws on the board (bumps `hintKey`); else there are no hints. */
   boardHint?: boolean;
   /** The type's guide; "?" opens it, `auto` opens it on the first play. */
   help?: {
@@ -118,6 +156,10 @@ type ShellProps = {
   verify(submission: unknown): VerifyResult;
   /** The next level's ID in play order (the celebrate card links to it). */
   next?: string;
+  /** Straight to play, even when it was solved before. */
+  replay?: boolean;
+  /** Opened from the archive: the day it was the puzzle of. */
+  dailyDay?: string;
   /** Admin mode only: a submission that solves the level, or null. */
   solution?: () => unknown;
   /** The board slot; empty until a type has a client entry. */
@@ -132,29 +174,42 @@ export function LevelShell({
   help,
   verify,
   next,
+  replay,
+  dailyDay,
   solution,
   children,
 }: ShellProps) {
   const t = useT();
   const locale = useLocale();
+  const { solves, hearts, balance, ledger, theme } = useGame();
+  // Solved before (and still a solution): the level opens on that board.
+  const [past, setPast] = useState<Solve | undefined>(() => {
+    const solve = replay ? undefined : game.state().solves[level.id];
+    return solve && verify(solve.submission).ok ? solve : undefined;
+  });
   const [resetKey, setResetKey] = useState(0);
   const [runKey, setRunKey] = useState(0); // restarts the clock
   const [undoKey, setUndoKey] = useState(0);
   const [canUndo, setCanUndo] = useState(false);
   // Counts every Hint press; never goes back, so a reset never fires a hint.
   const [hintKey, setHintKey] = useState(0);
-  const [hintsOpen, setHintsOpen] = useState(false);
-  const [hintsShown, setHintsShown] = useState(1);
-  const [solved, setSolved] = useState<unknown>(undefined);
-  const [done, setDone] = useState(false);
+  const [hintIdle, setHintIdle] = useState(false); // the next one shows nothing new
+  const [hintOpen, setHintOpen] = useState(false);
+  const hintsUsed = useRef(0); // on this board, since the last reset
+  const [solved, setSolved] = useState<unknown>(past?.submission);
+  const [done, setDone] = useState(!!past);
+  const [earned, setEarned] = useState<Earned | null>();
+  const [extra, setExtra] = useState(0); // seconds bought in this play
+  const [sharing, setSharing] = useState<ShareData | null>(null);
   // Admin's solution on the board (null: hidden). Never counts as a solve.
   const [revealed, setRevealed] = useState<unknown>(null);
   const showing = revealed !== null;
-  const [helpOpen, setHelpOpen] = useState(!!help?.auto);
+  const [helpOpen, setHelpOpen] = useState(!!help?.auto && !past);
   // The clock starts only after an auto-opened guide is closed.
-  const [started, setStarted] = useState(!help?.auto);
+  const [started, setStarted] = useState(!helpOpen);
 
-  const limit = level.timeLimit;
+  const limit =
+    level.timeLimit === undefined ? undefined : level.timeLimit + extra;
   // A count-up clock waits while the guide is open; a countdown never does.
   // The clock halts by itself at the limit, until "Play again".
   const seconds = useClock(
@@ -163,31 +218,95 @@ export function LevelShell({
     limit,
   );
   const timeUp = !done && !showing && limit !== undefined && seconds >= limit;
+  // Out of time closes the hint sheet for good: more time must not reopen it.
+  useEffect(() => {
+    if (timeUp) setHintOpen(false);
+  }, [timeUp]);
 
-  const soon = () => toast(t("level.soon"));
-  const openHelp = help ? () => setHelpOpen(true) : soon;
+  // The play starts when its clock does; the solve and extra time name it.
+  const playing = started && !done && !showing;
+  const play = useRef<Promise<string>>(undefined);
+  useEffect(() => {
+    if (playing) play.current = game.start(level, { dailyDay });
+  }, [playing, runKey]);
+  const clock = useRef(0);
+  clock.current = seconds;
+
+  const openHelp = () => help && setHelpOpen(true);
   const closeHelp = () => {
     setHelpOpen(false);
     setStarted(true);
   };
-  const hints = level.hints ?? [];
+  const heart = () => void game.toggleHeart(level.id);
+  const hearted = hearts.includes(level.id);
+
+  const taken = ledger.filter(
+    (e) => e.reason === "hint" && e.levelId === level.id,
+  ).length;
+  /** The n-th hint of a level is paid for once; on a fresh board it is free. */
+  const askHint = () => {
+    if (hintIdle) setHintKey((k) => k + 1);
+    else if (hintsUsed.current < taken) showHint();
+    else setHintOpen(true);
+  };
+  const showHint = () => {
+    hintsUsed.current++;
+    setHintKey((k) => k + 1);
+  };
+  const takeHint = async () => {
+    const result = await game.takeHint(level.id, hintsUsed.current + 1);
+    if (!result.ok) toast(t("level.failed"));
+    return result.ok;
+  };
+
+  const moreTime = async () => {
+    const id = await play.current;
+    const result = id ? await game.extendTime(id) : undefined;
+    if (result?.ok) {
+      // From now when the time is up: a tab that slept is far past its limit.
+      const base = level.timeLimit ?? 0;
+      setExtra(
+        (s) => Math.max(clock.current, base + s) + TIME_BONUS_MS / 1000 - base,
+      );
+    } else toast(t("level.failed"));
+  };
+  const left = limit === undefined ? undefined : limit - seconds;
+  const canExtend = playing && balance >= TIME_PRICE;
 
   const onSubmit = useCallback(
     (submission: unknown): VerifyResult => {
       const result = verify(submission);
       if (result.ok) {
-        markSolved(level.id);
         setSolved(submission);
         setDone(true);
+        save(submission);
       }
       return result;
     },
     [verify, level.id],
   );
-  const playAgain = () => {
-    setRunKey(runKey + 1);
+  /** The card is up already; the stars fill in once the solve is saved. */
+  const save = async (submission: unknown) => {
+    const ms = clock.current * 1000;
+    const id = await play.current;
+    const result = id
+      ? await game.solve(id, submission, ms)
+      : ({ ok: false, reason: "unknown-play" } as const);
+    setEarned(result.ok ? result.earned : null);
+    if (!result.ok) toast(t(`unsaved.${result.reason}`));
+  };
+  const resetBoard = () => {
     setResetKey(resetKey + 1);
     setCanUndo(false);
+    hintsUsed.current = 0;
+  };
+  const playAgain = () => {
+    setRunKey(runKey + 1);
+    setDone(false);
+    setPast(undefined);
+    setEarned(undefined);
+    setExtra(0);
+    resetBoard();
   };
   const toggleSolution = () => {
     if (showing) {
@@ -211,6 +330,7 @@ export function LevelShell({
       undoKey,
       onCanUndo: setCanUndo,
       hintKey,
+      onHintIdle: setHintIdle,
     }),
     [
       locale,
@@ -227,6 +347,28 @@ export function LevelShell({
   const frozen = timeUp || done || showing;
   const name = typeName ? typeName[locale] : level.type;
 
+  const share = async () => {
+    const what = `${name} ${levelCode(level)}`;
+    const difficulty = t(`difficulty.${level.difficulty}`);
+    const noHints = past ? !past.hinted : taken === 0;
+    const time = past ? past.ms / 1000 : seconds;
+    const data = {
+      text: done
+        ? [
+            "Brainful",
+            what,
+            difficulty,
+            formatClock(time),
+            ...(noHints ? [t("share.noHints")] : []),
+          ].join(" · ")
+        : t("share.challenge", { level: what, difficulty }),
+      url: `${location.origin}/play/${level.id}`,
+    };
+    const result = await systemShare(data);
+    if (result === "shared") void game.share();
+    if (result === "none") setSharing(data);
+  };
+
   return (
     <section
       class="shell"
@@ -234,12 +376,20 @@ export function LevelShell({
     >
       <ShellTopBar
         typeName={name}
+        typeHref={`/type/${level.type}`}
         no={level.no}
         difficulty={level.difficulty}
-        timer={<Timer seconds={seconds} limit={limit} />}
-        onHeart={soon}
+        timer={
+          past ? (
+            <Timer seconds={past.ms / 1000} />
+          ) : (
+            <Timer seconds={seconds} limit={limit} />
+          )
+        }
+        hearted={hearted}
+        onHeart={heart}
         onHelp={openHelp}
-        onShare={soon}
+        onShare={share}
       />
       {/* Levels have no names: the heading is "<Type> #n", for screen readers */}
       <h1 class="sr-only">{`${name} ${levelCode(level)}`}</h1>
@@ -247,6 +397,7 @@ export function LevelShell({
       <div class="shell__stage">
         <div
           class="shell__board"
+          data-board-theme={theme ?? undefined}
           data-hidden={timeUp ? "" : undefined}
           inert={timeUp}
           aria-hidden={timeUp ? "true" : undefined}
@@ -255,18 +406,39 @@ export function LevelShell({
         </div>
         {timeUp && (
           <div class="shell__overlay">
-            <TimeUpCard onPlayAgain={playAgain} />
+            <TimeUpCard
+              onPlayAgain={playAgain}
+              onMoreTime={canExtend ? moreTime : undefined}
+            />
           </div>
         )}
       </div>
       {/* Below the board, so the board never moves at the solve moment */}
       {done && <ReviewBadge />}
-      {done && (
+      {past && (
+        <SolvedView
+          solve={past}
+          next={next}
+          onPlayAgain={playAgain}
+          onShare={share}
+        />
+      )}
+      {done && !past && (
         <Celebrate
           seconds={seconds}
           difficulty={level.difficulty}
+          earned={earned}
           next={next}
+          onShare={share}
         />
+      )}
+      {/* Always there on a timed level, so nothing moves when it fills */}
+      {left !== undefined && !done && (
+        <div class="shell__extend">
+          {canExtend && !timeUp && left <= TIME_BONUS_MS / 1000 && (
+            <MoreTime onClick={moreTime} />
+          )}
+        </div>
       )}
       {solution && !done && (
         <Button
@@ -291,29 +463,30 @@ export function LevelShell({
           variant="secondary"
           icon="reset"
           disabled={frozen}
-          onClick={() => {
-            setResetKey(resetKey + 1);
-            setCanUndo(false);
-          }}
+          onClick={resetBoard}
         >
           {t("common.reset")}
         </Button>
         <Button
           variant="secondary"
           icon="bulb"
-          disabled={frozen || (!boardHint && hints.length === 0)}
-          onClick={() =>
-            boardHint ? setHintKey(hintKey + 1) : setHintsOpen(true)
-          }
+          disabled={frozen || !boardHint}
+          onClick={askHint}
         >
           {t("common.hint")}
         </Button>
         {/* The top bar's tools, shown here only in the phone toolbar */}
         <span class="shell__more">
-          <Button variant="ghost" icon="heart" onClick={soon}>
+          <Button
+            variant="ghost"
+            icon="heart"
+            class={hearted ? "is-hearted" : undefined}
+            aria-pressed={hearted}
+            onClick={heart}
+          >
             {t("level.favorite")}
           </Button>
-          <Button variant="ghost" icon="share" onClick={soon}>
+          <Button variant="ghost" icon="share" onClick={share}>
             {t("level.share")}
           </Button>
           <Button variant="ghost" icon="help" onClick={openHelp}>
@@ -330,13 +503,22 @@ export function LevelShell({
           onClose={closeHelp}
         />
       )}
-      {hintsOpen && (
-        <HintsSheet
-          hints={hints}
-          locale={locale}
-          shown={hintsShown}
-          onNext={() => setHintsShown(Math.min(hintsShown + 1, hints.length))}
-          onClose={() => setHintsOpen(false)}
+      {hintOpen && !frozen && (
+        <HintSheet
+          balance={balance}
+          noHintGone={taken > 0 || Object.hasOwn(solves, level.id)}
+          onTake={takeHint}
+          onClose={(show) => {
+            setHintOpen(false);
+            if (show) showHint();
+          }}
+        />
+      )}
+      {sharing && (
+        <ShareSheet
+          data={sharing}
+          onShared={() => void game.share()}
+          onClose={() => setSharing(null)}
         />
       )}
     </section>

@@ -1,4 +1,5 @@
 import { utcDay } from "../day.ts";
+import { LEVEL_ID } from "../level-id.ts";
 import {
   ARCHIVE_PRICE,
   FREEZE_PRICE,
@@ -131,7 +132,7 @@ function spendOf(id: string, at: number): LedgerEntry | null {
   if (rest.length > 0) return null;
   const n = /^[1-9]\d{0,3}$/.test(b ?? "") ? Number(b) : 0;
   let row: LedgerEntry | null = null;
-  if (name === "hint" && /^[a-z][a-z0-9-]{2,31}$/.test(a ?? "") && n > 0) {
+  if (name === "hint" && LEVEL_ID.test(a ?? "") && n > 0) {
     row = hintSpend(a, n, at);
   } else if (name === "freeze" && (n === 1 || n === 2)) {
     row = freezeSpend(n, at);

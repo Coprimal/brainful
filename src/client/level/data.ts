@@ -1,4 +1,5 @@
 import type { LevelBody, LevelEntry } from "../../core/level.ts";
+import { clientTypes } from "../types/registry.ts";
 
 // The level data the build splits out of levels/ (scripts/level-data.ts):
 // fetched when a page needs it, so no page carries every level.
@@ -26,6 +27,21 @@ export function typeLevels(type: string): Promise<LevelEntry[]> {
     list.catch(() => lists.delete(type)); // a failure is tried again
   }
   return list;
+}
+
+let all: Promise<LevelEntry[]> | undefined;
+
+/** Every level of every type; the same array for the whole visit. */
+export function allLevels(): Promise<LevelEntry[]> {
+  if (!all) {
+    all = Promise.all(Object.keys(clientTypes).map(typeLevels)).then((lists) =>
+      lists.flat(),
+    );
+    all.catch(() => {
+      all = undefined;
+    });
+  }
+  return all;
 }
 
 /** One level and the ID that follows it; undefined for an unknown ID. */
