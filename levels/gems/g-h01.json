@@ -1,0 +1,42 @@
+{
+  "id": "g-h01",
+  "type": "gems",
+  "difficulty": "hard",
+  "timeLimit": 420,
+  "title": {
+    "en": "Treasure vault",
+    "vi": "Kho báu"
+  },
+  "prompt": {
+    "en": "Place one gem in each row, column and color region; gems never touch, not even diagonally.",
+    "vi": "Đặt một viên ngọc vào mỗi hàng, mỗi cột và mỗi vùng màu; các viên không chạm nhau, kể cả chéo."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-21",
+  "hints": [
+    {
+      "en": "Two regions that fit inside the same two rows (or columns) own them: every other cell there stays empty. Three in three works too.",
+      "vi": "Hai vùng nằm gọn trong cùng hai hàng (hoặc cột) sẽ chiếm trọn chúng: mọi ô khác ở đó để trống. Ba vùng trong ba hàng cũng vậy."
+    },
+    {
+      "en": "Test a cell: if a gem there would leave some row, column or region with no room, that cell stays empty.",
+      "vi": "Thử một ô: nếu đặt ngọc ở đó khiến một hàng, cột hoặc vùng nào đó hết chỗ, ô đó để trống."
+    }
+  ],
+  "data": {
+    "n": 9,
+    "regions": [
+      "AAABCDDDD",
+      "AAABCEEDD",
+      "AAAACEEEE",
+      "AAFFFFEEE",
+      "GGFFFFFEE",
+      "GGGFFFHEI",
+      "GGGFHHHII",
+      "GGGHHHHII",
+      "GGHHHHIII"
+    ]
+  }
+}

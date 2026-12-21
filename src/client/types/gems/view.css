@@ -1,0 +1,105 @@
+/* The gems board. Colors only from --board-* variables. */
+
+.gems {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  outline: none;
+}
+
+/* A long press cycles back: no callout or selection on touch */
+.gems .bf-grid {
+  -webkit-touch-callout: none;
+}
+
+/* A gem that breaks a rule: its cell tinted on the inset hit area (over the
+   region tint, under the gem, off the grid lines) */
+.gems .bf-cell[data-err] .bf-hit {
+  fill: var(--board-error-bg);
+}
+
+.gems[data-state="review"] .bf-cell {
+  cursor: default;
+}
+
+.gems__mark,
+.gems__nudge,
+.gems__settle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* A mark just put down settles in */
+.gems__settle.is-on {
+  animation: gems-settle var(--dur-fast) var(--ease-out);
+}
+
+@keyframes gems-settle {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* A gem that just started to break a rule: one soft nudge, in cell units
+   (an SVG px is a cell) */
+.gems__nudge.is-on {
+  animation: gems-nudge var(--dur-base) var(--ease-in-out);
+}
+
+@keyframes gems-nudge {
+  25% {
+    transform: translateX(-0.05px);
+  }
+
+  50% {
+    transform: translateX(0.05px);
+  }
+
+  75% {
+    transform: translateX(-0.025px);
+  }
+}
+
+/* Solved: a diagonal wave of small lifts, one gem after another */
+.gems__mark.is-solved {
+  animation: gems-pop var(--dur-slow) var(--ease-out)
+    calc(var(--i, 0) * var(--stagger));
+}
+
+@keyframes gems-pop {
+  45% {
+    transform: scale(1.12);
+  }
+}
+
+/* Hint: a soft ring on the cell the hint just changed, pulsing once. Ends
+   invisible, so reduced motion (a still last frame) shows no ring. */
+.gems__hint {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: gems-hint var(--dur-slow) var(--ease-out) both;
+}
+
+@keyframes gems-hint {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}

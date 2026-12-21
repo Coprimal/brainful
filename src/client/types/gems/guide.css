@@ -1,0 +1,103 @@
+/* The gems guide's scene: the rules list. Board colors only from --board-*
+   variables; a row's "complete" flash uses --success, like the guide's
+   check. */
+
+.gemg {
+  --gemg-cell: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+/* One rule: the board in a fixed-width slot (so the texts line up), then its
+   words. The lit layer sits under both. */
+.gemg-rule {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--gemg-cell) * 4.1) 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-2);
+}
+
+.gemg-rule__lit,
+.gemg-rule__on,
+.gemg-rule__done {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+.gemg-rule__on {
+  background: color-mix(in oklab, var(--board-accent) 12%, transparent);
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.gemg-rule__done {
+  background: color-mix(in oklab, var(--success) 16%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.gemg-rule__lit.is-done .gemg-rule__on {
+  opacity: 0;
+}
+
+.gemg-rule__lit.is-done .gemg-rule__done {
+  opacity: 1;
+}
+
+.gemg-board {
+  position: relative;
+  width: calc(var(--gemg-cell) * (var(--w) + 0.1));
+}
+
+.gemg-rule__text {
+  position: relative;
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  text-align: left;
+}
+
+/* A tap target: clear, with the game's soft hover tint while pressed */
+.gemg-tap {
+  fill: transparent;
+}
+
+.gemg-tap.is-pressed {
+  fill: var(--bf-hover);
+}
+
+/* A gem that breaks a rule: its cell tinted, as in the game */
+.gemg-err {
+  fill: var(--board-error-bg);
+}
+
+/* Visually hidden, read by assistive tech */
+.gemg-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Narrow phones: smaller boards leave the words room */
+@media (max-width: 360px) {
+  .gemg {
+    --gemg-cell: 17px;
+  }
+
+  .gemg-rule {
+    gap: var(--space-2);
+  }
+}

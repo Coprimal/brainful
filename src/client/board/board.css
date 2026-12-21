@@ -46,6 +46,35 @@
   fill: var(--board-fill-4);
 }
 
+/* Region tints (Grid regionTints): one hue per region id 1..9 */
+.bf-region-1 {
+  fill: var(--board-region-1);
+}
+.bf-region-2 {
+  fill: var(--board-region-2);
+}
+.bf-region-3 {
+  fill: var(--board-region-3);
+}
+.bf-region-4 {
+  fill: var(--board-region-4);
+}
+.bf-region-5 {
+  fill: var(--board-region-5);
+}
+.bf-region-6 {
+  fill: var(--board-region-6);
+}
+.bf-region-7 {
+  fill: var(--board-region-7);
+}
+.bf-region-8 {
+  fill: var(--board-region-8);
+}
+.bf-region-9 {
+  fill: var(--board-region-9);
+}
+
 .bf-lines line {
   stroke: var(--board-line);
   stroke-width: 0.02;

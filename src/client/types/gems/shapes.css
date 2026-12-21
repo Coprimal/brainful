@@ -1,0 +1,38 @@
+/* The gem and the dot (Shapes.tsx), for the view and the guide. Colors only
+   from --board-* variables. */
+
+.gems__mark {
+  pointer-events: none;
+}
+
+/* The gem: ink with a lighter lit facet and fine facet lines */
+.gems__body {
+  fill: var(--board-ink);
+  stroke: var(--board-ink);
+  stroke-width: 0.02;
+  stroke-linejoin: round;
+}
+
+.gems__shine {
+  fill: color-mix(in oklab, var(--board-cell) 30%, var(--board-ink));
+}
+
+.gems__facets {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-cell) 45%, var(--board-ink));
+  stroke-width: 0.022;
+  stroke-linejoin: round;
+}
+
+/* A gem that breaks a rule keeps its shape, ringed in red (half the stroke
+   sits under the fill, so 0.07 shows) */
+.gems__mark[data-err] .gems__body {
+  stroke: var(--board-error);
+  stroke-width: 0.14;
+  paint-order: stroke;
+}
+
+/* The dot: a soft grey "no gem" mark */
+.gems__dot {
+  fill: color-mix(in oklab, var(--board-ink) 42%, transparent);
+}

@@ -26,6 +26,17 @@
   /* Two-symbol boards (balance): the circle and the square */
   --board-sym-a: var(--sun-600);
   --board-sym-b: var(--sky-600);
+  /* Region boards (gems): one soft hue per region, 1..9; consecutive
+     ids sit far apart on the color wheel */
+  --board-region-1: #ffdae0;
+  --board-region-2: #f9e9bc;
+  --board-region-3: #c3f7e3;
+  --board-region-4: #ccedff;
+  --board-region-5: #ffdcfd;
+  --board-region-6: #ffd3bb;
+  --board-region-7: #d1e7bd;
+  --board-region-8: #b0eaf4;
+  --board-region-9: #ddd8ff;
 }
 
 [data-board-theme="mint"] {
@@ -53,6 +64,15 @@
   --board-select: #b3e2d0;
   --board-sym-a: #e39a2d;
   --board-sym-b: #1f8a83;
+  --board-region-1: #fadde1;
+  --board-region-2: #f4eac1;
+  --board-region-3: #c5f6e3;
+  --board-region-4: #cdedfc;
+  --board-region-5: #fadffa;
+  --board-region-6: #fad7c0;
+  --board-region-7: #d1e8c2;
+  --board-region-8: #b4ebf2;
+  --board-region-9: #dcdbfc;
 }
 
 [data-board-theme="peach"] {
@@ -80,6 +100,15 @@
   --board-select: #f8cdb0;
   --board-sym-a: #ec8a3a;
   --board-sym-b: #4f6aa8;
+  --board-region-1: #ffdbde;
+  --board-region-2: #f9e8bf;
+  --board-region-3: #caf5e1;
+  --board-region-4: #d2ecf9;
+  --board-region-5: #ffddf8;
+  --board-region-6: #ffd5be;
+  --board-region-7: #d6e7bf;
+  --board-region-8: #b9e9f0;
+  --board-region-9: #e1d9f9;
 }
 
 [data-board-theme="lilac"] {
@@ -107,4 +136,13 @@
   --board-select: #cfc3f2;
   --board-sym-a: #dc7aa8;
   --board-sym-b: #6650c4;
+  --board-region-1: #fcdae3;
+  --board-region-2: #f6e7c3;
+  --board-region-3: #c7f4e5;
+  --board-region-4: #cfebfe;
+  --board-region-5: #fcdcfc;
+  --board-region-6: #fcd4c2;
+  --board-region-7: #d3e6c4;
+  --board-region-8: #b6e8f4;
+  --board-region-9: #ded8fe;
 }

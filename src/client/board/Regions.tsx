@@ -4,16 +4,31 @@ import type { JSX } from "preact";
 export type RegionMap = number[][];
 
 const FILLS = 4;
+/** Ids with their own tint (--board-region-1..9) when `tints` is on. */
+const TINTS = 9;
 
-/** Fills each cell with --board-fill-1..4 by region id (cycles). SVG layer for Grid. */
-export function Regions({ map }: { map: RegionMap }): JSX.Element {
+/**
+ * Fills each cell by region id: --board-fill-1..4 (cycles), or with `tints`
+ * --board-region-1..9 (id 1..9, each its own hue). SVG layer for Grid.
+ */
+export function Regions({
+  map,
+  tints = false,
+}: {
+  map: RegionMap;
+  tints?: boolean;
+}): JSX.Element {
+  const fill = (id: number) =>
+    tints
+      ? `bf-region-${((Math.max(1, Math.abs(id)) - 1) % TINTS) + 1}`
+      : `bf-fill-${(Math.abs(id) % FILLS) + 1}`;
   return (
     <g class="bf-regions">
       {map.flatMap((row, y) =>
         row.map((id, x) => (
           <rect
             key={`${x},${y}`}
-            class={`bf-fill-${(Math.abs(id) % FILLS) + 1}`}
+            class={fill(id)}
             x={x}
             y={y}
             width={1}

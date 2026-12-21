@@ -16,6 +16,8 @@ type GridProps = {
   cellProps?: (x: number, y: number) => CellAttrs;
   /** Thick borders wherever adjacent cells differ. */
   regions?: RegionMap;
+  /** Tint regions with --board-region-1..9 by id (else the 4 cycling fills). */
+  regionTints?: boolean;
   walls?: GridWall[];
   label?: string;
   /** Root element, for hit-testing with getBoundingClientRect. */
@@ -34,6 +36,7 @@ export function Grid(props: GridProps): JSX.Element {
     renderCell,
     cellProps,
     regions,
+    regionTints,
     walls,
     label,
     rootRef,
@@ -81,7 +84,7 @@ export function Grid(props: GridProps): JSX.Element {
       </defs>
       <g clip-path={`url(#${clip})`}>
         <rect class="bf-bg" width={w} height={h} />
-        {regions && <Regions map={regions} />}
+        {regions && <Regions map={regions} tints={regionTints} />}
         <g class="bf-cells">
           {ys.flatMap((y) =>
             xs.map((x) => (

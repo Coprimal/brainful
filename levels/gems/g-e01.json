@@ -1,0 +1,41 @@
+{
+  "id": "g-e01",
+  "type": "gems",
+  "difficulty": "easy",
+  "title": {
+    "en": "First gems",
+    "vi": "Những viên ngọc đầu tiên"
+  },
+  "prompt": {
+    "en": "Place one gem in each row, column and color region; gems never touch, not even diagonally.",
+    "vi": "Đặt một viên ngọc vào mỗi hàng, mỗi cột và mỗi vùng màu; các viên không chạm nhau, kể cả chéo."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-21",
+  "hints": [
+    {
+      "en": "A gem rules out its 8 neighbors and the rest of its row, column and region.",
+      "vi": "Một viên ngọc loại bỏ 8 ô xung quanh nó và phần còn lại của hàng, cột và vùng của nó."
+    },
+    {
+      "en": "Look at a small region: a cell that would rule out all of its cells cannot hold a gem.",
+      "vi": "Xem một vùng nhỏ: ô nào sẽ loại bỏ mọi ô của vùng đó thì không thể chứa ngọc."
+    },
+    {
+      "en": "When a row, column or region has one open cell left, its gem goes there.",
+      "vi": "Khi một hàng, cột hoặc vùng chỉ còn một ô trống, viên ngọc của nó nằm ở đó."
+    }
+  ],
+  "data": {
+    "n": 5,
+    "regions": [
+      "AAABB",
+      "ACCBB",
+      "DDBBB",
+      "DDEEE",
+      "DDEEE"
+    ]
+  }
+}

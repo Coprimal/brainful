@@ -1,0 +1,43 @@
+{
+  "id": "g-m01",
+  "type": "gems",
+  "difficulty": "medium",
+  "title": {
+    "en": "Gem garden",
+    "vi": "Vườn ngọc"
+  },
+  "prompt": {
+    "en": "Place one gem in each row, column and color region; gems never touch, not even diagonally.",
+    "vi": "Đặt một viên ngọc vào mỗi hàng, mỗi cột và mỗi vùng màu; các viên không chạm nhau, kể cả chéo."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-21",
+  "hints": [
+    {
+      "en": "A region that lies inside one row claims that row: no other cell of the row can hold a gem. Columns work the same way.",
+      "vi": "Một vùng nằm gọn trong một hàng sẽ chiếm hàng đó: các ô khác của hàng không thể có ngọc. Cột cũng vậy."
+    },
+    {
+      "en": "Turn it around: if a row's open cells all lie in one region, that region's gem is in this row.",
+      "vi": "Ngược lại: nếu các ô còn trống của một hàng đều thuộc một vùng, viên ngọc của vùng đó nằm trên hàng này."
+    },
+    {
+      "en": "Test a cell: if a gem there would leave some row, column or region with no room, that cell stays empty.",
+      "vi": "Thử một ô: nếu đặt ngọc ở đó khiến một hàng, cột hoặc vùng nào đó hết chỗ, ô đó để trống."
+    }
+  ],
+  "data": {
+    "n": 7,
+    "regions": [
+      "AABBBBB",
+      "AAABBBB",
+      "AAACCBB",
+      "DDACCCC",
+      "DDDECCF",
+      "DDDEGFF",
+      "DDDEGGF"
+    ]
+  }
+}
