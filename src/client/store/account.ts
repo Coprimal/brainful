@@ -1,6 +1,8 @@
 import { isDay, utcDay } from "../../core/day.ts";
 import { balance } from "../../core/economy/ledger.ts";
+import { MAX_FREEZES } from "../../core/economy/rules.ts";
 import { type Earned, earnedOf } from "../../core/economy/solve.ts";
+import { freezeDays, streakOf } from "../../core/economy/streak.ts";
 import { type Api, isStatus, retry } from "../api.ts";
 import type { GameBackend, GameState, SpendResult } from "./game.ts";
 import { EMPTY, type GameData, isRecord, readData } from "./guest.ts";
@@ -166,8 +168,7 @@ export function createAccount(deps: {
     try {
       const result = await send("POST", path, body);
       if (isRecord(result) && result.ok === true) return { ok: true };
-      const full = isRecord(result) && result.reason === "full";
-      return { ok: false, reason: full ? "full" : "stars" };
+      return { ok: false, reason: "stars" };
     } catch (e) {
       const reason = isStatus(e, 404) ? "unknown-play" : "network";
       return { ok: false, reason };
@@ -246,7 +247,17 @@ export function createAccount(deps: {
     },
 
     takeHint: (levelId, n) => spend("/api/hints", { levelId, n }),
-    buy: (item) => spend("/api/shop", { item }),
+    buy(item) {
+      if (item !== "freeze") return spend("/api/shop", { item });
+      const { freezes } = streakOf(
+        Object.keys(state.daySolves),
+        freezeDays(state.ledger),
+        utcDay(now()),
+      );
+      return freezes < MAX_FREEZES
+        ? spend("/api/shop", { item, n: freezes + 1 })
+        : Promise.resolve({ ok: false, reason: "full" });
+    },
 
     async extendTime(playId) {
       const id = await plays.get(playId)?.attempt.catch(() => undefined);

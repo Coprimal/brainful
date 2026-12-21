@@ -1,0 +1,101 @@
+/* Leaderboards (also on Home). Tokens only. */
+.board {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  list-style: none;
+}
+
+.board__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+}
+
+.board__row + .board__row {
+  border-top: 1px solid var(--line);
+}
+
+.board__row--wait {
+  border-radius: 0;
+}
+
+.board__rank {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.board__row[data-top] .board__rank {
+  background: var(--subtle);
+  color: var(--ink);
+  font-weight: var(--weight-semibold);
+}
+
+.board__row[data-top="1"] .board__rank {
+  background: var(--sun-200);
+}
+
+.board__row[data-top="2"] .board__rank {
+  background: var(--navy-100);
+}
+
+.board__row[data-top="3"] .board__rank {
+  background: var(--coral-100);
+}
+
+.board__row[data-mine] {
+  background: var(--sky-50);
+}
+
+.board__name {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.board__time {
+  font-variant-numeric: tabular-nums;
+}
+
+.boards__tabs {
+  align-self: flex-start;
+}
+
+.boards__mine {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--sky-200);
+  border-radius: var(--radius-lg);
+  background: var(--sky-50);
+}
+
+.boards__say {
+  flex: 1;
+  min-width: 0;
+}
+
+.boards__hide {
+  align-self: flex-start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

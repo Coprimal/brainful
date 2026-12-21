@@ -36,15 +36,21 @@ export async function takeHint(call: Call) {
   return spend(call, hintSpend(body.levelId, body.n, Date.now()));
 }
 
-const Buy = z.object({
-  item: z.enum([
-    "freeze",
-    "archive",
-    ...THEMES.map((t) => `theme:${t}` as const),
-  ]),
-});
+const Buy = z.union([
+  z.object({
+    item: z.enum(["archive", ...THEMES.map((t) => `theme:${t}` as const)]),
+  }),
+  z.object({
+    item: z.literal("freeze"),
+    n: z.int().min(1).max(MAX_FREEZES),
+  }),
+]);
 
-/** `POST /api/shop` `{ item }`; a theme bought is also the one shown. */
+/**
+ * `POST /api/shop` `{ item }`; a theme bought is also the one shown. A freeze
+ * comes with `n`, how many to hold with it: asked for again (a second click, a
+ * lost answer), it is not paid for again.
+ */
 export async function buy(call: Call) {
   const { env, player } = call;
   const body = await parseBody(call.request, Buy);
@@ -59,7 +65,7 @@ export async function buy(call: Call) {
       freezeDays(ledger),
       utcDay(at),
     );
-    if (freezes >= MAX_FREEZES) return json({ ok: false, reason: "full" });
+    if (freezes >= body.n) return json({ ok: true });
     return spend(call, freezeSpend(freezes + 1, at));
   }
   const theme = THEMES.find((t) => item === `theme:${t}`);

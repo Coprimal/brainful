@@ -12,6 +12,7 @@ import { LevelSkeleton } from "./pages/LevelSkeleton";
 import { Button } from "./ui/Button";
 import { GuestBanner } from "./ui/GuestBanner";
 import { LanguageMenu } from "./ui/LanguageMenu";
+import { SiteNav } from "./ui/SiteNav";
 import { Toaster } from "./ui/Toast";
 import { Wordmark } from "./ui/Wordmark";
 
@@ -84,6 +85,26 @@ const ProfilePage = lazyPage(
   PageWait,
 );
 
+const DailyPage = lazyPage(
+  () => import("./pages/Daily").then((m) => m.Daily),
+  PageWait,
+);
+
+const ArchivePage = lazyPage(
+  () => import("./pages/Archive").then((m) => m.Archive),
+  PageWait,
+);
+
+const BoardsPage = lazyPage(
+  () => import("./pages/Leaderboards").then((m) => m.Leaderboards),
+  PageWait,
+);
+
+const ShopPage = lazyPage(
+  () => import("./pages/Shop").then((m) => m.Shop),
+  PageWait,
+);
+
 const PlayPage = lazyPage(
   () => import("./pages/Level").then((m) => m.Level),
   LevelSkeleton,
@@ -106,6 +127,7 @@ function TopBar() {
             <Wordmark />
           </span>
         </a>
+        <SiteNav />
         {admin && (
           <a class="chip topbar__admin" href="/admin">
             Admin
@@ -154,6 +176,10 @@ export function App() {
           <Route path="/admin" component={Admin} />
           <Route path="/type/:type" component={LevelsPage} />
           <Route path="/profile" component={ProfilePage} />
+          <Route path="/daily" component={DailyPage} />
+          <Route path="/archive" component={ArchivePage} />
+          <Route path="/leaderboards" component={BoardsPage} />
+          <Route path="/shop" component={ShopPage} />
           <Route path="/play/:id" component={PlayPage} />
           <Route default component={NotFound} />
         </Router>

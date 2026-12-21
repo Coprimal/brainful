@@ -1,0 +1,356 @@
+/* The daily picks (also on Home) and the archive's calendar. Tokens only. */
+.daily {
+  gap: var(--space-5);
+}
+
+.daily__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.daily__next {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.daily__archive {
+  align-self: flex-start;
+  margin-top: calc(-1 * var(--space-2));
+}
+
+.daily__part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.daily__bonus {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: calc(-1 * var(--space-2));
+}
+
+/* Today's puzzle: one large link in the type's soft accent */
+.day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 112px;
+  padding: var(--space-4);
+  border: 1px solid
+    color-mix(in oklab, var(--card-accent, var(--ink)) 32%, var(--line-strong));
+  border-radius: var(--radius-lg);
+  background: color-mix(
+    in oklab,
+    var(--card-accent, var(--line-strong)) 12%,
+    var(--surface)
+  );
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.day--wait,
+.pick--wait {
+  border-color: transparent;
+  background: var(--subtle);
+  box-shadow: none;
+}
+
+.day__art,
+.pick__art {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 22%;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.day__art {
+  width: 72px;
+  height: 72px;
+}
+
+.day__text {
+  display: flex;
+  flex: 1 1 160px;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.day__label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.day__name {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.day__no {
+  color: var(--muted);
+  font-weight: var(--weight-medium);
+}
+
+.day__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.day__double {
+  border-color: var(--sun-200);
+  background: var(--sun-100);
+}
+
+.day__go {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.day__play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: 96px;
+  height: var(--control-h);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-md);
+  background: var(--ink);
+  color: var(--surface);
+  font-weight: var(--weight-medium);
+}
+
+.day[data-done] .day__play {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.day__done {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--success);
+  font-weight: var(--weight-medium);
+}
+
+/* On a phone the button takes the card's last line */
+@media (max-width: 480px) {
+  .day__go {
+    flex: 1 1 100%;
+  }
+
+  .day__play {
+    flex: 1;
+  }
+}
+
+.picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-3);
+}
+
+.pick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 66px;
+  padding: var(--space-3);
+  border: 1px solid
+    color-mix(in oklab, var(--card-accent, var(--ink)) 28%, var(--line-strong));
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.pick__art {
+  width: 40px;
+  height: 40px;
+}
+
+.pick__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pick__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.pick__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--sun-600);
+}
+
+.pick__name {
+  font-weight: var(--weight-medium);
+}
+
+.pick__go {
+  color: var(--muted);
+}
+
+.pick__done {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--success);
+  color: #fff;
+}
+
+.day:active,
+.pick:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .day:hover,
+  .pick:hover {
+    border-color: color-mix(
+      in oklab,
+      var(--card-accent, var(--ink)) 60%,
+      var(--line-strong)
+    );
+  }
+}
+
+/* The archive */
+.archive__lock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--sun-200);
+  border-radius: var(--radius-lg);
+  background: var(--sun-50);
+}
+
+.archive__month {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+.archive__month[inert] {
+  opacity: 0.5;
+}
+
+.calendar--wait {
+  height: 340px;
+}
+
+.calendar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* "tháng 12 năm 2026": a title starts with a capital */
+.calendar__head .section-title {
+  display: block;
+}
+
+.calendar__head .section-title::first-letter {
+  text-transform: uppercase;
+}
+
+.calendar__nolink {
+  width: var(--control-h-sm);
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.calendar__weekday {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+.calendar__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 52px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.calendar__day.is-today {
+  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: var(--weight-semibold);
+}
+
+.calendar__day.is-past {
+  border-color: color-mix(
+    in oklab,
+    var(--card-accent, var(--ink)) 28%,
+    var(--line-strong)
+  );
+  background: color-mix(
+    in oklab,
+    var(--card-accent, var(--line-strong)) 10%,
+    var(--surface)
+  );
+  color: var(--ink);
+}
+
+.calendar__day[data-done] {
+  border-color: var(--mint-200);
+  background: var(--mint-50);
+}
+
+.calendar__day[data-done] .icon {
+  color: var(--success);
+}
+
+.calendar__day:active {
+  transform: scale(0.95);
+}

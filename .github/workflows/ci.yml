@@ -1,0 +1,83 @@
+# CI: the checks of CONTRIBUTING.md on every push to main and every pull
+# request, and a second, trusted level gate on pull requests that runs main's
+# checker on the PR's level files only. No secrets, no deploy.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    # Explicit bash runs with -eo pipefail (the implicit default has no pipefail).
+    shell: bash
+
+env:
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+
+jobs:
+  chain:
+    name: Lint, build, types, tests, levels
+    runs-on: ubuntu-latest
+    env:
+      # With CI set, levels:check requires BASE_REF. The first push of a branch
+      # has an all-zeros one, which it skips.
+      BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm levels:check
+
+  # A PR can edit scripts/check-levels.ts, so the job above only gates when the
+  # PR leaves the checker alone. This one runs none of the PR's scripts: on a
+  # fresh runner it checks out the base branch in a worktree, installs the base's
+  # lockfile, copies in only the PR's levels/**/*.json and runs the base's
+  # checker on them. A PR can still edit this file: review .github/ as code.
+  levels-trusted:
+    name: Levels, with the base branch's checker
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      BASE_REF: origin/${{ github.base_ref }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Base worktree with only the PR's levels
+        env:
+          BASE_DIR: ${{ runner.temp }}/base
+        run: |
+          git worktree add --detach "$BASE_DIR" "$BASE_REF"
+          # Replace, not overlay: deletions and renames in the PR show up.
+          # levels/index.ts (code) stays the base's.
+          find "$BASE_DIR/levels" -type f -name '*.json' -exec rm -f -- {} +
+          # tar keeps symlinks as symlinks, so the checker still rejects them.
+          git ls-files -z -- ':(glob)levels/**/*.json' \
+            | tar -c --null -T - -f - \
+            | tar -x -f - -C "$BASE_DIR"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24 # not the PR's .nvmrc
+      - run: corepack enable
+      - name: Install the base's dependencies
+        working-directory: ${{ runner.temp }}/base
+        run: pnpm install --frozen-lockfile
+      - name: levels:check (base code, PR levels)
+        working-directory: ${{ runner.temp }}/base
+        run: pnpm levels:check

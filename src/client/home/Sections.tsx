@@ -1,0 +1,279 @@
+import { useEffect, useState } from "preact/hooks";
+import { addDays, utcDay } from "../../core/day.ts";
+import type { LevelEntry } from "../../core/level.ts";
+import { streakNow } from "../account/PlayerBar";
+import { api } from "../api.ts";
+import { BoardRows, useBoard } from "../boards/Board";
+import { Pick } from "../daily/Picks";
+import { addMessages, useLocale, useT } from "../i18n";
+import { useGame, useMe } from "../store/game.ts";
+import { isRecord } from "../store/guest.ts";
+import { clientTypes } from "../types/registry.ts";
+import { Button } from "../ui/Button";
+import { Icon } from "../ui/Icon";
+import "./home.css";
+
+addMessages({
+  en: {
+    "home.hello": "Hi {name}!",
+    "home.helloGuest": "Ready for a little puzzle?",
+    "home.streak": "day streak",
+    "home.freezes": "freezes",
+    "home.stars": "stars",
+    "home.solved": "solved",
+    "home.types": "Puzzle types",
+    "home.new": "{n} new",
+    "home.progress": "Your progress",
+    "home.favorites": "Favorites",
+    "home.showAll": "Show all {n}",
+    "home.board": "Top this week",
+    "home.boards": "Leaderboards",
+    "home.levels": "levels",
+    "home.kinds": "puzzle types",
+    "home.newLevels": "new this week",
+    "home.players": "players",
+  },
+  vi: {
+    "home.hello": "Chào {name}!",
+    "home.helloGuest": "Làm một câu đố nhỏ nhé?",
+    "home.streak": "ngày liên tiếp",
+    "home.freezes": "lượt giữ chuỗi",
+    "home.stars": "sao",
+    "home.solved": "màn đã giải",
+    "home.types": "Các loại trò chơi",
+    "home.new": "{n} mới",
+    "home.progress": "Tiến độ của bạn",
+    "home.favorites": "Yêu thích",
+    "home.showAll": "Xem cả {n} màn",
+    "home.board": "Dẫn đầu tuần này",
+    "home.boards": "Bảng xếp hạng",
+    "home.levels": "màn chơi",
+    "home.kinds": "loại trò chơi",
+    "home.newLevels": "màn mới tuần này",
+    "home.players": "người chơi",
+  },
+});
+
+export type Levels = readonly LevelEntry[] | undefined;
+
+/** Published in the last 7 days, today included. */
+const isNew = (level: LevelEntry) =>
+  level.added > addDays(utcDay(Date.now()), -7);
+
+/** A greeting, and what the player has so far once there is something. */
+export function Greeting() {
+  const t = useT();
+  const me = useMe();
+  const state = useGame();
+  const { current, freezes } = streakNow(state);
+  const solved = Object.keys(state.solves).length;
+  const stats = [
+    ["flame", current, "home.streak"],
+    ...(freezes > 0 ? [["snowflake", freezes, "home.freezes"] as const] : []),
+    ["star", state.balance, "home.stars"],
+    ["check", solved, "home.solved"],
+  ] as const;
+  return (
+    <header class="home__hello">
+      <h1 class="page-title">
+        {me ? t("home.hello", { name: me.nickname }) : t("home.helloGuest")}
+      </h1>
+      {(me || solved > 0) && (
+        <a class="home__stats" href="/profile">
+          {stats.map(([icon, value, label]) => (
+            <span key={icon} class="home__stat">
+              <Icon
+                name={icon}
+                size={16}
+                filled={icon === "flame" || icon === "star"}
+                class={`stat__${icon}`}
+              />
+              <strong>{value}</strong> {t(label)}
+            </span>
+          ))}
+        </a>
+      )}
+    </header>
+  );
+}
+
+/** Newest type first: the registry lists types in the order they were added. */
+const TYPES = Object.entries(clientTypes).reverse();
+
+/** One card per puzzle type: how far the player is and what is new. */
+export function TypeCards({ levels }: { levels: Levels }) {
+  const t = useT();
+  const locale = useLocale();
+  const { solves } = useGame();
+  return (
+    <section class="home__part">
+      <h2 class="section-title">{t("home.types")}</h2>
+      <ul class="tcards">
+        {TYPES.map(([id, type], i) => {
+          const all = levels?.filter((l) => l.type === id) ?? [];
+          const done = all.filter((l) => Object.hasOwn(solves, l.id)).length;
+          const fresh = all.filter(isNew).length;
+          const Art = type.art;
+          return (
+            <li key={id} class="tcards__item" style={{ "--i": String(i) }}>
+              <a
+                class="tcard"
+                href={`/type/${id}`}
+                style={{
+                  "--card-accent": type.accent,
+                  "--done": String(all.length > 0 ? done / all.length : 0),
+                }}
+              >
+                <span class="tcard__art">
+                  <Art size={48} />
+                </span>
+                <span class="tcard__name">{type.name[locale]}</span>
+                <span class="tcard__count">
+                  {levels ? `${done}/${all.length}` : "\u00a0"}
+                </span>
+                <span class="tcard__bar" aria-hidden="true" />
+                {fresh > 0 && (
+                  <span class="chip tcard__new">
+                    {t("home.new", { n: String(fresh) })}
+                  </span>
+                )}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+const RING = 2 * Math.PI * 15;
+
+/** A ring per difficulty; nothing before the first solve. */
+export function Progress({ levels }: { levels: Levels }) {
+  const t = useT();
+  const { solves } = useGame();
+  if (!levels || Object.keys(solves).length === 0) return null;
+  return (
+    <section class="home__part">
+      <h2 class="section-title">{t("home.progress")}</h2>
+      <div class="rings">
+        {(["easy", "medium", "hard"] as const).map((difficulty) => {
+          const all = levels.filter((l) => l.difficulty === difficulty);
+          const done = all.filter((l) => Object.hasOwn(solves, l.id)).length;
+          const share = all.length > 0 ? done / all.length : 0;
+          return (
+            <div key={difficulty} class="ring" data-difficulty={difficulty}>
+              <svg viewBox="0 0 36 36" class="ring__svg" aria-hidden="true">
+                <circle class="ring__all" cx="18" cy="18" r="15" />
+                {done > 0 && (
+                  <circle
+                    class="ring__done"
+                    cx="18"
+                    cy="18"
+                    r="15"
+                    stroke-dasharray={`${share * RING} ${RING}`}
+                  />
+                )}
+              </svg>
+              <span class="ring__text">
+                <strong>
+                  {done}/{all.length}
+                </strong>
+                {t(`difficulty.${difficulty}`)}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+const FEW = 6;
+
+/** The levels with a heart, the latest first; nothing without one. */
+export function Favorites({ levels }: { levels: Levels }) {
+  const t = useT();
+  const { hearts, solves } = useGame();
+  const [all, setAll] = useState(false);
+  const byId = new Map(levels?.map((l) => [l.id, l]));
+  const liked = [...hearts].reverse().flatMap((id) => byId.get(id) ?? []);
+  if (liked.length === 0) return null;
+  return (
+    <section class="home__part">
+      <h2 class="section-title">{t("home.favorites")}</h2>
+      <div class="picks">
+        {(all ? liked : liked.slice(0, FEW)).map((level) => (
+          <Pick
+            key={level.id}
+            level={level}
+            label={t(`difficulty.${level.difficulty}`)}
+            done={Object.hasOwn(solves, level.id)}
+          />
+        ))}
+      </div>
+      {!all && liked.length > FEW && (
+        <Button
+          variant="secondary"
+          size="sm"
+          class="home__all"
+          onClick={() => setAll(true)}
+        >
+          {t("home.showAll", { n: String(liked.length) })}
+        </Button>
+      )}
+    </section>
+  );
+}
+
+/** The week's top 5; nothing while the board is empty or out of reach. */
+export function TopFive() {
+  const t = useT();
+  const { rows } = useBoard("stars-week");
+  if (!rows || rows.length === 0) return null;
+  return (
+    <section class="home__part">
+      <h2 class="section-title">
+        {t("home.board")}
+        <a class="more" href="/leaderboards">
+          {t("home.boards")}
+          <Icon name="next" size={14} />
+        </a>
+      </h2>
+      <BoardRows name="stars-week" rows={rows.slice(0, 5)} />
+    </section>
+  );
+}
+
+/** How big the place is: levels, types, what is new, players. */
+export function SiteStats({ levels }: { levels: Levels }) {
+  const t = useT();
+  const [players, setPlayers] = useState(0);
+  useEffect(() => {
+    api("GET", "/api/stats")
+      .then((raw) => {
+        if (isRecord(raw) && typeof raw.players === "number") {
+          setPlayers(raw.players);
+        }
+      })
+      .catch(() => {}); // one number less
+  }, []);
+  if (!levels) return null;
+  const stats = [
+    [levels.length, "home.levels"],
+    [TYPES.length, "home.kinds"],
+    [levels.filter(isNew).length, "home.newLevels"],
+    [players, "home.players"],
+  ] as const;
+  return (
+    <footer class="home__site">
+      {stats
+        .filter(([n]) => n > 0)
+        .map(([n, label]) => (
+          <span key={label}>
+            <strong>{n}</strong> {t(label)}
+          </span>
+        ))}
+    </footer>
+  );
+}

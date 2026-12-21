@@ -1,19 +1,15 @@
-import { useEffect, useState } from "preact/hooks";
-import { utcDay } from "../../core/day.ts";
-import { type Badge, badges } from "../../core/economy/badges.ts";
+import { useState } from "preact/hooks";
 import { THEMES } from "../../core/economy/rules.ts";
-import type { LevelEntry } from "../../core/level.ts";
 import { cleanNickname, NICKNAME_MAX } from "../../core/nickname.ts";
 import { streakNow } from "../account/PlayerBar";
 import { openSignIn } from "../account/SignIn";
-import { addMessages, useLocale, useT } from "../i18n";
-import { allLevels } from "../level/data.ts";
-import { LoadFailed } from "../level/LevelList";
+import { Badges } from "../badges/Badges";
+import { addMessages, useT } from "../i18n";
+import "../shop/strings.ts";
 import type { Me } from "../store/account.ts";
 import { account, game, useGame, useMe } from "../store/game.ts";
-import { clientType, clientTypes } from "../types/registry.ts";
 import { Button } from "../ui/Button";
-import { Icon, type IconName } from "../ui/Icon";
+import { Icon } from "../ui/Icon";
 import { toast } from "../ui/Toast";
 
 addMessages({
@@ -32,12 +28,6 @@ addMessages({
     "profile.best": "Best streak",
     "profile.solved": "Levels solved",
     "profile.themes": "Board theme",
-    "theme.default": "Classic",
-    "theme.mint": "Mint",
-    "theme.peach": "Peach",
-    "theme.lilac": "Lilac",
-    "profile.badges": "Badges",
-    "profile.earned": "Earned",
   },
   vi: {
     "profile.guest": "Khách",
@@ -54,12 +44,6 @@ addMessages({
     "profile.best": "Chuỗi dài nhất",
     "profile.solved": "Màn đã giải",
     "profile.themes": "Chủ đề bàn chơi",
-    "theme.default": "Cơ bản",
-    "theme.mint": "Bạc hà",
-    "theme.peach": "Đào",
-    "theme.lilac": "Tử đinh hương",
-    "profile.badges": "Huy hiệu",
-    "profile.earned": "Đã đạt",
   },
 });
 
@@ -199,80 +183,6 @@ function Themes() {
           </button>
         ))}
       </div>
-    </section>
-  );
-}
-
-/** "total-25" and "total-100" are the same badge with a higher goal. */
-const series = (badge: Badge) => badge.id.replace(/-\d+$/, "");
-
-/** The badges earned, then the next one of each kind. */
-function Badges() {
-  const t = useT();
-  const locale = useLocale();
-  const state = useGame();
-  const [levels, setLevels] = useState<LevelEntry[]>();
-  const [broken, setBroken] = useState(false);
-  const load = () => {
-    setBroken(false);
-    allLevels().then(setLevels, () => setBroken(true));
-  };
-  useEffect(load, []);
-
-  const today = utcDay(Date.now());
-  const all = badges(Object.keys(clientTypes)).map((badge) => ({
-    badge,
-    count: levels ? badge.count({ ...state, levels, today }) : 0,
-  }));
-  const earned = all.filter(({ badge, count }) => count >= badge.goal);
-  const next = all.filter(
-    (b, i) =>
-      b.count < b.badge.goal &&
-      !all.slice(0, i).some(
-        // An easier one of the same kind comes first.
-        (o) => o.count < o.badge.goal && series(o.badge) === series(b.badge),
-      ),
-  );
-  return (
-    <section class="profile__part" aria-busy={!levels && !broken}>
-      <h2 class="section-title">
-        {t("profile.badges")}
-        {levels && (
-          <span class="chip">
-            {earned.length}/{all.length}
-          </span>
-        )}
-      </h2>
-      {broken && <LoadFailed onRetry={load} />}
-      {!broken && (
-        <ul class="badges" data-loading={levels ? undefined : ""}>
-          {[...earned, ...next].map(({ badge, count }) => {
-            const type = badge.type ? clientType(badge.type) : undefined;
-            const done = count >= badge.goal;
-            return (
-              <li
-                key={badge.id}
-                class="badges__item"
-                data-earned={done || undefined}
-              >
-                <span class="badges__icon">
-                  <Icon
-                    name={type?.icon ?? (badge.icon as IconName)}
-                    size={20}
-                  />
-                </span>
-                <span class="badges__name">
-                  {type && `${type.name[locale]}: `}
-                  {badge.name[locale]}
-                </span>
-                <span class="badges__count">
-                  {done ? t("profile.earned") : `${count}/${badge.goal}`}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      )}
     </section>
   );
 }

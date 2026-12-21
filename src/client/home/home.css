@@ -1,0 +1,236 @@
+/* Home. Tokens only. */
+.home {
+  gap: var(--space-6);
+}
+
+.home__hello,
+.home__part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.home__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  color: var(--muted);
+}
+
+.home__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.home__stat strong {
+  color: var(--ink);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.home__all {
+  align-self: flex-start;
+}
+
+.home__random {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  color: var(--muted);
+}
+
+/* At the end of a section's title: where there is more */
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.more:hover {
+    color: var(--ink);
+  }
+}
+
+/* Puzzle types: 2 columns on a phone, 4 wider */
+.tcards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 560px) {
+  .tcards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.tcards__item {
+  --rise: 6px;
+  animation: fade-up var(--dur-slow) var(--ease-out)
+    calc(var(--i, 0) * var(--stagger)) backwards;
+}
+
+.tcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  height: 100%;
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  border: 1px solid
+    color-mix(in oklab, var(--card-accent) 28%, var(--line-strong));
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--card-accent) 7%, var(--surface));
+  color: var(--ink);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.tcard:active {
+  transform: scale(0.98);
+}
+
+.tcard__art {
+  border-radius: 22%;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.tcard__name {
+  margin-top: var(--space-1);
+  font-weight: var(--weight-medium);
+}
+
+.tcard__count {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.tcard__bar {
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: color-mix(in oklab, var(--card-accent) 18%, var(--surface));
+}
+
+.tcard__bar::after {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--card-accent);
+  transform: scaleX(var(--done));
+  transform-origin: left;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.tcard__new {
+  position: absolute;
+  top: var(--space-2);
+  inset-inline-end: var(--space-2);
+  border-color: var(--sun-200);
+  background: var(--sun-100);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tcard:hover {
+    border-color: color-mix(
+      in oklab,
+      var(--card-accent) 60%,
+      var(--line-strong)
+    );
+    transform: translateY(-2px);
+  }
+}
+
+/* Solved per difficulty */
+.rings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.ring {
+  --ring-color: var(--mint);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.ring[data-difficulty="medium"] {
+  --ring-color: var(--sun);
+}
+
+.ring[data-difficulty="hard"] {
+  --ring-color: var(--coral);
+}
+
+.ring__svg {
+  width: 44px;
+  height: 44px;
+  transform: rotate(-90deg);
+}
+
+.ring__svg circle {
+  fill: none;
+  stroke-width: 5;
+}
+
+.ring__all {
+  stroke: var(--subtle);
+}
+
+.ring__done {
+  stroke: var(--ring-color);
+  stroke-linecap: round;
+}
+
+.ring__text {
+  display: flex;
+  flex-direction: column;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.ring__text strong {
+  color: var(--ink);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.home__site {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1) var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.home__site strong {
+  color: var(--ink);
+  font-weight: var(--weight-semibold);
+}

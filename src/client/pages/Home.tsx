@@ -1,45 +1,78 @@
-import { useEffect, useState } from "preact/hooks";
-import type { LevelEntry } from "../../core/level.ts";
-import { useT } from "../i18n";
-import { typeLevels } from "../level/data.ts";
-import { LevelCards, ListSkeleton, LoadFailed } from "../level/LevelList";
-import { clientTypes } from "../types/registry.ts";
+import { Badges } from "../badges/Badges";
+import { DayCard, LongPicks, NextDay, Trio } from "../daily/Picks";
+import { RandomButton } from "../daily/RandomButton";
+import {
+  Favorites,
+  Greeting,
+  Progress,
+  SiteStats,
+  TopFive,
+  TypeCards,
+} from "../home/Sections";
+import { addMessages, useT } from "../i18n";
+import { LoadFailed } from "../level/LevelList";
+import { useLevels } from "../level/useLevels.ts";
+import { Icon } from "../ui/Icon";
 
-/** Newest type first: the registry lists types in the order they were added. */
-const TYPES = Object.keys(clientTypes).reverse();
+addMessages({
+  en: {
+    "home.today": "Today",
+    "home.more": "More modes",
+    "home.random": "Can't decide?",
+  },
+  vi: {
+    "home.today": "Hôm nay",
+    "home.more": "Các kiểu chơi khác",
+    "home.random": "Chưa biết chơi màn nào?",
+  },
+});
 
-/** Kept for the visit, so coming back to Home shows the list at once. */
-let loaded: LevelEntry[] | undefined;
-
-async function loadLevels(): Promise<LevelEntry[]> {
-  loaded = (await Promise.all(TYPES.map(typeLevels))).flat();
-  return loaded;
-}
-
-/** The level list, newest type first. */
+/**
+ * What to play today, the puzzle types and how the player is doing. Never a
+ * list of every level: that is each type's own page.
+ */
 export function Home() {
   const t = useT();
-  const [levels, setLevels] = useState(loaded);
-  const [failed, setFailed] = useState(false);
-  const load = () => {
-    setFailed(false);
-    loadLevels().then(setLevels, () => setFailed(true));
-  };
-  useEffect(() => {
-    if (!levels) load();
-  }, []);
+  const { levels, failed, retry } = useLevels();
   return (
     <section class="page-body home">
-      <header class="home__hero">
-        <img class="home__logo" src="/logo.png" alt="" width="40" height="40" />
-        <h1 class="home__tagline">{t("app.tagline")}</h1>
-      </header>
-      {!levels && !failed && <ListSkeleton count={TYPES.length} />}
-      {failed && <LoadFailed onRetry={load} />}
-      {levels && <LevelCards levels={levels} />}
-      <a class="home__more" href="/styleguide">
-        {t("nav.styleguide")}
-      </a>
+      <Greeting />
+      {failed ? (
+        <LoadFailed onRetry={retry} />
+      ) : (
+        <>
+          <section class="home__part">
+            <h2 class="section-title">
+              {t("home.today")}
+              <span class="more">
+                <NextDay />
+              </span>
+            </h2>
+            <DayCard levels={levels} />
+          </section>
+          <Trio levels={levels} />
+          <section class="home__part">
+            <h2 class="section-title">
+              {t("home.more")}
+              <a class="more" href="/daily">
+                {t("nav.daily")}
+                <Icon name="next" size={14} />
+              </a>
+            </h2>
+            <LongPicks levels={levels} />
+            <div class="home__random">
+              {t("home.random")}
+              <RandomButton levels={levels} />
+            </div>
+          </section>
+        </>
+      )}
+      <TypeCards levels={levels} />
+      <Favorites levels={levels} />
+      <Progress levels={levels} />
+      {levels && <Badges few={4} />}
+      <TopFive />
+      <SiteStats levels={levels} />
     </section>
   );
 }

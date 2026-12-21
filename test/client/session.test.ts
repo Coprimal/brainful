@@ -16,6 +16,7 @@ import {
 } from "../../src/client/store/session.ts";
 import { utcDay } from "../../src/core/day.ts";
 import {
+  freezeSpend,
   hintSpend,
   type LedgerEntry,
   solveEarn,
@@ -402,6 +403,25 @@ describe("playing on an account", () => {
       ok: false,
       reason: "network",
     });
+  });
+
+  it("asks for the same freeze until the server's state has it", async () => {
+    const account = await signedIn();
+    const asked: unknown[] = [];
+    w.before = (path, body) => {
+      if (path === "/api/shop") asked.push(body);
+    };
+    await account.buy("freeze");
+    await account.buy("freeze"); // the state does not have the first one yet
+    const { a } = w.players;
+    if (a) a.ledger = [freezeSpend(1, T)];
+    await account.sync();
+    await account.buy("freeze");
+    expect(asked).toEqual([1, 1, 2].map((n) => ({ item: "freeze", n })));
+    if (a) a.ledger = [freezeSpend(1, T), freezeSpend(2, T)];
+    await account.sync();
+    expect(await account.buy("freeze")).toEqual({ ok: false, reason: "full" });
+    expect(asked).toHaveLength(3);
   });
 
   it("shows a heart at once and takes it back when it cannot be saved", async () => {

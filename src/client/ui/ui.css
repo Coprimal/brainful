@@ -148,6 +148,26 @@
   color: var(--muted);
 }
 
+/* A number of stars */
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stars__icon {
+  color: var(--sun);
+}
+
+/* A buy button and what is missing for it */
+.buy {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
 /* Read by screen readers, never shown */
 .sr-only {
   position: absolute;

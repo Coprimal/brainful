@@ -1,8 +1,16 @@
 # Brainful
 
 Puzzle games for brain training: small, calm levels you play in the browser,
-in English and Vietnamese. Preact 11 + preact-iso, TypeScript, Vite, Vitest,
-Biome, on Cloudflare.
+in English and Vietnamese.
+
+- Eight puzzle types, three difficulties, timed levels, hints on the board.
+- A Puzzle of the Day (double stars), a daily trio, a puzzle for the week and
+  one for the month, and an archive of past days.
+- Stars, streaks with freezes, badges, board themes, favorites, sharing.
+- Play as a guest, or sign in to keep your progress and join the leaderboards.
+
+Preact 11 + preact-iso, TypeScript, Vite, Vitest, Biome, on Cloudflare Workers
+and D1. New levels are welcome: see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Requirements
 
@@ -25,8 +33,16 @@ pnpm build
 
 ## Puzzle types
 
-`trail`, `sudoku6`, `balance`, `gems`, `blocks`, `lights` (Lanterns),
-`nonogram` (Pixel) and `maze`.
+| Type | Name | The puzzle |
+| --- | --- | --- |
+| `trail` | Trail | One line through every cell, meeting the numbers in order |
+| `sudoku6` | Sudoku 6 | 1 to 6 in every row, column and box |
+| `balance` | Balance | As many circles as squares, never three in a line |
+| `gems` | Gems | One gem per row, column and region, none touching |
+| `blocks` | Blocks | Rectangles as large as the number inside |
+| `lights` | Lanterns | Taps that switch neighbours, to match a picture |
+| `nonogram` | Pixel | Runs of cells that draw a picture |
+| `maze` | Maze | Keys, doors and a way out |
 
 Each type lives in `src/client/types/<type>/` and `src/core/types/<type>.ts`,
 and is named only there and in the two registries
@@ -38,6 +54,7 @@ this.
 One file per level: `levels/<type>/<id>.json`. A new level is that one file,
 without `no` and `added`; `pnpm levels:stamp` writes them, once, after the
 merge. `pnpm dev` shows unstamped levels too; a build leaves them out.
+[CONTRIBUTING.md](./CONTRIBUTING.md) describes the file and each type's data.
 
 The client never loads the whole catalog: `scripts/level-data.ts` splits it
 into `/data/types/<type>.json` (a light list) and `/data/levels/<id>.json`.

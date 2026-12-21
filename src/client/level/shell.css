@@ -347,17 +347,6 @@
   font-size: var(--text-xs);
 }
 
-.stars {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-variant-numeric: tabular-nums;
-}
-
-.stars__icon {
-  color: var(--sun);
-}
-
 .hint__balance {
   display: flex;
   align-items: center;

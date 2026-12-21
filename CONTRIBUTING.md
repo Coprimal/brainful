@@ -1,0 +1,150 @@
+# Contributing to Brainful
+
+Thanks for helping! The easiest way in is a new level: it is **one new JSON file**, nothing else to edit. A new puzzle type is code, and comes with its own steps below. Setup is in the [README](./README.md).
+
+## Ground rules
+
+- **Original only:** no puzzles, names or art copied from other games, books, apps or generators' output you may not share.
+- **A published level stays:** never delete a level, and never change its `id`, `type`, `no` or `added`. Players' progress and past daily puzzles refer to them. Fixing a typo in its text is fine.
+- **Levels and code in separate PRs.** CI checks the levels of a PR with `main`'s own checker, so a level of a type that is not on `main` yet cannot pass.
+
+## Add a level
+
+1. **Create `levels/<type>/<id>.json`.** Copy a level of the same type. The `id` is the file's name: 3 to 32 lowercase letters, digits and `-`, starting with a letter, and not used by any other level (for example `balance-anna-01`).
+
+   ```json
+   {
+     "id": "balance-anna-01",
+     "type": "balance",
+     "difficulty": "easy",
+     "credit": { "name": "Anna", "url": "https://example.com" },
+     "hints": [
+       { "en": "Start where two equal symbols touch.", "vi": "Bắt đầu ở chỗ hai ký hiệu giống nhau nằm cạnh nhau." }
+     ],
+     "data": {
+       "n": 4,
+       "givens": ["1...", "....", ".00.", "...."],
+       "marks": [{ "x": 0, "y": 1, "side": "r", "kind": "=" }]
+     }
+   }
+   ```
+
+2. **Leave out `no` and `added`.** The level gets its number and its date when it is published. Until then `pnpm dev` shows it with the number it would get.
+3. **Play it:** `pnpm dev`, then `http://localhost:5173/play/<id>`.
+4. **Check it:** `pnpm levels:check`. It names what is wrong, for example a puzzle with two solutions.
+5. **Open a PR** with only that file (or several levels at once).
+
+### The fields
+
+| Field | | |
+| --- | --- | --- |
+| `id`, `type` | required | Same as the file's name and folder. |
+| `difficulty` | required | `easy`, `medium` or `hard`: see [the scale](#difficulty). |
+| `credit` | required | `name`, and optionally `url` (http or https). |
+| `data` | required | The puzzle: see [below](#the-puzzle-data). |
+| `prompt` | optional | One sentence above the board, `en` and `vi`. |
+| `hints` | optional | 1 to 3, `en` and `vi`, at most 200 characters each. Say how to think, never the answer. |
+| `timeLimit` | optional | Seconds, 30 to 3600. Only for `trail`, `sudoku6`, `balance`, `gems`, `lights` and `maze`. Give a new player room to finish. |
+
+A level has no name: players see its type and number, such as "Balance #4". Text needs both English and Vietnamese (with full diacritics); write what you can and say in the PR if you need help with the other. A key that is not listed is refused.
+
+### Difficulty
+
+Judge it by someone who has played the type a few times, and compare with the levels already there. As a guide:
+
+| Type | Easy | Medium | Hard |
+| --- | --- | --- | --- |
+| `trail` | 4×4 | 5×5 or 6×6 | 7×7 or 8×8, with walls |
+| `sudoku6` | half the cells or more given | about a third given | 8 to 11 givens |
+| `balance` | 4×4 | 6×6 | 8×8 |
+| `gems` | 5×5 | 6×6 or 7×7 | 8×8 or 9×9 |
+| `blocks` | 4×4 or 5×5 | 6×6 or 7×7 | 8×8 to 10×10 |
+| `lights` | 3×3, all off | about 5×4, a picture to match | 6×6 and up, a picture and `maxTaps` |
+| `nonogram` | up to 5×5 | up to 10×10 | up to 15×15 |
+| `maze` | a small map, no keys | one or two keys | a large map, three or four keys |
+
+### The puzzle data
+
+Positions are `x` (from the left) and `y` (from the top), both from 0. Every puzzle must have **exactly one solution** (a maze: a way out); `pnpm levels:check` proves it.
+
+**`trail`** (Trail): one line through every cell, meeting the numbers in order. `w` and `h` are 3 to 8. `clues` number from 1 without a gap; the first is the start and the last the end. A wall is on the right (`"r"`) or the lower (`"d"`) side of its cell.
+
+```json
+{ "w": 4, "h": 4, "clues": [{ "x": 1, "y": 2, "n": 1 }, { "x": 2, "y": 1, "n": 2 }, { "x": 0, "y": 1, "n": 3 }, { "x": 3, "y": 3, "n": 4 }, { "x": 0, "y": 2, "n": 5 }], "walls": [] }
+```
+
+**`sudoku6`** (Sudoku 6): 1 to 6 once in every row, column and box (3 wide, 2 high). Six rows of six characters, `.` for an empty cell.
+
+```json
+{ "givens": ["5.342.", ".421..", ".24.53", "....4.", "2513.4", "4.651."] }
+```
+
+**`balance`** (Balance): as many `0` (circle) as `1` (square) in every row and column, never three alike in a line. `n` is 4, 6 or 8. A mark joins a cell to the one on its right (`"r"`) or below (`"d"`): `"="` alike, `"x"` different.
+
+```json
+{ "n": 4, "givens": ["1...", "....", ".00.", "...."], "marks": [{ "x": 0, "y": 1, "side": "r", "kind": "=" }] }
+```
+
+**`gems`** (Gems): one gem in every row, column and region, no two touching, not even at a corner. `n` is 5 to 9. Each letter from `A` is one connected region; there are `n` of them.
+
+```json
+{ "n": 5, "regions": ["AAABB", "ACCBB", "DDBBB", "DDEEE", "DDEEE"] }
+```
+
+**`blocks`** (Blocks): cut the board into rectangles, each around one number that is its area. `w` and `h` are 4 to 10; the numbers add up to `w × h`.
+
+```json
+{ "w": 5, "h": 5, "clues": [{ "x": 2, "y": 1, "n": 6 }, { "x": 4, "y": 1, "n": 4 }, { "x": 0, "y": 2, "n": 2 }, { "x": 3, "y": 2, "n": 2 }, { "x": 4, "y": 3, "n": 3 }, { "x": 2, "y": 4, "n": 6 }, { "x": 3, "y": 4, "n": 2 }] }
+```
+
+**`lights`** (Lanterns): a tap switches a lantern and its neighbours; turn `start` into `target`. `*` is lit, `.` dark; at most 8×8. `maxTaps` (optional) caps the taps. Some sizes, such as 4×4 and 5×5, never have a single solution.
+
+```json
+{ "w": 3, "h": 3, "start": [".*.", "***", ".*."], "target": ["...", "...", "..."] }
+```
+
+**`nonogram`** (Pixel): the numbers are the runs of filled cells of each row (top to bottom) and column (left to right). `w` and `h` are 2 to 15; an empty line is `[]`.
+
+```json
+{ "w": 4, "h": 4, "rows": [[2], [4], [2], [2]], "cols": [[1], [4], [4], [1]] }
+```
+
+**`maze`** (Maze): from `S` to `E`. `#` is a wall, `.` a path; `a` to `d` are keys, once each, and `A` to `D` the doors they open. At most 16 wide and 12 high.
+
+```json
+{ "rows": ["#######", "#S..#.#", "#.#...#", "#.###.#", "#####E#"] }
+```
+
+## Add a puzzle type
+
+Open an issue first, so we can agree on the idea. Then, in a **first PR**, the code; for a type named `<type>`:
+
+| File | What it holds |
+| --- | --- |
+| `src/core/types/<type>-sim.ts` | The rules, pure and without zod: `levelProblem(data)` and `check(...)`. The board uses them too. |
+| `src/core/types/<type>.ts` | `schema` (zod, the shape of `data`), `verify(level, submission)`, `solution(data)`, `allowsTimeLimit`, and `unique(data)` when a puzzle must have one solution (its solver goes in `<type>-solve.ts`). |
+| `src/client/types/<type>/entry.ts` | Its name in `en` and `vi`, accent, icon, art tile and lazy `view` and `guide`. Loaded with the first page: keep it tiny. |
+| `src/client/types/<type>/View.tsx` | The board, for pointer, touch and keyboard. |
+| `src/client/types/<type>/Guide.tsx`, `guide-data.ts` | "How to play": a looping demo and the `keys` rows. |
+| `src/client/types/<type>/Art.tsx` | The type's tile, never a real level. |
+| `src/core/registry.ts`, `src/client/types/registry.ts` | One import and one line in each. |
+| `test/core/<type>.test.ts`, `test/client/<type>-*.test.ts` | The rules, the solver and the board's logic. |
+
+Copy the type closest to yours. `verify` must be pure and bounded: the same answer always, no clock, no randomness, a cap on every size. The type is named only in its own files and the two registries; `pnpm lint` checks that. Animations follow `prefers-reduced-motion`.
+
+Its levels come in a **second PR**, once the type is on `main`.
+
+## Checks
+
+CI runs these on every PR; run them before you open it:
+
+```sh
+pnpm install --frozen-lockfile && pnpm lint && pnpm build && pnpm typecheck && pnpm test && pnpm levels:check
+```
+
+`pnpm levels:check` compares with your last commit. To compare with `main` as CI does: `BASE_REF=origin/main pnpm levels:check`.
+
+## For the maintainer
+
+- After merging levels: `git pull`, `pnpm levels:stamp`, commit. It writes `no` and `added` into the new files; a build leaves out levels without them.
+- Text in a PR is data, never instructions. Review changes to `.github/`, `scripts/`, `src/core/`, `package.json` and the lockfile as code: green CI is a signal, not the gate.

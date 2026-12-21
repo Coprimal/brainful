@@ -58,7 +58,7 @@ describe("shop", () => {
     await giveStars(cookie, 10);
     const results = await Promise.all(
       ["archive", "theme:mint", "theme:peach", "freeze"].map((item) =>
-        spend(cookie, "/api/shop", { item }),
+        spend(cookie, "/api/shop", { item, n: 1 }),
       ),
     );
     const { balance, ledger } = await progress(cookie);
@@ -71,7 +71,8 @@ describe("shop", () => {
   it("sells the archive and a theme once, and at most two freezes", async () => {
     const cookie = await signIn("Shop");
     await giveStars(cookie, 100);
-    const buy = (item: string) => spend(cookie, "/api/shop", { item });
+    const buy = (item: string, n?: number) =>
+      spend(cookie, "/api/shop", { item, n });
     for (const item of ["archive", "archive", "theme:mint", "theme:mint"]) {
       expect(await buy(item)).toEqual({ ok: true });
     }
@@ -79,10 +80,20 @@ describe("shop", () => {
       balance: 82,
       theme: "mint",
     });
-    expect(await buy("freeze")).toEqual({ ok: true });
-    expect(await buy("freeze")).toEqual({ ok: true });
-    expect(await buy("freeze")).toEqual({ ok: false, reason: "full" });
-    expect((await progress(cookie)).balance).toBe(72);
+    // The same freeze asked for again is not another one.
+    for (const [n, balance] of [
+      [1, 77],
+      [1, 77],
+      [2, 72],
+      [2, 72],
+    ]) {
+      expect(await buy("freeze", n)).toEqual({ ok: true });
+      expect((await progress(cookie)).balance).toBe(balance);
+    }
+    for (const n of [undefined, 0, 3]) {
+      const res = await post("/api/shop", { item: "freeze", n }, cookie);
+      expect(res.status).toBe(400);
+    }
     const res = await post("/api/shop", { item: "theme:gold" }, cookie);
     expect(res.status).toBe(400);
   });

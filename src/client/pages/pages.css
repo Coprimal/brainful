@@ -39,6 +39,79 @@
   line-height: 1;
 }
 
+/* Site navigation: links in the bar; on a phone, tabs fixed at the bottom */
+.nav {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--control-h-sm);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.nav__link[aria-current] {
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav__link:hover {
+    color: var(--ink);
+  }
+}
+
+@media (min-width: 721px) {
+  /* The brand is the way home there, and the words need no icons */
+  .nav__link:first-child,
+  .nav__link .icon {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    justify-content: space-around;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .nav[data-level] {
+    display: none;
+  }
+
+  .nav__link {
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-height: 56px;
+    padding: 0;
+    font-size: var(--text-xs);
+  }
+
+  .topbar:has(.nav:not([data-level])) ~ .page {
+    padding-bottom: calc(var(--space-7) + 56px + env(safe-area-inset-bottom));
+  }
+
+  .topbar:has(.nav:not([data-level])) ~ .toaster {
+    bottom: calc(var(--space-4) + 56px + env(safe-area-inset-bottom));
+  }
+}
+
 .page {
   width: 100%;
   max-width: var(--content-max);
@@ -68,9 +141,9 @@
   overflow-wrap: anywhere;
 }
 
-.back,
-.home__more {
+.back {
   display: inline-flex;
+  gap: var(--space-1);
   align-items: center;
   min-height: var(--control-h);
   align-self: flex-start;
@@ -80,20 +153,16 @@
 }
 
 .back:hover,
-.back:focus-visible,
-.home__more:hover,
-.home__more:focus-visible {
+.back:focus-visible {
   text-decoration: none;
 }
 
-.back:focus-visible,
-.home__more:focus-visible {
+.back:focus-visible {
   border-radius: var(--radius-sm);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .back:hover,
-  .home__more:hover {
+  .back:hover {
     color: var(--ink);
   }
 }
@@ -249,34 +318,6 @@
   50% {
     opacity: 0.5;
   }
-}
-
-/* Home: a compact hero, then the level cards */
-.home {
-  gap: var(--space-5);
-}
-
-.home__hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-  padding-top: var(--space-2);
-  text-align: center;
-}
-
-.home__logo {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-md);
-}
-
-.home__tagline {
-  font-size: var(--text-xl);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
-  letter-spacing: -0.01em;
-  text-wrap: balance;
 }
 
 /* Responsive: 1 column on a phone, 2 to 3 wider (inside --content-max) */
@@ -597,12 +638,16 @@
   min-height: 28px;
   padding: 0 var(--space-3);
   border-radius: var(--radius-sm);
+  border: 0;
+  background: none;
   color: var(--muted);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
+  cursor: pointer;
 }
 
-.segments__item[aria-current] {
+.segments__item[aria-current],
+.segments__item[aria-pressed="true"] {
   background: var(--surface);
   box-shadow: var(--shadow-sm);
   color: var(--ink);
@@ -1129,6 +1174,10 @@ code {
 
 .stat__trophy {
   color: var(--sun-600);
+}
+
+.stat__snowflake {
+  color: var(--sky);
 }
 
 .stat__check {

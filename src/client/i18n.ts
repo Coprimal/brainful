@@ -7,9 +7,7 @@ export { LOCALE_LIST, LOCALES, type Locale };
 const STORAGE_KEY = "brainful.locale";
 
 const en = {
-  "app.tagline": "Little puzzles for a calm mind",
   "nav.home": "Home",
-  "nav.styleguide": "Styleguide",
   "nav.language": "Language",
   "difficulty.easy": "Easy",
   "difficulty.medium": "Medium",
@@ -41,9 +39,7 @@ const en = {
 export type MessageKey = keyof typeof en;
 
 const vi: Record<MessageKey, string> = {
-  "app.tagline": "Những câu đố nhỏ cho tâm trí thư thái",
   "nav.home": "Trang chủ",
-  "nav.styleguide": "Hướng dẫn kiểu dáng",
   "nav.language": "Ngôn ngữ",
   "difficulty.easy": "Dễ",
   "difficulty.medium": "Vừa",

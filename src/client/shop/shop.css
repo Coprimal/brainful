@@ -1,0 +1,161 @@
+/* The shop. Tokens only. */
+.shop {
+  gap: var(--space-5);
+}
+
+.shop__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.shop__balance {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--weight-medium);
+}
+
+.shop__items,
+.shop__part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.shop__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+}
+
+.shop__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--sky-50);
+  color: var(--sky-600);
+}
+
+.shop__text {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.shop__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.shop__themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+
+.shop__theme {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+}
+
+.shop__theme[data-used] {
+  border-color: var(--ink);
+}
+
+/* What is missing goes under the button */
+.shop .buy {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.shop__preview {
+  width: 100%;
+  border: 1px solid var(--board-line-strong);
+  border-radius: var(--radius-md);
+}
+
+.shop__cell {
+  fill: var(--board-cell);
+}
+
+.shop__fill-1 {
+  fill: var(--board-fill-1);
+}
+
+.shop__fill-2 {
+  fill: var(--board-fill-2);
+}
+
+.shop__fill-3 {
+  fill: var(--board-fill-3);
+}
+
+.shop__lines {
+  fill: none;
+  stroke: var(--board-line);
+  stroke-width: 0.03;
+}
+
+.shop__path {
+  fill: none;
+  stroke: var(--board-path);
+  stroke-width: 0.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.shop__clue {
+  fill: var(--board-wall);
+}
+
+.earn {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.earn__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+}
+
+.earn__row + .earn__row {
+  border-top: 1px solid var(--line);
+}
+
+.earn__row dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  font-weight: var(--weight-medium);
+}
+
+.earn__level {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}

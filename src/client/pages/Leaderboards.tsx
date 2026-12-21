@@ -1,0 +1,161 @@
+import { useEffect, useState } from "preact/hooks";
+import { useLocation } from "preact-iso";
+import { openSignIn } from "../account/SignIn";
+import { api } from "../api.ts";
+import { Board, type BoardName, BoardValue } from "../boards/Board";
+import { addMessages, useT } from "../i18n";
+import type { Me } from "../store/account.ts";
+import { useMe } from "../store/game.ts";
+import { isRecord } from "../store/guest.ts";
+import { Button } from "../ui/Button";
+
+addMessages({
+  en: {
+    "boards.title": "Leaderboards",
+    "boards.week": "This week",
+    "boards.all": "All time",
+    "boards.daily": "Today's puzzle",
+    "boards.weekText": "Stars earned since Monday.",
+    "boards.allText": "Every star ever earned.",
+    "boards.dailyText": "The fastest on today's Puzzle of the Day.",
+    "boards.guest":
+      "You are playing as a guest. Sign in to get your place on the boards.",
+    "boards.hidden": "You are hidden from the boards.",
+    "boards.settings": "Change it in your profile",
+    "boards.hide": "Change your name here or hide it, in your profile",
+    "boards.mine": "Your rank",
+    "boards.unranked": "Not on this board yet",
+  },
+  vi: {
+    "boards.title": "Bảng xếp hạng",
+    "boards.week": "Tuần này",
+    "boards.all": "Mọi lúc",
+    "boards.daily": "Câu đố hôm nay",
+    "boards.weekText": "Số sao kiếm được từ thứ Hai.",
+    "boards.allText": "Tổng số sao từng kiếm được.",
+    "boards.dailyText": "Nhanh nhất với Câu đố trong ngày hôm nay.",
+    "boards.guest":
+      "Bạn đang chơi với tư cách khách. Đăng nhập để có tên trên bảng xếp hạng.",
+    "boards.hidden": "Bạn đang ẩn khỏi bảng xếp hạng.",
+    "boards.settings": "Đổi trong hồ sơ",
+    "boards.hide": "Đổi hoặc ẩn tên của bạn trong hồ sơ",
+    "boards.mine": "Hạng của bạn",
+    "boards.unranked": "Chưa có tên trên bảng này",
+  },
+});
+
+const TABS: Record<string, BoardName> = {
+  week: "stars-week",
+  all: "stars-all",
+  daily: "daily",
+};
+
+/** /leaderboards: three boards, ?board= keeps the tab. */
+export function Leaderboards() {
+  const t = useT();
+  const me = useMe();
+  const { query } = useLocation();
+  const tab = Object.hasOwn(TABS, query.board ?? "") ? query.board : "week";
+  const name = TABS[tab];
+  const [rank, setRank] = useState<{
+    of: string;
+    rank: number | null;
+    value: number;
+  }>();
+  // Another board or player: the old rank is not theirs.
+  const of = `${name} ${me?.id} ${me?.hidden}`;
+  useEffect(() => {
+    if (!me || me.hidden) return;
+    let live = true;
+    api("GET", `/api/boards/${name}/me`)
+      .then((raw) => {
+        if (!live || !isRecord(raw)) return;
+        const on = typeof raw.rank === "number";
+        const value = typeof raw.value === "number" ? raw.value : 0;
+        setRank({ of, rank: on ? Number(raw.rank) : null, value });
+      })
+      .catch(() => {}); // the board itself says when it cannot load
+    return () => {
+      live = false;
+    };
+  }, [of]);
+  const mine = rank?.of === of ? rank : undefined;
+
+  return (
+    <section class="page-body">
+      <h1 class="page-title">{t("boards.title")}</h1>
+      <nav class="segments boards__tabs" aria-label={t("boards.title")}>
+        {Object.keys(TABS).map((key) => (
+          <a
+            key={key}
+            class="segments__item"
+            href={`/leaderboards${key === "week" ? "" : `?board=${key}`}`}
+            aria-current={key === tab ? "true" : undefined}
+          >
+            {t(`boards.${key}`)}
+          </a>
+        ))}
+      </nav>
+      <p class="note">{t(`boards.${tab}Text`)}</p>
+      <Mine me={me}>
+        {mine?.rank === null && (
+          <span class="note">{t("boards.unranked")}</span>
+        )}
+        {mine && mine.rank !== null && (
+          <>
+            <strong>#{mine.rank}</strong>
+            <BoardValue name={name} value={mine.value} />
+          </>
+        )}
+      </Mine>
+      <Board
+        name={name}
+        mine={
+          me && mine && mine.rank !== null
+            ? { rank: mine.rank, nickname: me.nickname, value: mine.value }
+            : undefined
+        }
+      />
+      {me && !me.hidden && (
+        <a class="note boards__hide" href="/profile">
+          {t("boards.hide")}
+        </a>
+      )}
+    </section>
+  );
+}
+
+/** The player's own row, or what keeps them off the boards. */
+function Mine({
+  me,
+  children,
+}: {
+  me: Me | null;
+  children: preact.ComponentChildren;
+}) {
+  const t = useT();
+  if (!me) {
+    return (
+      <div class="boards__mine">
+        <span class="boards__say">{t("boards.guest")}</span>
+        <Button size="sm" onClick={openSignIn}>
+          {t("signIn.button")}
+        </Button>
+      </div>
+    );
+  }
+  return (
+    <div class="boards__mine">
+      <span class="boards__say">
+        {t(me.hidden ? "boards.hidden" : "boards.mine")}
+      </span>
+      {me.hidden ? (
+        <a class="btn btn--secondary btn--sm" href="/profile">
+          {t("boards.settings")}
+        </a>
+      ) : (
+        children
+      )}
+    </div>
+  );
+}
