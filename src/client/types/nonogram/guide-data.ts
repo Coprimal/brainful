@@ -192,7 +192,7 @@ export const RULE_TEXT: Record<Locale, Record<Rule, string>> = {
     both: "Every row and every column must match its numbers",
   },
   vi: {
-    runs: '"2 1" là 2 ô tô liền nhau, cách ít nhất một ô, rồi thêm 1 ô',
+    runs: '"2 1": 2 ô đen liền nhau, cách ít nhất 1 ô trống, rồi 1 ô đen',
     cols: "Số phía trên một cột cũng vậy, đọc từ trên xuống",
     both: "Mỗi hàng và mỗi cột đều phải khớp với số của nó",
   },
