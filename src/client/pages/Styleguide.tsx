@@ -129,6 +129,7 @@ const ICONS: IconName[] = [
   "back",
   "next",
   "close",
+  "keyboard",
   "undo",
   "reset",
   "trophy",

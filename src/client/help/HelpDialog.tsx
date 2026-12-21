@@ -5,6 +5,7 @@ import { useModal } from "../modal";
 import type { ClientType, GuideProps } from "../types/registry";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
+import { KeysPopover } from "./KeysPopover";
 import { type KeyRow, prefersStill } from "./script";
 import { markSeen } from "./seen";
 import { StepsContext } from "./steps";
@@ -105,27 +106,7 @@ export function HelpDialog({
           )}
           {Guide && keys.length > 0 && (
             // Shown on computers only (help.css): hover and a fine pointer.
-            // Collapsed by default; the summary opens and closes the list.
-            <details class="help-keys">
-              <summary class="help-keys__title">
-                <Icon name="next" size={14} class="help-keys__chevron" />
-                {t("help.keys")}
-              </summary>
-              <ul class="help-keys__list">
-                {keys.map((row) => (
-                  <li key={row.keys.join(" ")} class="help-keys__row">
-                    <span class="help-keys__caps">
-                      {row.keys.map((k) => (
-                        <kbd key={k} class="kbd">
-                          {k}
-                        </kbd>
-                      ))}
-                    </span>
-                    <span>{row.text[locale]}</span>
-                  </li>
-                ))}
-              </ul>
-            </details>
+            <KeysPopover rows={keys} label={t("help.keys")} locale={locale} />
           )}
           {clockRuns && <p class="help-note">{t("help.clockRuns")}</p>}
         </div>

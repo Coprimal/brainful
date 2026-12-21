@@ -38,6 +38,7 @@
 /* Keyboard help: computers only (hover and a fine pointer), so phones and
    tablets never see it. Caps in one column, what they do in the next. */
 .help-keys {
+  position: relative;
   display: none;
 }
 
@@ -46,41 +47,56 @@
     display: block;
   }
 
-  .help-keys__title:hover {
+  .help-keys__toggle:hover {
     color: var(--ink);
   }
 }
 
-/* The toggle: a chevron that turns down when open, then the question */
-.help-keys__title {
-  display: flex;
+/* The opener: a quiet link-like line under the instruction */
+.help-keys__toggle {
+  display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--muted);
+  font: inherit;
   font-size: calc((var(--text-xs) + var(--text-sm)) / 2); /* 13px */
   font-weight: var(--weight-medium);
-  list-style: none;
   cursor: pointer;
   transition: color var(--dur-fast) var(--ease-out);
 }
 
-.help-keys__title::-webkit-details-marker {
-  display: none;
+.help-keys__toggle[aria-expanded="true"] {
+  color: var(--ink);
 }
 
-.help-keys__chevron {
-  flex: none;
-  transition: transform var(--dur-fast) var(--ease-out);
+/* The popover: above the opener (below with .is-below), growing from it */
+.help-keys__pop {
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  left: 0;
+  z-index: 2;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  transform-origin: bottom left;
+  animation: keys-pop-in var(--dur-fast) var(--ease-out) both;
 }
 
-.help-keys[open] .help-keys__chevron {
-  transform: rotate(90deg);
+.help-keys__pop.is-below {
+  top: calc(100% + var(--space-2));
+  bottom: auto;
+  transform-origin: top left;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .help-keys__chevron {
-    transition: none;
+@keyframes keys-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
   }
 }
 
@@ -89,7 +105,7 @@
   grid-template-columns: max-content 1fr;
   gap: var(--space-1) var(--space-3);
   align-items: center;
-  margin: var(--space-2) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
