@@ -35,6 +35,7 @@ export default defineConfig({
             "test/core/**/*.test.ts",
             "test/scripts/**/*.test.ts",
             "test/client/**/*.test.ts",
+            "test/worker/**/*.test.ts",
           ],
         },
       },

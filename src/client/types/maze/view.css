@@ -169,3 +169,13 @@
     transition: opacity var(--dur-base) var(--ease-out);
   }
 }
+
+/* Admin's solution: the whole walk, so the detours to the keys show too */
+.maze__walk {
+  fill: none;
+  stroke: var(--board-path);
+  stroke-width: 0.16;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 0.02 0.3;
+}

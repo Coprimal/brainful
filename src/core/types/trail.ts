@@ -4,6 +4,8 @@ import type { VerifyResult } from "./common.ts";
 import type * as sim from "./trail-sim.ts";
 import { check, levelProblem, MAX_SIDE } from "./trail-sim.ts";
 
+import { solve } from "./trail-solve.ts";
+
 export { unique } from "./trail-solve.ts";
 
 // The schema side of the trail type. The rules live in trail-sim.ts without
@@ -54,4 +56,10 @@ export function verify(level: Level, submission: unknown): VerifyResult {
   const sub = submissionSchema.safeParse(submission);
   if (!sub.success) return { ok: false, reason: "invalid-submission" };
   return check(data.data, sub.data.path);
+}
+
+/** A submission that solves the level, or null. */
+export function solution(data: unknown): TrailSubmission | null {
+  const path = solve(data);
+  return path ? { path } : null;
 }

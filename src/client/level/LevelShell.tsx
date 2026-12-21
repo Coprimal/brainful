@@ -93,6 +93,7 @@ export type BoardApi = Pick<
   ViewProps,
   | "mode"
   | "submission"
+  | "revealed"
   | "onSubmit"
   | "resetKey"
   | "undoKey"
@@ -117,6 +118,8 @@ type ShellProps = {
   verify(submission: unknown): VerifyResult;
   /** The next level's ID in play order (the celebrate card links to it). */
   next?: string;
+  /** Admin mode only: a submission that solves the level, or null. */
+  solution?: () => unknown;
   /** The board slot; empty until a type has a client entry. */
   children?: (api: BoardApi) => ComponentChildren;
 };
@@ -129,6 +132,7 @@ export function LevelShell({
   help,
   verify,
   next,
+  solution,
   children,
 }: ShellProps) {
   const t = useT();
@@ -143,6 +147,9 @@ export function LevelShell({
   const [hintsShown, setHintsShown] = useState(1);
   const [solved, setSolved] = useState<unknown>(undefined);
   const [done, setDone] = useState(false);
+  // Admin's solution on the board (null: hidden). Never counts as a solve.
+  const [revealed, setRevealed] = useState<unknown>(null);
+  const showing = revealed !== null;
   const [helpOpen, setHelpOpen] = useState(!!help?.auto);
   // The clock starts only after an auto-opened guide is closed.
   const [started, setStarted] = useState(!help?.auto);
@@ -151,11 +158,11 @@ export function LevelShell({
   // A count-up clock waits while the guide is open; a countdown never does.
   // The clock halts by itself at the limit, until "Play again".
   const seconds = useClock(
-    done || !started || (helpOpen && limit === undefined),
+    done || showing || !started || (helpOpen && limit === undefined),
     runKey,
     limit,
   );
-  const timeUp = !done && limit !== undefined && seconds >= limit;
+  const timeUp = !done && !showing && limit !== undefined && seconds >= limit;
 
   const soon = () => toast(t("level.soon"));
   const openHelp = help ? () => setHelpOpen(true) : soon;
@@ -182,21 +189,42 @@ export function LevelShell({
     setResetKey(resetKey + 1);
     setCanUndo(false);
   };
+  const toggleSolution = () => {
+    if (showing) {
+      setRevealed(null);
+      playAgain(); // a fresh board and clock
+      return;
+    }
+    const found = solution?.() ?? null;
+    if (found === null) toast(t("level.noSolution"));
+    setRevealed(found);
+  };
   // Stable between clock ticks, so the view does not re-render every second.
   const api = useMemo<BoardApi>(
     () => ({
       locale,
-      mode: done ? "review" : "play",
-      submission: solved,
+      mode: done || showing ? "review" : "play",
+      submission: done ? solved : revealed,
+      revealed: showing,
       onSubmit,
       resetKey,
       undoKey,
       onCanUndo: setCanUndo,
       hintKey,
     }),
-    [locale, done, solved, onSubmit, resetKey, undoKey, hintKey],
+    [
+      locale,
+      done,
+      solved,
+      showing,
+      revealed,
+      onSubmit,
+      resetKey,
+      undoKey,
+      hintKey,
+    ],
   );
-  const frozen = timeUp || done;
+  const frozen = timeUp || done || showing;
   const name = typeName ? typeName[locale] : level.type;
 
   return (
@@ -239,6 +267,16 @@ export function LevelShell({
           difficulty={level.difficulty}
           next={next}
         />
+      )}
+      {solution && !done && (
+        <Button
+          variant="secondary"
+          size="sm"
+          class="shell__solution"
+          onClick={toggleSolution}
+        >
+          {t(showing ? "level.hideSolution" : "level.showSolution")}
+        </Button>
       )}
       <div class="shell__actions">
         <Button

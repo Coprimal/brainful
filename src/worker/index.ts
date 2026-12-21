@@ -1,29 +1,18 @@
-// Every /api/* response goes through here.
-const json = (
-  body: unknown,
-  status = 200,
-  headers: Record<string, string> = {},
-): Response =>
-  Response.json(body, {
-    status,
-    headers: {
-      "X-Content-Type-Options": "nosniff",
-      ...headers,
-    },
-  });
+import { adminRoute } from "./admin.ts";
+import { json } from "./api.ts";
 
-const route = (request: Request): Response => {
+const route = async (request: Request, env: Env): Promise<Response> => {
   const { pathname } = new URL(request.url);
   if (pathname === "/api/health" && request.method === "GET") {
     return json({ ok: true });
   }
-  return json({ error: "not-found" }, 404);
+  return (await adminRoute(request, env)) ?? json({ error: "not-found" }, 404);
 };
 
 export default {
-  fetch(request) {
+  async fetch(request, env) {
     try {
-      return route(request);
+      return await route(request, env);
     } catch {
       // Never leak details.
       return json({ error: "internal-error" }, 500);

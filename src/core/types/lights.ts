@@ -10,6 +10,8 @@ import {
   MAX_TAPS,
 } from "./lights-sim.ts";
 
+import { solve } from "./lights-solve.ts";
+
 export { unique } from "./lights-solve.ts";
 
 // The schema side of the lights type (Lanterns). The rules themselves (one
@@ -66,4 +68,10 @@ export function verify(level: Level, submission: unknown): VerifyResult {
   const sub = submissionSchema.safeParse(submission);
   if (!sub.success) return { ok: false, reason: "invalid-submission" };
   return check(data.data, sub.data.taps);
+}
+
+/** A submission that solves the level, or null. */
+export function solution(data: unknown): LightsSubmission | null {
+  const taps = solve(data);
+  return taps ? { taps } : null;
 }

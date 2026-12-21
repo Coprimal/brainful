@@ -4,6 +4,8 @@ import type { VerifyResult } from "./common.ts";
 import type * as sim from "./sudoku6-sim.ts";
 import { check, levelProblem, SIZE } from "./sudoku6-sim.ts";
 
+import { solve } from "./sudoku6-solve.ts";
+
 export { unique } from "./sudoku6-solve.ts";
 
 // The schema side of the sudoku6 type. The rules live in sudoku6-sim.ts
@@ -37,4 +39,10 @@ export function verify(level: Level, submission: unknown): VerifyResult {
   const sub = submissionSchema.safeParse(submission);
   if (!sub.success) return { ok: false, reason: "invalid-submission" };
   return check(data.data, sub.data.grid);
+}
+
+/** A submission that solves the level, or null. */
+export function solution(data: unknown): Sudoku6Submission | null {
+  const grid = solve(data);
+  return grid ? { grid } : null;
 }

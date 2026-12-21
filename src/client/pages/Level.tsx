@@ -2,6 +2,7 @@ import type { ComponentType } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { type Level as LevelData, LevelId } from "../../core/level.ts";
 import type { LevelType } from "../../core/registry.ts";
+import { useAdmin } from "../admin.ts";
 import { shouldAutoOpen } from "../help/seen";
 import { useT } from "../i18n";
 import { levelBody } from "../level/data.ts";
@@ -40,6 +41,7 @@ async function load(id: string | undefined): Promise<Loaded | "missing"> {
 
 export function Level({ id }: { id?: string }) {
   const t = useT();
+  const admin = useAdmin();
   const [state, setState] = useState<Loaded | "missing" | "failed" | null>(
     null,
   );
@@ -84,6 +86,7 @@ export function Level({ id }: { id?: string }) {
       }
       verify={(submission) => core.verify(level, submission)}
       next={next}
+      solution={admin ? () => core.solution(level.data) : undefined}
     >
       {(api) => View && <View level={level} {...api} />}
     </LevelShell>

@@ -21,6 +21,7 @@ import {
   swipeDir,
   target,
   walk,
+  walkPoints,
 } from "./logic.ts";
 import { KeyToken, keyClass, Pieces, Walls } from "./Shapes.tsx";
 import "./view.css";
@@ -339,10 +340,13 @@ function MazeBoard(props: ViewProps & { maze: Maze }) {
           <Walls maze={maze} />
           <Pieces
             maze={maze}
-            held={state.held}
+            held={props.revealed ? 0 : state.held}
             shake={bumped}
             solved={solved}
           />
+          {props.revealed && (
+            <polyline class="maze__walk" points={walkPoints(maze, moves)} />
+          )}
           <PathLayer
             cells={path}
             animate={!review}

@@ -15,6 +15,13 @@ export default defineConfig(() => ({
       APP_ORIGIN: bindings.text("http://localhost:5173"),
       // Local only: simulated in .cloudflare/state, no production id yet.
       DB: bindings.d1({ name: "brainful-db" }),
+      // The owner's admin password (src/worker/admin.ts); see .dev.vars.example.
+      ADMIN_PASSWORD: bindings.secret(),
+      // Admin login tries per address.
+      ADMIN_LOGINS: bindings.rateLimit({
+        namespace: "1001",
+        simple: { limit: 5, period: 60 },
+      }),
     },
   },
 }));

@@ -1,0 +1,86 @@
+import { useEffect, useState } from "preact/hooks";
+
+// Admin mode in the browser. The worker alone decides (an HttpOnly cookie);
+// this flag only says it is worth asking, so other visitors never send a
+// request for it.
+const FLAG = "brainful.admin";
+
+let admin = false;
+let asked = false;
+const listeners = new Set<(admin: boolean) => void>();
+
+function setAdmin(on: boolean): void {
+  admin = on;
+  try {
+    if (on) localStorage.setItem(FLAG, "1");
+    else localStorage.removeItem(FLAG);
+  } catch {
+    // Storage blocked: admin mode lasts for this page only.
+  }
+  for (const listener of listeners) listener(on);
+}
+
+function flagged(): boolean {
+  try {
+    return localStorage.getItem(FLAG) !== null;
+  } catch {
+    return false;
+  }
+}
+
+/** Asks the worker: is admin mode set up, and is this browser in it. */
+export async function adminStatus(): Promise<{ on: boolean; admin: boolean }> {
+  const res = await fetch("/api/admin");
+  if (!res.ok) throw new Error(`/api/admin: ${res.status}`);
+  const status = await res.json();
+  setAdmin(status.admin);
+  return status;
+}
+
+export type LoginResult = "ok" | "wrong" | "too-many" | "failed";
+
+export async function adminLogin(password: string): Promise<LoginResult> {
+  try {
+    const res = await fetch("/api/admin/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password }),
+    });
+    if (res.ok) setAdmin(true);
+    if (res.ok) return "ok";
+    if (res.status === 401) return "wrong";
+    return res.status === 429 ? "too-many" : "failed";
+  } catch {
+    return "failed";
+  }
+}
+
+/** False when the worker could not be reached (still signed in). */
+export async function adminLogout(): Promise<boolean> {
+  try {
+    const res = await fetch("/api/admin/logout", { method: "POST" });
+    if (res.ok) setAdmin(false);
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+/** Whether this browser is in admin mode; false until the worker says so. */
+export function useAdmin(): boolean {
+  const [on, setOn] = useState(admin);
+  useEffect(() => {
+    listeners.add(setOn);
+    setOn(admin);
+    if (!asked && flagged()) {
+      asked = true;
+      adminStatus().catch(() => {
+        asked = false; // the next page asks again
+      });
+    }
+    return () => {
+      listeners.delete(setOn);
+    };
+  }, []);
+  return on;
+}

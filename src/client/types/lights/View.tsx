@@ -61,6 +61,18 @@ const GOAL_CELL = 12;
 // A counter for keyed one-shot animations (hint ring, cap line).
 type Shot = { i: number; n: number };
 
+/** A ring on a lantern to tap. */
+const HintRing = () => (
+  <rect
+    class="lights__hint"
+    x={0.08}
+    y={0.08}
+    width={0.84}
+    height={0.84}
+    rx={0.18}
+  />
+);
+
 export default function LightsView(props: ViewProps) {
   const { level, mode, onSubmit, resetKey, undoKey, onCanUndo, hintKey } =
     props;
@@ -164,7 +176,11 @@ export default function LightsView(props: ViewProps) {
     onCanUndo(!review && taps.length > 0);
   }, [taps, review, onCanUndo]);
 
-  const board = useMemo(() => boardOf(data, taps), [data, taps]);
+  // An admin's solution: the starting board, the lanterns to tap ringed.
+  const board = useMemo(
+    () => boardOf(data, props.revealed ? [] : taps),
+    [data, taps, props.revealed],
+  );
   const goal = useMemo(() => targetOf(data), [data]);
   const capped = data.maxTaps !== undefined;
   const left = tapsLeft(data, taps.length);
@@ -242,18 +258,9 @@ export default function LightsView(props: ViewProps) {
         <g class={cls} style={{ "--i": String(x + y) }}>
           <Lantern on={board[i] ?? false} />
         </g>
+        {props.revealed && taps.includes(i) && <HintRing />}
         {/* Over the lantern and its glow; keyed so each press pulses anew */}
-        {hinted?.i === i && !review && (
-          <rect
-            key={hinted.n}
-            class="lights__hint"
-            x={0.08}
-            y={0.08}
-            width={0.84}
-            height={0.84}
-            rx={0.18}
-          />
-        )}
+        {hinted?.i === i && !review && <HintRing key={hinted.n} />}
       </>
     );
   };

@@ -14,6 +14,8 @@ export type LevelType = {
   schema: z.ZodType;
   verify(level: Level, submission: unknown): VerifyResult;
   allowsTimeLimit: boolean;
+  /** A submission `verify` accepts, for admin mode; null when none is found. */
+  solution(data: unknown): unknown;
   unique?(data: unknown): "unique" | "none" | "multiple" | "unknown";
 };
 

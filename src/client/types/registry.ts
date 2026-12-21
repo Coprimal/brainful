@@ -23,6 +23,11 @@ export type ViewProps = {
   mode: "play" | "review";
   /** The solved submission (review mode); each type narrows `unknown`. */
   submission: unknown;
+  /**
+   * Review of a solution nobody played (admin mode): a view whose solved board
+   * alone does not tell how to get there shows the steps too.
+   */
+  revealed: boolean;
   /** On `ok: false` the view keeps its state and plays `shake` on the board. */
   onSubmit(submission: unknown): VerifyResult;
   /** Changes: the view clears its state. Only "Play again" and Reset bump it. */

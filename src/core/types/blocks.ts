@@ -8,6 +8,7 @@ import {
   MAX_SIDE,
   MIN_SIDE,
 } from "./blocks-sim.ts";
+import { solve } from "./blocks-solve.ts";
 import type { VerifyResult } from "./common.ts";
 
 export { unique } from "./blocks-solve.ts";
@@ -74,4 +75,10 @@ export function verify(level: Level, submission: unknown): VerifyResult {
   const sub = submissionSchema.safeParse(submission);
   if (!sub.success) return { ok: false, reason: "invalid-submission" };
   return check(data.data, sub.data.rects);
+}
+
+/** A submission that solves the level, or null. */
+export function solution(data: unknown): BlocksSubmission | null {
+  const rects = solve(data);
+  return rects ? { rects } : null;
 }

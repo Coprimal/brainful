@@ -1,6 +1,7 @@
 import type { ComponentType } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { LocationProvider, Route, Router } from "preact-iso";
+import { useAdmin } from "./admin.ts";
 import { useT } from "./i18n";
 import "./pages/pages.css";
 import { Home } from "./pages/Home";
@@ -63,6 +64,11 @@ const Styleguide = lazyPage(
   PageWait,
 );
 
+const Admin = lazyPage(
+  () => import("./pages/Admin").then((m) => m.Admin),
+  PageWait,
+);
+
 const PlayPage = lazyPage(
   () => import("./pages/Level").then((m) => m.Level),
   LevelSkeleton,
@@ -70,6 +76,7 @@ const PlayPage = lazyPage(
 
 function TopBar() {
   const t = useT();
+  const admin = useAdmin();
   return (
     <header class="topbar">
       <div class="topbar__in">
@@ -83,6 +90,11 @@ function TopBar() {
           />
           <span class="brand__name">{t("app.name")}</span>
         </a>
+        {admin && (
+          <a class="chip topbar__admin" href="/admin">
+            Admin
+          </a>
+        )}
         <LanguageMenu />
       </div>
     </header>
@@ -109,6 +121,7 @@ export function App() {
         <Router>
           <Route path="/" component={Home} />
           <Route path="/styleguide" component={Styleguide} />
+          <Route path="/admin" component={Admin} />
           <Route path="/play/:id" component={PlayPage} />
           <Route default component={NotFound} />
         </Router>

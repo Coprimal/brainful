@@ -41,3 +41,10 @@ merge. `pnpm dev` shows unstamped levels too; a build leaves them out.
 
 The client never loads the whole catalog: `scripts/level-data.ts` splits it
 into `/data/types/<type>.json` (a light list) and `/data/levels/<id>.json`.
+
+## Admin mode
+
+`/admin` asks for a password and then shows a "Show solution" button on every
+level. The worker checks it against the `ADMIN_PASSWORD` secret: copy
+`.dev.vars.example` to `.dev.vars` and set it (at least 12 characters). Leave
+it empty to keep admin mode off.

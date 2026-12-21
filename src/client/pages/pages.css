@@ -923,3 +923,40 @@ code {
 .skel-level__row > .skel--icon:first-child {
   margin-inline-start: 0;
 }
+
+/* Admin mode: the badge in the top bar, and the password page */
+.topbar__admin {
+  margin-inline: auto 0;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.admin {
+  align-items: flex-start;
+}
+
+.admin__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(100%, 320px);
+}
+
+.admin__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.input {
+  height: var(--control-h);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  /* Under 16px iOS zooms the page in on focus */
+  font: inherit;
+  font-size: 1rem;
+}

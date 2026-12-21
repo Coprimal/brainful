@@ -1,0 +1,4 @@
+# Copy to .dev.vars (git-ignored) and fill in. Never commit real values.
+
+# Opens admin mode at /admin. At least 12 characters; empty = admin mode off.
+ADMIN_PASSWORD=

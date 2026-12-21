@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { Level } from "../level.ts";
 import type * as sim from "./balance-sim.ts";
 import { check, levelProblem, MAX_N, MIN_N } from "./balance-sim.ts";
+import { solve } from "./balance-solve.ts";
 import type { VerifyResult } from "./common.ts";
 
 export { unique } from "./balance-solve.ts";
@@ -64,4 +65,10 @@ export function verify(level: Level, submission: unknown): VerifyResult {
   const sub = submissionSchema.safeParse(submission);
   if (!sub.success) return { ok: false, reason: "invalid-submission" };
   return check(data.data, sub.data.grid);
+}
+
+/** A submission that solves the level, or null. */
+export function solution(data: unknown): BalanceSubmission | null {
+  const grid = solve(data);
+  return grid ? { grid } : null;
 }

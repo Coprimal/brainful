@@ -139,6 +139,11 @@
   justify-content: center;
 }
 
+/* Admin mode only */
+.shell__solution {
+  align-self: center;
+}
+
 .shell__actions {
   display: flex;
   flex-wrap: wrap;

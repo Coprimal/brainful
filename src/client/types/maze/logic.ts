@@ -81,9 +81,25 @@ export function displayPath(maze: Maze, moves: string): Cell[] {
   return path.map((i) => cellOf(maze, i));
 }
 
+/** Every cell of the walk, detours included, as SVG polyline points. */
+export function walkPoints(maze: Maze, moves: string): string {
+  let state = startOf(maze);
+  const cells = [state.at];
+  for (const c of moves) {
+    const r = step(maze, state, c as Dir);
+    if (!("state" in r)) break;
+    state = r.state;
+    cells.push(state.at);
+  }
+  return cells
+    .map((i) => cellOf(maze, i))
+    .map(([x, y]) => `${x + 0.5},${y + 0.5}`)
+    .join(" ");
+}
+
 /**
  * The hint: the first step of a shortest walk from `state` to the exit, a
- * breadth-first search over (cell, keys held) as the core's `exitReachable`.
+ * breadth-first search over (cell, keys held) as the core's `shortestWalk`.
  * Null on the exit (or, never for a valid level, with no way out).
  */
 export function nextStep(maze: Maze, state: State): Dir | null {

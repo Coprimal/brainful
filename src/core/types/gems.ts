@@ -4,6 +4,8 @@ import type { VerifyResult } from "./common.ts";
 import type * as sim from "./gems-sim.ts";
 import { check, levelProblem, MAX_N, MIN_N } from "./gems-sim.ts";
 
+import { solve } from "./gems-solve.ts";
+
 export { unique } from "./gems-solve.ts";
 
 // The schema side of the gems type. The rules live in gems-sim.ts without
@@ -54,4 +56,10 @@ export function verify(level: Level, submission: unknown): VerifyResult {
   const sub = submissionSchema.safeParse(submission);
   if (!sub.success) return { ok: false, reason: "invalid-submission" };
   return check(data.data, sub.data.gems);
+}
+
+/** A submission that solves the level, or null. */
+export function solution(data: unknown): GemsSubmission | null {
+  const gems = solve(data);
+  return gems ? { gems } : null;
 }

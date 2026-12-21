@@ -4,6 +4,8 @@ import type { VerifyResult } from "./common.ts";
 import type * as sim from "./nonogram-sim.ts";
 import { check, levelProblem, MAX_SIZE, MIN_SIZE } from "./nonogram-sim.ts";
 
+import { solve } from "./nonogram-solve.ts";
+
 export { unique } from "./nonogram-solve.ts";
 
 // The schema side of the nonogram type (Pixel). The rules themselves (a
@@ -57,4 +59,10 @@ export function verify(level: Level, submission: unknown): VerifyResult {
   const sub = submissionSchema.safeParse(submission);
   if (!sub.success) return { ok: false, reason: "invalid-submission" };
   return check(data.data, sub.data.grid);
+}
+
+/** A submission that solves the level, or null. */
+export function solution(data: unknown): NonogramSubmission | null {
+  const grid = solve(data);
+  return grid ? { grid } : null;
 }

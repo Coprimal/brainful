@@ -105,30 +105,31 @@ export function step(
 }
 
 /**
- * Whether the exit can be reached from the start: a breadth-first search
- * over (cell, keys held), at most w·h·2^KEYS.length states (see above).
+ * A shortest walk from the start to the exit, or null when there is none: a
+ * breadth-first search over (cell, keys held), at most w·h·2^KEYS.length
+ * states (see above).
  */
-export function exitReachable(maze: Maze): boolean {
+export function shortestWalk(maze: Maze): string | null {
   const sets = 1 << KEYS.length;
   const seen = new Uint8Array(maze.w * maze.h * sets);
-  let ring: State[] = [{ at: maze.start, held: 0 }];
+  let ring: { s: State; moves: string }[] = [{ s: startOf(maze), moves: "" }];
   seen[maze.start * sets] = 1;
   while (ring.length > 0) {
-    const next: State[] = [];
-    for (const s of ring) {
-      if (s.at === maze.exit) return true;
+    const next: typeof ring = [];
+    for (const { s, moves } of ring) {
+      if (s.at === maze.exit) return moves;
       for (const dir of DIRS) {
         const r = step(maze, s, dir);
         if (!("state" in r)) continue;
         const k = r.state.at * sets + r.state.held;
         if (seen[k]) continue;
         seen[k] = 1;
-        next.push(r.state);
+        next.push({ s: r.state, moves: moves + dir });
       }
     }
     ring = next;
   }
-  return false;
+  return null;
 }
 
 /**
@@ -164,7 +165,7 @@ export function levelProblem(data: unknown): string | undefined {
       return "door-without-key";
     }
   }
-  if (!exitReachable(build(rows as string[]))) return "unreachable";
+  if (shortestWalk(build(rows as string[])) === null) return "unreachable";
   return undefined;
 }
 

@@ -9,6 +9,7 @@ import {
   MAX_MOVES,
   MAX_ROWS,
   parseMaze,
+  shortestWalk,
 } from "./maze-sim.ts";
 
 // The schema side of the maze type (Maze). The rules themselves (the map
@@ -55,4 +56,11 @@ export function verify(level: Level, submission: unknown): VerifyResult {
   const sub = submissionSchema.safeParse(submission);
   if (!sub.success) return { ok: false, reason: "invalid-submission" };
   return check(maze, sub.data.moves);
+}
+
+/** A submission that solves the level (a shortest walk), or null. */
+export function solution(data: unknown): MazeSubmission | null {
+  const maze = parseMaze(data);
+  const moves = maze && shortestWalk(maze);
+  return moves === null ? null : { moves };
 }
