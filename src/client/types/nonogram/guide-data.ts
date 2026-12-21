@@ -4,19 +4,21 @@ import type { Band } from "../../help/tap.ts";
 import type { Locale } from "../../i18n";
 import { act, CROSS, EMPTY, FILL, lineStates, type Mark } from "./logic.ts";
 
-// The pure part of the pixel guide: the two rules, one row each, every row a
+// The pure part of the pixel guide: the three rules, one row each, every row a
 // tiny board of the game's cells with its numbers and a short caption. The
 // hand taps cells as the game does (each tap cycles empty, filled, crossed).
 // On the "runs" strip (one row, "2 1") it fills three cells in a row first:
 // one run too long, so the row's numbers show red until the hand taps that
-// cell again (crossed: empty) and fills the right cell. The "both" 3 x 3
+// cell again (crossed: empty) and fills the right cell. The "cols" strip is
+// one column, "2 1" stacked above it: the same numbers read top to bottom;
+// the hand fills 2 cells, skips one, fills 1. The "both" 3 x 3
 // board is an X whose column numbers stack ("1" over "1": two runs, read top
 // to bottom); its top two rows are given. The hand fills the bottom middle
 // cell, which leaves its row possible but makes the middle column one run of
 // 2 (red), taps it again (crossed), then fills the two bottom corners.
 // No DOM, no i18n runtime.
 
-export type Rule = "runs" | "both";
+export type Rule = "runs" | "cols" | "both";
 
 export type Strip = {
   rule: Rule;
@@ -26,6 +28,8 @@ export type Strip = {
   cols: readonly (readonly number[])[];
   /** Draw the column numbers (a one-row strip's would only distract). */
   showCols: boolean;
+  /** Draw the row numbers (a one-column strip's would only distract). */
+  showRows: boolean;
   /** The board before the hand: rows of `#` (filled) and `.`. */
   given: readonly string[];
   /** The hand's taps, [x, y], in order. */
@@ -40,6 +44,7 @@ export const STRIPS = [
     rows: [[2, 1]],
     cols: [[1], [1], [], [], [1], []],
     showCols: false,
+    showRows: true,
     given: ["......"],
     taps: [
       [0, 0],
@@ -50,12 +55,28 @@ export const STRIPS = [
     ],
   },
   {
+    rule: "cols",
+    w: 1,
+    h: 4,
+    rows: [[1], [1], [], [1]],
+    cols: [[2, 1]],
+    showCols: true,
+    showRows: false,
+    given: [".", ".", ".", "."],
+    taps: [
+      [0, 0],
+      [0, 1],
+      [0, 3],
+    ],
+  },
+  {
     rule: "both",
     w: 3,
     h: 3,
     rows: [[1, 1], [1], [1, 1]],
     cols: [[1, 1], [1], [1, 1]],
     showCols: true,
+    showRows: true,
     given: ["#.#", ".#.", "..."],
     taps: [
       [1, 2],
@@ -139,6 +160,7 @@ export function redsOf(s: Strip): RedSpan[] {
     lineStates(d, marks).forEach((st, k) => {
       if (st !== "wrong") return;
       if (k >= s.h && !s.showCols) return;
+      if (k < s.h && !s.showRows) return;
       out.push({ k, at: j });
     });
   });
@@ -165,12 +187,14 @@ export const BANDS: readonly Band[] = STRIPS.map((s, k) => ({
 /** Each rule in a few words, next to its board. */
 export const RULE_TEXT: Record<Locale, Record<Rule, string>> = {
   en: {
-    runs: "Each number is a run of filled cells, in order, with gaps between",
-    both: "Column numbers read top to bottom; rows and columns must both hold",
+    runs: '"2 1" means 2 filled cells side by side, a gap, then 1 more',
+    cols: "Numbers above a column work the same, read top to bottom",
+    both: "Every row and every column must match its numbers",
   },
   vi: {
-    runs: "Mỗi số là một dãy ô tô liền, theo thứ tự, cách nhau ít nhất một ô",
-    both: "Số của cột đọc từ trên xuống; hàng và cột đều phải đúng",
+    runs: '"2 1" là 2 ô tô liền nhau, cách ít nhất một ô, rồi thêm 1 ô',
+    cols: "Số phía trên một cột cũng vậy, đọc từ trên xuống",
+    both: "Mỗi hàng và mỗi cột đều phải khớp với số của nó",
   },
 };
 
