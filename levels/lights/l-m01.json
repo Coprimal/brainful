@@ -2,10 +2,7 @@
   "id": "l-m01",
   "type": "lights",
   "difficulty": "medium",
-  "title": {
-    "en": "A heart of lanterns",
-    "vi": "Trái tim đèn lồng"
-  },
+  "no": 2,
   "prompt": {
     "en": "Tap the lanterns until the board matches the picture.",
     "vi": "Chạm vào các đèn cho đến khi bảng giống hình mẫu."

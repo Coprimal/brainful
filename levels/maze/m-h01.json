@@ -2,11 +2,8 @@
   "id": "m-h01",
   "type": "maze",
   "difficulty": "hard",
+  "no": 3,
   "timeLimit": 180,
-  "title": {
-    "en": "Four locked doors",
-    "vi": "Bốn cánh cửa khóa"
-  },
   "prompt": {
     "en": "Collect the keys you need and walk to the exit before time runs out.",
     "vi": "Hãy lấy những chìa khóa cần thiết rồi đi tới lối ra trước khi hết giờ."

@@ -135,10 +135,29 @@
   border-color: var(--coral-200);
 }
 
+.chip--no {
+  background: var(--subtle);
+  border-color: var(--line);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
 .chip--timed {
   background: var(--subtle);
   border-color: var(--line);
   color: var(--muted);
+}
+
+/* Read by screen readers, never shown */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Toast: bottom-right, stacks upward; full width minus margins on narrow screens */

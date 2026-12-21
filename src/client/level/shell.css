@@ -54,7 +54,7 @@
 
 /* No side padding: the row lines up with the page column. The end icon
    buttons pull out by their inner room, so their glyphs meet the column
-   edges like the title below (the last tool: at the end of this file). */
+   edges like the prompt below (the last tool: at the end of this file). */
 .shell__back {
   margin-inline-start: calc((20px - var(--control-h)) / 2);
   text-decoration: none;
@@ -68,13 +68,6 @@
 
 .shell__spacer {
   flex: 1 1 0;
-}
-
-.shell__title {
-  font-size: var(--text-xl);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
-  overflow-wrap: anywhere;
 }
 
 .shell__prompt {

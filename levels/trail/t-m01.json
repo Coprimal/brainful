@@ -2,10 +2,7 @@
   "id": "t-m01",
   "type": "trail",
   "difficulty": "medium",
-  "title": {
-    "en": "Around the garden",
-    "vi": "Vòng quanh khu vườn"
-  },
+  "no": 2,
   "prompt": {
     "en": "Draw one path through every cell, visiting the numbers in order.",
     "vi": "Vẽ một đường đi qua mọi ô, ghé các số theo đúng thứ tự."

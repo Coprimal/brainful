@@ -2,10 +2,7 @@
   "id": "g-e01",
   "type": "gems",
   "difficulty": "easy",
-  "title": {
-    "en": "First gems",
-    "vi": "Những viên ngọc đầu tiên"
-  },
+  "no": 1,
   "prompt": {
     "en": "Place one gem in each row, column and color region; gems never touch, not even diagonally.",
     "vi": "Đặt một viên ngọc vào mỗi hàng, mỗi cột và mỗi vùng màu; các viên không chạm nhau, kể cả chéo."

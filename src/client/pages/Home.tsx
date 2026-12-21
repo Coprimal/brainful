@@ -3,7 +3,7 @@ import { addMessages, useLocale, useT } from "../i18n";
 import { newestFirst } from "../level/order.ts";
 import { solvedIds } from "../level/solved.ts";
 import { clientType } from "../types/registry.ts";
-import { DifficultyChip, TimedChip } from "../ui/Chip";
+import { DifficultyChip, NumberChip, TimedChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
 
 addMessages({
@@ -16,9 +16,9 @@ const ORDER = newestFirst(manifest, levels);
 /**
  * The level list, newest type first. Each card is one plain anchor (a tap
  * navigates at once): a header strip in the type's soft accent with its art tile and
- * name, then the level's title, chips and a Play affordance. The art is the
- * type's, never the level's board, so nothing is spoiled. A level solved in
- * this browser gets a green check and a dimmed card (full again on hover).
+ * name, then the level's chips (its number, difficulty, timed) and a Play
+ * affordance. The art is the type's, never the level's board, so nothing is
+ * spoiled. A level solved in this browser gets a green check and a dimmed card (full again on hover).
  */
 export function Home() {
   const t = useT();
@@ -52,8 +52,8 @@ export function Home() {
                   {done && <span class="home__sr">{t("home.solved")}</span>}
                 </span>
                 <span class="home__body">
-                  <span class="home__title">{level.title[locale]}</span>
                   <span class="home__chips">
+                    <NumberChip no={level.no} />
                     <DifficultyChip difficulty={level.difficulty} />
                     {level.timeLimit !== undefined && (
                       <TimedChip seconds={level.timeLimit} />

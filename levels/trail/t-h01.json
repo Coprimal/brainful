@@ -2,11 +2,8 @@
   "id": "t-h01",
   "type": "trail",
   "difficulty": "hard",
+  "no": 3,
   "timeLimit": 180,
-  "title": {
-    "en": "Walled maze",
-    "vi": "Mê cung có tường"
-  },
   "prompt": {
     "en": "Draw one path through every cell, visiting the numbers in order. Walls block the way.",
     "vi": "Vẽ một đường đi qua mọi ô, ghé các số theo đúng thứ tự. Tường sẽ chắn lối."

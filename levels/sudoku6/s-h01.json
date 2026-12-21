@@ -2,11 +2,8 @@
   "id": "s-h01",
   "type": "sudoku6",
   "difficulty": "hard",
+  "no": 3,
   "timeLimit": 420,
-  "title": {
-    "en": "Sparse grid",
-    "vi": "Lưới thưa"
-  },
   "prompt": {
     "en": "Fill the grid so each row, column and 2×3 box holds 1 to 6 once.",
     "vi": "Điền lưới sao cho mỗi hàng, cột và khối 2×3 có đủ các số từ 1 đến 6, mỗi số một lần."

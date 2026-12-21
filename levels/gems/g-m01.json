@@ -2,10 +2,7 @@
   "id": "g-m01",
   "type": "gems",
   "difficulty": "medium",
-  "title": {
-    "en": "Gem garden",
-    "vi": "Vườn ngọc"
-  },
+  "no": 2,
   "prompt": {
     "en": "Place one gem in each row, column and color region; gems never touch, not even diagonally.",
     "vi": "Đặt một viên ngọc vào mỗi hàng, mỗi cột và mỗi vùng màu; các viên không chạm nhau, kể cả chéo."

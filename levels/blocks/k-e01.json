@@ -2,10 +2,7 @@
   "id": "k-e01",
   "type": "blocks",
   "difficulty": "easy",
-  "title": {
-    "en": "First blocks",
-    "vi": "Những khối đầu tiên"
-  },
+  "no": 1,
   "prompt": {
     "en": "Split the grid into rectangles; each holds one number, equal to its area.",
     "vi": "Chia lưới thành các hình chữ nhật; mỗi hình có đúng một số, bằng diện tích của nó."

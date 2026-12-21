@@ -2,10 +2,7 @@
   "id": "l-e01",
   "type": "lights",
   "difficulty": "easy",
-  "title": {
-    "en": "Lights out for the night",
-    "vi": "Tắt đèn đi ngủ"
-  },
+  "no": 1,
   "prompt": {
     "en": "Switch every lantern off, like the picture.",
     "vi": "Hãy tắt hết đèn, giống như hình mẫu."

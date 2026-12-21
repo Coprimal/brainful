@@ -6,10 +6,11 @@ import { HelpDialog } from "../help/HelpDialog";
 import { type Locale, useLocale, useT } from "../i18n";
 import type { ClientType, ViewProps } from "../types/registry";
 import { Button } from "../ui/Button";
-import { DifficultyChip } from "../ui/Chip";
+import { DifficultyChip, NumberChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
 import { toast } from "../ui/Toast";
 import { Celebrate } from "./Celebrate";
+import { levelCode } from "./code.ts";
 import { HintsSheet } from "./Hints";
 import { markSolved } from "./solved.ts";
 import { Timer, useClock } from "./Timer";
@@ -19,6 +20,8 @@ import "./strings";
 type TopBarProps = {
   typeName: string;
   difficulty: Level["difficulty"];
+  /** The level's number within its type, shown as a "#n" chip. */
+  no?: number;
   /** The timer node (a <Timer /> in the shell). */
   timer: ComponentChildren;
   onHeart(): void;
@@ -39,6 +42,7 @@ export function ShellTopBar(props: TopBarProps) {
           <Icon name="back" size={20} />
         </a>
         <span class="shell__type">{props.typeName}</span>
+        {props.no !== undefined && <NumberChip no={props.no} />}
         <DifficultyChip difficulty={props.difficulty} />
         <span class="shell__spacer" />
         {props.timer}
@@ -193,6 +197,7 @@ export function LevelShell({
     [locale, done, solved, onSubmit, resetKey, undoKey, hintKey],
   );
   const frozen = timeUp || done;
+  const name = typeName ? typeName[locale] : level.type;
 
   return (
     <section
@@ -200,14 +205,16 @@ export function LevelShell({
       style={accent ? `--type-accent:${accent}` : undefined}
     >
       <ShellTopBar
-        typeName={typeName ? typeName[locale] : level.type}
+        typeName={name}
+        no={level.no}
         difficulty={level.difficulty}
         timer={<Timer seconds={seconds} limit={limit} />}
         onHeart={soon}
         onHelp={openHelp}
         onShare={soon}
       />
-      <h1 class="shell__title">{level.title[locale]}</h1>
+      {/* Levels have no names: the heading is "<Type> #n", for screen readers */}
+      <h1 class="sr-only">{`${name} ${levelCode(level)}`}</h1>
       {level.prompt && <p class="shell__prompt">{level.prompt[locale]}</p>}
       <div class="shell__stage">
         <div

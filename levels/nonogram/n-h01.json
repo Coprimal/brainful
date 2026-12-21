@@ -2,10 +2,7 @@
   "id": "n-h01",
   "type": "nonogram",
   "difficulty": "hard",
-  "title": {
-    "en": "Who is watching you?",
-    "vi": "Ai đang nhìn bạn?"
-  },
+  "no": 3,
   "prompt": {
     "en": "Fill cells so every row and column matches its numbers.",
     "vi": "Tô các ô sao cho mỗi hàng và mỗi cột khớp với các con số."

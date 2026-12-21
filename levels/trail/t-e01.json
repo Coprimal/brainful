@@ -2,10 +2,7 @@
   "id": "t-e01",
   "type": "trail",
   "difficulty": "easy",
-  "title": {
-    "en": "First steps",
-    "vi": "Những bước đầu tiên"
-  },
+  "no": 1,
   "prompt": {
     "en": "Draw one path through every cell, visiting the numbers in order.",
     "vi": "Vẽ một đường đi qua mọi ô, ghé các số theo đúng thứ tự."

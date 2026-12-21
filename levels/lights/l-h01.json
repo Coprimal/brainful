@@ -2,11 +2,8 @@
   "id": "l-h01",
   "type": "lights",
   "difficulty": "hard",
+  "no": 3,
   "timeLimit": 240,
-  "title": {
-    "en": "Smiling lanterns",
-    "vi": "Đèn lồng mỉm cười"
-  },
   "prompt": {
     "en": "Tap the lanterns until the board matches the picture, within the taps you have.",
     "vi": "Chạm vào các đèn cho đến khi bảng giống hình mẫu, trong số lượt chạm bạn có."

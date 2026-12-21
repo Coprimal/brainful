@@ -2,10 +2,7 @@
   "id": "b-m01",
   "type": "balance",
   "difficulty": "medium",
-  "title": {
-    "en": "Even halves",
-    "vi": "Chia đôi đều"
-  },
+  "no": 2,
   "prompt": {
     "en": "Fill the grid so each row and column has as many circles as squares, with no three alike in a line; = means same, × means different.",
     "vi": "Điền lưới sao cho mỗi hàng và cột có số hình tròn bằng số hình vuông, không có ba hình giống nhau liền nhau; = nghĩa là giống nhau, × nghĩa là khác nhau."

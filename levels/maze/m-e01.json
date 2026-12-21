@@ -2,10 +2,7 @@
   "id": "m-e01",
   "type": "maze",
   "difficulty": "easy",
-  "title": {
-    "en": "Find the way out",
-    "vi": "Tìm lối ra"
-  },
+  "no": 1,
   "prompt": {
     "en": "Walk from the start to the exit.",
     "vi": "Hãy đi từ điểm xuất phát tới lối ra."

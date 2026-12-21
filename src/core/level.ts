@@ -40,7 +40,8 @@ export const Level = z.object({
   id: LevelId,
   type: z.string().min(1),
   difficulty: Difficulty,
-  title: LocaleText,
+  /** The level's number within its type: fixed once given, never reused. */
+  no: z.int().min(1).max(9999),
   prompt: LocaleText.optional(),
   credit: Credit,
   added: CalendarDate,

@@ -2,10 +2,7 @@
   "id": "k-m01",
   "type": "blocks",
   "difficulty": "medium",
-  "title": {
-    "en": "Building up",
-    "vi": "Xây dần lên"
-  },
+  "no": 2,
   "prompt": {
     "en": "Split the grid into rectangles; each holds one number, equal to its area.",
     "vi": "Chia lưới thành các hình chữ nhật; mỗi hình có đúng một số, bằng diện tích của nó."

@@ -10,7 +10,7 @@ import { Timer } from "../level/Timer";
 import { useModal } from "../modal";
 import { clientTypes } from "../types/registry";
 import { Button } from "../ui/Button";
-import { DifficultyChip, TimedChip } from "../ui/Chip";
+import { DifficultyChip, NumberChip, TimedChip } from "../ui/Chip";
 import { Icon, type IconName } from "../ui/Icon";
 import { toast } from "../ui/Toast";
 import "./pages.css";
@@ -270,6 +270,7 @@ function Chips() {
   return (
     <Section title={t("styleguide.chips")}>
       <div class="row">
+        <NumberChip no={12} />
         <DifficultyChip difficulty="easy" />
         <DifficultyChip difficulty="medium" />
         <DifficultyChip difficulty="hard" />
@@ -559,6 +560,7 @@ function ShellBarSection() {
     <Section title={t("styleguide.shellBar")}>
       <ShellTopBar
         typeName="Trail"
+        no={2}
         difficulty="medium"
         timer={<Timer seconds={60} limit={180} />}
         onHeart={noop}

@@ -2,10 +2,7 @@
   "id": "n-e01",
   "type": "nonogram",
   "difficulty": "easy",
-  "title": {
-    "en": "Something in the grass",
-    "vi": "Có gì trong bãi cỏ"
-  },
+  "no": 1,
   "prompt": {
     "en": "Fill cells so every row and column matches its numbers.",
     "vi": "Tô các ô sao cho mỗi hàng và mỗi cột khớp với các con số."

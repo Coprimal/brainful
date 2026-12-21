@@ -2,10 +2,7 @@
   "id": "m-m01",
   "type": "maze",
   "difficulty": "medium",
-  "title": {
-    "en": "Two keys",
-    "vi": "Hai chiếc chìa khóa"
-  },
+  "no": 2,
   "prompt": {
     "en": "Pick up the keys you need and walk to the exit.",
     "vi": "Hãy nhặt những chìa khóa cần thiết rồi đi tới lối ra."

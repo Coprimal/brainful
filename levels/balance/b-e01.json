@@ -2,10 +2,7 @@
   "id": "b-e01",
   "type": "balance",
   "difficulty": "easy",
-  "title": {
-    "en": "Small balance",
-    "vi": "Cân bằng nhỏ"
-  },
+  "no": 1,
   "prompt": {
     "en": "Fill the grid so each row and column has as many circles as squares, with no three alike in a line; = means same, × means different.",
     "vi": "Điền lưới sao cho mỗi hàng và cột có số hình tròn bằng số hình vuông, không có ba hình giống nhau liền nhau; = nghĩa là giống nhau, × nghĩa là khác nhau."

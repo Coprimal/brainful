@@ -2,10 +2,7 @@
   "id": "k-h01",
   "type": "blocks",
   "difficulty": "hard",
-  "title": {
-    "en": "Big blocks",
-    "vi": "Những khối lớn"
-  },
+  "no": 3,
   "prompt": {
     "en": "Split the grid into rectangles; each holds one number, equal to its area.",
     "vi": "Chia lưới thành các hình chữ nhật; mỗi hình có đúng một số, bằng diện tích của nó."

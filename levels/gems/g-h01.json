@@ -2,11 +2,8 @@
   "id": "g-h01",
   "type": "gems",
   "difficulty": "hard",
+  "no": 3,
   "timeLimit": 420,
-  "title": {
-    "en": "Treasure vault",
-    "vi": "Kho báu"
-  },
   "prompt": {
     "en": "Place one gem in each row, column and color region; gems never touch, not even diagonally.",
     "vi": "Đặt một viên ngọc vào mỗi hàng, mỗi cột và mỗi vùng màu; các viên không chạm nhau, kể cả chéo."

@@ -98,7 +98,12 @@ function tracks(dir: string, list: [string, string[]][]): void {
   );
 }
 
-/** Writes a copy of t-e01 as levels/trail/<id>.json, with `change` applied. */
+let nextNo = 100;
+
+/**
+ * Writes a copy of t-e01 as levels/trail/<id>.json with a fresh `no`, with
+ * `change` applied.
+ */
 function trail(
   dir: string,
   id: string,
@@ -106,9 +111,10 @@ function trail(
 ): void {
   const from = join(dir, "levels", "trail", "t-e01.json");
   const raw = JSON.parse(readFileSync(from, "utf8"));
+  const level = { ...raw, id, no: nextNo++, ...change };
   writeFileSync(
     join(dir, "levels", "trail", `${id}.json`),
-    `${JSON.stringify({ ...raw, id, ...change }, null, 2)}\n`,
+    `${JSON.stringify(level, null, 2)}\n`,
   );
 }
 
@@ -160,6 +166,17 @@ describe("levels:check", () => {
     expect(r.status).toBe(1);
     expect(r.stderr).toContain("levels/trail/t-two1.json: [unique]");
     expect(r.stderr).toContain("multiple");
+  });
+
+  it("fails two levels of one type with the same no", () => {
+    const dir = fixture();
+    trail(dir, "t-h02", { difficulty: "hard", no: 2 });
+    tracks(dir, [["trail", ["t-e01", "t-m01", "t-h01", "t-h02"]]]);
+    const r = check(dir);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain(
+      'levels/trail/t-m01.json: [unique-no] no 2 of type "trail" is also used by levels/trail/t-h02.json',
+    );
   });
 
   it("fails a timeLimit on a type that does not allow one", () => {

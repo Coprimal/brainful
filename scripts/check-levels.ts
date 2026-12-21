@@ -26,8 +26,9 @@ const USAGE = `Usage:
 Checks: every level file against the envelope and its type's schema; no key
 the schema does not know (anywhere in the level, \`data\` included); only
 regular files (no symlinks); levels/<type>/<id>.json matches its type and id;
-unique IDs; every file is in one track of the manifest, a track of its own
-type, and every manifest entry has a file; difficulty never decreases along a
+unique IDs; each level's \`no\` unique within its type; every file is in one
+track of the manifest, a track of its own type, and every manifest entry has
+a file; difficulty never decreases along a
 track; \`timeLimit\` only on a type that allows it; a type with a \`unique\`
 hook needs exactly one solution; hints (optional) are 1-3 {en, vi} of at most
 200 characters each; against the base, no level ID or track is removed,
@@ -87,7 +88,7 @@ function walk(dir: string): Entry[] {
 const StrictLevel = z.strictObject(Level.shape);
 
 /**
- * Keys of `raw` that the schema dropped from `parsed`: some schemas (title,
+ * Keys of `raw` that the schema dropped from `parsed`: some schemas (prompt,
  * credit, a type's data) strip unknown keys instead of rejecting them.
  */
 function scanUnknown(
@@ -205,6 +206,20 @@ function checkIds(levels: Loaded[], manifest: Manifest | undefined): void {
       fail(path, "unique-id", `id "${level.id}" is also used by ${first}`);
     } else {
       byId.set(level.id, path);
+    }
+  }
+  const byNo = new Map<string, string>();
+  for (const { path, level } of levels) {
+    const key = `${level.type}#${level.no}`;
+    const first = byNo.get(key);
+    if (first !== undefined) {
+      fail(
+        path,
+        "unique-no",
+        `no ${level.no} of type "${level.type}" is also used by ${first}`,
+      );
+    } else {
+      byNo.set(key, path);
     }
   }
   if (manifest === undefined) return;
