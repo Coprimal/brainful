@@ -1,10 +1,25 @@
 import { render } from "preact";
 import { startSession } from "./account/start.ts";
 import { App } from "./app";
+import { celebrate, watchBadges } from "./badges/unlock.ts";
+import { allLevels } from "./level/data.ts";
+import { account, game } from "./store/game.ts";
+import { clientTypes } from "./types/registry.ts";
 import "./styles/tokens.css";
 import "./styles/motion.css";
 import "./styles/themes.css";
 
 const root = document.getElementById("app");
 if (root) render(<App />, root);
-startSession();
+// After the account's own news: what it brings in was unlocked before.
+startSession().finally(() =>
+  watchBadges({
+    game,
+    player: () => account.me()?.id,
+    levels: allLevels,
+    types: Object.keys(clientTypes),
+    now: Date.now,
+    hidden: () => document.hidden,
+    show: celebrate,
+  }),
+);

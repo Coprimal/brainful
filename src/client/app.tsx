@@ -4,6 +4,7 @@ import { LocationProvider, Route, Router, useLocation } from "preact-iso";
 import { PlayerBar } from "./account/PlayerBar";
 import { SignIn } from "./account/SignIn";
 import { useAdmin } from "./admin.ts";
+import { BadgeParty } from "./badges/BadgeParty";
 import { useT } from "./i18n";
 import { Welcome } from "./onboard/Welcome";
 import "./pages/pages.css";
@@ -185,6 +186,7 @@ export function App() {
         </Router>
       </main>
       <SignIn />
+      <BadgeParty />
       <Toaster />
     </LocationProvider>
   );

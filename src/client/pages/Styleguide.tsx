@@ -1,7 +1,9 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
+import { badges } from "../../core/economy/badges.ts";
 import { Medal, MedalColors } from "../badges/Medal";
 import { SHAPES } from "../badges/shapes";
+import { celebrate } from "../badges/unlock.ts";
 import { Grid } from "../board/Grid";
 import { type PathCell, PathLayer } from "../board/PathLayer";
 import type { RegionMap } from "../board/Regions";
@@ -42,6 +44,7 @@ addMessages({
     "styleguide.sampleTitle": "Sample board",
     "styleguide.typeArt": "Type art (56, 48, 24 px)",
     "styleguide.badges": "Badges",
+    "styleguide.party": "Unlock {n}",
   },
   vi: {
     "styleguide.title": "Hướng dẫn kiểu dáng",
@@ -67,6 +70,7 @@ addMessages({
     "styleguide.sampleTitle": "Bàn chơi mẫu",
     "styleguide.typeArt": "Hình của từng loại (56, 48, 24 px)",
     "styleguide.badges": "Huy hiệu",
+    "styleguide.party": "Mở khóa {n}",
   },
 });
 
@@ -271,9 +275,22 @@ function Icons() {
 
 function BadgePictures() {
   const t = useT();
+  const samples = badges(Object.keys(clientTypes));
   return (
     <Section title={t("styleguide.badges")}>
       <MedalColors />
+      <div class="row">
+        {[1, 5].map((n) => (
+          <Button
+            key={n}
+            variant="secondary"
+            size="sm"
+            onClick={() => celebrate(samples.slice(4, 4 + n))}
+          >
+            {t("styleguide.party", { n: String(n) })}
+          </Button>
+        ))}
+      </div>
       <div class="badges sg-badges">
         {[
           ...Object.values(SHAPES),

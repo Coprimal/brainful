@@ -82,21 +82,39 @@ export function MedalColors() {
   );
 }
 
-/** `share` (0 to 1) of the pieces are in color, all four only at 1. */
+/** Where each piece comes from when the medal is put together. */
+const FROM = [
+  { "--x": "-30px", "--y": "-24px", "--turn": "-24deg" },
+  { "--x": "-30px", "--y": "24px", "--turn": "20deg" },
+  { "--x": "30px", "--y": "24px", "--turn": "-20deg" },
+  { "--x": "30px", "--y": "-24px", "--turn": "24deg" },
+];
+
+/**
+ * `share` (0 to 1) of the pieces are in color, all four only at 1. With
+ * `assemble` they come together one by one (party.css).
+ */
 export function Medal({
   shape,
   share,
   number,
+  assemble,
 }: {
   shape: MedalShape;
   share: number;
   number?: number;
+  assemble?: boolean;
 }) {
   const mask = useId();
   const lit = Math.floor(Math.min(share, 1) * PIECES.length);
   const done = share >= 1;
   return (
-    <svg class="medal" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+    <svg
+      class={assemble ? "medal medal--assemble" : "medal"}
+      viewBox="0 0 96 96"
+      aria-hidden="true"
+      focusable="false"
+    >
       <mask
         id={mask}
         maskUnits="userSpaceOnUse"
@@ -114,16 +132,26 @@ export function Medal({
           </>
         )}
       </mask>
-      <g mask={`url(#${mask})`}>
-        {PIECES.map(({ color, d }, i) => (
-          <path
-            key={color}
-            d={d}
-            fill={`url(#medal-${i < lit ? color : "off"})`}
-          />
-        ))}
-      </g>
+      {assemble ? (
+        // Each piece has its own mask, which moves with it.
+        PIECES.map(({ color, d }, i) => (
+          <g key={color} class="medal__piece" style={{ "--k": i, ...FROM[i] }}>
+            <path d={d} fill={`url(#medal-${color})`} mask={`url(#${mask})`} />
+          </g>
+        ))
+      ) : (
+        <g mask={`url(#${mask})`}>
+          {PIECES.map(({ color, d }, i) => (
+            <path
+              key={color}
+              d={d}
+              fill={`url(#medal-${i < lit ? color : "off"})`}
+            />
+          ))}
+        </g>
+      )}
       <rect
+        class="medal__base"
         x="29"
         y="78"
         width="38"

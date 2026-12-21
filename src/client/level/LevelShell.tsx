@@ -10,6 +10,7 @@ import { TIME_BONUS_MS, TIME_PRICE } from "../../core/economy/rules.ts";
 import type { Earned } from "../../core/economy/solve.ts";
 import type { Level, LocaleText } from "../../core/level.ts";
 import type { VerifyResult } from "../../core/types/common.ts";
+import { setBoardDone } from "../badges/unlock.ts";
 import { HelpDialog } from "../help/HelpDialog";
 import { type Locale, useLocale, useT } from "../i18n";
 import { game, type Solve, useGame } from "../store/game.ts";
@@ -229,6 +230,16 @@ export function LevelShell({
   useEffect(() => {
     if (playing) play.current = game.start(level, { dailyDay });
   }, [playing, runKey]);
+  // A badge's party waits for the solve: never over a running puzzle.
+  useEffect(() => {
+    if (!done) return;
+    // After the sheen, so what the solve unlocks joins a badge that waited.
+    const timer = setTimeout(() => setBoardDone(true), 1500);
+    return () => {
+      clearTimeout(timer);
+      setBoardDone(false);
+    };
+  }, [done]);
   const clock = useRef(0);
   clock.current = seconds;
 

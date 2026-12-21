@@ -1,0 +1,155 @@
+/* A badge is unlocked: full screen, in the light tints of the medal's four
+   pieces. The pieces come together, the blue one last as in the logo, and then
+   bits fly out. Every time here is made of tokens: 0 under reduced motion. */
+.party-backdrop {
+  z-index: 70;
+  align-items: flex-start;
+  overflow: hidden auto;
+}
+
+.party-backdrop > .backdrop__bg {
+  position: fixed;
+  background: conic-gradient(
+    var(--sky-50) 25%,
+    var(--mint-50) 0 50%,
+    var(--sun-50) 0 75%,
+    var(--coral-50) 0
+  );
+}
+
+.party {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+  text-align: center;
+  /* Its length is also the exit's (modal.ts) */
+  animation: fade-in var(--dur-base) var(--ease-out) both;
+}
+
+.party:focus {
+  outline: none;
+}
+
+.party.is-closing {
+  animation: fade-out var(--dur-fast) var(--ease-out) both;
+  pointer-events: none;
+}
+
+.party__title {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+.party__stage {
+  position: relative;
+  width: 100%;
+}
+
+.party__medals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-5) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.party__item {
+  /* The first piece of this medal moves; its last one lands at --in */
+  --start: calc(var(--dur-fast) + var(--stagger) * 3 * var(--i));
+  --in: calc(var(--start) + var(--stagger) * 9 + var(--dur-slow));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  /* At least three in a row, on a phone too */
+  width: min(112px, (100% - 2 * var(--space-4)) / 3);
+}
+
+.party__item .medal {
+  max-width: none;
+}
+
+.party__name {
+  font-weight: var(--weight-medium);
+  text-wrap: balance;
+  animation: fade-up var(--dur-slow) var(--ease-out) var(--in) both;
+}
+
+.party__medals[data-one] .party__item {
+  width: min(280px, 72vw);
+}
+
+.party__medals[data-one] .party__name {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+}
+
+.medal--assemble {
+  overflow: visible;
+}
+
+.medal--assemble .medal__piece {
+  transform-origin: 48px 38px;
+  animation: medal-piece var(--dur-slow) var(--ease-out)
+    calc(var(--start) + var(--stagger) * 3 * var(--k)) both;
+}
+
+.medal--assemble :is(.medal__base, .medal__number) {
+  animation: fade-in var(--dur-base) var(--ease-out) var(--start) both;
+}
+
+@keyframes medal-piece {
+  from {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) rotate(var(--turn));
+  }
+}
+
+.party__bits {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.party__bits i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  opacity: 0;
+  animation: party-bit calc(var(--dur-sheen) * 1.6) var(--ease-out)
+    calc(var(--dur-fast) + var(--stagger) * 9 + var(--dur-base));
+}
+
+@keyframes party-bit {
+  from {
+    opacity: 1;
+    transform: scale(0.95);
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) rotate(var(--turn));
+  }
+}
+
+.party__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(240px, 100%);
+}
