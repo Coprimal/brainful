@@ -1,0 +1,164 @@
+import type { NonogramData } from "../../../core/types/nonogram-sim.ts";
+import type { DemoText } from "../../help/script.ts";
+import type { Band } from "../../help/tap.ts";
+import type { Locale } from "../../i18n";
+import { act, EMPTY, FILL, lineStates, type Mark } from "./logic.ts";
+
+// The pure part of the pixel guide: the two rules, one row each, every row a
+// tiny board of the game's cells with its numbers and a short caption. The
+// hand taps cells as the game does (fill mode). On the "runs" strip (one row,
+// "2 1") it fills three cells in a row first: one run too long, so the
+// filled cell and the row's numbers show red until the hand clears it and
+// fills the right cell. On the "both" 3 x 3 board the middle row is given;
+// the hand fills a corner that keeps its row right but breaks its column
+// (red), clears it, then fills the middle column. No DOM, no i18n runtime.
+
+export type Rule = "runs" | "both";
+
+export type Strip = {
+  rule: Rule;
+  w: number;
+  h: number;
+  rows: readonly (readonly number[])[];
+  cols: readonly (readonly number[])[];
+  /** Draw the column numbers (a one-row strip's would only distract). */
+  showCols: boolean;
+  /** The board before the hand: rows of `#` (filled) and `.`. */
+  given: readonly string[];
+  /** The hand's taps, [x, y], in order. */
+  taps: readonly (readonly [number, number])[];
+};
+
+export const STRIPS = [
+  {
+    rule: "runs",
+    w: 6,
+    h: 1,
+    rows: [[2, 1]],
+    cols: [[1], [1], [], [], [1], []],
+    showCols: false,
+    given: ["......"],
+    taps: [
+      [0, 0],
+      [1, 0],
+      [2, 0],
+      [2, 0],
+      [4, 0],
+    ],
+  },
+  {
+    rule: "both",
+    w: 3,
+    h: 3,
+    rows: [[1], [3], [1]],
+    cols: [[1], [3], [1]],
+    showCols: true,
+    given: ["...", "###", "..."],
+    taps: [
+      [0, 0],
+      [0, 0],
+      [1, 0],
+      [1, 2],
+    ],
+  },
+] as const satisfies readonly Strip[];
+
+/** A strip as core level data. */
+export const dataOf = (s: Strip): NonogramData => ({
+  w: s.w,
+  h: s.h,
+  rows: s.rows.map((c) => [...c]),
+  cols: s.cols.map((c) => [...c]),
+});
+
+/** The strip's given marks. */
+export const givenOf = (s: Strip): Mark[] =>
+  [...s.given.join("")].map((c) => (c === "#" ? FILL : EMPTY));
+
+/** The marks after each tap, as the game plays them (fill mode). */
+export function boardsOf(s: Strip): Mark[][] {
+  let marks = givenOf(s);
+  return s.taps.map(([x, y]) => {
+    marks = act(marks, s.w, { x, y }, "fill");
+    return marks;
+  });
+}
+
+/**
+ * A tile the hand fills: cell `i`, shown from the landing of local tap
+ * `from` until the landing of tap `until` (none: to the end). One with an
+ * `until` is a wrong try the hand takes back.
+ */
+export type TileSpan = { i: number; from: number; until?: number };
+
+/** Every tile the strip's taps fill, in tap order. */
+export function tilesOf(s: Strip): TileSpan[] {
+  const out: TileSpan[] = [];
+  const open = new Map<number, TileSpan>();
+  boardsOf(s).forEach((marks, j) => {
+    const [x, y] = s.taps[j] ?? [0, 0];
+    const i = y * s.w + x;
+    if (marks[i] === FILL) {
+      const t = { i, from: j };
+      open.set(i, t);
+      out.push(t);
+    } else {
+      const t = open.get(i);
+      if (t) t.until = j;
+      open.delete(i);
+    }
+  });
+  return out;
+}
+
+/** A line shown red: line `k` (rows, then columns) during local tap `at`. */
+export type RedSpan = { k: number; at: number };
+
+/** The lines the game would show red after each tap (shown lines only). */
+export function redsOf(s: Strip): RedSpan[] {
+  const out: RedSpan[] = [];
+  const d = dataOf(s);
+  boardsOf(s).forEach((marks, j) => {
+    lineStates(d, marks).forEach((st, k) => {
+      if (st !== "wrong") return;
+      if (k >= s.h && !s.showCols) return;
+      out.push({ k, at: j });
+    });
+  });
+  return out;
+}
+
+/** The index of each strip's first tap. */
+export const FIRST_TAP = STRIPS.map((_, k) =>
+  STRIPS.slice(0, k).reduce((sum, s) => sum + s.taps.length, 0),
+);
+
+/** Tap targets in order: one id per tap. */
+export const TAPS: readonly string[] = STRIPS.flatMap((s, k) =>
+  s.taps.map((_, j) => `r${k}t${j}`),
+);
+
+/** One band per strip: lit from the glide to its first cell until its last
+ * tap lands. */
+export const BANDS: readonly Band[] = STRIPS.map((s, k) => ({
+  from: FIRST_TAP[k] ?? 0,
+  to: (FIRST_TAP[k] ?? 0) + s.taps.length - 1,
+}));
+
+/** Each rule in a few words, next to its board. */
+export const RULE_TEXT: Record<Locale, Record<Rule, string>> = {
+  en: {
+    runs: "Each number is a run of filled cells, in order, with gaps between",
+    both: "Row and column numbers must both hold",
+  },
+  vi: {
+    runs: "Mỗi số là một dãy ô tô liền, theo thứ tự, cách nhau ít nhất một ô",
+    both: "Số của hàng và số của cột đều phải đúng",
+  },
+};
+
+/** The instruction under the demo: how to fill and how to mark empty. */
+export const TEXT: DemoText = {
+  en: "Tap to fill; long-press or pick ✕ to mark empty.",
+  vi: "Chạm để tô; nhấn giữ hoặc chọn ✕ để gạch ô trống.",
+};

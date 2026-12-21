@@ -143,6 +143,7 @@ const ICONS: IconName[] = [
   "gems",
   "blocks",
   "lights",
+  "nonogram",
   "erase",
 ];
 

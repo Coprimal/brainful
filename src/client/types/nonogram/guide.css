@@ -1,0 +1,135 @@
+/* The pixel guide's scene: the rules list. Board colors only from --board-*
+   variables; a row's "complete" flash uses --success, like the guide's
+   check. */
+
+.pxg {
+  --pxg-cell: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+/* One rule: the board in a fixed-width slot (so the texts line up), then its
+   words. The lit layer sits under both. */
+.pxg-rule {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--pxg-cell) * var(--pxg-slot)) 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-2);
+}
+
+.pxg-rule__lit,
+.pxg-rule__on,
+.pxg-rule__done {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+.pxg-rule__on {
+  background: color-mix(in oklab, var(--board-accent) 12%, transparent);
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.pxg-rule__done {
+  background: color-mix(in oklab, var(--success) 16%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.pxg-rule__lit.is-done .pxg-rule__on {
+  opacity: 0;
+}
+
+.pxg-rule__lit.is-done .pxg-rule__done {
+  opacity: 1;
+}
+
+.pxg-slot {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* The numbers and the board, in the board's own cell units */
+.pxg-board {
+  display: grid;
+  align-items: start;
+  max-width: 100%;
+}
+
+.pxg-rule__text {
+  position: relative;
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  text-align: left;
+}
+
+/* A tile the hand fills: it settles in (from a slight dip, never from
+   nothing) and fades when the hand takes it back */
+.pxg-tile {
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.pxg-tile.is-on {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* A wrong try, and its line's numbers, in red while it lasts */
+.pixel__tile.pxg-err {
+  fill: var(--board-error);
+}
+
+.pxg-red {
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.pxg-red.is-on {
+  opacity: 1;
+}
+
+/* A tap target: clear, with the game's soft hover tint while pressed */
+.pxg-tap {
+  fill: transparent;
+}
+
+.pxg-tap.is-pressed {
+  fill: var(--bf-hover);
+}
+
+/* Visually hidden, read by assistive tech */
+.pxg-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Narrow phones: smaller boards leave the words room */
+@media (max-width: 360px) {
+  .pxg {
+    --pxg-cell: 17px;
+  }
+
+  .pxg-rule {
+    gap: var(--space-2);
+  }
+}

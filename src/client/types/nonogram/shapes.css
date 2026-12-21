@@ -1,0 +1,42 @@
+/* The tile, the cross and the clue numbers (Shapes.tsx), for the view and the
+   guide. Colors only from --board-* variables. */
+
+.pixel__tile {
+  fill: var(--board-ink);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pixel__cross {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 45%, var(--board-cell));
+  stroke-width: 0.07;
+  stroke-linecap: round;
+}
+
+.pixel__gutter {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+/* A line's numbers: ink while open, dimmed (still readable) once the line's
+   filled cells give them, red when the line can no longer give them */
+.pixel__clue {
+  fill: var(--board-ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-medium);
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.pixel__clue.is-done {
+  opacity: 0.35;
+}
+
+.pixel__clue.is-wrong {
+  fill: var(--board-error);
+}

@@ -1,0 +1,107 @@
+{
+  "id": "n-m01",
+  "type": "nonogram",
+  "difficulty": "medium",
+  "title": {
+    "en": "Something warm to hold",
+    "vi": "Một thứ ấm để cầm"
+  },
+  "prompt": {
+    "en": "Fill cells so every row and column matches its numbers.",
+    "vi": "Tô các ô sao cho mỗi hàng và mỗi cột khớp với các con số."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-21",
+  "hints": [
+    {
+      "en": "Start with the biggest numbers: a 9 in a row of ten cells can sit in only two places, and both cover the same eight cells in the middle.",
+      "vi": "Hãy bắt đầu từ các số lớn nhất: số 9 trong một hàng mười ô chỉ có hai chỗ đặt, và cả hai đều phủ tám ô ở giữa."
+    },
+    {
+      "en": "A row whose number is 0 is empty from end to end. Mark it, then see what it tells the columns above and below.",
+      "vi": "Hàng có số 0 thì trống từ đầu đến cuối. Hãy đánh dấu nó, rồi xem nó cho các cột ở trên và dưới biết điều gì."
+    }
+  ],
+  "data": {
+    "w": 10,
+    "h": 10,
+    "rows": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [],
+      [
+        7
+      ],
+      [
+        9
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        9
+      ],
+      [
+        5
+      ],
+      [
+        9
+      ]
+    ],
+    "cols": [
+      [
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        6
+      ],
+      [
+        1,
+        1,
+        6
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        1,
+        6
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        3
+      ]
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "id": "n-h01",
+  "type": "nonogram",
+  "difficulty": "hard",
+  "title": {
+    "en": "Who is watching you?",
+    "vi": "Ai đang nhìn bạn?"
+  },
+  "prompt": {
+    "en": "Fill cells so every row and column matches its numbers.",
+    "vi": "Tô các ô sao cho mỗi hàng và mỗi cột khớp với các con số."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-21",
+  "hints": [
+    {
+      "en": "A column with 0 is empty from top to bottom. Mark it first.",
+      "vi": "Cột có số 0 thì trống từ trên xuống dưới. Hãy đánh dấu nó trước."
+    },
+    {
+      "en": "The 14, the 13 and the 12 nearly fill their lines: fill the cells they cover wherever they slide.",
+      "vi": "Các số 14, 13 và 12 gần như phủ kín hàng hoặc cột của chúng: hãy tô những ô mà chúng luôn phủ dù trượt về phía nào."
+    },
+    {
+      "en": "Go back and forth: each row you settle gives the columns new cells, and each column gives the rows new ones.",
+      "vi": "Hãy làm qua lại: mỗi hàng xong cho các cột thêm ô mới, và mỗi cột xong lại cho các hàng thêm ô mới."
+    }
+  ],
+  "data": {
+    "w": 15,
+    "h": 15,
+    "rows": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        7
+      ],
+      [
+        9
+      ],
+      [
+        2,
+        3,
+        2
+      ],
+      [
+        9
+      ],
+      [
+        4,
+        4,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        14
+      ],
+      [
+        2,
+        2,
+        2,
+        3
+      ]
+    ],
+    "cols": [
+      [],
+      [
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        13
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        12
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        9
+      ],
+      [
+        7
+      ]
+    ]
+  }
+}

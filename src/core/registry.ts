@@ -5,6 +5,7 @@ import * as blocks from "./types/blocks.ts";
 import type { VerifyResult } from "./types/common.ts";
 import * as gems from "./types/gems.ts";
 import * as lights from "./types/lights.ts";
+import * as nonogram from "./types/nonogram.ts";
 import * as sudoku6 from "./types/sudoku6.ts";
 import * as trail from "./types/trail.ts";
 
@@ -23,6 +24,7 @@ export const registry = {
   gems,
   blocks,
   lights,
+  nonogram,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

@@ -1,0 +1,59 @@
+{
+  "id": "n-e01",
+  "type": "nonogram",
+  "difficulty": "easy",
+  "title": {
+    "en": "Something in the grass",
+    "vi": "Có gì trong bãi cỏ"
+  },
+  "prompt": {
+    "en": "Fill cells so every row and column matches its numbers.",
+    "vi": "Tô các ô sao cho mỗi hàng và mỗi cột khớp với các con số."
+  },
+  "credit": {
+    "name": "Riddle Garden"
+  },
+  "added": "2026-12-21",
+  "hints": [
+    {
+      "en": "A 4 beside a row of four cells means the whole row is filled. Look for the 4s first, by the rows and above the columns.",
+      "vi": "Số 4 cạnh một hàng có bốn ô nghĩa là tô kín cả hàng. Hãy tìm các số 4 trước, cạnh các hàng và phía trên các cột."
+    },
+    {
+      "en": "Once the 4s are filled, check the other numbers: each of them may already be right.",
+      "vi": "Tô xong các số 4, hãy xem các con số còn lại: có thể chúng đều đã khớp rồi."
+    }
+  ],
+  "data": {
+    "w": 4,
+    "h": 4,
+    "rows": [
+      [
+        2
+      ],
+      [
+        4
+      ],
+      [
+        2
+      ],
+      [
+        2
+      ]
+    ],
+    "cols": [
+      [
+        1
+      ],
+      [
+        4
+      ],
+      [
+        4
+      ],
+      [
+        1
+      ]
+    ]
+  }
+}

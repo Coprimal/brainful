@@ -34,3 +34,35 @@ export function boardSize(
     height: cell * rows,
   };
 }
+
+/** Room around a Grid, in cell units (keep equal to PAD in Grid.tsx). */
+export const GRID_PAD = 0.05;
+
+export type GutterSize = {
+  /** px per cell, not rounded (the layout scales in fractions). */
+  cell: number;
+  /** The whole board, gutters included. */
+  width: number;
+  height: number;
+};
+
+/**
+ * A Grid with clue gutters beside it: `left` cell units to its left and `top`
+ * above it. The whole, gutters included, keeps to BOARD_MAX and the
+ * available width; a cell is never wider than the Grid's own (boardSize), so
+ * the Grid always fills its share and the clues stay on its cells.
+ */
+export function gutterSize(
+  w: number,
+  h: number,
+  left: number,
+  top: number,
+  availableWidth: number,
+): GutterSize {
+  const across = Math.max(0, left) + Math.max(1, w) + 2 * GRID_PAD;
+  const down = Math.max(0, top) + Math.max(1, h) + 2 * GRID_PAD;
+  const most = boardSize(w, h, Number.POSITIVE_INFINITY).cell;
+  const width = Math.max(0, Math.min(availableWidth, BOARD_MAX, most * across));
+  const cell = width / across;
+  return { cell, width, height: cell * down };
+}
