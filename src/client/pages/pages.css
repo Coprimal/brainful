@@ -34,8 +34,9 @@
 }
 
 .brand__name {
-  font-size: var(--text-base);
+  font-size: var(--text-xl);
   font-weight: var(--weight-semibold);
+  line-height: 1;
 }
 
 .page {

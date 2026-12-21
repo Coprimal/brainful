@@ -92,8 +92,8 @@ function TopBar() {
             class="brand__logo"
             src="/logo.png"
             alt=""
-            width="24"
-            height="24"
+            width="32"
+            height="32"
           />
           <span class="brand__name">
             <Wordmark />
