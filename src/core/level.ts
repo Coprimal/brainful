@@ -40,34 +40,22 @@ export const Level = z.object({
   id: LevelId,
   type: z.string().min(1),
   difficulty: Difficulty,
-  /** The level's number within its type: fixed once given, never reused. */
+  /** The level's number within its type: fixed once stamped, never reused. */
   no: z.int().min(1).max(9999),
   prompt: LocaleText.optional(),
   credit: Credit,
+  /** The day it was published (UTC), stamped together with `no`. */
   added: CalendarDate,
   timeLimit: z.int().min(30).max(3600).optional(),
   hints: z.array(Hint).min(1).max(3).optional(),
   data: z.unknown(),
 });
 
-export const Track = z.object({
-  type: z.string().min(1),
-  levels: z.array(LevelId).min(1, "empty track"),
-});
-
-/** One track per type, in play order; a level ID appears in one track only. */
-export const Manifest = z.object({
-  tracks: z
-    .array(Track)
-    .refine(
-      (ts) => new Set(ts.map((t) => t.type)).size === ts.length,
-      "duplicate track type",
-    )
-    .refine((ts) => {
-      const ids = ts.flatMap((t) => t.levels);
-      return new Set(ids).size === ids.length;
-    }, "duplicate level id"),
-});
+/**
+ * A level file as it is contributed: `no` and `added` are missing until
+ * `pnpm levels:stamp` writes them, once, when the level is published.
+ */
+export const LevelFile = Level.partial({ no: true, added: true });
 
 export type LevelId = z.infer<typeof LevelId>;
 export type LocaleText = z.infer<typeof LocaleText>;
@@ -75,5 +63,13 @@ export type Credit = z.infer<typeof Credit>;
 export type Hint = z.infer<typeof Hint>;
 export type Difficulty = z.infer<typeof Difficulty>;
 export type Level = z.infer<typeof Level>;
-export type Track = z.infer<typeof Track>;
-export type Manifest = z.infer<typeof Manifest>;
+export type LevelFile = z.infer<typeof LevelFile>;
+
+/** One row of a type's light list (`/data/types/<type>.json`): no board. */
+export type LevelEntry = Pick<
+  Level,
+  "id" | "type" | "no" | "difficulty" | "added"
+> & { timed: boolean };
+
+/** What `/data/levels/<id>.json` holds; `next` follows it in play order. */
+export type LevelBody = { level: Level; next?: string };

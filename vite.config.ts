@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import preact from "@preact/preset-vite";
 import { defineConfig } from "vitest/config";
+import { levelData } from "./scripts/level-data.ts";
 
 const path = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 
@@ -14,7 +15,11 @@ export default defineConfig({
   // (the plugin adds `v3/` to it).
   plugins: process.env.VITEST
     ? []
-    : [preact(), cloudflare({ persistState: { path: ".cloudflare/state" } })],
+    : [
+        levelData(path(".")),
+        preact(),
+        cloudflare({ persistState: { path: ".cloudflare/state" } }),
+      ],
   resolve: { alias: { "~levels": levelsEntry } },
   server: { host: "localhost", port: 5173, strictPort: true },
   build: { manifest: true },

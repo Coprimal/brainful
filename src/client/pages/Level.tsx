@@ -4,8 +4,8 @@ import { type Level as LevelData, LevelId } from "../../core/level.ts";
 import type { LevelType } from "../../core/registry.ts";
 import { shouldAutoOpen } from "../help/seen";
 import { useT } from "../i18n";
+import { levelBody } from "../level/data.ts";
 import { LevelShell } from "../level/LevelShell";
-import { nextLevelId } from "../level/order.ts";
 import "../level/strings";
 import type { ClientType, ViewProps } from "../types/registry";
 import { LevelSkeleton } from "./LevelSkeleton";
@@ -20,22 +20,21 @@ type Loaded = {
   next: string | undefined;
 };
 
-/** Looks the level up; every module loads lazily so a click never waits on them. */
+/** Fetches the one level; every module loads lazily so a click never waits on them. */
 async function load(id: string | undefined): Promise<Loaded | "missing"> {
   if (!LevelId.safeParse(id).success || id === undefined) return "missing";
-  const [{ levels, manifest }, { levelType }, { clientType }] =
-    await Promise.all([
-      import("~levels"),
-      import("../../core/registry.ts"),
-      import("../types/registry"),
-    ]);
-  const level = levels.get(id);
-  const core = level && levelType(level.type);
-  if (!level || !core) return "missing";
+  const [body, { levelType }, { clientType }] = await Promise.all([
+    levelBody(id),
+    import("../../core/registry.ts"),
+    import("../types/registry"),
+  ]);
+  if (!body) return "missing";
+  const { level, next } = body;
+  const core = levelType(level.type);
+  if (!core) return "missing";
   const client = clientType(level.type);
   const View = client && (await client.view()).default;
   const autoHelp = !!client && shouldAutoOpen(level.type);
-  const next = nextLevelId(manifest, levels, id);
   return { level, core, client, View, autoHelp, next };
 }
 

@@ -13,7 +13,8 @@
     "typecheck": "cloudflare workers types && tsc -b",
     "lint": "biome check . && node scripts/check-type-names.ts",
     "test": "vitest run",
-    "levels:check": "node scripts/check-levels.ts"
+    "levels:check": "node scripts/check-levels.ts",
+    "levels:stamp": "node scripts/stamp-levels.ts"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "5.3.1",

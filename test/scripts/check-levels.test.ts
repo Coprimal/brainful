@@ -48,7 +48,6 @@ function env(dir: string, extra: Record<string, string> = {}) {
   for (const k of [
     "CI",
     "BASE_REF",
-    "BASE_MANIFEST_FILE",
     "GIT_DIR",
     "GIT_WORK_TREE",
     "GIT_INDEX_FILE",
@@ -89,32 +88,35 @@ function commitBase(dir: string): void {
   git(dir, ["commit", "-q", "--no-verify", "--no-gpg-sign", "-m", "base"]);
 }
 
-/** Writes the copy's manifest: one [type, ids] pair per track. */
-function tracks(dir: string, list: [string, string[]][]): void {
-  const raw = { tracks: list.map(([type, levels]) => ({ type, levels })) };
+let nextNo = 100;
+
+const file = (dir: string, id: string) =>
+  join(dir, "levels", "trail", `${id}.json`);
+
+/** Rewrites levels/trail/<id>.json with `change` applied (undefined drops). */
+function edit(dir: string, id: string, change: Record<string, unknown>): void {
+  const raw = JSON.parse(readFileSync(file(dir, id), "utf8"));
   writeFileSync(
-    join(dir, "levels", "manifest.json"),
-    `${JSON.stringify(raw, null, 2)}\n`,
+    file(dir, id),
+    `${JSON.stringify({ ...raw, ...change }, null, 2)}\n`,
   );
 }
 
-let nextNo = 100;
-
-/**
- * Writes a copy of t-e01 as levels/trail/<id>.json with a fresh `no`, with
- * `change` applied.
- */
+/** Writes a copy of t-e01 as `id` with a fresh `no`, with `change` applied. */
 function trail(
   dir: string,
   id: string,
   change: Record<string, unknown> = {},
 ): void {
-  const from = join(dir, "levels", "trail", "t-e01.json");
-  const raw = JSON.parse(readFileSync(from, "utf8"));
-  const level = { ...raw, id, no: nextNo++, ...change };
-  writeFileSync(
-    join(dir, "levels", "trail", `${id}.json`),
-    `${JSON.stringify(level, null, 2)}\n`,
+  cpSync(file(dir, "t-e01"), file(dir, id));
+  edit(dir, id, { id, no: nextNo++, ...change });
+}
+
+function stampLevels(dir: string) {
+  return spawnSync(
+    process.execPath,
+    [join(dir, "scripts", "stamp-levels.ts")],
+    { cwd: dir, env: env(dir), encoding: "utf8" },
   );
 }
 
@@ -161,7 +163,6 @@ describe("levels:check", () => {
       ],
     };
     trail(dir, "t-two1", { difficulty: "hard", data });
-    tracks(dir, [["trail", ["t-e01", "t-m01", "t-h01", "t-two1"]]]);
     const r = check(dir);
     expect(r.status).toBe(1);
     expect(r.stderr).toContain("levels/trail/t-two1.json: [unique]");
@@ -171,7 +172,6 @@ describe("levels:check", () => {
   it("fails two levels of one type with the same no", () => {
     const dir = fixture();
     trail(dir, "t-h02", { difficulty: "hard", no: 2 });
-    tracks(dir, [["trail", ["t-e01", "t-m01", "t-h01", "t-h02"]]]);
     const r = check(dir);
     expect(r.status).toBe(1);
     expect(r.stderr).toContain(
@@ -194,71 +194,82 @@ describe("levels:check", () => {
   });
 });
 
-describe("levels:check tracks", () => {
-  it("fails a difficulty that decreases along a track", () => {
+describe("unstamped levels", () => {
+  const fresh = { no: undefined, added: undefined };
+
+  it("passes a new level without no and added, with a notice", () => {
     const dir = fixture();
-    trail(dir, "t-bad1", { difficulty: "easy" });
-    tracks(dir, [["trail", ["t-e01", "t-m01", "t-h01", "t-bad1"]]]);
+    trail(dir, "t-new1", fresh);
     const r = check(dir);
-    expect(r.status).toBe(1);
-    expect(r.stderr).toContain(
-      '[difficulty-order] track "trail": "t-bad1" (difficulty easy) comes after "t-h01" (difficulty hard)',
-    );
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.stderr).toContain("1 level(s) not numbered yet");
   });
 
-  it("fails a level in a track of another type", () => {
+  it("fails a level with only one of no and added", () => {
     const dir = fixture();
-    tracks(dir, [
-      ["trail", ["t-e01", "t-m01"]],
-      ["other", ["t-h01"]],
-    ]);
+    trail(dir, "t-new1", { no: undefined });
     const r = check(dir);
     expect(r.status).toBe(1);
-    expect(r.stderr).toContain(
-      'levels/trail/t-h01.json: [track] in track "other" but its type is "trail"',
-    );
+    expect(r.stderr).toContain("levels/trail/t-new1.json: [stamp]");
+  });
+
+  it("levels:stamp numbers only the new ones, once", () => {
+    const dir = fixture();
+    trail(dir, "t-new2", fresh);
+    trail(dir, "t-new1", fresh);
+    const before = readFileSync(file(dir, "t-e01"), "utf8");
+    const r = stampLevels(dir);
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.stdout).toContain("2 level(s) stamped");
+
+    const one = JSON.parse(readFileSync(file(dir, "t-new1"), "utf8"));
+    const two = JSON.parse(readFileSync(file(dir, "t-new2"), "utf8"));
+    expect([one.no, two.no]).toEqual([4, 5]);
+    expect(one.added).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(Object.keys(one).slice(0, 4)).toEqual([
+      "id",
+      "type",
+      "difficulty",
+      "no",
+    ]);
+    expect(readFileSync(file(dir, "t-e01"), "utf8")).toBe(before);
+    expect(check(dir).status).toBe(0);
+    expect(stampLevels(dir).stdout).toContain("0 level(s) stamped");
   });
 });
 
 describe("levels:check base", () => {
-  it("fails a reorder or a removal inside a track against the base", () => {
+  it("fails a removed level", () => {
     const dir = fixture();
     commitBase(dir);
     expect(check(dir, { BASE_REF: "HEAD" }).status).toBe(0);
 
-    tracks(dir, [["trail", ["t-m01", "t-e01", "t-h01"]]]);
-    const reorder = check(dir, { BASE_REF: "HEAD" });
-    expect(reorder.status).toBe(1);
-    expect(reorder.stderr).toContain('[base-order] track "trail"');
-
-    rmSync(join(dir, "levels", "trail", "t-h01.json"));
-    tracks(dir, [["trail", ["t-e01", "t-m01"]]]);
-    const removal = check(dir, { BASE_REF: "HEAD" });
-    expect(removal.status).toBe(1);
-    expect(removal.stderr).toContain(
-      '[base-removed] level "t-h01" was removed',
-    );
+    rmSync(file(dir, "t-h01"));
+    const r = check(dir, { BASE_REF: "HEAD" });
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain('[base-removed] level "t-h01" was removed');
   });
 
-  it("passes a level inserted before an existing one", () => {
+  it("fails a published level whose number or date changes", () => {
     const dir = fixture();
     commitBase(dir);
-    trail(dir, "t-new1");
-    // Every real track stays; the new level goes first in the trail track.
-    const real: { tracks: { type: string; levels: string[] }[] } = JSON.parse(
-      readFileSync(join(dir, "levels", "manifest.json"), "utf8"),
-    );
-    tracks(
-      dir,
-      real.tracks.map(({ type, levels }) => [
-        type,
-        type === "trail" ? ["t-new1", ...levels] : levels,
-      ]),
-    );
-    const count = real.tracks.reduce((n, t) => n + t.levels.length, 1);
+    edit(dir, "t-e01", { no: 9 });
+    edit(dir, "t-m01", { added: "2020-01-01" });
+    edit(dir, "t-h01", { credit: { name: "Someone" } }); // allowed
+    const r = check(dir, { BASE_REF: "HEAD" });
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("t-e01.json: [base-changed] no was 1, now 9");
+    expect(r.stderr).toContain("t-m01.json: [base-changed] added was");
+    expect(r.stderr).not.toContain("t-h01");
+  });
+
+  it("passes a new level, then its stamp", () => {
+    const dir = fixture();
+    trail(dir, "t-new1", { no: undefined, added: undefined });
+    commitBase(dir);
+    expect(stampLevels(dir).status).toBe(0);
     const r = check(dir, { BASE_REF: "HEAD" });
     expect(r.status, r.stderr).toBe(0);
-    expect(r.stdout).toContain(`OK (${count} levels`);
   });
 
   it("fails in CI without BASE_REF", () => {
@@ -267,21 +278,5 @@ describe("levels:check base", () => {
     const r = check(dir, { CI: "1" });
     expect(r.status).toBe(1);
     expect(r.stderr).toContain("BASE_REF: [base] is required when CI is set");
-  });
-
-  it("checks an old-format base only for removed IDs", () => {
-    const dir = fixture();
-    const old = (ids: string[]) =>
-      writeFileSync(join(dir, "old.json"), JSON.stringify({ levels: ids }));
-    old(["t-e01", "t-m01", "t-h01"]);
-    const r = check(dir, { BASE_MANIFEST_FILE: "old.json" });
-    expect(r.status, r.stderr).toBe(0);
-
-    old(["t-e01", "t-m01", "t-h01", "t-gone"]);
-    const missing = check(dir, { BASE_MANIFEST_FILE: "old.json" });
-    expect(missing.status).toBe(1);
-    expect(missing.stderr).toContain(
-      '[base-removed] level "t-gone" was removed',
-    );
   });
 });

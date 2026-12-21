@@ -15,7 +15,8 @@ Biome, on Cloudflare.
 pnpm install
 pnpm dev            # local dev server
 pnpm test           # vitest
-pnpm levels:check   # validates levels/ and the manifest
+pnpm levels:check   # validates every level file
+pnpm levels:stamp   # publishes new levels: writes their number and date
 pnpm lint           # biome + type-name check
 pnpm typecheck
 pnpm build
@@ -31,3 +32,12 @@ Each type lives in `src/client/types/<type>/` and `src/core/types/<type>.ts`,
 and is named only there and in the two registries
 (`src/client/types/registry.ts`, `src/core/registry.ts`). `pnpm lint` enforces
 this.
+
+## Levels
+
+One file per level: `levels/<type>/<id>.json`. A new level is that one file,
+without `no` and `added`; `pnpm levels:stamp` writes them, once, after the
+merge. `pnpm dev` shows unstamped levels too; a build leaves them out.
+
+The client never loads the whole catalog: `scripts/level-data.ts` splits it
+into `/data/types/<type>.json` (a light list) and `/data/levels/<id>.json`.

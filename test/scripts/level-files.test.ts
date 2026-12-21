@@ -1,0 +1,76 @@
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import { dataFiles, readLevelFiles, stamp } from "../../scripts/level-files.ts";
+import type { LevelFile } from "../../src/core/level.ts";
+
+const ROOT = fileURLToPath(new URL("../..", import.meta.url));
+
+const file = (
+  id: string,
+  type: string,
+  difficulty: LevelFile["difficulty"],
+  no?: number,
+): LevelFile => ({
+  id,
+  type,
+  difficulty,
+  credit: { name: "Test" },
+  data: {},
+  ...(no !== undefined && { no, added: "2026-12-01" }),
+});
+
+// The registry's order is trail first, maze last.
+const files = [
+  file("m-1", "maze", "easy", 1),
+  file("t-3", "trail", "hard", 1),
+  file("t-new", "trail", "easy"),
+  file("t-2", "trail", "medium", 5),
+  file("t-1", "trail", "easy", 3),
+];
+
+describe("stamp", () => {
+  it("orders by type, difficulty and number, and numbers only new levels", () => {
+    const levels = stamp(files, "2026-12-21");
+    expect(levels.map((l) => [l.id, l.no, l.added])).toEqual([
+      ["t-1", 3, "2026-12-01"],
+      ["t-new", 6, "2026-12-21"],
+      ["t-2", 5, "2026-12-01"],
+      ["t-3", 1, "2026-12-01"],
+      ["m-1", 1, "2026-12-01"],
+    ]);
+  });
+});
+
+describe("dataFiles", () => {
+  it("gives each level its body and the next one, across types", () => {
+    const out = dataFiles(stamp(files, "2026-12-21"));
+    const next = (id: string) =>
+      JSON.parse(out.get(`data/levels/${id}.json`) ?? "").next;
+    expect(["t-1", "t-3", "m-1"].map(next)).toEqual([
+      "t-new",
+      "m-1",
+      undefined,
+    ]);
+  });
+
+  it("lists every real level, without its board", () => {
+    const levels = stamp(
+      readLevelFiles(ROOT).map((l) => l.file),
+      "2026-12-21",
+    );
+    const lists = [...dataFiles(levels)]
+      .filter(([path]) => path.startsWith("data/types/"))
+      .map(([, text]) => JSON.parse(text));
+    expect(lists.flat()).toHaveLength(levels.length);
+    for (const entry of lists.flat()) {
+      expect(Object.keys(entry).sort()).toEqual([
+        "added",
+        "difficulty",
+        "id",
+        "no",
+        "timed",
+        "type",
+      ]);
+    }
+  });
+});

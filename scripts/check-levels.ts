@@ -3,43 +3,31 @@
 // Vite's import.meta.glob.
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, relative, resolve, sep } from "node:path";
+import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { type ZodError, z } from "zod";
-import {
-  DIFFICULTY_ORDER,
-  Level,
-  LevelId,
-  Manifest,
-} from "../src/core/level.ts";
+import { LevelFile } from "../src/core/level.ts";
 import { levelType } from "../src/core/registry.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const MANIFEST = "levels/manifest.json";
-// pnpm runs scripts from the package root; INIT_CWD is where the user was.
-const CWD = process.env.INIT_CWD ?? process.cwd();
 
 const USAGE = `Usage:
-  pnpm levels:check    check levels and the manifest
+  pnpm levels:check    check every level
 
 Checks: every level file against the envelope and its type's schema; no key
 the schema does not know (anywhere in the level, \`data\` included); only
 regular files (no symlinks); levels/<type>/<id>.json matches its type and id;
-unique IDs; each level's \`no\` unique within its type; every file is in one
-track of the manifest, a track of its own type, and every manifest entry has
-a file; difficulty never decreases along a
-track; \`timeLimit\` only on a type that allows it; a type with a \`unique\`
-hook needs exactly one solution; hints (optional) are 1-3 {en, vi} of at most
-200 characters each; against the base, no level ID or track is removed,
-tracks keep their order (new tracks only at the end) and the base's levels
-keep their order inside each track (new levels may be inserted anywhere; a
-base manifest in the old {levels} shape is checked only for removed IDs).
+unique IDs; \`no\` and \`added\` both there or both missing (a new level leaves
+them out, \`pnpm levels:stamp\` writes them when it is published); each \`no\`
+unique within its type; \`timeLimit\` only on a type that allows it; a type
+with a \`unique\` hook needs exactly one solution; hints (optional) are 1-3
+{en, vi} of at most 200 characters each; against the base, no level is
+removed and a stamped level keeps its type, \`no\` and \`added\`.
 
-Base: the manifest from $BASE_MANIFEST_FILE when set, otherwise from git
-\${BASE_REF:-HEAD}. When $CI is set, BASE_REF is required (HEAD would compare
-a PR against itself). No git, an all-zeros ref, or a base without the
-manifest skips that check with a notice.`;
+Base: the level files of git \${BASE_REF:-HEAD}. When $CI is set, BASE_REF is
+required (HEAD would compare a PR against itself). No git, an all-zeros ref,
+or a base without levels skips that check with a notice.`;
 
 // Untrusted text (JSON keys, file names) must not start a new log line, or CI
 // would read a "::error::" workflow command in it. Every printer goes through here.
@@ -85,7 +73,7 @@ function walk(dir: string): Entry[] {
 
 // ---- levels ----------------------------------------------------------------
 
-const StrictLevel = z.strictObject(Level.shape);
+const StrictLevel = z.strictObject(LevelFile.shape);
 
 /**
  * Keys of `raw` that the schema dropped from `parsed`: some schemas (prompt,
@@ -123,9 +111,9 @@ function scanUnknown(
   }
 }
 
-type Loaded = { path: string; level: Level };
+type Loaded = { path: string; level: LevelFile };
 
-function checkType(path: string, level: Level, raw: unknown): void {
+function checkType(path: string, level: LevelFile, raw: unknown): void {
   const lt = levelType(level.type);
   if (lt === undefined) {
     fail(path, "type", `unknown level type "${level.type}"`);
@@ -152,9 +140,8 @@ function checkType(path: string, level: Level, raw: unknown): void {
   }
 }
 
-function loadLevels(): { levels: Loaded[]; manifest?: Manifest } {
+function loadLevels(): Loaded[] {
   const levels: Loaded[] = [];
-  let manifest: Manifest | undefined;
   const levelsDir = join(ROOT, "levels");
   for (const e of walk(levelsDir)) {
     if (e.kind !== "file") {
@@ -167,12 +154,6 @@ function loadLevels(): { levels: Loaded[]; manifest?: Manifest } {
       raw = JSON.parse(readFileSync(e.abs, "utf8"));
     } catch {
       fail(e.path, "json", "not valid JSON");
-      continue;
-    }
-    if (e.path === MANIFEST) {
-      const m = Manifest.safeParse(raw);
-      if (m.success) manifest = m.data;
-      else fail(e.path, "manifest-schema", issues(m.error));
       continue;
     }
     const parts = relative(levelsDir, e.abs).split(sep);
@@ -192,13 +173,10 @@ function loadLevels(): { levels: Loaded[]; manifest?: Manifest } {
     }
     levels.push({ path: e.path, level });
   }
-  if (manifest === undefined && !existsSync(join(ROOT, MANIFEST))) {
-    fail(MANIFEST, "manifest", "missing");
-  }
-  return { levels, manifest };
+  return levels;
 }
 
-function checkIds(levels: Loaded[], manifest: Manifest | undefined): void {
+function checkIds(levels: Loaded[]): void {
   const byId = new Map<string, string>();
   for (const { path, level } of levels) {
     const first = byId.get(level.id);
@@ -209,7 +187,15 @@ function checkIds(levels: Loaded[], manifest: Manifest | undefined): void {
     }
   }
   const byNo = new Map<string, string>();
+  let unstamped = 0;
   for (const { path, level } of levels) {
+    if ((level.no === undefined) !== (level.added === undefined)) {
+      fail(path, "stamp", "no and added go together: a new level has neither");
+    }
+    if (level.no === undefined) {
+      unstamped++;
+      continue;
+    }
     const key = `${level.type}#${level.no}`;
     const first = byNo.get(key);
     if (first !== undefined) {
@@ -222,46 +208,10 @@ function checkIds(levels: Loaded[], manifest: Manifest | undefined): void {
       byNo.set(key, path);
     }
   }
-  if (manifest === undefined) return;
-  const listed = new Set(manifest.tracks.flatMap((t) => t.levels));
-  for (const [id, path] of byId) {
-    if (!listed.has(id))
-      fail(path, "manifest", `"${id}" is not in ${MANIFEST}`);
-  }
-  for (const id of listed) {
-    if (!byId.has(id))
-      fail(MANIFEST, "manifest", `"${id}" has no valid level file`);
-  }
-}
-
-/** Track types and difficulty order along each track. */
-function checkTracks(levels: Loaded[], manifest: Manifest | undefined): void {
-  if (manifest === undefined) return;
-  const byId = new Map(levels.map((l) => [l.level.id, l]));
-  for (const track of manifest.tracks) {
-    let prev: Level | undefined;
-    for (const id of track.levels) {
-      const l = byId.get(id);
-      if (l === undefined) continue; // checkIds reports it
-      if (l.level.type !== track.type) {
-        fail(
-          l.path,
-          "track",
-          `in track "${track.type}" but its type is "${l.level.type}"`,
-        );
-      }
-      if (
-        prev !== undefined &&
-        DIFFICULTY_ORDER[l.level.difficulty] < DIFFICULTY_ORDER[prev.difficulty]
-      ) {
-        fail(
-          MANIFEST,
-          "difficulty-order",
-          `track "${track.type}": "${id}" (difficulty ${l.level.difficulty}) comes after "${prev.id}" (difficulty ${prev.difficulty})`,
-        );
-      }
-      prev = l.level;
-    }
+  if (unstamped > 0) {
+    notice(
+      `${unstamped} level(s) not numbered yet: pnpm levels:stamp does it when they are published`,
+    );
   }
 }
 
@@ -269,8 +219,13 @@ function checkTracks(levels: Loaded[], manifest: Manifest | undefined): void {
 
 type Git = { missing: boolean; status: number | null; out: Buffer };
 
-function git(args: string[]): Git {
-  const r = spawnSync("git", args, { cwd: ROOT, stdio: "pipe" });
+function git(args: string[], input?: string): Git {
+  const r = spawnSync("git", args, {
+    cwd: ROOT,
+    stdio: "pipe",
+    input,
+    maxBuffer: 1024 ** 3,
+  });
   const missing = (r.error as NodeJS.ErrnoException | undefined)?.code;
   return { missing: missing === "ENOENT", status: r.status, out: r.stdout };
 }
@@ -319,86 +274,79 @@ function baseLabel(): string {
   return process.env.BASE_REF || "HEAD";
 }
 
-// A manifest in the shape before tracks: checked only for removed IDs.
-const OldManifest = z.object({ levels: z.array(LevelId) });
+// Only what the base check compares, so an older envelope still reads.
+const BaseLevel = z.object({
+  id: z.string(),
+  type: z.string(),
+  no: z.int().optional(),
+  added: z.string().optional(),
+});
+type BaseLevel = z.infer<typeof BaseLevel>;
 
-type BaseManifest = { tracks: Manifest["tracks"] | null; ids: string[] };
-
-function readBaseManifest(): (BaseManifest & { label: string }) | null {
-  const file = process.env.BASE_MANIFEST_FILE;
-  let text: string;
-  let label: string;
-  if (file) {
-    label = file;
-    try {
-      text = readFileSync(resolve(CWD, file), "utf8");
-    } catch {
-      fail(`BASE_MANIFEST_FILE=${file}`, "base", "cannot be read");
-      return null;
-    }
-  } else {
-    const commit = baseCommit();
-    if (commit === null) return null;
-    label = `${baseLabel()}:${MANIFEST}`;
-    const r = git(["show", `${commit}:${MANIFEST}`]);
-    if (r.status !== 0) {
-      notice(`${baseLabel()} has no ${MANIFEST}: skipping the base checks`);
-      return null;
-    }
-    text = r.out.toString("utf8");
-  }
-  let raw: unknown;
-  try {
-    raw = JSON.parse(text);
-  } catch {
-    fail(label, "base", "base manifest is not valid JSON");
+/** The base's levels/<type>/<id>.json files; null when there is no base. */
+function readBaseLevels(): BaseLevel[] | null {
+  const commit = baseCommit();
+  if (commit === null) return null;
+  const tree = git(["ls-tree", "-r", "-z", commit, "--", "levels/"]);
+  const blobs = tree.out
+    .toString("utf8")
+    .split("\0")
+    .flatMap((line) => {
+      const m = /^\d+ blob ([0-9a-f]+)\t(levels\/[^/]+\/[^/]+\.json)$/.exec(
+        line,
+      );
+      return m ? [{ sha: m[1], path: m[2] }] : [];
+    });
+  if (blobs.length === 0) {
+    notice(`${baseLabel()} has no levels: skipping the base checks`);
     return null;
   }
-  const m = Manifest.safeParse(raw);
-  if (m.success) {
-    const { tracks } = m.data;
-    return { tracks, ids: tracks.flatMap((t) => t.levels), label };
-  }
-  const old = OldManifest.safeParse(raw);
-  if (old.success) return { tracks: null, ids: old.data.levels, label };
-  fail(label, "base", `base manifest is invalid: ${issues(m.error)}`);
-  return null;
-}
-
-/** True when `sub` appears in `list` in the same order (gaps allowed). */
-function isSubsequence(sub: readonly string[], list: readonly string[]) {
-  let i = 0;
-  for (const id of list) if (id === sub[i]) i++;
-  return i === sub.length;
-}
-
-function checkBase(manifest: Manifest | undefined): void {
-  const base = readBaseManifest();
-  if (base === null || manifest === undefined) return;
-  const vs = `vs ${base.label}`;
-  const now = new Set(manifest.tracks.flatMap((t) => t.levels));
-  for (const id of base.ids) {
-    if (!now.has(id)) {
-      fail(MANIFEST, "base-removed", `level "${id}" was removed ${vs}`);
-    }
-  }
-  if (base.tracks === null) return;
-  base.tracks.forEach((was, i) => {
-    const track = manifest.tracks[i];
-    if (track?.type !== was.type) {
-      fail(
-        MANIFEST,
-        "base-tracks",
-        `track ${i} was "${was.type}", now ${track ? `"${track.type}"` : "missing"} ${vs}: tracks are never removed or reordered, new ones go at the end`,
-      );
-    } else if (!isSubsequence(was.levels, track.levels)) {
-      fail(
-        MANIFEST,
-        "base-order",
-        `track "${was.type}": the levels [${was.levels.join(", ")}] must stay in it in this order ${vs} (insertions are fine)`,
-      );
+  // One process for every file, each answered as "<sha> blob <size>\n<text>\n".
+  const { out } = git(
+    ["cat-file", "--batch"],
+    blobs.map((b) => `${b.sha}\n`).join(""),
+  );
+  let at = 0;
+  return blobs.flatMap(({ path }) => {
+    const start = out.indexOf("\n", at) + 1;
+    const size = Number(out.toString("utf8", at, start).split(" ")[2]);
+    const text = out.toString("utf8", start, start + size);
+    at = start + size + 1;
+    try {
+      return [BaseLevel.parse(JSON.parse(text))];
+    } catch {
+      fail(`${baseLabel()}:${path}`, "base", "base level cannot be read");
+      return [];
     }
   });
+}
+
+function checkBase(levels: Loaded[]): void {
+  const base = readBaseLevels();
+  if (base === null) return;
+  const vs = `vs ${baseLabel()}`;
+  const byId = new Map(levels.map((l) => [l.level.id, l]));
+  for (const was of base) {
+    const now = byId.get(was.id);
+    if (now === undefined) {
+      fail(
+        `levels/${was.type}/${was.id}.json`,
+        "base-removed",
+        `level "${was.id}" was removed (or is not valid) ${vs}`,
+      );
+      continue;
+    }
+    if (was.no === undefined) continue; // not published yet
+    for (const key of ["type", "no", "added"] as const) {
+      if (now.level[key] !== was[key]) {
+        fail(
+          now.path,
+          "base-changed",
+          `${key} was ${was[key]}, now ${now.level[key] ?? "missing"} ${vs}: it never changes once published`,
+        );
+      }
+    }
+  }
 }
 
 // ---- main ------------------------------------------------------------------
@@ -417,15 +365,13 @@ if (values.help) {
   process.exit(0);
 }
 
-const { levels, manifest } = loadLevels();
-checkIds(levels, manifest);
-checkTracks(levels, manifest);
-checkBase(manifest);
+const levels = loadLevels();
+checkIds(levels);
+checkBase(levels);
 
 if (failures.length > 0) {
   console.error(`levels:check: ${failures.length} problem(s):`);
   for (const f of failures) console.error(`  ${f}`);
   process.exit(1);
 }
-const trackCount = manifest?.tracks.length ?? 0;
-console.log(`levels:check: OK (${levels.length} levels, ${trackCount} tracks)`);
+console.log(`levels:check: OK (${levels.length} levels)`);
