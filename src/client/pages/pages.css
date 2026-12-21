@@ -282,7 +282,7 @@
 .lcards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: var(--space-3);
+  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -309,7 +309,9 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 1px solid var(--line);
+  /* In the type's hue, dark enough to tell two cards apart */
+  border: 1px solid
+    color-mix(in oklab, var(--card-accent, var(--ink)) 28%, var(--line-strong));
   border-radius: var(--radius-lg);
   background: var(--surface);
   color: var(--ink);
@@ -330,10 +332,10 @@
   min-height: 76px;
   padding: var(--space-3) var(--space-4);
   border-bottom: 1px solid
-    color-mix(in oklab, var(--card-accent, var(--line-strong)) 14%, var(--line));
+    color-mix(in oklab, var(--card-accent, var(--line-strong)) 18%, var(--line));
   background: color-mix(
     in oklab,
-    var(--card-accent, var(--line-strong)) 7%,
+    var(--card-accent, var(--line-strong)) 10%,
     var(--surface)
   );
 }
@@ -475,7 +477,11 @@
   }
 
   .lcard__card:hover {
-    border-color: var(--line-strong);
+    border-color: color-mix(
+      in oklab,
+      var(--card-accent, var(--ink)) 50%,
+      var(--line-strong)
+    );
     transform: translateY(-3px);
   }
 
