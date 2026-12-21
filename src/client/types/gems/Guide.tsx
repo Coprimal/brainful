@@ -16,6 +16,8 @@ import { GEM } from "./logic.ts";
 import { DotShape, GemShape } from "./Shapes.tsx";
 import "./guide.css";
 
+export { KEYS as keys } from "./guide-data";
+
 // The "gems" guide: the four rules as a short list, each next to a tiny board
 // drawn with the game's own Grid, colors and marks. One row at a time lights
 // up and the hand taps as the game cycles (a dot, then a gem); on the touch

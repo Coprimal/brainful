@@ -28,6 +28,8 @@ import {
 } from "./Shapes.tsx";
 import "./guide.css";
 
+export { KEYS as keys } from "./guide-data";
+
 // The "nonogram" guide: the two rules as a short list, each next to a tiny
 // board drawn with the game's own Grid, tiles and numbers. One row at a time
 // lights up and the hand taps as the game plays: a wrong try turns its line's

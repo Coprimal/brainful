@@ -1,4 +1,4 @@
-import type { DemoText } from "../../help/script.ts";
+import type { DemoText, KeyRow } from "../../help/script.ts";
 import type { Band } from "../../help/tap.ts";
 import type { Locale } from "../../i18n";
 
@@ -47,3 +47,19 @@ export const TEXT: DemoText = {
   en: "Every row, column and 2×3 box holds 1 to 6 once.",
   vi: "Mỗi hàng, cột và khối 2×3 có đủ 1 đến 6.",
 };
+
+/** Keyboard play, for How to play on computers (keys as on the caps). */
+export const KEYS: readonly KeyRow[] = [
+  {
+    keys: ["←", "↑", "→", "↓"],
+    text: { en: "Move between cells", vi: "Di chuyển giữa các ô" },
+  },
+  {
+    keys: ["1–6"],
+    text: { en: "Write a number", vi: "Điền số" },
+  },
+  {
+    keys: ["Backspace", "Delete", "0"],
+    text: { en: "Clear the cell", vi: "Xoá ô" },
+  },
+];

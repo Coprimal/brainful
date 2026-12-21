@@ -1,5 +1,5 @@
 import type { NonogramData } from "../../../core/types/nonogram-sim.ts";
-import type { DemoText } from "../../help/script.ts";
+import type { DemoText, KeyRow } from "../../help/script.ts";
 import type { Band } from "../../help/tap.ts";
 import type { Locale } from "../../i18n";
 import { act, CROSS, EMPTY, FILL, lineStates, type Mark } from "./logic.ts";
@@ -185,3 +185,23 @@ export const CROSS_NOTE: Record<Locale, string> = {
   en: "✕ marks a cell you know is empty. It counts as empty; it is just a note to help you think.",
   vi: "Dấu ✕ đánh dấu ô bạn chắc chắn để trống. Nó được tính như ô trống, chỉ là ghi chú nháp giúp bạn suy luận.",
 };
+
+/** Keyboard play, for How to play on computers (keys as on the caps). */
+export const KEYS: readonly KeyRow[] = [
+  {
+    keys: ["←", "↑", "→", "↓"],
+    text: { en: "Move between cells", vi: "Di chuyển giữa các ô" },
+  },
+  {
+    keys: ["Space", "Enter"],
+    text: { en: "Fill, then ✕, then clear", vi: "Tô, rồi ✕, rồi xoá" },
+  },
+  {
+    keys: ["X"],
+    text: { en: "Mark ✕", vi: "Đánh dấu ✕" },
+  },
+  {
+    keys: ["Backspace"],
+    text: { en: "Take the last step back", vi: "Lùi lại một bước" },
+  },
+];

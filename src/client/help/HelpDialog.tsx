@@ -5,7 +5,7 @@ import { useModal } from "../modal";
 import type { ClientType, GuideProps } from "../types/registry";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
-import { prefersStill } from "./script";
+import { type KeyRow, prefersStill } from "./script";
 import { markSeen } from "./seen";
 import { StepsContext } from "./steps";
 import "./help.css";
@@ -38,6 +38,7 @@ export function HelpDialog({
   const locale = useLocale();
   const ref = useRef<HTMLDivElement>(null);
   const [Guide, setGuide] = useState<ComponentType<GuideProps> | null>(null);
+  const [keys, setKeys] = useState<readonly KeyRow[]>([]);
   const [failed, setFailed] = useState(false);
   const [step, setStep] = useState(0);
   const [count, setCount] = useState(1);
@@ -48,7 +49,11 @@ export function HelpDialog({
   useEffect(() => {
     let live = true;
     guide().then(
-      (m) => live && setGuide(() => m.default),
+      (m) => {
+        if (!live) return;
+        setGuide(() => m.default);
+        setKeys(m.keys);
+      },
       () => live && setFailed(true),
     );
     return () => {
@@ -97,6 +102,28 @@ export function HelpDialog({
                 <span class="spinner" />
               </span>
             </div>
+          )}
+          {Guide && keys.length > 0 && (
+            // Shown on computers only (help.css): hover and a fine pointer.
+            <section class="help-keys" aria-labelledby="help-keys-title">
+              <h3 id="help-keys-title" class="help-keys__title">
+                {t("help.keys")}
+              </h3>
+              <ul class="help-keys__list">
+                {keys.map((row) => (
+                  <li key={row.keys.join(" ")} class="help-keys__row">
+                    <span class="help-keys__caps">
+                      {row.keys.map((k) => (
+                        <kbd key={k} class="kbd">
+                          {k}
+                        </kbd>
+                      ))}
+                    </span>
+                    <span>{row.text[locale]}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
           {clockRuns && <p class="help-note">{t("help.clockRuns")}</p>}
         </div>

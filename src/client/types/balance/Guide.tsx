@@ -14,6 +14,8 @@ import {
 import { MarkGlyph, Shape } from "./Shapes.tsx";
 import "./guide.css";
 
+export { KEYS as keys } from "./guide-data";
+
 // The "balance" guide: the four rules as a short list, each next to a tiny
 // strip drawn with the game's own Grid and symbols. One row at a time lights
 // up and the hand fills the strip's empty cell (a circle that breaks the rule

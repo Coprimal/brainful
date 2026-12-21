@@ -1,5 +1,5 @@
 import type { Clue, Rect } from "../../../core/types/blocks-sim.ts";
-import type { DemoText } from "../../help/script.ts";
+import type { DemoText, KeyRow } from "../../help/script.ts";
 import type { Band } from "../../help/tap.ts";
 import type { Locale } from "../../i18n";
 import {
@@ -218,3 +218,26 @@ export const TEXT: DemoText = {
   en: "Drag across cells to draw a block; tap one to remove it.",
   vi: "Kéo qua các ô để vẽ khối; chạm vào khối để xoá.",
 };
+
+/** Keyboard play, for How to play on computers (keys as on the caps). */
+export const KEYS: readonly KeyRow[] = [
+  {
+    keys: ["←", "↑", "→", "↓"],
+    text: { en: "Move between cells", vi: "Di chuyển giữa các ô" },
+  },
+  {
+    keys: ["Space", "Enter"],
+    text: {
+      en: "Pick one corner, then the opposite one",
+      vi: "Chọn một góc, rồi góc đối diện",
+    },
+  },
+  {
+    keys: ["Backspace", "Delete"],
+    text: { en: "Remove the block", vi: "Xoá khối" },
+  },
+  {
+    keys: ["Esc"],
+    text: { en: "Cancel the corner", vi: "Huỷ góc đã chọn" },
+  },
+];

@@ -20,6 +20,8 @@ import {
 } from "./Shapes.tsx";
 import "./guide.css";
 
+export { KEYS as keys } from "./guide-data";
+
 // The "lights" guide: the two rules as a short list, each next to a tiny
 // board drawn with the game's own Grid and lanterns. One row at a time
 // lights up and the hand taps as the game plays: on the first row the

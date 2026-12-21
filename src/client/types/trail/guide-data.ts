@@ -1,5 +1,5 @@
 import type { TrailData } from "../../../core/types/trail-sim.ts";
-import type { DemoText } from "../../help/script.ts";
+import type { DemoText, KeyRow } from "../../help/script.ts";
 
 // The pure part of the trail guide: a made-up 3x3 board, the moves of its one
 // walk and the instruction. No DOM, no i18n runtime. The path is built by
@@ -48,3 +48,22 @@ export const TEXT: DemoText = {
   en: "Connect the numbers in order and fill every cell.",
   vi: "Nối các số theo thứ tự và đi qua mọi ô.",
 };
+
+/** Keyboard play, for How to play on computers (keys as on the caps). */
+export const KEYS: readonly KeyRow[] = [
+  {
+    keys: ["←", "↑", "→", "↓"],
+    text: { en: "Extend the path from its end", vi: "Đi tiếp đường từ ô cuối" },
+  },
+  {
+    keys: ["Space", "Enter"],
+    text: {
+      en: "Add the selected cell to the path",
+      vi: "Thêm ô đang chọn vào đường",
+    },
+  },
+  {
+    keys: ["Backspace"],
+    text: { en: "Take the last cell back", vi: "Lùi lại một ô" },
+  },
+];

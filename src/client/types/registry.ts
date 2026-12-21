@@ -1,6 +1,7 @@
 import type { ComponentType } from "preact";
 import type { Level, LocaleText } from "../../core/level.ts";
 import type { VerifyResult } from "../../core/types/common.ts";
+import type { KeyRow } from "../help/script";
 import type { Locale } from "../i18n";
 import type { IconName } from "../ui/Icon";
 import { balance } from "./balance/entry.ts";
@@ -43,7 +44,12 @@ export type GuideProps = { locale: Locale };
 export type ArtProps = { size?: number };
 
 export type ViewModule = { default: ComponentType<ViewProps> };
-export type GuideModule = { default: ComponentType<GuideProps> };
+/** `keys`: the type's keyboard help rows, shown on computers only (empty for
+ * a type with no keyboard play). */
+export type GuideModule = {
+  default: ComponentType<GuideProps>;
+  keys: readonly KeyRow[];
+};
 
 export type ClientType = {
   name: LocaleText;

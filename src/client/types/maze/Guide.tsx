@@ -7,6 +7,8 @@ import { KEY_AT, MAZE, PATH, TEXT } from "./guide-data";
 import { Pieces, Walls } from "./Shapes.tsx";
 import "./guide.css";
 
+export { KEYS as keys } from "./guide-data";
+
 // The "maze" guide: a made-up 5 x 3 maze drawn with the game's own Grid,
 // walls, key and door. The hand traces the walk built and checked by the
 // core rule (guide-data.ts): over the key, then through its door to the

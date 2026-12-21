@@ -31,6 +31,8 @@ import {
 import { BlockShape, ClueDisc } from "./Shapes.tsx";
 import "./guide.css";
 
+export { KEYS as keys } from "./guide-data";
+
 // The "blocks" guide: the three rules as a short list, each next to a tiny
 // board drawn with the game's own Grid, numbers and tints. One row at a time
 // lights up and the hand plays it as the game does: it presses a cell, drags

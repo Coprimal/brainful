@@ -35,6 +35,66 @@
   font-size: var(--text-sm);
 }
 
+/* Keyboard help: computers only (hover and a fine pointer), so phones and
+   tablets never see it. Caps in one column, what they do in the next. */
+.help-keys {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .help-keys {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}
+
+.help-keys__title {
+  margin: 0;
+  color: var(--muted);
+  font-size: calc((var(--text-xs) + var(--text-sm)) / 2); /* 13px */
+  font-weight: var(--weight-medium);
+}
+
+.help-keys__list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-3);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help-keys__row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  font-size: calc((var(--text-xs) + var(--text-sm)) / 2); /* 13px */
+}
+
+.help-keys__caps {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--subtle);
+  font-family: inherit;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
 /* Footer: Replay on the left, Back / Next / Got it on the right */
 .help-replay {
   margin-right: auto;

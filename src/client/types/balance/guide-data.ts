@@ -1,4 +1,4 @@
-import type { DemoText } from "../../help/script.ts";
+import type { DemoText, KeyRow } from "../../help/script.ts";
 import type { Band } from "../../help/tap.ts";
 import type { Locale } from "../../i18n";
 
@@ -71,3 +71,30 @@ export const TEXT: DemoText = {
   en: "Tap a cell to switch: empty, circle, square.",
   vi: "Chạm vào ô để đổi: trống, tròn, vuông.",
 };
+
+/** Keyboard play, for How to play on computers (keys as on the caps). */
+export const KEYS: readonly KeyRow[] = [
+  {
+    keys: ["←", "↑", "→", "↓"],
+    text: { en: "Move between cells", vi: "Di chuyển giữa các ô" },
+  },
+  {
+    keys: ["Space", "Enter"],
+    text: {
+      en: "Switch: empty, circle, square",
+      vi: "Đổi: trống, tròn, vuông",
+    },
+  },
+  {
+    keys: ["O", "1"],
+    text: { en: "Circle", vi: "Tròn" },
+  },
+  {
+    keys: ["S", "2"],
+    text: { en: "Square", vi: "Vuông" },
+  },
+  {
+    keys: ["Backspace", "0"],
+    text: { en: "Clear the cell", vi: "Xoá ô" },
+  },
+];

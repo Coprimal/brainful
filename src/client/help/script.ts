@@ -6,6 +6,10 @@ import type { Locale } from "../i18n";
 /** The instruction: one short sentence per locale, shown all the time. */
 export type DemoText = Record<Locale, string>;
 
+/** A row of the guide's keyboard help: key-cap labels (shown as-is in every
+ * locale) and what they do. */
+export type KeyRow = { keys: readonly string[]; text: DemoText };
+
 const MAX_WORDS = 12;
 
 const wordCount = (s: string) => s.split(/\s+/).filter(Boolean).length;

@@ -5,7 +5,7 @@ import {
   startOf,
   step,
 } from "../../../core/types/maze-sim.ts";
-import type { DemoText } from "../../help/script.ts";
+import type { DemoText, KeyRow } from "../../help/script.ts";
 
 // The pure part of the maze guide: a made-up 5 x 3 maze, the moves of its
 // one walk and the instruction. No DOM, no i18n runtime. The walk passes
@@ -53,3 +53,19 @@ export const TEXT: DemoText = {
   en: "Swipe or use arrow keys to walk. Keys open matching doors.",
   vi: "Vuốt hay bấm mũi tên để đi. Chìa mở cửa cùng màu.",
 };
+
+/** Keyboard play, for How to play on computers (keys as on the caps). */
+export const KEYS: readonly KeyRow[] = [
+  {
+    keys: ["←", "↑", "→", "↓"],
+    text: { en: "Walk one step", vi: "Đi một bước" },
+  },
+  {
+    keys: ["W", "A", "S", "D"],
+    text: { en: "Walk one step too", vi: "Cũng để đi một bước" },
+  },
+  {
+    keys: ["Backspace"],
+    text: { en: "Take the last step back", vi: "Lùi lại một bước" },
+  },
+];

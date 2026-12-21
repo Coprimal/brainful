@@ -3,6 +3,8 @@ import { TraceDemo } from "../../help/TraceDemo";
 import type { GuideProps } from "../registry";
 import { LEVEL, PATH, TEXT } from "./guide-data";
 
+export { KEYS as keys } from "./guide-data";
+
 // The "trail" guide: a made-up 3x3 board drawn with the game's own Grid. The
 // hand traces the walk built and checked by the core rule (guide-data.ts) in
 // one smooth stroke.

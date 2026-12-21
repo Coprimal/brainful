@@ -13,6 +13,8 @@ import {
 } from "./guide-data";
 import "./guide.css";
 
+export { KEYS as keys } from "./guide-data";
+
 // The "sudoku6" guide: a small made-up board drawn with the game's own Grid,
 // solved but for three cells, and a small copy of the pad. One at a time, a
 // row, a column and a box light up; the hand taps the unit's empty cell, then

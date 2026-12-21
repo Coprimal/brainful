@@ -1,5 +1,5 @@
 import type { Gem } from "../../../core/types/gems-sim.ts";
-import type { DemoText } from "../../help/script.ts";
+import type { DemoText, KeyRow } from "../../help/script.ts";
 import type { Band } from "../../help/tap.ts";
 import type { Locale } from "../../i18n";
 import { cycle, EMPTY, GEM } from "./logic.ts";
@@ -163,3 +163,27 @@ export const TEXT: DemoText = {
   en: "Tap a cell to switch: empty, dot, gem; drag to mark dots.",
   vi: "Chạm ô để đổi: trống, chấm, ngọc; kéo để chấm nhiều ô.",
 };
+
+/** Keyboard play, for How to play on computers (keys as on the caps). */
+export const KEYS: readonly KeyRow[] = [
+  {
+    keys: ["←", "↑", "→", "↓"],
+    text: { en: "Move between cells", vi: "Di chuyển giữa các ô" },
+  },
+  {
+    keys: ["Space", "Enter"],
+    text: { en: "Switch: empty, dot, gem", vi: "Đổi: trống, chấm, ngọc" },
+  },
+  {
+    keys: ["G", "1"],
+    text: { en: "Gem", vi: "Ngọc" },
+  },
+  {
+    keys: ["X", "."],
+    text: { en: "Dot", vi: "Chấm" },
+  },
+  {
+    keys: ["Backspace", "0"],
+    text: { en: "Clear the cell", vi: "Xoá ô" },
+  },
+];
