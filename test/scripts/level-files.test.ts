@@ -63,12 +63,12 @@ describe("dataFiles", () => {
       .map(([, text]) => JSON.parse(text));
     expect(lists.flat()).toHaveLength(levels.length);
     for (const entry of lists.flat()) {
-      expect(Object.keys(entry).sort()).toEqual([
+      const { timeLimit: _, ...rest } = entry; // only on a timed level
+      expect(Object.keys(rest).sort()).toEqual([
         "added",
         "difficulty",
         "id",
         "no",
-        "timed",
         "type",
       ]);
     }

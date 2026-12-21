@@ -110,7 +110,7 @@ export function Home() {
                       </span>
                       <span class="home__chips">
                         <DifficultyChip difficulty={level.difficulty} />
-                        {level.timed && (
+                        {level.timeLimit !== undefined && (
                           <span class="home__timed">
                             <Icon
                               name="clock"

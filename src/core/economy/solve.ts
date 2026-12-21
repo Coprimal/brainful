@@ -1,0 +1,86 @@
+import { isDay, utcDay } from "../day.ts";
+import type { LevelEntry } from "../level.ts";
+import { type DaySolves, puzzleOfDay, trioComplete } from "./daily.ts";
+import {
+  dailyEarn,
+  type LedgerEntry,
+  solveEarn,
+  streakEarn,
+  trioEarn,
+} from "./ledger.ts";
+import { STREAK_STARS } from "./rules.ts";
+import { earnFor } from "./stars.ts";
+import { freezeDays, streakOf } from "./streak.ts";
+
+/** `daySolves` with a solve of `levelId` on `day`; a repeat changes nothing. */
+export function withSolve(
+  daySolves: DaySolves,
+  day: string,
+  levelId: string,
+): DaySolves {
+  const done = daySolves[day] ?? [];
+  if (done.includes(levelId)) return daySolves;
+  return { ...daySolves, [day]: [...done, levelId] };
+}
+
+/**
+ * Every ledger row one verified solve adds, for the guest store and the server
+ * alike. The state is the player's before this solve.
+ */
+export function solveEntries(
+  solve: {
+    level: LevelEntry;
+    at: number;
+    hinted: boolean;
+    /**
+     * Opened from the archive: the past day it was the puzzle of. Untrusted,
+     * but that the player owns the archive is for the caller to check.
+     */
+    dailyDay?: string;
+  },
+  state: {
+    levels: readonly LevelEntry[];
+    daySolves: DaySolves;
+    ledger: readonly LedgerEntry[];
+    /** Whether this level was solved before. */
+    solved: boolean;
+  },
+): LedgerEntry[] {
+  const { level, at, hinted, dailyDay } = solve;
+  const { levels, ledger } = state;
+  const today = utcDay(at);
+  const has = new Set(ledger.map((e) => e.id));
+  const out: LedgerEntry[] = [];
+
+  // The day seeds the pick, so a made-up one could be tried until it fits.
+  const isDailyOf = (day: string) =>
+    isDay(day) && day <= today && puzzleOfDay(levels, day)?.id === level.id;
+  const daily = [today, dailyDay ?? today].find(isDailyOf);
+  const stars = earnFor({
+    difficulty: level.difficulty,
+    hinted,
+    isDaily: daily !== undefined,
+    firstSolve: !state.solved && !has.has(`earn:${level.id}`),
+  });
+  if (stars.solve > 0) out.push(solveEarn(level.id, stars.solve, at));
+  if (daily !== undefined && stars.daily > 0) {
+    out.push(dailyEarn(level.id, daily, stars.daily, at));
+  }
+
+  // These two count any solve, practice included.
+  const daySolves = withSolve(state.daySolves, today, level.id);
+  if (!has.has(`trio:${today}`) && trioComplete(daySolves, levels, today)) {
+    out.push(trioEarn(at));
+  }
+  const { current } = streakOf(
+    Object.keys(daySolves),
+    freezeDays(ledger),
+    today,
+  );
+  for (const days of Object.keys(STREAK_STARS).map(Number)) {
+    if (current >= days && !has.has(`streak:${days}`)) {
+      out.push(streakEarn(days, at));
+    }
+  }
+  return out;
+}

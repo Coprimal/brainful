@@ -68,8 +68,8 @@ export type LevelFile = z.infer<typeof LevelFile>;
 /** One row of a type's light list (`/data/types/<type>.json`): no board. */
 export type LevelEntry = Pick<
   Level,
-  "id" | "type" | "no" | "difficulty" | "added"
-> & { timed: boolean };
+  "id" | "type" | "no" | "difficulty" | "added" | "timeLimit"
+>;
 
 /** What `/data/levels/<id>.json` holds; `next` follows it in play order. */
 export type LevelBody = { level: Level; next?: string };

@@ -4,7 +4,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { readLevelFiles, stamp, utcDay } from "./level-files.ts";
+import { utcDay } from "../src/core/day.ts";
+import { readLevelFiles, stamp } from "./level-files.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
@@ -22,7 +23,7 @@ if (half.length > 0) {
 const stamped = new Map(
   stamp(
     files.map((f) => f.file),
-    utcDay(),
+    utcDay(Date.now()),
   ).map((level) => [level.id, level]),
 );
 let count = 0;

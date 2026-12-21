@@ -71,9 +71,6 @@ export function stamp(files: readonly LevelFile[], today: string): Level[] {
     .sort(byPlay);
 }
 
-/** Today as "YYYY-MM-DD" in UTC. */
-export const utcDay = (): string => new Date().toISOString().slice(0, 10);
-
 /**
  * The files the client fetches, by path under the site root: one light list
  * per type and one file per level. `levels` must be in play order.
@@ -83,8 +80,7 @@ export function dataFiles(levels: readonly Level[]): Map<string, string> {
   const byType = new Map<string, LevelEntry[]>(TYPES.map((t) => [t, []]));
   levels.forEach((level, i) => {
     const { id, type, no, difficulty, added, timeLimit } = level;
-    const timed = timeLimit !== undefined;
-    byType.get(type)?.push({ id, type, no, difficulty, added, timed });
+    byType.get(type)?.push({ id, type, no, difficulty, added, timeLimit });
     const body: LevelBody = { level, next: levels[i + 1]?.id };
     out.set(`data/levels/${id}.json`, JSON.stringify(body));
   });

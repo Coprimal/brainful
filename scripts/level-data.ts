@@ -3,7 +3,8 @@
 // stay in levels/, one file per level.
 import { sep } from "node:path";
 import type { Plugin } from "vite";
-import { dataFiles, readLevelFiles, stamp, utcDay } from "./level-files.ts";
+import { utcDay } from "../src/core/day.ts";
+import { dataFiles, readLevelFiles, stamp } from "./level-files.ts";
 
 export function levelData(root: string): Plugin {
   return {
@@ -24,7 +25,7 @@ export function levelData(root: string): Plugin {
           files ??= dataFiles(
             stamp(
               readLevelFiles(root).map((l) => l.file),
-              utcDay(),
+              utcDay(Date.now()),
             ),
           );
         } catch (e) {
@@ -48,7 +49,9 @@ export function levelData(root: string): Plugin {
           `${all.length - stamped.length} level(s) left out: run pnpm levels:stamp first`,
         );
       }
-      for (const [fileName, source] of dataFiles(stamp(stamped, utcDay()))) {
+      for (const [fileName, source] of dataFiles(
+        stamp(stamped, utcDay(Date.now())),
+      )) {
         this.emitFile({ type: "asset", fileName, source });
       }
     },
