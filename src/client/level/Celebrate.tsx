@@ -18,7 +18,9 @@ export function Celebrate({ seconds, difficulty, next }: Props) {
   return (
     <section class="card celebrate" aria-live="polite">
       <h2 class="celebrate__label">
-        <Icon name="check" size={16} />
+        <span class="celebrate__check" aria-hidden="true">
+          <Icon name="check" size={12} />
+        </span>
         {t("level.solved")}
       </h2>
       <p class="celebrate__time">{formatClock(seconds)}</p>

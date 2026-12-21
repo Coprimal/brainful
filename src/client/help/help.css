@@ -52,7 +52,7 @@
 /* The instruction: one short sentence under the stage */
 .demo-text {
   font-size: var(--text-sm);
-  text-align: center;
+  text-align: start;
 }
 
 .demo-stage {
