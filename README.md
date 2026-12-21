@@ -13,6 +13,7 @@ Biome, on Cloudflare.
 
 ```sh
 pnpm install
+pnpm db:local       # local database: once, and after a new migration
 pnpm dev            # local dev server
 pnpm test           # vitest
 pnpm levels:check   # validates every level file
@@ -47,3 +48,13 @@ into `/data/types/<type>.json` (a light list) and `/data/levels/<id>.json`.
 level. The worker checks it against the `ADMIN_PASSWORD` secret: copy
 `.dev.vars.example` to `.dev.vars` and set it (at least 12 characters). Leave
 it empty to keep admin mode off.
+
+## Sign-in
+
+Google and GitHub, in `src/worker/auth.ts`. A provider stays off until its
+client id and secret are in `.dev.vars`; `.dev.vars.example` says where to
+create them and which redirect URI to register. Only the provider's user id is
+stored: no email, no name.
+
+`pnpm dev` also has a test sign-in that needs neither: `POST /api/auth/dev`
+with `{ "name": "Test" }`. It does not exist in a build.

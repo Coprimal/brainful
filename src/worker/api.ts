@@ -1,4 +1,11 @@
-// Every /api/* response goes through here.
+// Helpers shared by the API routes.
+
+/** The largest body any route reads. */
+export const MAX_BODY_BYTES = 16 * 1024;
+
+export const NO_STORE = { "Cache-Control": "private, no-store" };
+
+// Every /api/* response goes through here, except the sign-in redirects.
 export const json = (
   body: unknown,
   status = 200,
@@ -11,3 +18,118 @@ export const json = (
       ...headers,
     },
   });
+
+export const notFound = () => json({ error: "not-found" }, 404);
+
+/** A known path with the wrong method: 405 (with `Allow`), not 404. */
+export const wrongMethod = (allow: string) =>
+  json({ error: "method-not-allowed" }, 405, { Allow: allow });
+
+/**
+ * Every non-GET /api/* request needs `Origin === APP_ORIGIN` (403) and a JSON
+ * content type (415): another site can neither post here nor sign this
+ * browser in or out. Null: let through.
+ */
+export function crossSite(
+  request: Request,
+  env: Pick<Env, "APP_ORIGIN">,
+): Response | null {
+  if (request.headers.get("Origin") !== env.APP_ORIGIN) {
+    return json({ error: "forbidden" }, 403);
+  }
+  const type = request.headers.get("Content-Type") ?? "";
+  if (type.split(";")[0]?.trim().toLowerCase() !== "application/json") {
+    return json({ error: "unsupported-media-type" }, 415);
+  }
+  return null;
+}
+
+/**
+ * The parsed JSON body; undefined when it is over `max` bytes, not UTF-8 or
+ * not JSON.
+ */
+export async function readBody(
+  request: Request,
+  max = MAX_BODY_BYTES,
+): Promise<unknown> {
+  if (Number(request.headers.get("Content-Length") ?? 0) > max) return;
+  if (!request.body) return;
+  const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: false });
+  const reader = request.body.getReader();
+  let text = "";
+  let size = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > max) {
+        await reader.cancel();
+        return;
+      }
+      text += decoder.decode(value, { stream: true });
+    }
+    return JSON.parse(text + decoder.decode());
+  } catch {
+    return;
+  }
+}
+
+/** Never a message that may quote what was parsed (a provider's token). */
+export function logError(e: unknown): void {
+  const { name, message } = e instanceof Error ? e : new Error("not an Error");
+  console.error(name === "SyntaxError" ? name : `${name}: ${message}`);
+}
+
+/**
+ * The value of one cookie, or undefined. Only spaces and tabs are trimmed: a
+ * name after any other blank is not the browser's `__Host-` cookie, and
+ * another subdomain may have set it.
+ */
+export function readCookie(request: Request, name: string): string | undefined {
+  const trim = (s: string) => s.replace(/^[ \t]+|[ \t]+$/g, "");
+  for (const part of (request.headers.get("Cookie") ?? "").split(";")) {
+    const at = part.indexOf("=");
+    if (at > 0 && trim(part.slice(0, at)) === name) {
+      return trim(part.slice(at + 1));
+    }
+  }
+  return undefined;
+}
+
+// Safari drops Secure cookies on http://localhost, so plain http (local only)
+// gets a plain name; everything else gets the strict `__Host-` form.
+const isHttp = (env: Pick<Env, "APP_ORIGIN">) =>
+  env.APP_ORIGIN.startsWith("http://");
+
+export const cookieName = (env: Pick<Env, "APP_ORIGIN">, name: string) =>
+  isHttp(env) ? name : `__Host-${name}`;
+
+/** An HttpOnly `Set-Cookie` value; `maxAge` 0 deletes the cookie. */
+export const setCookie = (
+  env: Pick<Env, "APP_ORIGIN">,
+  name: string,
+  value: string,
+  maxAge: number, // seconds
+  sameSite: "Lax" | "Strict" = "Lax",
+) =>
+  `${cookieName(env, name)}=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; SameSite=${sameSite}${isHttp(env) ? "" : "; Secure"}`;
+
+const base64url = (bytes: Uint8Array): string =>
+  btoa(String.fromCharCode(...bytes))
+    .replaceAll("+", "-")
+    .replaceAll("/", "_")
+    .replace(/=+$/, "");
+
+/** 32 random bytes in base64url: 43 characters. */
+export const randomToken = () =>
+  base64url(crypto.getRandomValues(new Uint8Array(32)));
+export const TOKEN = /^[A-Za-z0-9_-]{43}$/;
+
+/** SHA-256 of a UTF-8 string, in base64url (43 characters). */
+export const sha256 = async (text: string) =>
+  base64url(
+    new Uint8Array(
+      await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)),
+    ),
+  );

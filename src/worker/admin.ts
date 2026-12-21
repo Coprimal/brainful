@@ -1,4 +1,11 @@
-import { json } from "./api.ts";
+import {
+  cookieName,
+  json,
+  NO_STORE,
+  readBody,
+  readCookie,
+  setCookie,
+} from "./api.ts";
 
 // Admin mode: one password, the ADMIN_PASSWORD secret (never in the repo). A
 // right password sets a signed cookie, so nothing is stored; a new password
@@ -14,7 +21,7 @@ export const MIN_PASSWORD = 12;
 const MAX_AGE = 30 * 24 * 60 * 60; // seconds
 const MAX_BODY = 1024;
 
-const NO_STORE = { "Cache-Control": "no-store" };
+const COOKIE = "bf_admin";
 
 const password = (env: AdminEnv): string | undefined =>
   (env.ADMIN_PASSWORD?.length ?? 0) >= MIN_PASSWORD
@@ -45,12 +52,8 @@ function same(a: string, b: string): boolean {
   return diff === 0;
 }
 
-const isHttps = (env: AdminEnv) => env.APP_ORIGIN.startsWith("https://");
-const cookieName = (env: AdminEnv) =>
-  isHttps(env) ? "__Host-bf_admin" : "bf_admin";
-
-const setCookie = (env: AdminEnv, value: string, maxAge: number) =>
-  `${cookieName(env)}=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; SameSite=Strict${isHttps(env) ? "; Secure" : ""}`;
+const adminCookie = (env: AdminEnv, value: string, maxAge: number) =>
+  setCookie(env, COOKIE, value, maxAge, "Strict");
 
 /** Whether the request carries a valid, unexpired admin cookie. */
 export async function isAdmin(
@@ -59,11 +62,7 @@ export async function isAdmin(
 ): Promise<boolean> {
   const secret = password(env);
   if (secret === undefined) return false;
-  const prefix = `${cookieName(env)}=`;
-  const value = (request.headers.get("Cookie") ?? "")
-    .split("; ")
-    .find((c) => c.startsWith(prefix))
-    ?.slice(prefix.length);
+  const value = readCookie(request, cookieName(env, COOKIE));
   const m = /^(\d{1,12})\.([0-9a-f]{64})$/.exec(value ?? "");
   if (!m || Number(m[1]) * 1000 <= Date.now()) return false;
   return same(m[2], await sign(secret, `admin.${m[1]}`));
@@ -76,13 +75,12 @@ async function login(request: Request, env: AdminEnv): Promise<Response> {
   if (!(await env.ADMIN_LOGINS.limit({ key })).success) {
     return json({ error: "too-many" }, 429);
   }
-  const text = await request.text();
-  let given: unknown;
-  try {
-    if (text.length <= MAX_BODY) given = JSON.parse(text).password;
-  } catch {
-    // Not JSON: a wrong password.
-  }
+  // Not JSON or too long: a wrong password.
+  const body = (await readBody(request, MAX_BODY)) as
+    | { password?: unknown }
+    | null
+    | undefined;
+  const given = body?.password;
   if (
     typeof given !== "string" ||
     given === "" ||
@@ -94,11 +92,14 @@ async function login(request: Request, env: AdminEnv): Promise<Response> {
   const value = `${until}.${await sign(secret, `admin.${until}`)}`;
   return json({ admin: true }, 200, {
     ...NO_STORE,
-    "Set-Cookie": setCookie(env, value, MAX_AGE),
+    "Set-Cookie": adminCookie(env, value, MAX_AGE),
   });
 }
 
-/** /api/admin*: status, login, logout; undefined for any other route. */
+/**
+ * /api/admin*: status, login, logout; undefined for any other route. The
+ * router has already refused requests from another site.
+ */
 export async function adminRoute(
   request: Request,
   env: AdminEnv,
@@ -112,10 +113,6 @@ export async function adminRoute(
   if (pathname !== "/api/admin/login" && pathname !== "/api/admin/logout") {
     return undefined;
   }
-  // Another site can neither log this browser in nor out.
-  if (request.headers.get("Origin") !== env.APP_ORIGIN) {
-    return json({ error: "forbidden" }, 403);
-  }
   if (pathname === "/api/admin/login") return login(request, env);
-  return json({ admin: false }, 200, { "Set-Cookie": setCookie(env, "", 0) });
+  return json({ admin: false }, 200, { "Set-Cookie": adminCookie(env, "", 0) });
 }

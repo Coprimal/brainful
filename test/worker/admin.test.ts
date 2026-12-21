@@ -1,6 +1,6 @@
-// Runs in plain Node: the admin module only uses web APIs.
 import { describe, expect, it } from "vitest";
 import { adminRoute, isAdmin } from "../../src/worker/admin.ts";
+import worker from "../../src/worker/index.ts";
 
 type AdminEnv = Parameters<typeof isAdmin>[1];
 
@@ -63,12 +63,14 @@ describe("admin login", () => {
   });
 
   it("refuses a request from another site", async () => {
-    const env = makeEnv();
+    const env = makeEnv() as Env;
     const evil = "https://evil.example";
     const body = { password: PASSWORD };
-    const into = await adminRoute(post("login", body, evil), env);
-    const out = await adminRoute(post("logout", {}, evil), env);
-    expect([into?.status, out?.status]).toEqual([403, 403]);
+    // The router's check, so through the whole worker.
+    const into = await worker.fetch(post("login", body, evil), env);
+    const out = await worker.fetch(post("logout", {}, evil), env);
+    const own = await worker.fetch(post("login", body), env);
+    expect([into.status, out.status, own.status]).toEqual([403, 403, 200]);
   });
 
   it("stops after too many tries, even with the right password", async () => {

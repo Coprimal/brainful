@@ -58,7 +58,10 @@ export async function adminLogin(password: string): Promise<LoginResult> {
 /** False when the worker could not be reached (still signed in). */
 export async function adminLogout(): Promise<boolean> {
   try {
-    const res = await fetch("/api/admin/logout", { method: "POST" });
+    const res = await fetch("/api/admin/logout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+    });
     if (res.ok) setAdmin(false);
     return res.ok;
   } catch {

@@ -1,7 +1,7 @@
 import { bindings, defineConfig } from "cf/config";
 import * as entrypoint from "./src/worker/index.ts" with { type: "cf-worker" };
 
-export default defineConfig(() => ({
+export default defineConfig(({ mode }) => ({
   worker: {
     name: "brainful",
     compatibilityDate: "2026-11-27",
@@ -17,6 +17,13 @@ export default defineConfig(() => ({
       DB: bindings.d1({ name: "brainful-db" }),
       // The owner's admin password (src/worker/admin.ts); see .dev.vars.example.
       ADMIN_PASSWORD: bindings.secret(),
+      // Sign-in (src/worker/auth.ts): a provider without both is off.
+      GOOGLE_CLIENT_ID: bindings.secret(),
+      GOOGLE_CLIENT_SECRET: bindings.secret(),
+      GITHUB_CLIENT_ID: bindings.secret(),
+      GITHUB_CLIENT_SECRET: bindings.secret(),
+      // Sign-in as a test player: `pnpm dev` only, never in a build.
+      ...(mode === "development" ? { DEV_LOGIN: bindings.text("1") } : {}),
       // Admin login tries per address.
       ADMIN_LOGINS: bindings.rateLimit({
         namespace: "1001",
