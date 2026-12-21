@@ -106,7 +106,12 @@ export function HelpDialog({
           )}
           {Guide && keys.length > 0 && (
             // Shown on computers only (help.css): hover and a fine pointer.
-            <KeysPopover rows={keys} label={t("help.keys")} locale={locale} />
+            <KeysPopover
+              rows={keys}
+              label={t("help.keys")}
+              note={t("help.keysFirst")}
+              locale={locale}
+            />
           )}
           {clockRuns && <p class="help-note">{t("help.clockRuns")}</p>}
         </div>
