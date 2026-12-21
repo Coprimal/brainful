@@ -1,6 +1,6 @@
 import { levels, manifest } from "../../../levels/index.ts";
 import { addMessages, useLocale, useT } from "../i18n";
-import { playOrder } from "../level/order.ts";
+import { newestFirst } from "../level/order.ts";
 import { solvedIds } from "../level/solved.ts";
 import { clientType } from "../types/registry.ts";
 import { DifficultyChip, TimedChip } from "../ui/Chip";
@@ -11,11 +11,11 @@ addMessages({
   vi: { "home.play": "Chơi", "home.solved": "Đã giải" },
 });
 
-const ORDER = playOrder(manifest, levels);
+const ORDER = newestFirst(manifest, levels);
 
 /**
- * The level list in play order. Each card is one plain anchor (a tap navigates
- * at once): a header strip in the type's soft accent with its art tile and
+ * The level list, newest type first. Each card is one plain anchor (a tap
+ * navigates at once): a header strip in the type's soft accent with its art tile and
  * name, then the level's title, chips and a Play affordance. The art is the
  * type's, never the level's board, so nothing is spoiled. A level solved in
  * this browser gets a green check and a dimmed card (full again on hover).

@@ -12,6 +12,20 @@ export function playOrder(
   return [...listed, ...rest].flatMap((id) => levels.get(id) ?? []);
 }
 
+/**
+ * Home's order: the newest type first (the manifest lists types in the order
+ * they were added), each type's levels still easy to hard, then unlisted ones.
+ */
+export function newestFirst(
+  manifest: Manifest,
+  levels: ReadonlyMap<string, Level>,
+): Level[] {
+  return playOrder(
+    { ...manifest, tracks: [...manifest.tracks].reverse() },
+    levels,
+  );
+}
+
 /** The level after `id` in play order; none for the last or an unknown ID. */
 export function nextLevelId(
   manifest: Manifest,

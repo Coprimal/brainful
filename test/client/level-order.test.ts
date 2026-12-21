@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { nextLevelId, playOrder } from "../../src/client/level/order.ts";
+import {
+  newestFirst,
+  nextLevelId,
+  playOrder,
+} from "../../src/client/level/order.ts";
 import type { Level, Manifest } from "../../src/core/level.ts";
 
 const level = (id: string): Level =>
@@ -32,5 +36,15 @@ describe("play order", () => {
     expect(nextLevelId(manifest, levels, "a-h01")).toBe("b-e01");
     expect(nextLevelId(manifest, levels, "z-extra")).toBeUndefined();
     expect(nextLevelId(manifest, levels, "nope")).toBeUndefined();
+  });
+
+  it("lists the newest type first on Home, levels still easy to hard", () => {
+    expect(newestFirst(manifest, levels).map((l) => l.id)).toEqual([
+      "b-e01",
+      "a-e01",
+      "a-m01",
+      "a-h01",
+      "z-extra",
+    ]);
   });
 });
