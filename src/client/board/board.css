@@ -189,7 +189,8 @@
   stroke: none;
 }
 
-.bf-cell:focus-visible .bf-hit {
+/* Keyboard play only (Grid sets data-kbd on a key, clears it on a press) */
+.bf-grid[data-kbd] .bf-cell:focus-visible .bf-hit {
   fill: var(--bf-hover);
   stroke: var(--board-accent);
   stroke-width: 0.04;

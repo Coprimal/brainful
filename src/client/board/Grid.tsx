@@ -76,6 +76,10 @@ export function Grid(props: GridProps): JSX.Element {
       aria-label={label}
       data-cols={w}
       data-rows={h}
+      // The focus ring is for keyboard play only: a key marks the board, a
+      // press clears it, so a tapped or clicked cell never shows the ring.
+      onKeyDown={(e) => e.currentTarget.setAttribute("data-kbd", "")}
+      onPointerDown={(e) => e.currentTarget.removeAttribute("data-kbd")}
     >
       <defs>
         <clipPath id={clip}>
