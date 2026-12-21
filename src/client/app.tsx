@@ -11,6 +11,7 @@ import { Button } from "./ui/Button";
 import { GuestBanner } from "./ui/GuestBanner";
 import { LanguageMenu } from "./ui/LanguageMenu";
 import { Toaster } from "./ui/Toast";
+import { Wordmark } from "./ui/Wordmark";
 
 /** Loads a page chunk; a same-shape placeholder shows at once, its spinner fades in after ~150 ms. */
 function lazyPage<P extends object>(
@@ -82,7 +83,6 @@ const PlayPage = lazyPage(
 );
 
 function TopBar() {
-  const t = useT();
   const admin = useAdmin();
   return (
     <header class="topbar">
@@ -95,7 +95,9 @@ function TopBar() {
             width="24"
             height="24"
           />
-          <span class="brand__name">{t("app.name")}</span>
+          <span class="brand__name">
+            <Wordmark />
+          </span>
         </a>
         {admin && (
           <a class="chip topbar__admin" href="/admin">

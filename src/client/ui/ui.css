@@ -278,3 +278,25 @@
     background: var(--subtle);
   }
 }
+
+/* The name, one logo color per letter */
+.wordmark {
+  white-space: nowrap;
+}
+
+.wordmark__letter:nth-child(5n + 1) {
+  color: var(--coral);
+}
+.wordmark__letter:nth-child(5n + 2) {
+  color: var(--sky);
+}
+.wordmark__letter:nth-child(5n + 3) {
+  /* The logo's deeper yellow: --sun alone is too pale for thin letters */
+  color: color-mix(in srgb, var(--sun), var(--sun-600));
+}
+.wordmark__letter:nth-child(5n + 4) {
+  color: var(--mint);
+}
+.wordmark__letter:nth-child(5n + 5) {
+  color: var(--navy);
+}
