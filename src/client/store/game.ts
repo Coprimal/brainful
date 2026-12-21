@@ -3,13 +3,18 @@ import type { LedgerEntry } from "../../core/economy/ledger.ts";
 import type { Theme } from "../../core/economy/rules.ts";
 import type { Earned } from "../../core/economy/solve.ts";
 import type { LevelEntry } from "../../core/level.ts";
+import { api, sleep } from "../api.ts";
+import { translate } from "../i18n";
 import { allLevels } from "../level/data.ts";
+import { toast } from "../ui/Toast";
+import { ACCOUNT_KEY, createAccount, type Me } from "./account.ts";
+import { createGame } from "./facade.ts";
 import { createGuest, GUEST_KEY } from "./guest.ts";
 import { defaultStore } from "./storage.ts";
 
 // The player's game: progress, stars and purchases, behind one interface, so
-// the pages do not know whether it is a guest's (this browser only) or, from
-// phase 12, an account's (the server).
+// the pages do not know whether it is a guest's (this browser only) or an
+// account's (the server).
 
 /** The first solve of a level: what its solved view shows. */
 export type Solve = {
@@ -58,31 +63,50 @@ export interface GameBackend {
   buy(item: ShopItem): Promise<SpendResult>;
   /** More time for a timed play. */
   extendTime(playId: string): Promise<SpendResult>;
+  /** Shows an owned board theme; null: the default look. */
+  setTheme(theme: Theme | null): Promise<void>;
+  /** Shows at once; rejects, and goes back, when it could not be saved. */
   toggleHeart(levelId: string): Promise<void>;
   /** Counts one share. */
   share(): Promise<void>;
 }
 
-const guest = createGuest({
-  store: defaultStore(),
+const store = defaultStore();
+export const guest = createGuest({ store, now: Date.now, levels: allLevels });
+export const account = createAccount({
+  store,
+  api,
   now: Date.now,
-  levels: allLevels,
+  wait: sleep,
+  onSignedOut: () => toast(translate("session.ended")),
 });
 
 // Another tab of this browser changed the store.
 addEventListener("storage", (e) => {
   if (e.key === GUEST_KEY || e.key === null) guest.refresh();
+  if (e.key === ACCOUNT_KEY || e.key === null) account.reload();
+});
+// Back to a page the browser had frozen: it has missed those.
+addEventListener("pageshow", (e) => {
+  if (!e.persisted) return;
+  guest.refresh();
+  account.reload();
 });
 
-export const game: GameBackend = guest;
+export const game = createGame(guest, account);
+
+function useStore<T>(read: () => T): T {
+  const [value, setValue] = useState(read);
+  useEffect(() => {
+    const update = () => setValue(read);
+    update();
+    return game.subscribe(update);
+  }, []);
+  return value;
+}
 
 /** The game's state; re-renders when it changes. */
-export function useGame(): GameState {
-  const [state, setState] = useState(game.state());
-  useEffect(() => {
-    const read = () => setState(game.state());
-    read();
-    return game.subscribe(read);
-  }, []);
-  return state;
-}
+export const useGame = (): GameState => useStore(game.state);
+
+/** The signed-in player, or null for a guest. */
+export const useMe = (): Me | null => useStore(account.me);

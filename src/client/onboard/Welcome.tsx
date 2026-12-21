@@ -1,6 +1,8 @@
 import { useRef, useState } from "preact/hooks";
+import { openSignIn } from "../account/SignIn";
 import { addMessages, useT } from "../i18n";
 import { useModal } from "../modal";
+import { useMe } from "../store/game.ts";
 import { readText, storeKey, writeText } from "../store/storage.ts";
 import { Button } from "../ui/Button";
 import { Wordmark } from "../ui/Wordmark";
@@ -12,7 +14,6 @@ addMessages({
     "welcome.guest":
       "As a guest, your progress is kept in this browser only. Clearing its data, a private window or another device means starting over.",
     "welcome.signIn": "Sign in to keep your progress",
-    "welcome.soon": "Coming soon",
     "welcome.play": "Play as guest",
   },
   vi: {
@@ -21,17 +22,16 @@ addMessages({
     "welcome.guest":
       "Khi chơi với tư cách khách, tiến độ chỉ được lưu trong trình duyệt này. Xóa dữ liệu trình duyệt, dùng cửa sổ riêng tư hoặc đổi thiết bị là phải chơi lại từ đầu.",
     "welcome.signIn": "Đăng nhập để giữ tiến độ",
-    "welcome.soon": "Sắp có",
     "welcome.play": "Chơi với tư cách khách",
   },
 });
 
 const KEY = storeKey("welcome.v1");
 
-/** Shown once, on the first visit to Home; not when storage is blocked. */
+/** Shown once, on a guest's first visit to Home; not when storage is blocked. */
 export function Welcome() {
   const [open, setOpen] = useState(() => readText(KEY) === null);
-  if (!open) return null;
+  if (useMe() || !open) return null;
   return (
     <WelcomeDialog
       onClose={() => {
@@ -45,7 +45,11 @@ export function Welcome() {
 function WelcomeDialog({ onClose }: { onClose(): void }) {
   const t = useT();
   const ref = useRef<HTMLDivElement>(null);
-  const close = useModal(ref, onClose);
+  const signIn = useRef(false);
+  const close = useModal(ref, () => {
+    onClose();
+    if (signIn.current) openSignIn();
+  });
   return (
     <div class="backdrop">
       <button
@@ -70,9 +74,14 @@ function WelcomeDialog({ onClose }: { onClose(): void }) {
           </h2>
           <p>{t("welcome.text")}</p>
           <Button onClick={close}>{t("welcome.play")}</Button>
-          <Button variant="secondary" disabled>
+          <Button
+            variant="secondary"
+            onClick={() => {
+              signIn.current = true;
+              close();
+            }}
+          >
             {t("welcome.signIn")}
-            <span class="chip">{t("welcome.soon")}</span>
           </Button>
           <p class="note">{t("welcome.guest")}</p>
         </div>

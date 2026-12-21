@@ -18,7 +18,8 @@ type SolveRow = {
 
 /**
  * `GET /api/progress`: the client's `GameState` (src/client/store/game.ts),
- * the same shape as a guest's. The streak and the badges are worked out from
+ * the same shape as a guest's, and `me`, whose it is: one answer, so the two
+ * can never be of different players. The streak and the badges are worked out from
  * it by src/core, as they are for a guest.
  */
 export async function progress({ env, player }: Call) {
@@ -40,8 +41,10 @@ export async function progress({ env, player }: Call) {
     { level_id: string }[],
     { shares: number }[],
   ];
+  const { id, nickname, hidden } = player;
   return json(
     {
+      me: { id, nickname, hidden: hidden === 1 },
       solves: Object.fromEntries(
         solves.map((s) => [
           s.level_id,

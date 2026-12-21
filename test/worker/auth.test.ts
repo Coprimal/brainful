@@ -379,6 +379,20 @@ describe("router guards", () => {
   });
 });
 
+describe("providers", () => {
+  it("says which sign-ins are set up", async () => {
+    const on = async (env: Env) =>
+      (await get("/api/auth/providers", "", env)).json();
+    expect(await on(dev)).toEqual({ google: true, github: true, dev: true });
+    const off = { GOOGLE_CLIENT_ID: "", GITHUB_CLIENT_SECRET: undefined };
+    expect(await on(withEnv(off))).toEqual({
+      google: false,
+      github: false,
+      dev: false,
+    });
+  });
+});
+
 describe("nicknames", () => {
   it("makes names it accepts itself", () => {
     for (let i = 0; i < 50; i++) {

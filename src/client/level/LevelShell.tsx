@@ -237,7 +237,8 @@ export function LevelShell({
     setHelpOpen(false);
     setStarted(true);
   };
-  const heart = () => void game.toggleHeart(level.id);
+  const heart = () =>
+    void game.toggleHeart(level.id).catch(() => toast(t("common.failed")));
   const hearted = hearts.includes(level.id);
 
   const taken = ledger.filter(
@@ -255,7 +256,7 @@ export function LevelShell({
   };
   const takeHint = async () => {
     const result = await game.takeHint(level.id, hintsUsed.current + 1);
-    if (!result.ok) toast(t("level.failed"));
+    if (!result.ok) toast(t("common.failed"));
     return result.ok;
   };
 
@@ -268,7 +269,7 @@ export function LevelShell({
       setExtra(
         (s) => Math.max(clock.current, base + s) + TIME_BONUS_MS / 1000 - base,
       );
-    } else toast(t("level.failed"));
+    } else toast(t("common.failed"));
   };
   const left = limit === undefined ? undefined : limit - seconds;
   const canExtend = playing && balance >= TIME_PRICE;

@@ -7,7 +7,7 @@ import {
   notFound,
   wrongMethod,
 } from "./api.ts";
-import { callback, devLogin, start } from "./auth.ts";
+import { callback, devLogin, providers, start } from "./auth.ts";
 import { board, stats } from "./leaderboard.ts";
 import { playRoute } from "./play.ts";
 import { logout, renewalCookie } from "./session.ts";
@@ -39,6 +39,9 @@ const route = async (request: Request, env: Env): Promise<Response> => {
   }
   if (pathname === "/api/auth/logout") {
     return method === "POST" ? logout(request, env) : wrongMethod("POST");
+  }
+  if (pathname === "/api/auth/providers") {
+    return method === "GET" ? providers(env) : wrongMethod("GET");
   }
   if (pathname === "/api/auth/dev") {
     return method === "POST" ? devLogin(request, env) : notFound();

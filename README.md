@@ -56,5 +56,6 @@ client id and secret are in `.dev.vars`; `.dev.vars.example` says where to
 create them and which redirect URI to register. Only the provider's user id is
 stored: no email, no name.
 
-`pnpm dev` also has a test sign-in that needs neither: `POST /api/auth/dev`
-with `{ "name": "Test" }`. It does not exist in a build.
+`pnpm dev` also has a test sign-in that needs neither: "Dev login" in the
+sign-in sheet, or `POST /api/auth/dev` with `{ "name": "Test" }` for another
+player. It does not exist in a build.

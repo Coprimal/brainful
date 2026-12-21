@@ -1,0 +1,148 @@
+import { useEffect, useRef, useState } from "preact/hooks";
+import { api } from "../api.ts";
+import { addMessages, useT } from "../i18n";
+import { useModal } from "../modal";
+import { isRecord } from "../store/guest.ts";
+import { Button } from "../ui/Button";
+import { Icon } from "../ui/Icon";
+import { toast } from "../ui/Toast";
+
+addMessages({
+  en: {
+    "signIn.button": "Sign in",
+    "signIn.title": "Sign in",
+    "signIn.text":
+      "Your progress goes with you to every device, and your name onto the leaderboards. What you played as a guest comes along.",
+    "signIn.with": "Continue with {name}",
+    "signIn.soon": "Coming soon",
+    "signIn.dev": "Dev login (this computer only)",
+    "signIn.privacy":
+      "We keep only an account number from Google or GitHub: no email, no name.",
+  },
+  vi: {
+    "signIn.button": "Đăng nhập",
+    "signIn.title": "Đăng nhập",
+    "signIn.text":
+      "Tiến độ theo bạn trên mọi thiết bị, tên bạn có trên bảng xếp hạng. Những gì bạn đã chơi với tư cách khách cũng được chuyển sang.",
+    "signIn.with": "Tiếp tục với {name}",
+    "signIn.soon": "Sắp có",
+    "signIn.dev": "Đăng nhập thử (chỉ trên máy này)",
+    "signIn.privacy":
+      "Chúng tôi chỉ lưu một mã số tài khoản từ Google hoặc GitHub: không email, không tên.",
+  },
+});
+
+let open = false;
+const listeners = new Set<(open: boolean) => void>();
+function setOpen(next: boolean) {
+  open = next;
+  for (const listener of listeners) listener(next);
+}
+
+/** Opens the sign-in sheet, from any page. */
+export const openSignIn = () => setOpen(true);
+
+/** Once in the app: the sheet, while it is open. */
+export function SignIn() {
+  const [shown, setShown] = useState(open);
+  useEffect(() => {
+    listeners.add(setShown);
+    setShown(open);
+    return () => {
+      listeners.delete(setShown);
+    };
+  }, []);
+  return shown ? <SignInDialog onClose={() => setOpen(false)} /> : null;
+}
+
+const PROVIDERS = { google: "Google", github: "GitHub" } as const;
+
+function SignInDialog({ onClose }: { onClose(): void }) {
+  const t = useT();
+  const ref = useRef<HTMLDivElement>(null);
+  const close = useModal(ref, onClose);
+  const [busy, setBusy] = useState(false);
+  /** Which ones the server has set up; undefined until it says so. */
+  const [on, setOn] = useState<Record<string, unknown>>();
+  useEffect(() => {
+    api("GET", "/api/auth/providers").then(
+      (r) => setOn(isRecord(r) ? r : {}),
+      () => {
+        toast(t("common.failed"));
+        close();
+      },
+    );
+  }, []);
+
+  const devLogin = async () => {
+    setBusy(true);
+    try {
+      await api("POST", "/api/auth/dev", { name: "Dev" });
+      location.assign("/?signedIn=1"); // as the providers come back
+    } catch {
+      toast(t("common.failed"));
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div class="backdrop">
+      <button
+        type="button"
+        class="backdrop__bg"
+        tabIndex={-1}
+        aria-hidden="true"
+        onClick={close}
+      />
+      <div
+        ref={ref}
+        class="dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sign-in-title"
+        tabIndex={-1}
+      >
+        <div class="dialog__header">
+          <h2 id="sign-in-title" class="dialog__title">
+            {t("signIn.title")}
+          </h2>
+          <button
+            type="button"
+            class="dialog__close"
+            aria-label={t("common.close")}
+            onClick={close}
+          >
+            <Icon name="close" size={16} />
+          </button>
+        </div>
+        <div class="dialog__body">
+          <p>{t("signIn.text")}</p>
+          {Object.entries(PROVIDERS).map(([id, name]) =>
+            on?.[id] ? (
+              <a
+                key={id}
+                class="btn btn--secondary btn--md"
+                href={`/api/auth/${id}/start`}
+                // For the worker: the client's router takes "_self" links.
+                target="_top"
+              >
+                {t("signIn.with", { name })}
+              </a>
+            ) : (
+              <Button key={id} variant="secondary" disabled>
+                {t("signIn.with", { name })}
+                {on && <span class="chip">{t("signIn.soon")}</span>}
+              </Button>
+            ),
+          )}
+          {on?.dev === true && (
+            <Button variant="secondary" disabled={busy} onClick={devLogin}>
+              {t("signIn.dev")}
+            </Button>
+          )}
+          <p class="note">{t("signIn.privacy")}</p>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   createGuest,
   GUEST_KEY,
-  readGuest,
+  readData,
 } from "../../src/client/store/guest.ts";
 import { puzzleOfDay } from "../../src/core/economy/daily.ts";
 import {
@@ -34,6 +34,7 @@ function memory(initial?: unknown) {
   return {
     getItem: (k: string) => data.get(k) ?? null,
     setItem: (k: string, v: string) => void data.set(k, v),
+    removeItem: (k: string) => void data.delete(k),
   };
 }
 
@@ -187,8 +188,8 @@ describe("guest store", () => {
     const fail = () => {
       throw new Error("blocked");
     };
-    const full = { getItem: () => null, setItem: fail };
-    for (const store of [undefined, full, { getItem: fail, setItem: fail }]) {
+    const full = { getItem: () => null, setItem: fail, removeItem: fail };
+    for (const store of [undefined, full, { ...full, getItem: fail }]) {
       const { guest, solve } = guestOf(store);
       expect((await solve(others[0])).ok).toBe(true);
       await guest.toggleHeart("maze-easy");
@@ -199,12 +200,12 @@ describe("guest store", () => {
 
   it("drops bad entries and keeps the good ones", () => {
     const good = hintSpend("maze-easy", 1, T);
-    const empty = readGuest(undefined);
+    const empty = readData(undefined);
     for (const junk of [null, 3, "x", [], {}, { solves: 1, ledger: {} }]) {
-      expect(readGuest(junk)).toEqual(empty);
+      expect(readData(junk)).toEqual(empty);
     }
     expect(
-      readGuest({
+      readData({
         solves: {
           "maze-easy": { at: T, ms: 1, submission: [1] },
           "gems-easy": { at: "x", ms: 1 },
@@ -238,6 +239,6 @@ describe("guest store", () => {
       shares: 0,
     });
     const owned = { ledger: [themeSpend("mint", T)], theme: "mint" };
-    expect(readGuest(owned).theme).toBe("mint");
+    expect(readData(owned).theme).toBe("mint");
   });
 });

@@ -242,6 +242,14 @@ function devLoginOn(env: Env): boolean {
   );
 }
 
+/** `GET /api/auth/providers`: the sign-ins that are set up. */
+export const providers = (env: Env) =>
+  json({
+    google: setUp(env, "google") !== null,
+    github: setUp(env, "github") !== null,
+    dev: devLoginOn(env),
+  });
+
 /** `POST /api/auth/dev` `{ name }`: signs in as a local test player. */
 export async function devLogin(request: Request, env: Env): Promise<Response> {
   if (!devLoginOn(env)) return notFound();

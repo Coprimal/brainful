@@ -1,7 +1,7 @@
 // localStorage that never throws: it can be blocked (private mode), full, or
 // hold something another version wrote.
 
-export type Store = Pick<Storage, "getItem" | "setItem">;
+export type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 export const storeKey = (name: string): string => `brainful.${name}`;
 
@@ -37,6 +37,17 @@ export function writeText(
     return true;
   } catch {
     return false;
+  }
+}
+
+export function removeText(
+  key: string,
+  store: Store | undefined = defaultStore(),
+): void {
+  try {
+    store?.removeItem(key);
+  } catch {
+    // Blocked: there is nothing stored either.
   }
 }
 

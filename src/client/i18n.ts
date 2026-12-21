@@ -24,6 +24,7 @@ const en = {
   "common.cancel": "Cancel",
   "common.loading": "Loading",
   "common.notFound": "Not found",
+  "common.failed": "That did not work. Please try again.",
   "styleguide.palette": "Palette",
   "styleguide.type": "Type",
   "styleguide.buttons": "Buttons",
@@ -57,6 +58,7 @@ const vi: Record<MessageKey, string> = {
   "common.cancel": "Hủy",
   "common.loading": "Đang tải",
   "common.notFound": "Không tìm thấy",
+  "common.failed": "Chưa thực hiện được. Bạn thử lại nhé.",
   "styleguide.palette": "Bảng màu",
   "styleguide.type": "Chữ",
   "styleguide.buttons": "Nút",
@@ -120,11 +122,20 @@ export type Translate = (
   params?: Record<string, string>,
 ) => string;
 
+const translator =
+  (locale: Locale): Translate =>
+  (key, params) =>
+    (dictionaries[locale][key] ?? key).replace(
+      /\{(\w+)\}/g,
+      (match, name: string) =>
+        params && Object.hasOwn(params, name) ? params[name] : match,
+    );
+
 /** The translate function for the current locale; re-renders on a switch. */
 export function useT(): Translate {
-  const dict = dictionaries[useLocale()];
-  return (key, params) =>
-    (dict[key] ?? key).replace(/\{(\w+)\}/g, (match, name: string) =>
-      params && Object.hasOwn(params, name) ? params[name] : match,
-    );
+  return translator(useLocale());
 }
+
+/** Outside components: in the locale of this moment. */
+export const translate: Translate = (key, params) =>
+  translator(current)(key, params);

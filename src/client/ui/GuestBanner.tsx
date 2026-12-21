@@ -1,6 +1,7 @@
 import { useState } from "preact/hooks";
+import { openSignIn } from "../account/SignIn";
 import { addMessages, useT } from "../i18n";
-import { useGame } from "../store/game.ts";
+import { useGame, useMe } from "../store/game.ts";
 import { readText, storeKey, writeText } from "../store/storage.ts";
 import { Button } from "./Button";
 
@@ -23,14 +24,18 @@ const AGAIN_AFTER = 5;
 /** Reminds a guest with something to lose where the progress is kept. */
 export function GuestBanner() {
   const t = useT();
+  const me = useMe();
   const solved = Object.keys(useGame().solves).length;
   const [dismissed, setDismissed] = useState(() => Number(readText(KEY)) || 0);
   const from = dismissed === 0 ? 1 : dismissed + AGAIN_AFTER;
-  if (solved < from) return null;
+  if (me || solved < from) return null;
   return (
     <aside class="banner">
       <div class="banner__in">
         <p>{t("guest.banner")}</p>
+        <Button variant="secondary" size="sm" onClick={openSignIn}>
+          {t("signIn.button")}
+        </Button>
         <Button
           variant="icon"
           size="sm"

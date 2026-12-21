@@ -1,6 +1,8 @@
 import type { ComponentType } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { LocationProvider, Route, Router, useLocation } from "preact-iso";
+import { PlayerBar } from "./account/PlayerBar";
+import { SignIn } from "./account/SignIn";
 import { useAdmin } from "./admin.ts";
 import { useT } from "./i18n";
 import { Welcome } from "./onboard/Welcome";
@@ -77,6 +79,11 @@ const LevelsPage = lazyPage(
   PageWait,
 );
 
+const ProfilePage = lazyPage(
+  () => import("./pages/Profile").then((m) => m.Profile),
+  PageWait,
+);
+
 const PlayPage = lazyPage(
   () => import("./pages/Level").then((m) => m.Level),
   LevelSkeleton,
@@ -104,6 +111,7 @@ function TopBar() {
             Admin
           </a>
         )}
+        <PlayerBar />
         <LanguageMenu />
       </div>
     </header>
@@ -116,7 +124,7 @@ function GuestNotes() {
   if (path.startsWith("/play/")) return null;
   return (
     <>
-      <GuestBanner />
+      {path !== "/profile" && <GuestBanner />}
       {path === "/" && <Welcome />}
     </>
   );
@@ -145,10 +153,12 @@ export function App() {
           <Route path="/styleguide" component={Styleguide} />
           <Route path="/admin" component={Admin} />
           <Route path="/type/:type" component={LevelsPage} />
+          <Route path="/profile" component={ProfilePage} />
           <Route path="/play/:id" component={PlayPage} />
           <Route default component={NotFound} />
         </Router>
       </main>
+      <SignIn />
       <Toaster />
     </LocationProvider>
   );

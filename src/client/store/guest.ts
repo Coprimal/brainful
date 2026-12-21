@@ -29,9 +29,10 @@ import {
 
 export const GUEST_KEY = storeKey("guest.v1");
 
-type GuestData = Omit<GameState, "balance">;
+/** What is stored: a guest's game, or the copy kept of an account's. */
+export type GameData = Omit<GameState, "balance">;
 
-const EMPTY: GuestData = {
+export const EMPTY: GameData = {
   solves: {},
   daySolves: {},
   ledger: [],
@@ -40,7 +41,7 @@ const EMPTY: GuestData = {
   shares: 0,
 };
 
-const isRecord = (v: unknown): v is Record<string, unknown> =>
+export const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
 const isCount = (v: unknown): v is number =>
   typeof v === "number" && Number.isSafeInteger(v) && v >= 0;
@@ -75,7 +76,7 @@ function readRow(v: unknown): LedgerEntry | null {
 }
 
 /** Checked entry by entry: a bad one is dropped, the rest stays. */
-export function readGuest(raw: unknown): GuestData {
+export function readData(raw: unknown): GameData {
   if (!isRecord(raw)) return EMPTY;
   const ledger = new Map<string, LedgerEntry>();
   for (const v of list(raw.ledger)) {
@@ -131,7 +132,7 @@ export function createGuest(deps: {
     const stored = readText(GUEST_KEY, store);
     if (stored === undefined || stored === text) return false;
     text = stored;
-    data = readGuest(parseJson(stored));
+    data = readData(parseJson(stored));
     state = { ...data, balance: balance(data.ledger) };
     return true;
   }
@@ -139,7 +140,7 @@ export function createGuest(deps: {
     for (const listener of [...listeners]) listener();
   }
   /** Every change goes on top of the latest stored data: tabs share it. */
-  function update(change: (data: GuestData) => Partial<GuestData>) {
+  function update(change: (data: GameData) => Partial<GameData>) {
     load();
     data = { ...data, ...change(data) };
     state = { ...data, balance: balance(data.ledger) };
@@ -149,7 +150,7 @@ export function createGuest(deps: {
   }
 
   /** Adds a spend, once: an id already in the ledger is paid for. */
-  function spend(row: LedgerEntry, more: Partial<GuestData> = {}): SpendResult {
+  function spend(row: LedgerEntry, more: Partial<GameData> = {}): SpendResult {
     load();
     const paid = data.ledger.some((e) => e.id === row.id);
     if (!paid && !canSpend(data.ledger, row.amount)) {
@@ -245,6 +246,14 @@ export function createGuest(deps: {
       const result = spend(timeSpend(playId, play.extensions + 1, now()));
       if (result.ok) play.extensions++;
       return result;
+    },
+
+    async setTheme(theme) {
+      update((d) =>
+        theme === null || d.ledger.some((e) => e.id === `theme:${theme}`)
+          ? { theme }
+          : {},
+      );
     },
 
     async toggleHeart(levelId) {

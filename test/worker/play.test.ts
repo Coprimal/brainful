@@ -58,6 +58,7 @@ describe("attempts", () => {
     });
     const now = await progress(cookie);
     expect(now).toMatchObject({
+      me: { id: await idOf(cookie), hidden: false },
       balance: base + 1,
       daySolves: { [TODAY]: [level.id] },
       hearts: [],

@@ -24,7 +24,6 @@ addMessages({
     "level.practice":
       "Playing again is practice: only the first solve earns stars.",
     "level.moreTime": "+{n} s",
-    "level.failed": "That did not work. Please try again.",
     "star.name": "stars",
     "bonus.noHint": "No hints",
     "bonus.daily": "Puzzle of the Day",
@@ -80,7 +79,6 @@ addMessages({
     "level.practice":
       "Chơi lại là để luyện tập: chỉ lần giải đầu tiên mới được sao.",
     "level.moreTime": "+{n} giây",
-    "level.failed": "Chưa thực hiện được. Bạn thử lại nhé.",
     "star.name": "sao",
     "bonus.noHint": "Không gợi ý",
     "bonus.daily": "Câu đố trong ngày",
