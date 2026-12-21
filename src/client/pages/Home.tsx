@@ -48,17 +48,21 @@ export function Home() {
               >
                 <span class="home__head">
                   <span class="home__art">{Art && <Art size={48} />}</span>
-                  {type && <span class="home__type">{type.name[locale]}</span>}
+                  <span class="home__meta">
+                    {type && (
+                      <span class="home__type">{type.name[locale]}</span>
+                    )}
+                    <span class="home__chips">
+                      <NumberChip no={level.no} />
+                      <DifficultyChip difficulty={level.difficulty} />
+                      {level.timeLimit !== undefined && (
+                        <TimedChip seconds={level.timeLimit} />
+                      )}
+                    </span>
+                  </span>
                   {done && <span class="home__sr">{t("home.solved")}</span>}
                 </span>
                 <span class="home__body">
-                  <span class="home__chips">
-                    <NumberChip no={level.no} />
-                    <DifficultyChip difficulty={level.difficulty} />
-                    {level.timeLimit !== undefined && (
-                      <TimedChip seconds={level.timeLimit} />
-                    )}
-                  </span>
                   <span class="home__play">
                     {t("home.play")}
                     <Icon name="next" size={14} class="home__go" />
