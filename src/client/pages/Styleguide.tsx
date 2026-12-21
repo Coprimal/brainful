@@ -141,6 +141,7 @@ const ICONS: IconName[] = [
   "sudoku",
   "balance",
   "gems",
+  "blocks",
   "erase",
 ];
 

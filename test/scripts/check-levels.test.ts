@@ -161,6 +161,20 @@ describe("levels:check", () => {
     expect(r.stderr).toContain("levels/trail/t-two1.json: [unique]");
     expect(r.stderr).toContain("multiple");
   });
+
+  it("fails a timeLimit on a type that does not allow one", () => {
+    const dir = fixture();
+    const path = join(dir, "levels", "blocks", "k-e01.json");
+    const raw = JSON.parse(readFileSync(path, "utf8"));
+    // In the envelope's range (30..3600), so only the type rule rejects it.
+    raw.timeLimit = 60;
+    writeFileSync(path, JSON.stringify(raw));
+    const r = check(dir);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain(
+      'levels/blocks/k-e01.json: [time-limit] type "blocks" does not allow timeLimit',
+    );
+  });
 });
 
 describe("levels:check tracks", () => {

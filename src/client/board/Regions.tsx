@@ -9,7 +9,8 @@ const TINTS = 9;
 
 /**
  * Fills each cell by region id: --board-fill-1..4 (cycles), or with `tints`
- * --board-region-1..9 (id 1..9, each its own hue). SVG layer for Grid.
+ * --board-region-1..9 (id 1..9, each its own hue; id 0 or less stays
+ * unfilled). SVG layer for Grid.
  */
 export function Regions({
   map,
@@ -25,16 +26,18 @@ export function Regions({
   return (
     <g class="bf-regions">
       {map.flatMap((row, y) =>
-        row.map((id, x) => (
-          <rect
-            key={`${x},${y}`}
-            class={fill(id)}
-            x={x}
-            y={y}
-            width={1}
-            height={1}
-          />
-        )),
+        row.map((id, x) =>
+          tints && id <= 0 ? null : (
+            <rect
+              key={`${x},${y}`}
+              class={fill(id)}
+              x={x}
+              y={y}
+              width={1}
+              height={1}
+            />
+          ),
+        ),
       )}
     </g>
   );

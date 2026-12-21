@@ -1,0 +1,112 @@
+{
+  "id": "k-h01",
+  "type": "blocks",
+  "difficulty": "hard",
+  "title": {
+    "en": "Big blocks",
+    "vi": "Những khối lớn"
+  },
+  "prompt": {
+    "en": "Split the grid into rectangles; each holds one number, equal to its area.",
+    "vi": "Chia lưới thành các hình chữ nhật; mỗi hình có đúng một số, bằng diện tích của nó."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-21",
+  "hints": [
+    {
+      "en": "Big numbers have many shapes; small ones near them often have only a few.",
+      "vi": "Số lớn có nhiều hình; các số nhỏ cạnh chúng thường chỉ có vài hình."
+    },
+    {
+      "en": "If all the shapes a number can still take share some cells, no other number may use them.",
+      "vi": "Nếu mọi hình một số còn có thể lấy đều chung vài ô, không số nào khác được dùng các ô đó."
+    },
+    {
+      "en": "If only one number can still reach a cell, keep only that number's shapes that cover it.",
+      "vi": "Nếu chỉ một số còn với tới một ô, chỉ giữ các hình của số đó có phủ ô ấy."
+    }
+  ],
+  "data": {
+    "w": 9,
+    "h": 9,
+    "clues": [
+      {
+        "x": 3,
+        "y": 0,
+        "n": 5
+      },
+      {
+        "x": 7,
+        "y": 0,
+        "n": 3
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "n": 4
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "n": 9
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "n": 4
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "n": 3
+      },
+      {
+        "x": 8,
+        "y": 3,
+        "n": 4
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "n": 8
+      },
+      {
+        "x": 3,
+        "y": 6,
+        "n": 9
+      },
+      {
+        "x": 6,
+        "y": 6,
+        "n": 12
+      },
+      {
+        "x": 0,
+        "y": 7,
+        "n": 3
+      },
+      {
+        "x": 1,
+        "y": 7,
+        "n": 3
+      },
+      {
+        "x": 5,
+        "y": 7,
+        "n": 5
+      },
+      {
+        "x": 2,
+        "y": 8,
+        "n": 5
+      },
+      {
+        "x": 8,
+        "y": 8,
+        "n": 4
+      }
+    ]
+  }
+}

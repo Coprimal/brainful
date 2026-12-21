@@ -1,0 +1,45 @@
+/* The clue disc, the area badge and the guide's block (Shapes.tsx), for the
+   view and the guide. Colors only from --board-* variables. */
+
+.blocks__clue-disc {
+  fill: var(--board-cell);
+  stroke: var(--board-clue-ink);
+  stroke-width: 0.03;
+}
+
+.blocks__clue-num {
+  fill: var(--board-clue-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* The size of the rectangle being drawn */
+.blocks__badge {
+  pointer-events: none;
+}
+
+/* A thin ring of the cell's colour keeps it apart from a clue disc */
+.blocks__badge circle {
+  fill: var(--board-accent);
+  stroke: var(--board-cell);
+  stroke-width: 0.03;
+}
+
+.blocks__badge text {
+  fill: var(--board-cell);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A block drawn whole (guide): its tint, and its edge inside it */
+.blocks__block-edge {
+  fill: none;
+  stroke: var(--board-line-strong);
+  stroke-width: 0.06;
+}
+
+.blocks__block[data-err] .blocks__block-edge {
+  stroke: var(--board-error);
+  stroke-width: 0.08;
+}

@@ -1,0 +1,102 @@
+{
+  "id": "k-m01",
+  "type": "blocks",
+  "difficulty": "medium",
+  "title": {
+    "en": "Building up",
+    "vi": "Xây dần lên"
+  },
+  "prompt": {
+    "en": "Split the grid into rectangles; each holds one number, equal to its area.",
+    "vi": "Chia lưới thành các hình chữ nhật; mỗi hình có đúng một số, bằng diện tích của nó."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-21",
+  "hints": [
+    {
+      "en": "Start with corners and edges: a number there has fewer shapes to choose from.",
+      "vi": "Bắt đầu từ góc và cạnh: số ở đó có ít hình để chọn hơn."
+    },
+    {
+      "en": "A rectangle never holds two numbers, so a shape that swallows another number is out.",
+      "vi": "Một hình chữ nhật không bao giờ chứa hai số, nên hình nào nuốt thêm số khác đều bị loại."
+    },
+    {
+      "en": "When every shape left for a number covers the same cell, that cell is taken.",
+      "vi": "Khi mọi hình còn lại của một số đều phủ cùng một ô, ô đó đã có chủ."
+    }
+  ],
+  "data": {
+    "w": 7,
+    "h": 7,
+    "clues": [
+      {
+        "x": 3,
+        "y": 0,
+        "n": 4
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "n": 3
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "n": 4
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "n": 4
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "n": 8
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "n": 8
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "n": 2
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "n": 2
+      },
+      {
+        "x": 1,
+        "y": 5,
+        "n": 6
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "n": 3
+      },
+      {
+        "x": 2,
+        "y": 6,
+        "n": 2
+      },
+      {
+        "x": 4,
+        "y": 6,
+        "n": 1
+      },
+      {
+        "x": 6,
+        "y": 6,
+        "n": 2
+      }
+    ]
+  }
+}

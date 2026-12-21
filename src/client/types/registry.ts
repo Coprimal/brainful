@@ -4,6 +4,7 @@ import type { VerifyResult } from "../../core/types/common.ts";
 import type { Locale } from "../i18n";
 import type { IconName } from "../ui/Icon";
 import { balance } from "./balance/entry.ts";
+import { blocks } from "./blocks/entry.ts";
 import { gems } from "./gems/entry.ts";
 import { sudoku6 } from "./sudoku6/entry.ts";
 import { trail } from "./trail/entry.ts";
@@ -60,10 +61,13 @@ export type ClientType = {
   art: ComponentType<ArtProps>;
 };
 
-export const clientTypes = { trail, sudoku6, balance, gems } satisfies Record<
-  string,
-  ClientType
->;
+export const clientTypes = {
+  trail,
+  sudoku6,
+  balance,
+  gems,
+  blocks,
+} satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */
 export function clientType(type: string): ClientType | undefined {

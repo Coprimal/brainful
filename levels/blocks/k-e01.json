@@ -1,0 +1,68 @@
+{
+  "id": "k-e01",
+  "type": "blocks",
+  "difficulty": "easy",
+  "title": {
+    "en": "First blocks",
+    "vi": "Những khối đầu tiên"
+  },
+  "prompt": {
+    "en": "Split the grid into rectangles; each holds one number, equal to its area.",
+    "vi": "Chia lưới thành các hình chữ nhật; mỗi hình có đúng một số, bằng diện tích của nó."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-21",
+  "hints": [
+    {
+      "en": "List the rectangles a number could make: when only one fits, draw it.",
+      "vi": "Liệt kê các hình chữ nhật mà một số có thể tạo: khi chỉ một hình vừa, hãy vẽ nó."
+    },
+    {
+      "en": "A cell that only one number can reach belongs to that number's rectangle.",
+      "vi": "Ô nào chỉ một số với tới được thì thuộc hình chữ nhật của số đó."
+    }
+  ],
+  "data": {
+    "w": 5,
+    "h": 5,
+    "clues": [
+      {
+        "x": 2,
+        "y": 1,
+        "n": 6
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "n": 4
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "n": 2
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "n": 2
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "n": 3
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "n": 6
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "n": 2
+      }
+    ]
+  }
+}

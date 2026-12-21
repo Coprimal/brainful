@@ -1,0 +1,108 @@
+/* The blocks board. Colors only from --board-* variables. Each placed block
+   is a tinted region of the grid (thick borders around it); the layers below
+   draw on top of it. */
+
+.blocks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  outline: none;
+}
+
+/* A drag draws: no callout or selection on touch */
+.blocks .bf-grid {
+  -webkit-touch-callout: none;
+}
+
+.blocks[data-state="review"] .bf-cell {
+  cursor: default;
+}
+
+/* The keyboard's first corner: a soft accent ring on its cell */
+.blocks .bf-cell[data-anchor] .bf-hit {
+  stroke: var(--board-accent);
+  stroke-width: 0.04;
+}
+
+/* The rectangle being drawn: a light accent fill and a crisp edge. It is a
+   unit square scaled to the rectangle (the stroke keeps its width), so it
+   glides from cell to cell after the pointer. */
+.blocks__live {
+  fill: color-mix(in oklab, var(--board-accent) 14%, transparent);
+  stroke: var(--board-accent);
+  stroke-width: 2.5px;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+/* A block that breaks a rule: a red edge inside it, fading in (no shake) */
+.blocks__err {
+  fill: none;
+  stroke: var(--board-error);
+  stroke-width: 0.07;
+  pointer-events: none;
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+/* A block just put down settles in: a light veil over its tint lifts */
+.blocks__settle {
+  fill: var(--board-cell);
+  pointer-events: none;
+  opacity: 0;
+  animation: blocks-settle var(--dur-base) var(--ease-out);
+}
+
+@keyframes blocks-settle {
+  from {
+    opacity: 0.6;
+  }
+}
+
+.blocks__clue {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Solved: a diagonal wave of small lifts, one number after another */
+.blocks__clue.is-solved {
+  animation: blocks-pop var(--dur-slow) var(--ease-out)
+    calc(var(--i, 0) * var(--stagger));
+}
+
+@keyframes blocks-pop {
+  45% {
+    transform: scale(1.12);
+  }
+}
+
+/* Hint: a soft ring in the block the hint just placed or took away, pulsing
+   once. Ends invisible, so reduced motion (a still last frame) shows none. */
+.blocks__hint {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: blocks-hint var(--dur-slow) var(--ease-out) both;
+}
+
+@keyframes blocks-hint {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
