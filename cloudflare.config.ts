@@ -24,6 +24,11 @@ export default defineConfig(({ mode }) => ({
       GITHUB_CLIENT_SECRET: bindings.secret(),
       // Sign-in as a test player: `pnpm dev` only, never in a build.
       ...(mode === "development" ? { DEV_LOGIN: bindings.text("1") } : {}),
+      // API calls per address (src/worker/index.ts).
+      API_CALLS: bindings.rateLimit({
+        namespace: "1002",
+        simple: { limit: 200, period: 60 },
+      }),
       // Admin login tries per address.
       ADMIN_LOGINS: bindings.rateLimit({
         namespace: "1001",

@@ -1,7 +1,16 @@
 import { adminRoute } from "./admin.ts";
-import { crossSite, json, logError, notFound, wrongMethod } from "./api.ts";
+import {
+  clientKey,
+  crossSite,
+  json,
+  logError,
+  notFound,
+  wrongMethod,
+} from "./api.ts";
 import { callback, devLogin, start } from "./auth.ts";
-import { logout, me, renewalCookie } from "./session.ts";
+import { board, stats } from "./leaderboard.ts";
+import { playRoute } from "./play.ts";
+import { logout, renewalCookie } from "./session.ts";
 
 const route = async (request: Request, env: Env): Promise<Response> => {
   const { pathname } = new URL(request.url);
@@ -16,8 +25,17 @@ const route = async (request: Request, env: Env): Promise<Response> => {
   if (pathname === "/api/health") {
     return method === "GET" ? json({ ok: true }) : wrongMethod("GET");
   }
-  if (pathname === "/api/me") {
-    return method === "GET" ? me(request, env) : wrongMethod("GET");
+  if (!(await env.API_CALLS.limit({ key: clientKey(request) })).success) {
+    return json({ error: "too-many" }, 429);
+  }
+  if (pathname === "/api/stats") {
+    return method === "GET" ? stats(request, env) : wrongMethod("GET");
+  }
+  const boardName = /^\/api\/boards\/([a-z-]+)$/.exec(pathname)?.[1];
+  if (boardName) {
+    return method === "GET"
+      ? board(request, env, boardName)
+      : wrongMethod("GET");
   }
   if (pathname === "/api/auth/logout") {
     return method === "POST" ? logout(request, env) : wrongMethod("POST");
@@ -33,7 +51,11 @@ const route = async (request: Request, env: Env): Promise<Response> => {
       ? start(env, provider)
       : callback(request, env, provider);
   }
-  return (await adminRoute(request, env)) ?? notFound();
+  return (
+    (await playRoute(request, env)) ??
+    (await adminRoute(request, env)) ??
+    notFound()
+  );
 };
 
 export default {

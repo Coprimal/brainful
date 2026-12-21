@@ -1,4 +1,5 @@
 import {
+  clientKey,
   cookieName,
   json,
   NO_STORE,
@@ -71,8 +72,7 @@ export async function isAdmin(
 async function login(request: Request, env: AdminEnv): Promise<Response> {
   const secret = password(env);
   if (secret === undefined) return json({ error: "off" }, 404);
-  const key = request.headers.get("CF-Connecting-IP") ?? "local";
-  if (!(await env.ADMIN_LOGINS.limit({ key })).success) {
+  if (!(await env.ADMIN_LOGINS.limit({ key: clientKey(request) })).success) {
     return json({ error: "too-many" }, 429);
   }
   // Not JSON or too long: a wrong password.

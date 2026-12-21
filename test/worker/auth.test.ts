@@ -3,44 +3,20 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanNickname, randomNickname } from "../../src/core/nickname.ts";
 import { readCookie, sha256 } from "../../src/worker/api.ts";
 import worker from "../../src/worker/index.ts";
+import {
+  call,
+  cookieOf,
+  dev,
+  get,
+  idOf,
+  JSON_HEADERS,
+  ORIGIN,
+  post,
+  signIn,
+  withEnv,
+} from "./helpers.ts";
 
-const ORIGIN = "http://localhost:5173";
 const HTTPS = "https://brainful.example";
-const JSON_HEADERS = { Origin: ORIGIN, "Content-Type": "application/json" };
-
-const withEnv = (over: Record<string, unknown> = {}) =>
-  ({ ...testEnv, ...over }) as unknown as Env;
-const dev = withEnv({ DEV_LOGIN: "1" });
-
-const call = (path: string, init?: RequestInit, env = dev) =>
-  worker.fetch(new Request(`${ORIGIN}${path}`, init), env);
-const post = (path: string, body: unknown = {}, cookie = "", env = dev) =>
-  call(
-    path,
-    {
-      method: "POST",
-      headers: { ...JSON_HEADERS, Cookie: cookie },
-      body: JSON.stringify(body),
-    },
-    env,
-  );
-const get = (path: string, cookie = "", env = dev) =>
-  call(path, { headers: { Cookie: cookie } }, env);
-
-/** The `name=value` of the response's cookie called `name`, if set. */
-const cookieOf = (res: Response, name: string) =>
-  res.headers
-    .getSetCookie()
-    .find((c) => c.startsWith(`${name}=`))
-    ?.split(";")[0];
-
-async function signIn(name: string): Promise<string> {
-  const res = await post("/api/auth/dev", { name });
-  expect(res.status).toBe(200);
-  return cookieOf(res, "bf_session") ?? "";
-}
-const idOf = async (cookie: string) =>
-  ((await (await get("/api/me", cookie)).json()) as { id?: string }).id;
 
 const count = async (table: string) =>
   (await testEnv.DB.prepare(`SELECT count(*) n FROM ${table}`).first<number>(
@@ -397,7 +373,7 @@ describe("router guards", () => {
 
   it("answers a wrong method with 405 and an unknown path with 404", async () => {
     const res = await post("/api/me");
-    expect([res.status, res.headers.get("Allow")]).toEqual([405, "GET"]);
+    expect([res.status, res.headers.get("Allow")]).toEqual([405, "GET, PATCH"]);
     expect((await get("/api/auth/logout")).status).toBe(405);
     expect((await get("/api/nope")).status).toBe(404);
   });

@@ -63,7 +63,8 @@ describe("admin login", () => {
   });
 
   it("refuses a request from another site", async () => {
-    const env = makeEnv() as Env;
+    const API_CALLS = { limit: async () => ({ success: true }) };
+    const env = { ...makeEnv(), API_CALLS } as unknown as Env;
     const evil = "https://evil.example";
     const body = { password: PASSWORD };
     // The router's check, so through the whole worker.

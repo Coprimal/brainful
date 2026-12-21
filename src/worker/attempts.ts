@@ -1,0 +1,166 @@
+import { z } from "zod";
+import { isDay, utcDay } from "../core/day.ts";
+import { puzzleOfDay } from "../core/economy/daily.ts";
+import { timeSpend } from "../core/economy/ledger.ts";
+import { TIME_BONUS_MS } from "../core/economy/rules.ts";
+import { earnedOf, solveEntries } from "../core/economy/solve.ts";
+import { LevelId } from "../core/level.ts";
+import { levelType } from "../core/registry.ts";
+import { badRequest, json, notFound, parseBody, randomToken } from "./api.ts";
+import { addEarns, addSpends, hasRow, readGame } from "./economy.ts";
+import { allLevels, levels } from "./levels.ts";
+import type { Call } from "./play.ts";
+
+// Plays. The clock, the time limit, the check and the stars are all the
+// server's; the client only sends its solution.
+
+/** The network's share of a timed play: the player saw time left. */
+const GRACE_MS = 3000;
+
+type Attempt = {
+  level_id: string;
+  started_at: number;
+  deadline: number | null;
+  extensions: number;
+  daily_day: string | null;
+};
+
+const find = ({ env, player, id }: Call) =>
+  env.DB.prepare(
+    `SELECT level_id, started_at, deadline, extensions, daily_day
+     FROM attempts WHERE player_id = ? AND id = ?`,
+  )
+    .bind(player.id, id)
+    .first<Attempt>();
+
+const Start = z.object({
+  levelId: LevelId,
+  dailyDay: z.string().refine(isDay).optional(),
+});
+
+/** `POST /api/attempts` `{ levelId, dailyDay? }` → `{ id }`: a fresh clock. */
+export async function startAttempt({ request, env, player }: Call) {
+  const body = await parseBody(request, Start);
+  if (!body) return badRequest();
+  const level = levels.get(body.levelId);
+  if (!level) return notFound();
+  const id = randomToken();
+  const now = Date.now();
+  const deadline = level.timeLimit ? now + level.timeLimit * 1000 : null;
+  await env.DB.prepare(
+    `INSERT OR REPLACE INTO attempts
+     (player_id, level_id, id, started_at, deadline, daily_day)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+  )
+    .bind(player.id, level.id, id, now, deadline, body.dailyDay ?? null)
+    .run();
+  return json({ id });
+}
+
+const Submit = z.object({ submission: z.unknown() });
+
+/**
+ * `POST /api/attempts/:id/submit` `{ submission }` →
+ * `{ ok: true, earned, durationMs }` or `{ ok: false, reason }`.
+ */
+export async function submitAttempt(call: Call) {
+  const { request, env, player } = call;
+  const body = await parseBody(request, Submit);
+  if (!body) return badRequest();
+  const attempt = await find(call);
+  const level = attempt && levels.get(attempt.level_id);
+  if (!attempt || !level) return notFound();
+  const at = Date.now();
+  if (attempt.deadline !== null && at > attempt.deadline + GRACE_MS) {
+    return json({ ok: false, reason: "time-up" });
+  }
+  const { submission } = body;
+  if (!levelType(level.type)?.verify(level, submission).ok) {
+    return json({ ok: false, reason: "wrong" });
+  }
+
+  const { live, ...game } = await readGame(env, player.id);
+  const { ledger } = game;
+  const hinted = ledger.some(
+    (e) => e.reason === "hint" && e.levelId === level.id,
+  );
+  const ownsArchive = ledger.some((e) => e.id === "archive");
+  const solve = {
+    level,
+    at,
+    hinted,
+    dailyDay: ownsArchive ? (attempt.daily_day ?? undefined) : undefined,
+  };
+  const solved = ledger.some((e) => e.id === `earn:${level.id}`);
+  const rows = solveEntries(solve, { levels: allLevels, solved, ...game });
+  // A trio or streak that needs imported solves or freezes pays, but not on
+  // the weekly board: it is not there without them.
+  const own = new Set(
+    solveEntries(solve, { levels: allLevels, solved, ...live }).map(
+      (e) => e.id,
+    ),
+  );
+  const earns = rows.map((row) => ({
+    ...row,
+    imported: own.has(row.id) ? (0 as const) : (1 as const),
+  }));
+  const today = utcDay(at);
+  const durationMs = Math.max(0, at - attempt.started_at);
+  const isDaily = puzzleOfDay(allLevels, today)?.id === level.id;
+  await env.DB.batch([
+    addEarns(env, player.id, earns),
+    env.DB.prepare(
+      `INSERT OR IGNORE INTO solves
+       (player_id, level_id, solved_at, duration_ms, hinted, submission)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+    ).bind(
+      player.id,
+      level.id,
+      at,
+      durationMs,
+      hinted ? 1 : 0,
+      JSON.stringify(submission),
+    ),
+    env.DB.prepare(
+      `INSERT INTO day_solves (player_id, day, level_id) VALUES (?, ?, ?)
+       ON CONFLICT DO UPDATE SET imported = 0`,
+    ).bind(player.id, today, level.id),
+    ...(isDaily
+      ? [
+          env.DB.prepare(
+            `INSERT OR IGNORE INTO daily_times (day, player_id, duration_ms)
+             VALUES (?, ?, ?)`,
+          ).bind(today, player.id, durationMs),
+        ]
+      : []),
+    env.DB.prepare("DELETE FROM attempts WHERE player_id = ? AND id = ?").bind(
+      player.id,
+      call.id,
+    ),
+  ]);
+  return json({ ok: true, earned: earnedOf(rows, hinted), durationMs });
+}
+
+/** `POST /api/attempts/:id/extend`: 30 more seconds, from now when it is over. */
+export async function extendAttempt(call: Call) {
+  const { env, player, id } = call;
+  const attempt = await find(call);
+  if (!attempt || attempt.deadline === null) return notFound();
+  const now = Date.now();
+  const n = attempt.extensions + 1;
+  const row = timeSpend(id, n, now);
+  const [, moved, paid] = await env.DB.batch([
+    addSpends(env, player.id, [row]),
+    // Once per payment, also when two requests race.
+    env.DB.prepare(
+      `UPDATE attempts SET extensions = ?1, deadline = max(deadline, ?2) + ?3
+       WHERE player_id = ?4 AND id = ?5 AND extensions = ?1 - 1
+         AND EXISTS (SELECT 1 FROM ledger WHERE player_id = ?4 AND id = ?6)`,
+    ).bind(n, now, TIME_BONUS_MS, player.id, id, row.id),
+    hasRow(env, player.id, row.id),
+  ]);
+  if (moved?.meta.changes === 1) return json({ ok: true });
+  return paid?.results.length === 0
+    ? json({ ok: false, reason: "stars" })
+    : json({ error: "conflict" }, 409);
+}

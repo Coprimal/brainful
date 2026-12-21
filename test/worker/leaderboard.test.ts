@@ -1,0 +1,158 @@
+import { env as testEnv } from "cloudflare:workers";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { utcDay } from "../../src/core/day.ts";
+import { puzzleOfDay } from "../../src/core/economy/daily.ts";
+import { allLevels } from "../../src/worker/levels.ts";
+import {
+  get,
+  patch,
+  play,
+  post,
+  progress,
+  signIn,
+  solutionOf,
+  startPlay,
+  submit,
+} from "./helpers.ts";
+
+// A Wednesday. The boards are cached by path, so each test asks after its own
+// changes and through a cache of its own.
+const NOW = Date.UTC(2027, 0, 6, 12);
+const DAY = 86_400_000;
+
+beforeEach(async () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: NOW });
+  const none = { match: async () => undefined, put: async () => {} };
+  vi.stubGlobal("caches", { default: none });
+  await testEnv.DB.batch(
+    ["players", "oauth_identities", "ledger", "solves", "daily_times"].map(
+      (table) => testEnv.DB.prepare(`DELETE FROM ${table}`),
+    ),
+  );
+});
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+const daily = puzzleOfDay(allLevels, utcDay(NOW));
+if (!daily) throw new Error("no daily");
+const others = allLevels.filter((l) => l !== daily);
+const [a, b, c] = others;
+if (!a || !b || !c) throw new Error("no levels");
+
+async function player(name: string): Promise<string> {
+  const cookie = await signIn(name);
+  await patch("/api/me", { nickname: name }, cookie);
+  return cookie;
+}
+type Entry = { rank: number; nickname: string; value: number };
+const board = async (name: string) =>
+  ((await (await get(`/api/boards/${name}`)).json()) as { entries: Entry[] })
+    .entries;
+const names = async (name: string) =>
+  (await board(name)).map((e) => e.nickname);
+const rank = async (name: string, cookie: string) =>
+  (await get(`/api/boards/${name}/me`, cookie)).json();
+
+it("ranks this week's stars, and all stars with imported ones", async () => {
+  const ann = await player("Ann");
+  const bob = await player("Bob");
+  vi.setSystemTime(NOW - 7 * DAY); // last week
+  for (const l of [a, b, c]) await play(ann, l);
+  vi.setSystemTime(NOW);
+  await play(bob, a);
+  await post(
+    "/api/progress/import",
+    {
+      solves: {
+        [b.id]: { submission: solutionOf(b), at: NOW, ms: 1, hinted: false },
+      },
+    },
+    bob,
+  );
+  expect(await names("stars-week")).toEqual(["Bob"]);
+  expect(await names("stars-all")).toEqual(["Ann", "Bob"]);
+  const [week] = await board("stars-week");
+  const [, all] = await board("stars-all");
+  expect(all?.value).toBe((await progress(bob)).balance);
+  expect(week?.value).toBeLessThan(all?.value ?? 0);
+  expect(await rank("stars-week", ann)).toEqual({ rank: null, value: null });
+  expect(await rank("stars-all", bob)).toEqual({ rank: 2, value: all?.value });
+});
+
+it("ranks today's puzzle by time, also when it was solved before", async () => {
+  const ann = await player("Ann");
+  const bob = await player("Bob");
+  await post(
+    "/api/progress/import",
+    {
+      solves: {
+        [daily.id]: {
+          submission: solutionOf(daily),
+          at: NOW,
+          ms: 1,
+          hinted: false,
+        },
+      },
+    },
+    bob,
+  );
+  expect(await board("daily")).toEqual([]);
+  for (const [cookie, ms] of [
+    [ann, 9000],
+    [bob, 4000],
+  ] as const) {
+    vi.setSystemTime(NOW);
+    const id = await startPlay(cookie, daily.id);
+    vi.setSystemTime(NOW + ms);
+    await submit(cookie, id, solutionOf(daily));
+  }
+  // Nothing but these three fields.
+  expect(await board("daily")).toEqual([
+    { rank: 1, nickname: "Bob", value: 4000 },
+    { rank: 2, nickname: "Ann", value: 9000 },
+  ]);
+  vi.setSystemTime(NOW + DAY);
+  expect(await board("daily")).toEqual([]);
+});
+
+it("never shows a hidden player", async () => {
+  const ann = await player("Ann");
+  const bob = await player("Bob");
+  for (const cookie of [ann, bob]) await play(cookie, daily);
+  await patch("/api/me", { hidden: true }, ann);
+  for (const name of ["stars-week", "stars-all", "daily"]) {
+    expect(await names(name)).toEqual(["Bob"]);
+    expect(await rank(name, ann)).toEqual({ rank: null, value: null });
+    expect(await rank(name, bob)).toMatchObject({ rank: 1 });
+  }
+  expect(await (await get("/api/stats")).json()).toEqual({ players: 1 });
+});
+
+it("shares one answer for 30 s, but never a player's own rank", async () => {
+  const kept = new Map<string, Response>();
+  vi.stubGlobal("caches", {
+    default: {
+      match: async (key: Request) => kept.get(key.url)?.clone(),
+      put: async (key: Request, res: Response) => void kept.set(key.url, res),
+    },
+  });
+  const ann = await player("Ann");
+  const res = await get("/api/boards/stars-all");
+  expect(res.headers.get("Cache-Control")).toBe("public, max-age=30");
+  await play(ann, a);
+  expect(await names("stars-all?again")).toEqual([]);
+  const own = await get("/api/boards/stars-all/me", ann);
+  expect(own.headers.get("Cache-Control")).toBe("private, no-store");
+  expect(await own.json()).toMatchObject({ rank: 1 });
+  expect(kept.size).toBe(1);
+});
+
+it("knows only its own boards", async () => {
+  const ann = await player("Ann");
+  for (const name of ["nope", "constructor"]) {
+    expect((await get(`/api/boards/${name}`)).status).toBe(404);
+    expect((await get(`/api/boards/${name}/me`, ann)).status).toBe(404);
+  }
+});

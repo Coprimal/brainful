@@ -113,9 +113,7 @@ export async function logout(request: Request, env: Env): Promise<Response> {
 }
 
 /** `GET /api/me` */
-export async function me(request: Request, env: Env): Promise<Response> {
-  const player = await sessionPlayer(request, env);
-  if (!player) return json({ error: "no-session" }, 401, NO_STORE);
+export function me({ player }: { player: Player }): Response {
   const { id, nickname, hidden, theme } = player;
   return json({ id, nickname, hidden: hidden === 1, theme }, 200, NO_STORE);
 }

@@ -1,3 +1,5 @@
+import type { z } from "zod";
+
 // Helpers shared by the API routes.
 
 /** The largest body any route reads. */
@@ -73,6 +75,28 @@ export async function readBody(
   } catch {
     return;
   }
+}
+
+/** The body as `schema` reads it, or null when it does not fit. */
+export async function parseBody<T>(
+  request: Request,
+  schema: z.ZodType<T>,
+): Promise<T | null> {
+  const parsed = schema.safeParse(await readBody(request));
+  return parsed.success ? parsed.data : null;
+}
+
+export const badRequest = () => json({ error: "bad-request" }, 400);
+
+/**
+ * Who a rate limit counts: the IPv4 address, or the /64 of an IPv6 one, which
+ * one user has all of.
+ */
+export function clientKey(request: Request): string {
+  const ip = request.headers.get("CF-Connecting-IP") ?? "local";
+  if (!ip.includes(":") || ip.includes(".")) return ip;
+  const head = (ip.split("::")[0] ?? "").split(":");
+  return [...head, "0", "0", "0", "0"].slice(0, 4).join(":");
 }
 
 /** Never a message that may quote what was parsed (a provider's token). */
