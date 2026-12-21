@@ -1,13 +1,14 @@
 import { levels, manifest } from "../../../levels/index.ts";
 import { addMessages, useLocale, useT } from "../i18n";
 import { playOrder } from "../level/order.ts";
+import { solvedIds } from "../level/solved.ts";
 import { clientType } from "../types/registry.ts";
 import { DifficultyChip, TimedChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
 
 addMessages({
-  en: { "home.play": "Play" },
-  vi: { "home.play": "Chơi" },
+  en: { "home.play": "Play", "home.solved": "Solved" },
+  vi: { "home.play": "Chơi", "home.solved": "Đã giải" },
 });
 
 const ORDER = playOrder(manifest, levels);
@@ -16,11 +17,13 @@ const ORDER = playOrder(manifest, levels);
  * The level list in play order. Each card is one plain anchor (a tap navigates
  * at once): a header strip in the type's soft accent with its art tile and
  * name, then the level's title, chips and a Play affordance. The art is the
- * type's, never the level's board, so nothing is spoiled.
+ * type's, never the level's board, so nothing is spoiled. A level solved in
+ * this browser gets a green check and a dimmed card (full again on hover).
  */
 export function Home() {
   const t = useT();
   const locale = useLocale();
+  const solved = solvedIds();
   return (
     <section class="page-body home">
       <header class="home__hero">
@@ -31,8 +34,13 @@ export function Home() {
         {ORDER.map((level, i) => {
           const type = clientType(level.type);
           const Art = type?.art;
+          const done = solved.has(level.id);
           return (
-            <li key={level.id} class="home__item" style={{ "--i": String(i) }}>
+            <li
+              key={level.id}
+              class={done ? "home__item is-solved" : "home__item"}
+              style={{ "--i": String(i) }}
+            >
               <a
                 class="home__card"
                 href={`/play/${level.id}`}
@@ -41,6 +49,7 @@ export function Home() {
                 <span class="home__head">
                   <span class="home__art">{Art && <Art size={48} />}</span>
                   {type && <span class="home__type">{type.name[locale]}</span>}
+                  {done && <span class="home__sr">{t("home.solved")}</span>}
                 </span>
                 <span class="home__body">
                   <span class="home__title">{level.title[locale]}</span>
@@ -56,6 +65,11 @@ export function Home() {
                   </span>
                 </span>
               </a>
+              {done && (
+                <span class="home__done" aria-hidden="true">
+                  <Icon name="check" size={14} />
+                </span>
+              )}
             </li>
           );
         })}

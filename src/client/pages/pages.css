@@ -446,6 +446,60 @@
   transform: scale(0.98);
 }
 
+/* Solved here: the card fades back a little (full on hover or focus) and a
+   green check sits on its top corner, outside the faded card */
+.home__item.is-solved .home__card {
+  opacity: 0.6;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+
+.home__item.is-solved .home__card:focus-visible {
+  opacity: 1;
+}
+
+.home__item.is-solved .home__head {
+  padding-inline-end: calc(var(--space-3) + 30px);
+}
+
+.home__done {
+  position: absolute;
+  top: var(--space-3);
+  inset-inline-end: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: var(--shadow-sm);
+  color: #fff;
+  pointer-events: none;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.home__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home__item.is-solved:hover .home__card {
+    opacity: 1;
+  }
+
+  .home__item.is-solved:hover .home__done {
+    transform: translateY(-3px);
+  }
+}
+
 /* Styleguide */
 .styleguide {
   gap: var(--space-5);

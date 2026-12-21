@@ -11,6 +11,7 @@ import { Icon } from "../ui/Icon";
 import { toast } from "../ui/Toast";
 import { Celebrate } from "./Celebrate";
 import { HintsSheet } from "./Hints";
+import { markSolved } from "./solved.ts";
 import { Timer, useClock } from "./Timer";
 import "./shell.css";
 import "./strings";
@@ -164,12 +165,13 @@ export function LevelShell({
     (submission: unknown): VerifyResult => {
       const result = verify(submission);
       if (result.ok) {
+        markSolved(level.id);
         setSolved(submission);
         setDone(true);
       }
       return result;
     },
-    [verify],
+    [verify, level.id],
   );
   const playAgain = () => {
     setRunKey(runKey + 1);
