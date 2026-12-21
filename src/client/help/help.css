@@ -51,7 +51,7 @@
 
 /* The instruction: one short sentence under the stage */
 .demo-text {
-  font-size: var(--text-xs);
+  font-size: calc((var(--text-xs) + var(--text-sm)) / 2); /* 13px */
   text-align: start;
 }
 
