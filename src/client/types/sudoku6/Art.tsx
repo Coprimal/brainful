@@ -1,4 +1,5 @@
 import { useId } from "preact/hooks";
+import { Cut, type MedalShape } from "../../badges/Medal";
 import type { ArtProps } from "../registry.ts";
 
 // The sudoku6 type's signature tile (Home cards, styleguide): a rounded square
@@ -94,3 +95,14 @@ export function Sudoku6Art({ size = 48 }: ArtProps) {
     </svg>
   );
 }
+
+/** The shape of the type's badges. */
+export const sudoku6Medal: MedalShape = {
+  body: <rect x="14" y="5" width="68" height="66" rx="10" />,
+  mark: (
+    <Cut
+      d="M57 18C43 21 36 31 36 44C36 52 41 57 48 57C55 57 60 52 60 45C60 38 55 34 49 34C43 34 38 38 36 43"
+      width={7.5}
+    />
+  ),
+};

@@ -1,5 +1,7 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
+import { Medal, MedalColors } from "../badges/Medal";
+import { SHAPES } from "../badges/shapes";
 import { Grid } from "../board/Grid";
 import { type PathCell, PathLayer } from "../board/PathLayer";
 import type { RegionMap } from "../board/Regions";
@@ -39,6 +41,7 @@ addMessages({
     "styleguide.cards": "Time's up, celebrate, review",
     "styleguide.sampleTitle": "Sample board",
     "styleguide.typeArt": "Type art (56, 48, 24 px)",
+    "styleguide.badges": "Badges",
   },
   vi: {
     "styleguide.title": "Hướng dẫn kiểu dáng",
@@ -63,6 +66,7 @@ addMessages({
     "styleguide.cards": "Hết giờ, chúc mừng, xem lại",
     "styleguide.sampleTitle": "Bàn chơi mẫu",
     "styleguide.typeArt": "Hình của từng loại (56, 48, 24 px)",
+    "styleguide.badges": "Huy hiệu",
   },
 });
 
@@ -259,6 +263,29 @@ function Icons() {
             <type.art size={24} />
             <code>{type.name[locale]}</code>
           </div>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function BadgePictures() {
+  const t = useT();
+  return (
+    <Section title={t("styleguide.badges")}>
+      <MedalColors />
+      <div class="badges sg-badges">
+        {[
+          ...Object.values(SHAPES),
+          ...Object.values(clientTypes).map((type) => type.medal),
+        ].map((shape, i, all) => (
+          // The last few half way, as a player sees them.
+          <Medal
+            key={i}
+            shape={shape}
+            share={i < all.length - 4 ? 1 : (i - all.length + 4) / 4}
+            number={i % 3 === 0 ? undefined : i * 10}
+          />
         ))}
       </div>
     </Section>
@@ -662,6 +689,7 @@ export function Styleguide() {
       <TypeScale />
       <Buttons />
       <Icons />
+      <BadgePictures />
       <Chips />
       <ToastSection />
       <ModalSection />

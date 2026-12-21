@@ -1,5 +1,5 @@
 import type { ClientType } from "../registry.ts";
-import { LightsArt } from "./Art.tsx";
+import { LightsArt, lightsMedal } from "./Art.tsx";
 
 // The lights type's eager entry (registry.ts): its name, art tile and lazy loaders.
 export const lights: ClientType = {
@@ -7,6 +7,7 @@ export const lights: ClientType = {
   accent: "var(--accent-lights)",
   icon: "lights",
   art: LightsArt,
+  medal: lightsMedal,
   view: () => import("./View.tsx"),
   guide: () => import("./Guide.tsx"),
   boardHint: true,

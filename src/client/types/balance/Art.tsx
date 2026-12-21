@@ -1,4 +1,5 @@
 import { useId } from "preact/hooks";
+import { Hole, type MedalShape } from "../../badges/Medal";
 import type { ArtProps } from "../registry.ts";
 
 // The balance type's signature tile (Home cards, styleguide): a rounded square
@@ -109,3 +110,14 @@ export function BalanceArt({ size = 48 }: ArtProps) {
     </svg>
   );
 }
+
+/** The shape of the type's badges. */
+export const balanceMedal: MedalShape = {
+  body: (
+    <>
+      <circle cx="35" cy="28" r="23" />
+      <Hole d="M46 34H88V76H46Z" />
+      <rect x="52" y="42" width="32" height="29" rx="6" />
+    </>
+  ),
+};

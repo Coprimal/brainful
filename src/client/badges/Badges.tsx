@@ -1,11 +1,15 @@
+import { useMemo } from "preact/hooks";
 import { utcDay } from "../../core/day.ts";
-import { type Badge, badges } from "../../core/economy/badges.ts";
+import { type Badge, badgeCounts } from "../../core/economy/badges.ts";
+import { useAdmin } from "../admin.ts";
 import { addMessages, useLocale, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import { useLevels } from "../level/useLevels.ts";
 import { useGame } from "../store/game.ts";
 import { clientType, clientTypes } from "../types/registry.ts";
-import { Icon, type IconName } from "../ui/Icon";
+import { Icon } from "../ui/Icon";
+import { Medal, MedalColors } from "./Medal";
+import { SHAPES } from "./shapes";
 
 addMessages({
   en: {
@@ -27,7 +31,8 @@ const series = (badge: Badge) => badge.id.replace(/-\d+$/, "");
 
 /**
  * The badges earned, then the next one of each kind; with `few`, only that
- * many of the closest ones and a link to the rest.
+ * many of the closest ones and a link to the rest. Admin mode shows every one
+ * in full color, to look at; the counts stay the player's own.
  */
 export function Badges({ few }: { few?: number }) {
   const t = useT();
@@ -35,11 +40,17 @@ export function Badges({ few }: { few?: number }) {
   const state = useGame();
   const { levels, failed, retry } = useLevels();
 
+  const admin = useAdmin() && !few;
+
   const today = utcDay(Date.now());
-  const all = badges(Object.keys(clientTypes)).map((badge) => ({
-    badge,
-    count: levels ? badge.count({ ...state, levels, today }) : 0,
-  }));
+  const all = useMemo(
+    () =>
+      badgeCounts(
+        { ...state, levels: levels ?? [], today },
+        Object.keys(clientTypes),
+      ),
+    [state, levels, today],
+  );
   const earned = all.filter(({ badge, count }) => count >= badge.goal);
   const next = all.filter(
     (b, i) =>
@@ -52,7 +63,9 @@ export function Badges({ few }: { few?: number }) {
   const near = ({ badge, count }: (typeof all)[number]) => count / badge.goal;
   const shown = few
     ? next.sort((a, b) => near(b) - near(a)).slice(0, few)
-    : [...earned, ...next];
+    : admin
+      ? all
+      : [...earned, ...next];
   return (
     <section class="profile__part" aria-busy={!levels && !failed}>
       <h2 class="section-title">
@@ -69,9 +82,14 @@ export function Badges({ few }: { few?: number }) {
           </a>
         )}
       </h2>
+      <MedalColors />
       {failed && <LoadFailed onRetry={retry} />}
       {!failed && (
-        <ul class="badges" data-loading={levels ? undefined : ""}>
+        <ul
+          class="badges"
+          data-few={few ? "" : undefined}
+          data-loading={levels ? undefined : ""}
+        >
           {shown.map(({ badge, count }) => {
             const type = badge.type ? clientType(badge.type) : undefined;
             const done = count >= badge.goal;
@@ -81,12 +99,11 @@ export function Badges({ few }: { few?: number }) {
                 class="badges__item"
                 data-earned={done || undefined}
               >
-                <span class="badges__icon">
-                  <Icon
-                    name={type?.icon ?? (badge.icon as IconName)}
-                    size={20}
-                  />
-                </span>
+                <Medal
+                  shape={type?.medal ?? SHAPES[badge.icon]}
+                  share={admin ? 1 : count / badge.goal}
+                  number={badge.goal > 1 ? badge.goal : undefined}
+                />
                 <span class="badges__name">
                   {type && `${type.name[locale]}: `}
                   {badge.name[locale]}

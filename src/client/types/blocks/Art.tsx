@@ -1,4 +1,5 @@
 import { useId } from "preact/hooks";
+import type { MedalShape } from "../../badges/Medal";
 import type { ArtProps } from "../registry.ts";
 
 // The blocks type's signature tile (Home cards, styleguide): a rounded square
@@ -119,3 +120,8 @@ export function BlocksArt({ size = 48 }: ArtProps) {
     </svg>
   );
 }
+
+/** The shape of the type's badges. */
+export const blocksMedal: MedalShape = {
+  body: <path d="M30 6H66V40.5H84V70H12V40.5H30Z" stroke-width="6" />,
+};

@@ -1,5 +1,5 @@
 import type { ClientType } from "../registry.ts";
-import { NonogramArt } from "./Art.tsx";
+import { NonogramArt, nonogramMedal } from "./Art.tsx";
 
 // The nonogram type's eager entry (registry.ts): its name, art tile and lazy loaders.
 export const nonogram: ClientType = {
@@ -7,6 +7,7 @@ export const nonogram: ClientType = {
   accent: "var(--accent-nonogram)",
   icon: "nonogram",
   art: NonogramArt,
+  medal: nonogramMedal,
   view: () => import("./View.tsx"),
   guide: () => import("./Guide.tsx"),
   boardHint: true,

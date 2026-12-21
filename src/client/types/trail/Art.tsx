@@ -1,4 +1,5 @@
 import { useId } from "preact/hooks";
+import { Cut, type MedalShape } from "../../badges/Medal";
 import type { ArtProps } from "../registry.ts";
 
 // The trail type's signature tile (Home cards, styleguide): a rounded square in
@@ -72,3 +73,17 @@ export function TrailArt({ size = 48 }: ArtProps) {
     </svg>
   );
 }
+
+/** The shape of the type's badges. */
+export const trailMedal: MedalShape = {
+  body: <path d="M48 4L80 21V55L48 72L16 55V21Z" stroke-width="8" />,
+  mark: (
+    <>
+      <Cut
+        d="M34 23H54C66 23 66 38 54 38H42C30 38 30 53 42 53H62"
+        width={6.5}
+      />
+      <Cut d="M34 23H34.1M62 53H62.1" width={11} />
+    </>
+  ),
+};

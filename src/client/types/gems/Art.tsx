@@ -1,4 +1,5 @@
 import { useId } from "preact/hooks";
+import { Cut, type MedalShape } from "../../badges/Medal";
 import type { ArtProps } from "../registry.ts";
 
 // The gems type's signature tile (Home cards, styleguide): a rounded square in
@@ -119,3 +120,13 @@ export function GemsArt({ size = 48 }: ArtProps) {
     </svg>
   );
 }
+
+/** The shape of the type's badges. */
+export const gemsMedal: MedalShape = {
+  body: (
+    <>
+      <path d="M28 7H68L86 29L48 72L10 29Z" />
+      <Cut d="M8 28H88M33 28L41 6M63 28L55 6" />
+    </>
+  ),
+};

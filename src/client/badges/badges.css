@@ -1,0 +1,128 @@
+/* Badges: a picture made like the logo, its name below. The piece colors are
+   the logo's own, the same in both themes. */
+.badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: var(--space-5) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badges[data-few] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.badges[data-loading] {
+  opacity: 0.5;
+}
+
+.badges__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.badges__name {
+  margin-top: var(--space-2);
+  font-weight: var(--weight-medium);
+}
+
+.badges__count {
+  font-variant-numeric: tabular-nums;
+}
+
+.badges__item[data-earned] .badges__name {
+  color: var(--ink);
+}
+
+.medal {
+  width: 100%;
+  max-width: 92px;
+  aspect-ratio: 1;
+}
+
+.medal__defs {
+  position: absolute;
+}
+
+/* In the mask, white stays and black goes */
+.medal__shape {
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.medal__cut {
+  fill: none;
+  stroke: #000;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.medal__hole {
+  fill: #000;
+  stroke: #000;
+  stroke-linejoin: round;
+}
+
+/* Around a mark, the shape without its seams */
+.medal__halo > * {
+  stroke: #fff;
+  stroke-width: 12;
+}
+
+.medal__number {
+  fill: #fff;
+  font-size: 11.5px;
+  font-weight: var(--weight-semibold);
+  text-anchor: middle;
+}
+
+.medal__number[data-off] {
+  fill: var(--muted);
+}
+
+.medal__coral {
+  --from: #ff8a90;
+  --to: #e2406a;
+}
+
+.medal__yellow {
+  --from: #ffdd78;
+  --to: #f09c1f;
+}
+
+.medal__green {
+  --from: #7be0ac;
+  --to: #22a176;
+}
+
+.medal__blue {
+  --from: #6ac6ff;
+  --to: #3879e6;
+}
+
+.medal__navy {
+  --from: #4a6b90;
+  --to: #2b435e;
+}
+
+.medal__off {
+  --from: color-mix(in oklab, var(--ink) 9%, var(--surface));
+  --to: color-mix(in oklab, var(--ink) 16%, var(--surface));
+}
+
+.medal__defs stop:first-child {
+  stop-color: var(--from);
+}
+
+.medal__defs stop:last-child {
+  stop-color: var(--to);
+}

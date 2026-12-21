@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { addDays } from "../../src/core/day.ts";
 import {
+  badgeCounts,
   badges,
   earnedBadges,
   type PlayerState,
@@ -359,8 +360,9 @@ test("badges: first solve, hints and speed", () => {
     "first-no-hint",
     "type-gems-1",
     "speed",
+    "quick",
   ]);
-  expect(solve(30_000, true)).toEqual(["first-solve", "type-gems-1"]);
+  expect(solve(60_000, true)).toEqual(["first-solve", "type-gems-1"]);
 });
 
 test("badges: a growing catalog takes none away", () => {
@@ -374,7 +376,7 @@ test("badges: a growing catalog takes none away", () => {
   const more = LEVELS.map((l) => ({ ...l, id: `${l.id}-b`, added: TODAY }));
   const got = earnedBadges(state, TYPES);
   expect(got).toEqual(
-    expect.arrayContaining(["daily-1", "trio", "week", "month"]),
+    expect.arrayContaining(["daily", "trio", "week", "month"]),
   );
   expect(
     earnedBadges({ ...state, levels: [...LEVELS, ...more] }, TYPES),
@@ -404,6 +406,66 @@ test("badges: streak, favorites and sharing", () => {
     "first-share",
     "streak-3",
     "streak-7",
+    "days-7",
     "hearts-5",
+  ]);
+});
+
+test("badges: habits count days, weeks and picks once each", () => {
+  const week = run("2026-03-02", 7); // Monday to Sunday
+  const daySolves = Object.fromEntries(
+    week.map((d) => [d, LEVELS.map((l) => l.id)]),
+  );
+  const state = {
+    ...NOBODY,
+    levels: LEVELS.map((l) => ({ ...l, added: "2026-02-25" })),
+    solves: Object.fromEntries(
+      LEVELS.map((l) => [l.id, { ms: 90_000, hinted: false }]),
+    ),
+    daySolves: { ...daySolves, "2026-03-10": [] } as Record<string, string[]>,
+  };
+  const counts = (s: typeof state) =>
+    Object.fromEntries(
+      badgeCounts(s, TYPES).map(({ badge, count }) => [badge.id, count]),
+    );
+  expect(counts(state)).toMatchObject({
+    "days-7": 7,
+    weekend: 1,
+    "full-week": 1,
+    // Solved again all week, still one week and one month.
+    week: 1,
+    month: 1,
+    "daily-7": 7,
+    trio: 7,
+    "burst-10": 12,
+    "mixer-5": 4,
+    fresh: 12,
+    ladder: 4,
+    "no-hint-10": 12,
+    "brave-5": 4,
+    "timed-5": 4,
+    quick: 0,
+  });
+  const { [week[2] ?? ""]: _, ...gap } = daySolves;
+  expect(counts({ ...state, daySolves: gap })).toMatchObject({
+    weekend: 1,
+    "full-week": 0,
+  });
+  const late = state.levels.map((l) => ({ ...l, added: "2026-02-23" }));
+  expect(counts({ ...state, levels: late })).toMatchObject({ fresh: 0 });
+});
+
+test("badges: stars, themes, a freeze and the archive from the ledger", () => {
+  const ledger = [
+    solveEarn("gems-hard", 60, T),
+    themeSpend("mint", T),
+    freezeSpend(1, T),
+    archiveSpend(T),
+  ];
+  expect(earnedBadges({ ...NOBODY, ledger }, TYPES)).toEqual([
+    "stars-50",
+    "themes",
+    "first-freeze",
+    "archive",
   ]);
 });

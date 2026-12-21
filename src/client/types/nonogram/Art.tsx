@@ -1,3 +1,4 @@
+import type { MedalShape } from "../../badges/Medal";
 import type { ArtProps } from "../registry.ts";
 
 // The nonogram type's signature tile (Home cards, styleguide): a rounded
@@ -94,3 +95,13 @@ export function NonogramArt({ size = 48 }: ArtProps) {
     </svg>
   );
 }
+
+/** The shape of the type's badges. */
+export const nonogramMedal: MedalShape = {
+  body: (
+    <path
+      d="M21 6H43V17H54V6H76V17H87V38H76V50H65V61H54V72H43V61H32V50H21V38H10V17H21Z"
+      stroke-width="1"
+    />
+  ),
+};

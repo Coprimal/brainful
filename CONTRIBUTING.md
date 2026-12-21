@@ -123,10 +123,10 @@ Open an issue first, so we can agree on the idea. Then, in a **first PR**, the c
 | --- | --- |
 | `src/core/types/<type>-sim.ts` | The rules, pure and without zod: `levelProblem(data)` and `check(...)`. The board uses them too. |
 | `src/core/types/<type>.ts` | `schema` (zod, the shape of `data`), `verify(level, submission)`, `solution(data)`, `allowsTimeLimit`, and `unique(data)` when a puzzle must have one solution (its solver goes in `<type>-solve.ts`). |
-| `src/client/types/<type>/entry.ts` | Its name in `en` and `vi`, accent, icon, art tile and lazy `view` and `guide`. Loaded with the first page: keep it tiny. |
+| `src/client/types/<type>/entry.ts` | Its name in `en` and `vi`, accent, icon, art tile, badge `medal` and lazy `view` and `guide`. Loaded with the first page: keep it tiny. |
 | `src/client/types/<type>/View.tsx` | The board, for pointer, touch and keyboard. |
 | `src/client/types/<type>/Guide.tsx`, `guide-data.ts` | "How to play": a looping demo and the `keys` rows. |
-| `src/client/types/<type>/Art.tsx` | The type's tile, never a real level. |
+| `src/client/types/<type>/Art.tsx` | The tile, never a real level, and the medal: one bold shape, white in a mask, cut into four puzzle pieces (see it on `/styleguide`). |
 | `src/core/registry.ts`, `src/client/types/registry.ts` | One import and one line in each. |
 | `test/core/<type>.test.ts`, `test/client/<type>-*.test.ts` | The rules, the solver and the board's logic. |
 

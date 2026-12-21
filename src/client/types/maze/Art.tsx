@@ -1,3 +1,4 @@
+import { Cut, type MedalShape } from "../../badges/Medal";
 import type { ArtProps } from "../registry.ts";
 
 // The maze type's signature tile (Home cards, styleguide): a rounded square
@@ -140,3 +141,9 @@ export function MazeArt({ size = 48 }: ArtProps) {
     </svg>
   );
 }
+
+/** The shape of the type's badges. */
+export const mazeMedal: MedalShape = {
+  body: <rect x="13" y="5" width="70" height="66" rx="8" />,
+  mark: <Cut d="M28 20H68V56H28V38H49" width={7} />,
+};

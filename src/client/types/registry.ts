@@ -1,6 +1,7 @@
 import type { ComponentType } from "preact";
 import type { Level, LocaleText } from "../../core/level.ts";
 import type { VerifyResult } from "../../core/types/common.ts";
+import type { MedalShape } from "../badges/Medal";
 import type { KeyRow } from "../help/script";
 import type { Locale } from "../i18n";
 import type { IconName } from "../ui/Icon";
@@ -79,6 +80,8 @@ export type ClientType = {
    * eager (never a level's board, so it spoils nothing). Decorative.
    */
   art: ComponentType<ArtProps>;
+  /** The shape of the type's badges, drawn by <Medal />. */
+  medal: MedalShape;
 };
 
 export const clientTypes = {

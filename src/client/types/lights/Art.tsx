@@ -1,3 +1,4 @@
+import { Cut, type MedalShape } from "../../badges/Medal";
 import type { ArtProps } from "../registry.ts";
 
 // The lights type's signature tile (Home cards, styleguide): a rounded square
@@ -120,3 +121,15 @@ export function LightsArt({ size = 48 }: ArtProps) {
     </svg>
   );
 }
+
+/** The shape of the type's badges. */
+export const lightsMedal: MedalShape = {
+  body: (
+    <>
+      <ellipse cx="48" cy="38" rx="34" ry="25" />
+      <rect x="35" y="5" width="26" height="8" rx="2" />
+      <rect x="35" y="63" width="26" height="8" rx="2" />
+      <Cut d="M34 14C25 28 25 48 34 62M62 14C71 28 71 48 62 62" />
+    </>
+  ),
+};
