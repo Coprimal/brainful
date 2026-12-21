@@ -5,7 +5,7 @@
   pointer-events: none;
 }
 
-/* The gem: an emerald green with a lighter lit facet and fine facet lines */
+/* The gem: a sapphire blue with a lighter lit facet and fine facet lines */
 .gems__body {
   fill: var(--board-gem);
   stroke: var(--board-gem);

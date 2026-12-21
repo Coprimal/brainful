@@ -37,7 +37,7 @@
   --board-region-7: #d1e7bd;
   --board-region-8: #b0eaf4;
   --board-region-9: #ddd8ff;
-  --board-gem: #0f9466;
+  --board-gem: #2160c4;
 }
 
 [data-board-theme="mint"] {
@@ -74,7 +74,7 @@
   --board-region-7: #d1e8c2;
   --board-region-8: #b4ebf2;
   --board-region-9: #dcdbfc;
-  --board-gem: #0d8a5e;
+  --board-gem: #2160c4;
 }
 
 [data-board-theme="peach"] {
@@ -111,7 +111,7 @@
   --board-region-7: #d6e7bf;
   --board-region-8: #b9e9f0;
   --board-region-9: #e1d9f9;
-  --board-gem: #0f9466;
+  --board-gem: #2160c4;
 }
 
 [data-board-theme="lilac"] {
@@ -148,5 +148,5 @@
   --board-region-7: #d3e6c4;
   --board-region-8: #b6e8f4;
   --board-region-9: #ded8fe;
-  --board-gem: #0f9466;
+  --board-gem: #2160c4;
 }
