@@ -51,7 +51,7 @@
 
 /* The instruction: one short sentence under the stage */
 .demo-text {
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   text-align: start;
 }
 

@@ -147,9 +147,10 @@
   }
 }
 
-/* What the cross is for, under the instruction: a quieter second line */
+/* What the cross is for, under the instruction: a quieter second line, close
+   to it (the body's gap less, so 4px apart) */
 .pxg-note {
-  margin-top: var(--space-2);
+  margin-top: calc(var(--space-1) - var(--space-3));
   color: var(--muted);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
 }
