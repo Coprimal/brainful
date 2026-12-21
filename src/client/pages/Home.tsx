@@ -1,14 +1,19 @@
 import { levels, manifest } from "../../../levels/index.ts";
 import { addMessages, useLocale, useT } from "../i18n";
+import { levelCode } from "../level/code.ts";
 import { newestFirst } from "../level/order.ts";
 import { solvedIds } from "../level/solved.ts";
 import { clientType } from "../types/registry.ts";
-import { DifficultyChip, NumberChip, TimedChip } from "../ui/Chip";
+import { DifficultyChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
 
 addMessages({
-  en: { "home.play": "Play", "home.solved": "Solved" },
-  vi: { "home.play": "Chơi", "home.solved": "Đã giải" },
+  en: { "home.play": "Play", "home.solved": "Solved", "home.timed": "Timed" },
+  vi: {
+    "home.play": "Chơi",
+    "home.solved": "Đã giải",
+    "home.timed": "Có tính thời gian",
+  },
 });
 
 const ORDER = newestFirst(manifest, levels);
@@ -16,8 +21,8 @@ const ORDER = newestFirst(manifest, levels);
 /**
  * The level list, newest type first. Each card is one plain anchor (a tap
  * navigates at once): a header strip in the type's soft accent with its art tile and
- * name, then the level's chips (its number, difficulty, timed) and a Play
- * affordance. The art is the type's, never the level's board, so nothing is
+ * name and number ("Balance #2"), then its difficulty chip and a clock icon when
+ * timed (the limit itself is not shown), and a Play affordance. The art is the type's, never the level's board, so nothing is
  * spoiled. A level solved in this browser gets a green check and a dimmed card (full again on hover).
  */
 export function Home() {
@@ -49,14 +54,20 @@ export function Home() {
                 <span class="home__head">
                   <span class="home__art">{Art && <Art size={48} />}</span>
                   <span class="home__meta">
-                    {type && (
-                      <span class="home__type">{type.name[locale]}</span>
-                    )}
+                    <span class="home__type">
+                      {type && `${type.name[locale]} `}
+                      <span class="home__no">{levelCode(level)}</span>
+                    </span>
                     <span class="home__chips">
-                      <NumberChip no={level.no} />
                       <DifficultyChip difficulty={level.difficulty} />
                       {level.timeLimit !== undefined && (
-                        <TimedChip seconds={level.timeLimit} />
+                        <span class="home__timed" title={t("home.timed")}>
+                          <Icon
+                            name="clock"
+                            size={16}
+                            title={t("home.timed")}
+                          />
+                        </span>
                       )}
                     </span>
                   </span>
