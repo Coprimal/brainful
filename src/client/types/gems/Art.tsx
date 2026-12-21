@@ -102,7 +102,7 @@ export function GemsArt({ size = 48 }: ArtProps) {
           key={`${c},${r}`}
           transform={`translate(${X + c * S} ${X + r * S}) scale(${S})`}
         >
-          <path d={OUTLINE} style={{ fill: "var(--board-ink)" }} />
+          <path d={OUTLINE} style={{ fill: "var(--board-gem)" }} />
           {size >= MIN_FACET_PX && (
             <path
               d={GIRDLE}
@@ -110,7 +110,7 @@ export function GemsArt({ size = 48 }: ArtProps) {
               stroke-width="0.05"
               style={{
                 stroke:
-                  "color-mix(in oklab, var(--board-cell) 45%, var(--board-ink))",
+                  "color-mix(in oklab, var(--board-cell) 48%, var(--board-gem))",
               }}
             />
           )}

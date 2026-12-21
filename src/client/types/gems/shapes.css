@@ -5,21 +5,21 @@
   pointer-events: none;
 }
 
-/* The gem: ink with a lighter lit facet and fine facet lines */
+/* The gem: an emerald green with a lighter lit facet and fine facet lines */
 .gems__body {
-  fill: var(--board-ink);
-  stroke: var(--board-ink);
+  fill: var(--board-gem);
+  stroke: var(--board-gem);
   stroke-width: 0.02;
   stroke-linejoin: round;
 }
 
 .gems__shine {
-  fill: color-mix(in oklab, var(--board-cell) 30%, var(--board-ink));
+  fill: color-mix(in oklab, var(--board-cell) 32%, var(--board-gem));
 }
 
 .gems__facets {
   fill: none;
-  stroke: color-mix(in oklab, var(--board-cell) 45%, var(--board-ink));
+  stroke: color-mix(in oklab, var(--board-cell) 48%, var(--board-gem));
   stroke-width: 0.022;
   stroke-linejoin: round;
 }
