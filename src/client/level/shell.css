@@ -49,10 +49,14 @@
   width: 100%;
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) 0;
 }
 
+/* No side padding: the row lines up with the page column. The end icon
+   buttons pull out by their inner room, so their glyphs meet the column
+   edges like the title below (the last tool: at the end of this file). */
 .shell__back {
+  margin-inline-start: calc((20px - var(--control-h)) / 2);
   text-decoration: none;
 }
 
@@ -149,6 +153,85 @@
   gap: var(--space-2);
 }
 
+/* The bar's tools sit in the bar row; their phone copies stay hidden */
+.shell__bar-tools {
+  display: contents;
+}
+
+.shell__more {
+  display: none;
+}
+
+/* Phone: the bar keeps one row (back, name, level, clock), and every button
+   moves to a toolbar fixed at the bottom of the screen: six equal tools, an
+   icon over a short label, clear of the home indicator. */
+@media (max-width: 560px) {
+  .shell {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  .shell__bar-row {
+    flex-wrap: nowrap;
+  }
+
+  .shell__bar-tools {
+    display: none;
+  }
+
+  .shell__type {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .shell__actions {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0;
+    padding: var(--space-1) max(var(--space-1), env(safe-area-inset-right))
+      calc(var(--space-1) + env(safe-area-inset-bottom))
+      max(var(--space-1), env(safe-area-inset-left));
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .shell__more {
+    display: contents;
+  }
+
+  .shell__actions .btn {
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    height: 52px;
+    padding: 0 1px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--ink);
+    /* 11px: "Yêu thích" and "Cách chơi" fit a sixth of a 320px screen */
+    font-size: 0.6875rem;
+    font-weight: var(--weight-medium);
+    letter-spacing: -0.01em;
+  }
+
+  .shell__actions .btn .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* The toast rises above the toolbar */
+  body:has(.shell__actions) .toaster {
+    bottom: calc(64px + var(--space-2) + env(safe-area-inset-bottom));
+  }
+}
+
 /* Cards */
 .card {
   display: flex;
@@ -234,4 +317,9 @@
 
 .hints__empty {
   color: var(--muted);
+}
+
+/* The bar's last tool: its glyph on the column's end edge (see .shell__back) */
+.shell__bar-tools > .btn:last-child {
+  margin-inline-end: calc((20px - var(--control-h)) / 2);
 }

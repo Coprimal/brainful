@@ -41,24 +41,27 @@ export function ShellTopBar(props: TopBarProps) {
         <DifficultyChip difficulty={props.difficulty} />
         <span class="shell__spacer" />
         {props.timer}
-        <Button
-          variant="icon"
-          icon="heart"
-          label={t("level.favorite")}
-          onClick={props.onHeart}
-        />
-        <Button
-          variant="icon"
-          icon="share"
-          label={t("level.share")}
-          onClick={props.onShare}
-        />
-        <Button
-          variant="icon"
-          icon="help"
-          label={t("level.help")}
-          onClick={props.onHelp}
-        />
+        {/* On a phone these move to the bottom toolbar (.shell__more) */}
+        <span class="shell__bar-tools">
+          <Button
+            variant="icon"
+            icon="heart"
+            label={t("level.favorite")}
+            onClick={props.onHeart}
+          />
+          <Button
+            variant="icon"
+            icon="share"
+            label={t("level.share")}
+            onClick={props.onShare}
+          />
+          <Button
+            variant="icon"
+            icon="help"
+            label={t("level.help")}
+            onClick={props.onHelp}
+          />
+        </span>
       </div>
     </header>
   );
@@ -150,6 +153,7 @@ export function LevelShell({
   const timeUp = !done && limit !== undefined && seconds >= limit;
 
   const soon = () => toast(t("level.soon"));
+  const openHelp = help ? () => setHelpOpen(true) : soon;
   const closeHelp = () => {
     setHelpOpen(false);
     setStarted(true);
@@ -198,7 +202,7 @@ export function LevelShell({
         difficulty={level.difficulty}
         timer={<Timer seconds={seconds} limit={limit} />}
         onHeart={soon}
-        onHelp={help ? () => setHelpOpen(true) : soon}
+        onHelp={openHelp}
         onShare={soon}
       />
       <h1 class="shell__title">{level.title[locale]}</h1>
@@ -257,6 +261,18 @@ export function LevelShell({
         >
           {t("common.hint")}
         </Button>
+        {/* The top bar's tools, shown here only in the phone toolbar */}
+        <span class="shell__more">
+          <Button variant="ghost" icon="heart" onClick={soon}>
+            {t("level.favorite")}
+          </Button>
+          <Button variant="ghost" icon="share" onClick={soon}>
+            {t("level.share")}
+          </Button>
+          <Button variant="ghost" icon="help" onClick={openHelp}>
+            {t("level.helpShort")}
+          </Button>
+        </span>
       </div>
       {helpOpen && help && (
         <HelpDialog

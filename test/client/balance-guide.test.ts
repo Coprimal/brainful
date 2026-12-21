@@ -2,82 +2,73 @@ import { describe, expect, it } from "vitest";
 import { checkText } from "../../src/client/help/script.ts";
 import {
   BANDS,
-  BOARD,
-  FILLS,
-  MARKS,
-  RULE_LABEL,
+  ROWS,
+  RULE_TEXT,
+  type RuleRow,
   TAPS,
   TEXT,
 } from "../../src/client/types/balance/guide-data.ts";
-import { clashes, setCell } from "../../src/client/types/balance/logic.ts";
-import {
-  type BalanceData,
-  check,
-  EMPTY,
-  levelProblem,
-} from "../../src/core/types/balance-sim.ts";
-import { unique } from "../../src/core/types/balance-solve.ts";
 
-const DATA: BalanceData = { n: 4, givens: [...BOARD], marks: [...MARKS] };
+/** Whether a full strip keeps its row's rule. */
+function keeps(row: RuleRow, s: string): boolean {
+  switch (row.rule) {
+    case "count":
+      return [...s].filter((c) => c === "0").length === s.length / 2;
+    case "three":
+      return !/000|111/.test(s);
+    case "same":
+    case "diff": {
+      const m = row.mark;
+      if (!m) return false;
+      const same = s[m.x] === s[m.x + 1];
+      return row.rule === "same" ? same : !same;
+    }
+  }
+}
 
-const solved = () =>
-  BOARD.map((row, y) =>
-    [...row]
-      .map((ch, x) => FILLS.find((f) => f.x === x && f.y === y)?.v ?? ch)
-      .join(""),
-  );
+const fill = (row: RuleRow, v: string) => row.cells.replace(".", v);
 
 describe("balance guide data", () => {
-  it("is a valid board with one solution, and the fills solve it", () => {
-    expect(levelProblem(DATA)).toBeUndefined();
-    expect(unique(DATA)).toBe("unique");
-    expect(check(DATA, solved())).toEqual({ ok: true });
-  });
-
-  it("leaves exactly the filled cells empty", () => {
-    const empties = BOARD.flatMap((row, y) =>
-      [...row].flatMap((ch, x) => (ch === EMPTY ? [{ x, y }] : [])),
-    );
-    expect(empties).toEqual(
-      [...FILLS]
-        .map((f) => ({ x: f.x, y: f.y }))
-        .sort((a, b) => a.y - b.y || a.x - b.x),
-    );
-  });
-
-  it("forces each fill in turn by its own rule alone", () => {
-    const bare: BalanceData = { n: 4, givens: [...BOARD] };
-    let grid = DATA.givens;
-    for (const f of FILLS) {
-      const other = f.v === "0" ? "1" : "0";
-      const wrong = setCell(DATA, grid, f.y, f.x, other);
-      expect(clashes(DATA, wrong).has(`${f.y},${f.x}`)).toBe(true);
-      // A mark fill is forced by the mark: without it the other symbol fits.
-      if (f.rule === "diff" || f.rule === "same")
-        expect(clashes(bare, wrong).size).toBe(0);
-      grid = setCell(DATA, grid, f.y, f.x, f.v);
-      expect(clashes(DATA, grid).size).toBe(0);
+  it("has one empty cell per strip, and the right fill keeps the rule", () => {
+    for (const row of ROWS) {
+      expect([...row.cells].filter((c) => c === ".")).toHaveLength(1);
+      expect(keeps(row, fill(row, row.v))).toBe(true);
     }
   });
 
-  it("lights the fill's own cell in its band", () => {
-    for (const f of FILLS)
-      expect(f.cells.some(([x, y]) => x === f.x && y === f.y)).toBe(true);
+  it("forces each fill: the other symbol breaks that row's rule", () => {
+    for (const row of ROWS)
+      expect(keeps(row, fill(row, row.v === "0" ? "1" : "0"))).toBe(false);
   });
 
-  it("taps a circle once and a square twice, under that rule's band", () => {
-    expect(TAPS).toEqual(["c11", "c11b", "c20", "c20b", "c10", "c21"]);
+  it("shows each strip rule alone: the wrong fill keeps the other line rules", () => {
+    for (const row of ROWS) {
+      const wrong = fill(row, row.v === "0" ? "1" : "0");
+      if (row.rule !== "three") expect(/000|111/.test(wrong)).toBe(false);
+      // The "three" strip is a piece of a line, too short to count.
+      if (row.rule === "three") expect(wrong.length).toBeLessThan(4);
+    }
+  });
+
+  it("covers each rule once, marks only on the mark rows", () => {
+    expect(new Set(ROWS.map((r) => r.rule)).size).toBe(4);
+    for (const row of ROWS)
+      expect("mark" in row).toBe(row.rule === "same" || row.rule === "diff");
+  });
+
+  it("taps a circle once and a square twice, under that row's band", () => {
+    expect(TAPS).toEqual(["r0", "r1", "r1b", "r2", "r3", "r3b"]);
     expect(BANDS).toEqual([
-      { from: 0, to: 1 },
-      { from: 2, to: 3 },
-      { from: 4, to: 4 },
-      { from: 5, to: 5 },
+      { from: 0, to: 0 },
+      { from: 1, to: 2 },
+      { from: 3, to: 3 },
+      { from: 4, to: 5 },
     ]);
   });
 
-  it("says it in one short sentence, and tags each band", () => {
+  it("says how to play in one short sentence, and words every rule", () => {
     expect(checkText(TEXT)).toEqual([]);
     for (const l of ["en", "vi"] as const)
-      for (const f of FILLS) expect(RULE_LABEL[l][f.rule]).not.toBe("");
+      for (const row of ROWS) expect(RULE_TEXT[l][row.rule]).not.toBe("");
   });
 });

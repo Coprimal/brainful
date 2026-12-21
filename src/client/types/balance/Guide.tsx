@@ -3,11 +3,10 @@ import { TapDemo } from "../../help/TapDemo";
 import type { GuideProps } from "../registry";
 import {
   BANDS,
-  BOARD,
-  FILLS,
   FIRST_TAP,
-  MARKS,
-  RULE_LABEL,
+  ROWS,
+  RULE_TEXT,
+  type RuleRow,
   TAPS,
   TEXT,
   tapsOf,
@@ -15,13 +14,11 @@ import {
 import { MarkGlyph, Shape } from "./Shapes.tsx";
 import "./guide.css";
 
-// The "balance" guide: a small made-up board drawn with the game's own Grid
-// and symbols, solved but for three cells. One at a time, a row, an "x" mark
-// and an "=" mark light up; the hand taps the cell they force (twice for a
-// square: circle, then square), and the rule flashes complete. Then the
-// check (TapDemo).
-
-const N = BOARD.length;
+// The "balance" guide: the four rules as a short list, each next to a tiny
+// strip drawn with the game's own Grid and symbols. One row at a time lights
+// up and the hand fills the strip's empty cell (a circle that breaks the rule
+// shows red, and a second tap turns it into the square). Then the check
+// (TapDemo).
 
 /** A tap target over the cell: a soft tint while it is pressed. */
 function Target({ id }: { id: string }) {
@@ -37,96 +34,83 @@ function Target({ id }: { id: string }) {
   );
 }
 
-function renderCell(x: number, y: number) {
-  const k = FILLS.findIndex((f) => f.x === x && f.y === y);
-  const fill = FILLS[k];
-  if (!fill) {
-    const v = BOARD[y]?.[x] ?? ".";
-    return (
-      <g class="balance__sym is-given">
-        <Shape v={v} />
-      </g>
-    );
-  }
+function Strip({ row, k }: { row: RuleRow; k: number }) {
+  const w = row.cells.length;
   const first = FIRST_TAP[k] ?? 0;
-  const id = `c${x}${y}`;
-  // A circle lands with its tap. A square shows the circle from the first
-  // tap until the second lands, then the square (as the game cycles).
-  if (tapsOf(fill.v) === 1)
+  const renderCell = (x: number) => {
+    const v = row.cells[x] ?? ".";
+    if (v !== ".")
+      return (
+        <g class="balance__sym is-given">
+          <Shape v={v} />
+        </g>
+      );
+    if (tapsOf(row.v) === 1)
+      return (
+        <>
+          <Target id={`r${k}`} />
+          <g class="balance__sym is-user" data-after={String(first)}>
+            <Shape v={row.v} />
+          </g>
+        </>
+      );
+    // The first tap's circle breaks the rule: red until the second tap.
     return (
       <>
-        <Target id={id} />
-        <g class="balance__sym is-user" data-after={String(first)}>
-          <Shape v={fill.v} />
+        <Target id={`r${k}`} />
+        <Target id={`r${k}b`} />
+        <g class="balance__sym is-user" data-err="" data-during={String(first)}>
+          <Shape v="0" />
+        </g>
+        <g class="balance__sym is-user" data-after={String(first + 1)}>
+          <Shape v={row.v} />
         </g>
       </>
     );
+  };
   return (
-    <>
-      <Target id={id} />
-      <Target id={`${id}b`} />
-      <g class="balance__sym is-user" data-during={String(first)}>
-        <Shape v="0" />
-      </g>
-      <g class="balance__sym is-user" data-after={String(first + 1)}>
-        <Shape v={fill.v} />
-      </g>
-    </>
-  );
-}
-
-/** Each band: the rule's cells, tinted on the inset area like the game's
- * highlights (under the symbols, off the lines); a green layer for done. */
-function Bands() {
-  return (
-    <>
-      {FILLS.map((f, k) => {
-        const rects = (cls: string) => (
-          <g class={cls}>
-            {f.cells.map(([cx, cy]) => (
-              <rect
-                key={`${cx},${cy}`}
-                x={cx + 0.04}
-                y={cy + 0.04}
-                width={0.92}
-                height={0.92}
-              />
-            ))}
+    <div class="balg-strip" style={`--w:${w}`}>
+      <Grid w={w} h={1} renderCell={renderCell}>
+        {row.mark && (
+          // Larger than in the game: these cells are small and the mark is
+          // the point of the row.
+          <g
+            class="balance__marks"
+            transform={`translate(${row.mark.x + 1} 0.5) scale(1.6) translate(${-(row.mark.x + 1)} -0.5)`}
+          >
+            <MarkGlyph
+              m={{ x: row.mark.x, y: 0, side: "r", kind: row.mark.kind }}
+            />
           </g>
-        );
-        return (
-          <g key={f.rule} class="balg-band" data-band={String(k)}>
-            {rects("balg-band__on")}
-            {rects("balg-band__done")}
-          </g>
-        );
-      })}
-    </>
+        )}
+      </Grid>
+    </div>
   );
 }
 
 export default function BalanceGuide({ locale }: GuideProps) {
   return (
-    <TapDemo locale={locale} text={TEXT} taps={TAPS} bands={BANDS}>
-      <div class="balg">
-        <div class="balg-tags">
-          {FILLS.map((f, k) => (
-            <span key={f.rule} class="balg-tag" data-band={String(k)}>
-              {RULE_LABEL[locale][f.rule]}
-            </span>
+    <>
+      {/* The demo's scene is hidden from assistive tech: the rules in words */}
+      <ul class="balg-sr">
+        {ROWS.map((row) => (
+          <li key={row.rule}>{RULE_TEXT[locale][row.rule]}</li>
+        ))}
+      </ul>
+      <TapDemo locale={locale} text={TEXT} taps={TAPS} bands={BANDS}>
+        <ul class="balg" data-check-at>
+          {ROWS.map((row, k) => (
+            <li key={row.rule} class="balg-rule">
+              <span class="balg-rule__lit" data-band={String(k)}>
+                <span class="balg-rule__on" />
+                <span class="balg-rule__done" />
+              </span>
+              <Strip row={row} k={k} />
+              <span class="balg-rule__text">{RULE_TEXT[locale][row.rule]}</span>
+            </li>
           ))}
-        </div>
-        <div class="balg-board" data-check-at>
-          <Grid w={N} h={N} renderCell={renderCell}>
-            <Bands />
-            <g class="balance__marks">
-              {MARKS.map((m) => (
-                <MarkGlyph key={`${m.x},${m.y},${m.side}`} m={m} />
-              ))}
-            </g>
-          </Grid>
-        </div>
-      </div>
-    </TapDemo>
+        </ul>
+      </TapDemo>
+    </>
   );
 }
