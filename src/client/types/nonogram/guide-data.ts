@@ -2,16 +2,17 @@ import type { NonogramData } from "../../../core/types/nonogram-sim.ts";
 import type { DemoText } from "../../help/script.ts";
 import type { Band } from "../../help/tap.ts";
 import type { Locale } from "../../i18n";
-import { act, EMPTY, FILL, lineStates, type Mark } from "./logic.ts";
+import { act, CROSS, EMPTY, FILL, lineStates, type Mark } from "./logic.ts";
 
 // The pure part of the pixel guide: the two rules, one row each, every row a
 // tiny board of the game's cells with its numbers and a short caption. The
-// hand taps cells as the game does (fill mode). On the "runs" strip (one row,
-// "2 1") it fills three cells in a row first: one run too long, so the
-// filled cell and the row's numbers show red until the hand clears it and
-// fills the right cell. On the "both" 3 x 3 board the middle row is given;
-// the hand fills a corner that keeps its row right but breaks its column
-// (red), clears it, then fills the middle column. No DOM, no i18n runtime.
+// hand taps cells as the game does (each tap cycles empty, filled, crossed).
+// On the "runs" strip (one row, "2 1") it fills three cells in a row first:
+// one run too long, so the row's numbers show red until the hand taps that
+// cell again (crossed: empty) and fills the right cell. On the "both" 3 x 3
+// board the middle row is given; the hand fills a corner that keeps its row
+// right but breaks its column (red), taps it again (crossed), then fills the
+// middle column. No DOM, no i18n runtime.
 
 export type Rule = "runs" | "both";
 
@@ -75,11 +76,11 @@ export const dataOf = (s: Strip): NonogramData => ({
 export const givenOf = (s: Strip): Mark[] =>
   [...s.given.join("")].map((c) => (c === "#" ? FILL : EMPTY));
 
-/** The marks after each tap, as the game plays them (fill mode). */
+/** The marks after each tap, as the game plays them (the tap cycle). */
 export function boardsOf(s: Strip): Mark[][] {
   let marks = givenOf(s);
   return s.taps.map(([x, y]) => {
-    marks = act(marks, s.w, { x, y }, "fill");
+    marks = act(marks, s.w, { x, y });
     return marks;
   });
 }
@@ -107,6 +108,20 @@ export function tilesOf(s: Strip): TileSpan[] {
       if (t) t.until = j;
       open.delete(i);
     }
+  });
+  return out;
+}
+
+/** A cross a tap leaves: cell `i`, from the landing of local tap `from`. */
+export type CrossSpan = { i: number; from: number };
+
+/** Every cross the strip's taps leave (a wrong try tapped again). */
+export function crossesOf(s: Strip): CrossSpan[] {
+  const out: CrossSpan[] = [];
+  boardsOf(s).forEach((marks, j) => {
+    const [x, y] = s.taps[j] ?? [0, 0];
+    const i = y * s.w + x;
+    if (marks[i] === CROSS) out.push({ i, from: j });
   });
   return out;
 }
@@ -157,8 +172,8 @@ export const RULE_TEXT: Record<Locale, Record<Rule, string>> = {
   },
 };
 
-/** The instruction under the demo: how to fill and how to mark empty. */
+/** The instruction under the demo: the tap cycle. */
 export const TEXT: DemoText = {
-  en: "Tap to fill; long-press or pick ✕ to mark empty.",
-  vi: "Chạm để tô; nhấn giữ hoặc chọn ✕ để gạch ô trống.",
+  en: "Tap to fill, tap again to mark ✕, again to clear.",
+  vi: "Chạm để tô, chạm lại để gạch ✕, lần nữa để xoá.",
 };

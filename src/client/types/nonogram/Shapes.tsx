@@ -34,9 +34,14 @@ export function Tile(props: {
 }
 
 /** A crossed cell: the player's "this one is empty". */
-export function Cross() {
+export function Cross(props: { class?: string; "data-after"?: string }) {
+  const { class: cls, ...rest } = props;
   return (
-    <path class="pixel__cross" d="M0.33 0.33L0.67 0.67M0.67 0.33L0.33 0.67" />
+    <path
+      class={cls ? `pixel__cross ${cls}` : "pixel__cross"}
+      d="M0.33 0.33L0.67 0.67M0.67 0.33L0.33 0.67"
+      {...rest}
+    />
   );
 }
 

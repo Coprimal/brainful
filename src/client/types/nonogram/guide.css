@@ -88,11 +88,18 @@
   transform: scale(1);
 }
 
-/* A wrong try, and its line's numbers, in red while it lasts */
-.pixel__tile.pxg-err {
-  fill: var(--board-error);
+/* A cross the hand leaves: it fades in */
+.pxg-cross {
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
 }
 
+.pxg-cross.is-on {
+  opacity: 1;
+}
+
+/* A wrong try's line numbers, in red while it lasts (the tile stays ink, as
+   in the game) */
 .pxg-red {
   opacity: 0;
   transition: opacity var(--dur-fast) var(--ease-out);

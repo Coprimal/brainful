@@ -8,6 +8,7 @@ import {
   applyHint,
   blank,
   CROSS,
+  crossMark,
   EMPTY,
   FILL,
   layoutOf,
@@ -46,23 +47,33 @@ function playHints(d: NonogramData, start: Mark[]): Mark[] {
 }
 
 describe("nonogram logic: a tap", () => {
-  it("cycles empty, filled, empty in fill mode and the same with crosses", () => {
-    expect(nextMark(EMPTY, "fill")).toBe(FILL);
-    expect(nextMark(FILL, "fill")).toBe(EMPTY);
-    expect(nextMark(EMPTY, "cross")).toBe(CROSS);
-    expect(nextMark(CROSS, "cross")).toBe(EMPTY);
+  it("cycles empty, filled, crossed, empty", () => {
+    expect(nextMark(EMPTY)).toBe(FILL);
+    expect(nextMark(FILL)).toBe(CROSS);
+    expect(nextMark(CROSS)).toBe(EMPTY);
   });
 
-  it("turns a cross into a fill in fill mode, and a fill into a cross in cross mode", () => {
-    expect(nextMark(CROSS, "fill")).toBe(FILL);
-    expect(nextMark(FILL, "cross")).toBe(CROSS);
+  it("changes one cell only, one step of the cycle per tap", () => {
+    let marks = marksOf(["..", ".."]);
+    marks = act(marks, 2, { x: 1, y: 0 });
+    expect(marks).toEqual(marksOf([".#", ".."]));
+    marks = act(marks, 2, { x: 1, y: 0 });
+    expect(marks).toEqual(marksOf([".x", ".."]));
+    marks = act(marks, 2, { x: 1, y: 0 });
+    expect(marks).toEqual(marksOf(["..", ".."]));
   });
+});
 
-  it("acts on one cell only", () => {
-    const base = marksOf(["..", ".."]);
-    expect(act(base, 2, { x: 1, y: 0 }, "fill")).toEqual(marksOf([".#", ".."]));
-    expect(act(base, 2, { x: 0, y: 1 }, "cross")).toEqual(
-      marksOf(["..", "x."]),
+describe("nonogram logic: a right-click or X", () => {
+  it("crosses an empty or filled cell and clears a cross", () => {
+    expect(crossMark(EMPTY)).toBe(CROSS);
+    expect(crossMark(FILL)).toBe(CROSS);
+    expect(crossMark(CROSS)).toBe(EMPTY);
+    expect(act(marksOf(["#x."]), 3, { x: 0, y: 0 }, crossMark)).toEqual(
+      marksOf(["xx."]),
+    );
+    expect(act(marksOf(["#x."]), 3, { x: 1, y: 0 }, crossMark)).toEqual(
+      marksOf(["#.."]),
     );
   });
 });
@@ -92,16 +103,25 @@ describe("nonogram logic: a drag", () => {
     expect(linePath(a, { x: 9, y: 9 }, null, 4, 4)).toEqual([a]);
   });
 
-  it("changes only the cells in the start cell's old state", () => {
-    const base = marksOf(["x.#."]);
-    const path = linePath({ x: 1, y: 0 }, { x: 3, y: 0 }, "x", 4, 1);
-    // From an empty cell in fill mode: empties fill, the fill stays.
-    expect(paint(base, 4, path, EMPTY, FILL)).toEqual(marksOf(["x###"]));
-    // From a filled cell: only filled cells clear; the cross stays.
-    const all = linePath({ x: 2, y: 0 }, { x: 0, y: 0 }, "x", 4, 1);
-    expect(paint(marksOf(["x##."]), 4, all, FILL, EMPTY)).toEqual(
-      marksOf(["x..."]),
-    );
+  /** A drag along row 0 from `x0` to `x1`, as the view plays it. */
+  const drag = (rows: string[], x0: number, x1: number) => {
+    const base = marksOf(rows);
+    const w = rows[0]?.length ?? 0;
+    const from = base[x0] ?? EMPTY;
+    const path = linePath({ x: x0, y: 0 }, { x: x1, y: 0 }, "x", w, 1);
+    return paint(base, w, path, from, nextMark(from));
+  };
+
+  it("from an empty cell fills only the empty cells on its line", () => {
+    expect(drag(["..#x.."], 0, 5)).toEqual(marksOf(["###x##"]));
+  });
+
+  it("from a filled cell crosses only the filled cells on its line", () => {
+    expect(drag(["#.#x##"], 0, 5)).toEqual(marksOf(["x.xxxx"]));
+  });
+
+  it("from a cross clears only the crosses on its line", () => {
+    expect(drag(["x.#xx#"], 0, 5)).toEqual(marksOf(["..#..#"]));
   });
 });
 

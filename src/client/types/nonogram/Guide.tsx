@@ -4,6 +4,7 @@ import { TapDemo } from "../../help/TapDemo";
 import type { GuideProps } from "../registry";
 import {
   BANDS,
+  crossesOf,
   dataOf,
   FIRST_TAP,
   givenOf,
@@ -16,15 +17,23 @@ import {
   tilesOf,
 } from "./guide-data";
 import { FILL, FONT_MAX, guttersAt } from "./logic.ts";
-import { ColClue, ColGutter, RowClue, RowGutter, Tile } from "./Shapes.tsx";
+import {
+  ColClue,
+  ColGutter,
+  Cross,
+  RowClue,
+  RowGutter,
+  Tile,
+} from "./Shapes.tsx";
 import "./guide.css";
 
 // The "nonogram" guide: the two rules as a short list, each next to a tiny
 // board drawn with the game's own Grid, tiles and numbers. One row at a time
-// lights up and the hand taps as the game plays: a wrong try shows red (the
-// tile and its line's numbers) until the hand takes it back, then the right
-// cells fill. Then the check (TapDemo). A tile shows from its tap on
-// (`data-after`), or for one tap only when it is taken back (`data-during`).
+// lights up and the hand taps as the game plays: a wrong try turns its line's
+// numbers red (as the game does) until the hand taps it again into a cross,
+// then the right cells fill. Then the check (TapDemo). A tile shows from its
+// tap on (`data-after`), or for one tap only when it is tapped again
+// (`data-during`); a cross shows from its tap on.
 
 /** Each board's slot, in cell units: the widest board with its row numbers. */
 const SLOT = Math.max(
@@ -51,6 +60,7 @@ function Board({ strip, k }: { strip: Strip; k: number }) {
   const { left, top } = guttersAt(d, FONT_MAX);
   const given = givenOf(strip);
   const tiles = tilesOf(strip);
+  const crosses = crossesOf(strip);
   const reds = redsOf(strip);
   const redAt = (line: number) => reds.find((r) => r.k === line);
   const font = FONT_MAX;
@@ -70,12 +80,18 @@ function Board({ strip, k }: { strip: Strip; k: number }) {
         t.until === undefined ? (
           <Tile key={`f${t.from}`} class="pxg-tile" data-after={when} />
         ) : (
-          <Tile
-            key={`f${t.from}`}
-            class="pxg-tile pxg-err"
-            data-during={when}
-          />
+          <Tile key={`f${t.from}`} class="pxg-tile" data-during={when} />
         ),
+      );
+    }
+    for (const c of crosses) {
+      if (c.i !== i) continue;
+      out.push(
+        <Cross
+          key={`c${c.from}`}
+          class="pxg-cross"
+          data-after={String(first + c.from)}
+        />,
       );
     }
     return out;

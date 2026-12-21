@@ -3,6 +3,7 @@ import { checkText } from "../../src/client/help/script.ts";
 import {
   BANDS,
   boardsOf,
+  crossesOf,
   dataOf,
   givenOf,
   RULE_TEXT,
@@ -14,6 +15,7 @@ import {
   tilesOf,
 } from "../../src/client/types/nonogram/guide-data.ts";
 import {
+  CROSS,
   lineStates,
   submissionOf,
 } from "../../src/client/types/nonogram/logic.ts";
@@ -65,6 +67,17 @@ describe("nonogram guide data", () => {
       // Reduced motion shows every tap landed: the last tap stays filled.
       expect(tilesOf(s).at(-1)?.until).toBeUndefined();
       expect(redsOf(s).every((r) => r.at < s.taps.length - 1)).toBe(true);
+    }
+  });
+
+  it("takes a wrong try back as the game's cycle does: tapped again, crossed", () => {
+    for (const s of STRIPS) {
+      const back = tilesOf(s).filter((t) => t.until !== undefined);
+      expect(crossesOf(s)).toEqual(
+        back.map((t) => ({ i: t.i, from: t.until })),
+      );
+      for (const t of back)
+        expect(boardsOf(s)[t.until ?? 0]?.[t.i]).toBe(CROSS);
     }
   });
 

@@ -1,9 +1,8 @@
 /* The pixel board: column numbers above the grid, row numbers to its left
-   (two SVGs in the grid's own cell units, see Shapes.tsx), the fill / cross
-   switch under it. The columns are fractions of the cell units, so the
-   whole board, numbers included, shrinks as one on a narrow screen and
-   keeps to its max width (set inline from layoutOf). Colors only from
-   --board-* variables (the switch uses the page's controls). */
+   (two SVGs in the grid's own cell units, see Shapes.tsx). The columns are
+   fractions of the cell units, so the whole board, numbers included,
+   shrinks as one on a narrow screen and keeps to its max width (set inline
+   from layoutOf). Colors only from --board-* variables. */
 
 .pixel {
   display: flex;
@@ -95,79 +94,4 @@
     opacity: 0;
     transform: scale(1);
   }
-}
-
-/* The fill / cross switch: a compact segmented control */
-.pixel__modes {
-  display: inline-flex;
-  gap: 2px;
-  min-width: 0;
-  margin: 0;
-  padding: 2px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--subtle);
-}
-
-.pixel__mode {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 var(--space-3);
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--muted);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  line-height: 1;
-  cursor: pointer;
-  user-select: none;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform var(--dur-press) var(--ease-out);
-}
-
-.pixel__mode[aria-pressed="true"] {
-  border-color: var(--line);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-  color: var(--ink);
-}
-
-.pixel__mode:active {
-  transform: scale(0.97);
-}
-
-.pixel__mode:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 1px;
-}
-
-@media (pointer: coarse) {
-  .pixel__mode::after {
-    content: "";
-    position: absolute;
-    inset: -8px -1px;
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .pixel__mode:hover:not([aria-pressed="true"]) {
-    color: var(--ink);
-  }
-}
-
-/* Visually hidden, read by assistive tech */
-.pixel__sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }

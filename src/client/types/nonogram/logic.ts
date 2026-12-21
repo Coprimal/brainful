@@ -15,15 +15,15 @@ import { CELL_MAX, gutterSize } from "../../board/size.ts";
 // (row-major): empty, filled or crossed (a cross is the player's own note
 // "this one is empty"; it counts as empty everywhere the rules look).
 //
-// Input rules, the same for a tap, a drag, a long-press and the keyboard:
-//   - a mode is a mark (fill or cross); acting on a cell in a mode turns it
-//     to that mark, or back to empty when it already holds it (so a crossed
-//     cell tapped in fill mode is filled, and a filled one tapped in cross
-//     mode is crossed);
+// Input rules:
+//   - a tap (or Space / Enter) cycles its cell: empty, filled, crossed,
+//     empty again;
 //   - a drag repeats its start cell's change along one straight line: the
 //     axis locks on the first other cell (ties go to the row), and only the
-//     cells in the start cell's old state change, so a fill drag never wipes
-//     a cross and a clearing drag never clears what it did not start on.
+//     cells in the start cell's old state change. So a drag from an empty
+//     cell fills the empty ones, from a filled cell crosses the filled ones,
+//     from a cross clears the crosses, and never touches the rest;
+//   - a right-click (or X) crosses one cell, or clears a cross.
 // Also the clue states, the submission, the hint (one step toward the
 // level's solution) and the board's layout in cell units. No DOM, no i18n.
 
@@ -32,18 +32,18 @@ export const FILL = 1;
 export const CROSS = 2;
 export type Mark = typeof EMPTY | typeof FILL | typeof CROSS;
 export type Marks = readonly Mark[];
-export type Mode = "fill" | "cross";
 export type Cell = { x: number; y: number };
 
 /** An empty board for the level. */
 export const blank = (d: NonogramData): Mark[] =>
   new Array<Mark>(d.w * d.h).fill(EMPTY);
 
-const markOf = (mode: Mode): Mark => (mode === "fill" ? FILL : CROSS);
+/** A tap's change: empty to filled, filled to crossed, crossed to empty. */
+export const nextMark = (cur: Mark): Mark =>
+  cur === EMPTY ? FILL : cur === FILL ? CROSS : EMPTY;
 
-/** A cell's next mark when acted on in `mode`. */
-export const nextMark = (cur: Mark, mode: Mode): Mark =>
-  cur === markOf(mode) ? EMPTY : markOf(mode);
+/** A right-click's (or X's) change: a cross, or empty again from a cross. */
+export const crossMark = (cur: Mark): Mark => (cur === CROSS ? EMPTY : CROSS);
 
 /** x: along a row; y: along a column. */
 export type Axis = "x" | "y";
@@ -102,10 +102,15 @@ export function paint(
   return next;
 }
 
-/** One cell acted on in `mode` (a tap, a key, a long-press). */
-export function act(base: Marks, w: number, c: Cell, mode: Mode): Mark[] {
+/** One cell changed by `change`: the tap cycle, or `crossMark`. */
+export function act(
+  base: Marks,
+  w: number,
+  c: Cell,
+  change: (cur: Mark) => Mark = nextMark,
+): Mark[] {
   const cur = base[c.y * w + c.x] ?? EMPTY;
-  return paint(base, w, [c], cur, nextMark(cur, mode));
+  return paint(base, w, [c], cur, change(cur));
 }
 
 /** Each cell filled or not (a cross is empty). */

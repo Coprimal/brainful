@@ -14,6 +14,7 @@ import {
   blank,
   type Cell,
   CROSS,
+  crossMark,
   FILL,
   layoutOf,
   linePath,
@@ -21,7 +22,6 @@ import {
   lockAxis,
   type Mark,
   type Marks,
-  type Mode,
   nextHint,
   nextMark,
   numbersOf,
@@ -48,9 +48,6 @@ addMessages({
     "nonogram.crossed": "marked empty",
     "nonogram.empty": "empty",
     "nonogram.clues": "row numbers {row}, column numbers {col}",
-    "nonogram.mode": "Mode",
-    "nonogram.fill": "Fill",
-    "nonogram.cross": "Cross",
   },
   vi: {
     "nonogram.board": "Bàn Pixel",
@@ -59,14 +56,9 @@ addMessages({
     "nonogram.crossed": "đánh dấu trống",
     "nonogram.empty": "trống",
     "nonogram.clues": "số của hàng {row}, số của cột {col}",
-    "nonogram.mode": "Chế độ",
-    "nonogram.fill": "Tô",
-    "nonogram.cross": "Gạch",
   },
 });
 
-/** A touch held this long on its first cell crosses it, whatever the mode. */
-const LONG_PRESS_MS = 400;
 /** The solve wave's longest delay, in --stagger steps (any board size). */
 const WAVE_STEPS = 8;
 
@@ -80,7 +72,6 @@ type Gesture = {
   axis: Axis | null;
   /** The line's last cell, "x,y" (a repaint only when it moves). */
   end: string;
-  kind: string;
 };
 // A counter for keyed one-shot animations (hint ring).
 type Shot = { i: number; n: number };
@@ -97,16 +88,12 @@ export default function NonogramView(props: ViewProps) {
   );
   const marksRef = useRef<Marks>(marks);
   const history = useRef<Marks[]>([]);
-  const [tool, setTool] = useState<Mode>("fill");
   const [shake, setShake] = useState(false);
   const [solved, setSolved] = useState(false);
   const solvedRef = useRef(false);
   const [hinted, setHinted] = useState<Shot | null>(null);
   const count = useRef(0);
   const gesture = useRef<Gesture | null>(null);
-  const holdTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
-    undefined,
-  );
   const rootRef = useRef<SVGSVGElement>(null) as RefObject<SVGSVGElement>;
 
   const show = (next: Marks) => {
@@ -116,10 +103,6 @@ export default function NonogramView(props: ViewProps) {
   const markSolved = (on: boolean) => {
     solvedRef.current = on;
     setSolved(on);
-  };
-  const stopHold = () => {
-    clearTimeout(holdTimer.current);
-    holdTimer.current = undefined;
   };
   const live = () => !review && !solvedRef.current;
 
@@ -138,10 +121,10 @@ export default function NonogramView(props: ViewProps) {
     setHinted(null);
   };
 
-  /** A key or a right-click: one cell acted on in `m`. */
-  const actOn = (c: Cell, m: Mode) => {
+  /** A key or a right-click: one cell changed by `change`. */
+  const actOn = (c: Cell, change: (cur: Mark) => Mark) => {
     if (!live()) return;
-    commit(act(marksRef.current, w, c, m));
+    commit(act(marksRef.current, w, c, change));
     settle();
   };
 
@@ -164,7 +147,6 @@ export default function NonogramView(props: ViewProps) {
       first.current = false;
       return;
     }
-    stopHold();
     gesture.current = null;
     history.current = [];
     show(blank(data));
@@ -200,8 +182,6 @@ export default function NonogramView(props: ViewProps) {
     onCanUndo(!review && history.current.length > 0);
   }, [marks, review, onCanUndo]);
 
-  useEffect(() => stopHold, []);
-
   const states = useMemo(() => lineStates(data, marks), [data, marks]);
   const layout = useMemo(() => layoutOf(data), [data]);
 
@@ -224,7 +204,6 @@ export default function NonogramView(props: ViewProps) {
     if (!g.axis) {
       g.axis = lockAxis(g.start, cur);
       if (!g.axis) return;
-      stopHold();
     }
     const path = linePath(g.start, cur, g.axis, w, h);
     const last = path[path.length - 1] ?? g.start;
@@ -235,16 +214,16 @@ export default function NonogramView(props: ViewProps) {
     show(paint(g.base, w, path, g.from, g.to));
   };
 
-  // The press acts on its cell at once (one undoable step for the whole
-  // gesture); a drag repeats that change along a straight line; a touch held
-  // still turns it into a cross; the release submits a finished board.
+  // The press cycles its cell at once (one undoable step for the whole
+  // gesture); a drag repeats that change along a straight line, only on the
+  // cells in the start cell's old state (logic.ts); the release submits a
+  // finished board.
   useBoardPointer(rootRef, {
     cols: w,
     rows: h,
     enabled: !review,
-    onDown: (c, kind) => {
+    onDown: (c) => {
       focusCell(c.x, c.y);
-      stopHold();
       gesture.current = null;
       if (!live()) return;
       const base = marksRef.current;
@@ -253,33 +232,24 @@ export default function NonogramView(props: ViewProps) {
         start: c,
         base,
         from,
-        to: nextMark(from, tool),
+        to: nextMark(from),
         axis: null,
         end: `${c.x},${c.y}`,
-        kind,
       };
       gesture.current = g;
       commit(paint(base, w, [c], g.from, g.to));
-      if (kind === "mouse" || tool === "cross") return;
-      holdTimer.current = setTimeout(() => {
-        holdTimer.current = undefined;
-        if (gesture.current !== g || g.axis) return;
-        g.to = nextMark(g.from, "cross");
-        show(paint(g.base, w, [g.start], g.from, g.to));
-        tick(g.kind);
-      }, LONG_PRESS_MS);
     },
     onEnter: (_c, kind, pt) => follow(pt, kind),
     onTrack: (pt, kind) => follow(pt, kind),
     onUp: () => {
-      stopHold();
       if (!gesture.current) return;
       gesture.current = null;
       settle();
     },
   });
 
-  // Right-click crosses one cell (the board pointer takes the left button only).
+  // Right-click crosses one cell, or clears its cross (the board pointer
+  // takes the left button only).
   const onPointerDown = (e: PointerEvent) => {
     if (e.pointerType !== "mouse" || e.button !== 2) return;
     const el = rootRef.current;
@@ -293,7 +263,7 @@ export default function NonogramView(props: ViewProps) {
     if (!c) return;
     e.preventDefault();
     focusCell(c.x, c.y);
-    actOn(c, "cross");
+    actOn(c, crossMark);
   };
 
   const keys = useBoardKeys({
@@ -316,8 +286,8 @@ export default function NonogramView(props: ViewProps) {
         }),
       ].join(", ");
     },
-    // Space or Enter fills or clears; X or Shift+Space crosses (below).
-    onActivate: (c) => actOn(c, "fill"),
+    // Space or Enter cycles like a tap; X or Shift+Space crosses (below).
+    onActivate: (c) => actOn(c, nextMark),
     // Backspace takes the last step back, like the Undo button.
     onUndo: undo,
   });
@@ -327,7 +297,7 @@ export default function NonogramView(props: ViewProps) {
     if (!(e.target as Element | null)?.closest?.(".bf-grid")) return;
     if (e.key === "x" || e.key === "X" || (e.key === " " && e.shiftKey)) {
       e.preventDefault();
-      actOn(keys.focus, "cross");
+      actOn(keys.focus, crossMark);
       return;
     }
     keys.onKeyDown(e);
@@ -453,46 +423,6 @@ export default function NonogramView(props: ViewProps) {
             ))}
         </Board>
       </div>
-      {!review && (
-        <fieldset class="pixel__modes">
-          <legend class="pixel__sr">{t("nonogram.mode")}</legend>
-          <button
-            type="button"
-            class="pixel__mode"
-            aria-pressed={tool === "fill"}
-            onClick={() => setTool("fill")}
-          >
-            <svg viewBox="0 0 16 16" width={14} height={14} aria-hidden="true">
-              <rect
-                x={2}
-                y={2}
-                width={12}
-                height={12}
-                rx={2}
-                fill="currentColor"
-              />
-            </svg>
-            {t("nonogram.fill")}
-          </button>
-          <button
-            type="button"
-            class="pixel__mode"
-            aria-pressed={tool === "cross"}
-            onClick={() => setTool("cross")}
-          >
-            <svg viewBox="0 0 16 16" width={14} height={14} aria-hidden="true">
-              <path
-                d="M4 4l8 8M12 4l-8 8"
-                fill="none"
-                stroke="currentColor"
-                stroke-width={2}
-                stroke-linecap="round"
-              />
-            </svg>
-            {t("nonogram.cross")}
-          </button>
-        </fieldset>
-      )}
     </div>
   );
 }
