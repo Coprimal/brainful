@@ -67,6 +67,14 @@ export function HelpDialog({
   const last = step >= count - 1;
   return (
     <div class="help-backdrop">
+      {/* A click outside the dialog closes it, like Esc */}
+      <button
+        type="button"
+        class="backdrop__bg"
+        tabIndex={-1}
+        aria-hidden="true"
+        onClick={onClose}
+      />
       <div
         ref={ref}
         class="dialog help-dialog"

@@ -8,8 +8,6 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-4);
-  background: var(--scrim);
-  animation: fade-in var(--dur-base) var(--ease-out) both;
 }
 
 /* Sections and padding come from the shared .dialog (pages.css) */
