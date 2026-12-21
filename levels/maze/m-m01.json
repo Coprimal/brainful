@@ -1,0 +1,40 @@
+{
+  "id": "m-m01",
+  "type": "maze",
+  "difficulty": "medium",
+  "title": {
+    "en": "Two keys",
+    "vi": "Hai chiếc chìa khóa"
+  },
+  "prompt": {
+    "en": "Pick up the keys you need and walk to the exit.",
+    "vi": "Hãy nhặt những chìa khóa cần thiết rồi đi tới lối ra."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-21",
+  "hints": [
+    {
+      "en": "Keys open the door of the same colour.",
+      "vi": "Chìa khóa mở cửa cùng màu."
+    },
+    {
+      "en": "One key opens the way to the other.",
+      "vi": "Một chiếc chìa khóa mở đường tới chiếc còn lại."
+    }
+  ],
+  "data": {
+    "rows": [
+      "###########",
+      "#S..#..b#.#",
+      "##.##.###.#",
+      "#....A....#",
+      "#.###.#.#.#",
+      "#.#a#.#.#B#",
+      "#.#.#.#.#.#",
+      "#...#...#E#",
+      "###########"
+    ]
+  }
+}

@@ -41,6 +41,12 @@
   /* Lantern boards (lights): a lit lantern and its soft glow */
   --board-lit: #f6a823;
   --board-lit-glow: #fde3a6;
+  /* Maze boards (maze): the four key colours, a to d, each also drawn with
+     its own shape; soft, apart from the path and accent hues */
+  --board-key-1: #ec7d93;
+  --board-key-2: #e8a93a;
+  --board-key-3: #9a82e0;
+  --board-key-4: #8db548;
 }
 
 [data-board-theme="mint"] {
@@ -80,6 +86,10 @@
   --board-gem: #1f7bff;
   --board-lit: #f2a22a;
   --board-lit-glow: #fbe2ad;
+  --board-key-1: #e67a8f;
+  --board-key-2: #e2a83b;
+  --board-key-3: #9a84dc;
+  --board-key-4: #6f84d6;
 }
 
 [data-board-theme="peach"] {
@@ -119,6 +129,10 @@
   --board-gem: #1f7bff;
   --board-lit: #f5a41f;
   --board-lit-glow: #fcdca0;
+  --board-key-1: #4fb3a5;
+  --board-key-2: #d9ad3a;
+  --board-key-3: #9483db;
+  --board-key-4: #5f95d9;
 }
 
 [data-board-theme="lilac"] {
@@ -158,4 +172,8 @@
   --board-gem: #1f7bff;
   --board-lit: #f3a42c;
   --board-lit-glow: #fbe1b4;
+  --board-key-1: #ec8a6e;
+  --board-key-2: #e2ad3d;
+  --board-key-3: #45ae9c;
+  --board-key-4: #5c96d8;
 }

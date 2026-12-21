@@ -16,6 +16,8 @@ import "./help.css";
 // (--board-path to --board-path-2 by step). The full path rests with a green
 // check, fades out with the hand and the check, and the loop restarts.
 // Reduced motion: the full path, the hand on its end and the check, no frames.
+// `onReach` hears how many cells the hand has reached, each time it changes
+// (back down when the loop restarts; the full count in the still frame).
 
 type Cell = readonly [number, number];
 
@@ -24,6 +26,7 @@ export function TraceDemo({
   text,
   cells,
   children,
+  onReach,
 }: {
   locale: Locale;
   text: DemoText;
@@ -31,6 +34,8 @@ export function TraceDemo({
   cells: readonly Cell[];
   /** The board, with `layer` (cell units) placed inside its SVG. */
   children: (layer: ComponentChildren) => ComponentChildren;
+  /** Called with the number of cells reached, only when it changes. */
+  onReach?: (n: number) => void;
 }) {
   const [calm] = useState(prefersStill);
   const { replay } = useContext(StepsContext);
@@ -38,6 +43,9 @@ export function TraceDemo({
   const group = useRef<SVGGElement>(null);
   const hand = useRef<HTMLSpanElement>(null);
   const check = useRef<HTMLSpanElement>(null);
+  // Read in the frames, so a new callback never restarts the animation.
+  const reach = useRef(onReach);
+  reach.current = onReach;
   const points = useMemo(
     () => cells.map(([x, y]): Pt => [x + 0.5, y + 0.5]),
     [cells],
@@ -72,6 +80,7 @@ export function TraceDemo({
     };
 
     let progress = 0;
+    let lastN = -1;
     const place = () => {
       const [x, y] = pointAt(px, progress);
       h.style.transform = `translate(${x}px, ${y}px)`;
@@ -117,6 +126,10 @@ export function TraceDemo({
         tints.forEach((t, i) => {
           t.classList.toggle("is-on", i < n);
         });
+        if (n !== lastN) {
+          lastN = n;
+          reach.current?.(n);
+        }
         h.classList.toggle("is-held", f.phase === "draw");
       },
     );

@@ -1,0 +1,185 @@
+/* The maze's walls, start, exit, keys and doors (Shapes.tsx), for the view
+   and the guide. Colors only from --board-* variables; units are cell
+   units (1px is one cell inside the board's SVG). */
+
+.maze-walls {
+  fill: var(--board-wall);
+}
+
+/* One colour per key letter (a to d), with its shape for colour-blind
+   players; a darker edge of the same colour keeps it readable on any cell */
+.maze-k0 {
+  --maze-key: var(--board-key-1);
+}
+
+.maze-k1 {
+  --maze-key: var(--board-key-2);
+}
+
+.maze-k2 {
+  --maze-key: var(--board-key-3);
+}
+
+.maze-k3 {
+  --maze-key: var(--board-key-4);
+}
+
+.maze-key,
+.maze-door {
+  --maze-edge: color-mix(in oklab, var(--board-ink) 38%, var(--maze-key));
+}
+
+.maze-start {
+  fill: none;
+  stroke: var(--board-path);
+  stroke-width: 0.07;
+  opacity: 0.7;
+}
+
+.maze-exit__disc {
+  fill: color-mix(in oklab, var(--board-accent) 16%, var(--board-cell));
+}
+
+.maze-exit__pole {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+  stroke-linecap: round;
+}
+
+.maze-exit__flag {
+  fill: var(--board-accent);
+  stroke: var(--board-accent);
+  stroke-width: 0.03;
+  stroke-linejoin: round;
+}
+
+/* Solved: the flag lifts once */
+.maze-exit {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.maze-exit.is-solved {
+  animation: maze-pop var(--dur-slow) var(--ease-out);
+}
+
+@keyframes maze-pop {
+  45% {
+    transform: scale(1.12);
+  }
+}
+
+/* A key: a soft token under a bow in the key's shape and a short shaft */
+.maze-key__token {
+  fill: color-mix(in oklab, var(--maze-key) 22%, var(--board-cell));
+}
+
+.maze-key__bow {
+  fill: var(--maze-key);
+  stroke: var(--maze-edge);
+  stroke-width: 0.04;
+  stroke-linejoin: round;
+}
+
+.maze-key__shaft {
+  fill: none;
+  stroke: var(--maze-edge);
+  stroke-width: 0.07;
+  stroke-linecap: round;
+}
+
+/* Picked up: the key fades and settles a little (never to nothing), on a
+   transition so an undo just brings it back */
+.maze-pick {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.maze-pick.is-held {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+/* A door: a solid tile with its key's shape while shut; open, the tile
+   fades to a dashed outline of the same colour so the cell reads as
+   walkable */
+.maze-door__tile {
+  fill: var(--maze-key);
+  stroke: var(--maze-edge);
+  stroke-width: 0.04;
+}
+
+.maze-door__mark {
+  fill: var(--board-cell);
+  stroke: var(--maze-edge);
+  stroke-width: 0.035;
+  stroke-linejoin: round;
+}
+
+.maze-door__dash {
+  fill: color-mix(in oklab, var(--maze-key) 10%, transparent);
+  stroke: var(--maze-key);
+  stroke-width: 0.05;
+  stroke-dasharray: 0.1 0.07;
+}
+
+.maze-door__ghost {
+  fill: none;
+  stroke: var(--maze-key);
+  stroke-width: 0.04;
+  stroke-linejoin: round;
+}
+
+.maze-door__open,
+.maze-door__shut {
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.maze-door__open {
+  opacity: 0;
+}
+
+.maze-door.is-open .maze-door__open {
+  opacity: 1;
+}
+
+.maze-door.is-open .maze-door__shut {
+  opacity: 0;
+}
+
+/* A bump into a locked door: the door shakes softly, in cell units */
+.maze-shake.is-on {
+  animation: maze-door-shake var(--dur-base) var(--ease-out);
+}
+
+@keyframes maze-door-shake {
+  25% {
+    transform: translateX(-0.06px);
+  }
+
+  50% {
+    transform: translateX(0.06px);
+  }
+
+  75% {
+    transform: translateX(-0.03px);
+  }
+}
+
+/* Less motion: no shake, no settle, no pop; the fades stay */
+@media (prefers-reduced-motion: reduce) {
+  .maze-shake.is-on,
+  .maze-exit.is-solved {
+    animation: none;
+  }
+
+  .maze-pick,
+  .maze-pick.is-held {
+    transform: none;
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+}

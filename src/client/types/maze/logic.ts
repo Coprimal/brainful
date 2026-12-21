@@ -1,0 +1,195 @@
+import {
+  beside,
+  check,
+  DIRS,
+  type Dir,
+  KEYS,
+  MAX_MOVES,
+  type Maze,
+  replay,
+  type State,
+  startOf,
+  step,
+} from "../../../core/types/maze-sim.ts";
+
+// The pure part of the maze board. The move string (U, D, L, R, every step
+// in the order walked) is the one source of truth: the walker's state is its
+// replay (core `replay`, so the view and verify agree), undo pops it and the
+// submission is the string itself. The path on the board is the walk with
+// its loops erased, so a trip to fetch a key and back draws no doubled
+// line. Also the hint (one step of a shortest way to the exit) and how a key
+// press, a drag, a swipe or a tap becomes a step. No DOM, no i18n.
+
+export type { Dir, Maze, State };
+
+/** A board cell as [x, y]. */
+export type Cell = [number, number];
+
+/** The walker's state after `moves`; the start when they are no walk. */
+export function stateOf(maze: Maze, moves: string): State {
+  const r = replay(maze, moves);
+  return "state" in r ? r.state : startOf(maze);
+}
+
+/** What one step from `moves` does: the longer walk, or why it can't. */
+export type Stepped =
+  | { moves: string; state: State }
+  | { reason: "off-map" | "wall" | "door-locked" | "too-many-moves" };
+
+/**
+ * One step `dir` from the walk `moves` (whose state is `state`): the walk
+ * with it added, or the core's reason (a wall, the map's edge, a locked
+ * door) and `too-many-moves` once the walk is as long as verify allows.
+ */
+export function walk(
+  maze: Maze,
+  moves: string,
+  state: State,
+  dir: Dir,
+): Stepped {
+  if (moves.length >= MAX_MOVES) return { reason: "too-many-moves" };
+  const r = step(maze, state, dir);
+  return "state" in r ? { moves: moves + dir, state: r.state } : r;
+}
+
+const cellOf = (maze: Maze, i: number): Cell => [
+  i % maze.w,
+  Math.floor(i / maze.w),
+];
+
+/**
+ * The path drawn on the board: the walk from the start with its loops
+ * erased (stepping onto a cell already on the path cuts it back to that
+ * cell). Stops at the first move that is not a legal step.
+ */
+export function displayPath(maze: Maze, moves: string): Cell[] {
+  const path = [maze.start];
+  const at = new Map([[maze.start, 0]]);
+  let state = startOf(maze);
+  for (const c of moves) {
+    const r = step(maze, state, c as Dir);
+    if (!("state" in r)) break;
+    state = r.state;
+    const i = at.get(state.at);
+    if (i !== undefined) {
+      for (const gone of path.splice(i + 1)) at.delete(gone);
+    } else {
+      at.set(state.at, path.length);
+      path.push(state.at);
+    }
+  }
+  return path.map((i) => cellOf(maze, i));
+}
+
+/**
+ * The hint: the first step of a shortest walk from `state` to the exit, a
+ * breadth-first search over (cell, keys held) as the core's `exitReachable`.
+ * Null on the exit (or, never for a valid level, with no way out).
+ */
+export function nextStep(maze: Maze, state: State): Dir | null {
+  if (state.at === maze.exit) return null;
+  const sets = 1 << KEYS.length;
+  const seen = new Uint8Array(maze.w * maze.h * sets);
+  seen[state.at * sets + state.held] = 1;
+  // Each state remembers the first step that led to it.
+  let ring: { s: State; first: Dir }[] = [];
+  for (const dir of DIRS) {
+    const r = step(maze, state, dir);
+    if (!("state" in r)) continue;
+    const k = r.state.at * sets + r.state.held;
+    if (seen[k]) continue;
+    seen[k] = 1;
+    ring.push({ s: r.state, first: dir });
+  }
+  while (ring.length > 0) {
+    const next: typeof ring = [];
+    for (const { s, first } of ring) {
+      if (s.at === maze.exit) return first;
+      for (const dir of DIRS) {
+        const r = step(maze, s, dir);
+        if (!("state" in r)) continue;
+        const k = r.state.at * sets + r.state.held;
+        if (seen[k]) continue;
+        seen[k] = 1;
+        next.push({ s: r.state, first });
+      }
+    }
+    ring = next;
+  }
+  return null;
+}
+
+/** A review's moves, only when verify accepts them; else no moves. */
+export function reviewMoves(maze: Maze, submission: unknown): string {
+  if (typeof submission !== "object" || submission === null) return "";
+  const moves = (submission as { moves?: unknown }).moves;
+  if (typeof moves !== "string") return "";
+  return check(maze, moves).ok ? moves : "";
+}
+
+/** The step a key press asks for: the arrows and W, A, S, D. */
+export function dirOfKey(key: string): Dir | null {
+  switch (key.length === 1 ? key.toLowerCase() : key) {
+    case "ArrowUp":
+    case "w":
+      return "U";
+    case "ArrowDown":
+    case "s":
+      return "D";
+    case "ArrowLeft":
+    case "a":
+      return "L";
+    case "ArrowRight":
+    case "d":
+      return "R";
+    default:
+      return null;
+  }
+}
+
+const toward = (d: number, neg: Dir, pos: Dir): Dir => (d < 0 ? neg : pos);
+
+/**
+ * The steps a drag asks for, from the walker's cell toward the finger
+ * (board units, cell (x, y) spans x..x+1): none while the finger is on the
+ * walker's cell; else the axis with the larger reach first, then the other
+ * one when the finger is past that cell's edge too (so a drag round a
+ * corner still finds the open way). Always orthogonal.
+ */
+export function followDirs(at: Cell, p: { x: number; y: number }): Dir[] {
+  const dx = p.x - (at[0] + 0.5);
+  const dy = p.y - (at[1] + 0.5);
+  const out: Dir[] = [];
+  // Strictly past the edge: a finger right on it stays put, never bouncing
+  // between the two cells it touches.
+  const x = Math.abs(dx) > 0.5 ? toward(dx, "L", "R") : null;
+  const y = Math.abs(dy) > 0.5 ? toward(dy, "U", "D") : null;
+  if (Math.abs(dx) >= Math.abs(dy)) {
+    if (x) out.push(x);
+    if (y) out.push(y);
+  } else {
+    if (y) out.push(y);
+    if (x) out.push(x);
+  }
+  return out;
+}
+
+/**
+ * The one step of a swipe that moved (dx, dy) board units: along the axis
+ * it moved more, once it moved at least `min`; else none.
+ */
+export function swipeDir(dx: number, dy: number, min: number): Dir | null {
+  if (!(Math.max(Math.abs(dx), Math.abs(dy)) >= min)) return null;
+  return Math.abs(dx) >= Math.abs(dy)
+    ? toward(dx, "L", "R")
+    : toward(dy, "U", "D");
+}
+
+/** The step from cell `from` onto `to`, when they are side by side. */
+export function adjacentDir(maze: Maze, from: number, to: number): Dir | null {
+  return DIRS.find((d) => beside(maze.w, maze.h, from, d) === to) ?? null;
+}
+
+/** The cell one step `dir` from `at`, or -1 off the map. */
+export const target = (maze: Maze, at: number, dir: Dir): number =>
+  beside(maze.w, maze.h, at, dir);

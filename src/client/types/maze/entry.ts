@@ -1,0 +1,13 @@
+import type { ClientType } from "../registry.ts";
+import { MazeArt } from "./Art.tsx";
+
+// The maze type's eager entry (registry.ts): its name, art tile and lazy loaders.
+export const maze: ClientType = {
+  name: { en: "Maze", vi: "Mê cung" },
+  accent: "var(--accent-maze)",
+  icon: "maze",
+  art: MazeArt,
+  view: () => import("./View.tsx"),
+  guide: () => import("./Guide.tsx"),
+  boardHint: true,
+};

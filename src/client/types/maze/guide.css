@@ -1,0 +1,6 @@
+/* The maze guide's board: a little smaller than the game's cells, so the
+   5 x 3 demo sits in the guide's stage like the other demos */
+
+.mzg {
+  width: min(100%, 13.5rem);
+}

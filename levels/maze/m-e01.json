@@ -1,0 +1,32 @@
+{
+  "id": "m-e01",
+  "type": "maze",
+  "difficulty": "easy",
+  "title": {
+    "en": "Find the way out",
+    "vi": "Tìm lối ra"
+  },
+  "prompt": {
+    "en": "Walk from the start to the exit.",
+    "vi": "Hãy đi từ điểm xuất phát tới lối ra."
+  },
+  "credit": {
+    "name": "Riddle Garden"
+  },
+  "added": "2026-12-21",
+  "hints": [
+    {
+      "en": "Start from the exit and follow the path back to the start.",
+      "vi": "Hãy bắt đầu từ lối ra rồi lần theo đường đi ngược về điểm xuất phát."
+    }
+  ],
+  "data": {
+    "rows": [
+      "#######",
+      "#S..#.#",
+      "#.#...#",
+      "#.###.#",
+      "#####E#"
+    ]
+  }
+}
