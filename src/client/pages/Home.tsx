@@ -61,12 +61,15 @@ export function Home() {
                     <span class="home__chips">
                       <DifficultyChip difficulty={level.difficulty} />
                       {level.timeLimit !== undefined && (
-                        <span class="home__timed" title={t("home.timed")}>
+                        <span class="home__timed">
                           <Icon
                             name="clock"
                             size={16}
                             title={t("home.timed")}
                           />
+                          <span class="home__tip" aria-hidden="true">
+                            {t("home.timed")}
+                          </span>
                         </span>
                       )}
                     </span>

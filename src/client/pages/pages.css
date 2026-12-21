@@ -377,10 +377,41 @@
   gap: var(--space-2);
 }
 
-/* Timed levels: a clock only; the hover title says "Timed", not the limit */
+/* Timed levels: a clock only; hovering it shows "Timed" (not the limit) */
 .home__timed {
+  position: relative;
   display: inline-flex;
+  padding: 2px;
   color: var(--muted);
+}
+
+/* Our own tooltip (the native title is slow and plain): below the clock and ending at it, so the pointer (which points down-right) does not cover it; above would cover the title */
+.home__tip {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--surface);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-2px);
+  transform-origin: top right;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home__timed:hover .home__tip {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* The Play affordance: looks like an outline button, part of the one link */
