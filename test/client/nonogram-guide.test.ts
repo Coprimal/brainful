@@ -53,11 +53,12 @@ describe("nonogram guide data", () => {
     const s = strip("both");
     const { at, marks } = wrongTry(s);
     const states = lineStates(dataOf(s), marks);
-    // The tried cell's own row holds, and no row is broken.
+    // No row is broken; only the tried cell's column shows red.
+    const [x] = s.taps[at] ?? [0, 0];
     expect(states[0]).toBe("done");
     expect(states.slice(0, s.h).includes("wrong")).toBe(false);
     expect(states.slice(s.h).filter((st) => st === "wrong")).toHaveLength(1);
-    expect(redsOf(s)).toEqual([{ k: s.h, at }]);
+    expect(redsOf(s)).toEqual([{ k: s.h + x, at }]);
   });
 
   it("takes each wrong try back with the very next tap (red for one tap)", () => {

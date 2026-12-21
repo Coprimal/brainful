@@ -9,10 +9,12 @@ import { act, CROSS, EMPTY, FILL, lineStates, type Mark } from "./logic.ts";
 // hand taps cells as the game does (each tap cycles empty, filled, crossed).
 // On the "runs" strip (one row, "2 1") it fills three cells in a row first:
 // one run too long, so the row's numbers show red until the hand taps that
-// cell again (crossed: empty) and fills the right cell. On the "both" 3 x 3
-// board the middle row is given; the hand fills a corner that keeps its row
-// right but breaks its column (red), taps it again (crossed), then fills the
-// middle column. No DOM, no i18n runtime.
+// cell again (crossed: empty) and fills the right cell. The "both" 3 x 3
+// board is an X whose column numbers stack ("1" over "1": two runs, read top
+// to bottom); its top two rows are given. The hand fills the bottom middle
+// cell, which leaves its row possible but makes the middle column one run of
+// 2 (red), taps it again (crossed), then fills the two bottom corners.
+// No DOM, no i18n runtime.
 
 export type Rule = "runs" | "both";
 
@@ -51,15 +53,15 @@ export const STRIPS = [
     rule: "both",
     w: 3,
     h: 3,
-    rows: [[1], [3], [1]],
-    cols: [[1], [3], [1]],
+    rows: [[1, 1], [1], [1, 1]],
+    cols: [[1, 1], [1], [1, 1]],
     showCols: true,
-    given: ["...", "###", "..."],
+    given: ["#.#", ".#.", "..."],
     taps: [
-      [0, 0],
-      [0, 0],
-      [1, 0],
       [1, 2],
+      [1, 2],
+      [0, 2],
+      [2, 2],
     ],
   },
 ] as const satisfies readonly Strip[];
@@ -164,11 +166,11 @@ export const BANDS: readonly Band[] = STRIPS.map((s, k) => ({
 export const RULE_TEXT: Record<Locale, Record<Rule, string>> = {
   en: {
     runs: "Each number is a run of filled cells, in order, with gaps between",
-    both: "Row and column numbers must both hold",
+    both: "Column numbers read top to bottom; rows and columns must both hold",
   },
   vi: {
     runs: "Mỗi số là một dãy ô tô liền, theo thứ tự, cách nhau ít nhất một ô",
-    both: "Số của hàng và số của cột đều phải đúng",
+    both: "Số của cột đọc từ trên xuống; hàng và cột đều phải đúng",
   },
 };
 
