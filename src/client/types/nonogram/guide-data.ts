@@ -187,12 +187,12 @@ export const BANDS: readonly Band[] = STRIPS.map((s, k) => ({
 /** Each rule in a few words, next to its board. */
 export const RULE_TEXT: Record<Locale, Record<Rule, string>> = {
   en: {
-    runs: '"2 1" means 2 filled cells side by side, a gap, then 1 more',
+    runs: "Each number is how many cells in a row to fill; there is always at least one empty cell between two runs",
     cols: "Numbers above a column work the same, read top to bottom",
     both: "Every row and every column must match its numbers",
   },
   vi: {
-    runs: '"2 1": 2 ô đen liền nhau, cách ít nhất 1 ô trống, rồi 1 ô đen',
+    runs: "Mỗi số là số ô liền nhau phải tô; giữa hai dãy ô đã tô luôn có ít nhất 1 ô trống",
     cols: "Số phía trên một cột cũng vậy, đọc từ trên xuống",
     both: "Mỗi hàng và mỗi cột đều phải khớp với số của nó",
   },
