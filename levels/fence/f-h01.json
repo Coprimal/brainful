@@ -1,0 +1,36 @@
+{
+  "id": "f-h01",
+  "type": "fence",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Draw one closed loop. A number is how many sides of its cell are on it.",
+    "vi": "Vẽ một vòng khép kín. Mỗi số là số cạnh của ô đó nằm trên vòng."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Around a 0 there is nothing, so the dots at its corners lose two ways each. Start there.",
+      "vi": "Quanh số 0 không có nét nào, nên mỗi chấm ở góc của nó mất đi hai hướng. Hãy bắt đầu từ đó."
+    },
+    {
+      "en": "Never close a small loop while other numbers still need lines.",
+      "vi": "Đừng khép một vòng nhỏ khi vẫn còn số khác chưa đủ nét."
+    }
+  ],
+  "data": {
+    "rows": [
+      "...12.2.",
+      ".02....1",
+      "02.2..22",
+      ".....1..",
+      "1..22..1",
+      "...1.111",
+      "..1.13.2",
+      ".31....."
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "f-m01",
+  "type": "fence",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Draw one closed loop. A number is how many sides of its cell are on it.",
+    "vi": "Vẽ một vòng khép kín. Mỗi số là số cạnh của ô đó nằm trên vòng."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Two 3s side by side: the side between them and the two sides facing away always have a line.",
+      "vi": "Hai số 3 nằm cạnh nhau: cạnh chung và hai cạnh ngoài cùng song song với nó luôn có nét."
+    },
+    {
+      "en": "A line that comes to a dot must leave it by exactly one other side.",
+      "vi": "Nét đi tới một chấm thì phải đi ra bằng đúng một cạnh khác."
+    }
+  ],
+  "data": {
+    "rows": [
+      "1.323..",
+      "3..22.1",
+      ".2.3...",
+      "33.21.2",
+      "...322.",
+      ".022.2.",
+      ".2.01.3"
+    ]
+  }
+}

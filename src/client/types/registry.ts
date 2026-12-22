@@ -7,6 +7,7 @@ import type { Locale } from "../i18n";
 import type { IconName } from "../ui/Icon";
 import { balance } from "./balance/entry.ts";
 import { blocks } from "./blocks/entry.ts";
+import { fence } from "./fence/entry.ts";
 import { gems } from "./gems/entry.ts";
 import { latin } from "./latin/entry.ts";
 import { lights } from "./lights/entry.ts";
@@ -99,6 +100,7 @@ export const clientTypes = {
   push,
   latin,
   pipes,
+  fence,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

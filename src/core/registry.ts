@@ -3,6 +3,7 @@ import type { Level } from "./level.ts";
 import * as balance from "./types/balance.ts";
 import * as blocks from "./types/blocks.ts";
 import type { VerifyResult } from "./types/common.ts";
+import * as fence from "./types/fence.ts";
 import * as gems from "./types/gems.ts";
 import * as latin from "./types/latin.ts";
 import * as lights from "./types/lights.ts";
@@ -35,6 +36,7 @@ export const registry = {
   push,
   latin,
   pipes,
+  fence,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

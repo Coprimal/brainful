@@ -75,7 +75,14 @@ export type BoardPointerOptions = {
   rows: number;
   /** When false every event is ignored (inert board). */
   enabled?: boolean;
-  onDown?: (cell: Cell, pointerType: string) => void;
+  /**
+   * Room around the grid in cell units: the `pad` given to Grid. A press in
+   * it counts for the nearest cell (the default is too thin to matter: such a
+   * press is ignored).
+   */
+  pad?: number;
+  /** `point` is the press in board units (see boardPoint). */
+  onDown?: (cell: Cell, pointerType: string, point: Point) => void;
   /**
    * Each new cell entered during a drag, in order, never the same twice in a
    * row; `point` is the pointer now, in board units (see boardPoint).
@@ -142,11 +149,18 @@ export function attachBoardPointer(
 
   const locate = (e: PointerEvent, o: BoardPointerOptions) => {
     rect ??= el.getBoundingClientRect();
-    point = boardPoint(rect, { x: e.clientX, y: e.clientY }, o.cols, o.rows);
+    const { cols, rows, pad } = o;
+    point = boardPoint(rect, { x: e.clientX, y: e.clientY }, cols, rows, pad);
     kind = e.pointerType;
     if (!point) return null;
-    const x = Math.floor(point.x);
-    const y = Math.floor(point.y);
+    let x = Math.floor(point.x);
+    let y = Math.floor(point.y);
+    if (pad !== undefined) {
+      if (Math.max(-point.x, point.x - cols) <= pad)
+        x = Math.min(Math.max(x, 0), cols - 1);
+      if (Math.max(-point.y, point.y - rows) <= pad)
+        y = Math.min(Math.max(y, 0), rows - 1);
+    }
     return x < 0 || y < 0 || x >= o.cols || y >= o.rows ? null : { x, y };
   };
 
@@ -161,7 +175,7 @@ export function attachBoardPointer(
     last = null;
     rect = null;
     const cell = locate(e, o);
-    if (!cell) return;
+    if (!cell || !point) return;
     active = e.pointerId;
     last = cell;
     start = { x: e.clientX, y: e.clientY };
@@ -172,7 +186,7 @@ export function attachBoardPointer(
     } catch {
       // script-dispatched pointers have no active id; events still arrive.
     }
-    o.onDown?.(cell, e.pointerType);
+    o.onDown?.(cell, e.pointerType, point);
     schedule();
   };
 

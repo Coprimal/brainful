@@ -1,0 +1,74 @@
+/* The fence board. The pieces' colors are in shapes.css. */
+
+.fence {
+  width: min(100%, var(--fence-board-w));
+  margin: 0 auto;
+}
+
+.fence .bf-grid {
+  -webkit-touch-callout: none;
+  cursor: pointer;
+}
+
+.fence[data-state="review"] .bf-grid {
+  cursor: default;
+}
+
+/* Sides are what a pointer aims at, not cells */
+.fence .bf-grid:not([data-kbd]) .bf-cell .bf-hit {
+  fill: transparent;
+}
+
+/* The side under the mouse, before the click */
+.fence__hover {
+  stroke: var(--board-accent);
+  stroke-width: 0.16;
+  stroke-linecap: round;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.fence[data-state="play"] .fence-line,
+.fence[data-state="play"] .fence-cross {
+  animation: fade-in var(--dur-press) var(--ease-out);
+}
+
+/* The live end of a drag (the view writes its geometry every frame) */
+.fence .fence__tail {
+  animation: none;
+  opacity: 0.55;
+}
+
+.fence__tail:not([data-on]) {
+  visibility: hidden;
+}
+
+/* The sides a hint set: a soft band that stays until the next mark */
+.fence__hint {
+  stroke: var(--board-accent);
+  stroke-width: 0.4;
+  stroke-linecap: round;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.fence__hints {
+  animation: fade-in var(--dur-base) var(--ease-out) both;
+}
+
+/* Solved: the inside of the loop fills in */
+.fence__inside {
+  fill: var(--board-path);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.fence__inside.is-new {
+  animation: fence-fill var(--dur-slow) var(--ease-out);
+}
+
+@keyframes fence-fill {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  attachBoardPointer,
   boardPoint,
   cellAt,
   cellsBetween,
@@ -83,5 +84,56 @@ describe("boardPoint", () => {
         5,
       ),
     ).toBeNull();
+  });
+});
+
+describe("attachBoardPointer", () => {
+  // 5x5 grid with a pad of 0.4: 100px per cell.
+  const press = (x: number, y: number, pad?: number) => {
+    const el = Object.assign(new EventTarget(), {
+      getBoundingClientRect: () => ({
+        left: 0,
+        top: 0,
+        width: 580,
+        height: 580,
+      }),
+      setPointerCapture: () => {},
+      releasePointerCapture: () => {},
+    });
+    const seen: unknown[] = [];
+    const detach = attachBoardPointer(el as unknown as Element, () => ({
+      cols: 5,
+      rows: 5,
+      pad,
+      onDown: (cell, _kind, point) => seen.push(cell, point),
+      onUp: (tap) => seen.push(tap),
+    }));
+    for (const type of ["pointerdown", "pointerup"])
+      el.dispatchEvent(
+        Object.assign(new Event(type), {
+          pointerId: 1,
+          isPrimary: true,
+          pointerType: "touch",
+          clientX: x,
+          clientY: y,
+        }),
+      );
+    detach();
+    return seen;
+  };
+
+  it("gives a tap its point, without any frame", () => {
+    const [cell, point, tap] = press(290, 90, 0.4);
+    expect(cell).toEqual({ x: 2, y: 0 });
+    expect((point as { x: number }).x).toBeCloseTo(2.5);
+    expect((point as { y: number }).y).toBeCloseTo(0.5);
+    expect(tap).toBe(true);
+  });
+
+  it("counts a press in a wide margin for the nearest cell", () => {
+    expect(press(10, 290, 0.4)[0]).toEqual({ x: 0, y: 2 });
+    expect(press(575, 290, 0.4)[0]).toEqual({ x: 4, y: 2 });
+    // The default margin starts nothing.
+    expect(press(2, 290)).toEqual([]);
   });
 });

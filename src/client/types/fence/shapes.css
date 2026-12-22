@@ -1,0 +1,56 @@
+/* The pieces of the fence board (Shapes.tsx), for the view and the guide.
+   Colors only from --board-* variables; units are cell units. */
+
+/* The drawn loop is the only strong line: the board keeps a thin border */
+.fence-grid .bf-outline {
+  stroke: var(--board-line);
+  stroke-width: 0.02;
+}
+
+.fence-dots,
+.fence-line,
+.fence-cross,
+.fence-clue {
+  pointer-events: none;
+}
+
+.fence-dots {
+  fill: var(--board-clue-ink);
+}
+
+.fence-dots .is-wrong {
+  fill: var(--board-error);
+}
+
+.fence-line {
+  stroke: var(--board-path);
+  stroke-width: 0.16;
+  stroke-linecap: round;
+}
+
+.fence-cross {
+  fill: none;
+  stroke: var(--board-line-strong);
+  stroke-width: 0.05;
+  stroke-linecap: round;
+}
+
+.fence-clue {
+  fill: var(--board-ink);
+  font-size: 0.46px;
+  font-weight: var(--weight-semibold);
+  text-anchor: middle;
+  dominant-baseline: central;
+  transition:
+    fill var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+/* A number that has its lines steps back */
+.fence-clue.is-done {
+  opacity: 0.35;
+}
+
+.fence-clue.is-wrong {
+  fill: var(--board-error);
+}

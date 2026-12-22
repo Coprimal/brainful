@@ -1,0 +1,29 @@
+{
+  "id": "f-e01",
+  "type": "fence",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Draw one closed loop. A number is how many sides of its cell are on it.",
+    "vi": "Vẽ một vòng khép kín. Mỗi số là số cạnh của ô đó nằm trên vòng."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "When a number has all its lines, mark its other sides with a cross.",
+      "vi": "Khi một số đã đủ nét, hãy đánh dấu ✕ vào các cạnh còn lại của ô đó."
+    }
+  ],
+  "data": {
+    "rows": [
+      "..223",
+      "2.212",
+      "11322",
+      ".2.31",
+      "32.1."
+    ]
+  }
+}

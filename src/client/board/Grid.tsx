@@ -24,6 +24,10 @@ type GridProps = {
   rootRef?: Ref<SVGSVGElement>;
   /** Layers under the cell content (Regions, PathLayer). */
   children?: ComponentChildren;
+  /** Drawn last, over the border and past it (not clipped to the board). */
+  over?: ComponentChildren;
+  /** Room around the grid in cell units; give useBoardPointer the same. */
+  pad?: number;
   class?: string;
 };
 
@@ -41,6 +45,8 @@ export function Grid(props: GridProps): JSX.Element {
     label,
     rootRef,
     children,
+    over,
+    pad = PAD,
   } = props;
   const clip = useId();
   const { cell } = boardSize(w, h, Number.POSITIVE_INFINITY);
@@ -67,10 +73,10 @@ export function Grid(props: GridProps): JSX.Element {
     <svg
       ref={rootRef}
       class={props.class ? `bf-grid ${props.class}` : "bf-grid"}
-      viewBox={`${-PAD} ${-PAD} ${w + 2 * PAD} ${h + 2 * PAD}`}
+      viewBox={`${-pad} ${-pad} ${w + 2 * pad} ${h + 2 * pad}`}
       style={{
-        aspectRatio: `${w + 2 * PAD} / ${h + 2 * PAD}`,
-        maxWidth: `${Math.round((w + 2 * PAD) * cell)}px`,
+        aspectRatio: `${w + 2 * pad} / ${h + 2 * pad}`,
+        maxWidth: `${Math.round((w + 2 * pad) * cell)}px`,
       }}
       role="application"
       aria-label={label}
@@ -159,6 +165,7 @@ export function Grid(props: GridProps): JSX.Element {
           )}
         </g>
       )}
+      {over}
     </svg>
   );
 }

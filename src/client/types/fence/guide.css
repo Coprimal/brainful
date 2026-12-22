@@ -1,0 +1,26 @@
+/* The fence guide: the demo board, then the rules (their list is
+   .guide-rules in help.css). */
+
+.fenceg {
+  width: min(100%, 8.5rem);
+}
+
+.fenceg-strip {
+  flex: none;
+  width: 66px;
+}
+
+/* A tapped side fades in where it is, without a move */
+.demo .fenceg-line[data-after] {
+  transform: none;
+}
+
+/* A number that has its lines steps back, as in the game */
+.demo .fenceg-clue[data-after] {
+  opacity: 1;
+  transform: none;
+}
+
+.demo .fenceg-clue[data-after].is-on {
+  opacity: 0.35;
+}
