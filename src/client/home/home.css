@@ -59,12 +59,13 @@
   }
 }
 
-/* An empty board leaves no gap */
+/* An empty one leaves no gap */
 .home__aside:empty {
   display: none;
 }
 
-/* Room beside the page's column: the week's top moves there and stays in view.
+/* Room beside the page's column: the progress moves to its left, the week's top
+   to its right, and both stay in view.
    The column itself keeps its place, under the top bar's. */
 @media (min-width: 1200px) {
   .home {
@@ -79,7 +80,12 @@
     width: min(280px, 50vw - 344px - 56px);
   }
 
-  .home__top {
+  .home__aside--left {
+    right: calc(100% + var(--space-5));
+    left: auto;
+  }
+
+  .home__aside > .home__part {
     position: sticky;
     top: calc(48px + env(safe-area-inset-top) + var(--space-5));
   }
@@ -261,6 +267,17 @@
   font-size: var(--text-base);
   font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
+}
+
+/* Beside the column: one under the other */
+@media (min-width: 1200px) {
+  .home__aside .rings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home__aside .ring {
+    justify-content: flex-start;
+  }
 }
 
 .home__site {

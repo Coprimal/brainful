@@ -69,7 +69,9 @@ export function Home() {
       )}
       <TypeCards levels={levels} />
       <Favorites levels={levels} />
-      <Progress levels={levels} />
+      <aside class="home__aside home__aside--left">
+        <Progress levels={levels} />
+      </aside>
       {levels && <Badges few={4} />}
       <aside class="home__aside">
         <TopFive />
