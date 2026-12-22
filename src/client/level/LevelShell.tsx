@@ -23,6 +23,7 @@ import { toast } from "../ui/Toast";
 import { Celebrate } from "./Celebrate";
 import { levelCode } from "./code.ts";
 import { HintSheet, Stars } from "./Hints";
+import { usePageKeys } from "./page-keys.ts";
 import { type ShareData, ShareSheet, systemShare } from "./Share";
 import { SolvedView } from "./SolvedView";
 import { formatClock, Timer, useClock } from "./Timer";
@@ -228,6 +229,8 @@ export function LevelShell({
 
   // The play starts when its clock does; the solve and extra time name it.
   const playing = started && !done && !showing;
+  const boardRef = useRef<HTMLDivElement>(null);
+  usePageKeys(boardRef, playing && !timeUp);
   const play = useRef<Promise<string>>(undefined);
   useEffect(() => {
     if (playing) play.current = game.start(level, { dailyDay });
@@ -410,6 +413,7 @@ export function LevelShell({
       {level.prompt && <p class="shell__prompt">{level.prompt[locale]}</p>}
       <div class="shell__stage">
         <div
+          ref={boardRef}
           class="shell__board"
           data-board-theme={theme ?? undefined}
           data-hidden={timeUp ? "" : undefined}

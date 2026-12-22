@@ -54,7 +54,6 @@ addMessages({
     "help.error": "The guide could not load.",
     "help.clockRuns": "The clock keeps running while you read.",
     "help.keys": "Prefer the keyboard?",
-    "help.keysFirst": "Click the board first, then:",
   },
   vi: {
     "level.notFound": "Không tìm thấy màn chơi",
@@ -109,6 +108,5 @@ addMessages({
     "help.error": "Không tải được hướng dẫn.",
     "help.clockRuns": "Đồng hồ vẫn chạy trong lúc bạn đọc.",
     "help.keys": "Muốn chơi bằng bàn phím?",
-    "help.keysFirst": "Bấm vào bàn chơi trước, rồi:",
   },
 });

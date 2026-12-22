@@ -12,13 +12,10 @@ import type { KeyRow } from "./script";
 export function KeysPopover({
   rows,
   label,
-  note,
   locale,
 }: {
   rows: readonly KeyRow[];
   label: string;
-  /** The first line inside the popover: focus the board before the keys. */
-  note: string;
   locale: Locale;
 }) {
   const [open, setOpen] = useState(false);
@@ -78,7 +75,6 @@ export function KeysPopover({
           id={id}
           class={`help-keys__pop${below ? " is-below" : ""}`}
         >
-          <p class="help-keys__note">{note}</p>
           <ul class="help-keys__list">
             {rows.map((row) => (
               <li key={row.keys.join(" ")} class="help-keys__row">

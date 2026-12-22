@@ -91,12 +91,6 @@
   transform-origin: top left;
 }
 
-.help-keys__note {
-  margin: 0 0 var(--space-2);
-  color: var(--muted);
-  font-size: calc((var(--text-xs) + var(--text-sm)) / 2); /* 13px */
-}
-
 @keyframes keys-pop-in {
   from {
     opacity: 0;
