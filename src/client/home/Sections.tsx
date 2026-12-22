@@ -54,9 +54,15 @@ addMessages({
 
 export type Levels = readonly LevelEntry[] | undefined;
 
-/** Published in the last 7 days, today included. */
+/**
+ * The day of the first public release: its own levels are never "new". Not
+ * released yet, so nothing is; set the real date when the site goes public.
+ */
+const LAUNCH = "9999-12-31";
+
+/** Added after the launch and in the last 7 days, today included. */
 const isNew = (level: LevelEntry) =>
-  level.added > addDays(utcDay(Date.now()), -7);
+  level.added > LAUNCH && level.added > addDays(utcDay(Date.now()), -7);
 
 /**
  * A player's greeting, and what they have so far once there is something. A
