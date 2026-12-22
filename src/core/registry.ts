@@ -12,6 +12,7 @@ import * as nonogram from "./types/nonogram.ts";
 import * as patch from "./types/patch.ts";
 import * as pipes from "./types/pipes.ts";
 import * as push from "./types/push.ts";
+import * as river from "./types/river.ts";
 import * as scales from "./types/scales.ts";
 import * as slide from "./types/slide.ts";
 import * as stroke from "./types/stroke.ts";
@@ -47,6 +48,7 @@ export const registry = {
   slide,
   patch,
   scales,
+  river,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

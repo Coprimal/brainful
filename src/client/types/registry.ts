@@ -16,6 +16,7 @@ import { nonogram } from "./nonogram/entry.ts";
 import { patch } from "./patch/entry.ts";
 import { pipes } from "./pipes/entry.ts";
 import { push } from "./push/entry.ts";
+import { river } from "./river/entry.ts";
 import { scales } from "./scales/entry.ts";
 import { slide } from "./slide/entry.ts";
 import { stroke } from "./stroke/entry.ts";
@@ -109,6 +110,7 @@ export const clientTypes = {
   slide,
   patch,
   scales,
+  river,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

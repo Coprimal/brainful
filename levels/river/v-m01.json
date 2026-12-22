@@ -1,0 +1,48 @@
+{
+  "id": "v-m01",
+  "type": "river",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Take everyone across the river.",
+    "vi": "Đưa tất cả sang bờ bên kia."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "The boat has room for two besides the man.",
+      "vi": "Ngoài người chèo, thuyền còn chở được hai."
+    },
+    {
+      "en": "Split both pairs on the very first trip.",
+      "vi": "Hãy tách cả hai cặp ngay từ chuyến đầu."
+    }
+  ],
+  "data": {
+    "who": [
+      "man",
+      "child",
+      "dog",
+      "cat",
+      "goat",
+      "cabbage"
+    ],
+    "rowers": [
+      "man"
+    ],
+    "boat": 3,
+    "unsafe": [
+      [
+        "dog",
+        "cat"
+      ],
+      [
+        "goat",
+        "cabbage"
+      ]
+    ]
+  }
+}

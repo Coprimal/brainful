@@ -1,0 +1,40 @@
+/* The river guide: the demo crossing, then the two rules (their list is
+   .guide-rules in help.css). */
+
+.riverg {
+  display: block;
+  width: min(100%, 13rem);
+  overflow: visible;
+}
+
+.riverg-strip {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  gap: 4px;
+  width: 78px;
+}
+
+.riverg-strip svg {
+  width: 32px;
+  height: 32px;
+}
+
+/* As the pairs look under the board when one is broken */
+.riverg-strip.is-pair {
+  padding: 2px 0;
+  border: 1px solid var(--board-error);
+  border-radius: var(--radius-sm);
+  background: var(--board-error-bg);
+}
+
+/* A tap moves someone, the boat or the arrow: they glide, never fade */
+.demo .riverg-move[data-after] {
+  opacity: 1;
+  transform: none;
+  transition: transform 380ms var(--ease-in-out);
+}
+
+.demo .riverg-move[data-after].is-on {
+  transform: var(--to);
+}

@@ -1,0 +1,38 @@
+{
+  "id": "v-e01",
+  "type": "river",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Take everyone across the river.",
+    "vi": "Đưa tất cả sang bờ bên kia."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Which two can't be left alone? One of them goes first, the other one last.",
+      "vi": "Hai ai không được ở riêng với nhau? Một bên đi đầu tiên, bên kia đi cuối cùng."
+    }
+  ],
+  "data": {
+    "who": [
+      "man",
+      "dog",
+      "cat",
+      "cabbage"
+    ],
+    "rowers": [
+      "man"
+    ],
+    "boat": 2,
+    "unsafe": [
+      [
+        "dog",
+        "cat"
+      ]
+    ]
+  }
+}

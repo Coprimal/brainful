@@ -1,0 +1,61 @@
+{
+  "id": "v-h01",
+  "type": "river",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Take everyone across the river.",
+    "vi": "Đưa tất cả sang bờ bên kia."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Which two are in every pair between them? Take both on the first trip.",
+      "vi": "Hai ai có mặt trong mọi cặp? Chở cả hai ngay chuyến đầu."
+    },
+    {
+      "en": "Sometimes someone has to come back with the boat.",
+      "vi": "Đôi khi phải chở ai đó quay về."
+    }
+  ],
+  "data": {
+    "who": [
+      "man",
+      "child",
+      "wolf",
+      "dog",
+      "cat",
+      "goat",
+      "cabbage"
+    ],
+    "rowers": [
+      "man"
+    ],
+    "boat": 3,
+    "unsafe": [
+      [
+        "wolf",
+        "goat"
+      ],
+      [
+        "wolf",
+        "child"
+      ],
+      [
+        "wolf",
+        "cat"
+      ],
+      [
+        "dog",
+        "goat"
+      ],
+      [
+        "goat",
+        "cabbage"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,198 @@
+/* The river board. The river's, the boat's and the characters' colors are in
+   shapes.css. */
+
+.river {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+/* The focusable board (role application): its own width (set inline), never
+   wider than the screen; the shared focus ring */
+.river__board {
+  width: var(--river-w);
+  max-width: 100%;
+  min-width: 0;
+  border-radius: var(--radius-md);
+  touch-action: none;
+}
+
+.river__svg {
+  -webkit-touch-callout: none;
+}
+
+.river__svg[data-state="play"] {
+  cursor: pointer;
+}
+
+/* The boat and the ones in it go together: one speed for all */
+.river__glide {
+  transition:
+    transform 380ms var(--ease-in-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.river__go {
+  opacity: 0.35;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.river__go.is-ready {
+  opacity: 1;
+}
+
+.river__ring {
+  fill: var(--board-error-bg);
+  stroke: var(--board-error);
+  stroke-width: 0.07;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.river__who.is-broken .river__ring {
+  opacity: 1;
+}
+
+.river__who.is-aside {
+  opacity: 0.35;
+}
+
+/* The digit that gets them in or out: only where there is a keyboard */
+.river__key {
+  display: none;
+  fill: var(--board-ink);
+  font-size: 0.22px;
+  font-weight: 600;
+  text-anchor: middle;
+  opacity: 0.55;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .river__key {
+    display: block;
+  }
+}
+
+/* Refused: the boat sets out and comes back, the ones in question shake */
+.river__nudge.is-again-0 {
+  animation: river-nudge-0 var(--dur-slow) var(--ease-out);
+}
+
+.river__nudge.is-again-1 {
+  animation: river-nudge-1 var(--dur-slow) var(--ease-out);
+}
+
+.river__shake.is-again-0 {
+  animation: river-shake-0 var(--dur-slow) var(--ease-out);
+}
+
+.river__shake.is-again-1 {
+  animation: river-shake-1 var(--dur-slow) var(--ease-out);
+}
+
+@keyframes river-nudge-0 {
+  40% {
+    transform: translateY(var(--river-out));
+  }
+}
+
+@keyframes river-nudge-1 {
+  40% {
+    transform: translateY(var(--river-out));
+  }
+}
+
+@keyframes river-shake-0 {
+  20%,
+  60% {
+    transform: translateX(-0.07px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(0.07px);
+  }
+}
+
+@keyframes river-shake-1 {
+  20%,
+  60% {
+    transform: translateX(-0.07px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(0.07px);
+  }
+}
+
+/* Solved: a wave of small hops */
+.river__who.is-solved .river__pop {
+  animation: river-pop var(--dur-slow) var(--ease-out)
+    calc(var(--i, 0) * var(--stagger) + 860ms);
+}
+
+@keyframes river-pop {
+  45% {
+    transform: translateY(-0.14px);
+  }
+}
+
+/* The pairs that can't be left alone, always in sight */
+.river__pairs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.river__pairs ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.river__pair {
+  display: flex;
+  gap: 2px;
+  padding: 2px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.river__pair svg {
+  width: 26px;
+  height: 26px;
+}
+
+.river__pair.is-broken {
+  border-color: var(--board-error);
+  background: var(--board-error-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .river__glide {
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .river__nudge.is-again-0,
+  .river__nudge.is-again-1,
+  .river__shake.is-again-0,
+  .river__shake.is-again-1,
+  .river__who.is-solved .river__pop {
+    animation: none;
+  }
+}

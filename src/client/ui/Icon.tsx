@@ -49,6 +49,7 @@ const PATHS = {
   slide: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM19.5 16.5H14M16 14.5l-2 2 2 2",
   patch: "M4 4h10v5h6v11H10v-5H4zM14 9v6h-4",
   scales: "M12 13l4 7H8zM5 11l14 4M2.5 9.5h6M15.5 13.5h6M16.5 13.5l1-6h2l1 6",
+  river: "M3 15h18l-3 5H6zM11 3v12M11 4l7 8h-7M11 6l-5 6h5",
   latin: "M4 8l5 4-5 4M20 8l-5 4 5 4M12 4.5v15",
   erase:
     "M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7zM11.5 9.5l5 5M16.5 9.5l-5 5",

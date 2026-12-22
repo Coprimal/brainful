@@ -1,0 +1,167 @@
+/* The river, the boat and the characters (Shapes.tsx), for the view and the
+   guide. Colors only from --board-* variables; units are board units. */
+
+.river-who,
+.river-seat,
+.river-hull,
+.river-hull__rim,
+.river-go,
+.river-go__arrow {
+  pointer-events: none;
+}
+
+.river-bank {
+  fill: color-mix(in oklab, var(--board-key-4) 30%, var(--board-cell));
+}
+
+.river-water {
+  fill: color-mix(in oklab, var(--board-path) 24%, var(--board-cell));
+}
+
+.river-shore {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-key-4) 60%, var(--board-cell));
+  stroke-width: 0.07;
+}
+
+.river-wave {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-path) 48%, var(--board-cell));
+  stroke-width: 0.05;
+  stroke-linecap: round;
+}
+
+/* The characters */
+.river-ink {
+  fill: var(--board-ink);
+}
+
+.river-line {
+  fill: none;
+  stroke: var(--board-ink);
+  stroke-width: 0.035;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.river-skin {
+  fill: var(--board-region-6);
+}
+
+.river-hair {
+  fill: color-mix(in oklab, var(--board-ink) 78%, var(--board-key-2));
+}
+
+.river-shirt-a {
+  fill: var(--board-path);
+}
+
+.river-shirt-b {
+  fill: var(--board-key-1);
+}
+
+.river-shirt-c,
+.river-cap {
+  fill: var(--board-lit);
+}
+
+.river-wolf {
+  fill: color-mix(in oklab, var(--board-ink) 46%, var(--board-line-strong));
+  stroke: color-mix(in oklab, var(--board-ink) 46%, var(--board-line-strong));
+  stroke-width: 0.05;
+  stroke-linejoin: round;
+}
+
+.river-pale {
+  fill: color-mix(in oklab, var(--board-line) 40%, var(--board-cell));
+}
+
+.river-dog {
+  fill: color-mix(in oklab, var(--board-ink) 28%, var(--board-key-2));
+}
+
+.river-dog-ear {
+  fill: color-mix(in oklab, var(--board-ink) 58%, var(--board-key-2));
+}
+
+.river-cat {
+  fill: color-mix(in oklab, var(--board-key-1) 38%, var(--board-key-2));
+  stroke: color-mix(in oklab, var(--board-key-1) 38%, var(--board-key-2));
+  stroke-width: 0.05;
+  stroke-linejoin: round;
+}
+
+.river-goat {
+  fill: var(--board-cell);
+  stroke: color-mix(in oklab, var(--board-ink) 40%, var(--board-line-strong));
+  stroke-width: 0.035;
+  stroke-linejoin: round;
+}
+
+.river-horn {
+  fill: color-mix(in oklab, var(--board-ink) 42%, var(--board-region-2));
+}
+
+.river-leaf-out {
+  fill: var(--board-key-4);
+}
+
+.river-leaf-in {
+  fill: var(--board-region-7);
+}
+
+.river-vein {
+  fill: none;
+  stroke: var(--board-key-4);
+  stroke-width: 0.04;
+  stroke-linecap: round;
+}
+
+.river-oar__pole {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 45%, var(--board-key-2));
+  stroke-width: 0.06;
+  stroke-linecap: round;
+}
+
+.river-oar__blade {
+  fill: var(--board-key-2);
+  stroke: color-mix(in oklab, var(--board-ink) 45%, var(--board-key-2));
+  stroke-width: 0.04;
+}
+
+/* The boat */
+.river-seat {
+  fill: color-mix(in oklab, var(--board-cell) 45%, transparent);
+  stroke: color-mix(in oklab, var(--board-path) 60%, var(--board-ink));
+  stroke-width: 0.035;
+  stroke-dasharray: 0.1 0.09;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.river-seat.is-taken {
+  opacity: 0;
+}
+
+.river-hull {
+  fill: color-mix(in oklab, var(--board-ink) 32%, var(--board-key-2));
+}
+
+.river-hull__rim {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 58%, var(--board-key-2));
+  stroke-width: 0.09;
+  stroke-linecap: round;
+}
+
+.river-go {
+  fill: var(--board-accent);
+}
+
+.river-go__arrow {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 0.09;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
