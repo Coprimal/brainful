@@ -40,42 +40,51 @@
   display: none;
 }
 
+/* The button's name, above it: our own tooltip (the native one is slow) */
+.help-keys__tip {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  z-index: 2;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--surface);
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(2px);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .help-keys {
     display: block;
   }
 
-  .help-keys__toggle:hover {
-    color: var(--ink);
+  .help-keys .btn:hover + .help-keys__tip {
+    opacity: 1;
+    transform: none;
   }
 }
 
-/* The opener: a quiet link-like line under the instruction */
-.help-keys__toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--muted);
-  font: inherit;
-  font-size: calc((var(--text-xs) + var(--text-sm)) / 2); /* 13px */
-  font-weight: var(--weight-medium);
-  cursor: pointer;
-  transition: color var(--dur-fast) var(--ease-out);
+.help-keys .btn:focus-visible + .help-keys__tip {
+  opacity: 1;
+  transform: none;
 }
 
-.help-keys__toggle[aria-expanded="true"] {
-  color: var(--ink);
-}
-
-/* The popover: above the opener (below with .is-below), growing from it */
+/* The popover: above the button, growing from it */
 .help-keys__pop {
   position: absolute;
   bottom: calc(100% + var(--space-2));
   left: 0;
   z-index: 2;
+  width: max-content; /* not squeezed to the small button it hangs on */
+  max-width: calc(100vw - 4 * var(--space-4));
   padding: var(--space-3);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
@@ -83,12 +92,6 @@
   box-shadow: var(--shadow-md);
   transform-origin: bottom left;
   animation: keys-pop-in var(--dur-fast) var(--ease-out) both;
-}
-
-.help-keys__pop.is-below {
-  top: calc(100% + var(--space-2));
-  bottom: auto;
-  transform-origin: top left;
 }
 
 @keyframes keys-pop-in {
@@ -137,8 +140,10 @@
   line-height: 1;
 }
 
-/* Footer: Replay on the left, Back / Next / Got it on the right */
-.help-replay {
+/* Footer: the keys and Replay on the left, Back / Next / Got it on the right */
+.help-tools {
+  display: flex;
+  gap: var(--space-2);
   margin-right: auto;
 }
 

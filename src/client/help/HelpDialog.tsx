@@ -112,24 +112,25 @@ export function HelpDialog({
               </span>
             </div>
           )}
-          {Guide && keys.length > 0 && (
-            // Shown on computers only (help.css): hover and a fine pointer.
-            <KeysPopover rows={keys} label={t("help.keys")} locale={locale} />
-          )}
           {clockRuns && <p class="help-note">{t("help.clockRuns")}</p>}
         </div>
         <div class="dialog__footer">
-          {Guide && !calm && (
-            <Button
-              variant="ghost"
-              size="sm"
-              icon="reset"
-              class="help-replay"
-              onClick={() => setReplay((n) => n + 1)}
-            >
-              {t("help.replay")}
-            </Button>
-          )}
+          <div class="help-tools">
+            {Guide && keys.length > 0 && (
+              // Shown on computers only (help.css): hover and a fine pointer.
+              <KeysPopover rows={keys} label={t("help.keys")} locale={locale} />
+            )}
+            {Guide && !calm && (
+              <Button
+                variant="secondary"
+                size="sm"
+                icon="reset"
+                onClick={() => setReplay((n) => n + 1)}
+              >
+                {t("help.replay")}
+              </Button>
+            )}
+          </div>
           {complex && Guide && (
             <Button
               variant="secondary"
