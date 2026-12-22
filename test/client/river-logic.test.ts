@@ -15,6 +15,7 @@ import {
   board,
   go,
   type Kind,
+  layoutOf,
   leftBehind,
   nextHint,
   type Play,
@@ -115,11 +116,12 @@ describe("river: pictures", () => {
 
   it.each(LEVELS)("%s: a press finds who is there, and the arrow", (_i, d) => {
     const over = nextHint(d, startOf(d)) as Play;
-    for (const play of [startOf(d), over]) {
-      for (const k of d.who)
-        expect(targetAt(d, play, placeOf(d, play, k))).toBe(k);
-      expect(targetAt(d, play, arrowAt(d, play.at.boat))).toBe("go");
-    }
+    for (const l of [layoutOf(d, false), layoutOf(d, true)])
+      for (const play of [startOf(d), over]) {
+        for (const k of d.who)
+          expect(targetAt(l, play, placeOf(l, play, k))).toBe(k);
+        expect(targetAt(l, play, arrowAt(l, play.at.boat))).toBe("go");
+      }
   });
 });
 

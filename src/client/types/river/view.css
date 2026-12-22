@@ -94,13 +94,13 @@
 
 @keyframes river-nudge-0 {
   40% {
-    transform: translateY(var(--river-out));
+    transform: translate(var(--river-out));
   }
 }
 
 @keyframes river-nudge-1 {
   40% {
-    transform: translateY(var(--river-out));
+    transform: translate(var(--river-out));
   }
 }
 

@@ -64,7 +64,7 @@ export const KEYS: readonly KeyRow[] = [
     text: { en: "Get in or out of the boat", vi: "Lên hoặc xuống thuyền" },
   },
   {
-    keys: ["↑", "↓"],
+    keys: ["←", "↑", "→", "↓"],
     text: { en: "Row to the other bank", vi: "Chèo sang bờ kia" },
   },
   {

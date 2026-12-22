@@ -5,14 +5,15 @@ import { DEMO, RULES, STATES, STEPS, TAPS, TEXT } from "./guide-data";
 import {
   arrowAt,
   boatAt,
-  downOf,
   type Kind,
+  layoutOf,
   type Play,
   type Point,
   placeOf,
-  W,
+  turnOf,
 } from "./logic.ts";
-import { Arrow, Hull, Land, Seats, Who } from "./Shapes.tsx";
+import { Arrow, Hull, Land, Seats, WHO_BOX, Who } from "./Shapes.tsx";
+import { useWide } from "./wide.ts";
 import "./guide.css";
 
 export { KEYS as keys } from "./guide-data";
@@ -51,32 +52,57 @@ function Moving({
   return <g transform={`translate(${start.x} ${start.y})`}>{out}</g>;
 }
 
+/** Turns round each time the boat has crossed. */
+function Turning({ children }: { children: ComponentChildren }) {
+  let out = children;
+  for (const [i, now] of STATES.entries()) {
+    if (now.at.boat === (STATES[i - 1] ?? now).at.boat) continue;
+    out = (
+      <g
+        class="riverg-move"
+        data-after={i - 1}
+        style={{ "--to": "rotate(180deg)" }}
+      >
+        {out}
+      </g>
+    );
+  }
+  return out;
+}
+
 const Face = ({ kind, rower }: { kind: Kind; rower?: boolean }) => (
-  <svg viewBox="-0.5 -0.5 1 1" aria-hidden="true">
+  <svg viewBox={WHO_BOX} aria-hidden="true">
     <Who kind={kind} rower={rower} />
   </svg>
 );
 
 export default function RiverGuide({ locale }: GuideProps) {
-  const down = downOf(DEMO);
-  const boat = (p: Play) => boatAt(DEMO, p.at.boat);
+  const wide = useWide();
+  const l = layoutOf(DEMO, wide);
+  const boat = (p: Play) => boatAt(l, p.at.boat);
   return (
     <>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS}>
+      <TapDemo key={String(wide)} locale={locale} text={TEXT} taps={TAPS}>
         <svg
-          class="riverg"
-          viewBox={`${-PAD} ${-PAD} ${W + 2 * PAD} ${down + 2 * PAD}`}
+          class={wide ? "riverg is-wide" : "riverg"}
+          viewBox={`${-PAD} ${-PAD} ${l.w + 2 * PAD} ${l.h + 2 * PAD}`}
           aria-hidden="true"
         >
-          <Land d={DEMO} down={down} />
-          <Moving of={(p) => arrowAt(DEMO, p.at.boat)}>
-            <Arrow />
-          </Moving>
+          <Land l={l} />
+          <g class="riverg-go">
+            <Moving of={(p) => arrowAt(l, p.at.boat)}>
+              <Turning>
+                <g transform={`rotate(${turnOf(l, 0)})`}>
+                  <Arrow />
+                </g>
+              </Turning>
+            </Moving>
+          </g>
           <Moving of={boat}>
             <Seats d={DEMO} taken={1} />
           </Moving>
           {DEMO.who.map((k) => (
-            <Moving key={k} of={(p) => placeOf(DEMO, p, k)}>
+            <Moving key={k} of={(p) => placeOf(l, p, k)}>
               <Who kind={k} rower={DEMO.rowers.includes(k)} />
             </Moving>
           ))}
@@ -85,8 +111,8 @@ export default function RiverGuide({ locale }: GuideProps) {
           </Moving>
           <rect
             data-check-at
-            x={W / 2 - 1}
-            y={down / 2 - 1}
+            x={l.w / 2 - 1}
+            y={l.h / 2 - 1}
             width={2}
             height={2}
             fill="none"
@@ -97,8 +123,8 @@ export default function RiverGuide({ locale }: GuideProps) {
             const s = STEPS[i];
             const at =
               s === "go" || s === undefined
-                ? arrowAt(DEMO, now.at.boat)
-                : placeOf(DEMO, now, s);
+                ? arrowAt(l, now.at.boat)
+                : placeOf(l, now, s);
             return TAPS.indexOf(id) < i ? null : (
               <rect
                 key={id}

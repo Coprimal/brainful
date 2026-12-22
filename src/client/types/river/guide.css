@@ -7,6 +7,10 @@
   overflow: visible;
 }
 
+.riverg.is-wide {
+  width: min(100%, 18rem);
+}
+
 .riverg-strip {
   display: flex;
   flex: none;
@@ -28,7 +32,7 @@
   background: var(--board-error-bg);
 }
 
-/* A tap moves someone, the boat or the arrow: they glide, never fade */
+/* A tap moves someone or the boat: they glide, never fade */
 .demo .riverg-move[data-after] {
   opacity: 1;
   transform: none;
@@ -37,4 +41,9 @@
 
 .demo .riverg-move[data-after].is-on {
   transform: var(--to);
+}
+
+/* The arrow is at its new place at once, as on the board */
+.demo .riverg-go .riverg-move[data-after] {
+  transition: none;
 }

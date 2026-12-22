@@ -2,7 +2,7 @@ import type { RefObject } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { useBoardPointer } from "../../board/pointer";
 import { useReplay } from "../../board/replay";
-import { BOARD_MAX, CELL_MAX, GRID_PAD } from "../../board/size";
+import { CELL_MAX, GRID_PAD } from "../../board/size";
 import { addMessages, useT } from "../../i18n";
 import { toast } from "../../ui/Toast";
 import type { ViewProps } from "../registry";
@@ -10,10 +10,10 @@ import {
   arrowAt,
   board,
   boatAt,
-  downOf,
   go,
   isAcross,
   type Kind,
+  layoutOf,
   leftBehind,
   nextHint,
   type Play,
@@ -27,15 +27,16 @@ import {
   startOf,
   submissionOf,
   targetAt,
-  W,
+  turnOf,
 } from "./logic.ts";
-import { Arrow, Hull, Land, Seats, Who } from "./Shapes.tsx";
+import { Arrow, Hull, Land, Seats, WHO_BOX, Who } from "./Shapes.tsx";
+import { useWide } from "./wide.ts";
 import "./view.css";
 
 addMessages({
   en: {
     "river.board":
-      "River board. A digit gets someone in or out of the boat, the up and down arrows row it over; Backspace undoes.",
+      "River board. A digit gets someone in or out of the boat, the arrow keys row it over; Backspace undoes.",
     "river.pairs": "Keep apart:",
     "river.near": "The boat is at the near bank.",
     "river.far": "The boat is at the far bank.",
@@ -58,7 +59,7 @@ addMessages({
   },
   vi: {
     "river.board":
-      "Bàn Qua sông. Phím số để lên hoặc xuống thuyền, mũi tên lên xuống để chèo sang; Backspace để hoàn tác.",
+      "Bàn Qua sông. Phím số để lên hoặc xuống thuyền, phím mũi tên để chèo sang; Backspace để hoàn tác.",
     "river.pairs": "Không để riêng:",
     "river.near": "Thuyền ở bờ bên này.",
     "river.far": "Thuyền ở bờ bên kia.",
@@ -95,6 +96,7 @@ export default function RiverView(props: ViewProps) {
   const d = level.data as RiverData;
   const t = useT();
   const review = mode === "review";
+  const layout = layoutOf(d, useWide());
   const [play, setPlay] = useState<Play>(() =>
     review ? reviewPlay(d, props.submission) : startOf(d),
   );
@@ -239,11 +241,11 @@ export default function RiverView(props: ViewProps) {
   }, [past, review, onCanUndo]);
 
   useBoardPointer(rootRef, {
-    cols: W,
-    rows: downOf(d),
+    cols: layout.w,
+    rows: layout.h,
     enabled: !review,
     onDown: (_c, _kind, p) => {
-      const target = targetAt(d, playRef.current, p);
+      const target = targetAt(layout, playRef.current, p);
       if (target === "go") row();
       else if (target) press(target);
     },
@@ -266,32 +268,32 @@ export default function RiverView(props: ViewProps) {
     } else if (e.key === "Enter" || e.key === " ") {
       used();
       if (!e.repeat) row();
-    } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+    } else if (e.key.startsWith("Arrow")) {
       used();
-      const way = playRef.current.at.boat ? "ArrowDown" : "ArrowUp";
-      if (!e.repeat && e.key === way) row();
+      // Right and up are ahead, left and down the way back, in both layouts.
+      const ahead = e.key === "ArrowRight" || e.key === "ArrowUp";
+      if (!e.repeat && ahead === !playRef.current.at.boat) row();
     }
   };
 
-  const down = downOf(d);
-  const [bw, bh] = [W + 2 * GRID_PAD, down + 2 * GRID_PAD];
-  const unit = Math.min(CELL_MAX + 8, BOARD_MAX / W);
+  const [bw, bh] = [layout.w + 2 * GRID_PAD, layout.h + 2 * GRID_PAD];
   const shift = (p: Point) => ({ transform: `translate(${p.x}px, ${p.y}px)` });
-  const boat = shift(boatAt(d, scene.at.boat));
+  const boat = shift(boatAt(layout, scene.at.boat));
   // Two animations that look the same, so that the next one starts afresh.
   const again = refused ? ` is-again-${refused.id % 2}` : "";
   const nudge = refused?.pair ? `river__nudge${again}` : "river__nudge";
   const names = (list: readonly Kind[]) =>
     list.map((k) => t(`river.${k}`)).join(", ") || t("river.nobody");
+  // How far the boat sets out before it turns back.
+  const out = scene.at.boat ? -0.45 : 0.45;
   const ready = scene.aboard.some((k) => d.rowers.includes(k));
 
   return (
     <div
       class="river"
       style={{
-        "--river-w": `${Math.round(bw * unit)}px`,
-        // How far the boat sets out before it turns back.
-        "--river-out": scene.at.boat ? "0.45px" : "-0.45px",
+        "--river-w": `${Math.round(bw * (CELL_MAX + 8))}px`,
+        "--river-out": layout.wide ? `${out}px, 0px` : `0px, ${-out}px`,
       }}
     >
       <div
@@ -310,15 +312,17 @@ export default function RiverView(props: ViewProps) {
           data-state={review ? "review" : "play"}
           aria-hidden="true"
         >
-          <Land d={d} down={down} />
+          <Land l={layout} />
           {!over() && (
             <g
               class={ready ? "river__go is-ready" : "river__go"}
-              style={shift(arrowAt(d, scene.at.boat))}
+              style={shift(arrowAt(layout, scene.at.boat))}
             >
               <g
                 class="river__turn"
-                style={{ transform: `rotate(${scene.at.boat ? 180 : 0}deg)` }}
+                style={{
+                  transform: `rotate(${turnOf(layout, scene.at.boat)}deg)`,
+                }}
               >
                 <Arrow />
               </g>
@@ -344,15 +348,18 @@ export default function RiverView(props: ViewProps) {
               <g
                 key={k}
                 class={`river__glide ${cls}`}
-                style={{ ...shift(placeOf(d, scene, k)), "--i": String(i) }}
+                style={{
+                  ...shift(placeOf(layout, scene, k)),
+                  "--i": String(i),
+                }}
               >
                 <g class={inner}>
-                  <circle class="river__ring" r={0.53} />
+                  <circle class="river__ring" r={0.46} />
                   <g class="river__pop">
                     <Who kind={k} rower={d.rowers.includes(k)} />
                   </g>
                   {!review && !aboard && (
-                    <text class="river__key" x={-0.45} y={-0.32}>
+                    <text class="river__key" x={-0.42} y={-0.26}>
                       {i + 1}
                     </text>
                   )}
@@ -381,7 +388,7 @@ export default function RiverView(props: ViewProps) {
                 }
               >
                 {pair.map((k) => (
-                  <svg key={k} viewBox="-0.5 -0.5 1 1" aria-hidden="true">
+                  <svg key={k} viewBox={WHO_BOX} aria-hidden="true">
                     <Who kind={k} />
                   </svg>
                 ))}

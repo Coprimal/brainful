@@ -2,10 +2,9 @@ import type { ComponentChildren } from "preact";
 import {
   hullOf,
   type Kind,
+  type Layout,
   type RiverData,
   seatX,
-  W,
-  waterOf,
 } from "./logic.ts";
 import "../../board/board.css";
 import "./shapes.css";
@@ -181,9 +180,13 @@ const LOOKS: Record<Kind, () => ComponentChildren> = {
   ),
 };
 
+/** The characters' size, and the box around one. */
+const SIZE = 0.8;
+export const WHO_BOX = `${-SIZE / 2} ${-SIZE / 2} ${SIZE} ${SIZE}`;
+
 /** A character; `rower`: with an oar at the shoulder. */
 export const Who = ({ kind, rower }: { kind: Kind; rower?: boolean }) => (
-  <g class="river-who">
+  <g class="river-who" transform={`scale(${SIZE})`}>
     {LOOKS[kind]()}
     {rower && (
       <g class="river-oar" transform="translate(0.38 -0.12) rotate(14)">
@@ -202,19 +205,29 @@ export const Who = ({ kind, rower }: { kind: Kind; rower?: boolean }) => (
 );
 
 /** The banks and the water between them. */
-export function Land({ d, down }: { d: RiverData; down: number }) {
-  const { y, h } = waterOf(d);
-  const waves = [0.16, 0.38, 0.62, 0.86];
+export function Land({ l }: { l: Layout }) {
+  const { x, y, w, h } = l.water;
+  // Clear of the boat and the arrow, which keep to the middle.
+  const waves = l.wide ? [0.1, 0.23, 0.8, 0.92] : [0.16, 0.38, 0.62, 0.86];
   return (
     <>
-      <rect class="river-bank" width={W} height={down} rx={0.24} />
-      <rect class="river-water" y={y} width={W} height={h} />
-      <path class="river-shore" d={`M0 ${y}H${W}M0 ${y + h}H${W}`} />
+      <rect class="river-bank" width={l.w} height={l.h} rx={0.24} />
+      <rect class="river-water" x={x} y={y} width={w} height={h} />
+      <path
+        class="river-shore"
+        d={
+          l.wide
+            ? `M${x} 0V${h}M${x + w} 0V${h}`
+            : `M0 ${y}H${w}M0 ${y + h}H${w}`
+        }
+      />
       {waves.map((at, i) => (
         <path
           key={at}
           class="river-wave"
-          d={`M${i % 2 ? 0.35 : 0.8} ${y + at * h}q0.12 -0.12 0.24 0t0.24 0M${i % 2 ? 3.7 : 4.05} ${y + at * h}q0.12 -0.12 0.24 0t0.24 0`}
+          d={[i % 2 ? 0.35 : 0.8, w - (i % 2 ? 1.3 : 0.95)]
+            .map((dx) => `M${x + dx} ${y + at * h}q0.12 -0.12 0.24 0t0.24 0`)
+            .join("")}
         />
       ))}
     </>
@@ -230,7 +243,7 @@ export const Seats = ({ d, taken }: { d: RiverData; taken: number }) => (
         class={i < taken ? "river-seat is-taken" : "river-seat"}
         cx={seatX(d, i)}
         cy={-0.02}
-        r={0.3}
+        r={0.25}
       />
     ))}
   </>
@@ -250,7 +263,7 @@ export function Hull({ d }: { d: RiverData }) {
   );
 }
 
-/** The button that rows, pointing up; turn it for the way back. */
+/** The button that rows, pointing up; turn it to point ahead (`turnOf`). */
 export const Arrow = () => (
   <>
     <circle class="river-go" r={0.36} />

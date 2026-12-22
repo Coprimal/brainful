@@ -132,73 +132,113 @@ export function nextHint(d: RiverData, play: Play): Play | null {
   return typeof next === "string" ? null : next;
 }
 
-// ---- The picture, in units of one character ----
+// ---- The picture, in board units (a character is 0.8 of one) ----
+// Two layouts: on a wide screen the boat crosses sideways, from the left bank
+// to the right one; on a phone upwards.
 
-export const W = 5;
+/** The board's width when the boat goes up and down. */
+const W = 5;
 /** From one place on a bank to the next, and from one line to the next. */
 const STEP = 1.08;
 const LINE = 1.02;
-/** The water between the banks. */
+/** The water between the banks: all of it, or what is free beside the boat. */
 const RIVER = 2.5;
-/** Half a character, and the room between two seats. */
-const HALF = 0.5;
-const SEAT = 0.98;
+const FREE = 1.75;
+/** From one seat to the next. */
+const SEAT = 0.84;
 /** From the middle of the ones in the boat to the edge of the water. */
 const DOCK = 0.6;
 
-/** Places next to each other on a bank. */
-const across = (d: RiverData) =>
-  d.who.length <= 4 ? d.who.length : Math.ceil(d.who.length / 2);
-export const bankOf = (d: RiverData) =>
-  Math.ceil(d.who.length / across(d)) * LINE + 0.12;
-export const downOf = (d: RiverData) => 2 * bankOf(d) + RIVER;
-export const waterOf = (d: RiverData) => ({ y: bankOf(d), h: RIVER });
+export type Layout = {
+  d: RiverData;
+  wide: boolean;
+  w: number;
+  h: number;
+  /** Places next to each other on a bank, and lines of them. */
+  per: number;
+  lines: number;
+  /** How far a bank reaches from its edge of the board. */
+  bank: number;
+  water: { x: number; y: number; w: number; h: number };
+};
+
+export function layoutOf(d: RiverData, wide: boolean): Layout {
+  const n = d.who.length;
+  const per = wide ? (n <= 3 ? 1 : 2) : n <= 4 ? n : Math.ceil(n / 2);
+  const lines = Math.ceil(n / per);
+  if (wide) {
+    const bank = per * STEP + 0.12;
+    const across = 2 * hullOf(d) + 0.05 + FREE;
+    const h = Math.max(lines, 3) * LINE + 0.12;
+    const water = { x: bank, y: 0, w: across, h };
+    return { d, wide, w: 2 * bank + across, h, per, lines, bank, water };
+  }
+  const bank = lines * LINE + 0.12;
+  const water = { x: 0, y: bank, w: W, h: RIVER };
+  return { d, wide, w: W, h: 2 * bank + RIVER, per, lines, bank, water };
+}
 
 /** `k`'s own place on a bank: the same one on both sides. */
-export function slotOf(d: RiverData, k: Kind, far: boolean): Point {
-  const i = d.who.indexOf(k);
-  const per = across(d);
-  const line = Math.floor(i / per);
-  const inLine = Math.min(per, d.who.length - line * per);
+export function slotOf(l: Layout, k: Kind, far: boolean): Point {
+  const i = l.d.who.indexOf(k);
+  const line = Math.floor(i / l.per);
+  const inLine = Math.min(l.per, l.d.who.length - line * l.per);
+  // The bank's middle: the far one is on the right, or at the top.
+  const [x, y] = l.wide
+    ? [far ? l.w - l.bank / 2 : l.bank / 2, l.h / 2]
+    : [l.w / 2, far ? l.bank / 2 : l.h - l.bank / 2];
   return {
-    x: W / 2 + ((i % per) - (inLine - 1) / 2) * STEP,
-    y: (far ? 0 : bankOf(d) + RIVER) + 0.06 + (line + 0.5) * LINE,
+    x: x + ((i % l.per) - (inLine - 1) / 2) * STEP,
+    y: y + (line - (l.lines - 1) / 2) * LINE,
   };
 }
 
 /** The middle of the ones sitting in the boat. */
-export const boatAt = (d: RiverData, boat: 0 | 1): Point => ({
-  x: W / 2,
-  y: bankOf(d) + (boat ? DOCK : RIVER - DOCK - 0.05),
-});
+export function boatAt(l: Layout, boat: 0 | 1): Point {
+  if (l.wide) {
+    const x = l.bank + 0.05 + hullOf(l.d);
+    return { x: boat ? l.w - x : x, y: l.h / 2 - 0.05 };
+  }
+  return { x: l.w / 2, y: l.bank + (boat ? DOCK : RIVER - DOCK - 0.05) };
+}
 /** Seat `i`, from the boat's middle. */
 export const seatX = (d: RiverData, i: number) => (i - (d.boat - 1) / 2) * SEAT;
 /** Half the boat's length. */
 export const hullOf = (d: RiverData) => (d.boat * SEAT) / 2 + 0.2;
 
 /** The arrow that rows: in the free water ahead of the boat. */
-export const arrowAt = (d: RiverData, boat: 0 | 1): Point => ({
-  x: W / 2,
-  y: bankOf(d) + RIVER / 2 + (boat ? 0.62 : -0.62),
-});
+export function arrowAt(l: Layout, boat: 0 | 1): Point {
+  if (l.wide) {
+    const x = l.bank + FREE / 2;
+    return { x: boat ? x : l.w - x, y: l.h / 2 };
+  }
+  return { x: l.w / 2, y: l.h / 2 + (boat ? 0.62 : -0.62) };
+}
+/** How far the arrow, drawn pointing up, is turned to point ahead (deg). */
+export const turnOf = (l: Layout, boat: 0 | 1) =>
+  (l.wide ? 90 : 0) + (boat ? 180 : 0);
 
-export function placeOf(d: RiverData, scene: Scene, k: Kind): Point {
+export function placeOf(l: Layout, scene: Scene, k: Kind): Point {
   const seat = scene.aboard.indexOf(k);
-  if (seat < 0) return slotOf(d, k, (scene.at.far & groupOf(d, [k])) !== 0);
-  const boat = boatAt(d, scene.at.boat);
-  return { x: boat.x + seatX(d, seat), y: boat.y };
+  if (seat < 0) return slotOf(l, k, (scene.at.far & groupOf(l.d, [k])) !== 0);
+  const boat = boatAt(l, scene.at.boat);
+  return { x: boat.x + seatX(l.d, seat), y: boat.y };
 }
 
 /** What a press means: someone, the arrow (anywhere in the free water), or
  * nothing. */
 export function targetAt(
-  d: RiverData,
+  l: Layout,
   scene: Scene,
   p: Point,
 ): Kind | "go" | null {
   const near = (o: Point, x: number, y: number) =>
     Math.abs(p.x - o.x) <= x && Math.abs(p.y - o.y) <= y;
-  const who = d.who.find((k) => near(placeOf(d, scene, k), HALF, HALF + 0.03));
+  const who = l.d.who.find((k) => near(placeOf(l, scene, k), SEAT / 2, 0.5));
   if (who) return who;
-  return near(arrowAt(d, scene.at.boat), W / 2, 0.6) ? "go" : null;
+  const arrow = arrowAt(l, scene.at.boat);
+  const free = l.wide
+    ? near(arrow, FREE / 2, l.h / 2)
+    : near(arrow, W / 2, 0.6);
+  return free ? "go" : null;
 }
