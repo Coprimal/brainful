@@ -71,7 +71,7 @@ As a guide to sizes:
 | `nonogram` | up to 5×5 | up to 10×10 | up to 15×15 |
 | `maze` | a small map, no keys | one or two keys | a large map, three or four keys |
 | `fence` | 5×5, about two thirds of the numbers, some of them 0 | 7×7, about half | 8×8 and up, under half |
-| `stroke` | up to 10 lines; it starts at a loose end, or anywhere | about 15 lines, no loose end | 25 lines and more, no loose end |
+| `stroke` | up to 8 lines, and any dot will do as a start | 8 to 10 lines, only two dots will do | 25 lines and more, only two dots will do |
 
 ### The puzzle data
 

@@ -40,17 +40,13 @@ function longest(d: StrokeData, walk: Walk, most: number): number {
 }
 
 /**
- * Whether a figure can be drawn without a guess: where to start is plain (a
- * loose end, or anywhere), and every wrong turn on the way runs out at once
- * (within GLANCE lines, the turn included).
+ * Whether a figure can be drawn without a guess: any dot will do as a start,
+ * and every wrong turn on the way runs out at once (within GLANCE lines, the
+ * turn included).
  */
 export function direct(data: unknown): boolean {
   if (levelProblem(data)) return false;
   const d = data as StrokeData;
-  const lines = d.dots.map((_, i) => d.lines.filter((l) => l.includes(i)));
-  const starts = d.dots.flatMap((_, i) => (canFinish(d, [i]) ? i : []));
-  const anywhere = starts.length === d.dots.length;
-  if (!anywhere && starts.some((i) => lines[i]?.length !== 1)) return false;
   let left = BUDGET;
   const clear = (walk: Walk): boolean =>
     left-- > 0 &&
@@ -60,5 +56,5 @@ export function direct(data: unknown): boolean {
         ? clear(next)
         : longest(d, next, GLANCE) < GLANCE;
     });
-  return starts.every((i) => clear([i]));
+  return d.dots.every((_, i) => canFinish(d, [i]) && clear([i]));
 }

@@ -13,12 +13,12 @@
   "added": "2026-12-22",
   "hints": [
     {
-      "en": "A dot with a single line can only be a start or an end.",
-      "vi": "Chấm chỉ có một đường thì chỉ có thể là điểm đầu hoặc điểm cuối."
+      "en": "You can start at any dot here. Just keep drawing.",
+      "vi": "Ở hình này bạn bắt đầu từ chấm nào cũng được. Cứ vẽ tiếp thôi."
     },
     {
-      "en": "Draw everything in the middle before you leave for the other end.",
-      "vi": "Hãy vẽ hết phần giữa trước khi đi ra đầu kia."
+      "en": "At the dot in the middle, finish one side before you go back to where you started.",
+      "vi": "Ở chấm giữa, hãy vẽ xong một bên rồi mới quay về chỗ bắt đầu."
     }
   ],
   "data": {
@@ -28,28 +28,24 @@
         "y": 2
       },
       {
-        "x": 1,
-        "y": 2
-      },
-      {
-        "x": 3,
+        "x": 2,
         "y": 0
       },
       {
-        "x": 3,
+        "x": 2,
         "y": 4
       },
       {
-        "x": 5,
+        "x": 4,
         "y": 2
       },
       {
         "x": 6,
-        "y": 2
+        "y": 0
       },
       {
-        "x": 3,
-        "y": 2
+        "x": 6,
+        "y": 4
       }
     ],
     "lines": [
@@ -58,7 +54,7 @@
         1
       ],
       [
-        1,
+        0,
         2
       ],
       [
@@ -67,19 +63,15 @@
       ],
       [
         2,
-        4
+        3
       ],
       [
         3,
         4
       ],
       [
-        1,
-        6
-      ],
-      [
-        6,
-        4
+        3,
+        5
       ],
       [
         4,

@@ -97,10 +97,14 @@ describe("stroke canFinish", () => {
   });
 });
 
+/** A diamond and a triangle that share a dot. */
+const FISH = figure("0,2 2,0 2,4 4,2 6,0 6,4", "01 02 13 23 34 35 45");
+
 describe("stroke direct", () => {
-  it("takes a plain start and wrong turns that show at once", () => {
-    expect(direct(CANDY)).toBe(true);
-    // Where to start is not plain
+  it("takes any start and wrong turns that show at once", () => {
+    expect(direct(FISH)).toBe(true);
+    // Only two dots will do as a start
+    expect(direct(CANDY)).toBe(false);
     expect(direct(HOUSE)).toBe(false);
     // Anywhere will do, but one can close a triangle and be stuck later
     const long = figure(
