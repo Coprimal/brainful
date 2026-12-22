@@ -18,6 +18,8 @@ import "./help.css";
 // Reduced motion: the full path, the hand on its end and the check, no frames.
 // `onReach` hears how many cells the hand has reached, each time it changes
 // (back down when the loop restarts; the full count in the still frame).
+// With `starts` the walk is several strokes: the hand lifts on its way to the
+// first cell of each next one, and draws nothing there.
 
 type Cell = readonly [number, number];
 
@@ -25,6 +27,8 @@ export function TraceDemo({
   locale,
   text,
   cells,
+  starts,
+  mark,
   tints = true,
   children,
   onReach,
@@ -33,6 +37,10 @@ export function TraceDemo({
   text: DemoText;
   /** The walk, one cell after another (board cells). */
   cells: readonly Cell[];
+  /** Where in `cells` another stroke starts. */
+  starts?: readonly number[];
+  /** Attributes of cell i's tint and of the segment that leads to it. */
+  mark?: (i: number) => Record<string, unknown>;
   /** Tint each cell the hand has reached (off: the walk may meet a cell twice). */
   tints?: boolean;
   /** The board, with `layer` (cell units) placed inside its SVG. */
@@ -62,6 +70,7 @@ export function TraceDemo({
     if (!st || !g || !h || !ok) return;
     const tinted = [...g.querySelectorAll<SVGRectElement>(".demo-tint")];
     const segs = [...g.querySelectorAll<SVGLineElement>(".demo-seg")];
+    const lifts = new Set(starts);
     const cum = cumulative(points);
     const length = cum[cum.length - 1] ?? 0;
 
@@ -120,7 +129,7 @@ export function TraceDemo({
           const span = (cum[i + 1] ?? from) - from;
           const k = span > 0 ? Math.min(Math.max((d - from) / span, 0), 1) : 0;
           s.style.strokeDashoffset = String(1 - k);
-          s.style.opacity = k > 0 ? "1" : "0";
+          s.style.opacity = k > 0 && !lifts.has(i + 1) ? "1" : "0";
         });
         const done = f.phase === "hold" || f.phase === "fade";
         ok.style.opacity = done ? o : "0";
@@ -133,14 +142,14 @@ export function TraceDemo({
           lastN = n;
           reach.current?.(n);
         }
-        h.classList.toggle("is-held", f.phase === "draw");
+        h.classList.toggle("is-held", f.phase === "draw" && !lifts.has(n));
       },
     );
     return () => {
       stop();
       ro?.disconnect();
     };
-  }, [replay, points, calm]);
+  }, [replay, points, starts, calm]);
 
   const last = Math.max(1, points.length - 1);
   const layer = (
@@ -154,6 +163,7 @@ export function TraceDemo({
           y={y}
           width={1}
           height={1}
+          {...mark?.(i)}
         />
       ))}
       {points.slice(1).map(([x2, y2], i) => {
@@ -168,6 +178,7 @@ export function TraceDemo({
             x2={x2}
             y2={y2}
             pathLength={1}
+            {...mark?.(i + 1)}
           />
         );
       })}

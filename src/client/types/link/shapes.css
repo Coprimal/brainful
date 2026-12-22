@@ -1,0 +1,64 @@
+/* The dots and lines (Shapes.tsx), for the view and the guide. Colors only
+   from --board-* variables. */
+
+/* A hue per pair: the region tints, deepened so that they hold as lines. The
+   order keeps the first ones far apart, and a lighter or darker one sits next
+   to the hue it is close to. */
+[data-pair] {
+  --link-ink: oklch(from var(--link-tint) var(--link-l, 0.62) 0.15 h);
+}
+
+[data-pair="1"] {
+  --link-tint: var(--board-region-4);
+}
+[data-pair="2"] {
+  --link-tint: var(--board-region-6);
+}
+[data-pair="3"] {
+  --link-tint: var(--board-region-7);
+}
+[data-pair="4"] {
+  --link-tint: var(--board-region-5);
+}
+[data-pair="5"] {
+  --link-tint: var(--board-region-2);
+  --link-l: 0.74;
+}
+[data-pair="6"] {
+  --link-tint: var(--board-region-9);
+  --link-l: 0.52;
+}
+[data-pair="7"] {
+  --link-tint: var(--board-region-1);
+}
+[data-pair="8"] {
+  --link-tint: var(--board-region-8);
+}
+
+.link__dot {
+  pointer-events: none;
+}
+
+.link__dot circle {
+  fill: var(--link-ink);
+}
+
+.link__dot path {
+  fill: var(--board-cell);
+}
+
+/* The shared path in one flat color */
+.link__line {
+  --board-path: var(--link-ink);
+  --board-path-2: var(--link-ink);
+  pointer-events: none;
+}
+
+.link__line .bf-path-tint {
+  opacity: 0.2;
+}
+
+/* The end's halo only shows on the line being drawn */
+.link__line:not([data-held]) .bf-path-halo {
+  display: none;
+}

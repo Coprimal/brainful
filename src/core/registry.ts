@@ -8,6 +8,7 @@ import * as fence from "./types/fence.ts";
 import * as gems from "./types/gems.ts";
 import * as latin from "./types/latin.ts";
 import * as lights from "./types/lights.ts";
+import * as link from "./types/link.ts";
 import * as maze from "./types/maze.ts";
 import * as mirror from "./types/mirror.ts";
 import * as nonogram from "./types/nonogram.ts";
@@ -57,6 +58,7 @@ export const registry = {
   robot,
   mirror,
   sums,
+  link,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

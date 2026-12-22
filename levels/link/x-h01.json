@@ -1,0 +1,101 @@
+{
+  "id": "x-h01",
+  "type": "link",
+  "difficulty": "hard",
+  "no": 3,
+  "timeLimit": 300,
+  "prompt": {
+    "en": "Join each pair of dots with a line. Lines never meet, and every cell is used.",
+    "vi": "Nối từng cặp chấm bằng một đường. Các đường không gặp nhau và mọi ô đều phải có đường đi qua."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Look at the empty corners first: a line has to turn in each of them.",
+      "vi": "Nhìn các góc trống trước: ở mỗi góc đó phải có một đường rẽ qua."
+    },
+    {
+      "en": "The line that starts at the top runs down the left side.",
+      "vi": "Đường bắt đầu ở hàng trên cùng đi dọc xuống theo cạnh trái."
+    }
+  ],
+  "data": {
+    "w": 7,
+    "h": 7,
+    "pairs": [
+      {
+        "a": {
+          "x": 2,
+          "y": 5
+        },
+        "b": {
+          "x": 6,
+          "y": 6
+        }
+      },
+      {
+        "a": {
+          "x": 5,
+          "y": 3
+        },
+        "b": {
+          "x": 3,
+          "y": 5
+        }
+      },
+      {
+        "a": {
+          "x": 2,
+          "y": 2
+        },
+        "b": {
+          "x": 5,
+          "y": 2
+        }
+      },
+      {
+        "a": {
+          "x": 1,
+          "y": 2
+        },
+        "b": {
+          "x": 3,
+          "y": 2
+        }
+      },
+      {
+        "a": {
+          "x": 1,
+          "y": 3
+        },
+        "b": {
+          "x": 0,
+          "y": 6
+        }
+      },
+      {
+        "a": {
+          "x": 4,
+          "y": 0
+        },
+        "b": {
+          "x": 0,
+          "y": 5
+        }
+      },
+      {
+        "a": {
+          "x": 4,
+          "y": 1
+        },
+        "b": {
+          "x": 5,
+          "y": 5
+        }
+      }
+    ]
+  }
+}

@@ -51,6 +51,7 @@
   --lime: #8db548;
   --lime-600: #5d8427;
   --berry: #a11d4e;
+  --forest: #2f6b3a;
 
   /* Neutrals */
   --page: #ffffff;
@@ -90,6 +91,7 @@
   --accent-robot: var(--lime);
   --accent-mirror: var(--lime-600);
   --accent-sums: var(--berry);
+  --accent-link: var(--forest);
 
   /* Spacing */
   --space-1: 4px;

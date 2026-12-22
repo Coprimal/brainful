@@ -1,0 +1,35 @@
+/* The link guide: the demo's board, and strips beside each rule. */
+
+.linkg-board {
+  width: 168px;
+  margin-inline: auto;
+}
+
+/* The demo's strokes in their pair's color */
+.demo-seg[data-pair],
+.demo-tint[data-pair] {
+  --board-path: var(--link-ink);
+  --board-path-2: var(--link-ink);
+}
+
+.linkg-strips {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+  width: 172px;
+}
+
+.linkg-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--board-error);
+}
+
+.linkg-strip[data-ok] {
+  color: var(--success);
+}
+
+.linkg-strip .bf-grid {
+  width: 64px;
+}
