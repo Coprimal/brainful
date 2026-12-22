@@ -72,6 +72,7 @@ export function Celebrate({
       <div class="celebrate__actions">
         <Button
           variant="icon"
+          class="btn--secondary"
           icon="share"
           label={t("level.share")}
           data-tip={t("level.share")}
@@ -80,7 +81,7 @@ export function Celebrate({
         {/* An icon beside "Next level": three texts do not fit on a phone */}
         {next && (
           <a
-            class="btn btn--icon btn--md"
+            class="btn btn--icon btn--md btn--secondary"
             href="/"
             aria-label={t("nav.home")}
             data-tip={t("nav.home")}
