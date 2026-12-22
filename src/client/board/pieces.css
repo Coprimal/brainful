@@ -1,41 +1,41 @@
-/* The shape to fill and its pieces (Shapes.tsx), for the view and the guide.
+/* The board and the pieces on it (Pieces.tsx), for the views and the guides.
    Colors only from --board-* variables; units are cell units. */
 
-.patch-outline,
-.patch-piece,
-.patch-turn {
+.piece-board,
+.piece,
+.piece-turn {
   pointer-events: none;
 }
 
-.patch-outline__edge {
+.piece-board__edge {
   fill: var(--board-cell);
   stroke: var(--board-line-strong);
   stroke-width: 0.09;
 }
 
-.patch-outline__lines {
+.piece-board__lines {
   fill: none;
   stroke: var(--board-line);
   stroke-width: 0.02;
 }
 
-.patch-piece__edge {
-  fill: var(--patch-tint);
-  stroke: color-mix(in oklab, var(--board-ink) 42%, var(--patch-tint));
+.piece__edge {
+  fill: var(--piece-tint);
+  stroke: color-mix(in oklab, var(--board-ink) 42%, var(--piece-tint));
   stroke-width: 0.05;
 }
 
-.patch-piece__lines {
+.piece__lines {
   fill: none;
-  stroke: color-mix(in oklab, var(--board-ink) 14%, var(--patch-tint));
+  stroke: color-mix(in oklab, var(--board-ink) 14%, var(--piece-tint));
   stroke-width: 0.025;
 }
 
-.patch-turn circle {
+.piece-turn circle {
   fill: var(--board-accent);
 }
 
-.patch-turn path {
+.piece-turn path {
   fill: none;
   stroke: var(--board-cell);
   stroke-width: 0.045;

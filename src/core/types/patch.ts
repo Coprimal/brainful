@@ -1,14 +1,9 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
+import { MAX_PIECE_SIDE } from "../pieces.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./patch-sim.ts";
-import {
-  check,
-  levelProblem,
-  MAX_PIECE_SIDE,
-  MAX_PIECES,
-  MAX_SIDE,
-} from "./patch-sim.ts";
+import { check, levelProblem, MAX_PIECES, MAX_SIDE } from "./patch-sim.ts";
 import { complete } from "./patch-solve.ts";
 
 export { direct } from "./patch-solve.ts";

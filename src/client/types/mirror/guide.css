@@ -1,0 +1,42 @@
+/* The symmetry guide: marks under the two shapes, and the demo's line. The
+   demo and the strips are in help/pieces-demo.css. */
+
+.mirrorg-yes,
+.mirrorg-no {
+  fill: none;
+  stroke: var(--success);
+  stroke-width: 0.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mirrorg-no {
+  stroke: var(--board-error);
+}
+
+/* Small pictures: a line that can be seen */
+.pieces-demo__strip .mirror-line {
+  stroke-width: 0.16;
+}
+
+/* The line draws itself once the last piece lies */
+.demo .mirrorg-line[data-after] {
+  opacity: 1;
+  transform: none;
+}
+
+.demo .mirrorg-line path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.demo .mirrorg-line.is-on path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset var(--dur-slow) var(--ease-out) var(--dur-base);
+}
+
+.demo.is-still .mirrorg-line path {
+  transition: none;
+}

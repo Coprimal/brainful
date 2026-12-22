@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import type { Level } from "../../src/core/level.ts";
+import { turned } from "../../src/core/pieces.ts";
 import {
   direct,
   schema,
   solution,
   verify,
 } from "../../src/core/types/patch.ts";
-import { check, levelProblem, turned } from "../../src/core/types/patch-sim.ts";
+import { check, levelProblem } from "../../src/core/types/patch-sim.ts";
 import { complete } from "../../src/core/types/patch-solve.ts";
 
 const level = (data: unknown) => ({ data }) as unknown as Level;

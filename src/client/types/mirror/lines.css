@@ -1,0 +1,43 @@
+/* The mirror line (Lines.tsx), on the board and in the guide; cell units. */
+
+.mirror-lines {
+  pointer-events: none;
+}
+
+.mirror-line,
+.mirror-line__halo {
+  fill: none;
+  stroke: var(--board-user);
+  stroke-width: 0.1;
+  stroke-linecap: round;
+}
+
+.mirror-line__halo {
+  stroke: var(--board-cell);
+  stroke-width: 0.22;
+}
+
+/* On the board: once the last piece lies, from one end to the other */
+.mirror__svg .mirror-line,
+.mirror__svg .mirror-line__halo {
+  stroke-dasharray: 1;
+  animation: mirror-draw var(--dur-slow) var(--ease-out) var(--dur-base)
+    backwards;
+}
+
+@keyframes mirror-draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mirror__svg .mirror-line,
+  .mirror__svg .mirror-line__halo {
+    animation: none;
+  }
+}

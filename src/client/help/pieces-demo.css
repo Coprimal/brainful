@@ -1,28 +1,28 @@
-/* The shapes guide: the demo shape with its tray, then the two rules (their
-   list is .guide-rules in help.css). */
+/* A guide's demo of laying pieces (PiecesDemo.tsx), and the strips of its
+   rules. */
 
-.patchg {
+.pieces-demo {
   display: block;
   width: min(100%, 9.5rem);
   overflow: visible;
 }
 
-.patchg-tray {
+.pieces-demo__tray {
   fill: color-mix(in oklab, var(--board-line) 32%, var(--board-cell));
 }
 
-.patchg-picked {
+.pieces-demo__picked {
   fill: none;
   stroke: var(--board-accent);
   stroke-width: 0.1;
 }
 
-.patchg-strip {
+.pieces-demo__strip {
   flex: none;
   width: 78px;
 }
 
-.patchg-arrow {
+.pieces-demo__arrow {
   fill: none;
   stroke: var(--board-ink);
   stroke-width: 0.11;
@@ -32,12 +32,12 @@
 
 /* A tap moves, grows or turns its piece: it glides, never fades.
    Each sets both ends itself, or it would take those of the group around it */
-.demo .patchg-move[data-after] {
+.demo .pieces-demo__move[data-after] {
   opacity: 1;
   transform: var(--from);
   transition: transform var(--dur-base) var(--ease-out);
 }
 
-.demo .patchg-move[data-after].is-on {
+.demo .pieces-demo__move[data-after].is-on {
   transform: var(--to);
 }

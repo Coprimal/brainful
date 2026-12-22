@@ -1,0 +1,42 @@
+{
+  "id": "y-e01",
+  "type": "mirror",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Join all the pieces into one shape that has a mirror line.",
+    "vi": "Ghép tất cả các mảnh thành một hình có trục đối xứng."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "The two pieces already lie the right way round: each is the other one in a mirror.",
+      "vi": "Hai mảnh đã nằm đúng chiều: mảnh này là ảnh trong gương của mảnh kia."
+    },
+    {
+      "en": "Put them side by side at the same height. What do you see?",
+      "vi": "Đặt chúng sát cạnh nhau, ngang bằng nhau. Bạn thấy hình gì?"
+    }
+  ],
+  "data": {
+    "w": 7,
+    "h": 7,
+    "pieces": [
+      [
+        "##.",
+        "###",
+        ".##",
+        "..#"
+      ],
+      [
+        ".##",
+        "###",
+        "##.",
+        "#.."
+      ]
+    ]
+  }
+}

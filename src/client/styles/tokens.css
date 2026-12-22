@@ -49,6 +49,7 @@
   --plum: #d07ab9;
   --plum-600: #a24a8c;
   --lime: #8db548;
+  --lime-600: #5d8427;
 
   /* Neutrals */
   --page: #ffffff;
@@ -86,6 +87,7 @@
   --accent-river: var(--teal-600);
   --accent-answer: var(--plum-600);
   --accent-robot: var(--lime);
+  --accent-mirror: var(--lime-600);
 
   /* Spacing */
   --space-1: 4px;

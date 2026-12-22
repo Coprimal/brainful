@@ -10,6 +10,7 @@ import * as gems from "./types/gems.ts";
 import * as latin from "./types/latin.ts";
 import * as lights from "./types/lights.ts";
 import * as maze from "./types/maze.ts";
+import * as mirror from "./types/mirror.ts";
 import * as nonogram from "./types/nonogram.ts";
 import * as patch from "./types/patch.ts";
 import * as pipes from "./types/pipes.ts";
@@ -63,6 +64,7 @@ export const registry = {
   river,
   answer,
   robot,
+  mirror,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

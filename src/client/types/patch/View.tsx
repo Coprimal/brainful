@@ -1,15 +1,9 @@
 import type { RefObject } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import { cellsOf } from "../../../core/types/patch-sim.ts";
+import { cellsOf } from "../../../core/pieces.ts";
 import { complete } from "../../../core/types/patch-solve.ts";
 import { tick } from "../../board/haptic";
-import { type Point, useBoardPointer } from "../../board/pointer";
-import { useReplay } from "../../board/replay";
-import { BOARD_MAX, CELL_MAX, GRID_PAD } from "../../board/size";
-import { DELTA, dirOfKey } from "../../board/steps";
-import { addMessages, useT } from "../../i18n";
-import { toast } from "../../ui/Toast";
-import type { ViewProps } from "../registry";
+import { Outline, Piece, TurnSign } from "../../board/Pieces.tsx";
 import {
   type At,
   coverOf,
@@ -19,19 +13,22 @@ import {
   layoutOf,
   lying,
   nearestFit,
-  nextHint,
-  type PatchData,
   type Play,
   pieceOf,
   put,
-  reviewPlay,
   SMALL,
   sizeOf,
   startOf,
-  submissionOf,
   turn,
-} from "./logic.ts";
-import { Outline, Piece, TurnSign } from "./Shapes.tsx";
+} from "../../board/pieces.ts";
+import { type Point, useBoardPointer } from "../../board/pointer";
+import { useReplay } from "../../board/replay";
+import { BOARD_MAX, CELL_MAX, GRID_PAD } from "../../board/size";
+import { DELTA, dirOfKey } from "../../board/steps";
+import { addMessages, useT } from "../../i18n";
+import { toast } from "../../ui/Toast";
+import type { ViewProps } from "../registry";
+import { nextHint, type PatchData, reviewPlay, submissionOf } from "./logic.ts";
 import "./view.css";
 
 addMessages({

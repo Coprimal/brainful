@@ -1,4 +1,4 @@
-/* The shapes board. The pieces' colors are in shapes.css. */
+/* The shapes board. The pieces' colors are in board/pieces.css. */
 
 .patch {
   display: flex;
@@ -71,16 +71,16 @@
   );
 }
 
-.patch__piece.is-picked .patch-piece__edge {
+.patch__piece.is-picked .piece__edge {
   stroke: var(--board-accent);
   stroke-width: 0.08;
 }
 
-.patch__piece.is-bad .patch-piece__edge {
+.patch__piece.is-bad .piece__edge {
   stroke: var(--board-error);
 }
 
-.patch__piece.is-hinted .patch-piece__edge {
+.patch__piece.is-hinted .piece__edge {
   stroke: var(--board-accent);
   stroke-width: 0.08;
 }
