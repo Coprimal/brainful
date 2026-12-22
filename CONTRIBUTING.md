@@ -78,7 +78,7 @@ As a guide to sizes:
 | `river` | up to 5 trips, and only the rower ever comes back | 5 to 7 trips the same way, with two pairs or more to keep apart | 7 trips and more, and someone has to be taken back |
 | `answer` (every shape is a whole number from 0 to 99) | 2 shapes, sums up to 20, and each line brings one new shape | 3 shapes, one multiplication, and the line to start with is not the first | 4 shapes and more, and some have to be found from two lines together |
 | `robot` | 1 row, up to 6 moves and turns, no call and no color | 2 rows, one of them a part of the way that repeats, no color | a row that runs itself, with colors that decide what it does |
-| `mirror` | 2 pieces that need no turn, with more than one way to a mirror line | 3 pieces that need no turn, two of them a mirror pair | 3 pieces and more, none with a mirror line of its own, some have to be turned |
+| `mirror` | 2 pieces that need no turn, with more than one way to a mirror line | 3 pieces, no two of them a mirror pair, and one has to be turned; about 1 way in 100 to join them wins | 3 pieces and more, no two of them a mirror pair; at most 1 way in 300 wins |
 
 ### The puzzle data
 
