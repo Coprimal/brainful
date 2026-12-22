@@ -32,6 +32,10 @@
   background: var(--board-error-bg);
 }
 
+.riverg-label {
+  font-weight: var(--weight-medium);
+}
+
 /* A tap moves someone or the boat: they glide, never fade */
 .demo .riverg-move[data-after] {
   opacity: 1;

@@ -80,6 +80,7 @@ export default function RiverGuide({ locale }: GuideProps) {
   const wide = useWide();
   const l = layoutOf(DEMO, wide);
   const boat = (p: Play) => boatAt(l, p.at.boat);
+  const [label, rule] = RULES.pair[locale].split(/:(?= )/);
   return (
     <>
       <TapDemo key={String(wide)} locale={locale} text={TEXT} taps={TAPS}>
@@ -151,7 +152,10 @@ export default function RiverGuide({ locale }: GuideProps) {
             <Face kind="goat" />
             <Face kind="cabbage" />
           </span>
-          <span>{RULES.pair[locale]}</span>
+          <span>
+            <strong class="riverg-label">{label}:</strong>
+            {rule}
+          </span>
         </li>
       </ul>
     </>
