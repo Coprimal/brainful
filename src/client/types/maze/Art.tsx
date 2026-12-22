@@ -61,83 +61,85 @@ export function MazeArt({ size = 48 }: ArtProps) {
           fill: "color-mix(in oklab, var(--accent-maze) 15%, var(--surface))",
         }}
       />
-      <rect
-        x={X}
-        y={X}
-        width={N * S}
-        height={N * S}
-        rx="3.5"
-        style={{ fill: "var(--board-cell)" }}
-      />
-      {walls.map(([x = 0, y = 0]) => (
+      <g transform="translate(24 24) scale(1.275) translate(-24 -24)">
         <rect
-          key={`${x},${y}`}
-          x={X + x * S + 0.4}
-          y={X + y * S + 0.4}
-          width={S - 0.8}
-          height={S - 0.8}
-          rx="1.4"
-          style={{ fill: "var(--board-wall)" }}
+          x={X}
+          y={X}
+          width={N * S}
+          height={N * S}
+          rx="5.5"
+          style={{ fill: "var(--board-cell)" }}
         />
-      ))}
-      <polyline
-        points={WALK.map(([x = 0, y = 0]) => `${c(x)},${c(y)}`).join(" ")}
-        fill="none"
-        stroke-width="2.4"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        style={{ stroke: "var(--board-path)" }}
-      />
-      <circle
-        cx={c(0)}
-        cy={c(0)}
-        r="2.6"
-        style={{ fill: "var(--board-path)" }}
-      />
-      {/* The key: a round bow and, when big enough, a short shaft */}
-      <circle
-        cx={c(key[0] ?? 0) - (detail ? 1.2 : 0)}
-        cy={c(key[1] ?? 0)}
-        r={detail ? 1.7 : 2}
-        stroke-width="0.6"
-        style={{
-          fill: "var(--board-key-1)",
-          stroke:
-            "color-mix(in oklab, var(--board-ink) 38%, var(--board-key-1))",
-        }}
-      />
-      {detail && (
-        <path
-          d={`M${c(key[0] ?? 0) + 0.5} ${c(key[1] ?? 0)}h2.4m-0.6 0v1.1`}
+        {walls.map(([x = 0, y = 0]) => (
+          <rect
+            key={`${x},${y}`}
+            x={X + x * S + 0.4}
+            y={X + y * S + 0.4}
+            width={S - 0.8}
+            height={S - 0.8}
+            rx="1.4"
+            style={{ fill: "var(--board-wall)" }}
+          />
+        ))}
+        <polyline
+          points={WALK.map(([x = 0, y = 0]) => `${c(x)},${c(y)}`).join(" ")}
           fill="none"
-          stroke-width="0.8"
+          stroke-width="2.4"
           stroke-linecap="round"
+          stroke-linejoin="round"
+          style={{ stroke: "var(--board-path)" }}
+        />
+        <circle
+          cx={c(0)}
+          cy={c(0)}
+          r="2.6"
+          style={{ fill: "var(--board-path)" }}
+        />
+        {/* The key: a round bow and, when big enough, a short shaft */}
+        <circle
+          cx={c(key[0] ?? 0) - (detail ? 1.2 : 0)}
+          cy={c(key[1] ?? 0)}
+          r={detail ? 1.7 : 2}
+          stroke-width="0.6"
           style={{
+            fill: "var(--board-key-1)",
             stroke:
               "color-mix(in oklab, var(--board-ink) 38%, var(--board-key-1))",
           }}
         />
-      )}
-      {detail && (
-        <path
-          d={`M${c(ex) - 1} ${c(ey) + 2.4}v-5.2l3 1.2-3 1.2`}
+        {detail && (
+          <path
+            d={`M${c(key[0] ?? 0) + 0.5} ${c(key[1] ?? 0)}h2.4m-0.6 0v1.1`}
+            fill="none"
+            stroke-width="0.8"
+            stroke-linecap="round"
+            style={{
+              stroke:
+                "color-mix(in oklab, var(--board-ink) 38%, var(--board-key-1))",
+            }}
+          />
+        )}
+        {detail && (
+          <path
+            d={`M${c(ex) - 1} ${c(ey) + 2.4}v-5.2l3 1.2-3 1.2`}
+            fill="none"
+            stroke-width="0.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            style={{ stroke: "var(--board-accent)" }}
+          />
+        )}
+        <rect
+          x={X}
+          y={X}
+          width={N * S}
+          height={N * S}
+          rx="5.5"
           fill="none"
-          stroke-width="0.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          style={{ stroke: "var(--board-accent)" }}
+          stroke-width="0.94"
+          style={{ stroke: "var(--navy-600)" }}
         />
-      )}
-      <rect
-        x={X}
-        y={X}
-        width={N * S}
-        height={N * S}
-        rx="3.5"
-        fill="none"
-        stroke-width="1.6"
-        style={{ stroke: "var(--navy-600)" }}
-      />
+      </g>
     </svg>
   );
 }

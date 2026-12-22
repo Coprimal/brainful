@@ -37,32 +37,34 @@ export function SlideArt({ size = 48 }: ArtProps) {
           fill: "color-mix(in oklab, var(--accent-slide) 15%, var(--surface))",
         }}
       />
-      <rect
-        {...TRAY}
-        style={{
-          fill: "color-mix(in oklab, var(--accent-slide) 38%, var(--surface))",
-        }}
-      />
-      {tile(A, A, true)}
-      {tile(B, A, true)}
-      {tile(B - 5, B, false)}
-      <g
-        fill="none"
-        stroke-width="2.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        style={{ stroke: "var(--board-cell)" }}
-      >
-        <path d="M13.6 13.1L16 11.4V19.6" />
-        <path d="M29.9 13.4A2.75 2.75 0 0 1 35.1 14.7C35.1 16.4 30 18 30 19.6H35.3" />
-        <path
-          d="M25 28.5H30L27.4 31.5A2.7 2.7 0 1 1 24.7 35.4"
-          style={{ stroke: "var(--accent-slide)" }}
+      <g transform="translate(24 24) scale(1.178) translate(-24 -24)">
+        <rect
+          {...TRAY}
+          style={{
+            fill: "color-mix(in oklab, var(--accent-slide) 38%, var(--surface))",
+          }}
         />
-        <path
-          d="M15.6 29.6L12.6 32.6L15.6 35.6"
-          style={{ stroke: "var(--accent-slide)" }}
-        />
+        {tile(A, A, true)}
+        {tile(B, A, true)}
+        {tile(B - 5, B, false)}
+        <g
+          fill="none"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          style={{ stroke: "var(--board-cell)" }}
+        >
+          <path d="M13.6 13.1L16 11.4V19.6" />
+          <path d="M29.9 13.4A2.75 2.75 0 0 1 35.1 14.7C35.1 16.4 30 18 30 19.6H35.3" />
+          <path
+            d="M25 28.5H30L27.4 31.5A2.7 2.7 0 1 1 24.7 35.4"
+            style={{ stroke: "var(--accent-slide)" }}
+          />
+          <path
+            d="M15.6 29.6L12.6 32.6L15.6 35.6"
+            style={{ stroke: "var(--accent-slide)" }}
+          />
+        </g>
       </g>
     </svg>
   );

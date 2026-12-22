@@ -10,8 +10,8 @@ import type { ArtProps } from "../registry.ts";
 const MIN_DETAIL_PX = 40;
 
 /** The board: 3 x 3 cells of S units, from (X, X). */
-const S = 11.4;
-const X = 6.9;
+const S = 43.6 / 3;
+const X = 2.2;
 const at = (x: number, y: number) =>
   `translate(${X + x * S} ${X + y * S}) scale(${S})`;
 
@@ -77,11 +77,11 @@ export function PushArt({ size = 48 }: ArtProps) {
         y={X}
         width={3 * S}
         height={3 * S}
-        rx="3.5"
+        rx="7"
         style={{ fill: "var(--board-cell)" }}
       />
       <path
-        d={`M${X} ${X + 3.5}a3.5 3.5 0 0 1 3.5 -3.5H${X + 2 * S}V${X + S}H${X}ZM${X + 2 * S} ${X + 2 * S}h${S}v${S - 3.5}a3.5 3.5 0 0 1 -3.5 3.5H${X + 2 * S}Z`}
+        d={`M${X} ${X + 7}a7 7 0 0 1 7 -7H${X + 2 * S}V${X + S}H${X}ZM${X + 2 * S} ${X + 2 * S}h${S}v${S - 7}a7 7 0 0 1 -7 7H${X + 2 * S}Z`}
         style={{ fill: "var(--board-wall)" }}
       />
       <g transform={at(2, 1)}>
@@ -120,9 +120,9 @@ export function PushArt({ size = 48 }: ArtProps) {
         y={X}
         width={3 * S}
         height={3 * S}
-        rx="3.5"
+        rx="7"
         fill="none"
-        stroke-width="1.6"
+        stroke-width="1.2"
         style={{ stroke: "var(--navy-600)" }}
       />
     </svg>

@@ -48,55 +48,57 @@ export function LatinArt({ size = 48 }: ArtProps) {
       focusable="false"
     >
       <rect width="48" height="48" rx="10.5" style={{ fill: tint(15) }} />
-      <rect
-        x={X}
-        y={X}
-        width={2 * S}
-        height={2 * S}
-        rx="4"
-        style={{ fill: "var(--surface)" }}
-      />
-      <path
-        d={`M${X + S} ${X}v${2 * S}M${X} ${X + S}h${2 * S}`}
-        stroke-width="1"
-        style={{ stroke: tint(32) }}
-      />
-      <Sign x={X + S} y={X + S / 2} />
-      <Sign x={X + 1.5 * S} y={X + S} turn={-90} />
-      {size >= MIN_DIGIT_PX && (
-        <g
-          text-anchor="middle"
-          dominant-baseline="central"
-          font-size="10"
-          font-weight="700"
-          style={{ fill: "var(--board-given)" }}
-        >
-          <text x={X + S / 2 - 0.8} y={X + S / 2 + 0.5}>
-            3
-          </text>
-          <text x={X + 1.5 * S + 0.8} y={X + S / 2 + 0.2}>
-            1
-          </text>
-          <text
-            x={X + 1.5 * S + 0.8}
-            y={X + 1.5 * S + 1}
-            font-weight="500"
-            style={{ fill: "var(--board-user)" }}
+      <g transform="translate(24 24) scale(1.282) translate(-24 -24)">
+        <rect
+          x={X}
+          y={X}
+          width={2 * S}
+          height={2 * S}
+          rx="5.5"
+          style={{ fill: "var(--surface)" }}
+        />
+        <path
+          d={`M${X + S} ${X}v${2 * S}M${X} ${X + S}h${2 * S}`}
+          stroke-width="1"
+          style={{ stroke: tint(32) }}
+        />
+        <Sign x={X + S} y={X + S / 2} />
+        <Sign x={X + 1.5 * S} y={X + S} turn={-90} />
+        {size >= MIN_DIGIT_PX && (
+          <g
+            text-anchor="middle"
+            dominant-baseline="central"
+            font-size="10"
+            font-weight="700"
+            style={{ fill: "var(--board-given)" }}
           >
-            2
-          </text>
-        </g>
-      )}
-      <rect
-        x={X}
-        y={X}
-        width={2 * S}
-        height={2 * S}
-        rx="4"
-        fill="none"
-        stroke-width="1.8"
-        style={{ stroke: "var(--navy-600)" }}
-      />
+            <text x={X + S / 2 - 0.8} y={X + S / 2 + 0.5}>
+              3
+            </text>
+            <text x={X + 1.5 * S + 0.8} y={X + S / 2 + 0.2}>
+              1
+            </text>
+            <text
+              x={X + 1.5 * S + 0.8}
+              y={X + 1.5 * S + 1}
+              font-weight="500"
+              style={{ fill: "var(--board-user)" }}
+            >
+              2
+            </text>
+          </g>
+        )}
+        <rect
+          x={X}
+          y={X}
+          width={2 * S}
+          height={2 * S}
+          rx="5.5"
+          fill="none"
+          stroke-width="0.94"
+          style={{ stroke: "var(--navy-600)" }}
+        />
+      </g>
     </svg>
   );
 }

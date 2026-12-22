@@ -41,35 +41,37 @@ export function TrailArt({ size = 48 }: ArtProps) {
           fill: "color-mix(in oklab, var(--accent-trail) 14%, var(--surface))",
         }}
       />
-      <path
-        d="M12 12H36V24H12V36H36"
-        fill="none"
-        stroke-width="7"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        style={{ stroke: `url(#${grad})` }}
-      />
-      <circle cx="12" cy="12" r="7" style={{ fill: "var(--navy-600)" }} />
-      {size >= MIN_DIGIT_PX && (
-        <text
-          x="12"
-          y="12.4"
-          text-anchor="middle"
-          dominant-baseline="central"
-          font-size="9.5"
-          font-weight="700"
-          style={{ fill: "var(--surface)" }}
-        >
-          1
-        </text>
-      )}
-      <circle
-        cx="36"
-        cy="36"
-        r="3.4"
-        stroke-width="2"
-        style={{ fill: "var(--surface)", stroke: "var(--board-path-2)" }}
-      />
+      <g transform="translate(24 24) scale(1.08) translate(-23.5 -23.5)">
+        <path
+          d="M12 12H36V24H12V36H36"
+          fill="none"
+          stroke-width="7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          style={{ stroke: `url(#${grad})` }}
+        />
+        <circle cx="12" cy="12" r="7" style={{ fill: "var(--navy-600)" }} />
+        {size >= MIN_DIGIT_PX && (
+          <text
+            x="12"
+            y="12.4"
+            text-anchor="middle"
+            dominant-baseline="central"
+            font-size="9.5"
+            font-weight="700"
+            style={{ fill: "var(--surface)" }}
+          >
+            1
+          </text>
+        )}
+        <circle
+          cx="36"
+          cy="36"
+          r="3.4"
+          stroke-width="2"
+          style={{ fill: "var(--surface)", stroke: "var(--board-path-2)" }}
+        />
+      </g>
     </svg>
   );
 }

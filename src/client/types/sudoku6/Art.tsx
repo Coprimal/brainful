@@ -3,21 +3,20 @@ import { Cut, type MedalShape } from "../../badges/Medal";
 import type { ArtProps } from "../registry.ts";
 
 // The sudoku6 type's signature tile (Home cards, styleguide): a rounded square
-// in a soft Sudoku tint holding one 2x3 box of the game, a given digit, a
+// in a soft Sudoku tint holding a corner of the board: a 2x3 box and the row below it, given digits, a
 // player digit in the selected cell and a soft-filled peer cell. Not a real
 // level. Eager (entry.ts), so it imports nothing heavy.
 
 /** Smallest size (px) that still draws the digits. */
 const MIN_DIGIT_PX = 40;
 
-/** The box: 3 columns x 2 rows of S-unit cells, from (X, Y). */
-const S = 11;
-const X = 7.5;
-const Y = 13;
+/** The board's corner: 3 x 3 cells of S units, from (X, X); a box is 2 rows. */
+const S = 43.6 / 3;
+const X = 2.2;
 
 const cellAt = (c: number, r: number) => ({
   x: X + c * S,
-  y: Y + r * S,
+  y: X + r * S,
   width: S,
   height: S,
 });
@@ -38,7 +37,7 @@ export function Sudoku6Art({ size = 48 }: ArtProps) {
     >
       <defs>
         <clipPath id={clip}>
-          <rect x={X} y={Y} width={3 * S} height={2 * S} rx="3.5" />
+          <rect x={X} y={X} width={3 * S} height={3 * S} rx="7" />
         </clipPath>
       </defs>
       <rect width="48" height="48" rx="10.5" style={{ fill: tint(14) }} />
@@ -46,45 +45,53 @@ export function Sudoku6Art({ size = 48 }: ArtProps) {
         <rect
           {...cellAt(0, 0)}
           width={3 * S}
-          height={2 * S}
+          height={3 * S}
           style={{ fill: "var(--surface)" }}
         />
         <rect {...cellAt(0, 0)} style={{ fill: tint(12) }} />
         <rect {...cellAt(1, 1)} style={{ fill: "var(--board-same)" }} />
         <rect {...cellAt(2, 0)} style={{ fill: tint(12) }} />
         <path
-          d={`M${X + S} ${Y}v${2 * S}M${X + 2 * S} ${Y}v${2 * S}M${X} ${Y + S}h${3 * S}`}
+          d={`M${X + S} ${X}v${3 * S}M${X + 2 * S} ${X}v${3 * S}M${X} ${X + S}h${3 * S}`}
           stroke-width="1"
           style={{ stroke: tint(30) }}
+        />
+        <path
+          d={`M${X} ${X + 2 * S}h${3 * S}`}
+          stroke-width="1.2"
+          style={{ stroke: "var(--navy-600)" }}
         />
       </g>
       <rect
         x={X}
-        y={Y}
+        y={X}
         width={3 * S}
-        height={2 * S}
-        rx="3.5"
+        height={3 * S}
+        rx="7"
         fill="none"
-        stroke-width="1.8"
+        stroke-width="1.2"
         style={{ stroke: "var(--navy-600)" }}
       />
       {digits && (
         <g
           text-anchor="middle"
           dominant-baseline="central"
-          font-size="7.5"
+          font-size="10"
           font-weight="700"
           style={{ fill: "var(--board-given)" }}
         >
-          <text x={X + S / 2} y={Y + S / 2 + 0.4}>
+          <text x={X + S / 2} y={X + S / 2 + 0.4}>
             1
           </text>
-          <text x={X + 2.5 * S} y={Y + S / 2 + 0.4}>
+          <text x={X + 2.5 * S} y={X + S / 2 + 0.4}>
             6
+          </text>
+          <text x={X + S / 2} y={X + 2.5 * S + 0.4}>
+            5
           </text>
           <text
             x={X + 1.5 * S}
-            y={Y + 1.5 * S + 0.4}
+            y={X + 1.5 * S + 0.4}
             font-weight="500"
             style={{ fill: "var(--board-user)" }}
           >

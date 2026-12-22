@@ -27,44 +27,51 @@ export function PipesArt({ size = 48 }: ArtProps) {
           fill: "color-mix(in oklab, var(--accent-pipes) 15%, var(--surface))",
         }}
       />
-      <rect
-        x={X}
-        y={X}
-        width={2 * S}
-        height={2 * S}
-        rx="4"
-        style={{ fill: "var(--board-cell)" }}
-      />
-      <path
-        d={`M${X + S} ${X}v${2 * S}M${X} ${X + S}h${2 * S}`}
-        stroke-width="0.8"
-        style={{ stroke: "var(--board-line)" }}
-      />
-      <g fill="none" stroke-width="4.6" stroke-linejoin="round">
-        <path
-          d="M15.5 40.8V32.5H23.6"
-          style={{ stroke: "var(--board-line-strong)" }}
+      <g transform="translate(24 24) scale(1.282) translate(-24 -24)">
+        <rect
+          x={X}
+          y={X}
+          width={2 * S}
+          height={2 * S}
+          rx="5.5"
+          style={{ fill: "var(--board-cell)" }}
         />
         <path
-          d="M15.5 15.5H32.5V32.5H24.4"
-          style={{ stroke: "var(--accent-pipes)" }}
+          d={`M${X + S} ${X}v${2 * S}M${X} ${X + S}h${2 * S}`}
+          stroke-width="0.8"
+          style={{ stroke: "var(--board-line)" }}
+        />
+        <g fill="none" stroke-width="4.6" stroke-linejoin="round">
+          <path
+            d="M15.5 40.8V32.5H23.6"
+            style={{ stroke: "var(--board-line-strong)" }}
+          />
+          <path
+            d="M15.5 15.5H32.5V32.5H24.4"
+            style={{ stroke: "var(--accent-pipes)" }}
+          />
+        </g>
+        <circle
+          cx="15.5"
+          cy="15.5"
+          r="5"
+          style={{ fill: "var(--board-wall)" }}
+        />
+        <path
+          d="M15.5 12.2C16.7 14.1 17.6 15.3 17.6 16.6A2.1 2.1 0 0 1 13.4 16.6C13.4 15.3 14.3 14.1 15.5 12.2Z"
+          style={{ fill: "var(--board-cell)" }}
+        />
+        <rect
+          x={X}
+          y={X}
+          width={2 * S}
+          height={2 * S}
+          rx="5.5"
+          fill="none"
+          stroke-width="0.94"
+          style={{ stroke: "var(--navy-600)" }}
         />
       </g>
-      <circle cx="15.5" cy="15.5" r="5" style={{ fill: "var(--board-wall)" }} />
-      <path
-        d="M15.5 12.2C16.7 14.1 17.6 15.3 17.6 16.6A2.1 2.1 0 0 1 13.4 16.6C13.4 15.3 14.3 14.1 15.5 12.2Z"
-        style={{ fill: "var(--board-cell)" }}
-      />
-      <rect
-        x={X}
-        y={X}
-        width={2 * S}
-        height={2 * S}
-        rx="4"
-        fill="none"
-        stroke-width="1.8"
-        style={{ stroke: "var(--navy-600)" }}
-      />
     </svg>
   );
 }

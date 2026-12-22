@@ -42,19 +42,21 @@ export function LinkArt({ size = 48 }: ArtProps) {
           fill: "color-mix(in oklab, var(--accent-link) 13%, var(--surface))",
         }}
       />
-      {LINES.map(({ d, dots, ink }) => (
-        <g key={d} style={{ fill: ink, stroke: ink }}>
-          <path
-            d={d}
-            stroke-width="4"
-            stroke-linejoin="round"
-            style={{ fill: "none" }}
-          />
-          {dots.map(([x, y]) => (
-            <circle key={`${x},${y}`} cx={x} cy={y} r="4.6" stroke="none" />
-          ))}
-        </g>
-      ))}
+      <g transform="translate(24 24) scale(1.13) translate(-24 -24)">
+        {LINES.map(({ d, dots, ink }) => (
+          <g key={d} style={{ fill: ink, stroke: ink }}>
+            <path
+              d={d}
+              stroke-width="4"
+              stroke-linejoin="round"
+              style={{ fill: "none" }}
+            />
+            {dots.map(([x, y]) => (
+              <circle key={`${x},${y}`} cx={x} cy={y} r="4.6" stroke="none" />
+            ))}
+          </g>
+        ))}
+      </g>
     </svg>
   );
 }

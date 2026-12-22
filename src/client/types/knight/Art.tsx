@@ -26,12 +26,12 @@ export function KnightArt({ size = 48 }: ArtProps) {
         }}
       />
       <path
-        d="M24 3.6H37.4A7 7 0 0 1 44.4 10.6V24H24ZM3.6 24H24V44.4H10.6A7 7 0 0 1 3.6 37.4Z"
+        d="M24 0H37.5A10.5 10.5 0 0 1 48 10.5V24H24ZM0 24H24V48H10.5A10.5 10.5 0 0 1 0 37.5Z"
         style={{
           fill: `color-mix(in oklab, ${ACCENT} 24%, var(--surface))`,
         }}
       />
-      <g transform="translate(5.4 5.2) scale(.38)" style={{ fill: ACCENT }}>
+      <g transform="translate(3.4 3.2) scale(.42)" style={{ fill: ACCENT }}>
         <path d={HEAD + FOOT} />
         <path
           d={MANE}

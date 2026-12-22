@@ -23,30 +23,32 @@ export function MirrorArt({ size = 48 }: ArtProps) {
           fill: "color-mix(in oklab, var(--accent-mirror) 15%, var(--surface))",
         }}
       />
-      <g stroke-width="3" stroke-linejoin="round">
+      <g transform="translate(24 24) scale(1.14) translate(-24 -24)">
+        <g stroke-width="3" stroke-linejoin="round">
+          <path
+            d="M20 13.5V34.5H14V28H8.5V17.5H14V13.5Z"
+            style={{
+              fill: "var(--accent-mirror)",
+              stroke: "var(--accent-mirror)",
+            }}
+          />
+          <path
+            d="M28 13.5V34.5H34V28H39.5V17.5H34V13.5Z"
+            style={{
+              fill: "color-mix(in oklab, var(--accent-mirror) 45%, var(--surface))",
+              stroke:
+                "color-mix(in oklab, var(--accent-mirror) 45%, var(--surface))",
+            }}
+          />
+        </g>
         <path
-          d="M20 13.5V34.5H14V28H8.5V17.5H14V13.5Z"
-          style={{
-            fill: "var(--accent-mirror)",
-            stroke: "var(--accent-mirror)",
-          }}
-        />
-        <path
-          d="M28 13.5V34.5H34V28H39.5V17.5H34V13.5Z"
-          style={{
-            fill: "color-mix(in oklab, var(--accent-mirror) 45%, var(--surface))",
-            stroke:
-              "color-mix(in oklab, var(--accent-mirror) 45%, var(--surface))",
-          }}
+          d="M24 6.5V41.5"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-dasharray="4.4 4.35"
+          style={{ stroke: "var(--accent-mirror)" }}
         />
       </g>
-      <path
-        d="M24 6.5V41.5"
-        stroke-width="2.4"
-        stroke-linecap="round"
-        stroke-dasharray="4.4 4.35"
-        style={{ stroke: "var(--accent-mirror)" }}
-      />
     </svg>
   );
 }
