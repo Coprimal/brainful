@@ -1,7 +1,7 @@
 import { hasStar, type RobotData } from "../../../core/types/robot-sim.ts";
 import type { DemoText, KeyRow } from "../../help/script.ts";
 import type { Band } from "../../help/tap.ts";
-import { colorOf, commandOf, type Film, filmOf } from "./logic.ts";
+import { colorOf, commandOf, type Film, type Frame, filmOf } from "./logic.ts";
 
 // The pure part of the robot guide: a lesson per tab, each a made-up floor
 // (not a level) that needs what the lesson is about, with its rules in words;
@@ -12,6 +12,8 @@ export type Lesson = {
   /** The tab. */
   name: DemoText;
   demo: RobotData;
+  /** How long a command of the run takes (ms), with the rest after it. */
+  step: number;
   text: DemoText;
   rules: readonly { codes: string[]; text: DemoText }[];
 };
@@ -26,6 +28,7 @@ export const LESSONS: readonly Lesson[] = [
       slots: [3],
       solution: [["F", "L", "F"]],
     },
+    step: 440,
     text: {
       en: "Fill the slots, then press Run: the robot must take every star.",
       vi: "Xếp lệnh vào các ô, bấm Chạy để robot lấy hết sao.",
@@ -59,6 +62,7 @@ export const LESSONS: readonly Lesson[] = [
         ["F", "L"],
       ],
     },
+    step: 900,
     text: {
       en: "Each command 2 runs all of row 2: forward, then turn left.",
       vi: "Mỗi lệnh 2 chạy cả hàng 2: đi thẳng rồi rẽ trái.",
@@ -89,6 +93,7 @@ export const LESSONS: readonly Lesson[] = [
       slots: [3],
       solution: [["F", "rL", "1"]],
     },
+    step: 900,
     text: {
       en: "The red turn only runs on red; on blue it is skipped.",
       vi: "Lệnh màu đỏ chỉ chạy ở ô đỏ, ô khác bỏ qua.",
@@ -121,8 +126,9 @@ export const tapsOf = (d: RobotData): string[] => [
   "run",
 ];
 
-/** Every command of a demo's run takes this long (ms): slower than in play. */
-export const STEP_MS = 440;
+/** The robot moves or turns this long (ms), then stands still until the next
+ * command, so that there is time to see which one it was. */
+const MOVE_MS = 400;
 
 /** The run of a lesson, as the guide draws it. */
 export type Scene = {
@@ -137,16 +143,24 @@ export type Scene = {
   css: string;
 };
 
-export function sceneOf({ id, demo }: Lesson): Scene {
+export function sceneOf({ id, demo, step }: Lesson): Scene {
   const film = filmOf(demo, demo.solution);
   const { frames } = film;
   const n = frames.length - 1;
-  const ms = n * STEP_MS;
+  const ms = n * step;
   const taps = tapsOf(demo);
   const to = taps.length - 1;
   const keyframes = (name: string, at: (i: number) => string) =>
     `@keyframes ${id}-${name} {${frames
       .map((_, i) => `${(100 * i) / n}% {${at(i)}}`)
+      .join(" ")}}`;
+  // Picture i stands from the end of its move to the start of the next one.
+  const poses = (name: string, pose: (f: Frame) => string) =>
+    `@keyframes ${id}-${name} {${frames
+      .map((f, i) => {
+        const from = Math.max(0, (i - 1) * step + MOVE_MS);
+        return `${(100 * from) / ms}%, ${(100 * i) / n}% {transform: ${pose(f)}}`;
+      })
       .join(" ")}}`;
   // The command that runs from picture i to the next; none at the end.
   const reads = (i: number) => frames[i + 1]?.at;
@@ -172,15 +186,12 @@ export function sceneOf({ id, demo }: Lesson): Scene {
       [...r].flatMap((_, x) => {
         if (!hasStar(demo.rows, x, y)) return [];
         const i = frames.findIndex((f) => f.taken.has(`${x} ${y}`));
-        return { x, y, at: (i - 0.3) * STEP_MS };
+        return { x, y, at: (i - 1) * step + 0.7 * MOVE_MS };
       }),
     ),
     css: [
-      keyframes("move", (i) => {
-        const f = frames[i];
-        return `transform: translate(${f?.x}px, ${f?.y}px)`;
-      }),
-      keyframes("turn", (i) => `transform: rotate(${frames[i]?.angle}deg)`),
+      poses("move", (f) => `translate(${f.x}px, ${f.y}px)`),
+      poses("turn", (f) => `rotate(${f.angle}deg)`),
       ...parts,
     ].join("\n"),
   };
