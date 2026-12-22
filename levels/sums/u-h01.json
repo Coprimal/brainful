@@ -1,0 +1,35 @@
+{
+  "id": "u-h01",
+  "type": "sums",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Find every rectangle whose digits add up to the target.",
+    "vi": "Tìm mọi hình chữ nhật có tổng các số đúng bằng số cần tìm."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Most of them are two cells wide. Blocks of six cells are worth a look.",
+      "vi": "Phần lớn các hình rộng hai ô. Hãy để ý cả các khối sáu ô."
+    },
+    {
+      "en": "The biggest digits stand close together: start around the 9s.",
+      "vi": "Các số lớn nhất đứng gần nhau: hãy bắt đầu quanh các số 9."
+    }
+  ],
+  "data": {
+    "rows": [
+      "671674",
+      "681475",
+      "311741",
+      "999128",
+      "275611",
+      "342727"
+    ],
+    "target": 23
+  }
+}

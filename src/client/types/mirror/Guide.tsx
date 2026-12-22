@@ -94,7 +94,7 @@ export default function MirrorGuide({ locale }: GuideProps) {
         <li>
           <svg
             class="pieces-demo__strip"
-            viewBox="0 0 6.4 3.2"
+            viewBox="0 0.35 6.4 2.5"
             aria-hidden="true"
           >
             <g transform="translate(1.55 1.6) scale(0.8)">
@@ -128,7 +128,11 @@ export default function MirrorGuide({ locale }: GuideProps) {
           <span>{RULES.join[locale]}</span>
         </li>
         <li>
-          <svg class="pieces-demo__strip" viewBox="0 0 10 4" aria-hidden="true">
+          <svg
+            class="pieces-demo__strip"
+            viewBox="0 0.45 10 3.1"
+            aria-hidden="true"
+          >
             <Shape of={WAYS[0]} k={3} x={1.5} y={2} />
             <Shape of={WAYS[1]} k={4} x={5} y={2} />
             <Shape of={WAYS[2]} k={6} x={8.4} y={2} />

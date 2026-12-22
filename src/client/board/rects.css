@@ -1,0 +1,20 @@
+/* Drawing a rectangle on a Grid (rects.tsx). Colors only from --board-*
+   variables. */
+
+/* The keyboard's first corner: a soft accent ring on its cell */
+.bf-cell[data-anchor] .bf-hit {
+  stroke: var(--board-accent);
+  stroke-width: 0.04;
+}
+
+/* The rectangle being drawn: a light accent fill and a crisp edge. It is a
+   unit square scaled to the rectangle (the stroke keeps its width), so it
+   glides from cell to cell after the pointer. */
+.bf-live {
+  fill: color-mix(in oklab, var(--board-accent) 14%, transparent);
+  stroke: var(--board-accent);
+  stroke-width: 2.5px;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition: transform var(--dur-press) var(--ease-out);
+}

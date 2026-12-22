@@ -1,3 +1,4 @@
+import { isRect, type Rect } from "../rect.ts";
 import type { VerifyResult } from "./common.ts";
 
 // The rules of the blocks type: a w x h grid (sides 4..10) with numbered
@@ -10,8 +11,6 @@ export const MAX_CELLS = MAX_SIDE * MAX_SIDE;
 
 export type Clue = { x: number; y: number; n: number };
 export type BlocksData = { w: number; h: number; clues: Clue[] };
-/** A rectangle: top-left cell (x, y), w columns wide, h rows high. */
-export type Rect = { x: number; y: number; w: number; h: number };
 
 const isInt = (v: unknown): v is number => Number.isInteger(v);
 
@@ -35,23 +34,6 @@ export function levelProblem(data: unknown): string | undefined {
   }
   if (sum !== w * h) return "the clues must add up to w x h";
   return undefined;
-}
-
-/** Whether `v` is a rectangle of whole cells inside a w x h board. */
-function isRect(v: unknown, w: number, h: number): v is Rect {
-  const r = (v ?? {}) as Partial<Record<string, unknown>>;
-  return (
-    isInt(r.x) &&
-    isInt(r.y) &&
-    isInt(r.w) &&
-    isInt(r.h) &&
-    r.x >= 0 &&
-    r.y >= 0 &&
-    r.w >= 1 &&
-    r.h >= 1 &&
-    r.x + r.w <= w &&
-    r.y + r.h <= h
-  );
 }
 
 /**

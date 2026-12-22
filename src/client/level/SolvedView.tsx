@@ -37,6 +37,7 @@ export function SolvedView({ solve, card, next, onPlayAgain, onShare }: Props) {
         {onShare && (
           <Button
             variant="icon"
+            class="btn--secondary"
             icon="share"
             label={t("level.share")}
             data-tip={t("level.share")}

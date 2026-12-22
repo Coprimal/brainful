@@ -1,0 +1,23 @@
+/* A guide's demo of dragging on a board (DragDemo.tsx). */
+
+/* A tap target: clear, with the game's soft hover tint while pressed */
+.drag-demo__tap {
+  fill: transparent;
+}
+
+.drag-demo__tap.is-pressed {
+  fill: var(--bf-hover);
+}
+
+/* The outline of a drag, as in the game (the frames write its transform) */
+.drag-demo__live {
+  fill: color-mix(in oklab, var(--board-accent) 14%, transparent);
+  stroke: var(--board-accent);
+  stroke-width: 2px;
+  transform-origin: 0 0;
+  opacity: 0;
+}
+
+.drag-demo__live.is-on {
+  opacity: 1;
+}

@@ -1,0 +1,32 @@
+{
+  "id": "u-e01",
+  "type": "sums",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Find every rectangle whose digits add up to the target.",
+    "vi": "Tìm mọi hình chữ nhật có tổng các số đúng bằng số cần tìm."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Look along the rows first, then down the columns.",
+      "vi": "Nhìn dọc theo các hàng trước, rồi đến các cột."
+    },
+    {
+      "en": "One rectangle has two cells, the other has three.",
+      "vi": "Một hình có hai ô, hình kia có ba ô."
+    }
+  ],
+  "data": {
+    "rows": [
+      "154",
+      "411",
+      "412"
+    ],
+    "target": 9
+  }
+}

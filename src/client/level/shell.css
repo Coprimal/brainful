@@ -197,8 +197,8 @@
 }
 
 /* Phone: the bar keeps one row (back, name, level, clock), and every button
-   moves to a toolbar fixed at the bottom of the screen: six equal tools, an
-   icon over a short label, clear of the home indicator. */
+   moves to a toolbar fixed at the bottom of the screen: six equal tools
+   (three once solved), an icon over a short label, clear of the home indicator. */
 @media (max-width: 560px) {
   .shell {
     padding-bottom: calc(64px + env(safe-area-inset-bottom));
@@ -226,7 +226,8 @@
     left: 0;
     z-index: 50;
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     gap: 0;
     padding: var(--space-1) max(var(--space-1), env(safe-area-inset-right))
       calc(var(--space-1) + env(safe-area-inset-bottom))

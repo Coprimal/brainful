@@ -1,4 +1,5 @@
-import type { BlocksData, Rect } from "./blocks-sim.ts";
+import type { Rect } from "../rect.ts";
+import type { BlocksData } from "./blocks-sim.ts";
 import { levelProblem } from "./blocks-sim.ts";
 
 // Counts every candidate rect tried, fitting or not, so it bounds the search.

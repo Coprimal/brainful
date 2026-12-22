@@ -159,10 +159,3 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
-/* Its toolbar on a phone has only four tools */
-@media (max-width: 560px) {
-  .shell__actions:has(.shell__more > :only-child) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}

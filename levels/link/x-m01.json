@@ -1,0 +1,80 @@
+{
+  "id": "x-m01",
+  "type": "link",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Join each pair of dots with a line. Lines never meet, and every cell is used.",
+    "vi": "Nối từng cặp chấm bằng một đường. Các đường không gặp nhau và mọi ô đều phải có đường đi qua."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Two dots side by side do not always want the shortest line.",
+      "vi": "Hai chấm sát nhau chưa chắc đã nối thẳng."
+    },
+    {
+      "en": "The line in the bottom left corner joins the two dots beside it.",
+      "vi": "Đường ở góc dưới bên trái nối hai chấm ngay cạnh góc đó."
+    }
+  ],
+  "data": {
+    "w": 5,
+    "h": 5,
+    "pairs": [
+      {
+        "a": {
+          "x": 2,
+          "y": 0
+        },
+        "b": {
+          "x": 4,
+          "y": 0
+        }
+      },
+      {
+        "a": {
+          "x": 4,
+          "y": 1
+        },
+        "b": {
+          "x": 2,
+          "y": 4
+        }
+      },
+      {
+        "a": {
+          "x": 1,
+          "y": 3
+        },
+        "b": {
+          "x": 1,
+          "y": 4
+        }
+      },
+      {
+        "a": {
+          "x": 0,
+          "y": 0
+        },
+        "b": {
+          "x": 2,
+          "y": 3
+        }
+      },
+      {
+        "a": {
+          "x": 0,
+          "y": 1
+        },
+        "b": {
+          "x": 2,
+          "y": 2
+        }
+      }
+    ]
+  }
+}
