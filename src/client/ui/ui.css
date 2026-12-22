@@ -299,24 +299,25 @@
   }
 }
 
-/* The name, one logo color per letter */
+/* The name, one logo color per letter. Thin letters look paler than the logo's
+   filled pieces, so they take the deeper shades. */
 .wordmark {
   white-space: nowrap;
 }
 
 .wordmark__letter:nth-child(5n + 1) {
-  color: var(--coral);
+  color: var(--coral-600);
 }
 .wordmark__letter:nth-child(5n + 2) {
-  color: var(--sky);
+  color: var(--sky-600);
 }
 .wordmark__letter:nth-child(5n + 3) {
-  /* The logo's deeper yellow: --sun alone is too pale for thin letters */
-  color: color-mix(in srgb, var(--sun), var(--sun-600));
+  /* Between the two: --sun-600 alone turns brown */
+  color: color-mix(in srgb, var(--sun) 25%, var(--sun-600));
 }
 .wordmark__letter:nth-child(5n + 4) {
-  color: var(--mint);
+  color: var(--mint-600);
 }
 .wordmark__letter:nth-child(5n + 5) {
-  color: var(--navy);
+  color: var(--navy-600);
 }
