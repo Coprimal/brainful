@@ -5,6 +5,7 @@ import type { MedalShape } from "../badges/Medal";
 import type { KeyRow } from "../help/script";
 import type { Locale } from "../i18n";
 import type { IconName } from "../ui/Icon";
+import { answer } from "./answer/entry.ts";
 import { balance } from "./balance/entry.ts";
 import { blocks } from "./blocks/entry.ts";
 import { fence } from "./fence/entry.ts";
@@ -111,6 +112,7 @@ export const clientTypes = {
   patch,
   scales,
   river,
+  answer,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

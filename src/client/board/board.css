@@ -275,6 +275,12 @@
   color: var(--muted);
 }
 
+.bf-pad__key--check {
+  border-color: transparent;
+  background: var(--ink);
+  color: var(--surface);
+}
+
 .bf-pad__key:active {
   transform: scale(0.97);
 }
@@ -288,7 +294,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .bf-pad__key:hover {
+  .bf-pad__key:not(.bf-pad__key--check):hover {
     background: var(--subtle);
   }
 }

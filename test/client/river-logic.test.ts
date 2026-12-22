@@ -129,6 +129,7 @@ describe("river: guide", () => {
   it("plays a legal way that ends with everyone across", () => {
     expect(new Set(STATES).size).toBe(STATES.length);
     expect(check(DEMO, DEMO_TRIPS?.trips ?? []).ok).toBe(true);
-    for (const text of [TEXT, ...Object.values(RULES)]) checkText(text);
+    for (const text of [TEXT, ...Object.values(RULES)])
+      expect(checkText(text)).toEqual([]);
   });
 });

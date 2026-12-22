@@ -1,0 +1,73 @@
+/* The "answer" board: the lines of clues, the field in the last one, and the
+   number pad. The shapes' colors are in shapes.css. */
+
+.answer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+/* The focusable board (role application); its width is set inline */
+.answer__board {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.answer__field rect {
+  fill: var(--board-cell);
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+}
+
+.answer__field text {
+  fill: var(--board-user);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.answer__field text.is-empty {
+  fill: var(--board-line-strong);
+}
+
+.answer__field.is-wrong rect {
+  fill: var(--board-error-bg);
+  stroke: var(--board-error);
+}
+
+.answer__field.is-wrong text {
+  fill: var(--board-error);
+}
+
+/* A shape's number, given by a hint or by the solved board */
+.answer__svg .answer-mark__n {
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* Solved: a wave of small hops */
+.answer__svg.is-solved .answer-pop {
+  animation: answer-pop var(--dur-slow) var(--ease-out)
+    calc(var(--i, 0) * var(--stagger));
+}
+
+@keyframes answer-pop {
+  45% {
+    transform: translateY(-0.12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer__svg.is-solved .answer-pop {
+    animation: none;
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "a-m01",
+  "type": "answer",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Every shape is a number. Which number is missing?",
+    "vi": "Mỗi hình là một số. Số còn thiếu là số nào?"
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Look for the line with only one kind of shape.",
+      "vi": "Tìm dòng chỉ có một loại hình."
+    }
+  ],
+  "data": {
+    "lines": [
+      "C + B = 13",
+      "A × B = 20",
+      "A + A + A = 12",
+      "B × C = ?"
+    ],
+    "answer": "40"
+  }
+}

@@ -1,0 +1,66 @@
+/* The "answer" guide: the demo board with its pad, then the rules (their list
+   is .guide-rules in help.css). */
+
+.ansg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.ansg-board {
+  display: block;
+  width: min(100%, 12rem);
+}
+
+.ansg-field {
+  fill: var(--board-cell);
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+}
+
+.ansg-digit {
+  fill: var(--board-user);
+  font-size: 0.6px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.ansg-digit.is-empty {
+  fill: var(--board-line-strong);
+}
+
+/* Under the first digit: hides the question mark */
+.ansg-typed {
+  fill: var(--board-cell);
+}
+
+.ansg-pad {
+  grid-template-columns: repeat(6, 28px);
+  gap: 5px;
+  width: auto;
+}
+
+.ansg-pad .bf-pad__key {
+  font-size: var(--text-sm);
+  cursor: default;
+}
+
+.ansg-strip {
+  display: flex;
+  flex: none;
+  justify-content: flex-start;
+  width: 118px;
+}
+
+.ansg-strip svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* A single line does not ask */
+.ansg-strip .answer-ask {
+  fill: none;
+}

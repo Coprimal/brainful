@@ -1,0 +1,30 @@
+{
+  "id": "a-h01",
+  "type": "answer",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Every shape is a number. Which number is missing?",
+    "vi": "Mỗi hình là một số. Số còn thiếu là số nào?"
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Add up the first three lines: every shape in them is there twice.",
+      "vi": "Cộng ba dòng đầu lại: mỗi hình trong đó có mặt đúng hai lần."
+    }
+  ],
+  "data": {
+    "lines": [
+      "A + B = 11",
+      "B + C = 15",
+      "A + C = 12",
+      "A × D = C + C + C",
+      "(C + D) × B = ?"
+    ],
+    "answer": "98"
+  }
+}

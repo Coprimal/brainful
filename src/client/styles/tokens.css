@@ -84,6 +84,7 @@
   --accent-patch: var(--violet-600);
   --accent-scales: var(--orange-600);
   --accent-river: var(--teal-600);
+  --accent-answer: var(--plum-600);
 
   /* Spacing */
   --space-1: 4px;

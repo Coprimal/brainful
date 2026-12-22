@@ -1,0 +1,86 @@
+/* The lines of clues (Shapes.tsx), for the view and the guide. Colors only
+   from --board-* variables; units are board units. */
+
+.answer-paper {
+  fill: var(--board-cell);
+}
+
+.answer-frame {
+  fill: none;
+  stroke: var(--board-line-strong);
+  stroke-width: 0.04;
+}
+
+.answer-rule {
+  fill: none;
+  stroke: var(--board-line);
+  stroke-width: 0.03;
+}
+
+/* The last line asks */
+.answer-ask {
+  fill: var(--board-highlight);
+}
+
+.answer-num,
+.answer-sign,
+.answer-mark__n {
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.answer-num {
+  fill: var(--board-ink);
+  font-size: 0.56px;
+  font-weight: 600;
+}
+
+.answer-sign {
+  fill: var(--board-clue-ink);
+  font-size: 0.7px;
+  font-weight: 500;
+}
+
+/* The font draws it smaller than the other signs */
+.answer-sign.is-times {
+  font-size: 0.9px;
+  font-weight: 400;
+}
+
+.answer-mark {
+  --hue: var(--board-region-4);
+}
+
+.answer-mark.is-b {
+  --hue: var(--board-region-2);
+}
+
+.answer-mark.is-c {
+  --hue: var(--board-region-1);
+}
+
+.answer-mark.is-d {
+  --hue: var(--board-region-3);
+}
+
+.answer-mark.is-e {
+  --hue: var(--board-region-9);
+}
+
+.answer-mark.is-f {
+  --hue: var(--board-region-6);
+}
+
+.answer-mark path {
+  fill: var(--hue);
+  stroke: color-mix(in oklab, var(--board-ink) 42%, var(--hue));
+  stroke-width: 0.05;
+  stroke-linejoin: round;
+}
+
+.answer-mark__n {
+  fill: var(--board-ink);
+  font-weight: 700;
+}

@@ -1,0 +1,28 @@
+{
+  "id": "a-e01",
+  "type": "answer",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Every shape is a number. Which number is missing?",
+    "vi": "Mỗi hình là một số. Số còn thiếu là số nào?"
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "The first line has only one shape. Start there.",
+      "vi": "Dòng đầu chỉ có một loại hình. Hãy bắt đầu từ đó."
+    }
+  ],
+  "data": {
+    "lines": [
+      "A + A = 10",
+      "A + B = 11",
+      "B + B = ?"
+    ],
+    "answer": "12"
+  }
+}

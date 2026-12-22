@@ -56,7 +56,7 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales` and `river` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river` and `answer` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
 As a guide to sizes:
 
@@ -76,6 +76,7 @@ As a guide to sizes:
 | `patch` | up to 4 pieces, none has to be turned; at each step some cell can be covered in one way only | 5 or 6 pieces, one or two have to be turned | 6 pieces and more, most have to be turned |
 | `scales` | 1 scale, up to 4 weights, and putting the heaviest one left on the lighter pan solves it | 2 scales, 4 or 5 weights, small numbers | 3 scales, 6 weights and more, some scales need a weight on both sides |
 | `river` | up to 5 trips, and only the rower ever comes back | 5 to 7 trips the same way, with two pairs or more to keep apart | 7 trips and more, and someone has to be taken back |
+| `answer` (every shape is a whole number from 0 to 99) | 2 shapes, sums up to 20, and each line brings one new shape | 3 shapes, one multiplication, and the line to start with is not the first | 4 shapes and more, and some have to be found from two lines together |
 
 ### The puzzle data
 

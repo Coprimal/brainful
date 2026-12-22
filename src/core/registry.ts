@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type { Level } from "./level.ts";
+import * as answer from "./types/answer.ts";
 import * as balance from "./types/balance.ts";
 import * as blocks from "./types/blocks.ts";
 import type { VerifyResult } from "./types/common.ts";
@@ -49,6 +50,7 @@ export const registry = {
   patch,
   scales,
   river,
+  answer,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;
