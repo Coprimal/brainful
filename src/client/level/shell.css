@@ -67,6 +67,12 @@
   font-weight: var(--weight-semibold);
 }
 
+/* As far from the name as a space, with the chip a little further */
+.shell__bar .level-no {
+  margin-inline: calc(-1 * var(--space-1)) var(--space-1);
+  font-weight: var(--weight-semibold);
+}
+
 .shell__spacer {
   flex: 1 1 0;
 }

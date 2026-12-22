@@ -17,7 +17,7 @@ import { type Locale, useLocale, useT } from "../i18n";
 import { game, type Solve, useGame } from "../store/game.ts";
 import type { ClientType, ViewProps } from "../types/registry";
 import { Button } from "../ui/Button";
-import { DifficultyChip, NumberChip } from "../ui/Chip";
+import { DifficultyChip, LevelNo } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
 import { toast } from "../ui/Toast";
 import { Celebrate } from "./Celebrate";
@@ -35,7 +35,7 @@ type TopBarProps = {
   /** The list of this type's levels. */
   typeHref?: string;
   difficulty: Level["difficulty"];
-  /** The level's number within its type, shown as a "#n" chip. */
+  /** The level's number within its type, shown as "#n". */
   no?: number;
   /** The timer node (a <Timer /> in the shell). */
   timer: ComponentChildren;
@@ -61,7 +61,7 @@ export function ShellTopBar(props: TopBarProps) {
         <a class="shell__type" href={props.typeHref}>
           {props.typeName}
         </a>
-        {props.no !== undefined && <NumberChip no={props.no} />}
+        {props.no !== undefined && <LevelNo no={props.no} />}
         <DifficultyChip difficulty={props.difficulty} />
         <span class="shell__spacer" />
         {props.timer}

@@ -14,7 +14,7 @@ import { Timer } from "../level/Timer";
 import { useModal } from "../modal";
 import { clientTypes } from "../types/registry";
 import { Button } from "../ui/Button";
-import { DifficultyChip, NumberChip, TimedChip } from "../ui/Chip";
+import { DifficultyChip, LevelNo, TimedChip } from "../ui/Chip";
 import { ICON_NAMES, Icon } from "../ui/Icon";
 import { toast } from "../ui/Toast";
 import "./pages.css";
@@ -281,7 +281,7 @@ function Chips() {
   return (
     <Section title={t("styleguide.chips")}>
       <div class="row">
-        <NumberChip no={12} />
+        <LevelNo no={12} />
         <DifficultyChip difficulty="easy" />
         <DifficultyChip difficulty="medium" />
         <DifficultyChip difficulty="hard" />

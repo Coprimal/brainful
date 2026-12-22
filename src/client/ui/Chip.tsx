@@ -14,10 +14,10 @@ export function DifficultyChip({ difficulty }: { difficulty: Difficulty }) {
 }
 
 /** The level's number within its type, "#n"; read aloud as "Level n". */
-export function NumberChip({ no }: { no: number }) {
+export function LevelNo({ no }: { no: number }) {
   const t = useT();
   return (
-    <span class="chip chip--no">
+    <span class="level-no">
       <span aria-hidden="true">#{no}</span>
       <span class="sr-only">{t("level.no", { n: String(no) })}</span>
     </span>
