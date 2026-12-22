@@ -1,5 +1,6 @@
 import { utcDay } from "../../core/day.ts";
 import { freezeDays, streakOf } from "../../core/economy/streak.ts";
+import { useAdmin } from "../admin.ts";
 import { addMessages, useT } from "../i18n";
 import { type GameState, useGame, useMe } from "../store/game.ts";
 import { Button } from "../ui/Button";
@@ -23,10 +24,11 @@ addMessages({
 export const streakNow = ({ daySolves, ledger }: GameState) =>
   streakOf(Object.keys(daySolves), freezeDays(ledger), utcDay(Date.now()));
 
-/** The top bar's stars, the streak once there is one, and who is playing. */
+/** The top bar's stars, the streak once there is one, and who is playing: a guest in admin mode gets the way to /admin. */
 export function PlayerBar() {
   const t = useT();
   const me = useMe();
+  const admin = useAdmin();
   const game = useGame();
   const { current } = streakNow(game);
   const stars = String(game.balance);
@@ -65,7 +67,12 @@ export function PlayerBar() {
           {t("player.profile")} {me?.nickname}
         </span>
       </a>
-      {!me && (
+      {!me && admin && (
+        <a class="btn btn--secondary btn--sm" href="/admin">
+          Admin
+        </a>
+      )}
+      {!me && !admin && (
         <Button
           variant="secondary"
           size="sm"

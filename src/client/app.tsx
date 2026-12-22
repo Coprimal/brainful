@@ -3,7 +3,6 @@ import { useEffect, useState } from "preact/hooks";
 import { LocationProvider, Route, Router, useLocation } from "preact-iso";
 import { PlayerBar } from "./account/PlayerBar";
 import { SignIn } from "./account/SignIn";
-import { useAdmin } from "./admin.ts";
 import { BadgeParty } from "./badges/BadgeParty";
 import { useT } from "./i18n";
 import { Welcome } from "./onboard/Welcome";
@@ -113,7 +112,6 @@ const PlayPage = lazyPage(
 );
 
 function TopBar() {
-  const admin = useAdmin();
   return (
     <header class="topbar">
       <div class="topbar__in">
@@ -130,11 +128,6 @@ function TopBar() {
           </span>
         </a>
         <SiteNav />
-        {admin && (
-          <a class="chip topbar__admin" href="/admin">
-            Admin
-          </a>
-        )}
         <PlayerBar />
         <LanguageMenu />
       </div>
