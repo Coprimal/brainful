@@ -1,0 +1,33 @@
+{
+  "id": "u-m01",
+  "type": "sums",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Find every rectangle whose digits add up to the target.",
+    "vi": "Tìm mọi hình chữ nhật có tổng các số đúng bằng số cần tìm."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Not all of them lie in one line: look at squares of four cells too.",
+      "vi": "Không phải hình nào cũng nằm trên một đường thẳng: hãy nhìn cả các ô vuông bốn ô."
+    },
+    {
+      "en": "The 7s need only a little more to reach 11.",
+      "vi": "Các số 7 chỉ cần thêm một chút là đủ 11."
+    }
+  ],
+  "data": {
+    "rows": [
+      "1471",
+      "4315",
+      "1767",
+      "2114"
+    ],
+    "target": 11
+  }
+}

@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { Level } from "../../src/core/level.ts";
+import type { Rect } from "../../src/core/rect.ts";
 import { schema, unique, verify } from "../../src/core/types/blocks.ts";
-import type { BlocksData, Rect } from "../../src/core/types/blocks-sim.ts";
+import type { BlocksData } from "../../src/core/types/blocks-sim.ts";
 import { check, levelProblem } from "../../src/core/types/blocks-sim.ts";
 import { solve } from "../../src/core/types/blocks-solve.ts";
 

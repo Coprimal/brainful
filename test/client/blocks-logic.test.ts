@@ -7,18 +7,16 @@ import {
   blockAt,
   complete,
   covers,
-  inRect,
   nextHint,
   overlaps,
   pickTint,
   place,
   reasons,
-  rectOf,
-  rectsOf,
   regionMap,
   removeAt,
   reviewBlocks,
 } from "../../src/client/types/blocks/logic.ts";
+import { inRect, rectOf, rectsOf } from "../../src/core/rect.ts";
 import { type BlocksData, check } from "../../src/core/types/blocks-sim.ts";
 import { solve } from "../../src/core/types/blocks-solve.ts";
 

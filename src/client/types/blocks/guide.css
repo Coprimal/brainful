@@ -7,7 +7,6 @@
 
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
   width: 100%;
   max-width: none;
   margin: 0 auto;
@@ -63,28 +62,6 @@
   font-size: var(--text-xs);
   line-height: var(--leading-tight);
   text-align: left;
-}
-
-/* A tap target: clear, with the game's soft hover tint while pressed */
-.blkg-tap {
-  fill: transparent;
-}
-
-.blkg-tap.is-pressed {
-  fill: var(--bf-hover);
-}
-
-/* The outline of a drag, as in the game (the frames write its transform) */
-.blkg-live {
-  fill: color-mix(in oklab, var(--board-accent) 14%, transparent);
-  stroke: var(--board-accent);
-  stroke-width: 2px;
-  transform-origin: 0 0;
-  opacity: 0;
-}
-
-.blkg-live.is-on {
-  opacity: 1;
 }
 
 /* Visually hidden, read by assistive tech */

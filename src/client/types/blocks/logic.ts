@@ -1,40 +1,29 @@
 import {
+  bare,
+  inRect,
+  type Rect,
+  rectsOf,
+  sameRect,
+} from "../../../core/rect.ts";
+import {
   type BlocksData,
   type Clue,
   check,
-  type Rect,
 } from "../../../core/types/blocks-sim.ts";
 import { solve } from "../../../core/types/blocks-solve.ts";
 
-// The pure part of the blocks board: rectangles from two corners, placing
-// (a new block replaces the ones it overlaps, so the board never holds an
-// overlap) and removing blocks, each block's broken rule, the full-cover
-// test, the tints and the next hint. A block is a core Rect plus its tint
+// The pure part of the blocks board: placing (a new block replaces the ones it
+// overlaps, so the board never holds an overlap) and removing blocks, each
+// block's broken rule, the full-cover test, the tints and the next hint. A block is a core Rect plus its tint
 // (1..9, --board-region-<tint>), chosen once when it is placed so removing
 // another never recolors it. No DOM, no i18n.
 
-export type Cell = { x: number; y: number };
 export type Block = Rect & { tint: number };
 /** What a block breaks, one reason each: a missing or second number first. */
 export type Reason = "no-clue" | "two-clues" | "area";
 
 /** Tints of the region palette (--board-region-1..9). */
 export const TINTS = 9;
-
-/** The rectangle with corners a and b (any two opposite cells). */
-export function rectOf(a: Cell, b: Cell): Rect {
-  return {
-    x: Math.min(a.x, b.x),
-    y: Math.min(a.y, b.y),
-    w: Math.abs(a.x - b.x) + 1,
-    h: Math.abs(a.y - b.y) + 1,
-  };
-}
-
-/** Whether cell (x, y) lies in r. */
-export function inRect(r: Rect, x: number, y: number): boolean {
-  return x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
-}
 
 /** Whether two rectangles share a cell. */
 export function overlaps(a: Rect, b: Rect): boolean {
@@ -51,13 +40,6 @@ function touches(a: Rect, b: Rect): boolean {
   const end = a.y + a.h === b.y || b.y + b.h === a.y;
   return (ys && side) || (xs && end);
 }
-
-/** Whether two rectangles are the same cells. */
-export const sameRect = (a: Rect, b: Rect) =>
-  a.x === b.x && a.y === b.y && a.w === b.w && a.h === b.h;
-
-/** The plain rectangle of a block: the submission's shape (strict). */
-export const bare = ({ x, y, w, h }: Rect): Rect => ({ x, y, w, h });
 
 /**
  * A tint for r that no block it touches has (besides the ones r replaces),
@@ -141,11 +123,6 @@ export function covers(
 /** Full cover and no block breaks a rule: time to hand it to the verifier. */
 export function complete(data: BlocksData, blocks: readonly Rect[]): boolean {
   return covers(data, blocks) && reasons(data, blocks).every((r) => r === null);
-}
-
-/** The blocks as the submission's rects, in reading order. */
-export function rectsOf(blocks: readonly Rect[]): Rect[] {
-  return blocks.map(bare).sort((a, b) => a.y - b.y || a.x - b.x);
 }
 
 /** Region id per cell, [y][x], for Grid's tinted regions: 0 off any block,

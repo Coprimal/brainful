@@ -14,7 +14,8 @@ import {
   TEXT,
   targetsOf,
 } from "../../src/client/types/blocks/guide-data.ts";
-import { reasons, rectsOf } from "../../src/client/types/blocks/logic.ts";
+import { reasons } from "../../src/client/types/blocks/logic.ts";
+import { rectsOf } from "../../src/core/rect.ts";
 import { check } from "../../src/core/types/blocks-sim.ts";
 
 const strip = (rule: string) => STRIPS.find((s) => s.rule === rule) as Strip;

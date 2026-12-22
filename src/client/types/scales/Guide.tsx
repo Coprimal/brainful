@@ -70,7 +70,7 @@ function Strip({ d, play }: { d: ScalesData; play: Play }) {
   return (
     <svg
       class={s.level ? "scalesg-strip is-level" : "scalesg-strip"}
-      viewBox={`0 0.4 ${W} ${SCALE_H - 0.3}`}
+      viewBox={`0 0.55 ${W} ${SCALE_H - 0.5}`}
       aria-hidden="true"
     >
       <Stand />

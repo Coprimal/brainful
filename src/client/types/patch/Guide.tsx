@@ -24,7 +24,7 @@ export default function PatchGuide({ locale }: GuideProps) {
         <li>
           <svg
             class="pieces-demo__strip"
-            viewBox="0 0 6 3.2"
+            viewBox="0 0.35 6 2.5"
             aria-hidden="true"
           >
             <g transform="translate(1.55 1.6) scale(0.8)">

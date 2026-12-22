@@ -24,6 +24,7 @@ import { scales } from "./scales/entry.ts";
 import { slide } from "./slide/entry.ts";
 import { stroke } from "./stroke/entry.ts";
 import { sudoku6 } from "./sudoku6/entry.ts";
+import { sums } from "./sums/entry.ts";
 import { trail } from "./trail/entry.ts";
 
 // Client side of the puzzle types: one folder per type (`<type>/`), its view
@@ -117,6 +118,7 @@ export const clientTypes = {
   answer,
   robot,
   mirror,
+  sums,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

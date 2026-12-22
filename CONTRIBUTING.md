@@ -56,7 +56,7 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot` and `mirror` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror` and `sums` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
 As a guide to sizes:
 
@@ -79,6 +79,7 @@ As a guide to sizes:
 | `answer` (every shape is a whole number from 0 to 99) | 2 shapes, sums up to 20, and each line brings one new shape | 3 shapes, one multiplication, and the line to start with is not the first | 4 shapes and more, and some have to be found from two lines together |
 | `robot` | 1 row, up to 6 moves and turns, no call and no color | 2 rows, one of them a part of the way that repeats, no color | a row that runs itself, with colors that decide what it does |
 | `mirror` | 2 pieces that need no turn, with more than one way to a mirror line | 3 pieces, no two of them a mirror pair, and one has to be turned; about 1 way in 100 to join them wins | 3 pieces and more, no two of them a mirror pair; at most 1 way in 300 wins |
+| `sums` | 3×3, up to 3 to find, each 2 or 3 cells in one line | 4×4, 3 or 4 to find, one of them 2 cells wide and high | 6×6 and up, 6 to 8 to find, most of them 2 cells wide or more |
 
 ### The puzzle data
 
@@ -142,7 +143,7 @@ Open an issue first, so we can agree on the idea. Then, in a **first PR**, the c
 | `src/core/types/<type>.ts` | `schema` (zod, the shape of `data`), `verify(level, submission)`, `solution(data)`, `allowsTimeLimit`, and `unique(data)` when a puzzle must have one solution (its solver goes in `<type>-solve.ts`). |
 | `src/client/types/<type>/entry.ts` | Its name in `en` and `vi`, accent, icon, art tile, badge `medal` and lazy `view` and `guide`. Loaded with the first page: keep it tiny. |
 | `src/client/types/<type>/View.tsx` | The board, for pointer, touch and keyboard. Keep `tabindex="0"` on the board or its current cell: the page hands it the keys, so no click is needed first. |
-| `src/client/types/<type>/Guide.tsx`, `guide-data.ts` | "How to play": a looping demo and the `keys` rows. |
+| `src/client/types/<type>/Guide.tsx`, `guide-data.ts` | "How to play": a looping demo and the `keys` rows. Rules stand close together: use `.guide-rules`, and leave no empty room above or below a picture. |
 | `src/client/types/<type>/Art.tsx` | The tile, never a real level, and the medal: one bold shape, white in a mask, cut into four puzzle pieces (see it on `/styleguide`). |
 | `src/core/registry.ts`, `src/client/types/registry.ts` | One import and one line in each. |
 | `test/core/<type>.test.ts`, `test/client/<type>-*.test.ts` | The rules, the solver and the board's logic. |

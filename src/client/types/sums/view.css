@@ -1,0 +1,76 @@
+/* The sums board: the goal above it, the finds outlined on it. */
+
+.sums {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  outline: none;
+}
+
+.sums .bf-grid {
+  -webkit-touch-callout: none;
+}
+
+.sums[data-state="review"] .bf-cell {
+  cursor: default;
+}
+
+.sums__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.sums__left {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Read by assistive tech only: the sum of a wrong rectangle */
+.sums__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sums__wrong {
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+/* A rectangle just found, or drawn again, settles in once */
+.sums__find.is-new .sums__outline {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sums-found var(--dur-slow) var(--ease-out);
+}
+
+@keyframes sums-found {
+  0% {
+    transform: scale(1.03);
+    stroke-width: 0.12;
+  }
+}
+
+.sums__pop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Solved: a diagonal wave of small lifts, one digit after another */
+.sums__pop.is-solved {
+  animation: sums-pop var(--dur-slow) var(--ease-out)
+    calc(var(--i, 0) * var(--stagger));
+}
+
+@keyframes sums-pop {
+  45% {
+    transform: scale(1.14);
+  }
+}

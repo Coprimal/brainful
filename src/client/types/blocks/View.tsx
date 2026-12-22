@@ -1,27 +1,27 @@
 import type { RefObject } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import type { BlocksData, Rect } from "../../../core/types/blocks-sim.ts";
+import {
+  inRect,
+  type Rect,
+  rectOf,
+  rectsOf,
+  sameRect,
+} from "../../../core/rect.ts";
+import type { BlocksData } from "../../../core/types/blocks-sim.ts";
 import { Grid as Board, type CellAttrs } from "../../board/Grid";
-import { tick } from "../../board/haptic";
-import { useBoardKeys } from "../../board/keys";
-import { useBoardPointer } from "../../board/pointer";
+import { LiveRect, useRectDraw } from "../../board/rects";
 import { addMessages, useT } from "../../i18n";
 import type { ViewProps } from "../registry";
 import {
   type Block,
   blockAt,
-  type Cell,
   complete,
-  inRect,
   nextHint,
   place,
   reasons,
-  rectOf,
-  rectsOf,
   regionMap,
   removeAt,
   reviewBlocks,
-  sameRect,
 } from "./logic.ts";
 import { AreaBadge, ClueDisc } from "./Shapes.tsx";
 import "./view.css";
@@ -50,11 +50,6 @@ addMessages({
 type Blocks = readonly Block[];
 // A counter for keyed one-shot animations (settle, hint ring).
 type Shot = Rect & { n: number };
-/** A pointer gesture: pressed on `a`, now on `b`; `moved` once it entered
- * another cell (else its release is a tap). */
-type Press = { a: Cell; b: Cell; moved: boolean; n: number };
-/** The live outline: corners a and b; `n` keys one gesture. */
-type Live = { a: Cell; b: Cell; n: number };
 
 export default function BlocksView(props: ViewProps) {
   const { level, mode, onSubmit, resetKey, undoKey, onCanUndo, hintKey } =
@@ -74,10 +69,6 @@ export default function BlocksView(props: ViewProps) {
   // The last block put down (settles in) and the last hint (a ring pulses once).
   const [placed, setPlaced] = useState<Shot | null>(null);
   const [hinted, setHinted] = useState<Shot | null>(null);
-  // A pointer drag's outline, and the keyboard's first corner.
-  const [drag, setDrag] = useState<Live | null>(null);
-  const [anchor, setAnchorState] = useState<Cell | null>(null);
-  const anchorRef = useRef<Cell | null>(null);
   const count = useRef(0);
   const rootRef = useRef<SVGSVGElement>(null) as RefObject<SVGSVGElement>;
 
@@ -88,10 +79,6 @@ export default function BlocksView(props: ViewProps) {
   const markSolved = (on: boolean) => {
     solvedRef.current = on;
     setSolved(on);
-  };
-  const setAnchor = (c: Cell | null) => {
-    anchorRef.current = c;
-    setAnchorState(c);
   };
 
   /** Shows `next` as one undoable step; a full, rule-keeping board submits. */
@@ -127,12 +114,6 @@ export default function BlocksView(props: ViewProps) {
     commit(removeAt(blocksRef.current, x, y), { hint: hint ? hit : undefined });
   };
 
-  /** A tap: a block there goes, an empty cell gets a 1 x 1 block. */
-  const tap = (c: Cell) => {
-    if (blockAt(blocksRef.current, c.x, c.y)) erase(c.x, c.y);
-    else draw(rectOf(c, c));
-  };
-
   const undo = () => {
     if (review) return;
     const prev = history.current.pop();
@@ -140,7 +121,7 @@ export default function BlocksView(props: ViewProps) {
     show(prev);
     setPlaced(null);
     setHinted(null);
-    setAnchor(null);
+    drop();
   };
 
   // Review shows the solved blocks with no input; leaving it for play never happens.
@@ -160,8 +141,7 @@ export default function BlocksView(props: ViewProps) {
     markSolved(false);
     setPlaced(null);
     setHinted(null);
-    setDrag(null);
-    setAnchor(null);
+    drop();
   }, [resetKey]); // eslint-disable-line
 
   const firstUndo = useRef(true);
@@ -179,7 +159,7 @@ export default function BlocksView(props: ViewProps) {
     if (hintKey === lastHint.current) return;
     lastHint.current = hintKey;
     if (review || solvedRef.current) return;
-    setAnchor(null);
+    drop();
     const hnt = nextHint(data, blocksRef.current);
     if (hnt?.kind === "remove") erase(hnt.rect.x, hnt.rect.y, true);
     else if (hnt) draw(hnt.rect, true);
@@ -192,55 +172,21 @@ export default function BlocksView(props: ViewProps) {
   const regions = useMemo(() => regionMap(data, blocks), [data, blocks]);
   const broken = reasons(data, blocks);
 
-  const focusCell = (x: number, y: number) => {
-    // The roving focus follows, so the arrows go on from the tapped cell.
-    rootRef.current
-      ?.querySelector<SVGElement>(`[data-x="${x}"][data-y="${y}"]`)
-      ?.focus({ preventScroll: true });
-  };
-
   // A press on an empty cell shows a 1 x 1 outline at once; a press on a
-  // block shows one only once it drags on. Release: a drag places its
-  // rectangle, a tap (it never entered another cell) takes the block away or
-  // places a 1 x 1 block.
-  const press = useRef<Press | null>(null);
-  const gestures = useRef(0);
-  useBoardPointer(rootRef, {
+  // block shows one only once it drags on. A tap takes the block there away,
+  // or puts a 1 x 1 block down.
+  const { live, drop, focus, cellProps, ...input } = useRectDraw(rootRef, {
     cols: w,
     rows: h,
     enabled: !review,
-    onDown: (c) => {
-      setAnchor(null);
-      focusCell(c.x, c.y);
-      press.current = null;
-      setDrag(null);
-      if (solvedRef.current) return;
-      const n = ++gestures.current;
-      press.current = { a: c, b: c, moved: false, n };
-      if (!blockAt(blocksRef.current, c.x, c.y)) setDrag({ a: c, b: c, n });
+    open: () => !solvedRef.current,
+    waits: (c) => !!blockAt(blocksRef.current, c.x, c.y),
+    onRect: draw,
+    onTap: (c) => {
+      if (blockAt(blocksRef.current, c.x, c.y)) erase(c.x, c.y);
+      else draw(rectOf(c, c));
     },
-    onEnter: (c, kind) => {
-      const p = press.current;
-      if (!p) return;
-      p.b = c;
-      p.moved = true;
-      setDrag({ a: p.a, b: c, n: p.n });
-      tick(kind);
-    },
-    onUp: () => {
-      const p = press.current;
-      press.current = null;
-      setDrag(null);
-      if (!p) return;
-      if (p.moved) draw(rectOf(p.a, p.b));
-      else tap(p.a);
-    },
-  });
-
-  const keys = useBoardKeys({
-    cols: w,
-    rows: h,
-    label: (x, y) => {
+    label: (x, y, first) => {
       const parts = [
         t("blocks.cell", { row: String(y + 1), col: String(x + 1) }),
       ];
@@ -251,46 +197,25 @@ export default function BlocksView(props: ViewProps) {
       if (b) parts.push(t("blocks.in", { n: String(b.w * b.h) }));
       else parts.push(t("blocks.free"));
       if (broken[i]) parts.push(t("blocks.clash"));
-      if (anchor?.x === x && anchor.y === y) parts.push(t("blocks.anchor"));
+      if (first) parts.push(t("blocks.anchor"));
       return parts.join(", ");
-    },
-    // Space or Enter: the first corner, then the second places the block.
-    onActivate: (c) => {
-      if (solvedRef.current) return;
-      const a = anchorRef.current;
-      if (!a) {
-        setAnchor(c);
-        return;
-      }
-      setAnchor(null);
-      draw(rectOf(a, c));
     },
   });
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (review || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (!(e.target as Element | null)?.closest?.(".bf-grid")) return;
-    const { x, y } = keys.focus;
-    if (e.key === "Delete" || e.key === "Backspace") {
+    if (
+      (e.key === "Delete" || e.key === "Backspace") &&
+      (e.target as Element | null)?.closest?.(".bf-grid")
+    ) {
       e.preventDefault();
-      setAnchor(null);
-      erase(x, y);
+      drop();
+      erase(focus.x, focus.y);
       return;
     }
-    if (e.key === "Escape") {
-      if (!anchorRef.current) return;
-      e.preventDefault();
-      e.stopPropagation();
-      setAnchor(null);
-      return;
-    }
-    keys.onKeyDown(e);
+    input.onKeyDown(e);
   };
 
-  // The rectangle being drawn: the pointer's, else the keyboard's from its
-  // first corner to the focused cell.
-  const live: Live | null =
-    drag ?? (anchor && !review ? { a: anchor, b: keys.focus, n: -1 } : null);
   const liveRect = live ? rectOf(live.a, live.b) : null;
 
   const renderCell = (x: number, y: number) => {
@@ -318,12 +243,6 @@ export default function BlocksView(props: ViewProps) {
     );
   };
 
-  const cellProps = (x: number, y: number): CellAttrs =>
-    ({
-      ...keys.cellProps(x, y),
-      "data-anchor": anchor?.x === x && anchor.y === y ? "" : undefined,
-    }) as CellAttrs;
-
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: key events bubble from the focusable cells inside
     <div
@@ -342,7 +261,7 @@ export default function BlocksView(props: ViewProps) {
         regions={regions}
         regionTints
         renderCell={renderCell}
-        cellProps={review ? undefined : cellProps}
+        cellProps={review ? undefined : (x, y) => cellProps(x, y) as CellAttrs}
       >
         {placed && !review && (
           <rect
@@ -367,18 +286,7 @@ export default function BlocksView(props: ViewProps) {
             />
           ) : null,
         )}
-        {live && liveRect && (
-          <rect
-            key={live.n}
-            class="blocks__live"
-            width={1}
-            height={1}
-            vector-effect="non-scaling-stroke"
-            style={{
-              transform: `translate(${liveRect.x}px, ${liveRect.y}px) scale(${liveRect.w}, ${liveRect.h})`,
-            }}
-          />
-        )}
+        {live && <LiveRect live={live} />}
         {hinted && !review && (
           <rect
             key={hinted.n}

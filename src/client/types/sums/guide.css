@@ -1,0 +1,29 @@
+/* The sums guide: the demo's goal and board, and a strip beside each rule (a
+   sum badge sticks out of its strip). */
+
+.sumsg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sumsg-board {
+  width: 150px;
+}
+
+.sumsg-strip {
+  flex: none;
+  width: 100px;
+}
+
+/* A dot is a ring from the start; its find fills it */
+.demo .sums__dot[data-after] {
+  opacity: 1;
+  transform: none;
+}
+
+.demo .sums__dot.is-on {
+  background: var(--sums-ink);
+  box-shadow: none;
+}

@@ -1,4 +1,6 @@
-import type { Clue, Rect } from "../../../core/types/blocks-sim.ts";
+import { type Rect, rectOf } from "../../../core/rect.ts";
+import type { Clue } from "../../../core/types/blocks-sim.ts";
+import type { Kind } from "../../help/drag.ts";
 import type { DemoText, KeyRow } from "../../help/script.ts";
 import type { Band } from "../../help/tap.ts";
 import type { Locale } from "../../i18n";
@@ -8,7 +10,6 @@ import {
   place,
   type Reason,
   reasons,
-  rectOf,
   removeAt,
 } from "./logic.ts";
 
@@ -160,7 +161,6 @@ export function piecesOf(s: Strip): Piece[] {
   return out;
 }
 
-export type Kind = "tap" | "start" | "end";
 export type Target = { id: string; x: number; y: number; kind: Kind };
 
 /** The hand's targets on strip k, in order: a tap's cell, or a drag's two
