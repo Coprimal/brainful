@@ -47,6 +47,7 @@ type TopBarProps = {
   onHeart(): void;
   onHelp(): void;
   onShare(): void;
+  onFeedback(): void;
 };
 
 /** Back to the page before this one; a level opened directly has none, so its link leads home. */
@@ -69,6 +70,7 @@ export function ShellTopBar(props: TopBarProps) {
           href="/"
           onClick={goBack}
           aria-label={t("common.back")}
+          data-tip={t("common.back")}
         >
           <Icon name="back" size={20} />
         </a>
@@ -87,21 +89,32 @@ export function ShellTopBar(props: TopBarProps) {
             class={props.hearted ? "is-hearted" : undefined}
             aria-pressed={!!props.hearted}
             label={t("level.favorite")}
+            data-tip={t("level.favorite")}
             onClick={props.onHeart}
           />
           <Button
             variant="icon"
             icon="share"
             label={t("level.share")}
+            data-tip={t("level.share")}
             onClick={props.onShare}
           />
           <Button
             variant="icon"
             icon="help"
             label={t("level.help")}
+            data-tip={t("level.help")}
             onClick={props.onHelp}
           />
         </span>
+        {/* Stays here on a phone too: the bottom toolbar is full */}
+        <Button
+          variant="icon"
+          icon="flag"
+          label={t("feedback.title")}
+          data-tip={t("feedback.title")}
+          onClick={props.onFeedback}
+        />
       </div>
     </header>
   );
@@ -430,6 +443,7 @@ export function LevelShell({
         onHeart={heart}
         onHelp={openHelp}
         onShare={share}
+        onFeedback={() => setFeedbackOpen(true)}
       />
       {/* Levels have no names: the heading is "<Type> #n", for screen readers */}
       <h1 class="sr-only">{`${name} ${levelCode(level)}`}</h1>
@@ -536,15 +550,6 @@ export function LevelShell({
           </Button>
         </span>
       </div>
-      <Button
-        variant="ghost"
-        size="sm"
-        icon="flag"
-        class="shell__feedback"
-        onClick={() => setFeedbackOpen(true)}
-      >
-        {t("feedback.title")}
-      </Button>
       {helpOpen && help && (
         <HelpDialog
           guide={help.guide}

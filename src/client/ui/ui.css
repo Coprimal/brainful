@@ -100,6 +100,37 @@
   }
 }
 
+/* Our own tooltip, below an icon button: its `data-tip`. Never `title`, the
+   browser's is slow and plain. On ::before, as ::after is the hit area. */
+@media (hover: hover) and (pointer: fine) {
+  .btn[data-tip]::before {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+    z-index: 2;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: var(--text-xs);
+    line-height: var(--leading-tight);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -2px);
+    transition:
+      opacity var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+
+  .btn[data-tip]:hover::before,
+  .btn[data-tip]:focus-visible::before {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
 /* Chip (badge) */
 .chip {
   display: inline-flex;

@@ -74,7 +74,7 @@ export function Celebrate({
           variant="icon"
           icon="share"
           label={t("level.share")}
-          title={t("level.share")}
+          data-tip={t("level.share")}
           onClick={onShare}
         />
         {/* An icon beside "Next level": three texts do not fit on a phone */}
@@ -83,7 +83,7 @@ export function Celebrate({
             class="btn btn--icon btn--md"
             href="/"
             aria-label={t("nav.home")}
-            title={t("nav.home")}
+            data-tip={t("nav.home")}
           >
             <Icon name="home" size={16} />
           </a>

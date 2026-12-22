@@ -30,11 +30,21 @@
 }
 
 .shell > .shell__bar {
+  position: relative;
+  z-index: 3; /* its tooltips lie over the board */
   flex: none;
-  /* Full-bleed band without 100vw (which overflows by the scrollbar width):
-     the colour and the bottom line are painted by shadows and clipped to
-     the band's own height, so nothing adds to the scrollable width. */
   border-bottom: 0;
+}
+
+/* Full-bleed band without 100vw (which overflows by the scrollbar width):
+   the colour and the bottom line are painted by shadows and clipped to
+   the band's own height, so nothing adds to the scrollable width. On
+   ::before, so the clip leaves the tooltips alone. */
+.shell > .shell__bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   box-shadow:
     0 0 0 100vmax var(--subtle),
     0 1px 0 100vmax var(--line);
@@ -168,12 +178,6 @@
 /* Admin mode only */
 .shell__solution {
   align-self: center;
-}
-
-/* Quiet, below the actions; on a phone it stays in the page, not the toolbar */
-.shell__feedback {
-  align-self: center;
-  color: var(--muted);
 }
 
 .shell__actions {
@@ -425,6 +429,13 @@
 }
 
 /* The bar's last tool: its glyph on the column's end edge (see .shell__back) */
-.shell__bar-tools > .btn:last-child {
+.shell__bar-row > .btn:last-child {
   margin-inline-end: calc((20px - var(--control-h)) / 2);
+}
+
+/* Its tooltip ends at the button's end, to stay inside a narrow window */
+.shell__bar-row > .btn[data-tip]:last-child::before {
+  right: 0;
+  left: auto;
+  translate: 50% 0; /* cancels the centring */
 }

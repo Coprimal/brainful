@@ -36,7 +36,7 @@ export function SolvedView({ solve, next, onPlayAgain, onShare }: Props) {
           variant="icon"
           icon="share"
           label={t("level.share")}
-          title={t("level.share")}
+          data-tip={t("level.share")}
           onClick={onShare}
         />
         <Button variant="secondary" onClick={onPlayAgain}>

@@ -577,6 +577,7 @@ function ShellBarSection() {
         onHeart={noop}
         onHelp={noop}
         onShare={noop}
+        onFeedback={noop}
       />
       <div class="row">
         <Timer seconds={175} limit={180} />
