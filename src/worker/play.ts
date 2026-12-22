@@ -1,5 +1,13 @@
 import { json, NO_STORE, wrongMethod } from "./api.ts";
 import { extendAttempt, startAttempt, submitAttempt } from "./attempts.ts";
+import {
+  copyCreation,
+  createCreation,
+  deleteCreation,
+  getCreation,
+  listCreations,
+  saveCreation,
+} from "./creations.ts";
 import { importProgress } from "./import.ts";
 import { myRank } from "./leaderboard.ts";
 import {
@@ -29,6 +37,13 @@ const ROUTES: Record<string, Record<string, Handler>> = {
   "/api/favorites/*": { PUT: addFavorite, DELETE: removeFavorite },
   "/api/share": { POST: share },
   "/api/boards/*/me": { GET: myRank },
+  "/api/creations": { GET: listCreations, POST: createCreation },
+  "/api/creations/*": {
+    GET: getCreation,
+    PUT: saveCreation,
+    DELETE: deleteCreation,
+  },
+  "/api/creations/*/copy": { POST: copyCreation },
 };
 
 /** The routes that need a session; undefined for any other path. */

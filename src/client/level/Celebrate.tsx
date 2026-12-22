@@ -5,28 +5,35 @@ import { Button } from "../ui/Button";
 import { DifficultyChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
 import { Stars } from "./Hints";
+import type { RunCard } from "./run.ts";
 import "./strings";
 import { formatClock } from "./Timer";
 
 type Props = {
   seconds: number;
-  difficulty: Level["difficulty"];
+  /** Null: no chip. */
+  difficulty: Level["difficulty"] | null;
   /** Undefined until the solve is saved; null when it was not. */
   earned: Earned | null | undefined;
-  /** The next level's ID in play order; none: only Home. */
+  /** Without it, an official level's. */
+  card?: RunCard;
+  /** The next level's ID in play order; none: only the card's action, or Home. */
   next?: string;
   onPlayAgain(): void;
-  onShare(): void;
+  onShare?(): void;
 };
 
 /** What the stars were for, beyond solving the level. */
 const BONUSES = ["noHint", "daily", "trio", "streak"] as const;
+
+const OFFICIAL: RunCard = { stars: true, hints: true, note: "level.practice" };
 
 /** Rises after the board's solve sheen (shell.css): time, stars, what next. */
 export function Celebrate({
   seconds,
   difficulty,
   earned,
+  card = OFFICIAL,
   next,
   onPlayAgain,
   onShare,
@@ -35,6 +42,7 @@ export function Celebrate({
   const total = earned
     ? earned.base + BONUSES.reduce((n, k) => n + earned[k], 0)
     : 0;
+  const home = card.action ?? { label: "nav.home", href: "/" };
   return (
     <section class="card celebrate" aria-live="polite">
       <div class="celebrate__row">
@@ -44,11 +52,11 @@ export function Celebrate({
           </span>
           {t("level.solved")}
         </h2>
-        <DifficultyChip difficulty={difficulty} />
+        {difficulty && <DifficultyChip difficulty={difficulty} />}
         <p class="celebrate__time">{formatClock(seconds)}</p>
       </div>
       {/* Keeps its height while the solve is being saved */}
-      {earned !== null && (
+      {card.stars && earned !== null && (
         <div class="celebrate__row celebrate__stars">
           {earned && total > 0 && (
             <>
@@ -64,19 +72,22 @@ export function Celebrate({
               </strong>
             </>
           )}
-          {earned && total === 0 && (
-            <span class="note">{t("level.practice")}</span>
+          {earned && total === 0 && card.note && (
+            <span class="note">{t(card.note)}</span>
           )}
         </div>
       )}
+      {!card.stars && card.note && <p class="note">{t(card.note)}</p>}
       <div class="celebrate__actions">
-        <Button
-          variant="icon"
-          icon="share"
-          label={t("level.share")}
-          data-tip={t("level.share")}
-          onClick={onShare}
-        />
+        {onShare && (
+          <Button
+            variant="icon"
+            icon="share"
+            label={t("level.share")}
+            data-tip={t("level.share")}
+            onClick={onShare}
+          />
+        )}
         {/* An icon beside "Next level": three texts do not fit on a phone */}
         {next && (
           <a
@@ -97,8 +108,8 @@ export function Celebrate({
             <Icon name="next" size={16} />
           </a>
         ) : (
-          <a class="btn btn--primary btn--md" href="/">
-            {t("nav.home")}
+          <a class="btn btn--primary btn--md" href={home.href}>
+            {t(home.label)}
           </a>
         )}
       </div>
