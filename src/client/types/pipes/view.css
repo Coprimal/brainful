@@ -1,0 +1,63 @@
+/* The pipes board. The pieces' colors are in shapes.css. */
+
+.pipes {
+  width: var(--pipes-board-w);
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.pipes .bf-grid {
+  -webkit-touch-callout: none;
+}
+
+.pipes[data-state="review"] .bf-cell {
+  cursor: default;
+}
+
+/* A tile under a press dips a little; it turns on release */
+.pipes__tile {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.pipes__tile.is-pressed {
+  transform: scale(0.94);
+}
+
+/* A transition, so quick taps carry on from where the tile is */
+.pipes__turn {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+/* Water comes in tile after tile, and is gone at once */
+.pipes .pipe--water.is-on {
+  transition: opacity var(--dur-fast) var(--ease-out) var(--wait, 0ms);
+}
+
+.pipes__leak {
+  animation: fade-in var(--dur-fast) var(--ease-out) var(--dur-fast) both;
+}
+
+/* Solved: a wave of small lifts runs out from the source */
+.pipes__tile.is-solved {
+  animation: pipes-pop var(--dur-slow) var(--ease-out)
+    calc(var(--i, 0) * var(--stagger));
+}
+
+@keyframes pipes-pop {
+  45% {
+    transform: scale(1.1);
+  }
+}
+
+/* The tile a hint turned: a ring that stays until the next turn */
+.pipes__hint {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+  pointer-events: none;
+  animation: fade-in var(--dur-base) var(--ease-out) both;
+}

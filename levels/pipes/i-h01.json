@@ -1,0 +1,42 @@
+{
+  "id": "i-h01",
+  "type": "pipes",
+  "difficulty": "hard",
+  "no": 3,
+  "timeLimit": 600,
+  "prompt": {
+    "en": "Turn the pipes until water reaches every tile and no end is left open.",
+    "vi": "Xoay các ống để nước chảy tới mọi ô và không còn đầu ống nào hở."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Once a tile is certain, its neighbours must open or close to match it.",
+      "vi": "Khi một ô đã chắc chắn, các ô bên cạnh phải mở hoặc đóng cho khớp với nó."
+    },
+    {
+      "en": "Two dead ends never join each other: they would close off from the rest.",
+      "vi": "Hai ống cụt không bao giờ nối với nhau: như vậy chúng sẽ bị tách khỏi phần còn lại."
+    }
+  ],
+  "data": {
+    "rows": [
+      "3abd75aa3",
+      "89919522e",
+      "968289b45",
+      "67e3c7c84",
+      "632b5e324",
+      "dead96d65",
+      "4de3caccb",
+      "1c4a9c664",
+      "8a5bc18e8"
+    ],
+    "source": {
+      "x": 1,
+      "y": 1
+    }
+  }
+}

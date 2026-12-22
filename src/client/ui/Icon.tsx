@@ -42,6 +42,8 @@ const PATHS = {
   nonogram: "M7 6h3v2h4V6h3v2h2v4h-2v2h-2v2h-2v2h-2v-2H9v-2H7v-2H5V8h2z",
   maze: "M4 9V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 20H6a2 2 0 0 1-2-2v-4M8 4v5M12 8v8M8 12h4M16 4v4M16 12v8",
   push: "M11 6.5h9v11h-9zM13.5 9h4v6h-4zM2.5 12H8M5.5 9L8.5 12l-3 3",
+  pipes:
+    "M4 5.5v7M4 7h6.5a6.5 6.5 0 0 1 6.5 6.5V20M4 11h6.5a2.5 2.5 0 0 1 2.5 2.5V20M11.5 20h7",
   latin: "M4 8l5 4-5 4M20 8l-5 4 5 4M12 4.5v15",
   erase:
     "M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7zM11.5 9.5l5 5M16.5 9.5l-5 5",

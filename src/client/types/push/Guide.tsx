@@ -50,9 +50,9 @@ export default function PushGuide({ locale }: GuideProps) {
           </div>
         )}
       </TraceDemo>
-      <ul class="pushg-limits">
+      <ul class="guide-rules">
         {LIMITS.map(({ row, text }) => (
-          <li key={row} class="pushg-limit">
+          <li key={row}>
             <span class="pushg-limit__board" aria-hidden="true">
               <Strip row={row} />
             </span>

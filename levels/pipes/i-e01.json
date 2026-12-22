@@ -1,0 +1,33 @@
+{
+  "id": "i-e01",
+  "type": "pipes",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Turn the pipes until water reaches every tile and no end is left open.",
+    "vi": "Xoay các ống để nước chảy tới mọi ô và không còn đầu ống nào hở."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Start at the border: no end may point off the board.",
+      "vi": "Bắt đầu từ mép bảng: không đầu ống nào được chĩa ra ngoài."
+    }
+  ],
+  "data": {
+    "rows": [
+      "94123",
+      "786c5",
+      "b11d9",
+      "a4bd6",
+      "6bb88"
+    ],
+    "source": {
+      "x": 1,
+      "y": 1
+    }
+  }
+}

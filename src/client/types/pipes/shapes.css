@@ -1,0 +1,64 @@
+/* The pieces of the pipes board (Shapes.tsx), for the view and the guide.
+   Colors only from --board-* variables; units are cell units. */
+
+.pipe {
+  fill: var(--board-line-strong);
+  stroke: var(--board-line-strong);
+  stroke-width: 0.2;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.pipe circle {
+  stroke: none;
+}
+
+.pipe--water {
+  fill: var(--board-path);
+  stroke: var(--board-path);
+  opacity: 0;
+}
+
+.pipe--water.is-on {
+  opacity: 1;
+}
+
+/* Light streaks that run with the water. A tile is two dash periods long, so
+   the streaks go on from tile to tile without a jump. */
+.pipe .pipe-stream {
+  fill: none;
+  stroke: var(--board-path-glow);
+  stroke-width: 0.06;
+  stroke-linecap: round;
+  stroke-dasharray: 0.14 0.36;
+  opacity: 0.75;
+  animation: pipe-stream calc(var(--dur-slow) * 3) linear infinite;
+}
+
+@keyframes pipe-stream {
+  to {
+    stroke-dashoffset: -0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pipe .pipe-stream {
+    display: none;
+  }
+}
+
+.pipe-source {
+  fill: var(--board-wall);
+  pointer-events: none;
+}
+
+.pipe-source path {
+  fill: var(--board-cell);
+}
+
+.pipe-leak {
+  fill: var(--board-error);
+  stroke: var(--board-cell);
+  stroke-width: 0.04;
+  pointer-events: none;
+}

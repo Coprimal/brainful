@@ -116,7 +116,7 @@ export default function LatinGuide({ locale }: GuideProps) {
           </div>
         </div>
       </TapDemo>
-      <ul class="lag-read">
+      <ul class="guide-rules">
         {READ.map(({ row, kind, text }) => (
           <li key={row}>
             <span class="lag-read__board" aria-hidden="true">

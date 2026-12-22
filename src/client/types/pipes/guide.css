@@ -1,0 +1,36 @@
+/* The pipes guide: the demo board, then the two reading rules (their list is
+   .guide-rules in help.css). */
+
+.pipesg {
+  width: min(100%, 8.5rem);
+}
+
+.pipesg-strip {
+  flex: none;
+  width: 62px;
+}
+
+/* A tap turns its tile on: a quarter, never a fade */
+.demo .pipesg-turn[data-after] {
+  opacity: 1;
+  transform: rotate(-90deg);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.demo .pipesg-turn[data-after].is-on {
+  transform: none;
+}
+
+.demo .pipe--water[data-after] {
+  transform: none;
+}
+
+/* A leak goes with the tap that joins its end */
+.demo .pipesg-gone[data-after] {
+  opacity: 1;
+  transform: none;
+}
+
+.demo .pipesg-gone[data-after].is-on {
+  opacity: 0;
+}

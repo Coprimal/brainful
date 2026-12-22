@@ -8,6 +8,7 @@ import * as latin from "./types/latin.ts";
 import * as lights from "./types/lights.ts";
 import * as maze from "./types/maze.ts";
 import * as nonogram from "./types/nonogram.ts";
+import * as pipes from "./types/pipes.ts";
 import * as push from "./types/push.ts";
 import * as sudoku6 from "./types/sudoku6.ts";
 import * as trail from "./types/trail.ts";
@@ -33,6 +34,7 @@ export const registry = {
   maze,
   push,
   latin,
+  pipes,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

@@ -1,0 +1,39 @@
+{
+  "id": "i-m01",
+  "type": "pipes",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Turn the pipes until water reaches every tile and no end is left open.",
+    "vi": "Xoay các ống để nước chảy tới mọi ô và không còn đầu ống nào hở."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "A straight pipe on the border always runs along it.",
+      "vi": "Ống thẳng ở mép bảng luôn chạy dọc theo mép."
+    },
+    {
+      "en": "Once a tile is certain, its neighbours must open or close to match it.",
+      "vi": "Khi một ô đã chắc chắn, các ô bên cạnh phải mở hoặc đóng cho khớp với nó."
+    }
+  ],
+  "data": {
+    "rows": [
+      "35395a3",
+      "447e762",
+      "48d3534",
+      "ceaa7dc",
+      "22374a4",
+      "9ab5391",
+      "2a66da6"
+    ],
+    "source": {
+      "x": 3,
+      "y": 5
+    }
+  }
+}
