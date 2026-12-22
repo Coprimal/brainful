@@ -273,6 +273,10 @@
   text-align: center;
 }
 
+.card .note {
+  font-size: var(--text-xs);
+}
+
 .card__title {
   font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
