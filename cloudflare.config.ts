@@ -22,8 +22,11 @@ export default defineConfig(({ mode }) => ({
       GOOGLE_CLIENT_SECRET: bindings.secret(),
       GITHUB_CLIENT_ID: bindings.secret(),
       GITHUB_CLIENT_SECRET: bindings.secret(),
-      // Sign-in as a test player: `pnpm dev` only, never in a build.
-      ...(mode === "development" ? { DEV_LOGIN: bindings.text("1") } : {}),
+      // Sign-in as a test player, and admin mode without a password:
+      // `pnpm dev` only, never in a build.
+      ...(mode === "development"
+        ? { DEV_LOGIN: bindings.text("1"), DEV_ADMIN: bindings.text("1") }
+        : {}),
       // API calls per address (src/worker/index.ts).
       API_CALLS: bindings.rateLimit({
         namespace: "1002",

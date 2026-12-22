@@ -98,6 +98,34 @@ describe("shop", () => {
     expect(res.status).toBe(400);
   });
 
+  it("charges the same freeze once across UTC midnight", async () => {
+    // Solved on the 6th with one freeze held, the 7th missed: midnight uses up
+    // the older freeze, so the count before it is not the one after it.
+    const before = Date.UTC(2027, 0, 7, 23, 59);
+    const after = Date.UTC(2027, 0, 8, 0, 1);
+    for (const [name, times] of [
+      ["Before and after", [before, after, after]],
+      ["Twice after", [after, after]],
+    ] as const) {
+      vi.setSystemTime(NOW);
+      const cookie = await signIn(name);
+      await giveStars(cookie, 100);
+      await play(cookie, level);
+      const buy = (n: number, day: string) =>
+        spend(cookie, "/api/shop", { item: "freeze", n, day });
+      expect(await buy(1, "2027-01-06")).toEqual({ ok: true });
+      const { balance } = await progress(cookie);
+      for (const at of times) {
+        vi.setSystemTime(at);
+        expect(await buy(2, "2027-01-07")).toEqual({ ok: true });
+        expect((await progress(cookie)).balance, name).toBe(balance - 5);
+      }
+      // Another one, bought on the new day, is paid for.
+      expect(await buy(2, "2027-01-08")).toEqual({ ok: true });
+      expect((await progress(cookie)).balance, name).toBe(balance - 10);
+    }
+  });
+
   it("does not show a theme that was not paid for", async () => {
     const cookie = await signIn("Poor");
     expect(await spend(cookie, "/api/shop", { item: "theme:mint" })).toEqual(

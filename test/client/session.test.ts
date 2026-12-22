@@ -417,7 +417,8 @@ describe("playing on an account", () => {
     if (a) a.ledger = [freezeSpend(1, T)];
     await account.sync();
     await account.buy("freeze");
-    expect(asked).toEqual([1, 1, 2].map((n) => ({ item: "freeze", n })));
+    const day = utcDay(T);
+    expect(asked).toEqual([1, 1, 2].map((n) => ({ item: "freeze", n, day })));
     if (a) a.ledger = [freezeSpend(1, T), freezeSpend(2, T)];
     await account.sync();
     expect(await account.buy("freeze")).toEqual({ ok: false, reason: "full" });

@@ -249,13 +249,14 @@ export function createAccount(deps: {
     takeHint: (levelId, n) => spend("/api/hints", { levelId, n }),
     buy(item) {
       if (item !== "freeze") return spend("/api/shop", { item });
+      const day = utcDay(now());
       const { freezes } = streakOf(
         Object.keys(state.daySolves),
         freezeDays(state.ledger),
-        utcDay(now()),
+        day,
       );
       return freezes < MAX_FREEZES
-        ? spend("/api/shop", { item, n: freezes + 1 })
+        ? spend("/api/shop", { item, n: freezes + 1, day })
         : Promise.resolve({ ok: false, reason: "full" });
     },
 

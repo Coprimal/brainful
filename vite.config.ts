@@ -40,6 +40,8 @@ export default defineConfig({
             "test/scripts/**/*.test.ts",
             "test/client/**/*.test.ts",
           ],
+          // The brute-force solver tests take over 5 s on a slow machine.
+          testTimeout: 30_000,
         },
       },
       {

@@ -29,7 +29,11 @@ function flagged(): boolean {
 }
 
 /** Asks the worker: is admin mode set up, and is this browser in it. */
-export async function adminStatus(): Promise<{ on: boolean; admin: boolean }> {
+export async function adminStatus(): Promise<{
+  on: boolean;
+  admin: boolean;
+  local?: boolean;
+}> {
   const res = await fetch("/api/admin");
   if (!res.ok) throw new Error(`/api/admin: ${res.status}`);
   const status = await res.json();
@@ -75,7 +79,8 @@ export function useAdmin(): boolean {
   useEffect(() => {
     listeners.add(setOn);
     setOn(admin);
-    if (!asked && flagged()) {
+    // The local site is always in admin mode; a build drops this check.
+    if (!asked && (import.meta.env.DEV || flagged())) {
       asked = true;
       adminStatus().catch(() => {
         asked = false; // the next page asks again

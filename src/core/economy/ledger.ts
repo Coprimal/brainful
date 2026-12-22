@@ -91,10 +91,13 @@ export const hintSpend = (levelId: string, n: number, at: number) =>
     at,
   });
 
-/** `owned` counts the freezes held after buying this one (1 or 2). */
-export const freezeSpend = (owned: number, at: number) =>
+/**
+ * `owned` counts the freezes held after buying this one (1 or 2). `day` is the
+ * day they were counted for: it is only for the id, the row's day is `at`'s.
+ */
+export const freezeSpend = (owned: number, at: number, day = utcDay(at)) =>
   spend({
-    id: `freeze:${utcDay(at)}:${owned}`,
+    id: `freeze:${day}:${owned}`,
     reason: "freeze",
     amount: FREEZE_PRICE,
     at,

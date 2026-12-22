@@ -1,6 +1,7 @@
 import {
   clientKey,
   cookieName,
+  isLocalSite,
   json,
   NO_STORE,
   readBody,
@@ -15,6 +16,8 @@ import {
 type AdminEnv = Pick<Env, "APP_ORIGIN" | "ADMIN_LOGINS"> & {
   /** Missing until the owner sets it. */
   ADMIN_PASSWORD?: string;
+  /** Set by `pnpm dev` only. */
+  DEV_ADMIN?: string;
 };
 
 /** A shorter password leaves admin mode off. */
@@ -56,11 +59,18 @@ function same(a: string, b: string): boolean {
 const adminCookie = (env: AdminEnv, value: string, maxAge: number) =>
   setCookie(env, COOKIE, value, maxAge, "Strict");
 
-/** Whether the request carries a valid, unexpired admin cookie. */
+/** The local development site: always in admin mode, without a password. */
+const localAdmin = (request: Request, env: AdminEnv): boolean =>
+  env.DEV_ADMIN === "1" &&
+  isLocalSite(env.APP_ORIGIN) &&
+  isLocalSite(request.url);
+
+/** Whether the request carries a valid, unexpired admin cookie, or is local. */
 export async function isAdmin(
   request: Request,
   env: AdminEnv,
 ): Promise<boolean> {
+  if (localAdmin(request, env)) return true;
   const secret = password(env);
   if (secret === undefined) return false;
   const value = readCookie(request, cookieName(env, COOKIE));
@@ -106,6 +116,9 @@ export async function adminRoute(
 ): Promise<Response | undefined> {
   const { pathname } = new URL(request.url);
   if (pathname === "/api/admin" && request.method === "GET") {
+    if (localAdmin(request, env)) {
+      return json({ on: true, admin: true, local: true }, 200, NO_STORE);
+    }
     const on = password(env) !== undefined;
     return json({ on, admin: await isAdmin(request, env) }, 200, NO_STORE);
   }

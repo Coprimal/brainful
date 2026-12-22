@@ -82,6 +82,34 @@ describe("admin login", () => {
   });
 });
 
+describe("local admin", () => {
+  it("needs the var, a local APP_ORIGIN and a local request", async () => {
+    const check = async (over: Record<string, unknown>, url = ORIGIN) => {
+      const env = makeEnv({
+        ADMIN_PASSWORD: undefined,
+        DEV_ADMIN: "1",
+        ...over,
+      } as Partial<AdminEnv>);
+      const request = new Request(`${url}/api/admin`);
+      const status = await (await adminRoute(request, env))?.json();
+      return [await isAdmin(request, env), status];
+    };
+    const off = [false, { on: false, admin: false }];
+    expect(await check({})).toEqual([
+      true,
+      { on: true, admin: true, local: true },
+    ]);
+    expect(await check({ DEV_ADMIN: undefined })).toEqual(off);
+    for (const APP_ORIGIN of [
+      "https://localhost:5173",
+      "http://localhost.evil.example",
+    ]) {
+      expect(await check({ APP_ORIGIN })).toEqual(off);
+    }
+    expect(await check({}, "http://evil.example")).toEqual(off);
+  });
+});
+
 describe("admin cookie", () => {
   it("fails when forged, extended, expired or after a password change", async () => {
     const env = makeEnv();

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { utcDay } from "../core/day.ts";
+import { addDays, isDay, utcDay } from "../core/day.ts";
 import {
   archiveSpend,
   freezeSpend,
@@ -43,13 +43,16 @@ const Buy = z.union([
   z.object({
     item: z.literal("freeze"),
     n: z.int().min(1).max(MAX_FREEZES),
+    day: z.string().refine(isDay).optional(),
   }),
 ]);
 
 /**
  * `POST /api/shop` `{ item }`; a theme bought is also the one shown. A freeze
- * comes with `n`, how many to hold with it: asked for again (a second click, a
- * lost answer), it is not paid for again.
+ * comes with `n`, how many to hold with it, and `day`, the UTC day that was
+ * counted for: asked for again (a second click, a lost answer), even after
+ * midnight, it is not paid for again. A `day` that is missing or more than one
+ * day away is the server's.
  */
 export async function buy(call: Call) {
   const { env, player } = call;
@@ -59,14 +62,19 @@ export async function buy(call: Call) {
   const at = Date.now();
   if (item === "archive") return spend(call, archiveSpend(at));
   if (item === "freeze") {
+    const today = utcDay(at);
     const { ledger, daySolves } = await readGame(env, player.id);
     const { freezes } = streakOf(
       Object.keys(daySolves),
       freezeDays(ledger),
-      utcDay(at),
+      today,
     );
     if (freezes >= body.n) return json({ ok: true });
-    return spend(call, freezeSpend(freezes + 1, at));
+    const near = [addDays(today, -1), today, addDays(today, 1)];
+    const day = near.find((d) => d === body.day) ?? today;
+    // The id is made of what was asked, not of `freezes`, which can go down at
+    // midnight: the same request is always the same row.
+    return spend(call, freezeSpend(body.n, at, day));
   }
   const theme = THEMES.find((t) => item === `theme:${t}`);
   if (!theme) return badRequest();

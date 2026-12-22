@@ -1,0 +1,11 @@
+# Asks for the owner's review only once branch protection requires it.
+/.github/ @dinhanhthi
+/scripts/ @dinhanhthi
+/src/core/ @dinhanhthi
+/src/worker/ @dinhanhthi
+/migrations/ @dinhanhthi
+/package.json @dinhanhthi
+/pnpm-lock.yaml @dinhanhthi
+/pnpm-workspace.yaml @dinhanhthi
+/cloudflare.config.ts @dinhanhthi
+/vite.config.ts @dinhanhthi

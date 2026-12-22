@@ -66,6 +66,9 @@ level. The worker checks it against the `ADMIN_PASSWORD` secret: copy
 `.dev.vars.example` to `.dev.vars` and set it (at least 12 characters). Leave
 it empty to keep admin mode off.
 
+The local site (`pnpm dev`, on `http://localhost`) is always in admin mode, no
+password needed.
+
 ## Sign-in
 
 Google and GitHub, in `src/worker/auth.ts`. A provider stays off until its

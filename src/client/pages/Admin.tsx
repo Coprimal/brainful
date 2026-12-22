@@ -1,4 +1,5 @@
 import { useEffect, useState } from "preact/hooks";
+import { openSignIn } from "../account/SignIn";
 import {
   adminLogin,
   adminLogout,
@@ -7,6 +8,7 @@ import {
   useAdmin,
 } from "../admin.ts";
 import { addMessages, useT } from "../i18n";
+import { useMe } from "../store/game.ts";
 import { Button } from "../ui/Button";
 
 addMessages({
@@ -16,6 +18,8 @@ addMessages({
     "admin.login": "Sign in",
     "admin.logout": "Sign out",
     "admin.on": "Admin mode is on. Every level has a Show solution button.",
+    "admin.local": "Admin mode is always on on this local site.",
+    "admin.player": "Sign in as a player",
     "admin.off":
       "Admin mode is not set up. Set ADMIN_PASSWORD (at least 12 characters) in .dev.vars, then restart the dev server.",
     "admin.wrong": "Wrong password.",
@@ -28,6 +32,8 @@ addMessages({
     "admin.login": "Đăng nhập",
     "admin.logout": "Đăng xuất",
     "admin.on": "Đang ở chế độ admin. Mỗi màn chơi có nút Xem lời giải.",
+    "admin.local": "Trang chạy trên máy này luôn ở chế độ admin.",
+    "admin.player": "Đăng nhập người chơi",
     "admin.off":
       "Chế độ admin chưa được bật. Đặt ADMIN_PASSWORD (ít nhất 12 ký tự) trong .dev.vars rồi khởi động lại dev server.",
     "admin.wrong": "Sai mật khẩu.",
@@ -36,18 +42,23 @@ addMessages({
   },
 });
 
-/** /admin: the password form, or the way out. No page links here. */
+/** /admin: the password form, or the way out and the players' sign-in. */
 export function Admin() {
   const t = useT();
   const admin = useAdmin();
+  const me = useMe();
   const [setUp, setSetUp] = useState<boolean | undefined>(undefined);
+  const [local, setLocal] = useState(false);
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<Exclude<LoginResult, "ok"> | undefined>();
 
   useEffect(() => {
     adminStatus().then(
-      (status) => setSetUp(status.on),
+      (status) => {
+        setSetUp(status.on);
+        setLocal(status.local === true);
+      },
       () => {
         setSetUp(true);
         setError("failed");
@@ -82,9 +93,19 @@ export function Admin() {
       {admin && (
         <>
           <p>{t("admin.on")}</p>
-          <Button variant="secondary" disabled={busy} onClick={logout}>
-            {t("admin.logout")}
-          </Button>
+          {local && <p>{t("admin.local")}</p>}
+          <div class="admin__actions">
+            {!me && (
+              <Button variant="secondary" icon="user" onClick={openSignIn}>
+                {t("admin.player")}
+              </Button>
+            )}
+            {setUp !== undefined && !local && (
+              <Button variant="secondary" disabled={busy} onClick={logout}>
+                {t("admin.logout")}
+              </Button>
+            )}
+          </div>
         </>
       )}
       {setUp && !admin && (

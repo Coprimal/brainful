@@ -9,6 +9,7 @@ import {
 import { puzzleOfDay } from "../../core/economy/daily.ts";
 import { ARCHIVE_PRICE } from "../../core/economy/rules.ts";
 import type { LevelEntry } from "../../core/level.ts";
+import { useAdmin } from "../admin.ts";
 import { addMessages, useLocale, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import { useLevels } from "../level/useLevels.ts";
@@ -54,7 +55,8 @@ export function Archive() {
   const t = useT();
   const { levels, failed, retry } = useLevels();
   const { ledger } = useGame();
-  const open = ledger.some((e) => e.id === "archive");
+  const admin = useAdmin();
+  const open = admin || ledger.some((e) => e.id === "archive");
   return (
     <section class="page-body daily">
       <a class="back" href="/daily">

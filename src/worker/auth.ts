@@ -1,6 +1,7 @@
 import { cleanNickname, randomNickname } from "../core/nickname.ts";
 import {
   cookieName,
+  isLocalSite,
   json,
   logError,
   NO_STORE,
@@ -235,12 +236,8 @@ async function playerOf(
 }
 
 /** Local only: both the development-mode var and a localhost address. */
-function devLoginOn(env: Env): boolean {
-  const { protocol, hostname } = new URL(env.APP_ORIGIN);
-  return (
-    env.DEV_LOGIN === "1" && protocol === "http:" && hostname === "localhost"
-  );
-}
+const devLoginOn = (env: Env): boolean =>
+  env.DEV_LOGIN === "1" && isLocalSite(env.APP_ORIGIN);
 
 /** `GET /api/auth/providers`: the sign-ins that are set up. */
 export const providers = (env: Env) =>

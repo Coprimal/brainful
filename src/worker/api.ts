@@ -2,6 +2,12 @@ import type { z } from "zod";
 
 // Helpers shared by the API routes.
 
+/** Whether a URL is on the local development site. */
+export function isLocalSite(url: string): boolean {
+  const { protocol, hostname } = new URL(url);
+  return protocol === "http:" && hostname === "localhost";
+}
+
 /** The largest body any route reads. */
 export const MAX_BODY_BYTES = 16 * 1024;
 
