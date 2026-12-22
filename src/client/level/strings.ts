@@ -31,6 +31,10 @@ addMessages({
     "bonus.streak": "Streak",
     "reset.title": "Reset the board?",
     "reset.text": "All your moves are cleared. The clock keeps running.",
+    "feedback.title": "Feedback",
+    "feedback.problem": "Report a problem",
+    "feedback.problemText":
+      "Opens a GitHub issue with this level filled in. You need a GitHub account.",
     "hint.title": "Use a hint?",
     "hint.text": "It shows the next right step on the board.",
     "hint.lose": "You lose the +{n} star for solving without hints.",
@@ -87,6 +91,10 @@ addMessages({
     "bonus.streak": "Chuỗi ngày",
     "reset.title": "Làm lại từ đầu?",
     "reset.text": "Mọi nước đi của bạn sẽ bị xóa. Đồng hồ vẫn chạy tiếp.",
+    "feedback.title": "Góp ý",
+    "feedback.problem": "Báo lỗi",
+    "feedback.problemText":
+      "Mở một issue trên GitHub, đã điền sẵn thông tin màn này. Bạn cần có tài khoản GitHub.",
     "hint.title": "Dùng gợi ý?",
     "hint.text": "Gợi ý sẽ hiện bước đúng tiếp theo ngay trên bàn chơi.",
     "hint.lose": "Bạn sẽ mất +{n} sao thưởng vì giải không cần gợi ý.",

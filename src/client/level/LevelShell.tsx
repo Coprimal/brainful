@@ -23,6 +23,7 @@ import { Icon } from "../ui/Icon";
 import { toast } from "../ui/Toast";
 import { Celebrate } from "./Celebrate";
 import { levelCode } from "./code.ts";
+import { FeedbackDialog } from "./FeedbackDialog";
 import { HintSheet, Stars } from "./Hints";
 import { usePageKeys } from "./page-keys.ts";
 import { ResetDialog } from "./ResetDialog";
@@ -212,6 +213,7 @@ export function LevelShell({
   const [hintIdle, setHintIdle] = useState(false); // the next one shows nothing new
   const [hintOpen, setHintOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const hintsUsed = useRef(0); // on this board, since the last reset
   const [solved, setSolved] = useState<unknown>(past?.submission);
   const [done, setDone] = useState(!!past);
@@ -534,6 +536,15 @@ export function LevelShell({
           </Button>
         </span>
       </div>
+      <Button
+        variant="ghost"
+        size="sm"
+        icon="flag"
+        class="shell__feedback"
+        onClick={() => setFeedbackOpen(true)}
+      >
+        {t("feedback.title")}
+      </Button>
       {helpOpen && help && (
         <HelpDialog
           guide={help.guide}
@@ -559,6 +570,13 @@ export function LevelShell({
             setResetOpen(false);
             if (reset) resetBoard();
           }}
+        />
+      )}
+      {feedbackOpen && (
+        <FeedbackDialog
+          level={level}
+          typeName={typeName?.en ?? level.type}
+          onClose={() => setFeedbackOpen(false)}
         />
       )}
       {sharing && (
