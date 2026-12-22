@@ -16,7 +16,6 @@ import "./home.css";
 addMessages({
   en: {
     "home.hello": "Hi {name}!",
-    "home.helloGuest": "Ready for a little puzzle?",
     "home.streak": "day streak",
     "home.freezes": "freezes",
     "home.stars": "stars",
@@ -35,7 +34,6 @@ addMessages({
   },
   vi: {
     "home.hello": "Chào {name}!",
-    "home.helloGuest": "Làm một câu đố nhỏ nhé?",
     "home.streak": "ngày liên tiếp",
     "home.freezes": "lượt giữ chuỗi",
     "home.stars": "sao",
@@ -60,7 +58,10 @@ export type Levels = readonly LevelEntry[] | undefined;
 const isNew = (level: LevelEntry) =>
   level.added > addDays(utcDay(Date.now()), -7);
 
-/** A greeting, and what the player has so far once there is something. */
+/**
+ * A player's greeting, and what they have so far once there is something. A
+ * guest's page starts with the puzzles: its heading is for screen readers.
+ */
 export function Greeting() {
   const t = useT();
   const me = useMe();
@@ -73,11 +74,15 @@ export function Greeting() {
     ["star", state.balance, "home.stars"],
     ["check", solved, "home.solved"],
   ] as const;
+  const title = me ? (
+    <h1 class="page-title">{t("home.hello", { name: me.nickname })}</h1>
+  ) : (
+    <h1 class="sr-only">Brainful</h1>
+  );
+  if (!me && solved === 0) return title;
   return (
     <header class="home__hello">
-      <h1 class="page-title">
-        {me ? t("home.hello", { name: me.nickname }) : t("home.helloGuest")}
-      </h1>
+      {title}
       {(me || solved > 0) && (
         <a class="home__stats" href="/profile">
           {stats.map(([icon, value, label]) => (
