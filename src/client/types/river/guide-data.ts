@@ -51,9 +51,10 @@ export const RULES: Record<"row" | "pair", DemoText> = {
     en: "The boat needs someone with an oar.",
     vi: "Thuyền phải có người cầm mái chèo.",
   },
+  // Starts with the label of the pairs under the board (`river.pairs`).
   pair: {
-    en: "These two can't stay on a bank without a rower.",
-    vi: "Cặp này không được ở lại khi vắng người chèo.",
+    en: "Keep apart: never leave these two without a rower.",
+    vi: "Không để riêng: cặp này phải có người chèo ở cùng.",
   },
 };
 
