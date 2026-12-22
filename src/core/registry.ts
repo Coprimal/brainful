@@ -16,6 +16,7 @@ import * as nonogram from "./types/nonogram.ts";
 import * as patch from "./types/patch.ts";
 import * as pipes from "./types/pipes.ts";
 import * as push from "./types/push.ts";
+import * as pyramid from "./types/pyramid.ts";
 import * as river from "./types/river.ts";
 import * as robot from "./types/robot.ts";
 import * as scales from "./types/scales.ts";
@@ -61,6 +62,7 @@ export const registry = {
   sums,
   link,
   knight,
+  pyramid,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

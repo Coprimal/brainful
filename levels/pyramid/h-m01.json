@@ -1,0 +1,38 @@
+{
+  "id": "h-m01",
+  "type": "pyramid",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Make both targets. Each block is used only once.",
+    "vi": "Ghép được cả hai đích. Mỗi khối chỉ dùng một lần."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Begin with the bigger target. Can it be made by adding alone?",
+      "vi": "Hãy bắt đầu từ đích lớn hơn. Chỉ cộng thôi có tới được không?"
+    },
+    {
+      "en": "× works only on the block just before it, then the rest is added.",
+      "vi": "Dấu × chỉ nhân khối đứng ngay trước nó, rồi mới cộng phần còn lại."
+    }
+  ],
+  "data": {
+    "blocks": [
+      "+6",
+      "x2",
+      "+3",
+      "+8",
+      "-3",
+      "+4"
+    ],
+    "targets": [
+      7,
+      19
+    ]
+  }
+}

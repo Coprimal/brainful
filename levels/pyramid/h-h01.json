@@ -1,0 +1,44 @@
+{
+  "id": "h-h01",
+  "type": "pyramid",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Make all three targets. Each block is used only once.",
+    "vi": "Ghép được cả ba đích. Mỗi khối chỉ dùng một lần."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "timeLimit": 300,
+  "hints": [
+    {
+      "en": "The biggest target has the fewest ways, so list those first.",
+      "vi": "Đích lớn nhất có ít cách ghép nhất, nên hãy tìm các cách đó trước."
+    },
+    {
+      "en": "If the last target can't be made, change the blocks of the one before it: most targets have several ways.",
+      "vi": "Nếu đích cuối không ghép được, hãy đổi các khối của đích trước đó: phần lớn các đích có nhiều cách ghép."
+    }
+  ],
+  "data": {
+    "blocks": [
+      "+8",
+      "+2",
+      "x3",
+      "-3",
+      "+9",
+      "+5",
+      "x2",
+      "+7",
+      "-4",
+      "+1"
+    ],
+    "targets": [
+      7,
+      16,
+      25
+    ]
+  }
+}

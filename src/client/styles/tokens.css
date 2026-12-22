@@ -53,6 +53,7 @@
   --berry: #a11d4e;
   --forest: #2f6b3a;
   --cocoa: #7a5236;
+  --sand: #c4a582;
 
   /* Neutrals */
   --page: #ffffff;
@@ -94,6 +95,7 @@
   --accent-sums: var(--berry);
   --accent-link: var(--forest);
   --accent-knight: var(--cocoa);
+  --accent-pyramid: var(--sand);
 
   /* Spacing */
   --space-1: 4px;
