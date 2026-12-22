@@ -36,7 +36,10 @@ export function PlayerBar() {
   return (
     <div class="player">
       <a class="player__link" href="/profile">
-        <span class="player__stat player__stars">
+        <span
+          class="player__stat player__stars"
+          data-tip={t("player.stars", { n: stars })}
+        >
           <Icon
             name="star"
             size={18}
@@ -47,7 +50,10 @@ export function PlayerBar() {
           <span aria-hidden="true">{stars}</span>
         </span>
         {current > 0 && (
-          <span class="player__stat">
+          <span
+            class="player__stat"
+            data-tip={t("player.streak", { n: streak })}
+          >
             <Icon
               name="flame"
               size={22}

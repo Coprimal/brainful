@@ -149,6 +149,19 @@
   display: none;
 }
 
+/* Holds the full name's tooltip, which the name itself would cut off */
+.podium__who {
+  width: 100%;
+}
+
+/* A long name wraps, so its tooltip stays within the step's width */
+.podium__who::before {
+  width: max-content;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 /* Two lines at most, also for a name without a space */
 .podium__name {
   display: -webkit-box;

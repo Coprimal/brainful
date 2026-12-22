@@ -169,8 +169,8 @@ function Podium({
             />
           </span>
           {isMine(row, mine) && <span class="chip">{t("boards.you")}</span>}
-          <span class="podium__name" title={row.nickname}>
-            {row.nickname}
+          <span class="podium__who" data-tip={row.nickname}>
+            <span class="podium__name">{row.nickname}</span>
           </span>
           <BoardValue name={name} value={row.value} />
           <span class="podium__step">{row.rank}</span>

@@ -100,11 +100,16 @@
   }
 }
 
-/* Our own tooltip, below an icon button: its `data-tip`. Never `title`, the
-   browser's is slow and plain. On ::before, as ::after is the hit area. */
+/* Our own tooltip, below any element: its `data-tip`. Never `title`, the
+   browser's is slow and plain. On ::before, as ::after is a button's hit area.
+   Silent for screen readers (/ ""): they have the element's own name. */
+[data-tip] {
+  position: relative;
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .btn[data-tip]::before {
-    content: attr(data-tip);
+  [data-tip]::before {
+    content: attr(data-tip) / "";
     position: absolute;
     top: calc(100% + 4px);
     left: 50%;
@@ -114,6 +119,7 @@
     background: var(--ink);
     color: var(--surface);
     font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
     line-height: var(--leading-tight);
     white-space: nowrap;
     pointer-events: none;
@@ -124,8 +130,8 @@
       transform var(--dur-fast) var(--ease-out);
   }
 
-  .btn[data-tip]:hover::before,
-  .btn[data-tip]:focus-visible::before {
+  [data-tip]:hover::before,
+  [data-tip]:focus-visible::before {
     opacity: 1;
     transform: translate(-50%, 0);
   }
