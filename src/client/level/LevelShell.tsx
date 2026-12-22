@@ -25,6 +25,7 @@ import { Celebrate } from "./Celebrate";
 import { levelCode } from "./code.ts";
 import { HintSheet, Stars } from "./Hints";
 import { usePageKeys } from "./page-keys.ts";
+import { ResetDialog } from "./ResetDialog";
 import { type ShareData, ShareSheet, systemShare } from "./Share";
 import { SolvedView } from "./SolvedView";
 import { formatClock, Timer, useClock } from "./Timer";
@@ -199,6 +200,7 @@ export function LevelShell({
   const [hintKey, setHintKey] = useState(0);
   const [hintIdle, setHintIdle] = useState(false); // the next one shows nothing new
   const [hintOpen, setHintOpen] = useState(false);
+  const [resetOpen, setResetOpen] = useState(false);
   const hintsUsed = useRef(0); // on this board, since the last reset
   const [solved, setSolved] = useState<unknown>(past?.submission);
   const [done, setDone] = useState(!!past);
@@ -222,9 +224,11 @@ export function LevelShell({
     limit,
   );
   const timeUp = !done && !showing && limit !== undefined && seconds >= limit;
-  // Out of time closes the hint sheet for good: more time must not reopen it.
+  // Out of time closes these dialogs for good: more time must not reopen them.
   useEffect(() => {
-    if (timeUp) setHintOpen(false);
+    if (!timeUp) return;
+    setHintOpen(false);
+    setResetOpen(false);
   }, [timeUp]);
 
   // The play starts when its clock does; the solve and extra time name it.
@@ -319,6 +323,8 @@ export function LevelShell({
     setCanUndo(false);
     hintsUsed.current = 0;
   };
+  /** Asks first, unless there is no move to lose. */
+  const askReset = () => (canUndo ? setResetOpen(true) : resetBoard());
   const playAgain = () => {
     setRunKey(runKey + 1);
     setDone(false);
@@ -483,7 +489,7 @@ export function LevelShell({
           variant="secondary"
           icon="reset"
           disabled={frozen}
-          onClick={resetBoard}
+          onClick={askReset}
         >
           {t("common.reset")}
         </Button>
@@ -530,6 +536,14 @@ export function LevelShell({
           onClose={(show) => {
             setHintOpen(false);
             if (show) showHint();
+          }}
+        />
+      )}
+      {resetOpen && !frozen && (
+        <ResetDialog
+          onClose={(reset) => {
+            setResetOpen(false);
+            if (reset) resetBoard();
           }}
         />
       )}
