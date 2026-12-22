@@ -21,9 +21,9 @@ export function SiteFooter() {
           {t("footer.by")}{" "}
           <a href="https://coprimal.dev" target="_blank" rel="noopener">
             Coprimal
-          </a>
+          </a>{" "}
+          © {new Date().getFullYear()}
         </span>
-        <span>© {new Date().getFullYear()}</span>
         <span class="site-footer__version">Brainful v{version}</span>
       </div>
     </footer>
