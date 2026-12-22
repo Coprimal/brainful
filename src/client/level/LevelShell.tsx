@@ -48,6 +48,16 @@ type TopBarProps = {
   onShare(): void;
 };
 
+/** Back to the page before this one; a level opened directly has none, so its link leads home. */
+function goBack(e: MouseEvent) {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  // Older browsers have no Navigation API.
+  if (!(window.navigation?.canGoBack ?? history.length > 1)) return;
+  e.preventDefault();
+  e.stopPropagation(); // the router would follow the link
+  history.back();
+}
+
 export function ShellTopBar(props: TopBarProps) {
   const t = useT();
   return (
@@ -56,6 +66,7 @@ export function ShellTopBar(props: TopBarProps) {
         <a
           class="shell__back btn btn--icon btn--md btn--ghost"
           href="/"
+          onClick={goBack}
           aria-label={t("common.back")}
         >
           <Icon name="back" size={20} />
