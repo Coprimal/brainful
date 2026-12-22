@@ -1,18 +1,9 @@
-import type { Cell } from "../../../core/types/patch-sim.ts";
+import { type DemoTap, demoEnd } from "../../help/pieces-demo.ts";
 import type { DemoText, KeyRow } from "../../help/script.ts";
-import {
-  fitOver,
-  type PatchData,
-  type Play,
-  put,
-  startOf,
-  submissionOf,
-  turn,
-} from "./logic.ts";
+import { type PatchData, submissionOf } from "./logic.ts";
 
 // The pure part of the shapes guide: a made-up shape of two pieces, the taps
-// that fill it, the rules in words. The game's own logic places and turns the
-// pieces, so the guide never shows a step the game would refuse.
+// that fill it, the rules in words.
 
 export const DEMO: PatchData = {
   rows: ["###", "###", ".##"],
@@ -22,12 +13,6 @@ export const DEMO: PatchData = {
   ],
 };
 
-/** What each tap does: picks a piece, turns the picked one, or places it so
- * that it covers `cell`. `id` is the target's `data-tap`. */
-export type DemoTap = { id: string; k: number } & (
-  | { does: "pick" | "turn" }
-  | { does: "place"; cell: Cell }
-);
 export const STEPS: readonly DemoTap[] = [
   { id: "p0", k: 0, does: "pick" },
   { id: "c0", k: 0, does: "place", cell: [0, 0] },
@@ -38,11 +23,7 @@ export const STEPS: readonly DemoTap[] = [
 export const TAPS = STEPS.map((s) => s.id);
 
 /** The board once every tap is made. */
-export const END: Play = STEPS.reduce((play, s) => {
-  if (s.does === "turn") return turn(DEMO, play, s.k);
-  if (s.does !== "place") return play;
-  return put(play, s.k, fitOver(DEMO, play, s.k, s.cell));
-}, startOf(DEMO));
+export const END = demoEnd(DEMO, STEPS);
 export const DEMO_PLACE = submissionOf(END);
 
 /** The instruction: the two ways to place a piece. */

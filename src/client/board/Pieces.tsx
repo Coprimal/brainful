@@ -1,9 +1,10 @@
-import { type Cell, cellsOf } from "../../../core/types/patch-sim.ts";
-import { edgePath, sizeOf } from "./logic.ts";
-import "../../board/board.css";
-import "./shapes.css";
+import { type Cell, cellsOf } from "../../core/pieces.ts";
+import { edgePath, sizeOf } from "./pieces.ts";
+import "./board.css";
+import "./pieces.css";
 
-// The shapes board's drawings, for the view and the guide, in cell units.
+// The drawings of a board that pieces are laid on (pieces.ts), for the views
+// and the guides, in cell units.
 
 /** The lines between cells of the group. */
 const innerLines = (cells: readonly Cell[]): string => {
@@ -16,13 +17,13 @@ const innerLines = (cells: readonly Cell[]): string => {
     .join("");
 };
 
-/** The shape to fill. */
+/** The cells to lay the pieces on. */
 export function Outline({ rows }: { rows: readonly string[] }) {
   const cells = cellsOf(rows);
   return (
-    <g class="patch-outline">
-      <path class="patch-outline__edge" d={edgePath(cells, 0, 0.12)} />
-      <path class="patch-outline__lines" d={innerLines(cells)} />
+    <g class="piece-board">
+      <path class="piece-board__edge" d={edgePath(cells, 0, 0.12)} />
+      <path class="piece-board__lines" d={innerLines(cells)} />
     </g>
   );
 }
@@ -33,19 +34,19 @@ export function Piece({ rows, k }: { rows: readonly string[]; k: number }) {
   const cells = cellsOf(rows);
   return (
     <g
-      class="patch-piece"
-      style={{ "--patch-tint": `var(--board-region-${(k % 9) + 1})` }}
+      class="piece"
+      style={{ "--piece-tint": `var(--board-region-${(k % 9) + 1})` }}
       transform={`translate(${-w / 2} ${-h / 2})`}
     >
-      <path class="patch-piece__edge" d={edgePath(cells, 0.045, 0.13)} />
-      <path class="patch-piece__lines" d={innerLines(cells)} />
+      <path class="piece__edge" d={edgePath(cells, 0.045, 0.13)} />
+      <path class="piece__lines" d={innerLines(cells)} />
     </g>
   );
 }
 
 /** A round arrow: this piece can be turned. */
 export const TurnSign = () => (
-  <g class="patch-turn">
+  <g class="piece-turn">
     <circle r={0.2} />
     <path d="M0.09 -0.05A0.1 0.1 0 1 0 0.09 0.05M0.1 -0.12V-0.04H0.02" />
   </g>

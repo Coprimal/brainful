@@ -1,0 +1,45 @@
+{
+  "id": "y-h01",
+  "type": "mirror",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Join all the pieces into one shape that has a mirror line.",
+    "vi": "Ghép tất cả các mảnh thành một hình có trục đối xứng."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "No two pieces mirror each other, so the line has to cut through at least one of them.",
+      "vi": "Không có hai mảnh nào soi gương nhau, nên trục phải cắt qua ít nhất một mảnh."
+    },
+    {
+      "en": "Turn the long piece so that it lies flat, and build under it.",
+      "vi": "Xoay mảnh dài cho nằm ngang rồi xếp các mảnh kia bên dưới."
+    }
+  ],
+  "data": {
+    "w": 8,
+    "h": 8,
+    "pieces": [
+      [
+        ".##",
+        "##."
+      ],
+      [
+        "##",
+        "##",
+        "#."
+      ],
+      [
+        "#.",
+        "#.",
+        "#.",
+        "##"
+      ]
+    ]
+  }
+}

@@ -1,12 +1,5 @@
-import {
-  type Cell,
-  cellsOf,
-  cover,
-  levelProblem,
-  type PatchData,
-  type Placed,
-  turned,
-} from "./patch-sim.ts";
+import { cellsOf, cover, likeness, type Placed, turnsOf } from "../pieces.ts";
+import { levelProblem, type PatchData } from "./patch-sim.ts";
 
 // Fills the rest of a patch board, for the solution, the hints and the level
 // check. A depth-first search: the first bare cell, row by row, must be the
@@ -18,28 +11,6 @@ export const BUDGET = 50_000;
 
 /** What is left of a budget; several searches may share one. */
 export type Steps = { left: number };
-
-type Turned = { rot: number; key: string; at: Cell; cells: readonly Cell[] };
-
-/** A piece's turns that look different, each with its first cell. */
-function turnsOf(piece: readonly string[]): Turned[] {
-  const out: Turned[] = [];
-  for (let rot = 0; rot < 4; rot++) {
-    const rows = turned(piece, rot);
-    const key = rows.join("/");
-    if (out.some((o) => o.key === key)) continue;
-    const cells = cellsOf(rows);
-    out.push({ rot, key, cells, at: cells[0] ?? [0, 0] });
-  }
-  return out;
-}
-
-/** The same for two pieces that are alike, however they are drawn. */
-export const likeness = (piece: readonly string[]): string =>
-  turnsOf(piece)
-    .map((o) => o.key)
-    .sort()
-    .join(" ");
 
 /**
  * The placed pieces with the rest added so that the outline is full; "none"

@@ -2,6 +2,15 @@ import { describe, expect, it } from "vitest";
 import e01 from "../../levels/patch/c-e01.json";
 import h01 from "../../levels/patch/c-h01.json";
 import m01 from "../../levels/patch/c-m01.json";
+import {
+  fitOver,
+  nearestFit,
+  type Play,
+  placesOf,
+  put,
+  startOf,
+  turn,
+} from "../../src/client/board/pieces.ts";
 import { checkText } from "../../src/client/help/script.ts";
 import {
   DEMO,
@@ -10,16 +19,9 @@ import {
   TEXT,
 } from "../../src/client/types/patch/guide-data.ts";
 import {
-  fitOver,
-  nearestFit,
   nextHint,
-  type Play,
-  placesOf,
-  put,
   reviewPlay,
-  startOf,
   submissionOf,
-  turn,
 } from "../../src/client/types/patch/logic.ts";
 import { check, type PatchData } from "../../src/core/types/patch-sim.ts";
 import { complete } from "../../src/core/types/patch-solve.ts";

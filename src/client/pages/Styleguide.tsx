@@ -104,6 +104,7 @@ const STEPS = ["", "-50", "-100", "-200", "-600"];
 const ACCENT_HUES = [
   ...["violet", "teal", "orange", "plum"].flatMap((h) => [h, `${h}-600`]),
   "lime",
+  "lime-600",
 ];
 const NEUTRALS = [
   "page",

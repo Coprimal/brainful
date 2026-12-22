@@ -13,6 +13,7 @@ import { gems } from "./gems/entry.ts";
 import { latin } from "./latin/entry.ts";
 import { lights } from "./lights/entry.ts";
 import { maze } from "./maze/entry.ts";
+import { mirror } from "./mirror/entry.ts";
 import { nonogram } from "./nonogram/entry.ts";
 import { patch } from "./patch/entry.ts";
 import { pipes } from "./pipes/entry.ts";
@@ -115,6 +116,7 @@ export const clientTypes = {
   river,
   answer,
   robot,
+  mirror,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */
