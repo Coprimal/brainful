@@ -13,6 +13,7 @@ import { LevelSkeleton } from "./pages/LevelSkeleton";
 import { Button } from "./ui/Button";
 import { GuestBanner } from "./ui/GuestBanner";
 import { LanguageMenu } from "./ui/LanguageMenu";
+import { SiteFooter } from "./ui/SiteFooter";
 import { SiteNav } from "./ui/SiteNav";
 import { Toaster } from "./ui/Toast";
 import { Wordmark } from "./ui/Wordmark";
@@ -185,6 +186,7 @@ export function App() {
           <Route default component={NotFound} />
         </Router>
       </main>
+      <SiteFooter />
       <SignIn />
       <BadgeParty />
       <Toaster />

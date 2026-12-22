@@ -107,16 +107,72 @@
     font-size: var(--text-xs);
   }
 
-  .topbar:has(.nav:not([data-level])) ~ .page {
-    padding-bottom: calc(var(--space-7) + 56px + env(safe-area-inset-bottom));
-  }
-
   .topbar:has(.nav:not([data-level])) ~ .toaster {
     bottom: calc(var(--space-4) + 56px + env(safe-area-inset-bottom));
   }
 }
 
+/* The footer is at the bottom of a short page too */
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.site-footer {
+  position: sticky;
+  bottom: 0;
+  /* Under the top bar (40), which holds a phone's tabs */
+  z-index: 30;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.site-footer__in {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: var(--content-max);
+  height: 36px;
+  margin: 0 auto;
+  padding: 0 max(var(--space-4), env(safe-area-inset-right)) 0
+    max(var(--space-4), env(safe-area-inset-left));
+}
+
+.site-footer a {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+}
+
+.site-footer__version {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 721px) {
+  .site-footer ~ .toaster {
+    bottom: calc(var(--space-4) + 37px + env(safe-area-inset-bottom));
+  }
+}
+
+/* The tabs, or a level's tools, have the bottom of a phone */
+@media (max-width: 720px) {
+  .site-footer {
+    position: static;
+    padding-bottom: calc(57px + env(safe-area-inset-bottom));
+  }
+
+  .site-footer[data-level] {
+    display: none;
+  }
+}
+
 .page {
+  flex: 1 0 auto;
   width: 100%;
   max-width: var(--content-max);
   margin: 0 auto;
