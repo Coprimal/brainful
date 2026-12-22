@@ -7,14 +7,18 @@ import { solveLine } from "./nonogram-solve.ts";
 // what that takes. No budget: each pass but the last settles a cell, so even
 // 15x15 is a few hundred passes at the very most.
 
-/** Points for each row and column: more to look over, longer clues. */
+/** Points for each row and column, usually most of the score: more to look over. */
 const LINE_POINTS = 2;
 /** Points for each pass over the board: each one builds on the one before. */
-const PASS_POINTS = 5;
+const PASS_POINTS = 3;
 /** Points by the share of lines that give no cell on the empty board. */
-const START_POINTS = 20;
-/** Where medium and hard begin: about 6x6 and 12x12 with usual clues. */
-const CUTS = [42, 80] as const;
+const START_POINTS = 4;
+/**
+ * Where medium and hard begin. Easy is 5x5 in 2 passes (3 when most lines
+ * start), and 6x6 only when nearly all do; hard is about 10x10 in 6 passes.
+ * So from 7x7 on nothing is easy, and 15x15 is always hard.
+ */
+const CUTS = [31, 60] as const;
 /** The score of a board that has to be tried out: always hard. */
 const TRY_SCORE = 100;
 
@@ -68,7 +72,7 @@ export function rate(data: unknown): Rating | "unrated" {
     PASS_POINTS * passes +
     START_POINTS * (1 - starts / (w + h));
   return rateBy(Math.round(score), CUTS, {
-    en: `Solved line by line in ${passes} ${passes === 1 ? "pass" : "passes"}`,
-    vi: `Xét từng hàng, từng cột thì giải xong sau ${passes} lượt`,
+    en: `Size ${w}×${h}, solved line by line in ${passes} ${passes === 1 ? "pass" : "passes"}`,
+    vi: `Cỡ ${w}×${h}, xét từng hàng, từng cột thì giải xong sau ${passes} lượt`,
   });
 }

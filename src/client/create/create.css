@@ -91,6 +91,10 @@
 }
 
 .edit__notice {
+  /* Never below the fold: it asks for something. Over the footer (37px) */
+  position: sticky;
+  bottom: calc(37px + var(--space-2) + env(safe-area-inset-bottom));
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -105,10 +109,36 @@
   flex: 1 1 240px;
 }
 
+/* Over the tabs of a phone */
+@media (max-width: 720px) {
+  .edit__notice {
+    bottom: calc(57px + var(--space-2) + env(safe-area-inset-bottom));
+  }
+}
+
 @media (pointer: coarse) {
   .edit .input {
     height: 40px;
   }
+}
+
+/* The board's size (SizeControl.tsx) */
+.size,
+.size__side {
+  display: flex;
+  align-items: center;
+}
+
+.size {
+  gap: var(--space-3);
+}
+
+/* The number keeps its room, so the buttons stay under the finger */
+.size__value {
+  min-width: 28px;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
 /* What the check says: one height for every answer */

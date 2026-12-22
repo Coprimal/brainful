@@ -35,6 +35,13 @@ addMessages({
     "edit.redo": "Redo",
     "edit.play": "Test play",
 
+    "size.width": "Width",
+    "size.widthLess": "Reduce width",
+    "size.widthMore": "Increase width",
+    "size.height": "Height",
+    "size.heightLess": "Reduce height",
+    "size.heightMore": "Increase height",
+
     "save.saved": "Saved",
     "save.saving": "Saving…",
     "save.offline": "Not sent yet, kept in this browser",
@@ -99,6 +106,13 @@ addMessages({
     "edit.nameRule": "Tối đa {n} ký tự, không có ký tự ẩn.",
     "edit.redo": "Làm lại bước vừa hoàn tác",
     "edit.play": "Chơi thử",
+
+    "size.width": "Rộng",
+    "size.widthLess": "Giảm chiều rộng",
+    "size.widthMore": "Tăng chiều rộng",
+    "size.height": "Cao",
+    "size.heightLess": "Giảm chiều cao",
+    "size.heightMore": "Tăng chiều cao",
 
     "save.saved": "Đã lưu",
     "save.saving": "Đang lưu…",

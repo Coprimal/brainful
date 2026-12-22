@@ -38,7 +38,11 @@ export type BoardKeysOptions = {
 /** Roving focus over cells. Spread cellProps(x, y) on each cell, onKeyDown on the root. */
 export function useBoardKeys(opts: BoardKeysOptions) {
   const [own, setFocus] = useState<Cell>({ x: 0, y: 0 });
-  const focus = opts.at ?? own;
+  // On the board, also after an editor made it smaller.
+  const focus = opts.at ?? {
+    x: Math.min(own.x, opts.cols - 1),
+    y: Math.min(own.y, opts.rows - 1),
+  };
   const latest = useRef(opts);
   latest.current = opts;
   const current = useRef(focus);
@@ -51,10 +55,8 @@ export function useBoardKeys(opts: BoardKeysOptions) {
     "aria-label": opts.label(x, y),
     "data-x": x,
     "data-y": y,
-    onFocus: () => {
-      if (current.current.x !== x || current.current.y !== y)
-        setFocus({ x, y });
-    },
+    // Against the cell remembered, which may be off a board made smaller.
+    onFocus: () => setFocus((f) => (f.x === x && f.y === y ? f : { x, y })),
   });
 
   const onKeyDown = (e: KeyboardEvent) => {

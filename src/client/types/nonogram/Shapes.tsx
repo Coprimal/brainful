@@ -1,6 +1,7 @@
 import type { ComponentChildren } from "preact";
+import type { NonogramData } from "../../../core/types/nonogram-sim.ts";
 import { GRID_PAD } from "../../board/size";
-import { GAP, LINE, NEAR, numbersOf } from "./logic.ts";
+import { GAP, type Layout, LINE, NEAR, numbersOf } from "./logic.ts";
 import "./shapes.css";
 
 // The pixel board's drawings, shared by the view and the guide: a filled
@@ -151,5 +152,72 @@ export function ColGutter(props: {
     >
       {props.children}
     </svg>
+  );
+}
+
+/**
+ * A whole board: the Grid (`children`) with the numbers of `data` above it and
+ * to its left. For the view and the editor, whose view.css lays it out.
+ */
+export function ClueFrame(props: {
+  data: NonogramData;
+  layout: Layout;
+  /** How a line's numbers differ from the others: the rows, then the columns. */
+  line: (k: number) => { class?: string; font?: number };
+  children: ComponentChildren;
+}) {
+  const { w, h, rows, cols } = props.data;
+  const { font, left, top, maxWidth } = props.layout;
+  const across = w + 2 * GRID_PAD;
+  return (
+    <div
+      class="pixel__board"
+      style={{
+        maxWidth: `${maxWidth}px`,
+        gridTemplateColumns: `minmax(0, ${left}fr) minmax(0, ${across}fr)`,
+      }}
+    >
+      <span class="pixel__corner" />
+      <ColGutter w={w} top={top}>
+        {cols.map((c, x) => (
+          <ColClue
+            key={x}
+            clue={c}
+            k={x}
+            font={font}
+            top={top}
+            {...props.line(h + x)}
+          />
+        ))}
+      </ColGutter>
+      <RowGutter h={h} left={left}>
+        {rows.map((c, y) => (
+          <RowClue
+            key={y}
+            clue={c}
+            k={y}
+            font={font}
+            left={left}
+            {...props.line(y)}
+          />
+        ))}
+      </RowGutter>
+      {props.children}
+    </div>
+  );
+}
+
+/** Every 5th line a little heavier on a big board, to count by. */
+export function MajorLines({ w, h }: { w: number; h: number }) {
+  if (w < 10 && h < 10) return null;
+  const major: { x1: number; y1: number; x2: number; y2: number }[] = [];
+  for (let x = 5; x < w; x += 5) major.push({ x1: x, y1: 0, x2: x, y2: h });
+  for (let y = 5; y < h; y += 5) major.push({ x1: 0, y1: y, x2: w, y2: y });
+  return (
+    <>
+      {major.map((l) => (
+        <line key={`${l.x1},${l.y1},${l.x2}`} class="pixel__major" {...l} />
+      ))}
+    </>
   );
 }

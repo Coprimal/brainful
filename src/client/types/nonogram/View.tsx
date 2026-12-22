@@ -5,7 +5,7 @@ import { Grid as Board, type CellAttrs } from "../../board/Grid";
 import { tick } from "../../board/haptic";
 import { useBoardKeys } from "../../board/keys";
 import { cellAt, type Point, useBoardPointer } from "../../board/pointer";
-import { addMessages, useT } from "../../i18n";
+import { useT } from "../../i18n";
 import type { ViewProps } from "../registry";
 import {
   type Axis,
@@ -30,34 +30,9 @@ import {
   solvedBy,
   submissionOf,
 } from "./logic.ts";
-import {
-  ColClue,
-  ColGutter,
-  Cross,
-  RowClue,
-  RowGutter,
-  Tile,
-} from "./Shapes.tsx";
+import { ClueFrame, Cross, MajorLines, Tile } from "./Shapes.tsx";
+import "./strings.ts";
 import "./view.css";
-
-addMessages({
-  en: {
-    "nonogram.board": "Pixel board",
-    "nonogram.cell": "Row {row}, column {col}",
-    "nonogram.filled": "filled",
-    "nonogram.crossed": "marked empty",
-    "nonogram.empty": "empty",
-    "nonogram.clues": "row numbers {row}, column numbers {col}",
-  },
-  vi: {
-    "nonogram.board": "Bàn Pixel",
-    "nonogram.cell": "Hàng {row}, cột {col}",
-    "nonogram.filled": "đã tô",
-    "nonogram.crossed": "đánh dấu trống",
-    "nonogram.empty": "trống",
-    "nonogram.clues": "số của hàng {row}, số của cột {col}",
-  },
-});
 
 /** The solve wave's longest delay, in --stagger steps (any board size). */
 const WAVE_STEPS = 8;
@@ -332,16 +307,6 @@ export default function NonogramView(props: ViewProps) {
     );
   };
 
-  // Every 5th line a little heavier on a big board, to count by.
-  const major: { x1: number; y1: number; x2: number; y2: number }[] = [];
-  if (w >= 10 || h >= 10) {
-    for (let x = 5; x < w; x += 5) major.push({ x1: x, y1: 0, x2: x, y2: h });
-    for (let y = 5; y < h; y += 5) major.push({ x1: 0, y1: y, x2: w, y2: y });
-  }
-
-  const { font, left, top, maxWidth } = layout;
-  const across = w + 0.1;
-
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: key and pointer events bubble from the board inside
     <div
@@ -357,38 +322,11 @@ export default function NonogramView(props: ViewProps) {
         if (e.animationName === "shake") setShake(false);
       }}
     >
-      <div
-        class="pixel__board"
-        style={{
-          maxWidth: `${maxWidth}px`,
-          gridTemplateColumns: `minmax(0, ${left}fr) minmax(0, ${across}fr)`,
-        }}
+      <ClueFrame
+        data={data}
+        layout={layout}
+        line={(k) => ({ class: clueClass(states[k]) })}
       >
-        <span class="pixel__corner" />
-        <ColGutter w={w} top={top}>
-          {data.cols.map((c, x) => (
-            <ColClue
-              key={x}
-              clue={c}
-              k={x}
-              font={font}
-              top={top}
-              class={clueClass(states[h + x])}
-            />
-          ))}
-        </ColGutter>
-        <RowGutter h={h} left={left}>
-          {data.rows.map((c, y) => (
-            <RowClue
-              key={y}
-              clue={c}
-              k={y}
-              font={font}
-              left={left}
-              class={clueClass(states[y])}
-            />
-          ))}
-        </RowGutter>
         <Board
           w={w}
           h={h}
@@ -413,16 +351,9 @@ export default function NonogramView(props: ViewProps) {
                 />
               ) : null,
             )}
-          {!review &&
-            major.map((l) => (
-              <line
-                key={`${l.x1},${l.y1},${l.x2}`}
-                class="pixel__major"
-                {...l}
-              />
-            ))}
+          {!review && <MajorLines w={w} h={h} />}
         </Board>
-      </div>
+      </ClueFrame>
     </div>
   );
 }

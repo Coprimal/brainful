@@ -14,6 +14,8 @@ const PATHS = {
   share: "M12 15V4M8 7.5l4-4 4 4M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7",
   back: "M15 5l-7 7 7 7",
   next: "M9 5l7 7-7 7",
+  minus: "M5 12h14",
+  plus: "M12 5v14M5 12h14",
   close: "M6 6l12 12M18 6L6 18",
   keyboard:
     "M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM7 10h.01M11 10h.01M15 10h.01M8 14h8",
