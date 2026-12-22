@@ -1,0 +1,43 @@
+{
+  "id": "d-m01",
+  "type": "slide",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Slide the tiles until the numbers are in order.",
+    "vi": "Trượt các ô cho đến khi các số đúng thứ tự."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Get the top row right first: 1, 2, 3.",
+      "vi": "Hãy xếp đúng hàng trên cùng trước: 1, 2, 3."
+    },
+    {
+      "en": "Before you slide a tile, check that it gets closer to its own place.",
+      "vi": "Trước khi trượt một ô, hãy xem nó có tới gần chỗ của nó hơn không."
+    }
+  ],
+  "data": {
+    "rows": [
+      [
+        2,
+        4,
+        0
+      ],
+      [
+        1,
+        6,
+        3
+      ],
+      [
+        7,
+        5,
+        8
+      ]
+    ]
+  }
+}

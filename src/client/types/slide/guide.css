@@ -1,0 +1,34 @@
+/* The sliding tiles guide: the demo board, then the two rules (their list is
+   .guide-rules in help.css). */
+
+.slideg {
+  width: min(100%, 8.5rem);
+}
+
+.slideg-strip {
+  flex: none;
+  width: 78px;
+}
+
+.slideg-arrow {
+  fill: none;
+  stroke: var(--board-ink);
+  stroke-width: 0.09;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A tap moves its tiles on: they glide, never fade */
+.demo .slideg-move[data-after] {
+  opacity: 1;
+  transform: none;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.demo .slideg-move[data-after].is-on {
+  transform: translate(var(--dx), var(--dy));
+}
+
+.demo .slide-tile__home[data-after] {
+  transform: none;
+}

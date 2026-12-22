@@ -22,7 +22,8 @@ export function useReplay(
     if (left === 0 && loop === 0) return;
     const timer =
       left > 0
-        ? setTimeout(() => play(left - 1), ms)
+        ? // Only from the count it was set for: a `play` just before it wins.
+          setTimeout(() => play((n) => (n === left ? left - 1 : n)), ms)
         : setTimeout(() => play(loop), REST_MS);
     return () => clearTimeout(timer);
   }, [left, ms, loop]);

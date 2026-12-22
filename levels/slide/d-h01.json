@@ -1,0 +1,57 @@
+{
+  "id": "d-h01",
+  "type": "slide",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Slide the tiles until the numbers are in order.",
+    "vi": "Trượt các ô cho đến khi các số đúng thứ tự."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "timeLimit": 600,
+  "hints": [
+    {
+      "en": "Finish the top row, then the second row, and leave them be.",
+      "vi": "Xếp xong hàng trên cùng, rồi hàng thứ hai, và giữ nguyên chúng."
+    },
+    {
+      "en": "The last two tiles of a row go in together: line them up round the corner first.",
+      "vi": "Hai ô cuối của một hàng phải vào cùng lúc: hãy xếp chúng nối nhau quanh góc trước."
+    },
+    {
+      "en": "With two rows left, work by columns from the left.",
+      "vi": "Khi còn hai hàng, hãy xếp theo từng cột từ trái sang."
+    }
+  ],
+  "data": {
+    "rows": [
+      [
+        5,
+        7,
+        0,
+        4
+      ],
+      [
+        3,
+        6,
+        2,
+        12
+      ],
+      [
+        10,
+        1,
+        8,
+        15
+      ],
+      [
+        9,
+        14,
+        11,
+        13
+      ]
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+/* The pieces of the sliding tiles board (Shapes.tsx), for the view and the
+   guide. Colors only from --board-* variables; units are cell units (1px is
+   one cell inside the board's SVG). */
+
+.slide-at,
+.slide-tray {
+  pointer-events: none;
+}
+
+/* A transition, so quick moves carry on from where a tile is */
+.slide-at {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.slide-tray {
+  fill: color-mix(in oklab, var(--board-line-strong) 55%, var(--board-cell));
+}
+
+.slide-tile rect {
+  stroke: var(--board-line-strong);
+  stroke-width: 0.03;
+}
+
+.slide-tile__box {
+  fill: var(--board-cell);
+}
+
+.slide-tile .slide-tile__home {
+  fill: color-mix(in oklab, var(--board-path) 34%, var(--board-cell));
+  stroke: var(--board-path);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.slide-tile .slide-tile__home.is-on {
+  opacity: 1;
+}
+
+.slide-tile text {
+  fill: var(--board-ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-at {
+    transition: none;
+  }
+}

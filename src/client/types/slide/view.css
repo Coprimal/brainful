@@ -1,0 +1,65 @@
+/* The sliding tiles board. The pieces' colors are in shapes.css. */
+
+.slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* The focusable board (role application): the board's own width (set inline
+   from boardSize), never wider than the screen; the shared focus ring */
+.slide__board {
+  width: var(--slide-board-w);
+  max-width: 100%;
+  min-width: 0;
+  border-radius: var(--radius-md);
+  touch-action: none;
+}
+
+.slide__board .bf-grid {
+  -webkit-touch-callout: none;
+}
+
+.slide__tile {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* A tile that is not in line with the gap */
+.slide__tile.is-stuck {
+  animation: slide-stuck var(--dur-base) var(--ease-out);
+}
+
+@keyframes slide-stuck {
+  25% {
+    transform: translateX(-0.05px);
+  }
+
+  50% {
+    transform: translateX(0.05px);
+  }
+
+  75% {
+    transform: translateX(-0.025px);
+  }
+}
+
+/* Solved: a wave of small lifts runs from the first tile to the last */
+.slide__tile.is-solved {
+  animation: slide-pop var(--dur-slow) var(--ease-out)
+    calc(var(--i, 0) * var(--stagger) + var(--dur-fast));
+}
+
+@keyframes slide-pop {
+  45% {
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide__tile.is-stuck,
+  .slide__tile.is-solved {
+    animation: none;
+  }
+}

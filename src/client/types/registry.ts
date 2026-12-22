@@ -15,6 +15,7 @@ import { maze } from "./maze/entry.ts";
 import { nonogram } from "./nonogram/entry.ts";
 import { pipes } from "./pipes/entry.ts";
 import { push } from "./push/entry.ts";
+import { slide } from "./slide/entry.ts";
 import { stroke } from "./stroke/entry.ts";
 import { sudoku6 } from "./sudoku6/entry.ts";
 import { trail } from "./trail/entry.ts";
@@ -103,6 +104,7 @@ export const clientTypes = {
   pipes,
   fence,
   stroke,
+  slide,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

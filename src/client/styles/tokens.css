@@ -80,6 +80,7 @@
   --accent-pipes: var(--teal);
   --accent-fence: var(--coral-600);
   --accent-stroke: var(--navy-600);
+  --accent-slide: var(--plum);
 
   /* Spacing */
   --space-1: 4px;
