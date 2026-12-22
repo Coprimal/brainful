@@ -24,7 +24,7 @@ const LINKS = [
   ["/shop", "nav.shop", "bag"],
 ] as const;
 
-/** In the top bar; on a phone, tabs at the bottom (a level has its tools there). */
+/** Icons in the top bar, named on hover; on a phone, tabs at the bottom (a level has its tools there). */
 export function SiteNav() {
   const t = useT();
   const { path } = useLocation();
@@ -43,7 +43,7 @@ export function SiteNav() {
           aria-current={page === href ? "page" : undefined}
         >
           <Icon name={icon} size={20} />
-          {t(label)}
+          <span class="nav__label">{t(label)}</span>
         </a>
       ))}
     </nav>

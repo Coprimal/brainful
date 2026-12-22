@@ -73,10 +73,56 @@
 }
 
 @media (min-width: 721px) {
-  /* The brand is the way home there, and the words need no icons */
-  .nav__link:first-child,
-  .nav__link .icon {
+  .nav__link {
+    position: relative;
+    justify-content: center;
+    width: var(--control-h-sm);
+    padding: 0;
+  }
+
+  /* The brand is the way home there */
+  .nav__link:first-child {
     display: none;
+  }
+
+  .nav__link[aria-current] {
+    background: var(--subtle);
+  }
+
+  /* The name is a tooltip under the icon (and what screen readers say) */
+  .nav__label {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-tight);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -2px);
+    transition:
+      opacity var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+
+  .nav__link:focus-visible .nav__label {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (min-width: 721px) and (hover: hover) and (pointer: fine) {
+  .nav__link:hover {
+    background: var(--subtle);
+  }
+
+  .nav__link:hover .nav__label {
+    opacity: 1;
+    transform: translate(-50%, 0);
   }
 }
 
