@@ -117,6 +117,46 @@ it("ranks today's puzzle by time, also when it was solved before", async () => {
   expect(await board("daily")).toEqual([]);
 });
 
+it("ranks the stars of one type on its own board", async () => {
+  const kept = new Map<string, Response>();
+  vi.stubGlobal("caches", {
+    default: {
+      match: async (key: Request) => kept.get(key.url)?.clone(),
+      put: async (key: Request, res: Response) => void kept.set(key.url, res),
+    },
+  });
+  const other = others.find((l) => l.type !== a.type);
+  if (!other) throw new Error("no other type");
+  const ann = await player("Ann");
+  const bob = await player("Bob");
+  const cat = await player("Cat");
+  await patch("/api/me", { hidden: true }, cat);
+  vi.setSystemTime(NOW - 7 * DAY); // last week
+  await play(ann, a);
+  vi.setSystemTime(NOW);
+  for (const cookie of [bob, cat]) await play(cookie, other);
+  const mine = `?type=${a.type}`;
+  const theirs = `?type=${other.type}`;
+  expect(await names("stars-all")).toHaveLength(2);
+  expect(await names(`stars-all${mine}`)).toEqual(["Ann"]);
+  expect(await names(`stars-week${mine}`)).toEqual([]);
+  expect(await names(`stars-all${theirs}`)).toEqual(["Bob"]);
+  expect(await names(`stars-week${theirs}`)).toEqual(["Bob"]);
+  const own = async (query: string, cookie: string) =>
+    (await get(`/api/boards/stars-all/me${query}`, cookie)).json();
+  expect(await own(mine, ann)).toMatchObject({ rank: 1 });
+  expect(await own(theirs, ann)).toEqual({ rank: null, value: null });
+  // The daily puzzle is one for everyone: no board of it per type.
+  for (const path of [
+    "stars-all?type=nope",
+    "stars-all?type=constructor",
+    "stars-all?type=",
+    `daily${mine}`,
+  ]) {
+    expect((await get(`/api/boards/${path}`)).status).toBe(404);
+  }
+});
+
 it("never shows a hidden player", async () => {
   const ann = await player("Ann");
   const bob = await player("Bob");

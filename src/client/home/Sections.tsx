@@ -3,7 +3,7 @@ import { addDays, utcDay } from "../../core/day.ts";
 import type { LevelEntry } from "../../core/level.ts";
 import { streakNow } from "../account/PlayerBar";
 import { api } from "../api.ts";
-import { BoardRows, useBoard } from "../boards/Board";
+import { BoardRows, boardHref, TABS, useBoard } from "../boards/Board";
 import { Pick } from "../daily/Picks";
 import { addMessages, useLocale, useT } from "../i18n";
 import { useGame, useMe } from "../store/game.ts";
@@ -25,7 +25,8 @@ addMessages({
     "home.progress": "Your progress",
     "home.favorites": "Favorites",
     "home.showAll": "Show all {n}",
-    "home.board": "Top this week",
+    "home.top.week": "Top this week",
+    "home.top.all": "Top of all time",
     "home.boards": "Leaderboards",
     "home.levels": "levels",
     "home.kinds": "puzzle types",
@@ -43,7 +44,8 @@ addMessages({
     "home.progress": "Tiến độ của bạn",
     "home.favorites": "Yêu thích",
     "home.showAll": "Xem cả {n} màn",
-    "home.board": "Dẫn đầu tuần này",
+    "home.top.week": "Dẫn đầu tuần này",
+    "home.top.all": "Dẫn đầu mọi lúc",
     "home.boards": "Bảng xếp hạng",
     "home.levels": "màn chơi",
     "home.kinds": "loại trò chơi",
@@ -237,24 +239,44 @@ export function Favorites({ levels }: { levels: Levels }) {
   );
 }
 
+const TOP = 5;
+
 /**
- * The week's top 5, beside the page where there is room; nothing while the
- * board is empty or out of reach.
+ * The top 5 of the week or of all time, beside the page where there is room;
+ * nothing while the board is empty or out of reach. With `type`, of that puzzle
+ * type, and it also shows that it loads or is empty.
  */
-export function TopFive() {
+export function TopFive({
+  tab = "week",
+  type,
+}: {
+  tab?: "week" | "all";
+  type?: string;
+}) {
   const t = useT();
-  const { rows } = useBoard("stars-week");
-  if (!rows || rows.length === 0) return null;
+  const name = TABS[tab];
+  const { rows, failed } = useBoard(name, type);
+  if (!rows?.length && (!type || (!rows && failed))) return null;
   return (
     <section class="home__part home__top">
       <h2 class="section-title">
-        {t("home.board")}
-        <a class="more" href="/leaderboards">
+        {t(`home.top.${tab}`)}
+        <a class="more" href={boardHref(tab, type)}>
           <span>{t("home.boards")}</span>
           <Icon name="next" size={14} />
         </a>
       </h2>
-      <BoardRows name="stars-week" rows={rows.slice(0, 5)} />
+      {!rows ? (
+        <div class="board" aria-busy="true">
+          {Array.from({ length: TOP }, (_, i) => (
+            <div key={i} class="skel board__row board__row--wait" />
+          ))}
+        </div>
+      ) : rows.length === 0 ? (
+        <p class="note">{t("boards.empty")}</p>
+      ) : (
+        <BoardRows name={name} rows={rows.slice(0, TOP)} />
+      )}
     </section>
   );
 }

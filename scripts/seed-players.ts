@@ -63,7 +63,13 @@ function fakes(count: number): Fake[] {
 const now = Date.now();
 const today = utcDay(now);
 const monday = Date.parse(weekStart(today));
-const levels = readLevelFiles(ROOT).map((l) => l.file);
+// The first of every type, then the second…: each type's own board has players.
+// One without a number is not published yet, so on no board of a type.
+const levels = readLevelFiles(ROOT)
+  .flatMap(({ file: { id, difficulty, no } }) =>
+    no === undefined ? [] : [{ id, difficulty, no }],
+  )
+  .sort((a, b) => a.no - b.no);
 
 /** One first solve per level, every third with a hint. */
 function earns({ before, week }: Fake): LedgerEntry[] {

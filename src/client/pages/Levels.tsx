@@ -3,6 +3,7 @@ import { useLocation } from "preact-iso";
 import { randomUnsolved } from "../../core/economy/daily.ts";
 import type { Difficulty, LevelEntry } from "../../core/level.ts";
 import { HelpDialog } from "../help/HelpDialog";
+import { TopFive } from "../home/Sections";
 import { addMessages, useLocale, useT } from "../i18n";
 import { typeLevels } from "../level/data.ts";
 import { LevelCards, ListSkeleton, LoadFailed } from "../level/LevelList";
@@ -86,7 +87,7 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
   const Art = client.art;
 
   return (
-    <section class="page-body">
+    <section class="page-body has-aside">
       <header class="levels__head">
         <span class="lcard__art" style={{ "--card-accent": client.accent }}>
           <Art size={48} />
@@ -143,6 +144,12 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
         pages={pages}
         href={(n) => href({ difficulty, page: n })}
       />
+      <aside class="aside">
+        <div class="aside__stack">
+          <TopFive type={type} />
+          <TopFive tab="all" type={type} />
+        </div>
+      </aside>
       {helpOpen && (
         <HelpDialog
           guide={client.guide}

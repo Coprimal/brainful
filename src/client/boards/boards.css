@@ -252,6 +252,51 @@
   align-self: flex-start;
 }
 
+/* Every type as its tile; on a phone one row that scrolls sideways */
+.boards__types {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.boards__type {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.boards__type--all {
+  padding: 0 var(--space-2);
+}
+
+.boards__type[aria-current] {
+  border-color: var(--navy);
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .boards__type:hover {
+    background: var(--subtle);
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 720px) {
+  .boards__types {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
 .boards__mine {
   display: flex;
   align-items: center;

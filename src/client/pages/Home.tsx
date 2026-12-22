@@ -35,7 +35,7 @@ export function Home() {
   const t = useT();
   const { levels, failed, retry } = useLevels();
   return (
-    <section class="page-body home">
+    <section class="page-body home has-aside">
       <Greeting />
       {failed ? (
         <LoadFailed onRetry={retry} />
@@ -69,11 +69,11 @@ export function Home() {
       )}
       <TypeCards levels={levels} />
       <Favorites levels={levels} />
-      <aside class="home__aside home__aside--left">
+      <aside class="aside aside--left">
         <Progress levels={levels} />
       </aside>
       {levels && <Badges few={4} />}
-      <aside class="home__aside">
+      <aside class="aside">
         <TopFive />
       </aside>
       <SiteStats levels={levels} />

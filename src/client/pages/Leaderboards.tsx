@@ -1,12 +1,13 @@
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { useLocation } from "preact-iso";
 import { openSignIn } from "../account/SignIn";
 import { api } from "../api.ts";
-import { Board, type BoardName, BoardValue } from "../boards/Board";
-import { addMessages, useT } from "../i18n";
+import { Board, BoardValue, boardHref, TABS } from "../boards/Board";
+import { addMessages, useLocale, useT } from "../i18n";
 import type { Me } from "../store/account.ts";
 import { useMe } from "../store/game.ts";
 import { isRecord } from "../store/guest.ts";
+import { clientType, clientTypes } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { pageOf } from "../ui/Pager";
 
@@ -18,6 +19,10 @@ addMessages({
     "boards.daily": "Today's puzzle",
     "boards.weekText": "Stars earned since Monday.",
     "boards.allText": "Every star ever earned.",
+    "boards.weekTypeText": "{type}: stars earned since Monday.",
+    "boards.allTypeText": "{type}: every star ever earned.",
+    "boards.types": "Puzzle type",
+    "boards.allTypes": "All",
     "boards.dailyText": "The fastest on today's Puzzle of the Day.",
     "boards.guest":
       "You are playing as a guest. Sign in to get your place on the boards.",
@@ -34,6 +39,10 @@ addMessages({
     "boards.daily": "Câu đố hôm nay",
     "boards.weekText": "Số sao kiếm được từ thứ Hai.",
     "boards.allText": "Tổng số sao từng kiếm được.",
+    "boards.weekTypeText": "{type}: số sao kiếm được từ thứ Hai.",
+    "boards.allTypeText": "{type}: tổng số sao từng kiếm được.",
+    "boards.types": "Loại trò chơi",
+    "boards.allTypes": "Tất cả",
     "boards.dailyText": "Nhanh nhất với Câu đố trong ngày hôm nay.",
     "boards.guest":
       "Bạn đang chơi với tư cách khách. Đăng nhập để có tên trên bảng xếp hạng.",
@@ -45,37 +54,32 @@ addMessages({
   },
 });
 
-const TABS: Record<string, BoardName> = {
-  week: "stars-week",
-  all: "stars-all",
-  daily: "daily",
-};
-
-const hrefOf = (tab: string, page = 1) => {
-  const q = new URLSearchParams();
-  if (tab !== "week") q.set("board", tab);
-  if (page > 1) q.set("page", String(page));
-  return `/leaderboards${q.size > 0 ? `?${q}` : ""}`;
-};
-
-/** /leaderboards: three boards, 50 a page; the URL keeps the tab and the page. */
+/**
+ * /leaderboards: three boards, 50 a page, the two of stars also per puzzle type;
+ * the URL keeps the tab, the type and the page.
+ */
 export function Leaderboards() {
   const t = useT();
+  const locale = useLocale();
   const me = useMe();
   const { query } = useLocation();
   const tab = Object.hasOwn(TABS, query.board ?? "") ? query.board : "week";
   const name = TABS[tab];
+  const picked = clientType(query.type ?? "") && query.type;
+  // One puzzle a day for everyone: its board has no types, but keeps the picked
+  // one for the way back.
+  const type = name === "daily" ? undefined : picked;
   const [rank, setRank] = useState<{
     of: string;
     rank: number | null;
     value: number;
   }>();
   // Another board or player: the old rank is not theirs.
-  const of = `${name} ${me?.id} ${me?.hidden}`;
+  const of = `${name} ${type} ${me?.id} ${me?.hidden}`;
   useEffect(() => {
     if (!me || me.hidden) return;
     let live = true;
-    api("GET", `/api/boards/${name}/me`)
+    api("GET", `/api/boards/${name}/me${type ? `?type=${type}` : ""}`)
       .then((raw) => {
         if (!live || !isRecord(raw)) return;
         const on = typeof raw.rank === "number";
@@ -97,14 +101,21 @@ export function Leaderboards() {
           <a
             key={key}
             class="segments__item"
-            href={hrefOf(key)}
+            href={boardHref(key, picked)}
             aria-current={key === tab ? "true" : undefined}
           >
             {t(`boards.${key}`)}
           </a>
         ))}
       </nav>
-      <p class="note">{t(`boards.${tab}Text`)}</p>
+      {name !== "daily" && <Types tab={tab} type={type} />}
+      <p class="note">
+        {type
+          ? t(`boards.${tab}TypeText`, {
+              type: clientType(type)?.name[locale] ?? "",
+            })
+          : t(`boards.${tab}Text`)}
+      </p>
       <Mine me={me}>
         {mine?.rank === null && (
           <span class="note">{t("boards.unranked")}</span>
@@ -118,8 +129,9 @@ export function Leaderboards() {
       </Mine>
       <Board
         name={name}
+        type={type}
         page={pageOf(query.page)}
-        href={(page) => hrefOf(tab, page)}
+        href={(page) => boardHref(tab, picked, page)}
         mine={
           me && mine && mine.rank !== null
             ? { rank: mine.rank, nickname: me.nickname, value: mine.value }
@@ -132,6 +144,47 @@ export function Leaderboards() {
         </a>
       )}
     </section>
+  );
+}
+
+/** Newest first, as on Home. */
+const TYPES = Object.entries(clientTypes).reverse();
+
+/** Every type or one of them: its tile, its name in the tooltip. */
+function Types({ tab, type }: { tab: string; type?: string }) {
+  const t = useT();
+  const locale = useLocale();
+  const row = useRef<HTMLElement>(null);
+  // On a phone the row scrolls sideways: the picked one is in view.
+  useLayoutEffect(() => {
+    const on = row.current?.querySelector<HTMLElement>("[aria-current]");
+    if (!row.current || !on) return;
+    const { offsetLeft, offsetWidth } = on;
+    row.current.scrollLeft =
+      offsetLeft + offsetWidth / 2 - row.current.clientWidth / 2;
+  }, [type]);
+  return (
+    <nav ref={row} class="boards__types" aria-label={t("boards.types")}>
+      <a
+        class="boards__type boards__type--all"
+        href={boardHref(tab)}
+        aria-current={type ? undefined : "true"}
+      >
+        {t("boards.allTypes")}
+      </a>
+      {TYPES.map(([id, { art: Art, name }]) => (
+        <a
+          key={id}
+          class="boards__type"
+          href={boardHref(tab, id)}
+          aria-current={id === type ? "true" : undefined}
+          aria-label={name[locale]}
+          data-tip={name[locale]}
+        >
+          <Art size={32} />
+        </a>
+      ))}
+    </nav>
   );
 }
 

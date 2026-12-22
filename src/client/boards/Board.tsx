@@ -34,6 +34,22 @@ function readRow(v: unknown): BoardRow[] {
     : [];
 }
 
+/** The tabs of /leaderboards, by their name in its URL. */
+export const TABS: Record<string, BoardName> = {
+  week: "stars-week",
+  all: "stars-all",
+  daily: "daily",
+};
+
+/** A page of /leaderboards; `type`: only the stars of that puzzle type. */
+export function boardHref(tab: string, type?: string, page = 1) {
+  const q = new URLSearchParams();
+  if (tab !== "week") q.set("board", tab);
+  if (type) q.set("type", type);
+  if (page > 1) q.set("page", String(page));
+  return `/leaderboards${q.size > 0 ? `?${q}` : ""}`;
+}
+
 const PAGE_SIZE = 50; // the same in src/worker/leaderboard.ts
 
 /** `total`: the players on the whole board. */
@@ -42,10 +58,14 @@ type Page = { rows: BoardRow[]; total: number };
 /** The last answers of this visit: shown at once, then brought up to date. */
 const seen = new Map<string, Page>();
 
-/** A page of a board; `rows` is undefined until they are here. */
-export function useBoard(name: BoardName, page = 1) {
-  const key = `${name}?page=${page}`;
-  const [state, setState] = useState<{ name: BoardName; key: string } & Page>();
+/**
+ * A page of a board, of one puzzle type with `type`; `rows` is undefined until
+ * they are here.
+ */
+export function useBoard(name: BoardName, type?: string, page = 1) {
+  const board = `${name}?${type ? `type=${type}&` : ""}`;
+  const key = `${board}page=${page}`;
+  const [state, setState] = useState<{ board: string; key: string } & Page>();
   const [failed, setFailed] = useState(false);
   const [tries, setTries] = useState(0);
   useEffect(() => {
@@ -58,7 +78,7 @@ export function useBoard(name: BoardName, page = 1) {
         const total =
           isRecord(raw) && typeof raw.total === "number" ? raw.total : 0;
         seen.set(key, { rows, total });
-        if (live) setState({ name, key, rows, total });
+        if (live) setState({ board, key, rows, total });
       })
       .catch(() => live && setFailed(true));
     return () => {
@@ -68,7 +88,8 @@ export function useBoard(name: BoardName, page = 1) {
   // Never another page's rows under this one's number.
   const now = state?.key === key ? state : seen.get(key);
   // The pager stays while another page of the same board loads.
-  const total = now?.total ?? (state?.name === name ? state.total : undefined);
+  const total =
+    now?.total ?? (state?.board === board ? state.total : undefined);
   return {
     rows: now?.rows,
     total,
@@ -183,17 +204,19 @@ function Podium({
 /** A page of the board, with its waiting, empty and failed looks. */
 export function Board({
   name,
+  type,
   page: asked,
   href,
   mine,
 }: {
   name: BoardName;
+  type?: string;
   page: number;
   href(page: number): string;
   mine?: BoardRow;
 }) {
   const t = useT();
-  const { rows, total, failed, retry } = useBoard(name, asked);
+  const { rows, total, failed, retry } = useBoard(name, type, asked);
   const pages = Math.max(1, Math.ceil((total ?? 0) / PAGE_SIZE));
   const page = Math.min(pages, asked);
   useLayoutEffect(() => scrollTo(0, 0), [asked]);

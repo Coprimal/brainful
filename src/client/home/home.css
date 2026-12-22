@@ -60,22 +60,29 @@
 }
 
 /* An empty one leaves no gap */
-.home__aside:empty {
+.aside:empty {
   display: none;
 }
 
-/* Room beside the page's column: the progress moves to its left, the week's top
-   to its right, and both stay in view.
+/* More than one board: they stay in view together */
+.aside__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Room beside the page's column (Home and each type's page): what is in an
+   aside moves to its right, or left, and stays in view.
    The column itself keeps its place, under the top bar's. */
 @media (min-width: 1200px) {
-  .home {
+  .has-aside {
     /* Wider windows push them further out, up to 72px: half the window less
        half the column, their width and 32px for the edge and a scrollbar */
     --aside-gap: clamp(var(--space-5), calc(50vw - 344px - 200px - 32px), 72px);
     position: relative;
   }
 
-  .home__aside {
+  .aside {
     position: absolute;
     inset-block: 0;
     left: calc(100% + var(--aside-gap));
@@ -83,12 +90,12 @@
     width: 200px;
   }
 
-  .home__aside--left {
+  .aside--left {
     right: calc(100% + var(--aside-gap));
     left: auto;
   }
 
-  .home__aside > .home__part {
+  .aside > * {
     position: sticky;
     top: calc(48px + env(safe-area-inset-top) + var(--space-5));
   }
@@ -275,23 +282,23 @@
 /* Beside the column: small, quiet lines without boxes, so that the page itself
    stays the main thing */
 @media (min-width: 1200px) {
-  .home__aside > .home__part {
+  .aside .home__part {
     gap: var(--space-1);
   }
 
-  .home__aside .section-title {
+  .aside .section-title {
     min-height: 24px;
     color: color-mix(in oklab, var(--ink) 65%, var(--muted));
     font-size: var(--text-xs);
     font-weight: var(--weight-medium);
   }
 
-  .home__aside .rings {
+  .aside .rings {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
 
-  .home__aside .ring {
+  .aside .ring {
     flex-wrap: nowrap;
     gap: var(--space-2);
     min-height: 28px;
@@ -299,29 +306,29 @@
     border: 0;
   }
 
-  .home__aside .ring__svg {
+  .aside .ring__svg {
     flex: none;
     width: 18px;
     height: 18px;
   }
 
-  .home__aside .ring__text {
+  .aside .ring__text {
     flex: 1;
     flex-direction: row-reverse;
     justify-content: space-between;
   }
 
-  .home__aside .ring__text strong {
+  .aside .ring__text strong {
     font-size: inherit;
     font-weight: var(--weight-medium);
   }
 
-  .home__aside .board {
+  .aside .board {
     border: 0;
     border-radius: 0;
   }
 
-  .home__aside .board__row {
+  .aside .board__row {
     gap: var(--space-2);
     min-height: 28px;
     padding: 0;
@@ -329,14 +336,18 @@
     font-size: var(--text-xs);
   }
 
-  .home__aside .board__row .board__rank {
+  .aside .board__row .board__rank {
     min-width: 18px;
     height: 18px;
     font-size: var(--text-xs);
   }
 
+  .aside .note {
+    font-size: var(--text-xs);
+  }
+
   /* One line: a block, as a flex box's own text gets no "..." */
-  .home__aside .board__name {
+  .aside .board__name {
     display: block;
     overflow: hidden;
     font-weight: var(--weight-regular);

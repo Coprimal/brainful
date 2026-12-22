@@ -1,66 +1,102 @@
 import { utcDay, weekStart } from "../core/day.ts";
+import { levelType } from "../core/registry.ts";
 import { json, NO_STORE, notFound } from "./api.ts";
+import { allLevels } from "./levels.ts";
 import type { Call } from "./play.ts";
 
 // Leaderboards: rank, nickname and value, never an id. Hidden players are on
-// none of them. Equal stars go to who got there first.
+// none of them. Equal stars go to who got there first. The boards of stars are
+// also there for one puzzle type (`?type=`): the stars of its levels only, so
+// not those of a streak or of the daily three.
 
 const PAGE_SIZE = 50; // the same in src/client/boards/Board.tsx
 const CACHE_SECONDS = 30;
 
 type Row = { rank: number; nickname: string; value: number; total: number };
 
-/** Each board's `player_id, value, reached`; ?1 is its first day. */
+/**
+ * Each board's `player_id, value, reached`; ?1 is its first day. `typed`: it can
+ * be of one type, whose level ids are then ?3.
+ */
 const BOARDS: Record<
   string,
-  { sql: string; order: "ASC" | "DESC"; from(today: string): string }
+  {
+    sql(only: string): string;
+    order: "ASC" | "DESC";
+    typed: boolean;
+    from(today: string): string;
+  }
 > = {
   "stars-week": {
-    sql: `SELECT player_id, sum(amount) AS value, max(at) AS reached
-      FROM ledger WHERE kind = 'earn' AND imported = 0 AND day >= ?1
+    sql: (only) => `SELECT player_id, sum(amount) AS value, max(at) AS reached
+      FROM ledger WHERE kind = 'earn' AND imported = 0 AND day >= ?1 ${only}
       GROUP BY player_id`,
     order: "DESC",
+    typed: true,
     from: weekStart,
   },
   "stars-all": {
-    sql: `SELECT player_id, sum(amount) AS value, max(at) AS reached
-      FROM ledger WHERE kind = 'earn' AND day >= ?1 GROUP BY player_id`,
+    sql: (only) => `SELECT player_id, sum(amount) AS value, max(at) AS reached
+      FROM ledger WHERE kind = 'earn' AND day >= ?1 ${only}
+      GROUP BY player_id`,
     order: "DESC",
+    typed: true,
     from: () => "",
   },
   // Milliseconds on today's Puzzle of the Day.
   daily: {
-    sql: `SELECT player_id, duration_ms AS value, 0 AS reached
+    sql: () => `SELECT player_id, duration_ms AS value, 0 AS reached
       FROM daily_times WHERE day = ?1`,
     order: "ASC",
+    typed: false,
     from: (today) => today,
   },
 };
 
-function ranked(env: Env, name: string, where: string, value: string | number) {
+/** The `?type=` of a request; null for the board of every type. */
+const typeOf = (request: Request) =>
+  new URL(request.url).searchParams.get("type");
+
+/** Null for a board that is not there. */
+function ranked(
+  env: Env,
+  name: string,
+  type: string | null,
+  where: string,
+  value: string | number,
+) {
   const board = Object.hasOwn(BOARDS, name) ? BOARDS[name] : undefined;
   if (!board) return null;
+  if (type !== null && !(board.typed && levelType(type))) return null;
+  const only =
+    type === null ? "" : "AND level_id IN (SELECT value FROM json_each(?3))";
+  const ids = allLevels.filter((l) => l.type === type).map((l) => l.id);
   return env.DB.prepare(
     `SELECT rank, nickname, value, total FROM (
        SELECT b.player_id, p.nickname, b.value, row_number() OVER
          (ORDER BY b.value ${board.order}, b.reached, b.player_id) AS rank,
          count(*) OVER () AS total
-       FROM (${board.sql}) b JOIN players p ON p.id = b.player_id
+       FROM (${board.sql(only)}) b JOIN players p ON p.id = b.player_id
        WHERE p.hidden = 0
      ) WHERE ${where} ORDER BY rank`,
-  ).bind(board.from(utcDay(Date.now())), value);
+  ).bind(
+    board.from(utcDay(Date.now())),
+    value,
+    ...(type === null ? [] : [JSON.stringify(ids)]),
+  );
 }
 
-/** One answer per path and page for everyone, kept for 30 s in each colo. */
+/**
+ * One answer per path and `query` for everyone, kept for 30 s in each colo.
+ * `query` is only what was checked, never as it came: it could bust the cache.
+ */
 async function shared(
   request: Request,
   compute: () => Promise<unknown>,
-  page = 1,
+  query: Record<string, string> = {},
 ): Promise<Response> {
   const { origin, pathname } = new URL(request.url);
-  // Never the query as it came: it could bust the cache.
-  const query = page > 1 ? `?page=${page}` : "";
-  const key = new Request(`${origin}${pathname}${query}`);
+  const key = new Request(`${origin}${pathname}?${new URLSearchParams(query)}`);
   const hit = await caches.default.match(key);
   if (hit) return new Response(hit.body, hit);
   const res = json(await compute(), 200, {
@@ -71,8 +107,8 @@ async function shared(
 }
 
 /**
- * `GET /api/boards/:board?page=` → `{ entries, total }`, 50 a page. Past the
- * last page it is the last one; not a page number, the first.
+ * `GET /api/boards/:board?type=&page=` → `{ entries, total }`, 50 a page. Past
+ * the last page it is the last one; not a page number, the first.
  */
 export async function board(
   request: Request,
@@ -81,9 +117,11 @@ export async function board(
 ): Promise<Response> {
   const asked = new URL(request.url).searchParams.get("page") ?? "";
   const page = /^[1-9]\d{0,3}$/.test(asked) ? Number(asked) : 1;
+  const type = typeOf(request);
   const query = ranked(
     env,
     name,
+    type,
     `(rank - 1) / ${PAGE_SIZE} = min(?2, (total - 1) / ${PAGE_SIZE})`,
     page - 1,
   );
@@ -97,13 +135,19 @@ export async function board(
         total: results[0]?.total ?? 0,
       };
     },
-    page,
+    { page: String(page), ...(type === null ? {} : { type }) },
   );
 }
 
-/** `GET /api/boards/:board/me` → `{ rank, value }`, null when not on it. */
-export async function myRank({ env, player, id }: Call): Promise<Response> {
-  const query = ranked(env, id, "player_id = ?2", player.id);
+/** `GET /api/boards/:board/me?type=` → `{ rank, value }`, null when not on it. */
+export async function myRank({
+  request,
+  env,
+  player,
+  id,
+}: Call): Promise<Response> {
+  const type = typeOf(request);
+  const query = ranked(env, id, type, "player_id = ?2", player.id);
   if (!query) return notFound();
   const row = await query.first<{ rank: number; value: number }>();
   const { rank = null, value = null } = row ?? {};
