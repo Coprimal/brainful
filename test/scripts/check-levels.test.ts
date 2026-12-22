@@ -169,6 +169,24 @@ describe("levels:check", () => {
     expect(r.stderr).toContain("multiple");
   });
 
+  it("fails a level its type cannot solve", () => {
+    const dir = fixture();
+    // The schema refuses a maze with no way out, so break `solution` instead.
+    const path = join(dir, "src", "core", "types", "maze.ts");
+    const src = readFileSync(path, "utf8");
+    const head = /export function solution\([^)]*\)[^{]*\{/;
+    expect(src).toMatch(head);
+    writeFileSync(
+      path,
+      src.replace(head, (m) => `${m}\n  if (data) return null;`),
+    );
+    const r = check(dir);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain(
+      "levels/maze/m-e01.json: [solvable] no solution found",
+    );
+  });
+
   it("fails two levels of one type with the same no", () => {
     const dir = fixture();
     trail(dir, "t-h02", { difficulty: "hard", no: 2 });

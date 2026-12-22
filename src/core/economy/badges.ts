@@ -193,14 +193,14 @@ export function badges(types: readonly string[]): Badge[] {
       icon: "trophy",
       count: (s) => solvedLevels(s).length,
     }),
-    {
+    // Fixed goals, not the number of types: a new type takes no badge away.
+    ...tiers([4, 8, 15], {
       id: "explorer",
       group: "total",
-      name: { en: "8 kinds of puzzle", vi: "Thử 8 loại trò chơi" },
+      name: { en: "{n} kinds of puzzle", vi: "Thử {n} loại trò chơi" },
       icon: "compass",
-      goal: 8,
       count: (s) => new Set(solvedLevels(s).map((l) => l.type)).size,
-    },
+    }),
     ...types.flatMap((type) =>
       tiers([1, 10, 25, 50, 100], {
         id: `type-${type}`,
@@ -301,7 +301,7 @@ export function badges(types: readonly string[]): Badge[] {
       icon: "shield",
       count: (s) => noHint(s).filter((l) => l.difficulty === "hard").length,
     }),
-    ...firstThen([4, 8], {
+    ...firstThen([4, 8, 15], {
       id: "ladder",
       group: "skill",
       name: { en: "Easy to hard in a type", vi: "Đủ ba độ khó một loại" },

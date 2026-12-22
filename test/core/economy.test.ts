@@ -438,6 +438,7 @@ test("badges: habits count days, weeks and picks once each", () => {
     "daily-7": 7,
     trio: 7,
     "burst-10": 12,
+    "explorer-4": 4,
     "mixer-5": 4,
     fresh: 12,
     ladder: 4,

@@ -50,6 +50,9 @@ const PATHS = {
 
 export type IconName = keyof typeof PATHS;
 
+/** Every icon, for the styleguide. */
+export const ICON_NAMES = Object.keys(PATHS) as IconName[];
+
 type IconProps = {
   name: IconName;
   size?: number;

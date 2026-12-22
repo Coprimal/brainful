@@ -10,6 +10,7 @@ import { TIME_BONUS_MS, TIME_PRICE } from "../../core/economy/rules.ts";
 import type { Earned } from "../../core/economy/solve.ts";
 import type { Level, LocaleText } from "../../core/level.ts";
 import type { VerifyResult } from "../../core/types/common.ts";
+import { useBoardTheme } from "../admin.ts";
 import { setBoardDone } from "../badges/unlock.ts";
 import { HelpDialog } from "../help/HelpDialog";
 import { type Locale, useLocale, useT } from "../i18n";
@@ -182,7 +183,8 @@ export function LevelShell({
 }: ShellProps) {
   const t = useT();
   const locale = useLocale();
-  const { solves, hearts, balance, ledger, theme } = useGame();
+  const { solves, hearts, balance, ledger } = useGame();
+  const theme = useBoardTheme();
   // Solved before (and still a solution): the level opens on that board.
   const [past, setPast] = useState<Solve | undefined>(() => {
     const solve = replay ? undefined : game.state().solves[level.id];

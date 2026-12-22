@@ -1,8 +1,9 @@
 import { useState } from "preact/hooks";
-import { THEMES } from "../../core/economy/rules.ts";
+import { THEMES, type Theme } from "../../core/economy/rules.ts";
 import { cleanNickname, NICKNAME_MAX } from "../../core/nickname.ts";
 import { streakNow } from "../account/PlayerBar";
 import { openSignIn } from "../account/SignIn";
+import { previewTheme, useAdmin, useBoardTheme } from "../admin.ts";
 import { Badges } from "../badges/Badges";
 import { addMessages, useT } from "../i18n";
 import "../shop/strings.ts";
@@ -150,25 +151,32 @@ function Settings({ me }: { me: Me }) {
   );
 }
 
-/** The board themes the player owns; nothing without one. */
+/** The board themes the player owns; nothing without one. Admin sees all. */
 function Themes() {
   const t = useT();
-  const { ledger, theme } = useGame();
+  const admin = useAdmin();
+  const { ledger, theme: over } = useGame();
+  const theme = useBoardTheme();
   const owned = THEMES.filter((id) =>
     ledger.some((e) => e.id === `theme:${id}`),
   );
-  if (owned.length === 0) return null;
+  if (!admin && owned.length === 0) return null;
+  const choose = (id: Theme | null) => {
+    const own = id === null || owned.includes(id);
+    previewTheme(own ? null : { theme: id, over });
+    if (own) game.setTheme(id).catch(failed(t));
+  };
   return (
     <section class="profile__part">
       <h2 class="section-title">{t("profile.themes")}</h2>
       <div class="themes">
-        {[null, ...owned].map((id) => (
+        {[null, ...(admin ? THEMES : owned)].map((id) => (
           <button
             key={id}
             type="button"
             class="themes__item"
             aria-pressed={theme === id}
-            onClick={() => game.setTheme(id).catch(failed(t))}
+            onClick={() => choose(id)}
           >
             <span
               class="themes__swatch"

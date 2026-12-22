@@ -15,7 +15,7 @@ import { useModal } from "../modal";
 import { clientTypes } from "../types/registry";
 import { Button } from "../ui/Button";
 import { DifficultyChip, NumberChip, TimedChip } from "../ui/Chip";
-import { Icon, type IconName } from "../ui/Icon";
+import { ICON_NAMES, Icon } from "../ui/Icon";
 import { toast } from "../ui/Toast";
 import "./pages.css";
 
@@ -100,6 +100,11 @@ function Swatch({ token }: { token: string }) {
 
 const HUES = ["coral", "sky", "sun", "mint", "navy"];
 const STEPS = ["", "-50", "-100", "-200", "-600"];
+// Accent-only hues: no light steps.
+const ACCENT_HUES = [
+  ...["violet", "teal", "orange", "plum"].flatMap((h) => [h, `${h}-600`]),
+  "lime",
+];
 const NEUTRALS = [
   "page",
   "surface",
@@ -110,52 +115,11 @@ const NEUTRALS = [
   "ink",
   "ring",
 ];
-const ACCENTS = [
-  "trail",
-  "sudoku6",
-  "balance",
-  "gems",
-  "blocks",
-  "lights",
-  "nonogram",
-  "maze",
-].map((n) => `accent-${n}`);
+const ACCENTS = Object.keys(clientTypes).map((n) => `accent-${n}`);
 
 const SIZES = ["xs", "sm", "base", "lg", "xl", "2xl", "3xl"];
 const VI_SAMPLE = "Tiếng Việt: ă â ê ô ơ ư đ, ằ ẫ ệ ổ ự ỳ";
 const EN_SAMPLE = "The quick brown fox jumps over the lazy dog";
-
-const ICONS: IconName[] = [
-  "star",
-  "heart",
-  "flame",
-  "snowflake",
-  "clock",
-  "bulb",
-  "help",
-  "share",
-  "back",
-  "next",
-  "close",
-  "keyboard",
-  "undo",
-  "reset",
-  "trophy",
-  "badge",
-  "shuffle",
-  "calendar",
-  "user",
-  "check",
-  "globe",
-  "sudoku",
-  "balance",
-  "gems",
-  "blocks",
-  "lights",
-  "nonogram",
-  "maze",
-  "erase",
-];
 
 function Palette() {
   const t = useT();
@@ -165,6 +129,9 @@ function Palette() {
         {HUES.flatMap((h) =>
           STEPS.map((s) => <Swatch key={h + s} token={h + s} />),
         )}
+        {ACCENT_HUES.map((h) => (
+          <Swatch key={h} token={h} />
+        ))}
       </div>
       <h3 class="sg-sub">{t("styleguide.neutrals")}</h3>
       <div class="swatches">
@@ -247,7 +214,7 @@ function Icons() {
   return (
     <Section title={t("styleguide.icons")}>
       <div class="icons">
-        {ICONS.map((n) => (
+        {ICON_NAMES.map((n) => (
           <div class="icon-cell" key={n}>
             <Icon name={n} size={20} />
             <code>{n}</code>

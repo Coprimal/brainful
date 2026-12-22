@@ -39,6 +39,17 @@
   --navy-200: #b6c3d3;
   --navy-600: #263d58;
 
+  /* Only for the accents of puzzle types */
+  --violet: #7b63d1;
+  --violet-600: #5f45bd;
+  --teal: #1aa3b8;
+  --teal-600: #1d7083;
+  --orange: #e8774a;
+  --orange-600: #a8481f;
+  --plum: #d07ab9;
+  --plum-600: #a24a8c;
+  --lime: #8db548;
+
   /* Neutrals */
   --page: #ffffff;
   --surface: #ffffff;

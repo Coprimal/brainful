@@ -100,10 +100,10 @@
   }
 }
 
-/* Puzzle types: 2 columns on a phone, 4 wider */
+/* Puzzle types: 3 columns on a phone, 5 wider */
 .tcards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-3);
   margin: 0;
   padding: 0;
@@ -112,14 +112,15 @@
 
 @media (min-width: 560px) {
   .tcards {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
+/* The wait stops growing after 8 steps */
 .tcards__item {
   --rise: 6px;
   animation: fade-up var(--dur-slow) var(--ease-out)
-    calc(var(--i, 0) * var(--stagger)) backwards;
+    calc(min(var(--i, 0), 8) * var(--stagger)) backwards;
 }
 
 .tcard {
@@ -129,7 +130,7 @@
   align-items: center;
   gap: var(--space-1);
   height: 100%;
-  padding: var(--space-4) var(--space-3) var(--space-3);
+  padding: var(--space-4) var(--space-2) var(--space-3);
   border: 1px solid
     color-mix(in oklab, var(--card-accent) 28%, var(--line-strong));
   border-radius: var(--radius-lg);
@@ -151,7 +152,8 @@
 }
 
 .tcard__name {
-  margin-top: var(--space-1);
+  /* A little wider than the bar: the longest names fit at 320px */
+  margin: var(--space-1) calc(var(--space-1) * -1) 0;
   font-weight: var(--weight-medium);
 }
 
@@ -180,10 +182,11 @@
   transition: transform var(--dur-slow) var(--ease-out);
 }
 
+/* On the card's edge: a narrow card has no room beside the art */
 .tcard__new {
   position: absolute;
-  top: var(--space-2);
-  inset-inline-end: var(--space-2);
+  top: calc(var(--space-2) * -1);
+  inset-inline-end: var(--space-1);
   border-color: var(--sun-200);
   background: var(--sun-100);
 }

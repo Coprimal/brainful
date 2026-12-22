@@ -7,7 +7,7 @@ import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { type ZodError, z } from "zod";
-import { LevelFile } from "../src/core/level.ts";
+import { type Level, LevelFile } from "../src/core/level.ts";
 import { levelType } from "../src/core/registry.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -21,7 +21,8 @@ regular files (no symlinks); levels/<type>/<id>.json matches its type and id;
 unique IDs; \`no\` and \`added\` both there or both missing (a new level leaves
 them out, \`pnpm levels:stamp\` writes them when it is published); each \`no\`
 unique within its type; \`timeLimit\` only on a type that allows it; a type
-with a \`unique\` hook needs exactly one solution; hints (optional) are 1-3
+with a \`unique\` hook needs exactly one solution, any other type a
+\`solution\` that its \`verify\` accepts; hints (optional) are 1-3
 {en, vi} of at most 200 characters each; against the base, no level is
 removed and a stamped level keeps its type, \`no\` and \`added\`.
 
@@ -137,6 +138,21 @@ function checkType(path: string, level: LevelFile, raw: unknown): void {
         `the level must have exactly one solution, got: ${result}`,
       );
     }
+    return;
+  }
+  const answer = lt.solution(data.data);
+  if (answer === null) {
+    fail(path, "solvable", "no solution found");
+    return;
+  }
+  // A new level has no `no` and `added` yet; `verify` does not read them.
+  const result = lt.verify({ ...level, data: data.data } as Level, answer);
+  if (!result.ok) {
+    fail(
+      path,
+      "solvable",
+      `the type's solution does not pass verify: ${result.reason ?? "wrong"}`,
+    );
   }
 }
 

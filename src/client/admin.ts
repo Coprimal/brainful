@@ -1,4 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
+import type { Theme } from "../core/economy/rules.ts";
+import { useGame } from "./store/game.ts";
 
 // Admin mode in the browser. The worker alone decides (an HttpOnly cookie);
 // this flag only says it is worth asking, so other visitors never send a
@@ -18,6 +20,7 @@ function setAdmin(on: boolean): void {
     // Storage blocked: admin mode lasts for this page only.
   }
   for (const listener of listeners) listener(on);
+  if (!on) previewTheme(null);
 }
 
 function flagged(): boolean {
@@ -91,4 +94,30 @@ export function useAdmin(): boolean {
     };
   }, []);
   return on;
+}
+
+// A board theme the admin only looks at: in this tab's memory, never saved.
+// It ends when the player's own theme (`over`) changes, as in the shop.
+type Preview = { theme: Theme; over: Theme | null } | null;
+let preview: Preview = null;
+const previewListeners = new Set<(preview: Preview) => void>();
+
+/** Admin mode only: shows a theme that is not owned; null ends it. */
+export function previewTheme(next: Preview): void {
+  preview = next;
+  for (const listener of previewListeners) listener(next);
+}
+
+/** The theme the boards show now: the admin's preview, else the player's. */
+export function useBoardTheme(): Theme | null {
+  const { theme } = useGame();
+  const [previewed, setPreviewed] = useState(preview);
+  useEffect(() => {
+    previewListeners.add(setPreviewed);
+    setPreviewed(preview);
+    return () => {
+      previewListeners.delete(setPreviewed);
+    };
+  }, []);
+  return previewed?.over === theme ? previewed.theme : theme;
 }
