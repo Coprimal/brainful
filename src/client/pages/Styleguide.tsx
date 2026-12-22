@@ -633,6 +633,7 @@ function CardsSection() {
             difficulty="medium"
             earned={{ base: 2, noHint: 1, daily: 3, trio: 0, streak: 0 }}
             next="t-m01"
+            onPlayAgain={() => {}}
             onShare={() => {}}
           />
         </Replayable>

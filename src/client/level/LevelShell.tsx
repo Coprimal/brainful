@@ -322,11 +322,13 @@ export function LevelShell({
   /** The card is up already; the stars fill in once the solve is saved. */
   const save = async (submission: unknown) => {
     const ms = clock.current * 1000;
-    const id = await play.current;
+    const run = play.current;
+    const id = await run;
     const result = id
       ? await game.solve(id, submission, ms)
       : ({ ok: false, reason: "unknown-play" } as const);
-    setEarned(result.ok ? result.earned : null);
+    // Played again meanwhile: these stars are not the new run's.
+    if (play.current === run) setEarned(result.ok ? result.earned : null);
     if (!result.ok) toast(t(`unsaved.${result.reason}`));
   };
   const resetBoard = () => {
@@ -466,6 +468,7 @@ export function LevelShell({
           difficulty={level.difficulty}
           earned={earned}
           next={next}
+          onPlayAgain={playAgain}
           onShare={share}
         />
       )}

@@ -15,6 +15,7 @@ type Props = {
   earned: Earned | null | undefined;
   /** The next level's ID in play order; none: only Home. */
   next?: string;
+  onPlayAgain(): void;
   onShare(): void;
 };
 
@@ -27,6 +28,7 @@ export function Celebrate({
   difficulty,
   earned,
   next,
+  onPlayAgain,
   onShare,
 }: Props) {
   const t = useT();
@@ -75,18 +77,28 @@ export function Celebrate({
           title={t("level.share")}
           onClick={onShare}
         />
-        <a
-          class={
-            next ? "btn btn--secondary btn--md" : "btn btn--primary btn--md"
-          }
-          href="/"
-        >
-          {t("nav.home")}
-        </a>
+        {/* An icon beside "Next level": three texts do not fit on a phone */}
         {next && (
+          <a
+            class="btn btn--icon btn--md"
+            href="/"
+            aria-label={t("nav.home")}
+            title={t("nav.home")}
+          >
+            <Icon name="home" size={16} />
+          </a>
+        )}
+        <Button variant="secondary" onClick={onPlayAgain}>
+          {t("level.playAgain")}
+        </Button>
+        {next ? (
           <a class="btn btn--primary btn--md" href={`/play/${next}`}>
             {t("level.nextLevel")}
             <Icon name="next" size={16} />
+          </a>
+        ) : (
+          <a class="btn btn--primary btn--md" href="/">
+            {t("nav.home")}
           </a>
         )}
       </div>
