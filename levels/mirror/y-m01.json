@@ -13,12 +13,12 @@
   "added": "2026-12-22",
   "hints": [
     {
-      "en": "Two of the pieces are each other's mirror image. Start with them.",
-      "vi": "Có hai mảnh là ảnh trong gương của nhau. Hãy bắt đầu từ chúng."
+      "en": "As they lie, these pieces can't make a mirror line: one of them has to be turned.",
+      "vi": "Để nguyên chiều như thế thì không thể có trục đối xứng: phải xoay một mảnh."
     },
     {
-      "en": "The square is the same on both sides: put its middle on the mirror line.",
-      "vi": "Ô vuông có hai bên giống nhau: đặt chính giữa của nó lên trục đối xứng."
+      "en": "Stand the long bar upright, then join the other two beside it, as tall as the bar.",
+      "vi": "Dựng đứng thanh dài, rồi ghép hai mảnh kia sát cạnh nó, cao bằng nó."
     }
   ],
   "data": {
@@ -26,16 +26,16 @@
     "h": 7,
     "pieces": [
       [
-        ".#",
-        "##"
-      ],
-      [
-        "#.",
-        "##"
-      ],
-      [
         "##",
-        "##"
+        "#."
+      ],
+      [
+        ".#",
+        "##",
+        "#."
+      ],
+      [
+        "####"
       ]
     ]
   }
