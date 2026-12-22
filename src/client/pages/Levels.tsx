@@ -7,6 +7,7 @@ import { TopFive } from "../home/Sections";
 import { addMessages, useLocale, useT } from "../i18n";
 import { typeLevels } from "../level/data.ts";
 import { LevelCards, ListSkeleton, LoadFailed } from "../level/LevelList";
+import { MostPlayed } from "../level/MostPlayed";
 import { useGame } from "../store/game.ts";
 import { type ClientType, clientType } from "../types/registry.ts";
 import { Button } from "../ui/Button";
@@ -144,6 +145,9 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
         pages={pages}
         href={(n) => href({ difficulty, page: n })}
       />
+      <aside class="aside aside--left">
+        {!failed && <MostPlayed type={type} levels={levels} />}
+      </aside>
       <aside class="aside">
         <div class="aside__stack">
           <TopFive type={type} />

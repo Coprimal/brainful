@@ -22,6 +22,30 @@
   border-top: 1px solid var(--line);
 }
 
+/* A level as a row (level/MostPlayed.tsx) */
+.board li + li > .played {
+  border-top: 1px solid var(--line);
+}
+
+.played__no {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.played__count {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .played:hover .played__no {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
 .board__row--wait {
   border-radius: 0;
 }

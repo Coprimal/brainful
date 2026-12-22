@@ -1,8 +1,8 @@
 // Fake players for the local D1 of `pnpm dev`, so the leaderboards, the home
-// page's top 5 and the player count have something to show. Dated from now: run
-// it again on another day. Only its own players (`fake-…`) are ever replaced.
-// Run as `pnpm db:seed`, or `pnpm db:seed 130` for more of them (the boards' next
-// pages); `--clear` only removes them.
+// page's top 5, each type's most played levels and the player count have
+// something to show. Dated from now: run it again on another day. Only its own
+// players (`fake-…`) are ever replaced. Run as `pnpm db:seed`, or `pnpm db:seed
+// 130` for more of them (the boards' next pages); `--clear` only removes them.
 import { utcDay, weekStart } from "../src/core/day.ts";
 import { type LedgerEntry, solveEarn } from "../src/core/economy/ledger.ts";
 import { earnFor } from "../src/core/economy/stars.ts";
@@ -92,7 +92,7 @@ function earns({ before, week }: Fake): LedgerEntry[] {
 await withLocalDb(async (db) => {
   const clear = [
     "DELETE FROM players WHERE id GLOB 'fake-*'",
-    ...["ledger", "daily_times"].map(
+    ...["ledger", "solves", "daily_times"].map(
       (table) => `DELETE FROM ${table} WHERE player_id GLOB 'fake-*'`,
     ),
   ].map((sql) => db.prepare(sql));
@@ -122,6 +122,15 @@ await withLocalDb(async (db) => {
              VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
           )
           .bind(id, e.id, e.kind, e.amount, e.reason, e.levelId, e.day, e.at),
+      ),
+      ...earns(fake).map((e) =>
+        db
+          .prepare(
+            `INSERT INTO solves
+             (player_id, level_id, solved_at, duration_ms, hinted, submission)
+             VALUES (?, ?, ?, 60000, 0, 'null')`,
+          )
+          .bind(id, e.levelId, e.at),
       ),
       ...(daily
         ? [

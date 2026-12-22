@@ -25,9 +25,14 @@ beforeEach(async () => {
   const none = { match: async () => undefined, put: async () => {} };
   vi.stubGlobal("caches", { default: none });
   await testEnv.DB.batch(
-    ["players", "oauth_identities", "ledger", "solves", "daily_times"].map(
-      (table) => testEnv.DB.prepare(`DELETE FROM ${table}`),
-    ),
+    [
+      "players",
+      "oauth_identities",
+      "ledger",
+      "solves",
+      "attempts",
+      "daily_times",
+    ].map((table) => testEnv.DB.prepare(`DELETE FROM ${table}`)),
   );
 });
 afterEach(() => {
@@ -216,6 +221,29 @@ it("gives 50 a page, and the last one for a page past it", async () => {
     expect(total).toBe(101);
     expect(entries).toHaveLength(count);
     expect(entries[0]).toMatchObject({ rank: first, nickname: `P${first}` });
+  }
+});
+
+it("counts the players of a type's levels, each once", async () => {
+  const [one, two] = others.filter((l) => l.type === a.type);
+  const other = others.find((l) => l.type !== a.type);
+  if (!one || !two || !other) throw new Error("no levels");
+  const ann = await player("Ann");
+  const bob = await player("Bob");
+  await play(ann, one);
+  await startPlay(ann, one.id); // again
+  await play(ann, two);
+  await startPlay(bob, two.id); // not solved
+  await play(bob, other);
+  const res = await get(`/api/most-played?type=${a.type}`);
+  expect(await res.json()).toEqual({
+    entries: [
+      { id: two.id, players: 2 },
+      { id: one.id, players: 1 },
+    ],
+  });
+  for (const query of ["", "?type=nope", "?type=constructor"]) {
+    expect((await get(`/api/most-played${query}`)).status).toBe(404);
   }
 });
 

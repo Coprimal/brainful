@@ -154,6 +154,38 @@ export async function myRank({
   return json({ rank, value }, 200, NO_STORE);
 }
 
+const MOST = 5;
+
+/**
+ * `GET /api/most-played?type=` → `{ entries: { id, players }[] }`: the levels of
+ * a type that the most accounts have started or solved, each account once.
+ */
+export async function mostPlayed(
+  request: Request,
+  env: Env,
+): Promise<Response> {
+  const type = typeOf(request);
+  if (type === null || !levelType(type)) return notFound();
+  const ids = allLevels.filter((l) => l.type === type).map((l) => l.id);
+  return shared(
+    request,
+    async () => {
+      // A solve removes its attempt, and a replay adds one again.
+      const { results } = await env.DB.prepare(
+        `SELECT level_id AS id, count(*) AS players FROM (
+           SELECT player_id, level_id FROM solves
+           UNION SELECT player_id, level_id FROM attempts
+         ) WHERE level_id IN (SELECT value FROM json_each(?))
+         GROUP BY level_id ORDER BY players DESC, level_id LIMIT ${MOST}`,
+      )
+        .bind(JSON.stringify(ids))
+        .all();
+      return { entries: results };
+    },
+    { type },
+  );
+}
+
 /** `GET /api/stats` → `{ players }`: how many are not hidden. */
 export const stats = (request: Request, env: Env): Promise<Response> =>
   shared(request, () =>

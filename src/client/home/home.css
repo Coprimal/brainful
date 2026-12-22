@@ -336,6 +336,10 @@
     font-size: var(--text-xs);
   }
 
+  .aside .board li + li > .played {
+    border: 0;
+  }
+
   .aside .board__row .board__rank {
     min-width: 18px;
     height: 18px;
