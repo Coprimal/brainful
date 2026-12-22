@@ -39,7 +39,7 @@ export function PlayerBar() {
         <span class="player__stat player__stars">
           <Icon
             name="star"
-            size={16}
+            size={18}
             filled
             class="stat__star"
             title={t("player.stars", { n: stars })}
@@ -50,7 +50,7 @@ export function PlayerBar() {
           <span class="player__stat">
             <Icon
               name="flame"
-              size={16}
+              size={22}
               filled
               class="stat__flame"
               title={t("player.streak", { n: streak })}
