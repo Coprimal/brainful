@@ -1,0 +1,70 @@
+/* The squares and the knight (Shapes.tsx), for the view and the guide. Colors
+   only from --board-* variables. */
+
+.knight-sq {
+  fill: var(--board-cell);
+  stroke: var(--board-line-strong);
+  stroke-width: 0.03;
+}
+
+.knight-hole {
+  fill: var(--board-wall);
+}
+
+/* A square the knight has been on: the path's color, by step */
+.knight-been {
+  --knight-path: color-mix(
+    in oklab,
+    var(--board-path-2) var(--bf-mix, 0%),
+    var(--board-path)
+  );
+  fill: color-mix(in oklab, var(--knight-path) 42%, var(--board-cell));
+  stroke: var(--knight-path);
+  stroke-width: 0.03;
+}
+
+.knight-no {
+  fill: var(--board-ink);
+  font-size: 0.42px;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.knight-dot {
+  fill: var(--board-accent);
+}
+
+.knight-piece {
+  fill: var(--board-ink);
+}
+
+/* A thin light edge, so that it stays clear on every square */
+.knight-piece__rim {
+  stroke: var(--board-cell);
+  stroke-width: 7;
+  stroke-linejoin: round;
+}
+
+.knight-piece__mane {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+
+.knight-piece__eye {
+  fill: var(--board-cell);
+}
+
+/* No jump left: the squares that were not reached, and the knight */
+[data-stuck] .is-left .knight-sq {
+  fill: var(--board-error-bg);
+  stroke: var(--board-error);
+}
+
+[data-stuck] .knight-piece {
+  fill: var(--board-error);
+}

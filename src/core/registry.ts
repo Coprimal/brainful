@@ -6,6 +6,7 @@ import * as blocks from "./types/blocks.ts";
 import type { VerifyResult } from "./types/common.ts";
 import * as fence from "./types/fence.ts";
 import * as gems from "./types/gems.ts";
+import * as knight from "./types/knight.ts";
 import * as latin from "./types/latin.ts";
 import * as lights from "./types/lights.ts";
 import * as link from "./types/link.ts";
@@ -59,6 +60,7 @@ export const registry = {
   mirror,
   sums,
   link,
+  knight,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

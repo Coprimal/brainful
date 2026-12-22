@@ -1,0 +1,118 @@
+/* The knight board. The pieces' colors are in shapes.css. */
+
+.knight {
+  width: 100%;
+}
+
+.knight-board {
+  -webkit-touch-callout: none;
+}
+
+.knight-cell {
+  outline: none;
+}
+
+.knight-board[data-state="play"] .is-way,
+.knight-board[data-state="play"] .is-here {
+  cursor: pointer;
+}
+
+.knight-cell__ring {
+  fill: transparent;
+  stroke: none;
+}
+
+.knight-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+/* The marked square under the mouse, or under the held knight */
+.is-over .knight-cell__ring {
+  fill: var(--bf-hover);
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+}
+
+.is-over .knight-dot {
+  transform: scale(1.35);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .knight-board[data-state="play"] .is-way:hover .knight-cell__ring {
+    fill: var(--bf-hover);
+  }
+
+  .knight-board[data-state="play"] .is-way:hover .knight-dot {
+    transform: scale(1.35);
+  }
+}
+
+.knight-board[data-kbd] .knight-cell:focus-visible .knight-cell__ring {
+  stroke: var(--board-accent);
+  stroke-width: 0.07;
+}
+
+.knight-board .knight-sq {
+  transition: fill var(--dur-base) var(--ease-out);
+}
+
+/* The view writes the place of the knight; it glides there, but follows the
+   finger while it is held. */
+.knight-at {
+  pointer-events: none;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.knight-at.is-held {
+  transition: none;
+}
+
+.knight-lift {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.is-held .knight-lift {
+  transform: scale(1.14);
+}
+
+/* The square a hint jumped to: lit until the next jump */
+.knight-hint {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.07;
+  pointer-events: none;
+  animation: fade-in var(--dur-base) var(--ease-out);
+}
+
+/* Solved: the squares lift one after another, in the order of the tour */
+.knight-board[data-solved] .knight-cell {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: knight-pop var(--dur-slow) var(--ease-out)
+    calc(var(--i, 0) * var(--stagger));
+}
+
+@keyframes knight-pop {
+  45% {
+    transform: scale(1.1);
+  }
+}
+
+.knight__note {
+  min-height: calc(var(--text-sm) * 1.5);
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.knight__note[data-stuck] {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+}

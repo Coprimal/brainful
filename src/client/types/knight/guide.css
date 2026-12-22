@@ -1,0 +1,47 @@
+/* The knight guide: the demo's board, and a strip beside each rule. */
+
+.knightg-board {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.knightg-demo {
+  width: 156px;
+}
+
+.knightg-strip {
+  flex: none;
+  width: 60px;
+}
+
+/* Each jump moves the knight and leaves it shown (help.css hides what comes
+   after a tap) */
+.demo .knightg-hop[data-after] {
+  opacity: 1;
+  transform: none;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.demo .knightg-hop[data-after].is-on {
+  transform: var(--hop);
+}
+
+.knightg-first {
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+[data-after="0"].is-on + .knightg-first {
+  opacity: 0;
+}
+
+/* The first jump, square by square */
+.knightg-path {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

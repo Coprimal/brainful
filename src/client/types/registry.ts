@@ -10,6 +10,7 @@ import { balance } from "./balance/entry.ts";
 import { blocks } from "./blocks/entry.ts";
 import { fence } from "./fence/entry.ts";
 import { gems } from "./gems/entry.ts";
+import { knight } from "./knight/entry.ts";
 import { latin } from "./latin/entry.ts";
 import { lights } from "./lights/entry.ts";
 import { link } from "./link/entry.ts";
@@ -121,6 +122,7 @@ export const clientTypes = {
   mirror,
   sums,
   link,
+  knight,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

@@ -1,0 +1,32 @@
+{
+  "id": "j-e01",
+  "type": "knight",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Move the knight so that it lands on every square exactly once.",
+    "vi": "Đưa quân mã đi sao cho mỗi ô đều được đáp xuống đúng một lần."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "The dots show where the knight can jump. Take either one.",
+      "vi": "Các chấm là những ô quân mã nhảy tới được. Chọn chấm nào cũng ổn."
+    },
+    {
+      "en": "There is no wrong turn here: just keep jumping.",
+      "vi": "Ở bàn này không có nước đi sai, cứ nhảy tiếp thôi."
+    }
+  ],
+  "data": {
+    "rows": [
+      "...",
+      ".#.",
+      "...",
+      "#S#"
+    ]
+  }
+}

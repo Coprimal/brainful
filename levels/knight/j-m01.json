@@ -1,0 +1,32 @@
+{
+  "id": "j-m01",
+  "type": "knight",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Move the knight so that it lands on every square exactly once.",
+    "vi": "Đưa quân mã đi sao cho mỗi ô đều được đáp xuống đúng một lần."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "A square with only one way left to reach it must be the last one. Never leave two such squares.",
+      "vi": "Ô chỉ còn một lối vào thì phải là ô cuối cùng. Đừng để lại hai ô như vậy."
+    },
+    {
+      "en": "Two dots? Look at the squares each jump leaves behind, and first go to the one that is harder to reach later.",
+      "vi": "Có hai chấm? Hãy nhìn các ô bị bỏ lại sau mỗi cách nhảy, và tới trước ô mà lát nữa khó quay lại hơn."
+    }
+  ],
+  "data": {
+    "rows": [
+      "#..##",
+      "S...#",
+      "#....",
+      "##..#"
+    ]
+  }
+}
