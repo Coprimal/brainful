@@ -76,6 +76,7 @@
   --accent-nonogram: var(--sky-600);
   --accent-maze: var(--mint-600);
   --accent-push: var(--orange);
+  --accent-latin: var(--violet);
 
   /* Spacing */
   --space-1: 4px;

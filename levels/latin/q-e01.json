@@ -1,0 +1,61 @@
+{
+  "id": "q-e01",
+  "type": "latin",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Fill each row and column with 1 to 4 once, so that every sign is true.",
+    "vi": "Điền mỗi hàng, mỗi cột đủ các số từ 1 đến 4, mỗi số một lần, sao cho mọi dấu lớn bé đều đúng."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "The open side of a sign faces the larger number.",
+      "vi": "Đầu mở của dấu quay về phía số lớn hơn."
+    }
+  ],
+  "data": {
+    "n": 4,
+    "givens": [
+      ".3..",
+      "2..1",
+      "....",
+      ".2.."
+    ],
+    "signs": [
+      {
+        "x": 0,
+        "y": 0,
+        "side": "r",
+        "kind": "<"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "side": "r",
+        "kind": "<"
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "side": "d",
+        "kind": ">"
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "side": "d",
+        "kind": ">"
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "side": "r",
+        "kind": ">"
+      }
+    ]
+  }
+}

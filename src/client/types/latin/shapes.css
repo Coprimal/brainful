@@ -1,0 +1,27 @@
+/* The signs of the latin board (Shapes.tsx), for the view and the guide.
+   Colors only from --board-* variables; units are cell units. */
+
+.latin-sign {
+  pointer-events: none;
+}
+
+.latin-sign__plate {
+  fill: var(--board-cell);
+}
+
+.latin-sign__line {
+  fill: none;
+  stroke: var(--board-given);
+  stroke-width: 0.06;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A sign that its two numbers make untrue */
+.latin-sign[data-err] .latin-sign__plate {
+  fill: var(--board-error-bg);
+}
+
+.latin-sign[data-err] .latin-sign__line {
+  stroke: var(--board-error);
+}

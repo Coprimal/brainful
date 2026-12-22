@@ -4,6 +4,7 @@ import * as balance from "./types/balance.ts";
 import * as blocks from "./types/blocks.ts";
 import type { VerifyResult } from "./types/common.ts";
 import * as gems from "./types/gems.ts";
+import * as latin from "./types/latin.ts";
 import * as lights from "./types/lights.ts";
 import * as maze from "./types/maze.ts";
 import * as nonogram from "./types/nonogram.ts";
@@ -31,6 +32,7 @@ export const registry = {
   nonogram,
   maze,
   push,
+  latin,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

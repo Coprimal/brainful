@@ -2,12 +2,8 @@ import { describe, expect, it } from "vitest";
 import e01 from "../../levels/sudoku6/s-e01.json";
 import h01 from "../../levels/sudoku6/s-h01.json";
 import m01 from "../../levels/sudoku6/s-m01.json";
-import {
-  clashes,
-  type Grid,
-  nextHint,
-  setCell,
-} from "../../src/client/types/sudoku6/logic.ts";
+import { type Grid, setCell } from "../../src/client/board/digits.ts";
+import { clashes, nextHint } from "../../src/client/types/sudoku6/logic.ts";
 import { check, type Sudoku6Data } from "../../src/core/types/sudoku6-sim.ts";
 import { solve } from "../../src/core/types/sudoku6-solve.ts";
 

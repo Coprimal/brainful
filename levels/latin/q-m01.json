@@ -1,0 +1,92 @@
+{
+  "id": "q-m01",
+  "type": "latin",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Fill each row and column with 1 to 5 once, so that every sign is true.",
+    "vi": "Điền mỗi hàng, mỗi cột đủ các số từ 1 đến 5, mỗi số một lần, sao cho mọi dấu lớn bé đều đúng."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "A cell on the small side of a sign is never the largest number, and one on the large side is never 1.",
+      "vi": "Ô ở phía nhỏ của dấu không thể là số lớn nhất, còn ô ở phía lớn không thể là 1."
+    }
+  ],
+  "data": {
+    "n": 5,
+    "givens": [
+      ".....",
+      ".....",
+      ".3...",
+      ".1..5",
+      "....."
+    ],
+    "signs": [
+      {
+        "x": 0,
+        "y": 0,
+        "side": "d",
+        "kind": "<"
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "side": "r",
+        "kind": "<"
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "side": "r",
+        "kind": "<"
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "side": "d",
+        "kind": "<"
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "side": "d",
+        "kind": "<"
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "side": "r",
+        "kind": "<"
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "side": "d",
+        "kind": "<"
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "side": "d",
+        "kind": ">"
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "side": "r",
+        "kind": "<"
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "side": "r",
+        "kind": ">"
+      }
+    ]
+  }
+}

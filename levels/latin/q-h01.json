@@ -1,0 +1,140 @@
+{
+  "id": "q-h01",
+  "type": "latin",
+  "difficulty": "hard",
+  "no": 3,
+  "timeLimit": 600,
+  "prompt": {
+    "en": "Fill each row and column with 1 to 6 once, so that every sign is true.",
+    "vi": "Điền mỗi hàng, mỗi cột đủ các số từ 1 đến 6, mỗi số một lần, sao cho mọi dấu lớn bé đều đúng."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "When signs form a chain, the numbers climb along it: a chain of three cells needs three numbers in order.",
+      "vi": "Khi các dấu nối thành chuỗi, số tăng dần dọc theo chuỗi: ba ô liền nhau cần ba số theo thứ tự."
+    },
+    {
+      "en": "After each number, look at its row, its column and then the signs around it again.",
+      "vi": "Sau mỗi số điền được, hãy xem lại hàng, cột rồi các dấu quanh nó."
+    }
+  ],
+  "data": {
+    "n": 6,
+    "givens": [
+      "5.....",
+      "......",
+      ".6....",
+      "...3..",
+      "......",
+      "......"
+    ],
+    "signs": [
+      {
+        "x": 2,
+        "y": 0,
+        "side": "d",
+        "kind": "<"
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "side": "d",
+        "kind": "<"
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "side": "d",
+        "kind": ">"
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "side": "r",
+        "kind": ">"
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "side": "d",
+        "kind": "<"
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "side": "r",
+        "kind": "<"
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "side": "d",
+        "kind": "<"
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "side": "r",
+        "kind": ">"
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "side": "r",
+        "kind": "<"
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "side": "r",
+        "kind": ">"
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "side": "r",
+        "kind": "<"
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "side": "r",
+        "kind": ">"
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "side": "r",
+        "kind": "<"
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "side": "d",
+        "kind": ">"
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "side": "r",
+        "kind": ">"
+      },
+      {
+        "x": 2,
+        "y": 5,
+        "side": "r",
+        "kind": ">"
+      },
+      {
+        "x": 4,
+        "y": 5,
+        "side": "r",
+        "kind": ">"
+      }
+    ]
+  }
+}

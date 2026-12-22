@@ -26,6 +26,8 @@ export function moveFocus(
 export type BoardKeysOptions = {
   cols: number;
   rows: number;
+  /** The focused cell, on a board that has a selection of its own. */
+  at?: Cell | null;
   /** Screen-reader label of a cell, e.g. "row 2, column 3, clue 5". */
   label: (x: number, y: number) => string;
   onActivate?: (cell: Cell) => void;
@@ -35,7 +37,8 @@ export type BoardKeysOptions = {
 
 /** Roving focus over cells. Spread cellProps(x, y) on each cell, onKeyDown on the root. */
 export function useBoardKeys(opts: BoardKeysOptions) {
-  const [focus, setFocus] = useState<Cell>({ x: 0, y: 0 });
+  const [own, setFocus] = useState<Cell>({ x: 0, y: 0 });
+  const focus = opts.at ?? own;
   const latest = useRef(opts);
   latest.current = opts;
   const current = useRef(focus);
