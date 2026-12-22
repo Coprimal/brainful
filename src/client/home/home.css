@@ -278,9 +278,7 @@
 
   .home__aside .section-title {
     min-height: 24px;
-    color: var(--muted);
     font-size: var(--text-xs);
-    font-weight: var(--weight-medium);
   }
 
   .home__aside .rings {
