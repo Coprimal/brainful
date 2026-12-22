@@ -1,0 +1,46 @@
+{
+  "id": "c-e01",
+  "type": "patch",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Fill the whole shape with the pieces.",
+    "vi": "Dùng các mảnh ghép lấp kín hình."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Every piece already lies the right way round. Just drag it into place.",
+      "vi": "Mảnh nào cũng đã nằm đúng chiều. Chỉ cần kéo vào chỗ."
+    },
+    {
+      "en": "Start at the bottom tip: which piece fits there?",
+      "vi": "Hãy bắt đầu từ mũi nhọn phía dưới: mảnh nào vừa chỗ đó?"
+    }
+  ],
+  "data": {
+    "rows": [
+      "##.##",
+      "#####",
+      ".###.",
+      "..#.."
+    ],
+    "pieces": [
+      [
+        "###",
+        ".#."
+      ],
+      [
+        "##",
+        "##"
+      ],
+      [
+        ".##",
+        "###"
+      ]
+    ]
+  }
+}

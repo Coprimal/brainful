@@ -47,6 +47,7 @@ const PATHS = {
   fence: "M5 5h9v5h5v9H9v-5H5z",
   stroke: "M12 4l5 15.5L4 10h16L7 19.5z",
   slide: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM19.5 16.5H14M16 14.5l-2 2 2 2",
+  patch: "M4 4h10v5h6v11H10v-5H4zM14 9v6h-4",
   latin: "M4 8l5 4-5 4M20 8l-5 4 5 4M12 4.5v15",
   erase:
     "M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7zM11.5 9.5l5 5M16.5 9.5l-5 5",

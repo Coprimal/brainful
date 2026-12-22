@@ -56,7 +56,7 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke` and `slide` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide` and `patch` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
 As a guide to sizes:
 
@@ -73,6 +73,7 @@ As a guide to sizes:
 | `fence` | 5×5, about two thirds of the numbers, some of them 0 | 7×7, about half | 8×8 and up, under half |
 | `stroke` | up to 8 lines, and any dot will do as a start | 8 to 10 lines, only two dots will do | 25 lines and more, only two dots will do |
 | `slide` | 3×3, up to 5 moves, and the tile that belongs in the gap is always beside it | 3×3, 6 to 8 moves, the same way | 4×4, well mixed |
+| `patch` | up to 4 pieces, none has to be turned; at each step some cell can be covered in one way only | 5 or 6 pieces, one or two have to be turned | 6 pieces and more, most have to be turned |
 
 ### The puzzle data
 

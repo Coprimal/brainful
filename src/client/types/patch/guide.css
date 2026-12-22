@@ -1,0 +1,43 @@
+/* The shapes guide: the demo shape with its tray, then the two rules (their
+   list is .guide-rules in help.css). */
+
+.patchg {
+  display: block;
+  width: min(100%, 9.5rem);
+  overflow: visible;
+}
+
+.patchg-tray {
+  fill: color-mix(in oklab, var(--board-line) 32%, var(--board-cell));
+}
+
+.patchg-picked {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.1;
+}
+
+.patchg-strip {
+  flex: none;
+  width: 78px;
+}
+
+.patchg-arrow {
+  fill: none;
+  stroke: var(--board-ink);
+  stroke-width: 0.11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A tap moves, grows or turns its piece: it glides, never fades.
+   Each sets both ends itself, or it would take those of the group around it */
+.demo .patchg-move[data-after] {
+  opacity: 1;
+  transform: var(--from);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.demo .patchg-move[data-after].is-on {
+  transform: var(--to);
+}

@@ -1,0 +1,121 @@
+/* The shapes board. The pieces' colors are in shapes.css. */
+
+.patch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* The focusable board (role application): its own width (set inline), never
+   wider than the screen; the shared focus ring */
+.patch__board {
+  width: var(--patch-board-w);
+  max-width: 100%;
+  min-width: 0;
+  border-radius: var(--radius-md);
+  touch-action: none;
+}
+
+.patch__svg {
+  -webkit-touch-callout: none;
+}
+
+.patch__svg[data-state="play"] {
+  cursor: grab;
+}
+
+.patch__svg[data-state="drag"] {
+  cursor: grabbing;
+}
+
+.patch__tray {
+  fill: color-mix(in oklab, var(--board-line) 32%, var(--board-cell));
+}
+
+/* The digit that picks the piece: only where there is a keyboard */
+.patch__key {
+  display: none;
+  fill: var(--board-ink);
+  font-size: 0.24px;
+  font-weight: 600;
+  text-anchor: middle;
+  opacity: 0.55;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .patch__key {
+    display: block;
+  }
+}
+
+/* A transition, so a piece let go glides to its place from where it is. One
+   in the air follows the pointer at once. */
+.patch__piece {
+  pointer-events: none;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.patch__piece.is-air {
+  transition: none;
+}
+
+.patch__turned {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.patch__piece.is-air .patch__turned,
+.patch__piece.is-picked .patch__turned {
+  filter: drop-shadow(
+    0 0.05px 0.08px color-mix(in oklab, var(--board-ink) 40%, transparent)
+  );
+}
+
+.patch__piece.is-picked .patch-piece__edge {
+  stroke: var(--board-accent);
+  stroke-width: 0.08;
+}
+
+.patch__piece.is-bad .patch-piece__edge {
+  stroke: var(--board-error);
+}
+
+.patch__piece.is-hinted .patch-piece__edge {
+  stroke: var(--board-accent);
+  stroke-width: 0.08;
+}
+
+/* Where the piece in the air would land */
+.patch__ghost {
+  fill: color-mix(in oklab, var(--board-accent) 22%, transparent);
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+  pointer-events: none;
+}
+
+.patch__sign {
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+/* Solved: a wave of small lifts, in the order the pieces were placed */
+.patch__piece.is-solved .patch__pop {
+  animation: patch-pop var(--dur-slow) var(--ease-out)
+    calc(var(--i, 0) * var(--stagger) + var(--dur-fast));
+}
+
+@keyframes patch-pop {
+  45% {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .patch__piece,
+  .patch__turned {
+    transition: none;
+  }
+
+  .patch__piece.is-solved .patch__pop {
+    animation: none;
+  }
+}

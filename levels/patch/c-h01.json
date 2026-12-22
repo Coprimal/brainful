@@ -1,0 +1,63 @@
+{
+  "id": "c-h01",
+  "type": "patch",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Fill the whole shape with the pieces.",
+    "vi": "Dùng các mảnh ghép lấp kín hình."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "The ears are the narrowest places. Try which pieces reach into them.",
+      "vi": "Hai tai là chỗ hẹp nhất. Hãy thử xem mảnh nào với tới được."
+    },
+    {
+      "en": "Before you leave a piece, check that no single cell is cut off.",
+      "vi": "Trước khi buông một mảnh, hãy xem có ô lẻ nào bị bỏ kẹt không."
+    }
+  ],
+  "data": {
+    "rows": [
+      "#....#",
+      "##..##",
+      "######",
+      "######",
+      "######",
+      ".####."
+    ],
+    "pieces": [
+      [
+        ".#.",
+        ".#.",
+        "###"
+      ],
+      [
+        ".##",
+        "###"
+      ],
+      [
+        "###",
+        ".##"
+      ],
+      [
+        "##",
+        "#.",
+        "#."
+      ],
+      [
+        ".#",
+        "##",
+        "#."
+      ],
+      [
+        ".##",
+        "###"
+      ]
+    ]
+  }
+}
