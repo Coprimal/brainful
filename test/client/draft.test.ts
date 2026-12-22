@@ -42,6 +42,7 @@ function world() {
     gets: 0,
     down: false, // no load gets an answer
     level: { rev: 1, title: "One", doc: "a" as unknown, status: "draft" },
+    player: "ann", // signed in; the level is hers
     puts: [] as { rev: number; title: string; doc: unknown }[],
     store: {
       getItem: (k: string) => disk.get(k) ?? null,
@@ -69,21 +70,26 @@ function world() {
     return Response.json({ rev: rev + 1 });
   }
   const fetch = async (_path: unknown, init?: RequestInit) => {
+    const mine = w.player === "ann";
+    const notFound = () =>
+      Response.json({ error: "not-found" }, { status: 404 });
     if (init?.method === "GET") {
       w.gets++;
       if (w.down) throw new TypeError("network");
+      if (!mine) return notFound();
       return Response.json({ id: ID, type: "maze", ...w.level });
     }
     expect(init?.keepalive).toBe(true);
     const text = String(init?.body);
     w.puts.push(JSON.parse(text));
-    return w.wire(() => put(text));
+    return w.wire(() => (mine ? put(text) : notFound()));
   };
   /** A page load in a tab of this browser. */
   const open = async (withLocks = true) => {
     const page = new EventTarget();
     const draft = openDraft({
       id: ID,
+      player: w.player,
       fetch,
       store: w.store,
       locks: withLocks ? locks : undefined,
@@ -212,6 +218,7 @@ describe("saving", () => {
       title: "x".repeat(41),
       titleError: true,
     });
+    expect(tab.toSave()).toEqual({ title: "Two", doc: "b" });
     await tab.flush();
     expect(w.level).toMatchObject({ title: "Two", doc: "b" });
   });
@@ -370,7 +377,61 @@ describe("a rev that does not match", () => {
   });
 });
 
+describe("two players in one browser", () => {
+  it("leaves the first one's unsent edit for their next visit", async () => {
+    const tab = await w.open();
+    w.wire = async () => Response.json({}, { status: 401 });
+    tab.edit({ doc: "b" });
+    await tab.flush();
+    w.player = "bob";
+    w.wire = async (arrive) => arrive();
+    await tab.close(); // tries once more, with Bob's session
+    const copy = w.copy();
+    expect(copy).toMatchObject({ player: "ann", doc: "b" });
+
+    const his = await w.open();
+    const nothing = { status: "gone", loaded: false, unsent: false };
+    expect(his.state()).toMatchObject({ ...nothing, doc: undefined });
+    his.edit({ doc: "x" });
+    await his.close();
+    expect(w.copy()).toEqual(copy);
+
+    w.player = "ann";
+    await w.open();
+    await pass(5_000);
+    expect(w.level.doc).toBe("b");
+    expect(w.copy()).toBeNull();
+  });
+});
+
 describe("two tabs", () => {
+  it("removes a saved copy that this tab could not write itself", async () => {
+    const { setItem } = w.store;
+    const one = await w.open();
+    w.store.setItem = () => {
+      throw new Error("full");
+    };
+    one.edit({ doc: "b" });
+    await one.flush();
+    w.store.setItem = setItem;
+    const two = await w.open();
+    w.wire = async () => Response.json({}, { status: 500 });
+    two.edit({ doc: "c" });
+    await two.flush();
+    one.editHere();
+    await pass(0);
+    // The other tab once more: what it wrote is newer than what this one has.
+    two.editHere();
+    await pass(0);
+    two.edit({ doc: "d" });
+    await two.flush();
+    w.wire = async (arrive) => arrive();
+    one.editHere();
+    await pass(5_000);
+    expect(one.state()).toMatchObject({ status: "saved", doc: "d" });
+    expect(w.copy()).toBeNull();
+  });
+
   it("hands the last edit to the new one, and the old one stops", async () => {
     const old = await w.open();
     let answer = () => {};

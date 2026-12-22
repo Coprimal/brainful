@@ -1,6 +1,7 @@
 import { useLocation } from "preact-iso";
 import { version } from "../../../package.json";
 import { addMessages, useT } from "../i18n";
+import { isBoardPage } from "./SiteNav";
 
 addMessages({
   en: { "footer.by": "Made by" },
@@ -10,12 +11,9 @@ addMessages({
 /** Always in view at the bottom; on a phone, where the tabs are, at the page's end. */
 export function SiteFooter() {
   const t = useT();
-  const { path } = useLocation();
+  const board = isBoardPage(useLocation());
   return (
-    <footer
-      class="site-footer"
-      data-level={path.startsWith("/play/") || undefined}
-    >
+    <footer class="site-footer" data-level={board || undefined}>
       <div class="site-footer__in">
         <span>
           {t("footer.by")}{" "}

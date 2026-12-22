@@ -1,0 +1,276 @@
+import { useEffect, useRef, useState } from "preact/hooks";
+import type { Difficulty } from "../../core/level.ts";
+import { openSignIn } from "../account/SignIn";
+import { api } from "../api.ts";
+import { DeleteDialog, useNewDraft } from "../create/actions.tsx";
+import { draftsClosing } from "../create/draft.ts";
+import "../create/create.css";
+import "../create/strings.ts";
+import "../home/home.css";
+import { useLocale, useT } from "../i18n";
+import { LoadFailed } from "../level/LevelList";
+import "../shop/shop.css";
+import { useMe } from "../store/game.ts";
+import { isRecord } from "../store/guest.ts";
+import { type ClientType, clientType, clientTypes } from "../types/registry.ts";
+import { Button } from "../ui/Button";
+import { DifficultyChip } from "../ui/Chip";
+
+/** /create: the player's own levels, and a new one. */
+export function Create() {
+  const t = useT();
+  const me = useMe();
+  return (
+    <section class="page-body create">
+      <h1 class="page-title">{t("create.title")}</h1>
+      {me ? (
+        <MyLevels key={me.id} player={me.id} />
+      ) : (
+        <div class="profile__guest">
+          <p>{t("create.guest")}</p>
+          <Button onClick={openSignIn}>{t("signIn.button")}</Button>
+        </div>
+      )}
+    </section>
+  );
+}
+
+type Entry = {
+  id: string;
+  type: string;
+  title: string;
+  status: string;
+  /** Null for a draft. */
+  difficulty: Difficulty | null;
+  /** Published, or last edited; epoch milliseconds. */
+  at: number;
+};
+
+const DIFFICULTIES = ["easy", "medium", "hard"] as const;
+
+function readEntry(v: unknown): Entry[] {
+  if (!isRecord(v)) return [];
+  const { id, type, title, status, difficulty, updatedAt, publishedAt } = v;
+  return typeof id === "string" &&
+    typeof type === "string" &&
+    typeof title === "string" &&
+    typeof status === "string" &&
+    typeof updatedAt === "number"
+    ? [
+        {
+          id,
+          type,
+          title,
+          status,
+          difficulty: DIFFICULTIES.find((d) => d === difficulty) ?? null,
+          at: typeof publishedAt === "number" ? publishedAt : updatedAt,
+        },
+      ]
+    : [];
+}
+
+/** The last answer of this visit: shown at once, then brought up to date. */
+let seen: { player: string; entries: Entry[] } | undefined;
+
+function useMyLevels(player: string) {
+  const [entries, setEntries] = useState(
+    seen?.player === player ? seen.entries : undefined,
+  );
+  const [failed, setFailed] = useState(false);
+  const turn = useRef(0); // only the newest answer counts
+  const show = (next: Entry[]) => {
+    seen = { player, entries: next };
+    setEntries(next);
+  };
+  const load = () => {
+    const at = ++turn.current;
+    setFailed(false);
+    api("GET", "/api/creations").then(
+      (raw) => {
+        const list = isRecord(raw) && Array.isArray(raw.entries);
+        const entries = list ? (raw.entries as unknown[]) : [];
+        if (at === turn.current) show(entries.flatMap(readEntry));
+      },
+      () => at === turn.current && setFailed(true),
+    );
+  };
+  useEffect(() => {
+    load();
+    // The editor may still be saving its last edit: then once more after it.
+    draftsClosing()?.then(() => turn.current > 0 && load());
+    return () => {
+      turn.current = -1;
+    };
+  }, []);
+  const drop = (id: string) => {
+    show((seen?.entries ?? []).filter((e) => e.id !== id));
+    load();
+  };
+  return { entries, failed, load, drop };
+}
+
+const EDITABLE = Object.entries<ClientType>(clientTypes).flatMap(
+  ([id, { editor, ...type }]) => (editor ? [{ id, editor, ...type }] : []),
+);
+
+function MyLevels({ player }: { player: string }) {
+  const t = useT();
+  const locale = useLocale();
+  const { entries, failed, load, drop } = useMyLevels(player);
+  const { busy, make } = useNewDraft();
+  const [deleting, setDeleting] = useState<Entry | null>(null);
+
+  const list = (status: string, none: string) => {
+    const some = entries?.filter((e) => e.status === status);
+    if (some?.length === 0) return <p class="note">{t(none)}</p>;
+    return (
+      <ul class="made" aria-busy={!some}>
+        {some?.map((entry) => (
+          <Made
+            key={entry.id}
+            entry={entry}
+            busy={busy}
+            onCopy={() =>
+              make(entry.id, async () => {
+                await draftsClosing(); // its last edit belongs in the copy
+                return api("POST", `/api/creations/${entry.id}/copy`);
+              })
+            }
+            onDelete={
+              entry.status === "draft" ? () => setDeleting(entry) : undefined
+            }
+          />
+        )) ?? <li class="skel made__wait" />}
+      </ul>
+    );
+  };
+
+  return (
+    <>
+      <section class="home__part">
+        <h2 class="section-title">{t("create.new")}</h2>
+        {EDITABLE.length === 0 ? (
+          <p class="note">{t("create.soon")}</p>
+        ) : (
+          <div class="tcards">
+            {EDITABLE.map(({ id, editor, name, accent, art: Art }) => (
+              <button
+                key={id}
+                type="button"
+                class="tcard create__tile"
+                style={{ "--card-accent": accent }}
+                disabled={busy !== null}
+                aria-busy={busy === id}
+                onClick={() =>
+                  make(id, async () => {
+                    const level = (await editor()).blank();
+                    const body = { type: id, doc: { level } };
+                    return api("POST", "/api/creations", body);
+                  })
+                }
+              >
+                <span class="tcard__art">
+                  <Art size={48} />
+                </span>
+                <span class="tcard__name">{name[locale]}</span>
+                {busy === id && (
+                  <span class="wait create__wait">
+                    <span class="spinner" />
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        )}
+      </section>
+      {failed && <LoadFailed onRetry={load} />}
+      {(entries || !failed) && (
+        <>
+          <section class="home__part">
+            <h2 class="section-title">{t("create.drafts")}</h2>
+            {list("draft", "create.noDrafts")}
+          </section>
+          <section class="home__part">
+            <h2 class="section-title">{t("create.published")}</h2>
+            {list("published", "create.noPublished")}
+          </section>
+        </>
+      )}
+      {deleting && (
+        <DeleteDialog
+          id={deleting.id}
+          title={deleting.title}
+          onDeleted={() => drop(deleting.id)}
+          onClose={() => setDeleting(null)}
+        />
+      )}
+    </>
+  );
+}
+
+/** One level: what it is, when, and what to do with it. */
+function Made({
+  entry,
+  busy,
+  onCopy,
+  onDelete,
+}: {
+  entry: Entry;
+  /** What waits for a new draft: this level's copy when it is its id. */
+  busy: string | null;
+  onCopy(): void;
+  onDelete?(): void;
+}) {
+  const t = useT();
+  const locale = useLocale();
+  const type = clientType(entry.type);
+  const Art = type?.art;
+  const title = entry.title || t("create.untitled");
+  const date = new Date(entry.at).toLocaleDateString(locale, {
+    dateStyle: "medium",
+  });
+  return (
+    <li class="shop__item">
+      <span class="lcard__art" style={type && { "--card-accent": type.accent }}>
+        {Art && <Art size={48} />}
+      </span>
+      <div class="shop__text">
+        <h3 class="made__title">{title}</h3>
+        <p class="note made__what">
+          {type ? type.name[locale] : entry.type} · {date}
+          {entry.difficulty && <DifficultyChip difficulty={entry.difficulty} />}
+        </p>
+        {!type?.editor && <p class="note">{t("create.noEditor")}</p>}
+      </div>
+      <div class="made__actions">
+        <a
+          class="btn btn--secondary btn--sm"
+          href={`/create/${entry.id}`}
+          aria-label={`${t("create.open")}: ${title}`}
+        >
+          {t("create.open")}
+        </a>
+        <Button
+          variant="ghost"
+          size="sm"
+          disabled={busy !== null}
+          aria-busy={busy === entry.id}
+          aria-label={`${t("create.copy")}: ${title}`}
+          onClick={onCopy}
+        >
+          {t("create.copy")}
+        </Button>
+        {onDelete && (
+          <Button
+            variant="ghost"
+            size="sm"
+            aria-label={`${t("create.delete")}: ${title}`}
+            onClick={onDelete}
+          >
+            {t("create.delete")}
+          </Button>
+        )}
+      </div>
+    </li>
+  );
+}

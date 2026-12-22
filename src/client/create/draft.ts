@@ -66,6 +66,8 @@ export type Flushed =
 export type Draft = {
   /** The same object until something changes. */
   state(): DraftState;
+  /** What a save would send now: with the last good title, not the typed one. */
+  toSave(): Pick<Version, "title" | "doc">;
   subscribe(listener: () => void): () => void;
   /**
    * Ignored unless `loaded` is true and the status is not `elsewhere`: the
@@ -99,7 +101,7 @@ export const draftKey = (id: string) => storeKey(`draft.${id}`);
 const print = (v: Omit<Version, "rev">) => JSON.stringify([v.title, v.doc]);
 
 /** 53 bits (cyrb53). Not crypto.subtle: a page hide cannot wait for it. */
-function fingerprint(text: string): string {
+export function fingerprint(text: string): string {
   let a = 0xdeadbeef;
   let b = 0x41c6ce57;
   for (let i = 0; i < text.length; i++) {
@@ -125,20 +127,31 @@ function readVersion(raw: unknown): Version | null {
  * `sent`: a fingerprint of every different save put on the wire since `rev`.
  * Any of them may have arrived without its answer. `type` is there for a draft
  * deleted elsewhere: only this copy can still tell what to make of it.
+ * `player` made the edits: sign-out leaves the copy for their next visit.
  */
-type Copy = Version & { type: string | null; sent: string[] };
+type Copy = Version & { player: string; type: string | null; sent: string[] };
 
-function readCopy(text: string | null | undefined): Copy | null {
+/** Null for another player's copy too: it is not touched, and it stays. */
+function readCopy(
+  text: string | null | undefined,
+  player: string,
+): Copy | null {
   const raw = parseJson(text);
   const version = readVersion(raw);
-  if (!version || !isRecord(raw)) return null;
+  if (!version || !isRecord(raw) || raw.player !== player) return null;
   const { type, sent } = raw;
   return {
     ...version,
+    player,
     type: typeof type === "string" ? type : null,
     sent: Array.isArray(sent) ? sent.filter((s) => typeof s === "string") : [],
   };
 }
+
+let closing: Promise<void> | undefined;
+
+/** Until the closed drafts have saved what was left; undefined: they have. */
+export const draftsClosing = () => closing;
 
 /**
  * Opens the draft at once, taking it over from an older tab. Throws when `id`
@@ -146,6 +159,12 @@ function readCopy(text: string | null | undefined): Copy | null {
  */
 export function openDraft(deps: {
   id: string;
+  /**
+   * The signed-in player's id. When another one signs in, the page closes this
+   * draft. They cannot write over the copy: the server answers 404 for a draft
+   * that is not theirs, so without a copy of their own it never loads.
+   */
+  player: string;
   fetch: typeof fetch;
   store: Store | undefined;
   /** Undefined in a browser without Web Locks: only the `rev` guards then. */
@@ -155,7 +174,7 @@ export function openDraft(deps: {
   page: EventTarget;
 }): Draft {
   // Taken out of `deps`: the browser's fetch refuses to be called as a method.
-  const { id, fetch, store, locks, now, page } = deps;
+  const { id, player, fetch, store, locks, now, page } = deps;
   if (!isCreationId(id)) throw new Error("not a creation id");
   const key = draftKey(id);
   const listeners = new Set<() => void>();
@@ -196,7 +215,7 @@ export function openDraft(deps: {
 
   const mine = (): Copy => {
     const { rev, doc, type } = state;
-    return { rev, title: goodTitle, doc, type, sent };
+    return { rev, title: goodTitle, doc, player, type, sent };
   };
   function keep() {
     const text = JSON.stringify(mine());
@@ -260,7 +279,8 @@ export function openDraft(deps: {
     // The copy first: what is gone from it by now, the server has. A copy that
     // could not be written is only in this tab's memory.
     const text = readText(key, store);
-    const copy = state.unsent && !kept ? mine() : readCopy(text);
+    const fromMemory = state.unsent && !kept;
+    const copy = fromMemory ? mine() : readCopy(text, player);
     const { status, body } = await call("GET");
     if (turn !== at) return;
     const server = readVersion(body);
@@ -270,7 +290,10 @@ export function openDraft(deps: {
     }
     reached();
     if (copy) {
-      if (kept) written = text ?? undefined;
+      if (!fromMemory) {
+        written = text ?? undefined;
+        kept = true;
+      }
       goodTitle = cleanTitle(copy.title) ?? "";
       sent = copy.sent;
       firstEdit = lastEdit = 0; // due now
@@ -415,9 +438,23 @@ export function openDraft(deps: {
     page.addEventListener(type, on);
   }
 
+  async function end() {
+    if (closed) return;
+    closed = true;
+    clearTimeout(timer);
+    for (const [type, on] of Object.entries(events)) {
+      page.removeEventListener(type, on);
+    }
+    // The lock is held until then: the answer still changes the copy.
+    if (state.loaded && state.unsent) await flush();
+    turn++;
+    release();
+  }
+
   open();
   return {
     state: () => state,
+    toSave: () => ({ title: goodTitle, doc: state.doc }),
     subscribe(listener) {
       listeners.add(listener);
       return () => listeners.delete(listener);
@@ -468,17 +505,13 @@ export function openDraft(deps: {
       if (!closed && state.status === "elsewhere") open();
     },
 
-    async close() {
-      if (closed) return;
-      closed = true;
-      clearTimeout(timer);
-      for (const [type, on] of Object.entries(events)) {
-        page.removeEventListener(type, on);
-      }
-      // The lock is held until then: the answer still changes the copy.
-      if (state.loaded && state.unsent) await flush();
-      turn++;
-      release();
+    close() {
+      const done = end();
+      const all = Promise.all([closing, done]).then(() => {
+        if (closing === all) closing = undefined;
+      });
+      closing = all;
+      return done;
     },
   };
 }

@@ -13,7 +13,7 @@ import { Button } from "./ui/Button";
 import { GuestBanner } from "./ui/GuestBanner";
 import { LanguageMenu } from "./ui/LanguageMenu";
 import { SiteFooter } from "./ui/SiteFooter";
-import { SiteNav } from "./ui/SiteNav";
+import { isBoardPage, SiteNav } from "./ui/SiteNav";
 import { Toaster } from "./ui/Toast";
 import { Wordmark } from "./ui/Wordmark";
 
@@ -106,6 +106,16 @@ const ShopPage = lazyPage(
   PageWait,
 );
 
+const CreatePage = lazyPage(
+  () => import("./pages/Create").then((m) => m.Create),
+  PageWait,
+);
+
+const EditPage = lazyPage(
+  () => import("./pages/Edit").then((m) => m.Edit),
+  () => (isBoardPage(useLocation()) ? <LevelSkeleton /> : <PageWait />),
+);
+
 const PlayPage = lazyPage(
   () => import("./pages/Level").then((m) => m.Level),
   LevelSkeleton,
@@ -137,8 +147,9 @@ function TopBar() {
 
 /** What greets a guest, away from the boards: nothing pops up or moves there. */
 function GuestNotes() {
-  const { path } = useLocation();
-  if (path.startsWith("/play/")) return null;
+  const location = useLocation();
+  if (isBoardPage(location)) return null;
+  const { path } = location;
   return (
     <>
       {path !== "/profile" && <GuestBanner />}
@@ -175,6 +186,8 @@ export function App() {
           <Route path="/archive" component={ArchivePage} />
           <Route path="/leaderboards" component={BoardsPage} />
           <Route path="/shop" component={ShopPage} />
+          <Route path="/create" component={CreatePage} />
+          <Route path="/create/:id" component={EditPage} />
           <Route path="/play/:id" component={PlayPage} />
           <Route default component={NotFound} />
         </Router>
