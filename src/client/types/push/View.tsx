@@ -5,6 +5,7 @@ import {
   isSolved,
   parseBoard,
 } from "../../../core/types/push-sim.ts";
+import { stuckCrates } from "../../../core/types/push-solve.ts";
 import { Grid } from "../../board/Grid";
 import { tick } from "../../board/haptic";
 import { useReplay } from "../../board/replay";
@@ -17,6 +18,7 @@ import { toast } from "../../ui/Toast";
 import type { ViewProps } from "../registry";
 import {
   createHints,
+  isDead,
   reviewMoves,
   type State,
   stateOf,
@@ -32,6 +34,7 @@ addMessages({
     "push.count": "{n} of {total} crates on a spot",
     "push.back":
       "The way on from there is unclear, so the hint went back to an earlier step.",
+    "push.dead": "No way to finish from here. Undo or reset.",
   },
   vi: {
     "push.board":
@@ -39,12 +42,15 @@ addMessages({
     "push.count": "{n} trên {total} thùng đã vào ô",
     "push.back":
       "Từ chỗ đó chưa rõ đường đi tiếp, nên gợi ý đưa bạn về một bước trước đó.",
+    "push.dead": "Hết đường giải rồi. Hãy hoàn tác hoặc làm lại.",
   },
 });
 
 /** One step of a hint, and of admin's solution, played back (ms). */
 const HINT_MS = 110;
 const SOLUTION_MS = 240;
+/** A dead end is told once the pushed crate has landed (ms). */
+const DEAD_MS = 150;
 
 // Keyed one-shot animations: a push that a crate refused.
 type Bump = { i: number; n: number; dir: Dir };
@@ -67,6 +73,9 @@ function PushBoard(props: ViewProps & { board: Board }) {
   const stateRef = useRef<State>(stateOf(board, moves));
   const [shake, setShake] = useState(false);
   const [bumped, setBumped] = useState<Bump | null>(null);
+  // The play whose last push made the board unsolvable; every longer play is
+  // dead too, and undoing that push brings the board back.
+  const [deadFrom, setDeadFrom] = useState<string | null>(null);
   const count = useRef(0);
   const rootRef = useRef<SVGSVGElement>(null) as RefObject<SVGSVGElement>;
   // The hint's steps, and the whole solution in admin's review, are shown one
@@ -168,6 +177,19 @@ function PushBoard(props: ViewProps & { board: Board }) {
     if (hint.kind === "back") toast(t("push.back"));
   }, [hintKey]); // eslint-disable-line
 
+  // Only a push can end the game, so only a push is checked.
+  const crateCells = stateRef.current.crates.join();
+  useEffect(() => {
+    if (review || moves === "" || solved()) return;
+    const state = stateRef.current;
+    const timer = setTimeout(() => {
+      if (!isDead(board, state)) return;
+      setDeadFrom((d) => (d !== null && moves.startsWith(d) ? d : moves));
+    }, DEAD_MS);
+    return () => clearTimeout(timer);
+  }, [board, review, crateCells]); // eslint-disable-line
+  const dead = !review && deadFrom !== null && moves.startsWith(deadFrom);
+
   useEffect(() => {
     onCanUndo(!review && moves.length > 0);
   }, [moves, review, onCanUndo]);
@@ -198,6 +220,7 @@ function PushBoard(props: ViewProps & { board: Board }) {
 
   const shown = moves.slice(0, Math.max(0, moves.length - left));
   const state = useMemo(() => stateOf(board, shown), [board, shown]);
+  const stuck = dead ? stuckCrates(board, state) : [];
   const facing = (shown.at(-1) ?? "D") as Dir;
   const spots = board.spots.flatMap((spot, i) => (spot ? [i] : []));
   const on = state.crates.filter((c) => board.spots[c]).length;
@@ -235,7 +258,7 @@ function PushBoard(props: ViewProps & { board: Board }) {
                 key={bumped?.i === c ? bumped.n : 0}
                 class={bumped?.i === c ? "push-shake is-on" : "push-shake"}
               >
-                <Crate on={board.spots[c] ?? false} />
+                <Crate on={board.spots[c] ?? false} stuck={stuck.includes(c)} />
               </g>
             </At>
           ))}
@@ -250,6 +273,9 @@ function PushBoard(props: ViewProps & { board: Board }) {
           </At>
         </Grid>
       </div>
+      <p class="push__dead" role="status">
+        {dead && <span>{t("push.dead")}</span>}
+      </p>
       <span class="sr-only" aria-live="polite">
         {t("push.count", { n: String(on), total: String(spots.length) })}
       </span>

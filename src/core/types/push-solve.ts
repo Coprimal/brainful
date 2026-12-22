@@ -102,6 +102,12 @@ function liveCells(board: Board, next: Int16Array): Uint8Array {
   return live;
 }
 
+/** The crates that can never be pushed onto a spot again, by cell. */
+export function stuckCrates(board: Board, state: State): number[] {
+  const live = liveCells(board, neighbours(board));
+  return state.crates.filter((c) => !live[c]);
+}
+
 /** A shortest walk without a push from `state.at` to `goal`, or null. */
 export function walkTo(
   board: Board,

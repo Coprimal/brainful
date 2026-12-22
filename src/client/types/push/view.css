@@ -21,6 +21,22 @@
   -webkit-touch-callout: none;
 }
 
+/* Says that the board can't be solved any more. Its line is always there, so
+   nothing moves when it shows */
+.push__dead {
+  min-height: calc(var(--text-sm) * 1.5);
+  margin: var(--space-2) 0 0;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.push__dead span {
+  display: block;
+  animation: fade-up var(--dur-base) var(--ease-out);
+}
+
 /* A push that a crate refused: the player leans on it and springs back, the
    crate shakes softly */
 .push-nudge.is-on {

@@ -32,6 +32,10 @@
   --push-crate: var(--board-path-2);
 }
 
+.push-crate.is-stuck {
+  --push-crate: var(--board-error);
+}
+
 .push-crate__box {
   fill: color-mix(in oklab, var(--push-crate) 62%, var(--board-cell));
   stroke: color-mix(in oklab, var(--board-ink) 32%, var(--push-crate));

@@ -13,9 +13,11 @@ import {
 import {
   type Board,
   createHints,
+  isDead,
   stateOf,
 } from "../../src/client/types/push/logic.ts";
 import { check, parseBoard, replay } from "../../src/core/types/push-sim.ts";
+import { stuckCrates } from "../../src/core/types/push-solve.ts";
 
 const boardOf = (level: { data: unknown }) => parseBoard(level.data) as Board;
 
@@ -101,6 +103,22 @@ function firstOther(
   }
   throw new Error("no other push");
 }
+
+describe("push dead ends", () => {
+  it("are told for a crate in a corner, never while a way is left", () => {
+    const board = boardOf(m01);
+    // The top right corner, above a wall, as a player got it.
+    const dead = { at: 3, crates: [4, 11, 17] };
+    expect(isDead(board, dead)).toBe(true);
+    expect(stuckCrates(board, dead)).toEqual([4]);
+    const hints = createHints(board);
+    let moves = "";
+    while (!check(board, moves).ok) {
+      expect(isDead(board, stateOf(board, moves)), moves).toBe(false);
+      moves = hints.next(moves).moves;
+    }
+  });
+});
 
 describe("push guide data", () => {
   it("is a legal play that ends solved, never on a cell twice", () => {

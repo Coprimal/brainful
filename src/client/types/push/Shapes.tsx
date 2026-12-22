@@ -43,9 +43,11 @@ export function Spot() {
   );
 }
 
-export function Crate({ on }: { on: boolean }) {
+/** `stuck`: it can't reach any spot again; its planks cross and turn red. */
+export function Crate({ on, stuck }: { on: boolean; stuck?: boolean }) {
+  const state = on ? " is-on" : stuck ? " is-stuck" : "";
   return (
-    <g class={on ? "push-crate is-on" : "push-crate"}>
+    <g class={`push-crate${state}`}>
       <rect
         class="push-crate__box"
         x={0.11}
@@ -57,6 +59,7 @@ export function Crate({ on }: { on: boolean }) {
       <g class="push-crate__planks">
         <rect x={0.24} y={0.24} width={0.52} height={0.52} rx={0.04} />
         <path d="M0.26 0.74L0.74 0.26" />
+        {stuck && <path d="M0.26 0.26L0.74 0.74" />}
       </g>
       <path class="push-crate__check" d="M0.33 0.52L0.45 0.64L0.68 0.38" />
     </g>

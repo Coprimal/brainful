@@ -48,6 +48,11 @@ export function walk(
   return "state" in r ? { moves: moves + dir, state: r.state } : r;
 }
 
+/** True only when it is certain that no moves solve the board from `state`. */
+export function isDead(board: Board, state: State): boolean {
+  return solve(board, state, HINT_BUDGET).kind === "none";
+}
+
 /** A review's moves, only when verify accepts them; else no moves. */
 export function reviewMoves(board: Board, submission: unknown): string {
   if (typeof submission !== "object" || submission === null) return "";
