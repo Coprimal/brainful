@@ -1,0 +1,71 @@
+// The local D1 of `pnpm dev`, for the scripts that write to it: the D1 binding
+// of cloudflare.config.ts, simulated by Miniflare in the dev server's persist
+// directory. Needs no database ID, network or Cloudflare login.
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadAndParseConfig } from "@cloudflare/config";
+import { Miniflare } from "miniflare";
+
+export const ROOT = fileURLToPath(new URL("..", import.meta.url));
+const CONFIG = join(ROOT, "cloudflare.config.ts");
+// vite.config.ts pins the plugin's persistState to .cloudflare/state, and the
+// plugin keeps its Miniflare state in `v3/` below it.
+const PERSIST = join(ROOT, ".cloudflare", "state", "v3");
+
+function fail(msg: string): never {
+  console.error(`local D1: ${msg}`);
+  process.exit(1);
+}
+
+type D1 = Awaited<ReturnType<Miniflare["getD1Database"]>>;
+
+/** The Worker and its one D1 binding, as `cloudflare` sees them in dev. */
+async function loadD1() {
+  // A plain import fails (the `cf-worker` import attribute); the loader
+  // registers the same module hooks the tools use.
+  const { config } = await loadAndParseConfig(CONFIG, {
+    mode: "development",
+    isPreview: false,
+  }).catch((err: unknown) => fail(`cannot parse cloudflare.config.ts: ${err}`));
+  const { worker } = config;
+  if (!worker) fail("cloudflare.config.ts has no worker");
+  const d1 = Object.entries(worker.env ?? {}).flatMap(([binding, value]) =>
+    value.type === "d1" ? [{ binding, name: value.name, id: value.id }] : [],
+  );
+  if (d1.length !== 1) fail(`expected one D1 binding, found ${d1.length}`);
+  return { worker, ...d1[0] };
+}
+
+/** Opens the database for `use`, and closes it after. */
+export async function withLocalDb(
+  use: (db: D1) => Promise<void>,
+): Promise<void> {
+  const { worker, binding, name, id } = await loadD1();
+  const mf = new Miniflare({
+    cf: false, // the fallback request.cf: never fetched from the network
+    enableDevRegistry: false,
+    resourcePersistencePath: PERSIST,
+    workers: [
+      {
+        config: {
+          // The dev server's Worker name and binding: without an `id`,
+          // Miniflare names the database after both, so this is its file.
+          name: worker.name,
+          compatibilityDate: worker.compatibilityDate,
+          manifest: {
+            mainModule: "index.mjs",
+            modules: {
+              "index.mjs": { type: "esm", contents: "export default {};" },
+            },
+          },
+          env: { [binding]: { type: "d1", name, id } },
+        },
+      },
+    ],
+  });
+  try {
+    await use(await mf.getD1Database(binding));
+  } finally {
+    await mf.dispose();
+  }
+}

@@ -22,6 +22,7 @@ and D1. New levels are welcome: see [CONTRIBUTING.md](./CONTRIBUTING.md).
 ```sh
 pnpm install
 pnpm db:local       # local database: once, and after a new migration
+pnpm db:seed        # optional: 20 fake players on the local leaderboards
 pnpm dev            # local dev server
 pnpm test           # vitest
 pnpm levels:check   # validates every level file
@@ -79,3 +80,11 @@ stored: no email, no name.
 `pnpm dev` also has a test sign-in that needs neither: "Dev login" in the
 sign-in sheet, or `POST /api/auth/dev` with `{ "name": "Test" }` for another
 player. It does not exist in a build.
+
+## Fake players
+
+`pnpm db:seed` puts 20 fake players into the local database, to see the
+leaderboards, the home page's top 5 and the player count filled in. Their stars
+of this week and times of today are dated when it runs: run it again on another
+day. `pnpm db:seed 130` makes more, to see the leaderboards' next pages. It
+replaces only its own players; `pnpm db:seed --clear` removes them.

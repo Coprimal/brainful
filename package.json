@@ -14,6 +14,7 @@
     "lint": "biome check . && node scripts/check-type-names.ts",
     "test": "vitest run",
     "db:local": "node scripts/d1-local.ts",
+    "db:seed": "node scripts/seed-players.ts",
     "levels:check": "node scripts/check-levels.ts",
     "levels:stamp": "node scripts/stamp-levels.ts"
   },
