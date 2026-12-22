@@ -80,6 +80,8 @@
        half the column, their width and 32px for the edge and a scrollbar */
     --aside-gap: clamp(var(--space-5), calc(50vw - 344px - 200px - 32px), 72px);
     position: relative;
+    /* A page with few levels still ends below its two boards of 5 */
+    min-height: 368px;
   }
 
   .aside {
