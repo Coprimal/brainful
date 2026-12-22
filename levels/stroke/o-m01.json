@@ -1,0 +1,130 @@
+{
+  "id": "o-m01",
+  "type": "stroke",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Draw every line once, without lifting your finger.",
+    "vi": "Vẽ qua mỗi đường đúng một lần, không nhấc tay."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Count the lines at each dot. Passing through a dot uses two of them.",
+      "vi": "Hãy đếm số đường ở mỗi chấm. Mỗi lần đi qua một chấm sẽ dùng hai đường."
+    },
+    {
+      "en": "A dot with an odd number of lines must be the start or the end.",
+      "vi": "Chấm có số đường lẻ phải là điểm đầu hoặc điểm cuối."
+    }
+  ],
+  "data": {
+    "dots": [
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 5,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": 3
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 2,
+        "y": 2
+      },
+      {
+        "x": 4,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      }
+    ],
+    "lines": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        7,
+        8
+      ]
+    ]
+  }
+}

@@ -25,6 +25,7 @@ export function TraceDemo({
   locale,
   text,
   cells,
+  tints = true,
   children,
   onReach,
 }: {
@@ -32,6 +33,8 @@ export function TraceDemo({
   text: DemoText;
   /** The walk, one cell after another (board cells). */
   cells: readonly Cell[];
+  /** Tint each cell the hand has reached (off: the walk may meet a cell twice). */
+  tints?: boolean;
   /** The board, with `layer` (cell units) placed inside its SVG. */
   children: (layer: ComponentChildren) => ComponentChildren;
   /** Called with the number of cells reached, only when it changes. */
@@ -57,7 +60,7 @@ export function TraceDemo({
     const h = hand.current;
     const ok = check.current;
     if (!st || !g || !h || !ok) return;
-    const tints = [...g.querySelectorAll<SVGRectElement>(".demo-tint")];
+    const tinted = [...g.querySelectorAll<SVGRectElement>(".demo-tint")];
     const segs = [...g.querySelectorAll<SVGLineElement>(".demo-seg")];
     const cum = cumulative(points);
     const length = cum[cum.length - 1] ?? 0;
@@ -123,7 +126,7 @@ export function TraceDemo({
         ok.style.opacity = done ? o : "0";
         ok.classList.toggle("is-on", done);
         const n = reached(points, f.progress);
-        tints.forEach((t, i) => {
+        tinted.forEach((t, i) => {
           t.classList.toggle("is-on", i < n);
         });
         if (n !== lastN) {
@@ -142,7 +145,7 @@ export function TraceDemo({
   const last = Math.max(1, points.length - 1);
   const layer = (
     <g ref={group} class="demo-trace">
-      {cells.map(([x, y], i) => (
+      {(tints ? cells : []).map(([x, y], i) => (
         <rect
           key={`${x},${y}`}
           class="demo-tint"

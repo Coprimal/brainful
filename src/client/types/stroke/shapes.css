@@ -1,0 +1,24 @@
+/* The pieces of the stroke board (Shapes.tsx), for the view and the guide.
+   Colors only from --board-* variables; units are the figure's. */
+
+.stroke-frame {
+  fill: var(--board-cell);
+  stroke: var(--board-line);
+  stroke-width: 0.03;
+}
+
+.stroke-line {
+  stroke: var(--board-line-strong);
+  stroke-width: 0.13;
+  stroke-linecap: round;
+}
+
+.stroke-spot {
+  fill: var(--board-clue-ink);
+}
+
+.stroke-frame,
+.stroke-line,
+.stroke-spot {
+  pointer-events: none;
+}

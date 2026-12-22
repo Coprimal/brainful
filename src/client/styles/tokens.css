@@ -79,6 +79,7 @@
   --accent-latin: var(--violet);
   --accent-pipes: var(--teal);
   --accent-fence: var(--coral-600);
+  --accent-stroke: var(--navy-600);
 
   /* Spacing */
   --space-1: 4px;

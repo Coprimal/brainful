@@ -1,0 +1,113 @@
+/* The stroke board. The pieces' colors are in shapes.css. */
+
+.stroke {
+  width: min(100%, var(--stroke-board-w));
+  margin: 0 auto;
+}
+
+.stroke-board {
+  -webkit-touch-callout: none;
+}
+
+.stroke-board[data-state="play"] .stroke-dot {
+  cursor: pointer;
+  outline: none;
+}
+
+/* What is left once there is no way on */
+.stroke-line {
+  transition: stroke var(--dur-base) var(--ease-out);
+}
+
+.stroke-line.is-left {
+  stroke: var(--board-error);
+}
+
+.stroke__walk .bf-path {
+  stroke-width: 0.17;
+}
+
+.stroke__tail:not([data-on]) {
+  visibility: hidden;
+}
+
+/* A dot whose lines are all drawn steps back */
+.stroke-dot .stroke-spot {
+  transition: fill var(--dur-fast) var(--ease-out);
+}
+
+.stroke-dot.is-done .stroke-spot {
+  fill: var(--board-path-2);
+}
+
+/* The dot under the mouse, and the one the keyboard is on */
+.stroke-dot__ring {
+  fill: transparent;
+  stroke: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stroke-board[data-state="play"] .stroke-dot:hover .stroke-dot__ring {
+    fill: var(--bf-hover);
+  }
+}
+
+.stroke-board[data-kbd] .stroke-dot:focus-visible .stroke-dot__ring {
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+}
+
+/* The line Enter would draw */
+.stroke__aimed {
+  display: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.13;
+  stroke-linecap: round;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.stroke-board[data-kbd] .stroke__aimed {
+  display: block;
+}
+
+.stroke__head,
+.stroke__start {
+  pointer-events: none;
+}
+
+.bf-path-layer.is-stuck > .stroke__head {
+  --bf-path: var(--board-error);
+}
+
+/* Where a finished walk began */
+.stroke__start {
+  fill: none;
+  stroke: var(--board-path);
+  stroke-width: 0.07;
+}
+
+/* The line a hint drew: a soft band that stays until the next line */
+.stroke__hint {
+  stroke: var(--board-accent);
+  stroke-width: 0.42;
+  stroke-linecap: round;
+  opacity: 0.25;
+  pointer-events: none;
+  animation: fade-in var(--dur-base) var(--ease-out);
+}
+
+/* Keeps its room, so the board does not jump when the words come */
+.stroke__note {
+  min-height: calc(var(--text-sm) * 1.5);
+  margin: var(--space-2) 0 0;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.stroke__note span {
+  display: block;
+  animation: fade-up var(--dur-base) var(--ease-out);
+}

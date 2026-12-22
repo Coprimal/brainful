@@ -44,7 +44,7 @@ Thanks for helping! The easiest way in is a new level: it is **one new JSON file
 | `data` | required | The puzzle: see [below](#the-puzzle-data). |
 | `prompt` | optional | One sentence above the board, `en` and `vi`. |
 | `hints` | optional | 1 to 3, `en` and `vi`, at most 200 characters each. Say how to think, never the answer. |
-| `timeLimit` | optional | Seconds, 30 to 3600. Only for `trail`, `sudoku6`, `balance`, `gems`, `lights` and `maze`. Give a new player room to finish. |
+| `timeLimit` | optional | Seconds, 30 to 3600. Only for `trail`, `sudoku6`, `balance`, `gems`, `lights`, `maze` and `stroke`. Give a new player room to finish. |
 
 A level has no name: players see its type and number, such as "Balance #4". Text needs both English and Vietnamese (with full diacritics); write what you can and say in the PR if you need help with the other. A key that is not listed is refused.
 
@@ -56,7 +56,7 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence` does), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence` and `stroke` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
 As a guide to sizes:
 
@@ -71,6 +71,7 @@ As a guide to sizes:
 | `nonogram` | up to 5×5 | up to 10×10 | up to 15×15 |
 | `maze` | a small map, no keys | one or two keys | a large map, three or four keys |
 | `fence` | 5×5, about two thirds of the numbers, some of them 0 | 7×7, about half | 8×8 and up, under half |
+| `stroke` | up to 10 lines; it starts at a loose end, or anywhere | about 15 lines, no loose end | 25 lines and more, no loose end |
 
 ### The puzzle data
 

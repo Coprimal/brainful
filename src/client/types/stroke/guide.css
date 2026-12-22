@@ -1,0 +1,35 @@
+/* The stroke guide: the demo figure, then the rules (their list is
+   .guide-rules in help.css). */
+
+.strokeg-figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.strokeg .strokeg-figure {
+  width: min(100%, 13rem);
+  margin: 0 auto;
+}
+
+.strokeg .bf-path {
+  stroke-width: 0.17;
+}
+
+.strokeg-strip {
+  flex: none;
+  width: 66px;
+}
+
+.strokeg-drawn {
+  stroke: var(--board-path);
+  stroke-width: 0.2;
+  stroke-linecap: round;
+}
+
+.strokeg-stuck {
+  fill: none;
+  stroke: var(--board-error);
+  stroke-width: 0.12;
+}
