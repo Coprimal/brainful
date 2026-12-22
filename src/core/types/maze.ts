@@ -12,6 +12,8 @@ import {
   shortestWalk,
 } from "./maze-sim.ts";
 
+export { rate } from "./maze-rate.ts";
+
 // The schema side of the maze type (Maze). The rules themselves (the map
 // parser, the level guard with its reachability search, one step, the
 // replay) live in maze-sim.ts without zod, so the client view shares them
@@ -37,6 +39,7 @@ export const submissionSchema = z.strictObject({
 });
 
 export const allowsTimeLimit = true;
+export const creatable = true;
 
 export type MazeData = z.infer<typeof schema>;
 export type MazeSubmission = z.infer<typeof submissionSchema>;

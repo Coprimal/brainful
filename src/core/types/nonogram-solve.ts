@@ -1,9 +1,10 @@
 import type { NonogramData } from "./nonogram-sim.ts";
-import { EMPTY, FILLED, levelProblem } from "./nonogram-sim.ts";
+import { check, EMPTY, FILLED, levelProblem } from "./nonogram-sim.ts";
 
 // Whether a nonogram level's clues have exactly one solution (Pixel), for
 // `levels:check` through the `unique` hook, and that solution for the
-// client's hint. Never on the request path: `verify` checks the rules only.
+// client's hint; the level editor also asks for `another` one than the picture
+// a player drew. Never on the request path: `verify` checks the rules only.
 //
 // Line by line first: for each row and column, which cells every placement
 // of its runs (that fits the cells known so far) fills or leaves empty,
@@ -26,7 +27,7 @@ type Cells = Int8Array;
  */
 const BUDGET = 50_000_000;
 
-type Search = { found: number; spent: boolean; first: Cells | null };
+type Search = { found: Cells[]; spent: boolean };
 
 /** What one `solveLine` on `n` cells with `k` runs costs at most. */
 const lineCost = (n: number, k: number) => 2 * (k + 1) * (n + 2) + n * n;
@@ -102,8 +103,8 @@ export function solveLine(
 }
 
 /**
- * Looks for up to `limit` solutions, keeping the first. `spent` when the
- * budget ran out first (then `found` may be short of the real count).
+ * Looks for up to `limit` solutions, all different. `spent` when the budget
+ * ran out first (then `found` may be short of the real count).
  */
 function search(d: NonogramData, limit: number, budget: number): Search {
   const { w, h } = d;
@@ -115,8 +116,7 @@ function search(d: NonogramData, limit: number, budget: number): Search {
   const cellsOf = all.map((_, k) => lineCells(k));
   const costOf = all.map((clue, k) => lineCost(k < h ? w : h, clue.length));
   let work = 0;
-  let found = 0;
-  let first: Cells | null = null;
+  const found: Cells[] = [];
   const spent = () => work > budget;
 
   /**
@@ -148,12 +148,11 @@ function search(d: NonogramData, limit: number, budget: number): Search {
     if (!settle(cells, dirty)) return;
     const open = cells.indexOf(-1);
     if (open < 0) {
-      found++;
-      if (first === null) first = cells;
+      found.push(cells);
       return;
     }
     for (const v of [1, 0]) {
-      if (found >= limit || spent()) return;
+      if (found.length >= limit || spent()) return;
       work += cells.length;
       const guess = cells.slice();
       guess[open] = v;
@@ -162,7 +161,7 @@ function search(d: NonogramData, limit: number, budget: number): Search {
   };
 
   go(new Int8Array(w * h).fill(-1), new Set(all.map((_, k) => k)));
-  return { found, spent: spent(), first };
+  return { found, spent: spent() };
 }
 
 /** A board's cells as rows of `#` (filled) and `.` (empty). */
@@ -189,9 +188,9 @@ export function unique(
 ): "unique" | "none" | "multiple" | "unknown" {
   if (levelProblem(data) !== undefined) return "none";
   const { found, spent } = search(data as NonogramData, 2, budget);
-  if (found > 1) return "multiple";
+  if (found.length > 1) return "multiple";
   if (spent) return "unknown";
-  return found === 1 ? "unique" : "none";
+  return found.length === 1 ? "unique" : "none";
 }
 
 /**
@@ -201,6 +200,31 @@ export function unique(
 export function solve(data: unknown, budget = BUDGET): string[] | null {
   if (levelProblem(data) !== undefined) return null;
   const d = data as NonogramData;
-  const { first } = search(d, 1, budget);
-  return first === null ? null : toGrid(d, first);
+  const [first] = search(d, 1, budget).found;
+  return first === undefined ? null : toGrid(d, first);
+}
+
+/**
+ * The first solution found that is not `known` (a submission), even if the
+ * budget ran out after it; "unique" when `known` is the only solution. A
+ * `known` that is malformed or does not solve the clues differs from every
+ * solution, so any one found is the answer. "unknown" when the budget ran out
+ * first, and when there is no solution at all (invalid data too). Never
+ * throws. `budget` is a parameter only so tests can reach "unknown".
+ */
+export function another(
+  data: unknown,
+  known: unknown,
+  budget = BUDGET,
+): "unique" | "unknown" | { submission: { grid: string[] } } {
+  if (levelProblem(data) !== undefined) return "unknown";
+  const d = data as NonogramData;
+  const drawn = (known as { grid?: unknown } | null | undefined)?.grid;
+  const picture = check(d, drawn).ok ? (drawn as string[]).join() : null;
+  const { found, spent } = search(d, 2, budget);
+  const other = found
+    .map((cells) => toGrid(d, cells))
+    .find((grid) => grid.join() !== picture);
+  if (other) return { submission: { grid: other } };
+  return found.length === 1 && !spent ? "unique" : "unknown";
 }

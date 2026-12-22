@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type { Level } from "./level.ts";
+import type { Rating } from "./rating.ts";
 import * as answer from "./types/answer.ts";
 import * as balance from "./types/balance.ts";
 import * as blocks from "./types/blocks.ts";
@@ -30,6 +31,15 @@ export type LevelType = {
   unique?(data: unknown): "unique" | "none" | "multiple" | "unknown";
   /** Solvable one plain step at a time, never by trying: every easy level is. */
   direct?(data: unknown): boolean;
+  /** The server accepts drafts of this type, made in the level editor. */
+  creatable?: true;
+  /** An estimate of how hard the board is; "unrated" when the budget is spent. */
+  rate?(data: unknown): Rating | "unrated";
+  /** A solution that differs from `known`; "unknown" when the budget is spent. */
+  another?(
+    data: unknown,
+    known: unknown,
+  ): "unique" | "unknown" | { submission: unknown };
 };
 
 /** A new mechanic is one line here (plus its view in src/client). */

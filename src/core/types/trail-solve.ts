@@ -1,7 +1,15 @@
 import type { Cell, TrailData } from "./trail-sim.ts";
-import { blocked, levelProblem } from "./trail-sim.ts";
+import { blocked, check, levelProblem } from "./trail-sim.ts";
 
+/** Search steps before the solver gives up ("unknown"). */
 const BUDGET = 2_000_000;
+/**
+ * The budget of `another` and `rate`, for boards a player draws. Smaller than
+ * the solver's: the board's hint runs the same search, so on a board that got
+ * a finished check it finds its first path within these steps, and the Hint
+ * button cannot freeze for long.
+ */
+export const DRAWN_BUDGET = 500_000;
 const DIRS: Cell[] = [
   [1, 0],
   [-1, 0],
@@ -9,10 +17,10 @@ const DIRS: Cell[] = [
   [0, -1],
 ];
 
-type Search = { found: number; spent: boolean; first: Cell[] | undefined };
+type Search = { found: Cell[][]; spent: boolean };
 
-/** Depth-first search for up to `limit` solutions; keeps the first one found. */
-function search(d: TrailData, limit: number): Search {
+/** Depth-first search for up to `limit` solutions, all different. */
+function search(d: TrailData, limit: number, budget: number): Search {
   const { w, h } = d;
   const k = d.clues.length;
   const clue: number[] = new Array(w * h).fill(0);
@@ -48,16 +56,14 @@ function search(d: TrailData, limit: number): Search {
   };
 
   let steps = 0;
-  let found = 0;
-  let first: Cell[] | undefined;
+  const found: Cell[][] = [];
   const stack: number[] = [];
   const go = (head: number, count: number, next: number): void => {
-    if (found >= limit || steps > BUDGET) return;
+    if (found.length >= limit || steps > budget) return;
     steps++;
     if (count === w * h) {
       if (next === k && clue[head] === k) {
-        found++;
-        first ??= stack.map((i) => [i % w, Math.floor(i / w)] as Cell);
+        found.push(stack.map((i) => [i % w, Math.floor(i / w)] as Cell));
       }
       return;
     }
@@ -78,7 +84,7 @@ function search(d: TrailData, limit: number): Search {
   seen[start] = true;
   stack.push(start);
   go(start, 1, 1);
-  return { found, spent: steps > BUDGET, first };
+  return { found, spent: steps > budget };
 }
 
 /**
@@ -87,16 +93,39 @@ function search(d: TrailData, limit: number): Search {
  */
 export function unique(
   data: unknown,
+  budget = BUDGET,
 ): "unique" | "none" | "multiple" | "unknown" {
   if (levelProblem(data) !== undefined) return "none";
-  const { found, spent } = search(data as TrailData, 2);
-  if (found > 1) return "multiple";
+  const { found, spent } = search(data as TrailData, 2, budget);
+  if (found.length > 1) return "multiple";
   if (spent) return "unknown";
-  return found === 1 ? "unique" : "none";
+  return found.length === 1 ? "unique" : "none";
 }
 
 /** The first solution path found (the only one of a unique level), or undefined. */
-export function solve(data: unknown): Cell[] | undefined {
+export function solve(data: unknown, budget = BUDGET): Cell[] | undefined {
   if (levelProblem(data) !== undefined) return undefined;
-  return search(data as TrailData, 1).first;
+  return search(data as TrailData, 1, budget).found[0];
+}
+
+/**
+ * The first solution found that is not `known` (a submission), even if the
+ * budget ran out after it; "unique" when `known` is the only solution. A
+ * `known` that is malformed or does not solve the board differs from every
+ * solution, so any one found is the answer. "unknown" when the budget ran out
+ * first, and when there is no solution at all (invalid data too). Never throws.
+ */
+export function another(
+  data: unknown,
+  known: unknown,
+  budget = DRAWN_BUDGET,
+): "unique" | "unknown" | { submission: { path: Cell[] } } {
+  if (levelProblem(data) !== undefined) return "unknown";
+  const d = data as TrailData;
+  const drawn = (known as { path?: unknown } | null | undefined)?.path;
+  const line = check(d, drawn).ok ? (drawn as Cell[]).join() : null;
+  const { found, spent } = search(d, 2, budget);
+  const other = found.find((path) => path.join() !== line);
+  if (other) return { submission: { path: other } };
+  return found.length === 1 && !spent ? "unique" : "unknown";
 }

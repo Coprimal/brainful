@@ -12,7 +12,14 @@ const levelsEntry = path("levels/index.ts");
 // The worker tests' D1 gets migrations/ through test/worker/setup.ts.
 const migrations = await readD1Migrations(path("migrations"));
 
-export default defineConfig({
+// `BRAINFUL_PORT=5174 pnpm dev`: a second dev server beside the one on 5173.
+const devPort = process.env.BRAINFUL_PORT;
+const port = Number(devPort || 5173);
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  throw new Error(`BRAINFUL_PORT is not a port: ${devPort}`);
+}
+
+export default defineConfig(({ command }) => ({
   // App plugins only for dev and build: under Vitest, cloudflare() would load
   // the real .dev.vars and start a dev Worker that no test uses.
   // persistState is pinned: scripts/d1-local.ts (`pnpm db:local`) writes the
@@ -22,10 +29,29 @@ export default defineConfig({
     : [
         levelData(path(".")),
         preact(),
-        cloudflare({ persistState: { path: ".cloudflare/state" } }),
+        cloudflare({
+          persistState: { path: ".cloudflare/state" },
+          // The dev server only: a build keeps cloudflare.config.ts's origin.
+          config:
+            devPort && command === "serve"
+              ? (loaded) => ({
+                  ...loaded,
+                  worker: {
+                    ...loaded.worker,
+                    env: {
+                      ...loaded.worker.env,
+                      APP_ORIGIN: {
+                        type: "text",
+                        value: `http://localhost:${port}`,
+                      },
+                    },
+                  },
+                })
+              : undefined,
+        }),
       ],
   resolve: { alias: { "~levels": levelsEntry } },
-  server: { host: "localhost", port: 5173, strictPort: true },
+  server: { host: "localhost", port, strictPort: true },
   build: { manifest: true },
   test: {
     passWithNoTests: true,
@@ -73,4 +99,4 @@ export default defineConfig({
       },
     ],
   },
-});
+}));
