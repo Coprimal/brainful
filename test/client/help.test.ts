@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { checkText, type DemoText } from "../../src/client/help/script.ts";
 import {
-  markSeen,
+  markPlayed,
   resetSeenHere,
   SEEN_KEY,
   shouldAutoOpen,
@@ -26,11 +26,11 @@ afterEach(() => {
   resetSeenHere();
 });
 
-describe("seen set", () => {
+describe("played types", () => {
   it("auto-opens once, then never", () => {
     const s = memory();
     expect(shouldAutoOpen("trail", s)).toBe(true);
-    markSeen("trail", s);
+    markPlayed("trail", s);
     expect(JSON.parse(s.value ?? "")).toEqual(["trail"]);
     resetSeenHere();
     expect(shouldAutoOpen("trail", s)).toBe(false);
@@ -50,7 +50,7 @@ describe("seen set", () => {
       },
     };
     expect(shouldAutoOpen("trail", blocked)).toBe(false);
-    expect(() => markSeen("trail", blocked)).not.toThrow();
+    expect(() => markPlayed("trail", blocked)).not.toThrow();
   });
 });
 

@@ -1,5 +1,6 @@
-// Which puzzle types' guide the player has seen: a JSON array of type names in
-// localStorage, plus this page's own copy so a failed write never reopens it.
+// Which puzzle types the player has played, so the guide opens by itself only on
+// the first level of a type: a JSON array of type names in localStorage, plus
+// this page's own copy so a failed write never reopens it.
 
 export const SEEN_KEY = "brainful.help.seen.v1";
 
@@ -26,7 +27,7 @@ function defaultStore(): Store | undefined {
   }
 }
 
-/** Never seen, and storage readable (blocked storage: no auto-open). */
+/** Never played, and storage readable (blocked storage: no auto-open). */
 export function shouldAutoOpen(
   type: string,
   store: Store | undefined = defaultStore(),
@@ -39,7 +40,7 @@ export function shouldAutoOpen(
   }
 }
 
-export function markSeen(
+export function markPlayed(
   type: string,
   store: Store | undefined = defaultStore(),
 ): void {
@@ -51,7 +52,7 @@ export function markSeen(
       store.setItem(SEEN_KEY, JSON.stringify([...list, type]));
     }
   } catch {
-    // Storage blocked or full: seen for this page only.
+    // Storage blocked or full: played for this page only.
   }
 }
 

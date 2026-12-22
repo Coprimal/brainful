@@ -7,19 +7,16 @@ import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
 import { KeysPopover } from "./KeysPopover";
 import { type KeyRow, prefersStill } from "./script";
-import { markSeen } from "./seen";
 import { StepsContext } from "./steps";
 import "./help.css";
 import "../level/strings";
 
 // "How to play": a modal with a short animated guide per puzzle type, opened by
-// the level's "?" button and by itself the first time a type is played. The
+// the level's "?" button and by itself on the first level of a type. The
 // dialog opens in the click's frame with a same-shape placeholder; the guide
 // (its scene and CSS) is a lazy chunk per type, loaded when the dialog opens.
 
 type Props = {
-  /** The type's name: marked as seen when the dialog closes, any way it does. */
-  type: string;
   guide: ClientType["guide"];
   /** The guide has steps: Back and Next show. */
   complex?: boolean;
@@ -28,13 +25,7 @@ type Props = {
   onClose(): void;
 };
 
-export function HelpDialog({
-  type,
-  guide,
-  complex,
-  clockRuns,
-  onClose,
-}: Props) {
+export function HelpDialog({ guide, complex, clockRuns, onClose }: Props) {
   const t = useT();
   const locale = useLocale();
   const ref = useRef<HTMLDivElement>(null);
@@ -59,9 +50,8 @@ export function HelpDialog({
     );
     return () => {
       live = false;
-      markSeen(type);
     };
-  }, [type, guide]);
+  }, [guide]);
 
   const steps = useMemo(() => ({ step, replay, setCount }), [step, replay]);
   const last = step >= count - 1;

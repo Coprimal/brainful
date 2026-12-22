@@ -13,6 +13,7 @@ import type { VerifyResult } from "../../core/types/common.ts";
 import { useBoardTheme } from "../admin.ts";
 import { setBoardDone } from "../badges/unlock.ts";
 import { HelpDialog } from "../help/HelpDialog";
+import { markPlayed } from "../help/seen";
 import { type Locale, useLocale, useT } from "../i18n";
 import { game, type Solve, useGame } from "../store/game.ts";
 import type { ClientType, ViewProps } from "../types/registry";
@@ -149,12 +150,11 @@ type ShellProps = {
   accent?: string;
   /** Hint draws on the board (bumps `hintKey`); else there are no hints. */
   boardHint?: boolean;
-  /** The type's guide; "?" opens it, `auto` opens it on the first play. */
+  /** The type's guide; "?" opens it, `auto`: open it at once (the type's first level). */
   help?: {
-    type: string;
     guide: ClientType["guide"];
     complex?: boolean;
-    auto: boolean;
+    auto(): boolean;
   };
   verify(submission: unknown): VerifyResult;
   /** The next level's ID in play order (the celebrate card links to it). */
@@ -208,7 +208,7 @@ export function LevelShell({
   // Admin's solution on the board (null: hidden). Never counts as a solve.
   const [revealed, setRevealed] = useState<unknown>(null);
   const showing = revealed !== null;
-  const [helpOpen, setHelpOpen] = useState(!!help?.auto && !past);
+  const [helpOpen, setHelpOpen] = useState(() => !past && !!help?.auto());
   // The clock starts only after an auto-opened guide is closed.
   const [started, setStarted] = useState(!helpOpen);
 
@@ -233,7 +233,9 @@ export function LevelShell({
   usePageKeys(boardRef, playing && !timeUp);
   const play = useRef<Promise<string>>(undefined);
   useEffect(() => {
-    if (playing) play.current = game.start(level, { dailyDay });
+    if (!playing) return;
+    markPlayed(level.type);
+    play.current = game.start(level, { dailyDay });
   }, [playing, runKey]);
   // A badge's party waits for the solve: never over a running puzzle.
   useEffect(() => {
@@ -514,7 +516,6 @@ export function LevelShell({
       </div>
       {helpOpen && help && (
         <HelpDialog
-          type={help.type}
           guide={help.guide}
           complex={help.complex}
           clockRuns={limit !== undefined && started && !done}

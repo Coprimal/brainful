@@ -6,9 +6,10 @@ import type { LevelType } from "../../core/registry.ts";
 import { useAdmin } from "../admin.ts";
 import { shouldAutoOpen } from "../help/seen";
 import { useT } from "../i18n";
-import { levelBody } from "../level/data.ts";
+import { levelBody, typeLevels } from "../level/data.ts";
 import { LevelShell } from "../level/LevelShell";
 import "../level/strings";
+import { game } from "../store/game.ts";
 import type { ClientType, ViewProps } from "../types/registry";
 import { LevelSkeleton } from "./LevelSkeleton";
 
@@ -17,8 +18,8 @@ type Loaded = {
   core: LevelType;
   client: ClientType | undefined;
   View: ComponentType<ViewProps> | undefined;
-  /** First play of this type: the guide opens by itself. */
-  autoHelp: boolean;
+  /** The type's levels: one solved (on any device) means it was played. */
+  siblings: readonly string[];
   next: string | undefined;
 };
 
@@ -35,9 +36,12 @@ async function load(id: string | undefined): Promise<Loaded | "missing"> {
   const core = levelType(level.type);
   if (!core) return "missing";
   const client = clientType(level.type);
-  const View = client && (await client.view()).default;
-  const autoHelp = !!client && shouldAutoOpen(level.type);
-  return { level, core, client, View, autoHelp, next };
+  const [view, entries] = await Promise.all([
+    client?.view(),
+    typeLevels(level.type).catch(() => []), // only the guide depends on it
+  ]);
+  const siblings = entries.map((e) => e.id);
+  return { level, core, client, View: view?.default, siblings, next };
 }
 
 export function Level({ id }: { id?: string }) {
@@ -72,7 +76,7 @@ export function Level({ id }: { id?: string }) {
   }
   // Never the old level under a new address.
   if (state === null || state.level.id !== id) return <LevelSkeleton />;
-  const { level, core, client, View, autoHelp, next } = state;
+  const { level, core, client, View, siblings, next } = state;
   return (
     <LevelShell
       key={`${level.id} ${play} ${day}`}
@@ -82,10 +86,11 @@ export function Level({ id }: { id?: string }) {
       boardHint={!!client?.boardHint}
       help={
         client && {
-          type: level.type,
           guide: client.guide,
           complex: client.complexGuide,
-          auto: autoHelp,
+          auto: () =>
+            shouldAutoOpen(level.type) &&
+            !siblings.some((id) => Object.hasOwn(game.state().solves, id)),
         }
       }
       verify={(submission) => core.verify(level, submission)}
