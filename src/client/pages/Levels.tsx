@@ -9,6 +9,7 @@ import { LevelCards, ListSkeleton, LoadFailed } from "../level/LevelList";
 import { useGame } from "../store/game.ts";
 import { type ClientType, clientType } from "../types/registry.ts";
 import { Button } from "../ui/Button";
+import { Icon } from "../ui/Icon";
 import { Pager, pageOf } from "../ui/Pager";
 
 addMessages({
@@ -101,12 +102,10 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
               : "\u00a0"}
           </p>
         </div>
-        <Button
-          variant="icon"
-          icon="help"
-          label={t("level.help")}
-          onClick={() => setHelpOpen(true)}
-        />
+        <Button variant="secondary" size="sm" onClick={() => setHelpOpen(true)}>
+          <Icon name="help" size={20} />
+          {t("level.help")}
+        </Button>
       </header>
       <div class="levels__tools">
         <nav class="segments" aria-label={t("levels.filter")}>
