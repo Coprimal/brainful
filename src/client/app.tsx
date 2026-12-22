@@ -128,8 +128,8 @@ function TopBar() {
           </span>
         </a>
         <SiteNav />
-        <PlayerBar />
         <LanguageMenu />
+        <PlayerBar />
       </div>
     </header>
   );
