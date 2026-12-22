@@ -1,0 +1,57 @@
+/* The weights guide: the demo scale with its tray, then the two rules (their
+   list is .guide-rules in help.css). */
+
+.scalesg {
+  display: block;
+  width: min(100%, 15rem);
+  overflow: visible;
+}
+
+.scalesg-tray {
+  fill: color-mix(in oklab, var(--board-line) 32%, var(--board-cell));
+}
+
+.scalesg-picked {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.08;
+}
+
+.scalesg-level {
+  fill: none;
+  stroke: var(--board-path-2);
+  stroke-width: 0.14;
+  stroke-linecap: round;
+}
+
+.demo .scalesg-level[data-after] {
+  transform: none;
+}
+
+.scalesg-strip {
+  flex: none;
+  width: 110px;
+}
+
+.scalesg-strip.is-level .scales-beam,
+.scalesg-strip.is-level .scales-pivot,
+.scalesg-strip.is-level .scales-post {
+  stroke: var(--board-path-2);
+}
+
+.scalesg-strip.is-level .scales-pan {
+  fill: var(--board-path-2);
+}
+
+/* A tap moves a weight, and leans the scale: they glide, never fade */
+.demo .scalesg-move[data-after] {
+  opacity: 1;
+  transform: none;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.demo .scalesg-move[data-after].is-on {
+  transform: var(--to);
+}

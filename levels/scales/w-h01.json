@@ -1,0 +1,61 @@
+{
+  "id": "w-h01",
+  "type": "scales",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Use every weight to level all the scales.",
+    "vi": "Dùng hết các quả để mọi cân thăng bằng."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "timeLimit": 300,
+  "hints": [
+    {
+      "en": "Each scale takes two weights, one on each side.",
+      "vi": "Mỗi cân nhận hai quả, mỗi bên một quả."
+    },
+    {
+      "en": "Look for two weights that differ by as much as the pans do.",
+      "vi": "Hãy tìm hai quả chênh nhau đúng bằng mức chênh của hai đĩa."
+    }
+  ],
+  "data": {
+    "scales": [
+      {
+        "left": [
+          1
+        ],
+        "right": [
+          7
+        ]
+      },
+      {
+        "left": [
+          9
+        ],
+        "right": [
+          3
+        ]
+      },
+      {
+        "left": [
+          1
+        ],
+        "right": [
+          3
+        ]
+      }
+    ],
+    "pool": [
+      10,
+      9,
+      8,
+      7,
+      3,
+      1
+    ]
+  }
+}

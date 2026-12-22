@@ -1,0 +1,68 @@
+/* The scales and the weights (Shapes.tsx), for the view and the guide.
+   Colors only from --board-* variables; units are board units. */
+
+.scales-weight,
+.scales-stand,
+.scales-beam,
+.scales-pivot,
+.scales-pan,
+.scales-post,
+.scales-total {
+  pointer-events: none;
+}
+
+.scales-weight path {
+  fill: var(--board-region-6);
+  stroke: color-mix(in oklab, var(--board-ink) 42%, var(--board-region-6));
+  stroke-width: 0.05;
+}
+
+.scales-weight.is-fixed path {
+  fill: var(--board-clue-bg);
+  stroke: var(--board-line-strong);
+}
+
+.scales-weight text {
+  fill: var(--board-ink);
+  font-size: 0.46px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.scales-weight.is-fixed text {
+  fill: var(--board-clue-ink);
+}
+
+.scales-stand {
+  fill: var(--board-line-strong);
+}
+
+.scales-beam {
+  fill: none;
+  stroke: var(--board-wall);
+  stroke-width: 0.13;
+  stroke-linecap: round;
+}
+
+.scales-pivot {
+  fill: var(--board-cell);
+  stroke: var(--board-wall);
+  stroke-width: 0.07;
+}
+
+.scales-post {
+  fill: none;
+  stroke: var(--board-wall);
+  stroke-width: 0.1;
+}
+
+.scales-pan {
+  fill: var(--board-wall);
+}
+
+.scales-total {
+  fill: var(--board-ink);
+  font-size: 0.42px;
+  font-weight: 600;
+  text-anchor: middle;
+}

@@ -1,0 +1,132 @@
+/* The weights board. The scales' and weights' colors are in shapes.css. */
+
+.scales {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* The focusable board (role application): its own width (set inline), never
+   wider than the screen; the shared focus ring */
+.scales__board {
+  width: var(--scales-w);
+  max-width: 100%;
+  min-width: 0;
+  border-radius: var(--radius-md);
+  touch-action: none;
+}
+
+.scales__svg {
+  -webkit-touch-callout: none;
+}
+
+.scales__svg[data-state="play"] {
+  cursor: grab;
+}
+
+.scales__svg[data-state="drag"] {
+  cursor: grabbing;
+}
+
+/* Beam, pans and the weights on them go together: one speed for all */
+.scales__move {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.scales__weight {
+  pointer-events: none;
+}
+
+.scales__weight.is-air {
+  transition: none;
+}
+
+/* A level scale: its beam and pans turn green */
+.scales .scales-beam,
+.scales .scales-pivot,
+.scales .scales-post {
+  transition: stroke var(--dur-base) var(--ease-out);
+}
+
+.scales .scales-pan,
+.scales .scales-total {
+  transition: fill var(--dur-base) var(--ease-out);
+}
+
+.scales__one.is-level .scales-beam,
+.scales__one.is-level .scales-pivot,
+.scales__one.is-level .scales-post {
+  stroke: var(--board-path-2);
+}
+
+.scales__one.is-level .scales-pan {
+  fill: var(--board-path-2);
+}
+
+/* The pan under the weight in the air, or the keyboard's */
+.scales__aim {
+  fill: var(--board-accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.scales__aim.is-on {
+  opacity: 0.14;
+}
+
+.scales__tray {
+  fill: color-mix(in oklab, var(--board-line) 32%, var(--board-cell));
+}
+
+/* The letter that picks the weight: only where there is a keyboard */
+.scales__key {
+  display: none;
+  fill: var(--board-ink);
+  font-size: 0.22px;
+  font-weight: 600;
+  text-anchor: middle;
+  opacity: 0.55;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scales__key {
+    display: block;
+  }
+}
+
+.scales__weight.is-picked .scales-weight path,
+.scales__weight.is-hinted .scales-weight path {
+  stroke: var(--board-accent);
+  stroke-width: 0.09;
+}
+
+.scales__weight.is-air .scales-weight,
+.scales__weight.is-picked .scales-weight {
+  filter: drop-shadow(
+    0 0.05px 0.08px color-mix(in oklab, var(--board-ink) 40%, transparent)
+  );
+}
+
+/* Solved: a wave of small lifts, in the order the weights were placed */
+.scales__weight.is-solved .scales__pop {
+  animation: scales-pop var(--dur-slow) var(--ease-out)
+    calc(var(--i, 0) * var(--stagger) + var(--dur-base));
+}
+
+@keyframes scales-pop {
+  45% {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scales__move {
+    transition: none;
+  }
+
+  .scales__weight.is-solved .scales__pop {
+    animation: none;
+  }
+}

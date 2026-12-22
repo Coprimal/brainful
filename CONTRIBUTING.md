@@ -44,7 +44,7 @@ Thanks for helping! The easiest way in is a new level: it is **one new JSON file
 | `data` | required | The puzzle: see [below](#the-puzzle-data). |
 | `prompt` | optional | One sentence above the board, `en` and `vi`. |
 | `hints` | optional | 1 to 3, `en` and `vi`, at most 200 characters each. Say how to think, never the answer. |
-| `timeLimit` | optional | Seconds, 30 to 3600. Only for `trail`, `sudoku6`, `balance`, `gems`, `lights`, `maze`, `stroke` and `slide`. Give a new player room to finish. |
+| `timeLimit` | optional | Seconds, 30 to 3600. Only for `trail`, `sudoku6`, `balance`, `gems`, `lights`, `maze`, `stroke`, `slide` and `scales`. Give a new player room to finish. |
 
 A level has no name: players see its type and number, such as "Balance #4". Text needs both English and Vietnamese (with full diacritics); write what you can and say in the PR if you need help with the other. A key that is not listed is refused.
 
@@ -56,7 +56,7 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide` and `patch` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch` and `scales` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
 As a guide to sizes:
 
@@ -74,6 +74,7 @@ As a guide to sizes:
 | `stroke` | up to 8 lines, and any dot will do as a start | 8 to 10 lines, only two dots will do | 25 lines and more, only two dots will do |
 | `slide` | 3×3, up to 5 moves, and the tile that belongs in the gap is always beside it | 3×3, 6 to 8 moves, the same way | 4×4, well mixed |
 | `patch` | up to 4 pieces, none has to be turned; at each step some cell can be covered in one way only | 5 or 6 pieces, one or two have to be turned | 6 pieces and more, most have to be turned |
+| `scales` | 1 scale, up to 4 weights, and putting the heaviest one left on the lighter pan solves it | 2 scales, 4 or 5 weights, small numbers | 3 scales, 6 weights and more, some scales need a weight on both sides |
 
 ### The puzzle data
 

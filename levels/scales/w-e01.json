@@ -1,0 +1,41 @@
+{
+  "id": "w-e01",
+  "type": "scales",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Use every weight to level all the scales.",
+    "vi": "Dùng hết các quả để mọi cân thăng bằng."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Always help the lighter side.",
+      "vi": "Luôn thêm cho bên nhẹ hơn."
+    },
+    {
+      "en": "Start with the heaviest weight.",
+      "vi": "Hãy bắt đầu từ quả nặng nhất."
+    }
+  ],
+  "data": {
+    "scales": [
+      {
+        "left": [
+          6
+        ],
+        "right": [
+          3
+        ]
+      }
+    ],
+    "pool": [
+      5,
+      3,
+      1
+    ]
+  }
+}

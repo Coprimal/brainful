@@ -82,6 +82,7 @@
   --accent-stroke: var(--navy-600);
   --accent-slide: var(--plum);
   --accent-patch: var(--violet-600);
+  --accent-scales: var(--orange-600);
 
   /* Spacing */
   --space-1: 4px;

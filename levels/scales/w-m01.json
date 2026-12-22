@@ -1,0 +1,50 @@
+{
+  "id": "w-m01",
+  "type": "scales",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Use every weight to level all the scales.",
+    "vi": "Dùng hết các quả để mọi cân thăng bằng."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "The first scale lacks 7 on the right, the second 4 on the left.",
+      "vi": "Cân thứ nhất thiếu 7 ở bên phải, cân thứ hai thiếu 4 ở bên trái."
+    },
+    {
+      "en": "Without the 5, the first scale can't get its 7.",
+      "vi": "Không có quả 5 thì cân thứ nhất không đủ 7."
+    }
+  ],
+  "data": {
+    "scales": [
+      {
+        "left": [
+          9
+        ],
+        "right": [
+          2
+        ]
+      },
+      {
+        "left": [
+          2
+        ],
+        "right": [
+          6
+        ]
+      }
+    ],
+    "pool": [
+      5,
+      3,
+      2,
+      1
+    ]
+  }
+}
