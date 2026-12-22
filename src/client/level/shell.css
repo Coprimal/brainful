@@ -285,6 +285,14 @@
     calc(var(--dur-sheen) * 0.75) both;
 }
 
+/* One line of the card: what it is at the start, its number at the end */
+.celebrate__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
 .celebrate__label {
   display: inline-flex;
   align-items: center;
@@ -311,7 +319,8 @@
 }
 
 .celebrate__time {
-  font-size: var(--text-3xl);
+  margin-inline-start: auto;
+  font-size: var(--text-2xl);
   font-weight: var(--weight-bold);
   font-variant-numeric: tabular-nums;
   line-height: var(--leading-tight);
@@ -325,29 +334,24 @@
   margin-top: var(--space-2);
 }
 
-.celebrate__actions .btn {
+.celebrate__actions .btn:not(.btn--icon) {
   flex: 1 1 0;
 }
 
 /* The stars a solve earned; the height is kept while it is being saved */
 .celebrate__stars {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
-  min-height: 48px;
+  min-height: 24px;
 }
 
 .celebrate__total {
-  font-size: var(--text-xl);
+  margin-inline-start: auto;
+  font-size: var(--text-base);
   font-weight: var(--weight-semibold);
 }
 
 .celebrate__bonuses {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0 var(--space-3);
   color: var(--muted);
   font-size: var(--text-xs);

@@ -35,22 +35,21 @@ export function Celebrate({
     : 0;
   return (
     <section class="card celebrate" aria-live="polite">
-      <h2 class="celebrate__label">
-        <span class="celebrate__check" aria-hidden="true">
-          <Icon name="check" size={12} />
-        </span>
-        {t("level.solved")}
-      </h2>
-      <p class="celebrate__time">{formatClock(seconds)}</p>
-      <DifficultyChip difficulty={difficulty} />
+      <div class="celebrate__row">
+        <h2 class="celebrate__label">
+          <span class="celebrate__check" aria-hidden="true">
+            <Icon name="check" size={12} />
+          </span>
+          {t("level.solved")}
+        </h2>
+        <DifficultyChip difficulty={difficulty} />
+        <p class="celebrate__time">{formatClock(seconds)}</p>
+      </div>
       {/* Keeps its height while the solve is being saved */}
       {earned !== null && (
-        <div class="celebrate__stars">
+        <div class="celebrate__row celebrate__stars">
           {earned && total > 0 && (
             <>
-              <strong class="celebrate__total">
-                <Stars n={total} plus />
-              </strong>
               <span class="celebrate__bonuses">
                 {BONUSES.filter((k) => earned[k] > 0).map((k) => (
                   <span key={k}>
@@ -58,6 +57,9 @@ export function Celebrate({
                   </span>
                 ))}
               </span>
+              <strong class="celebrate__total">
+                <Stars n={total} plus />
+              </strong>
             </>
           )}
           {earned && total === 0 && (
@@ -66,6 +68,13 @@ export function Celebrate({
         </div>
       )}
       <div class="celebrate__actions">
+        <Button
+          variant="icon"
+          icon="share"
+          label={t("level.share")}
+          title={t("level.share")}
+          onClick={onShare}
+        />
         <a
           class={
             next ? "btn btn--secondary btn--md" : "btn btn--primary btn--md"
@@ -81,9 +90,6 @@ export function Celebrate({
           </a>
         )}
       </div>
-      <Button variant="ghost" size="sm" icon="share" onClick={onShare}>
-        {t("level.share")}
-      </Button>
     </section>
   );
 }
