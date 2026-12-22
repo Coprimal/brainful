@@ -23,14 +23,14 @@
   opacity: 1;
 }
 
-/* Light streaks that run with the water. A tile is two dash periods long, so
-   the streaks go on from tile to tile without a jump. */
+/* Light dots that run with the water: dashes of no length with round caps. A
+   tile is four periods long, so they go on from tile to tile without a jump. */
 .pipe .pipe-stream {
   fill: none;
   stroke: var(--board-path-glow);
-  stroke-width: 0.06;
+  stroke-width: 0.08;
   stroke-linecap: round;
-  stroke-dasharray: 0.14 0.36;
+  stroke-dasharray: 0.001 0.249;
   opacity: 0.75;
   animation: pipe-stream calc(var(--dur-slow) * 3) linear infinite;
 }
