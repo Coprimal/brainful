@@ -115,6 +115,10 @@ describe("tapFrameAt with bands", () => {
     expect(stillFrame(n).bands).toEqual([]);
   });
 
+  it("pauses as long as a band asks", () => {
+    expect(loopMs(n, [{ from: 3, to: 3, rest: 2200 }])).toBe(loopMs(n) + 2200);
+  });
+
   it("pauses after each band's last tap", () => {
     expect(loopMs(n, bands)).toBe(loopMs(n) + 2 * BAND_REST_MS);
     // The second tap's block is longer, so the third glide starts later.

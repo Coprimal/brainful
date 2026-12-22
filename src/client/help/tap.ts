@@ -38,8 +38,13 @@ const LAND_MS = GLIDE_MS + PRESS_MS / 2;
 export const BAND_REST_MS =
   SETTLE_MS + FLASH_MS + BAND_OUT_MS - (BLOCK_MS - LAND_MS);
 
-/** A band: on from the glide to tap `from` until tap `to` lands, then done. */
-export type Band = { readonly from: number; readonly to: number };
+/** A band: on from the glide to tap `from` until tap `to` lands, then done.
+ * `rest`: ms after tap `to`, for a scene that plays longer (BAND_REST_MS). */
+export type Band = {
+  readonly from: number;
+  readonly to: number;
+  readonly rest?: number;
+};
 
 /** before: not yet on; on: lit; done: the run of taps is complete; after: gone. */
 export type BandState = "before" | "on" | "done" | "after";
@@ -89,7 +94,8 @@ export function glideEase(t: number): number {
 function blockStarts(n: number, bands: readonly Band[]): number[] {
   const out = [0];
   for (let i = 0; i < n; i++) {
-    const rest = bands.some((b) => b.to === i) ? BAND_REST_MS : 0;
+    const band = bands.find((b) => b.to === i);
+    const rest = band ? (band.rest ?? BAND_REST_MS) : 0;
     out.push((out[i] ?? 0) + BLOCK_MS + rest);
   }
   return out;
