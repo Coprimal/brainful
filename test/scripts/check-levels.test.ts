@@ -169,6 +169,16 @@ describe("levels:check", () => {
     expect(r.stderr).toContain("multiple");
   });
 
+  it("refuses an easy level that needs a guess", () => {
+    const dir = fixture();
+    const path = join(dir, "levels/fence/f-h01.json");
+    const hard = readFileSync(path, "utf8");
+    writeFileSync(path, hard.replace('"hard"', '"easy"'));
+    const r = check(dir);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("levels/fence/f-h01.json: [too-hard]");
+  });
+
   it("fails a level its type cannot solve", () => {
     const dir = fixture();
     // The schema refuses a maze with no way out, so break `solution` instead.

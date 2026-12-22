@@ -21,6 +21,8 @@ export type LevelType = {
   /** A submission `verify` accepts, for admin mode; null when none is found. */
   solution(data: unknown): unknown;
   unique?(data: unknown): "unique" | "none" | "multiple" | "unknown";
+  /** Solvable one plain step at a time, never by trying: every easy level is. */
+  direct?(data: unknown): boolean;
 };
 
 /** A new mechanic is one line here (plus its view in src/client). */

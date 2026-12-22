@@ -19,7 +19,7 @@ export const BUDGET = 200_000;
 const UNKNOWN = -1;
 type Result = { found: boolean[][]; spent: boolean };
 
-function search(b: Board, limit: number, budget: number): Result {
+function search(b: Board, limit: number, budget: number, guess = true): Result {
   const found: boolean[][] = [];
   const cells = b.clues.length;
   // The cells (first) and dots (after them) that each side belongs to.
@@ -117,6 +117,7 @@ function search(b: Board, limit: number, budget: number): Result {
       if (found.length >= limit) return;
       if (queue.length === 0) break;
     }
+    if (!guess) return;
     const open = (sides: readonly number[] | undefined) =>
       sides?.find((e) => val[e] === UNKNOWN);
     let side: number | undefined;
@@ -162,4 +163,15 @@ export function unique(
   if (found.length > 1) return "multiple";
   if (spent) return "unknown";
   return found.length === 1 ? "unique" : "none";
+}
+
+/**
+ * Whether a level can be solved without trying anything out: each line and
+ * each empty side follows from one number, one dot, or not closing the loop
+ * too early.
+ */
+export function direct(data: unknown): boolean {
+  if (levelProblem(data)) return false;
+  const board = parseRows((data as FenceData).rows) as Board;
+  return search(board, 1, BUDGET, false).found.length === 1;
 }

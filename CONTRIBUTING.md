@@ -50,7 +50,15 @@ A level has no name: players see its type and number, such as "Balance #4". Text
 
 ### Difficulty
 
-Judge it by someone who has played the type a few times, and compare with the levels already there. As a guide:
+Judge it by someone who has played the type a few times, and compare with the levels already there. What each one asks of the player, in every type:
+
+- **Easy**: never a guess. There is an obvious place to start, and each next step follows from looking at **one** rule in one place (one number, one row, one dot). A first-time player finishes it in a few minutes.
+- **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
+- **Hard**: thinking one step ahead is needed often. Still never a blind guess.
+
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence` does), `pnpm levels:check` refuses an easy level that needs a guess.
+
+As a guide to sizes:
 
 | Type | Easy | Medium | Hard |
 | --- | --- | --- | --- |
@@ -62,6 +70,7 @@ Judge it by someone who has played the type a few times, and compare with the le
 | `lights` | 3×3, all off | about 5×4, a picture to match | 6×6 and up, a picture and `maxTaps` |
 | `nonogram` | up to 5×5 | up to 10×10 | up to 15×15 |
 | `maze` | a small map, no keys | one or two keys | a large map, three or four keys |
+| `fence` | 5×5, about two thirds of the numbers, some of them 0 | 7×7, about half | 8×8 and up, under half |
 
 ### The puzzle data
 

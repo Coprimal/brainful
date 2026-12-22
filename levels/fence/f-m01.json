@@ -13,23 +13,23 @@
   "added": "2026-12-22",
   "hints": [
     {
-      "en": "Two 3s side by side: the side between them and the two sides facing away always have a line.",
-      "vi": "Hai số 3 nằm cạnh nhau: cạnh chung và hai cạnh ngoài cùng song song với nó luôn có nét."
-    },
-    {
       "en": "A line that comes to a dot must leave it by exactly one other side.",
       "vi": "Nét đi tới một chấm thì phải đi ra bằng đúng một cạnh khác."
+    },
+    {
+      "en": "Stuck? Imagine a line on one side. If a number or a dot then goes wrong, that side is empty.",
+      "vi": "Bí rồi? Hãy tưởng tượng có nét ở một cạnh. Nếu khiến một số hay một chấm bị sai thì cạnh đó trống."
     }
   ],
   "data": {
     "rows": [
-      "1.323..",
-      "3..22.1",
-      ".2.3...",
-      "33.21.2",
-      "...322.",
-      ".022.2.",
-      ".2.01.3"
+      ".01.23.",
+      "..1.2..",
+      ".232.32",
+      "221...1",
+      "..131..",
+      ".013.01",
+      "0....12"
     ]
   }
 }

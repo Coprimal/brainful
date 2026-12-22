@@ -13,17 +13,21 @@
   "added": "2026-12-22",
   "hints": [
     {
-      "en": "When a number has all its lines, mark its other sides with a cross.",
-      "vi": "Khi một số đã đủ nét, hãy đánh dấu ✕ vào các cạnh còn lại của ô đó."
+      "en": "Start at each 0: none of its sides has a line. Mark them with a cross.",
+      "vi": "Bắt đầu từ các số 0: không cạnh nào của ô đó có nét. Hãy đánh dấu ✕ vào chúng."
+    },
+    {
+      "en": "A line that comes to a dot must leave it by exactly one other side.",
+      "vi": "Nét đi tới một chấm thì phải đi ra bằng đúng một cạnh khác."
     }
   ],
   "data": {
     "rows": [
-      "..223",
-      "2.212",
-      "11322",
-      ".2.31",
-      "32.1."
+      "13112",
+      "0.10.",
+      ".12.2",
+      "0..11",
+      "..000"
     ]
   }
 }

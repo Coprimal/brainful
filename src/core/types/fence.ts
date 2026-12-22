@@ -5,7 +5,7 @@ import type * as sim from "./fence-sim.ts";
 import { check, levelProblem, MAX_SIZE } from "./fence-sim.ts";
 import { solve } from "./fence-solve.ts";
 
-export { unique } from "./fence-solve.ts";
+export { direct, unique } from "./fence-solve.ts";
 
 // The schema side of the fence type (Loop). The rules live in fence-sim.ts
 // without zod, so the client view shares them without shipping zod. The zod

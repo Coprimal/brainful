@@ -22,7 +22,8 @@ unique IDs; \`no\` and \`added\` both there or both missing (a new level leaves
 them out, \`pnpm levels:stamp\` writes them when it is published); each \`no\`
 unique within its type; \`timeLimit\` only on a type that allows it; a type
 with a \`unique\` hook needs exactly one solution, any other type a
-\`solution\` that its \`verify\` accepts; hints (optional) are 1-3
+\`solution\` that its \`verify\` accepts; an easy level of a type with a
+\`direct\` hook never needs a guess; hints (optional) are 1-3
 {en, vi} of at most 200 characters each; against the base, no level is
 removed and a stamped level keeps its type, \`no\` and \`added\`.
 
@@ -129,6 +130,13 @@ function checkType(path: string, level: LevelFile, raw: unknown): void {
     return;
   }
   scanUnknown(path, raw, { ...level, data: data.data }, "$");
+  if (level.difficulty === "easy" && lt.direct?.(data.data) === false) {
+    fail(
+      path,
+      "too-hard",
+      "an easy level must be solvable step by step, without trying anything out",
+    );
+  }
   if (lt.unique !== undefined) {
     const result = lt.unique(data.data);
     if (result !== "unique") {
