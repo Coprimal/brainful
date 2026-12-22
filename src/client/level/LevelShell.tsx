@@ -515,30 +515,35 @@ export function LevelShell({
         </Button>
       )}
       <div class="shell__actions">
-        <Button
-          variant="secondary"
-          icon="undo"
-          disabled={frozen || !canUndo}
-          onClick={() => setUndoKey(undoKey + 1)}
-        >
-          {t("common.undo")}
-        </Button>
-        <Button
-          variant="secondary"
-          icon="reset"
-          disabled={frozen}
-          onClick={askReset}
-        >
-          {t("common.reset")}
-        </Button>
-        <Button
-          variant="secondary"
-          icon="bulb"
-          disabled={frozen || !boardHint}
-          onClick={askHint}
-        >
-          {t("common.hint")}
-        </Button>
+        {/* Nothing left to do on a solved board */}
+        {!done && (
+          <>
+            <Button
+              variant="secondary"
+              icon="undo"
+              disabled={frozen || !canUndo}
+              onClick={() => setUndoKey(undoKey + 1)}
+            >
+              {t("common.undo")}
+            </Button>
+            <Button
+              variant="secondary"
+              icon="reset"
+              disabled={frozen}
+              onClick={askReset}
+            >
+              {t("common.reset")}
+            </Button>
+            <Button
+              variant="secondary"
+              icon="bulb"
+              disabled={frozen || !boardHint}
+              onClick={askHint}
+            >
+              {t("common.hint")}
+            </Button>
+          </>
+        )}
         {/* The top bar's tools, shown here only in the phone toolbar */}
         <span class="shell__more">
           <Button
