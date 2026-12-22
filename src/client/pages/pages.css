@@ -794,12 +794,16 @@
 .banner__in {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-2);
   max-width: var(--content-max);
   margin: 0 auto;
   padding: var(--space-1) max(var(--space-4), env(safe-area-inset-right))
     var(--space-1) max(var(--space-4), env(safe-area-inset-left));
+}
+
+/* The words take the free room, so both buttons sit together at the end */
+.banner__in p {
+  flex: 1;
 }
 
 /* Styleguide */
