@@ -2,53 +2,12 @@ import type { Maze } from "../../../core/types/maze-sim.ts";
 import "./shapes.css";
 
 // The maze board's drawings, shared by the view and the guide, in cell
-// units (a cell spans 0..1): the walls as one shape, the start ring, the
+// units (a cell spans 0..1): the start ring, the
 // exit flag, the keys and their doors. Each key colour has its own shape
 // too (a: circle, b: square, c: triangle, d: diamond), drawn on the key's
 // bow and on its door, so a key and its door match without the colour.
 // A picked key fades out; an open door fades from a solid tile to a dashed
 // outline. Both stay mounted so the change is a transition.
-
-/** Corner rounding of the walls, where two open sides meet. */
-const WALL_R = 0.18;
-
-/**
- * The walls as one path (one shape, so adjacent blocks never show a seam):
- * a square per wall cell, its corner rounded only where both cells beside
- * that corner are open. Off the map counts as wall, so blocks meet the
- * board's border square.
- */
-export function wallPath(maze: Maze): string {
-  const { w, h, walls } = maze;
-  const wall = (x: number, y: number) =>
-    x < 0 || y < 0 || x >= w || y >= h || (walls[y * w + x] ?? false);
-  const r = (a: boolean, b: boolean) => (a || b ? 0 : WALL_R);
-  let d = "";
-  for (let y = 0; y < h; y++)
-    for (let x = 0; x < w; x++) {
-      if (!wall(x, y)) continue;
-      const up = wall(x, y - 1);
-      const down = wall(x, y + 1);
-      const left = wall(x - 1, y);
-      const right = wall(x + 1, y);
-      const tl = r(up, left);
-      const tr = r(up, right);
-      const br = r(down, right);
-      const bl = r(down, left);
-      const arc = (k: number, ex: number, ey: number) =>
-        k ? `A${k} ${k} 0 0 1 ${ex} ${ey}` : "";
-      d +=
-        `M${x + tl} ${y}H${x + 1 - tr}${arc(tr, x + 1, y + tr)}` +
-        `V${y + 1 - br}${arc(br, x + 1 - br, y + 1)}` +
-        `H${x + bl}${arc(bl, x, y + 1 - bl)}` +
-        `V${y + tl}${arc(tl, x + tl, y)}Z`;
-    }
-  return d;
-}
-
-export function Walls({ maze }: { maze: Maze }) {
-  return <path class="maze-walls" d={wallPath(maze)} />;
-}
 
 /** Key colour `k`'s shape, centred on (cx, cy), `r` from centre to tip. */
 export function KeyMark({

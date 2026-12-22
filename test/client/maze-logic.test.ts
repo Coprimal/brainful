@@ -5,12 +5,14 @@ import m01 from "../../levels/maze/m-m01.json";
 import {
   adjacentDir,
   dirOfKey,
-  displayPath,
   followDirs,
+  swipeDir,
+} from "../../src/client/board/steps.ts";
+import {
+  displayPath,
   nextStep,
   reviewMoves,
   stateOf,
-  swipeDir,
   walk,
 } from "../../src/client/types/maze/logic.ts";
 import {
@@ -167,10 +169,10 @@ describe("maze logic: input", () => {
   });
 
   it("steps onto a tapped neighbour only", () => {
-    expect(adjacentDir(KEYED, 0, 1)).toBe("R");
-    expect(adjacentDir(KEYED, 0, 4)).toBe("D");
-    expect(adjacentDir(KEYED, 0, 5)).toBeNull();
-    expect(adjacentDir(KEYED, 3, 4)).toBeNull();
+    expect(adjacentDir(KEYED.w, KEYED.h, 0, 1)).toBe("R");
+    expect(adjacentDir(KEYED.w, KEYED.h, 0, 4)).toBe("D");
+    expect(adjacentDir(KEYED.w, KEYED.h, 0, 5)).toBeNull();
+    expect(adjacentDir(KEYED.w, KEYED.h, 3, 4)).toBeNull();
   });
 });
 

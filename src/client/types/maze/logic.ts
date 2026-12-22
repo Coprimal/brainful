@@ -1,5 +1,4 @@
 import {
-  beside,
   check,
   DIRS,
   type Dir,
@@ -17,8 +16,8 @@ import {
 // replay (core `replay`, so the view and verify agree), undo pops it and the
 // submission is the string itself. The path on the board is the walk with
 // its loops erased, so a trip to fetch a key and back draws no doubled
-// line. Also the hint (one step of a shortest way to the exit) and how a key
-// press, a drag, a swipe or a tap becomes a step. No DOM, no i18n.
+// line. Also the hint (one step of a shortest way to the exit). How a key
+// press or a gesture becomes a step is in board/steps.ts. No DOM, no i18n.
 
 export type { Dir, Maze, State };
 
@@ -142,70 +141,3 @@ export function reviewMoves(maze: Maze, submission: unknown): string {
   if (typeof moves !== "string") return "";
   return check(maze, moves).ok ? moves : "";
 }
-
-/** The step a key press asks for: the arrows and W, A, S, D. */
-export function dirOfKey(key: string): Dir | null {
-  switch (key.length === 1 ? key.toLowerCase() : key) {
-    case "ArrowUp":
-    case "w":
-      return "U";
-    case "ArrowDown":
-    case "s":
-      return "D";
-    case "ArrowLeft":
-    case "a":
-      return "L";
-    case "ArrowRight":
-    case "d":
-      return "R";
-    default:
-      return null;
-  }
-}
-
-const toward = (d: number, neg: Dir, pos: Dir): Dir => (d < 0 ? neg : pos);
-
-/**
- * The steps a drag asks for, from the walker's cell toward the finger
- * (board units, cell (x, y) spans x..x+1): none while the finger is on the
- * walker's cell; else the axis with the larger reach first, then the other
- * one when the finger is past that cell's edge too (so a drag round a
- * corner still finds the open way). Always orthogonal.
- */
-export function followDirs(at: Cell, p: { x: number; y: number }): Dir[] {
-  const dx = p.x - (at[0] + 0.5);
-  const dy = p.y - (at[1] + 0.5);
-  const out: Dir[] = [];
-  // Strictly past the edge: a finger right on it stays put, never bouncing
-  // between the two cells it touches.
-  const x = Math.abs(dx) > 0.5 ? toward(dx, "L", "R") : null;
-  const y = Math.abs(dy) > 0.5 ? toward(dy, "U", "D") : null;
-  if (Math.abs(dx) >= Math.abs(dy)) {
-    if (x) out.push(x);
-    if (y) out.push(y);
-  } else {
-    if (y) out.push(y);
-    if (x) out.push(x);
-  }
-  return out;
-}
-
-/**
- * The one step of a swipe that moved (dx, dy) board units: along the axis
- * it moved more, once it moved at least `min`; else none.
- */
-export function swipeDir(dx: number, dy: number, min: number): Dir | null {
-  if (!(Math.max(Math.abs(dx), Math.abs(dy)) >= min)) return null;
-  return Math.abs(dx) >= Math.abs(dy)
-    ? toward(dx, "L", "R")
-    : toward(dy, "U", "D");
-}
-
-/** The step from cell `from` onto `to`, when they are side by side. */
-export function adjacentDir(maze: Maze, from: number, to: number): Dir | null {
-  return DIRS.find((d) => beside(maze.w, maze.h, from, d) === to) ?? null;
-}
-
-/** The cell one step `dir` from `at`, or -1 off the map. */
-export const target = (maze: Maze, at: number, dir: Dir): number =>
-  beside(maze.w, maze.h, at, dir);

@@ -2,10 +2,6 @@
    and the guide. Colors only from --board-* variables; units are cell
    units (1px is one cell inside the board's SVG). */
 
-.maze-walls {
-  fill: var(--board-wall);
-}
-
 /* One colour per key letter (a to d), with its shape for colour-blind
    players; a darker edge of the same colour keeps it readable on any cell */
 .maze-k0 {

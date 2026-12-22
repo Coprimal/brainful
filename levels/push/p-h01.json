@@ -1,0 +1,29 @@
+{
+  "id": "p-h01",
+  "type": "push",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Push every crate onto a marked spot.",
+    "vi": "Hãy đẩy mọi thùng vào ô đánh dấu."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "A crate in a corner never comes out. Before each push, check where the crate can go next.",
+      "vi": "Thùng đã vào góc thì không ra được nữa. Trước mỗi lần đẩy, hãy xem thùng còn đi tiếp được đâu."
+    }
+  ],
+  "data": {
+    "rows": [
+      "  .   ",
+      " B#B  ",
+      "#@ B. ",
+      " .# B ",
+      " #  .#"
+    ]
+  }
+}

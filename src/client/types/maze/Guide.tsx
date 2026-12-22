@@ -1,10 +1,11 @@
 import { useState } from "preact/hooks";
 import { Grid } from "../../board/Grid";
+import { WallBlocks } from "../../board/WallBlocks";
 import { prefersStill } from "../../help/script";
 import { TraceDemo } from "../../help/TraceDemo";
 import type { GuideProps } from "../registry";
 import { KEY_AT, MAZE, PATH, TEXT } from "./guide-data";
-import { Pieces, Walls } from "./Shapes.tsx";
+import { Pieces } from "./Shapes.tsx";
 import "./guide.css";
 
 export { KEYS as keys } from "./guide-data";
@@ -27,7 +28,7 @@ export default function MazeGuide({ locale }: GuideProps) {
       {(layer) => (
         <div class="mzg">
           <Grid w={MAZE.w} h={MAZE.h}>
-            <Walls maze={MAZE} />
+            <WallBlocks board={MAZE} />
             <Pieces maze={MAZE} held={held} />
             {layer}
           </Grid>

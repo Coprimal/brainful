@@ -1,0 +1,84 @@
+/* The crates board's spots, crates and player (Shapes.tsx), for the view and
+   the guide. Colors only from --board-* variables; units are cell units (1px
+   is one cell inside the board's SVG). */
+
+.push-at,
+.push-spot {
+  pointer-events: none;
+}
+
+/* The player and a pushed crate glide together; a held arrow retargets the
+   transition at once and never queues behind */
+.push-at {
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.push-spot__ring {
+  fill: color-mix(in oklab, var(--board-path-2) 14%, var(--board-cell));
+  stroke: var(--board-path-2);
+  stroke-width: 0.05;
+  stroke-dasharray: 0.12 0.08;
+}
+
+.push-spot__dot {
+  fill: var(--board-path-2);
+}
+
+.push-crate {
+  --push-crate: var(--board-sym-a);
+}
+
+.push-crate.is-on {
+  --push-crate: var(--board-path-2);
+}
+
+.push-crate__box {
+  fill: color-mix(in oklab, var(--push-crate) 62%, var(--board-cell));
+  stroke: color-mix(in oklab, var(--board-ink) 32%, var(--push-crate));
+  stroke-width: 0.05;
+  transition:
+    fill var(--dur-fast) ease,
+    stroke var(--dur-fast) ease;
+}
+
+.push-crate__planks,
+.push-crate__check {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 32%, var(--push-crate));
+  stroke-width: 0.045;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.push-crate__check {
+  stroke: color-mix(in oklab, var(--board-ink) 55%, var(--push-crate));
+  stroke-width: 0.1;
+  opacity: 0;
+}
+
+.push-crate.is-on .push-crate__planks {
+  opacity: 0;
+}
+
+.push-crate.is-on .push-crate__check {
+  opacity: 1;
+}
+
+.push-player__body {
+  fill: var(--board-path);
+  stroke: color-mix(in oklab, var(--board-ink) 32%, var(--board-path));
+  stroke-width: 0.04;
+}
+
+.push-player__eyes {
+  fill: var(--board-cell);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .push-at,
+  .push-player__eyes {
+    transition: none;
+  }
+}

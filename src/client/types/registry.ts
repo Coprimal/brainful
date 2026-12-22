@@ -11,6 +11,7 @@ import { gems } from "./gems/entry.ts";
 import { lights } from "./lights/entry.ts";
 import { maze } from "./maze/entry.ts";
 import { nonogram } from "./nonogram/entry.ts";
+import { push } from "./push/entry.ts";
 import { sudoku6 } from "./sudoku6/entry.ts";
 import { trail } from "./trail/entry.ts";
 
@@ -93,6 +94,7 @@ export const clientTypes = {
   lights,
   nonogram,
   maze,
+  push,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

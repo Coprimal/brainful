@@ -80,7 +80,10 @@ export function dataFiles(levels: readonly Level[]): Map<string, string> {
   const byType = new Map<string, LevelEntry[]>(TYPES.map((t) => [t, []]));
   levels.forEach((level, i) => {
     const { id, type, no, difficulty, added, timeLimit } = level;
-    byType.get(type)?.push({ id, type, no, difficulty, added, timeLimit });
+    // A dev server started before a type was added still lists its levels.
+    const entries = byType.get(type) ?? [];
+    entries.push({ id, type, no, difficulty, added, timeLimit });
+    byType.set(type, entries);
     const body: LevelBody = { level, next: levels[i + 1]?.id };
     out.set(`data/levels/${id}.json`, JSON.stringify(body));
   });

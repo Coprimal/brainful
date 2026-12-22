@@ -1,0 +1,62 @@
+/* The crates board. Inside the board's SVG, 1px is one cell. */
+
+.push {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* The focusable board (role application): the board's own width (set inline
+   from boardSize), never wider than the screen; the shared focus ring */
+.push__board {
+  width: var(--push-board-w);
+  max-width: 100%;
+  min-width: 0;
+  border-radius: var(--radius-md);
+  touch-action: none;
+}
+
+.push__board .bf-grid {
+  -webkit-touch-callout: none;
+}
+
+/* A push that a crate refused: the player leans on it and springs back, the
+   crate shakes softly */
+.push-nudge.is-on {
+  animation: push-nudge var(--dur-fast) var(--ease-out);
+}
+
+@keyframes push-nudge {
+  40% {
+    transform: translate(
+      calc(var(--nx, 0) * 0.12px),
+      calc(var(--ny, 0) * 0.12px)
+    );
+  }
+}
+
+.push-shake.is-on {
+  animation: push-crate-shake var(--dur-base) var(--ease-out);
+}
+
+@keyframes push-crate-shake {
+  25% {
+    transform: translateX(-0.05px);
+  }
+
+  50% {
+    transform: translateX(0.05px);
+  }
+
+  75% {
+    transform: translateX(-0.025px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .push-nudge.is-on,
+  .push-shake.is-on {
+    animation: none;
+  }
+}

@@ -4,26 +4,22 @@ import { type Maze, parseMaze } from "../../../core/types/maze-sim.ts";
 import { Grid } from "../../board/Grid";
 import { tick } from "../../board/haptic";
 import { PathLayer } from "../../board/PathLayer";
-import { type Point, useBoardPointer } from "../../board/pointer";
 import { boardSize } from "../../board/size";
+import { DELTA, type Dir, dirOfKey, target } from "../../board/steps";
+import { WallBlocks } from "../../board/WallBlocks";
+import { type StepResult, useWalk } from "../../board/walk";
 import { addMessages, useT } from "../../i18n";
 import type { ViewProps } from "../registry";
 import {
-  adjacentDir,
-  type Dir,
-  dirOfKey,
   displayPath,
-  followDirs,
   nextStep,
   reviewMoves,
   type State,
   stateOf,
-  swipeDir,
-  target,
   walk,
   walkPoints,
 } from "./logic.ts";
-import { KeyToken, keyClass, Pieces, Walls } from "./Shapes.tsx";
+import { KeyToken, keyClass, Pieces } from "./Shapes.tsx";
 import "./view.css";
 
 addMessages({
@@ -41,36 +37,6 @@ addMessages({
   },
 });
 
-/** A swipe that started off the walker: one step once it moved this far
- * (cells) while the finger is down, or the smaller FLICK_CELLS on release. */
-const SWIPE_CELLS = 0.6;
-const FLICK_CELLS = 0.25;
-/** A swipe still going after this long (ms) is a drag: one more step per
- * cell of travel. A quick swipe ends sooner, so it stays one step. */
-const DRAG_MS = 200;
-
-const DELTA: Record<Dir, [number, number]> = {
-  U: [0, -1],
-  D: [0, 1],
-  L: [-1, 0],
-  R: [1, 0],
-};
-
-/** One pointer gesture: `follow` began on the walker (it walks toward the
- * finger), `swipe` began anywhere else (one step, a step per cell of travel
- * once it lasts as a drag, or a tap on a neighbour). */
-type Gesture = {
-  mode: "follow" | "swipe";
-  kind: string;
-  down: number;
-  t0: number;
-  /** Where the swipe's travel counts from (moves on with each step). */
-  from: Point | null;
-  last: Point | null;
-  stepped: boolean;
-  /** The locked door this drag bumped already (bumped once per door). */
-  bumped: number;
-};
 // Keyed one-shot animations: the hint pulse, a bump into a locked door.
 type Shot = { i: number; n: number };
 type Bump = Shot & { dir: Dir };
@@ -97,7 +63,6 @@ function MazeBoard(props: ViewProps & { maze: Maze }) {
   const [bumped, setBumped] = useState<Bump | null>(null);
   const count = useRef(0);
   const rootRef = useRef<SVGSVGElement>(null) as RefObject<SVGSVGElement>;
-  const gesture = useRef<Gesture | null>(null);
 
   const show = (next: string, state?: State) => {
     movesRef.current = next;
@@ -110,10 +75,10 @@ function MazeBoard(props: ViewProps & { maze: Maze }) {
   };
 
   /** One step: walked, refused by a locked door, or refused (wall, edge). */
-  const apply = (dir: Dir): "moved" | "door" | "no" => {
+  const apply = (dir: Dir): StepResult => {
     if (review || solvedRef.current) return "no";
     const r = walk(maze, movesRef.current, stateRef.current, dir);
-    if (!("moves" in r)) return r.reason === "door-locked" ? "door" : "no";
+    if (!("moves" in r)) return r.reason === "door-locked" ? "bump" : "no";
     show(r.moves, r.state);
     setHinted(null);
     if (r.state.at === maze.exit) {
@@ -126,15 +91,9 @@ function MazeBoard(props: ViewProps & { maze: Maze }) {
 
   /** The walker leans toward a locked door and springs back; it shakes. */
   const bump = (dir: Dir, kind: string) => {
-    const i = target(maze, stateRef.current.at, dir);
+    const i = target(w, h, stateRef.current.at, dir);
     setBumped({ i, dir, n: ++count.current });
     tick(kind);
-  };
-
-  const move = (dir: Dir, kind = "") => {
-    const r = apply(dir);
-    if (r === "door") bump(dir, kind);
-    return r;
   };
 
   const undo = () => {
@@ -159,7 +118,7 @@ function MazeBoard(props: ViewProps & { maze: Maze }) {
     markSolved(false);
     setHinted(null);
     setBumped(null);
-    gesture.current = null;
+    dropGesture();
   }, [resetKey]); // eslint-disable-line
 
   const firstUndo = useRef(true);
@@ -186,109 +145,14 @@ function MazeBoard(props: ViewProps & { maze: Maze }) {
     onCanUndo(!review && moves.length > 0);
   }, [moves, review, onCanUndo]);
 
-  /** A drag from the walker: step toward the finger, one cell at a time,
-   * until it is under the finger or a wall stops it. */
-  const follow = (g: Gesture, p: Point) => {
-    for (let n = 0; n < w + h; n++) {
-      const at = stateRef.current.at;
-      const dirs = followDirs([at % w, Math.floor(at / w)], p);
-      if (dirs.length === 0) {
-        g.bumped = -1;
-        return;
-      }
-      let locked: Dir | null = null;
-      let moved = false;
-      for (const d of dirs) {
-        const r = apply(d);
-        if (r === "moved") {
-          moved = true;
-          break;
-        }
-        if (r === "door" && !locked) locked = d;
-      }
-      if (moved) continue;
-      if (locked) {
-        const door = target(maze, at, locked);
-        if (g.bumped !== door) bump(locked, g.kind);
-        g.bumped = door;
-      }
-      return;
-    }
-  };
-
-  /** One step `dir` of a drag; a locked door is bumped once per drag. */
-  const dragStep = (g: Gesture, dir: Dir) => {
-    const at = stateRef.current.at;
-    const r = apply(dir);
-    if (r !== "door") {
-      g.bumped = -1;
-      return;
-    }
-    const door = target(maze, at, dir);
-    if (g.bumped !== door) bump(dir, g.kind);
-    g.bumped = door;
-  };
-
-  /** A swipe from anywhere: one step past SWIPE_CELLS; held past DRAG_MS,
-   * one more per cell of travel (counted afresh after each step, the other
-   * axis's drift dropped, so a turn reads as a turn). */
-  const swipe = (g: Gesture, p: Point) => {
-    for (let n = 0; n < w + h; n++) {
-      const from = g.from ?? p;
-      if (g.stepped && performance.now() - g.t0 < DRAG_MS) return;
-      const min = g.stepped ? 1 : SWIPE_CELLS;
-      const d = swipeDir(p.x - from.x, p.y - from.y, min);
-      if (!d) return;
-      const [ux, uy] = DELTA[d];
-      g.from = ux
-        ? { x: from.x + ux * min, y: p.y }
-        : { x: p.x, y: from.y + uy * min };
-      g.stepped = true;
-      dragStep(g, d);
-      if (solvedRef.current) return;
-    }
-  };
-
-  useBoardPointer(rootRef, {
-    cols: w,
-    rows: h,
+  const dropGesture = useWalk(rootRef, {
+    w,
+    h,
     enabled: !review,
-    onDown: (c, kind) => {
-      gesture.current = null;
-      if (solvedRef.current) return;
-      const i = c.y * w + c.x;
-      gesture.current = {
-        mode: i === stateRef.current.at ? "follow" : "swipe",
-        kind,
-        down: i,
-        t0: performance.now(),
-        from: null,
-        last: null,
-        stepped: false,
-        bumped: -1,
-      };
-    },
-    onTrack: (p) => {
-      const g = gesture.current;
-      if (!g) return;
-      g.from ??= p;
-      g.last = p;
-      if (g.mode === "follow") follow(g, p);
-      else swipe(g, p);
-    },
-    onUp: (tap) => {
-      const g = gesture.current;
-      gesture.current = null;
-      if (!g || g.mode === "follow" || g.stepped) return;
-      if (tap) {
-        const d = adjacentDir(maze, stateRef.current.at, g.down);
-        if (d) move(d, g.kind);
-        return;
-      }
-      if (!g.from || !g.last) return;
-      const d = swipeDir(g.last.x - g.from.x, g.last.y - g.from.y, FLICK_CELLS);
-      if (d) move(d, g.kind);
-    },
+    at: () => stateRef.current.at,
+    done: () => solvedRef.current,
+    step: apply,
+    bump,
   });
 
   const onKeyDown = (e: KeyboardEvent) => {
@@ -302,7 +166,7 @@ function MazeBoard(props: ViewProps & { maze: Maze }) {
     if (!dir) return;
     e.preventDefault();
     // A held arrow into a locked door bumps once, not at every repeat.
-    if (apply(dir) === "door" && !e.repeat) bump(dir, "");
+    if (apply(dir) === "bump" && !e.repeat) bump(dir, "");
   };
 
   const state = useMemo(() => stateOf(maze, moves), [maze, moves]);
@@ -337,7 +201,7 @@ function MazeBoard(props: ViewProps & { maze: Maze }) {
         onKeyDown={onKeyDown}
       >
         <Grid w={w} h={h} rootRef={rootRef}>
-          <Walls maze={maze} />
+          <WallBlocks board={maze} />
           <Pieces
             maze={maze}
             held={props.revealed ? 0 : state.held}

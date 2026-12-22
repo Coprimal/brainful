@@ -1,0 +1,28 @@
+{
+  "id": "p-e01",
+  "type": "push",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Push every crate onto a marked spot.",
+    "vi": "Hãy đẩy mọi thùng vào ô đánh dấu."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "To push a crate left, stand on its right side.",
+      "vi": "Muốn đẩy thùng sang trái, hãy đứng ở bên phải thùng."
+    }
+  ],
+  "data": {
+    "rows": [
+      ".   ",
+      " B  ",
+      "  B.",
+      "@   "
+    ]
+  }
+}
