@@ -1,5 +1,6 @@
 import { type Cell, cellsOf } from "../../../core/types/patch-sim.ts";
 import { edgePath, sizeOf } from "./logic.ts";
+import "../../board/board.css";
 import "./shapes.css";
 
 // The shapes board's drawings, for the view and the guide, in cell units.

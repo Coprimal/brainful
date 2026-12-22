@@ -1,5 +1,6 @@
 import type { ComponentChildren } from "preact";
 import { BEAM_Y, HALF, SCALE_H, W } from "./logic.ts";
+import "../../board/board.css";
 import "./shapes.css";
 
 // The scales board's drawings, for the view and the guide, in board units.
