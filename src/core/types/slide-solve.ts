@@ -116,18 +116,21 @@ export function inStages(start: Board, w: number): number[] | null {
 export const solve = (board: Board, w: number): number[] | null =>
   nearest(board, w) ?? inStages(board, w);
 
+/** The most moves an easy level takes. */
+const EASY_MOVES = 5;
+
 /**
- * Whether the plainest play solves the level: slide in the tile that belongs
- * where the gap is, again and again. No tile ever has to step aside, so there
- * is nothing to think ahead. Every easy level is like this.
+ * Whether a few moves of the plainest play solve the level: slide in the tile
+ * that belongs where the gap is, again and again. No tile ever has to step
+ * aside, so there is nothing to think ahead. Every easy level is like this.
  */
 export function direct(data: unknown): boolean {
   if (levelProblem(data)) return false;
   const d = data as SlideData;
   const w = d.rows[0]?.length ?? 0;
   let board: Board | null = boardOf(d);
-  while (board && !isSolved(board)) {
+  for (let n = 0; board && n < EASY_MOVES && !isSolved(board); n++) {
     board = slide(board, w, board.indexOf(0) + 1);
   }
-  return board !== null;
+  return board !== null && isSolved(board);
 }

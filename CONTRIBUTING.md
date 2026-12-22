@@ -72,7 +72,7 @@ As a guide to sizes:
 | `maze` | a small map, no keys | one or two keys | a large map, three or four keys |
 | `fence` | 5×5, about two thirds of the numbers, some of them 0 | 7×7, about half | 8×8 and up, under half |
 | `stroke` | up to 8 lines, and any dot will do as a start | 8 to 10 lines, only two dots will do | 25 lines and more, only two dots will do |
-| `slide` | 3×3, up to 7 moves, and the tile that belongs in the gap is always beside it | 3×3, 8 to 10 moves | 4×4, well mixed |
+| `slide` | 3×3, up to 5 moves, and the tile that belongs in the gap is always beside it | 3×3, 6 to 8 moves, the same way | 4×4, well mixed |
 
 ### The puzzle data
 

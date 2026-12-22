@@ -83,10 +83,10 @@ describe("slide review", () => {
   it("shows only moves that put the tiles in order", () => {
     const moves = createHints(e01.data).next([]).flat();
     expect(reviewMoves(e01.data, { moves })).toEqual([]);
-    const all = [7, 4, 1, 2, 5, 6];
+    const all = [7, 4, 5, 6];
     expect(isSolved(boardAfter(boardOf(e01.data), 3, all))).toBe(true);
     expect(reviewMoves(e01.data, { moves: all })).toEqual(all);
-    for (const s of [null, "x", { moves: "741256" }])
+    for (const s of [null, "x", { moves: "7456" }])
       expect(reviewMoves(e01.data, s)).toEqual([]);
   });
 });

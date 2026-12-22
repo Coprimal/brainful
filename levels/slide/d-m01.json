@@ -13,30 +13,30 @@
   "added": "2026-12-22",
   "hints": [
     {
-      "en": "Get the top row right first: 1, 2, 3.",
-      "vi": "Hãy xếp đúng hàng trên cùng trước: 1, 2, 3."
+      "en": "Look at the gap. Which number belongs there?",
+      "vi": "Hãy nhìn vào ô trống. Số nào phải nằm ở đó?"
     },
     {
-      "en": "Before you slide a tile, check that it gets closer to its own place.",
-      "vi": "Trước khi trượt một ô, hãy xem nó có tới gần chỗ của nó hơn không."
+      "en": "That number is right beside the gap. Slide it in, then look at the new gap.",
+      "vi": "Số đó nằm ngay cạnh ô trống. Trượt nó vào, rồi nhìn tiếp ô trống mới."
     }
   ],
   "data": {
     "rows": [
       [
-        2,
         4,
-        0
-      ],
-      [
         1,
-        6,
         3
       ],
       [
         7,
-        5,
-        8
+        2,
+        5
+      ],
+      [
+        0,
+        8,
+        6
       ]
     ]
   }

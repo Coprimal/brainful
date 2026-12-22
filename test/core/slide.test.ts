@@ -162,25 +162,15 @@ describe("slide ways to the end", () => {
 });
 
 describe("slide direct", () => {
-  it("takes a board where each tile only ever slides home", () => {
-    expect(
-      direct({
-        rows: [
-          [4, 1, 3],
-          [7, 2, 5],
-          [0, 8, 6],
-        ],
-      }),
-    ).toBe(true);
+  it("takes a few moves that each slide a tile home", () => {
+    const rows = (s: string) => ({
+      rows: s.split("/").map((r) => [...r].map(Number)),
+    });
+    expect(direct(rows("123/745/086"))).toBe(true);
+    expect(direct(rows("413/025/786"))).toBe(true);
+    // The same way, but six moves
+    expect(direct(rows("413/725/086"))).toBe(false);
     // The gap comes to its corner while 1, 2 and 4 are still out of place
-    expect(
-      direct({
-        rows: [
-          [2, 4, 0],
-          [1, 6, 3],
-          [7, 5, 8],
-        ],
-      }),
-    ).toBe(false);
+    expect(direct(rows("240/163/758"))).toBe(false);
   });
 });
