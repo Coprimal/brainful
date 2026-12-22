@@ -60,6 +60,10 @@ export function createGame(guest: GameBackend, account: Account): GameBackend {
         ? again.on.solve(again.id, submission, ms)
         : result;
     },
+    async fail(playId, submission) {
+      const play = plays.get(playId);
+      await play?.on.fail(play.id, submission);
+    },
     async extendTime(playId) {
       const play = await playOf(playId);
       return play

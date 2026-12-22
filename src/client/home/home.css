@@ -64,7 +64,7 @@
   display: none;
 }
 
-/* More than one board: they stay in view together */
+/* More than one list: they stay in view together */
 .aside__stack {
   display: flex;
   flex-direction: column;

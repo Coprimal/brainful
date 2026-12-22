@@ -76,7 +76,7 @@ export function createAccount(deps: {
   /** The level, and the server's id of the play once it answered. */
   const plays = new Map<
     string,
-    { levelId: string; attempt: Promise<string> }
+    { levelId: string; attempt: Promise<string>; failed?: boolean }
   >();
   let session: Session | null = null;
   let state = NO_GAME;
@@ -244,6 +244,16 @@ export function createAccount(deps: {
         ok: true,
         earned: earnedOf(rows, solves[play.levelId]?.hinted ?? false),
       };
+    },
+
+    async fail(playId, submission) {
+      const play = plays.get(playId);
+      if (!play || play.failed) return;
+      play.failed = true; // the server counts a level once
+      try {
+        const id = await play.attempt;
+        await call("POST", `/api/attempts/${id}/submit`, { submission });
+      } catch {} // only a count
     },
 
     takeHint: (levelId, n) => spend("/api/hints", { levelId, n }),

@@ -156,31 +156,33 @@ export async function myRank({
 
 const MOST = 5;
 
+/** Who has played what: a solve removes its attempt, a replay adds one again. */
+const PLAYED = `SELECT player_id, level_id FROM solves
+  UNION SELECT player_id, level_id FROM attempts`;
+
 /**
- * `GET /api/most-played?type=` → `{ entries: { id, players }[] }`: the levels of
- * a type that the most accounts have started or solved, each account once.
+ * `GET /api/type-stats?type=` → `{ played, failed }`, each `{ id, players }[]`:
+ * the levels of a type that the most accounts have started or solved, and have
+ * lost. An account counts once per level.
  */
-export async function mostPlayed(
-  request: Request,
-  env: Env,
-): Promise<Response> {
+export async function typeStats(request: Request, env: Env): Promise<Response> {
   const type = typeOf(request);
   if (type === null || !levelType(type)) return notFound();
   const ids = allLevels.filter((l) => l.type === type).map((l) => l.id);
+  const most = (rows: string) =>
+    env.DB.prepare(
+      `SELECT level_id AS id, count(*) AS players FROM (${rows})
+       WHERE level_id IN (SELECT value FROM json_each(?))
+       GROUP BY level_id ORDER BY players DESC, level_id LIMIT ${MOST}`,
+    ).bind(JSON.stringify(ids));
   return shared(
     request,
     async () => {
-      // A solve removes its attempt, and a replay adds one again.
-      const { results } = await env.DB.prepare(
-        `SELECT level_id AS id, count(*) AS players FROM (
-           SELECT player_id, level_id FROM solves
-           UNION SELECT player_id, level_id FROM attempts
-         ) WHERE level_id IN (SELECT value FROM json_each(?))
-         GROUP BY level_id ORDER BY players DESC, level_id LIMIT ${MOST}`,
-      )
-        .bind(JSON.stringify(ids))
-        .all();
-      return { entries: results };
+      const [played, failed] = await env.DB.batch([
+        most(PLAYED),
+        most("SELECT player_id, level_id FROM fails"),
+      ]);
+      return { played: played?.results, failed: failed?.results };
     },
     { type },
   );

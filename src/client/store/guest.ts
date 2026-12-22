@@ -219,6 +219,8 @@ export function createGuest(deps: {
       return { ok: true, earned: earnedOf(rows, hinted) };
     },
 
+    async fail() {}, // only accounts are counted
+
     async takeHint(levelId, n) {
       return spend(hintSpend(levelId, n, now()));
     },

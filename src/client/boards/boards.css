@@ -22,7 +22,7 @@
   border-top: 1px solid var(--line);
 }
 
-/* A level as a row (level/MostPlayed.tsx) */
+/* A level as a row (level/TypeStats.tsx) */
 .board li + li > .played {
   border-top: 1px solid var(--line);
 }

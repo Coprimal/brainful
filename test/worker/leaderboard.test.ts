@@ -31,6 +31,7 @@ beforeEach(async () => {
       "ledger",
       "solves",
       "attempts",
+      "fails",
       "daily_times",
     ].map((table) => testEnv.DB.prepare(`DELETE FROM ${table}`)),
   );
@@ -224,7 +225,7 @@ it("gives 50 a page, and the last one for a page past it", async () => {
   }
 });
 
-it("counts the players of a type's levels, each once", async () => {
+it("counts who played and who lost a type's levels, each once", async () => {
   const [one, two] = others.filter((l) => l.type === a.type);
   const other = others.find((l) => l.type !== a.type);
   if (!one || !two || !other) throw new Error("no levels");
@@ -235,15 +236,30 @@ it("counts the players of a type's levels, each once", async () => {
   await play(ann, two);
   await startPlay(bob, two.id); // not solved
   await play(bob, other);
-  const res = await get(`/api/most-played?type=${a.type}`);
+  const lost = await startPlay(ann, one.id);
+  for (const bad of [null, "x"]) await submit(ann, lost, bad);
+  await play(ann, one); // it stays lost
+  await submit(bob, await startPlay(bob, other.id), null);
+  const res = await get(`/api/type-stats?type=${a.type}`);
   expect(await res.json()).toEqual({
-    entries: [
+    played: [
       { id: two.id, players: 2 },
       { id: one.id, players: 1 },
     ],
+    failed: [{ id: one.id, players: 1 }],
+  });
+  // Out of time is a fail too.
+  const timed = allLevels.find((l) => l.timeLimit);
+  if (!timed) throw new Error("no timed level");
+  const late = await startPlay(bob, timed.id);
+  vi.setSystemTime(NOW + (timed.timeLimit ?? 0) * 1000 + 10_000);
+  await submit(bob, late, solutionOf(timed));
+  const stats = await get(`/api/type-stats?type=${timed.type}`);
+  expect(await stats.json()).toMatchObject({
+    failed: expect.arrayContaining([{ id: timed.id, players: 1 }]),
   });
   for (const query of ["", "?type=nope", "?type=constructor"]) {
-    expect((await get(`/api/most-played${query}`)).status).toBe(404);
+    expect((await get(`/api/type-stats${query}`)).status).toBe(404);
   }
 });
 

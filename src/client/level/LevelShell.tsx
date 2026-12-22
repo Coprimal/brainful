@@ -277,6 +277,14 @@ export function LevelShell({
       setBoardDone(false);
     };
   }, [done]);
+  /** Not waited for: it is only counted. */
+  const fail = async (submission: unknown) => {
+    const id = await play.current;
+    if (id) await game.fail(id, submission);
+  };
+  useEffect(() => {
+    if (timeUp) void fail(null);
+  }, [timeUp]);
   const clock = useRef(0);
   clock.current = seconds;
 
@@ -329,7 +337,7 @@ export function LevelShell({
         setSolved(submission);
         setDone(true);
         save(submission);
-      }
+      } else void fail(submission);
       return result;
     },
     [verify, level.id],

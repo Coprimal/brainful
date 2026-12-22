@@ -61,7 +61,9 @@ const Submit = z.object({ submission: z.unknown() });
 
 /**
  * `POST /api/attempts/:id/submit` `{ submission }` →
- * `{ ok: true, earned, durationMs }` or `{ ok: false, reason }`.
+ * `{ ok: true, earned, durationMs }` or `{ ok: false, reason }`. The client also
+ * sends what it knows to be lost (a wrong board, or null once the time is up):
+ * a refusal is what counts as a fail.
  */
 export async function submitAttempt(call: Call) {
   const { request, env, player } = call;
@@ -71,12 +73,20 @@ export async function submitAttempt(call: Call) {
   const level = attempt && levels.get(attempt.level_id);
   if (!attempt || !level) return notFound();
   const at = Date.now();
+  const refuse = async (reason: "time-up" | "wrong") => {
+    await env.DB.prepare(
+      "INSERT OR IGNORE INTO fails (player_id, level_id, at) VALUES (?, ?, ?)",
+    )
+      .bind(player.id, level.id, at)
+      .run();
+    return json({ ok: false, reason });
+  };
   if (attempt.deadline !== null && at > attempt.deadline + GRACE_MS) {
-    return json({ ok: false, reason: "time-up" });
+    return refuse("time-up");
   }
   const { submission } = body;
   if (!levelType(level.type)?.verify(level, submission).ok) {
-    return json({ ok: false, reason: "wrong" });
+    return refuse("wrong");
   }
 
   const { live, ...game } = await readGame(env, player.id);

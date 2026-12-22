@@ -58,6 +58,8 @@ export interface GameBackend {
   start(level: LevelEntry, options?: { dailyDay?: string }): Promise<string>;
   /** A verified solve; `ms` is the player's clock (accounts use the server's). */
   solve(playId: string, submission: unknown, ms: number): Promise<SolveResult>;
+  /** A lost play, for the type's stats: a wrong solution, or null when out of time. */
+  fail(playId: string, submission: unknown): Promise<void>;
   /** The n-th hint (from 1) on a level; one already taken is free. */
   takeHint(levelId: string, n: number): Promise<SpendResult>;
   buy(item: ShopItem): Promise<SpendResult>;

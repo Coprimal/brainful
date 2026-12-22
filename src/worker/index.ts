@@ -8,7 +8,7 @@ import {
   wrongMethod,
 } from "./api.ts";
 import { callback, devLogin, providers, start } from "./auth.ts";
-import { board, mostPlayed, stats } from "./leaderboard.ts";
+import { board, stats, typeStats } from "./leaderboard.ts";
 import { playRoute } from "./play.ts";
 import { logout, renewalCookie } from "./session.ts";
 
@@ -31,8 +31,8 @@ const route = async (request: Request, env: Env): Promise<Response> => {
   if (pathname === "/api/stats") {
     return method === "GET" ? stats(request, env) : wrongMethod("GET");
   }
-  if (pathname === "/api/most-played") {
-    return method === "GET" ? mostPlayed(request, env) : wrongMethod("GET");
+  if (pathname === "/api/type-stats") {
+    return method === "GET" ? typeStats(request, env) : wrongMethod("GET");
   }
   const boardName = /^\/api\/boards\/([a-z-]+)$/.exec(pathname)?.[1];
   if (boardName) {
