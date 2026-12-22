@@ -1,0 +1,129 @@
+/* The floor, the robot and the program's tiles (Shapes.tsx), for the view and
+   the guide. Colors only from --board-* variables; units are cell units. */
+
+.robot-cell,
+.robot-code {
+  --hue: var(--board-cell);
+}
+
+.robot-cell.is-r,
+.robot-code.is-r {
+  --hue: var(--board-region-1);
+}
+
+.robot-cell.is-g,
+.robot-code.is-g {
+  --hue: var(--board-region-3);
+}
+
+.robot-cell.is-b,
+.robot-code.is-b {
+  --hue: var(--board-region-4);
+}
+
+.robot-cell rect {
+  fill: var(--hue);
+  stroke: color-mix(in oklab, var(--board-ink) 18%, var(--hue));
+  stroke-width: 0.03;
+}
+
+.robot-mark {
+  fill: color-mix(in oklab, var(--board-ink) 48%, var(--hue));
+}
+
+.robot-star {
+  fill: var(--board-lit);
+  stroke: color-mix(in oklab, var(--board-ink) 34%, var(--board-lit));
+  stroke-width: 0.035;
+  stroke-linejoin: round;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.robot-star.is-taken {
+  opacity: 0;
+  transform: scale(1.5);
+}
+
+/* One place to the next; the view sets how long a command takes */
+.robot-go {
+  transition: transform var(--robot-ms, var(--dur-press)) linear;
+}
+
+.robot-body__box {
+  fill: var(--board-path);
+  stroke: color-mix(in oklab, var(--board-ink) 40%, var(--board-path));
+  stroke-width: 0.035;
+}
+
+.robot-body__nose,
+.robot-body__wheel {
+  fill: color-mix(in oklab, var(--board-ink) 55%, var(--board-path));
+}
+
+.robot-body__nose {
+  stroke: color-mix(in oklab, var(--board-ink) 55%, var(--board-path));
+  stroke-width: 0.05;
+  stroke-linejoin: round;
+}
+
+.robot-body__eye {
+  fill: var(--board-cell);
+}
+
+/* Over the edge: it drops */
+.robot-fall {
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+
+.robot-fall.is-on {
+  opacity: 0.45;
+  transform: scale(0.62) rotate(24deg);
+  transition-delay: calc(var(--robot-ms, 0ms) * 0.7);
+}
+
+.robot-code__tile {
+  fill: var(--hue);
+  stroke: color-mix(in oklab, var(--board-ink) 24%, var(--hue));
+  stroke-width: 0.03;
+}
+
+.robot-code__sign {
+  fill: none;
+  stroke: var(--board-ink);
+  stroke-width: 0.085;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.robot-row-number circle {
+  fill: var(--board-clue-ink);
+}
+
+.robot-row-number text {
+  fill: var(--board-cell);
+  font-size: 0.36px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.robot-erase {
+  fill: none;
+  stroke: var(--board-ink);
+  stroke-width: 0.05;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot-go {
+    transition: none;
+  }
+}

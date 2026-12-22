@@ -1,0 +1,119 @@
+/* The robot board: the map, the rows of slots with the tools under them, and
+   the run buttons. The drawings' colors are in shapes.css. */
+
+.robot,
+.robot__board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* The focusable board (role application), as wide as what it holds */
+.robot__board {
+  width: auto;
+  max-width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.robot__map,
+.robot__panel {
+  max-width: 100%;
+  -webkit-touch-callout: none;
+}
+
+/* Only the program is played with: the page scrolls on the map */
+.robot__map {
+  touch-action: auto;
+}
+
+/* How a run ended. Its line is always there, so nothing moves; it leaves
+   room for a robot that fell off the last row */
+.robot__end {
+  min-height: calc(var(--text-sm) * 1.5);
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.robot__end span {
+  display: block;
+  animation: fade-up var(--dur-base) var(--ease-out);
+}
+
+.robot__strip {
+  fill: color-mix(in oklab, var(--board-line) 34%, var(--board-cell));
+}
+
+.robot__panel[data-state="play"] :is(.robot__slot, .robot__tool) {
+  cursor: pointer;
+}
+
+.robot__panel[data-state="drag"] {
+  cursor: grabbing;
+}
+
+.robot__ring {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 0.075;
+}
+
+.robot__slot.is-on .robot__ring,
+.robot__slot.is-hinted .robot__ring {
+  stroke: var(--board-accent);
+}
+
+.robot__slot.is-hinted .robot__ring {
+  stroke-dasharray: 0.16 0.09;
+}
+
+.robot__slot.is-now .robot__ring {
+  stroke: var(--board-ink);
+}
+
+.robot__slot.is-skipped .robot__ring {
+  stroke: var(--board-line-strong);
+}
+
+.robot__slot.is-bad .robot__ring {
+  stroke: var(--board-error);
+}
+
+.robot__slot.is-away .robot-code {
+  opacity: 0.3;
+}
+
+.robot__tool {
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.robot__tool:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .robot__tool:hover .robot-code:not(.is-r, .is-g, .is-b) .robot-code__tile {
+    fill: color-mix(in oklab, var(--board-ink) 6%, var(--board-cell));
+  }
+}
+
+.robot__held {
+  pointer-events: none;
+  filter: drop-shadow(
+    0 0.05px 0.08px color-mix(in oklab, var(--board-ink) 40%, transparent)
+  );
+}
+
+.robot__controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* The label changes with a run, the button does not move */
+.robot__controls .btn:first-child {
+  min-width: 6.5rem;
+}

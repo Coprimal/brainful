@@ -1,0 +1,139 @@
+/* The robot guide: the tabs; the demo's map, its rows with the tools, and Run;
+   then the rules (their list is .guide-rules in help.css). */
+
+.robotg-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background: var(--subtle);
+}
+
+.robotg-tabs button {
+  flex: 1;
+  min-width: 0;
+  height: var(--control-h-sm);
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: calc(var(--radius-md) - 3px);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.robotg-tabs button[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .robotg-tabs button:hover {
+    color: var(--ink);
+  }
+}
+
+.robotg-lesson {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* As high as the highest lesson (two rows), so a tab moves nothing */
+.robotg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 15.4rem;
+}
+
+.robotg-map,
+.robotg-panel {
+  display: block;
+  max-width: 100%;
+}
+
+.robotg-strip {
+  fill: color-mix(in oklab, var(--board-line) 34%, var(--board-cell));
+}
+
+.robotg-run {
+  cursor: default;
+}
+
+/* The robot and the stars are there before their tap, unlike what a tap puts
+   down (help.css); on Run, the keyframes of guide-data.ts move the robot. */
+.demo :is(.robotg-go, .robotg-star)[data-after] {
+  opacity: 1;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: none;
+}
+
+.demo .robotg-star[data-after] {
+  transform: none;
+}
+
+.demo .robotg-go[data-after].is-on {
+  animation: var(--run) var(--run-ms) linear forwards;
+}
+
+/* A star goes as the robot comes */
+.demo .robotg-star[data-after].is-on {
+  opacity: 0;
+  transform: scale(1.5);
+  transition:
+    opacity var(--dur-base) var(--ease-out) var(--at),
+    transform var(--dur-base) var(--ease-out) var(--at);
+}
+
+/* The command that runs; a row is lit while its number runs it */
+.robotg-now {
+  fill: none;
+  stroke: var(--board-ink);
+  stroke-width: 0.08;
+}
+
+.robotg-called {
+  fill: color-mix(in oklab, var(--board-accent) 22%, transparent);
+  stroke: var(--board-accent);
+  stroke-width: 0.08;
+}
+
+.demo .robotg-lit[data-after] {
+  transition: none;
+}
+
+.demo .robotg-lit[data-after].is-on {
+  opacity: 0;
+  animation: var(--run) var(--run-ms) step-end forwards;
+}
+
+.robotg-rule {
+  display: flex;
+  flex: none;
+  width: 68px;
+}
+
+.robotg-rule svg {
+  display: block;
+}
+
+/* Reduced motion: the end of the run at once */
+@media (prefers-reduced-motion: reduce) {
+  .demo :is(.robotg-go, .robotg-lit)[data-after].is-on {
+    animation-duration: 1ms;
+  }
+
+  .demo .robotg-star[data-after].is-on {
+    transition: none;
+  }
+}

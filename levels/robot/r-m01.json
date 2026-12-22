@@ -1,0 +1,50 @@
+{
+  "id": "r-m01",
+  "type": "robot",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Write a program that takes the robot to every star.",
+    "vi": "Hãy viết chương trình đưa robot đến mọi ngôi sao."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "The stairs are the same step three times. Write one step in row 2.",
+      "vi": "Cầu thang là một bậc lặp lại ba lần. Hãy viết một bậc vào hàng 2."
+    }
+  ],
+  "data": {
+    "rows": [
+      "...B",
+      "..Bb",
+      ".Bb.",
+      "bb.."
+    ],
+    "start": {
+      "x": 0,
+      "y": 3,
+      "dir": "e"
+    },
+    "slots": [
+      3,
+      4
+    ],
+    "solution": [
+      [
+        "2",
+        "2",
+        "2"
+      ],
+      [
+        "F",
+        "L",
+        "F",
+        "R"
+      ]
+    ]
+  }
+}

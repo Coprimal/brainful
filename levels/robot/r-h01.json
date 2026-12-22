@@ -1,0 +1,46 @@
+{
+  "id": "r-h01",
+  "type": "robot",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Write a program that takes the robot to every star.",
+    "vi": "Hãy viết chương trình đưa robot đến mọi ngôi sao."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Look at what the robot has to do on each color, then let row 1 repeat itself.",
+      "vi": "Xem robot phải làm gì ở mỗi màu, rồi cho hàng 1 tự lặp lại."
+    }
+  ],
+  "data": {
+    "rows": [
+      "..rbBbr",
+      "..b...b",
+      "Bbg...B",
+      "...gbbr",
+      "...b...",
+      "bbbr..."
+    ],
+    "start": {
+      "x": 0,
+      "y": 5,
+      "dir": "e"
+    },
+    "slots": [
+      4
+    ],
+    "solution": [
+      [
+        "F",
+        "rL",
+        "gR",
+        "1"
+      ]
+    ]
+  }
+}

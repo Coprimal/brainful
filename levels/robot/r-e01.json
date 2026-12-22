@@ -1,0 +1,44 @@
+{
+  "id": "r-e01",
+  "type": "robot",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Write a program that takes the robot to every star.",
+    "vi": "Hãy viết chương trình đưa robot đến mọi ngôi sao."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "A turn does not move the robot: it only looks another way.",
+      "vi": "Lệnh rẽ không làm robot đi: nó chỉ quay sang hướng khác."
+    }
+  ],
+  "data": {
+    "rows": [
+      "..B",
+      "..b",
+      "bbB"
+    ],
+    "start": {
+      "x": 0,
+      "y": 2,
+      "dir": "e"
+    },
+    "slots": [
+      5
+    ],
+    "solution": [
+      [
+        "F",
+        "F",
+        "L",
+        "F",
+        "F"
+      ]
+    ]
+  }
+}
