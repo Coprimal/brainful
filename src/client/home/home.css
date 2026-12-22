@@ -332,8 +332,13 @@
     font-size: var(--text-xs);
   }
 
+  /* One line: a block, as a flex box's own text gets no "..." */
   .home__aside .board__name {
+    display: block;
+    overflow: hidden;
     font-weight: var(--weight-regular);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 

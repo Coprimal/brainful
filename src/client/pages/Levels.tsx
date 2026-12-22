@@ -9,7 +9,7 @@ import { LevelCards, ListSkeleton, LoadFailed } from "../level/LevelList";
 import { useGame } from "../store/game.ts";
 import { type ClientType, clientType } from "../types/registry.ts";
 import { Button } from "../ui/Button";
-import { Icon } from "../ui/Icon";
+import { Pager, pageOf } from "../ui/Pager";
 
 addMessages({
   en: {
@@ -18,10 +18,6 @@ addMessages({
     "levels.all": "All",
     "levels.random": "Random unsolved",
     "levels.none": "No levels here yet.",
-    "levels.pages": "Pages",
-    "levels.page": "Page {n} of {total}",
-    "levels.prev": "Previous",
-    "levels.next": "Next",
   },
   vi: {
     "levels.count": "Đã giải {solved} trên {total} màn",
@@ -29,10 +25,6 @@ addMessages({
     "levels.all": "Tất cả",
     "levels.random": "Màn ngẫu nhiên chưa giải",
     "levels.none": "Chưa có màn nào.",
-    "levels.pages": "Trang",
-    "levels.page": "Trang {n} trên {total}",
-    "levels.prev": "Trước",
-    "levels.next": "Sau",
   },
 });
 
@@ -75,10 +67,7 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
     (l) => difficulty === undefined || l.difficulty === difficulty,
   );
   const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
-  const page = Math.min(
-    pages,
-    Math.max(1, Math.trunc(Number(query.page)) || 1),
-  );
+  const page = Math.min(pages, pageOf(query.page));
   useLayoutEffect(() => scrollTo(0, 0), [page]);
 
   const href = (to: { difficulty?: Difficulty; page?: number }) => {
@@ -150,25 +139,11 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
           levels={shown.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)}
         />
       )}
-      {pages > 1 && (
-        <nav class="pager" aria-label={t("levels.pages")}>
-          <PageLink
-            to={page > 1 ? href({ difficulty, page: page - 1 }) : undefined}
-          >
-            <Icon name="back" size={16} />
-            {t("levels.prev")}
-          </PageLink>
-          <span class="pager__at">
-            {t("levels.page", { n: String(page), total: String(pages) })}
-          </span>
-          <PageLink
-            to={page < pages ? href({ difficulty, page: page + 1 }) : undefined}
-          >
-            {t("levels.next")}
-            <Icon name="next" size={16} />
-          </PageLink>
-        </nav>
-      )}
+      <Pager
+        page={page}
+        pages={pages}
+        href={(n) => href({ difficulty, page: n })}
+      />
       {helpOpen && (
         <HelpDialog
           guide={client.guide}
@@ -177,25 +152,5 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
         />
       )}
     </section>
-  );
-}
-
-/** A link styled as a button; without `to` it is a disabled one. */
-function PageLink({
-  to,
-  children,
-}: {
-  to: string | undefined;
-  children: preact.ComponentChildren;
-}) {
-  const cls = "btn btn--secondary btn--sm";
-  return to ? (
-    <a class={cls} href={to}>
-      {children}
-    </a>
-  ) : (
-    <button type="button" class={cls} disabled>
-      {children}
-    </button>
   );
 }

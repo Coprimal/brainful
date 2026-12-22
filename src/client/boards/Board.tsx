@@ -1,10 +1,12 @@
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useState } from "preact/hooks";
 import { api } from "../api.ts";
 import { addMessages, useT } from "../i18n";
 import { Stars } from "../level/Hints";
 import { LoadFailed } from "../level/LevelList";
 import { formatClock } from "../level/Timer";
 import { isRecord } from "../store/guest.ts";
+import { Icon } from "../ui/Icon";
+import { Pager } from "../ui/Pager";
 import "./boards.css";
 
 addMessages({
@@ -32,34 +34,47 @@ function readRow(v: unknown): BoardRow[] {
     : [];
 }
 
-/** The last answers of this visit: shown at once, then brought up to date. */
-const seen = new Map<BoardName, BoardRow[]>();
+const PAGE_SIZE = 50; // the same in src/worker/leaderboard.ts
 
-/** A board's rows; undefined until they are here. */
-export function useBoard(name: BoardName) {
-  const [state, setState] = useState<{ name: BoardName; rows?: BoardRow[] }>({
-    name,
-  });
+/** `total`: the players on the whole board. */
+type Page = { rows: BoardRow[]; total: number };
+
+/** The last answers of this visit: shown at once, then brought up to date. */
+const seen = new Map<string, Page>();
+
+/** A page of a board; `rows` is undefined until they are here. */
+export function useBoard(name: BoardName, page = 1) {
+  const key = `${name}?page=${page}`;
+  const [state, setState] = useState<{ name: BoardName; key: string } & Page>();
   const [failed, setFailed] = useState(false);
   const [tries, setTries] = useState(0);
   useEffect(() => {
     let live = true;
     setFailed(false);
-    api("GET", `/api/boards/${name}`)
+    api("GET", `/api/boards/${key}`)
       .then((raw) => {
         const list = isRecord(raw) && Array.isArray(raw.entries);
         const rows = list ? (raw.entries as unknown[]).flatMap(readRow) : [];
-        seen.set(name, rows);
-        if (live) setState({ name, rows });
+        const total =
+          isRecord(raw) && typeof raw.total === "number" ? raw.total : 0;
+        seen.set(key, { rows, total });
+        if (live) setState({ name, key, rows, total });
       })
       .catch(() => live && setFailed(true));
     return () => {
       live = false;
     };
-  }, [name, tries]);
-  // Never another board's rows under this one's name.
-  const rows = (state.name === name && state.rows) || seen.get(name);
-  return { rows, failed, retry: () => setTries(tries + 1) };
+  }, [key, tries]);
+  // Never another page's rows under this one's number.
+  const now = state?.key === key ? state : seen.get(key);
+  // The pager stays while another page of the same board loads.
+  const total = now?.total ?? (state?.name === name ? state.total : undefined);
+  return {
+    rows: now?.rows,
+    total,
+    failed,
+    retry: () => setTries(tries + 1),
+  };
 }
 
 /** Stars, or a time on the daily board. */
@@ -78,9 +93,15 @@ export function BoardValue({
 }
 
 /**
- * Rank, nickname and value; `mine` is the player's own row. All of it has to
- * match: the board may be older, with somebody else at that rank.
+ * Whether `row` is the player's own, `mine`. All of it has to match: the board
+ * may be older, with somebody else at that rank.
  */
+const isMine = (row: BoardRow, mine: BoardRow | undefined) =>
+  row.rank === mine?.rank &&
+  row.nickname === mine.nickname &&
+  row.value === mine.value;
+
+/** Rank, nickname and value; `mine` is the player's own row. */
 export function BoardRows({
   name,
   rows,
@@ -91,10 +112,6 @@ export function BoardRows({
   mine?: BoardRow;
 }) {
   const t = useT();
-  const isMine = (row: BoardRow) =>
-    row.rank === mine?.rank &&
-    row.nickname === mine.nickname &&
-    row.value === mine.value;
   return (
     <ol class="board">
       {rows.map((row) => (
@@ -102,12 +119,12 @@ export function BoardRows({
           key={row.rank}
           class="board__row"
           data-top={row.rank <= 3 ? row.rank : undefined}
-          data-mine={isMine(row) || undefined}
+          data-mine={isMine(row, mine) || undefined}
         >
           <span class="board__rank">{row.rank}</span>
           <span class="board__name">
             {row.nickname}
-            {isMine(row) && <span class="chip">{t("boards.you")}</span>}
+            {isMine(row, mine) && <span class="chip">{t("boards.you")}</span>}
           </span>
           <BoardValue name={name} value={row.value} />
         </li>
@@ -116,20 +133,96 @@ export function BoardRows({
   );
 }
 
-/** The whole board, with its waiting, empty and failed looks. */
-export function Board({ name, mine }: { name: BoardName; mine?: BoardRow }) {
+/**
+ * How many stand on the podium, above the first page's rows: 3 on a small
+ * screen, 5 on a wide one. The two between are in both; boards.css shows them
+ * in one.
+ */
+const PODIUM = 3;
+const PODIUM_WIDE = 5;
+
+/** The podium: in order for screen readers, the first in the middle to see. */
+function Podium({
+  name,
+  rows,
+  mine,
+}: {
+  name: BoardName;
+  rows: readonly BoardRow[];
+  mine?: BoardRow;
+}) {
   const t = useT();
-  const { rows, failed, retry } = useBoard(name);
-  if (!rows && failed) return <LoadFailed onRetry={retry} />;
-  if (!rows) {
-    return (
-      <div class="board" aria-busy="true">
-        {Array.from({ length: 5 }, (_, i) => (
-          <div key={i} class="skel board__row board__row--wait" />
-        ))}
-      </div>
-    );
-  }
-  if (rows.length === 0) return <p class="note">{t("boards.empty")}</p>;
-  return <BoardRows name={name} rows={rows} mine={mine} />;
+  return (
+    <ol class="podium">
+      {rows.map((row) => (
+        <li key={row.rank} class="podium__place" data-top={row.rank}>
+          <span class="podium__icon">
+            <Icon
+              name={
+                row.rank === 1
+                  ? "trophy"
+                  : row.rank <= PODIUM
+                    ? "badge"
+                    : "star"
+              }
+              size={row.rank === 1 ? 28 : 22}
+            />
+          </span>
+          {isMine(row, mine) && <span class="chip">{t("boards.you")}</span>}
+          <span class="podium__name" title={row.nickname}>
+            {row.nickname}
+          </span>
+          <BoardValue name={name} value={row.value} />
+          <span class="podium__step">{row.rank}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** A page of the board, with its waiting, empty and failed looks. */
+export function Board({
+  name,
+  page: asked,
+  href,
+  mine,
+}: {
+  name: BoardName;
+  page: number;
+  href(page: number): string;
+  mine?: BoardRow;
+}) {
+  const t = useT();
+  const { rows, total, failed, retry } = useBoard(name, asked);
+  const pages = Math.max(1, Math.ceil((total ?? 0) / PAGE_SIZE));
+  const page = Math.min(pages, asked);
+  useLayoutEffect(() => scrollTo(0, 0), [asked]);
+  if (rows?.length === 0) return <p class="note">{t("boards.empty")}</p>;
+  const top = rows?.filter((row) => row.rank <= PODIUM_WIDE) ?? [];
+  const rest = rows?.filter((row) => row.rank > PODIUM) ?? [];
+  const waiting =
+    total === undefined
+      ? 5
+      : Math.min(PAGE_SIZE, total - (page - 1) * PAGE_SIZE) -
+        (page === 1 ? PODIUM : 0);
+  return (
+    <>
+      {top.length > 0 && <Podium name={name} rows={top} mine={mine} />}
+      {rows ? (
+        rest.length > 0 && <BoardRows name={name} rows={rest} mine={mine} />
+      ) : failed ? (
+        <LoadFailed onRetry={retry} />
+      ) : (
+        <>
+          {page === 1 && <div class="skel podium--wait" />}
+          <div class="board" aria-busy="true">
+            {Array.from({ length: Math.max(0, waiting) }, (_, i) => (
+              <div key={i} class="skel board__row board__row--wait" />
+            ))}
+          </div>
+        </>
+      )}
+      <Pager page={page} pages={pages} href={href} />
+    </>
+  );
 }

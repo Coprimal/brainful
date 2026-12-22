@@ -8,6 +8,7 @@ import type { Me } from "../store/account.ts";
 import { useMe } from "../store/game.ts";
 import { isRecord } from "../store/guest.ts";
 import { Button } from "../ui/Button";
+import { pageOf } from "../ui/Pager";
 
 addMessages({
   en: {
@@ -50,7 +51,14 @@ const TABS: Record<string, BoardName> = {
   daily: "daily",
 };
 
-/** /leaderboards: three boards, ?board= keeps the tab. */
+const hrefOf = (tab: string, page = 1) => {
+  const q = new URLSearchParams();
+  if (tab !== "week") q.set("board", tab);
+  if (page > 1) q.set("page", String(page));
+  return `/leaderboards${q.size > 0 ? `?${q}` : ""}`;
+};
+
+/** /leaderboards: three boards, 50 a page; the URL keeps the tab and the page. */
 export function Leaderboards() {
   const t = useT();
   const me = useMe();
@@ -89,7 +97,7 @@ export function Leaderboards() {
           <a
             key={key}
             class="segments__item"
-            href={`/leaderboards${key === "week" ? "" : `?board=${key}`}`}
+            href={hrefOf(key)}
             aria-current={key === tab ? "true" : undefined}
           >
             {t(`boards.${key}`)}
@@ -110,6 +118,8 @@ export function Leaderboards() {
       </Mine>
       <Board
         name={name}
+        page={pageOf(query.page)}
+        href={(page) => hrefOf(tab, page)}
         mine={
           me && mine && mine.rank !== null
             ? { rank: mine.rank, nickname: me.nickname, value: mine.value }

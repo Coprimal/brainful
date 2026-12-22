@@ -5,8 +5,10 @@ import type { Call } from "./play.ts";
 // Leaderboards: rank, nickname and value, never an id. Hidden players are on
 // none of them. Equal stars go to who got there first.
 
-const TOP = 100;
+const PAGE_SIZE = 50; // the same in src/client/boards/Board.tsx
 const CACHE_SECONDS = 30;
+
+type Row = { rank: number; nickname: string; value: number; total: number };
 
 /** Each board's `player_id, value, reached`; ?1 is its first day. */
 const BOARDS: Record<
@@ -39,22 +41,26 @@ function ranked(env: Env, name: string, where: string, value: string | number) {
   const board = Object.hasOwn(BOARDS, name) ? BOARDS[name] : undefined;
   if (!board) return null;
   return env.DB.prepare(
-    `SELECT rank, nickname, value FROM (
+    `SELECT rank, nickname, value, total FROM (
        SELECT b.player_id, p.nickname, b.value, row_number() OVER
-         (ORDER BY b.value ${board.order}, b.reached, b.player_id) AS rank
+         (ORDER BY b.value ${board.order}, b.reached, b.player_id) AS rank,
+         count(*) OVER () AS total
        FROM (${board.sql}) b JOIN players p ON p.id = b.player_id
        WHERE p.hidden = 0
      ) WHERE ${where} ORDER BY rank`,
   ).bind(board.from(utcDay(Date.now())), value);
 }
 
-/** The same answer for everyone, kept for 30 s: D1 is asked once per colo. */
+/** One answer per path and page for everyone, kept for 30 s in each colo. */
 async function shared(
   request: Request,
   compute: () => Promise<unknown>,
+  page = 1,
 ): Promise<Response> {
   const { origin, pathname } = new URL(request.url);
-  const key = new Request(`${origin}${pathname}`); // no query: it could bust it
+  // Never the query as it came: it could bust the cache.
+  const query = page > 1 ? `?page=${page}` : "";
+  const key = new Request(`${origin}${pathname}${query}`);
   const hit = await caches.default.match(key);
   if (hit) return new Response(hit.body, hit);
   const res = json(await compute(), 200, {
@@ -64,17 +70,35 @@ async function shared(
   return res;
 }
 
-/** `GET /api/boards/:board` → `{ entries }`, the top 100. */
+/**
+ * `GET /api/boards/:board?page=` → `{ entries, total }`, 50 a page. Past the
+ * last page it is the last one; not a page number, the first.
+ */
 export async function board(
   request: Request,
   env: Env,
   name: string,
 ): Promise<Response> {
-  const query = ranked(env, name, "rank <= ?2", TOP);
+  const asked = new URL(request.url).searchParams.get("page") ?? "";
+  const page = /^[1-9]\d{0,3}$/.test(asked) ? Number(asked) : 1;
+  const query = ranked(
+    env,
+    name,
+    `(rank - 1) / ${PAGE_SIZE} = min(?2, (total - 1) / ${PAGE_SIZE})`,
+    page - 1,
+  );
   if (!query) return notFound();
-  return shared(request, async () => ({
-    entries: (await query.all()).results,
-  }));
+  return shared(
+    request,
+    async () => {
+      const { results } = await query.all<Row>();
+      return {
+        entries: results.map(({ total: _, ...entry }) => entry),
+        total: results[0]?.total ?? 0,
+      };
+    },
+    page,
+  );
 }
 
 /** `GET /api/boards/:board/me` → `{ rank, value }`, null when not on it. */

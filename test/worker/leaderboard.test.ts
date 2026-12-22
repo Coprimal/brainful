@@ -149,6 +149,36 @@ it("shares one answer for 30 s, but never a player's own rank", async () => {
   expect(kept.size).toBe(1);
 });
 
+it("gives 50 a page, and the last one for a page past it", async () => {
+  await testEnv.DB.batch(
+    Array.from({ length: 101 }, (_, i) => [
+      testEnv.DB.prepare(
+        "INSERT INTO players (id, nickname, created_at) VALUES (?, ?, 0)",
+      ).bind(`p${i}`, `P${i + 1}`),
+      testEnv.DB.prepare(
+        "INSERT INTO daily_times (day, player_id, duration_ms) VALUES (?, ?, ?)",
+      ).bind(utcDay(NOW), `p${i}`, 1000 + i),
+    ]).flat(),
+  );
+  for (const [query, first, count] of [
+    ["", 1, 50],
+    ["?page=2", 51, 50],
+    ["?page=3", 101, 1],
+    ["?page=9999", 101, 1],
+    ["?page=0", 1, 50],
+    ["?page=x", 1, 50],
+  ] as const) {
+    const res = await get(`/api/boards/daily${query}`);
+    const { entries, total } = (await res.json()) as {
+      entries: Entry[];
+      total: number;
+    };
+    expect(total).toBe(101);
+    expect(entries).toHaveLength(count);
+    expect(entries[0]).toMatchObject({ rank: first, nickname: `P${first}` });
+  }
+});
+
 it("knows only its own boards", async () => {
   const ann = await player("Ann");
   for (const name of ["nope", "constructor"]) {
