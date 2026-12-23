@@ -234,6 +234,7 @@ function MadeLevel({
       level={level}
       run={run}
       typeName={client?.name}
+      art={client?.art}
       accent={client?.accent}
       boardHint={!!client?.boardHint}
       help={

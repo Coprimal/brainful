@@ -114,12 +114,9 @@
   font-size: var(--text-xs);
 }
 
-/* On a phone the title takes the room of the type's name: the board shows which
-   type it is, and the page's heading says it */
-@media (max-width: 480px) {
-  .shell__type:has(+ .shell__made) {
-    display: none;
-  }
+.shell__art {
+  flex: none;
+  margin-inline: var(--space-1);
 }
 
 .shell__spacer {

@@ -1,4 +1,4 @@
-import type { ComponentChildren } from "preact";
+import type { ComponentChildren, ComponentType } from "preact";
 import {
   useCallback,
   useEffect,
@@ -14,7 +14,7 @@ import { useBoardTheme } from "../admin.ts";
 import { setBoardDone } from "../badges/unlock.ts";
 import { HelpDialog } from "../help/HelpDialog";
 import { type Locale, useLocale, useT } from "../i18n";
-import type { ClientType, ViewProps } from "../types/registry";
+import type { ArtProps, ClientType, ViewProps } from "../types/registry";
 import { Button } from "../ui/Button";
 import { DifficultyChip, LevelNo } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
@@ -34,6 +34,8 @@ type TopBarProps = {
   typeName: string;
   /** The list of this type's levels. */
   typeHref?: string;
+  /** The type's logo, in place of its name. */
+  art?: ComponentType<ArtProps>;
   /** Null: no chip. */
   difficulty: LevelFile["difficulty"] | null;
   /** The level's number within its type, shown as "#n". */
@@ -70,6 +72,7 @@ function goBack(e: MouseEvent) {
 
 export function ShellTopBar(props: TopBarProps) {
   const t = useT();
+  const Art = props.art;
   return (
     <header class="shell__bar">
       <div class="shell__bar-row">
@@ -92,9 +95,20 @@ export function ShellTopBar(props: TopBarProps) {
             <Icon name="back" size={20} />
           </a>
         )}
-        <a class="shell__type" href={props.typeHref}>
-          {props.typeName}
-        </a>
+        {Art ? (
+          <a
+            class="shell__art"
+            href={props.typeHref}
+            aria-label={props.typeName}
+            data-tip={props.typeName}
+          >
+            <Art size={32} />
+          </a>
+        ) : (
+          <a class="shell__type" href={props.typeHref}>
+            {props.typeName}
+          </a>
+        )}
         {props.no !== undefined ? (
           <LevelNo no={props.no} />
         ) : props.by ? (
@@ -219,6 +233,8 @@ type ShellProps = {
   run: Run;
   /** The type's display name; the raw `type` shows when there is no entry. */
   typeName?: LocaleText;
+  /** The type's logo, for the top bar in place of its name. */
+  art?: ComponentType<ArtProps>;
   accent?: string;
   /** Hint draws on the board (bumps `hintKey`); else there are no hints. */
   boardHint?: boolean;
@@ -245,6 +261,7 @@ export function LevelShell({
   level,
   run,
   typeName,
+  art,
   accent,
   boardHint,
   help,
@@ -486,6 +503,7 @@ export function LevelShell({
       <ShellTopBar
         typeName={name}
         typeHref={`/type/${level.type}`}
+        art={art}
         no={level.no}
         label={run.label}
         by={run.by}
