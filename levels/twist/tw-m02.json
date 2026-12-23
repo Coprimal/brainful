@@ -13,18 +13,18 @@
   "added": "2026-12-23",
   "hints": [
     {
-      "en": "Start in the very middle of the board.",
-      "vi": "Bắt đầu ở chính giữa bàn."
+      "en": "Two turns are enough, and their order matters.",
+      "vi": "Chỉ cần hai lần xoay, và phải đúng thứ tự."
     },
     {
-      "en": "Then turn two blocks on the left side.",
-      "vi": "Sau đó xoay hai khối ở phía bên trái."
+      "en": "First turn the middle block at the left edge counterclockwise.",
+      "vi": "Trước hết, xoay khối ở giữa cạnh trái ngược chiều kim đồng hồ."
     }
   ],
   "data": {
     "rows": [
-      "abaa",
-      "aaba",
+      "aaaa",
+      "baba",
       "aabb",
       "bbbb"
     ],

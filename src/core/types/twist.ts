@@ -57,7 +57,6 @@ export function solution(data: unknown): TwistSubmission | null {
   return moves && { moves };
 }
 
-/** Easy: a turn or two away, and the turn that puts the most cells right is
- * always a good one. */
+/** Easy: one turn away, and only that turn puts the most cells right. */
 export const direct = (data: unknown): boolean =>
-  !levelProblem(data) && isEasy(boardOf(data as PictureData));
+  !levelProblem(data) && isEasy(boardOf(data as PictureData), 1);

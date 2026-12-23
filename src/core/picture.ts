@@ -14,8 +14,6 @@ export const MAX_SIDE = 4;
  * at (at most 1,680 on 3x3 and 12,870 on 4x4 this way). */
 const MAX_COLORS: Record<number, number> = { 3: 3, 4: 2 };
 export const MAX_MOVES = 300;
-/** Easy: at most this many moves. */
-const EASY_MOVES = 2;
 
 /** A level's `data` once it has passed its type's schema. */
 export type PictureData = { rows: string[]; goal: string[] };
@@ -74,11 +72,11 @@ export function check(b: Board, moves: readonly string[]): VerifyResult {
   return s === b.goal ? { ok: true } : { ok: false, reason: "not-the-goal" };
 }
 
-/** Easy: a move or two away, and the move that puts the most cells right is
+/** Easy: at most `moves` moves away, and the move that puts the most cells right is
  * always a good one. */
-export function isEasy(b: Board): boolean {
+export function isEasy(b: Board, moves: number): boolean {
   const far = shortest(b, b.start)?.length;
-  if (far === undefined || far > EASY_MOVES) return false;
+  if (far === undefined || far > moves) return false;
   const next = b.moves.map((m) => b.after(b.start, m));
   const fit = next.map((s) => [...s].filter((c, i) => c === b.goal[i]).length);
   const most = Math.max(...fit);

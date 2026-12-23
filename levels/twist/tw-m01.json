@@ -13,24 +13,24 @@
   "added": "2026-12-23",
   "hints": [
     {
-      "en": "The first turn need not put any cell right.",
-      "vi": "Lần xoay đầu tiên không nhất thiết làm ô nào đúng thêm."
+      "en": "Two turns are enough, each of another block.",
+      "vi": "Chỉ cần hai lần xoay, mỗi lần một khối khác nhau."
     },
     {
-      "en": "One block may turn twice in a row.",
-      "vi": "Một khối có thể xoay hai lần liên tiếp."
+      "en": "Start with the block at the lower left.",
+      "vi": "Bắt đầu với khối ở góc dưới bên trái."
     }
   ],
   "data": {
     "rows": [
-      "aba",
-      "aba",
-      "aab"
+      "aab",
+      "acb",
+      "bcc"
     ],
     "goal": [
       "aaa",
-      "aaa",
-      "bbb"
+      "bbb",
+      "ccc"
     ]
   }
 }

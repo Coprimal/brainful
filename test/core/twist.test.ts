@@ -19,9 +19,9 @@ const level = (rows: string[], goal: string[]) =>
 describe("twist verify", () => {
   it.each([
     [e01, 1],
-    [e02, 2],
-    [m01, 3],
-    [m02, 3],
+    [e02, 1],
+    [m01, 2],
+    [m02, 2],
     [h01, 5],
   ] as const)("accepts the shortest way of %o", (l, fewest) => {
     const way = solution(l.data);

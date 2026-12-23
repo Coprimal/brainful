@@ -59,4 +59,4 @@ export function solution(data: unknown): ShiftSubmission | null {
 /** Easy: a push or two away, and the push that puts the most cells right is
  * always a good one. */
 export const direct = (data: unknown): boolean =>
-  !levelProblem(data) && isEasy(boardOf(data as PictureData));
+  !levelProblem(data) && isEasy(boardOf(data as PictureData), 2);
