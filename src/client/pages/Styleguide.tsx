@@ -582,6 +582,7 @@ function ShellBarSection() {
     <Section title={t("styleguide.shellBar")}>
       <ShellTopBar
         typeName="Trail"
+        art={clientTypes.trail.art}
         no={2}
         difficulty="medium"
         timer={<Timer seconds={60} limit={180} />}

@@ -33,6 +33,8 @@ import "./strings";
 
 type TopBarProps = {
   typeName: string;
+  /** The type's art tile, its logo in the bar. */
+  art?: ClientType["art"];
   /** The list of this type's levels. */
   typeHref?: string;
   /** Null: no chip. */
@@ -68,6 +70,7 @@ function goBack(e: MouseEvent) {
 
 export function ShellTopBar(props: TopBarProps) {
   const t = useT();
+  const Art = props.art;
   return (
     <header class="shell__bar">
       <div class="shell__bar-row">
@@ -90,16 +93,25 @@ export function ShellTopBar(props: TopBarProps) {
             <Icon name="back" size={20} />
           </a>
         )}
-        <a class="shell__type" href={props.typeHref}>
-          {props.typeName}
-        </a>
-        {props.no !== undefined ? (
-          <LevelNo no={props.no} />
-        ) : (
-          props.label && <span class="level-no">{props.label}</span>
+        {Art && (
+          <span class="shell__art">
+            <Art size={36} />
+          </span>
         )}
-        {props.by && <span class="level-no">{props.by}</span>}
-        {props.difficulty && <DifficultyChip difficulty={props.difficulty} />}
+        <div class="shell__title">
+          <div class="shell__name">
+            <a class="shell__type" href={props.typeHref}>
+              {props.typeName}
+            </a>
+            {props.no !== undefined ? (
+              <LevelNo no={props.no} />
+            ) : (
+              props.label && <span class="level-no">{props.label}</span>
+            )}
+            {props.by && <span class="level-no">{props.by}</span>}
+          </div>
+          {props.difficulty && <DifficultyChip difficulty={props.difficulty} />}
+        </div>
         <span class="shell__spacer" />
         {props.timer}
         {/* On a phone these move to the bottom toolbar (.shell__more) */}
@@ -213,6 +225,7 @@ type ShellProps = {
   run: Run;
   /** The type's display name; the raw `type` shows when there is no entry. */
   typeName?: LocaleText;
+  art?: ClientType["art"];
   accent?: string;
   /** Hint draws on the board (bumps `hintKey`); else there are no hints. */
   boardHint?: boolean;
@@ -237,6 +250,7 @@ export function LevelShell({
   level,
   run,
   typeName,
+  art,
   accent,
   boardHint,
   help,
@@ -476,6 +490,7 @@ export function LevelShell({
     >
       <ShellTopBar
         typeName={name}
+        art={art}
         typeHref={`/type/${level.type}`}
         no={level.no}
         label={run.label}

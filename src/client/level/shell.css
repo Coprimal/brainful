@@ -71,16 +71,39 @@
   text-decoration: none;
 }
 
-.shell__type {
+.shell__art {
+  display: flex;
+  flex: none;
+}
+
+/* The name over the difficulty; both lines fit the row's 40px */
+.shell__title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
   margin-inline: var(--space-1);
+  line-height: var(--leading-tight);
+}
+
+.shell__title .chip {
+  padding-block: 0;
+}
+
+.shell__name {
+  display: flex;
+  gap: var(--space-1);
+  max-width: 100%;
+}
+
+.shell__type {
   color: inherit;
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
 }
 
-/* As far from the name as a space, with the chip a little further */
 .shell__bar .level-no {
-  margin-inline: calc(-1 * var(--space-1)) var(--space-1);
   font-weight: var(--weight-semibold);
 }
 
