@@ -113,6 +113,11 @@ html:has(.edit__top) {
   text-decoration: none;
 }
 
+.edit__help .icon {
+  width: 20px;
+  height: 20px;
+}
+
 .edit__type {
   font-weight: var(--weight-medium);
   white-space: nowrap;

@@ -364,6 +364,7 @@ function Editor({
         <Button
           variant="icon"
           icon="help"
+          class="edit__help"
           label={t("level.help")}
           data-tip={t("level.help")}
           onClick={() => setHelpOpen(true)}
