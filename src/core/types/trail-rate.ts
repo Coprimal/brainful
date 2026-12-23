@@ -8,13 +8,16 @@ import { DRAWN_BUDGET, solve } from "./trail-solve.ts";
 /** Points for each cell: more to cover. */
 const CELL_POINTS = 0.5;
 /** Points for each step from one number to the next, on average. */
-const GAP_POINTS = 1;
+const GAP_POINTS = 0.3;
 /** Points for each cell on the way with a real choice of the next step. */
 const CHOICE_POINTS = 2;
 /** Points for each wall: one more thing to look at. */
 const WALL_POINTS = 0.5;
-/** Where medium and hard begin: about 5x5 and 7x7 with usual numbers. */
-const CUTS = [22, 50] as const;
+/**
+ * Where medium and hard begin: about 5x5 and 7x7 with usual numbers. 4x4 is
+ * medium only when it has unusually many choices.
+ */
+const CUTS = [19, 48] as const;
 
 /**
  * An estimate of how hard the board is. "unrated" for invalid data and when

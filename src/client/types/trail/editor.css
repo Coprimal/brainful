@@ -1,0 +1,123 @@
+/* The trail editor: the view's board (view.css) in a square, the modes, a line
+   of text and the tools. --board-* for the board, the site's tokens for the
+   tools. */
+
+.trail-edit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.trail-edit__stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+/* Every edit shows at once: the last number moves with each step */
+.trail-edit .trail__clue.is-reached .trail__clue-body {
+  animation: none;
+}
+
+.trail-edit .bf-path-head--glide {
+  transition: none;
+}
+
+.trail-edit .trail__hint {
+  animation-duration: var(--dur-draw);
+}
+
+/* Between the cells, not on one: see .trail-edit__edge */
+.trail-edit[data-mode="walls"] .bf-grid,
+.trail-edit[data-disabled] .bf-grid {
+  --bf-hover: transparent;
+}
+
+/* Nothing to draw: a finger on the board scrolls the page */
+.trail-edit[data-disabled] .bf-grid {
+  touch-action: auto;
+}
+
+/* A cell the path has not reached */
+.trail-edit__left {
+  fill: var(--board-line-strong);
+  pointer-events: none;
+}
+
+.trail-edit__band,
+.trail-edit__second {
+  fill: none;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.trail-edit__band {
+  stroke: var(--board-cell);
+  stroke-width: 0.12;
+  stroke-linecap: round;
+}
+
+.trail-edit__second {
+  stroke: var(--board-ink);
+  stroke-width: 0.06;
+  stroke-dasharray: 0.15 0.1;
+}
+
+/* The wall a click would put up or take down: around one that is there */
+.trail-edit__edge {
+  display: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.2;
+  stroke-linecap: round;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Two lines high, whatever it says */
+.trail-edit__line {
+  display: grid;
+  place-items: center;
+  min-height: calc(2em * var(--leading-normal));
+  text-align: center;
+  text-wrap: balance;
+}
+
+.trail-edit__line svg {
+  display: inline;
+  margin-inline-end: var(--space-1);
+  vertical-align: middle;
+}
+
+.trail-edit__keys {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trail-edit__edge,
+  .trail-edit__keys {
+    display: inline;
+  }
+}
+
+/* Two rows on a phone, one where there is room */
+.trail-edit__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-5);
+}
+
+.trail-edit__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.trail-edit__row .btn--sm {
+  padding-inline: var(--space-2);
+}

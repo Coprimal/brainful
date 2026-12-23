@@ -10,5 +10,6 @@ export const trail: ClientType = {
   medal: trailMedal,
   view: () => import("./View.tsx"),
   guide: () => import("./Guide.tsx"),
+  editor: () => import("./Editor.tsx"),
   boardHint: true,
 };
