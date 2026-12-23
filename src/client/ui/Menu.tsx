@@ -16,6 +16,7 @@ export type MenuItem = {
 /** An icon button opening a small list (WAI-ARIA menu button pattern). */
 export function Menu({
   icon,
+  text,
   label,
   tip,
   disabled,
@@ -23,6 +24,8 @@ export function Menu({
   items,
 }: {
   icon: IconName;
+  /** Short text next to the icon. */
+  text?: string;
   label: string;
   tip?: string;
   disabled?: boolean;
@@ -107,8 +110,8 @@ export function Menu({
       <button
         ref={trigger}
         type="button"
-        class="btn btn--icon btn--sm btn--ghost"
-        aria-label={label}
+        class={`btn btn--sm btn--ghost ${text ? "menu__trigger" : "btn--icon"}`}
+        aria-label={text ? `${label}: ${text}` : label}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-busy={busy}
@@ -118,6 +121,7 @@ export function Menu({
         onKeyDown={onTriggerKey}
       >
         <Icon name={icon} size={16} />
+        {text}
       </button>
       {open && (
         <div

@@ -270,6 +270,12 @@
   display: inline-flex;
 }
 
+/* An icon with a short text: tighter than a text button */
+.menu__trigger {
+  gap: var(--space-1);
+  padding: 0 var(--space-2);
+}
+
 .menu__panel {
   position: absolute;
   top: calc(100% + var(--space-1));
