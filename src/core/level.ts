@@ -72,5 +72,5 @@ export type LevelEntry = Pick<
   "id" | "type" | "no" | "difficulty" | "added" | "timeLimit"
 >;
 
-/** What `/data/levels/<id>.json` holds; `next` follows it in play order. */
+/** What `/data/levels/<id>.json` holds; `next` is the type's next one, easy to hard. */
 export type LevelBody = { level: Level; next?: string };

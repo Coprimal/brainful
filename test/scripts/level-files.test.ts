@@ -42,13 +42,31 @@ describe("stamp", () => {
 });
 
 describe("dataFiles", () => {
-  it("gives each level its body and the next one, across types", () => {
+  it("gives each level its body and the next one of its type", () => {
     const out = dataFiles(stamp(files, "2026-12-21"));
     const next = (id: string) =>
       JSON.parse(out.get(`data/levels/${id}.json`) ?? "").next;
     expect(["t-1", "t-3", "m-1"].map(next)).toEqual([
       "t-new",
-      "m-1",
+      undefined,
+      undefined,
+    ]);
+  });
+
+  it("keeps types apart that the registry does not know yet", () => {
+    const fresh = [
+      file("a-1", "new-a", "easy", 1),
+      file("a-2", "new-a", "medium", 2),
+      file("b-1", "new-b", "easy", 1),
+      file("b-2", "new-b", "medium", 2),
+    ];
+    const out = dataFiles(stamp(fresh, "2026-12-21"));
+    const next = (id: string) =>
+      JSON.parse(out.get(`data/levels/${id}.json`) ?? "").next;
+    expect(["a-1", "a-2", "b-1", "b-2"].map(next)).toEqual([
+      "a-2",
+      undefined,
+      "b-2",
       undefined,
     ]);
   });
