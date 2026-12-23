@@ -67,6 +67,7 @@
   --aqua: #00f0e1;
   --bronze: #aa7832;
   --pine: #003c00;
+  --purple: #a000fa;
 
   /* Neutrals */
   --page: #ffffff;
@@ -124,6 +125,7 @@
   --accent-recall: var(--aqua);
   --accent-hanoi: var(--bronze);
   --accent-mines: var(--pine);
+  --accent-matrix: var(--purple);
 
   /* Spacing */
   --space-1: 4px;

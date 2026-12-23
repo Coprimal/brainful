@@ -16,6 +16,7 @@ import * as knight from "./types/knight.ts";
 import * as latin from "./types/latin.ts";
 import * as lights from "./types/lights.ts";
 import * as link from "./types/link.ts";
+import * as matrix from "./types/matrix.ts";
 import * as maze from "./types/maze.ts";
 import * as mines from "./types/mines.ts";
 import * as mirror from "./types/mirror.ts";
@@ -105,6 +106,7 @@ export const registry = {
   recall,
   hanoi,
   mines,
+  matrix,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

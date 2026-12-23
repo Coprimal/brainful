@@ -1,0 +1,306 @@
+{
+  "id": "mx-h01",
+  "type": "matrix",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Which picture belongs in the empty place?",
+    "vi": "Hình nào hợp với ô còn trống?"
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "With dots, lay the second picture of a row over the first in your mind: which dots stay in the third?",
+      "vi": "Với các chấm, hãy hình dung đặt ô thứ hai của hàng chồng lên ô thứ nhất: chấm nào còn lại ở ô thứ ba?"
+    },
+    {
+      "en": "Three things can change at once. Find the rule of each one by itself, and cross out what does not fit.",
+      "vi": "Có thể có ba điểm thay đổi cùng lúc. Hãy tìm quy luật của từng điểm một, rồi loại dần các hình không hợp."
+    }
+  ],
+  "data": {
+    "questions": [
+      {
+        "kind": "dots",
+        "cells": [
+          "**.*",
+          ".*.*",
+          "*...",
+          "***.",
+          ".*.*",
+          "*.*.",
+          ".***",
+          "..*."
+        ],
+        "options": [
+          "****",
+          "..*.",
+          ".*..",
+          "...*",
+          ".*.*",
+          "**.*"
+        ],
+        "answer": 4
+      },
+      {
+        "kind": "figure",
+        "cells": [
+          {
+            "shape": "triangle",
+            "fill": 1,
+            "size": 2
+          },
+          {
+            "shape": "star",
+            "fill": 2,
+            "size": 2
+          },
+          {
+            "shape": "circle",
+            "fill": 0,
+            "size": 2
+          },
+          {
+            "shape": "circle",
+            "fill": 2,
+            "size": 1
+          },
+          {
+            "shape": "triangle",
+            "fill": 0,
+            "size": 1
+          },
+          {
+            "shape": "star",
+            "fill": 1,
+            "size": 1
+          },
+          {
+            "shape": "star",
+            "fill": 0,
+            "size": 0
+          },
+          {
+            "shape": "circle",
+            "fill": 1,
+            "size": 0
+          }
+        ],
+        "options": [
+          {
+            "shape": "triangle",
+            "fill": 1,
+            "size": 0
+          },
+          {
+            "shape": "triangle",
+            "fill": 2,
+            "size": 0
+          },
+          {
+            "shape": "triangle",
+            "fill": 2,
+            "size": 1
+          },
+          {
+            "shape": "star",
+            "fill": 2,
+            "size": 0
+          },
+          {
+            "shape": "star",
+            "fill": 1,
+            "size": 0
+          },
+          {
+            "shape": "circle",
+            "fill": 2,
+            "size": 1
+          }
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "figure",
+        "cells": [
+          {
+            "shape": "square",
+            "count": 5,
+            "fill": 2
+          },
+          {
+            "shape": "diamond",
+            "count": 2,
+            "fill": 0
+          },
+          {
+            "shape": "star",
+            "count": 3,
+            "fill": 1
+          },
+          {
+            "shape": "star",
+            "count": 7,
+            "fill": 2
+          },
+          {
+            "shape": "square",
+            "count": 3,
+            "fill": 0
+          },
+          {
+            "shape": "diamond",
+            "count": 4,
+            "fill": 1
+          },
+          {
+            "shape": "diamond",
+            "count": 6,
+            "fill": 2
+          },
+          {
+            "shape": "star",
+            "count": 4,
+            "fill": 0
+          }
+        ],
+        "options": [
+          {
+            "shape": "square",
+            "count": 3,
+            "fill": 1
+          },
+          {
+            "shape": "diamond",
+            "count": 2,
+            "fill": 1
+          },
+          {
+            "shape": "square",
+            "count": 2,
+            "fill": 0
+          },
+          {
+            "shape": "star",
+            "count": 2,
+            "fill": 0
+          },
+          {
+            "shape": "square",
+            "count": 1,
+            "fill": 1
+          },
+          {
+            "shape": "square",
+            "count": 2,
+            "fill": 1
+          }
+        ],
+        "answer": 5
+      },
+      {
+        "kind": "figure",
+        "cells": [
+          {
+            "shape": "arrow",
+            "turn": 1,
+            "count": 3
+          },
+          {
+            "shape": "arrow",
+            "turn": 4,
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "turn": 7,
+            "count": 2
+          },
+          {
+            "shape": "arrow",
+            "turn": 4,
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "turn": 7,
+            "count": 2
+          },
+          {
+            "shape": "arrow",
+            "turn": 2,
+            "count": 3
+          },
+          {
+            "shape": "arrow",
+            "turn": 7,
+            "count": 2
+          },
+          {
+            "shape": "arrow",
+            "turn": 2,
+            "count": 3
+          }
+        ],
+        "options": [
+          {
+            "shape": "arrow",
+            "turn": 5,
+            "count": 2
+          },
+          {
+            "shape": "arrow",
+            "turn": 4,
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "turn": 1,
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "turn": 5,
+            "count": 1
+          },
+          {
+            "shape": "arrow",
+            "turn": 5,
+            "count": 3
+          },
+          {
+            "shape": "arrow",
+            "turn": 1,
+            "count": 3
+          }
+        ],
+        "answer": 3
+      },
+      {
+        "kind": "dots",
+        "cells": [
+          "**..*..*.",
+          ".*.**....",
+          "*..*...*.",
+          "*.*.*....",
+          "..*.*.*.*",
+          "*.....*.*",
+          ".*.*.*..*",
+          "*..*..*.*"
+        ],
+        "options": [
+          "**...**..",
+          "**..*....",
+          "**.*.**.*",
+          "*.....*..",
+          ".*...*...",
+          "**...*..*"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

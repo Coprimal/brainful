@@ -130,6 +130,7 @@ const ACCENT_HUES = [
   "aqua",
   "bronze",
   "pine",
+  "purple",
 ];
 const NEUTRALS = [
   "page",
