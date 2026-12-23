@@ -13,6 +13,9 @@ addMessages({
     "signIn.title": "Sign in",
     "signIn.text":
       "Your progress goes with you to every device, and your name onto the leaderboards. What you played as a guest comes along.",
+    "signIn.createTitle": "Sign in or sign up",
+    "signIn.createText":
+      "You need an account to create levels: your drafts are saved to it. No account yet? The first sign-in makes one.",
     "signIn.with": "Continue with {name}",
     "signIn.soon": "Coming soon",
     "signIn.dev": "Dev login (this computer only)",
@@ -24,6 +27,9 @@ addMessages({
     "signIn.title": "Đăng nhập",
     "signIn.text":
       "Tiến độ theo bạn trên mọi thiết bị, tên bạn có trên bảng xếp hạng. Những gì bạn đã chơi với tư cách khách cũng được chuyển sang.",
+    "signIn.createTitle": "Đăng nhập hoặc đăng ký",
+    "signIn.createText":
+      "Bạn cần có tài khoản để tạo màn: bản nháp được lưu vào đó. Chưa có tài khoản? Lần đăng nhập đầu tiên sẽ tạo luôn cho bạn.",
     "signIn.with": "Tiếp tục với {name}",
     "signIn.soon": "Sắp có",
     "signIn.dev": "Đăng nhập thử (chỉ trên máy này)",
@@ -32,15 +38,20 @@ addMessages({
   },
 });
 
-let open = false;
-const listeners = new Set<(open: boolean) => void>();
-function setOpen(next: boolean) {
+/** What the sheet is open for: anything, or to create a level. */
+type For = "any" | "create";
+let open: For | null = null;
+const listeners = new Set<(open: For | null) => void>();
+function setOpen(next: For | null) {
   open = next;
   for (const listener of listeners) listener(next);
 }
 
 /** Opens the sign-in sheet, from any page. */
-export const openSignIn = () => setOpen(true);
+export const openSignIn = () => setOpen("any");
+
+/** The same for a guest who wants to create a level. */
+export const openSignInToCreate = () => setOpen("create");
 
 /** Once in the app: the sheet, while it is open. */
 export function SignIn() {
@@ -52,12 +63,12 @@ export function SignIn() {
       listeners.delete(setShown);
     };
   }, []);
-  return shown ? <SignInDialog onClose={() => setOpen(false)} /> : null;
+  return shown && <SignInDialog why={shown} onClose={() => setOpen(null)} />;
 }
 
 const PROVIDERS = { google: "Google", github: "GitHub" } as const;
 
-function SignInDialog({ onClose }: { onClose(): void }) {
+function SignInDialog({ why, onClose }: { why: For; onClose(): void }) {
   const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   const close = useModal(ref, onClose);
@@ -104,7 +115,7 @@ function SignInDialog({ onClose }: { onClose(): void }) {
       >
         <div class="dialog__header">
           <h2 id="sign-in-title" class="dialog__title">
-            {t("signIn.title")}
+            {t(why === "create" ? "signIn.createTitle" : "signIn.title")}
           </h2>
           <button
             type="button"
@@ -116,7 +127,7 @@ function SignInDialog({ onClose }: { onClose(): void }) {
           </button>
         </div>
         <div class="dialog__body">
-          <p>{t("signIn.text")}</p>
+          <p>{t(why === "create" ? "signIn.createText" : "signIn.text")}</p>
           {Object.entries(PROVIDERS).map(([id, name]) =>
             on?.[id] ? (
               <a

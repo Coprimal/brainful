@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState } from "preact/hooks";
 import { useLocation } from "preact-iso";
 import { randomUnsolved } from "../../core/economy/daily.ts";
 import type { Difficulty, LevelEntry } from "../../core/level.ts";
+import { openSignInToCreate } from "../account/SignIn";
 import { useNewDraft } from "../create/actions.tsx";
 import { newLevel } from "../create/entries.ts";
 import { useOwner } from "../create/owner.ts";
@@ -186,7 +187,7 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
   );
 }
 
-/** Opens a new draft of this type; who cannot have one is told on /create. */
+/** Opens a new draft of this type; a guest is asked to sign in first. */
 function CreateButton({
   type,
   name,
@@ -209,13 +210,14 @@ function CreateButton({
       data-tip={t("levels.createTip", { type: name })}
       disabled={busy !== null}
       aria-busy={busy !== null}
-      onClick={() =>
-        owner
-          ? make(type, () =>
-              newLevel(owner.id, type, editor, t("create.untitled")),
-            )
-          : route("/create")
-      }
+      onClick={() => {
+        if (owner) {
+          make(type, () =>
+            newLevel(owner.id, type, editor, t("create.untitled")),
+          );
+        } else if (owner === null) openSignInToCreate();
+        else route("/create"); // it waits there for the answer
+      }}
     >
       {t("levels.create")}
     </Button>
