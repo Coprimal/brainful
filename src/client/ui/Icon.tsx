@@ -14,6 +14,7 @@ const PATHS = {
   share: "M12 15V4M8 7.5l4-4 4 4M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7",
   send: "M20.5 3.5L3.5 9.5l7 4 4 7zM10.5 13.5l10-10",
   back: "M15 5l-7 7 7 7",
+  "sign-out": "M13 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h7M10 12h11M17 8l4 4-4 4",
   next: "M9 5l7 7-7 7",
   minus: "M5 12h14",
   plus: "M12 5v14M5 12h14",

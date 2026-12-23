@@ -315,6 +315,7 @@
   background: transparent;
   font-size: var(--text-sm);
   text-align: start;
+  white-space: nowrap;
   cursor: pointer;
   touch-action: manipulation;
 }

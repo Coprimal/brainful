@@ -1,10 +1,13 @@
+import { useLocation } from "preact-iso";
 import { utcDay } from "../../core/day.ts";
 import { freezeDays, streakOf } from "../../core/economy/streak.ts";
-import { useAdmin } from "../admin.ts";
+import { adminLogout, isLocalAdmin, useAdmin } from "../admin.ts";
 import { addMessages, useT } from "../i18n";
 import { type GameState, useGame, useMe } from "../store/game.ts";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
+import { Menu } from "../ui/Menu";
+import { toast } from "../ui/Toast";
 import { openSignIn } from "./SignIn";
 
 addMessages({
@@ -12,11 +15,19 @@ addMessages({
     "player.profile": "Profile",
     "player.stars": "{n} stars",
     "player.streak": "{n}-day streak",
+    "player.adminPage": "Admin page",
+    "player.styleguide": "Styleguide",
+    "player.signIn": "Sign in as a player",
+    "player.adminOut": "Leave admin mode",
   },
   vi: {
     "player.profile": "Hồ sơ",
     "player.stars": "{n} sao",
     "player.streak": "Chuỗi {n} ngày",
+    "player.adminPage": "Trang admin",
+    "player.styleguide": "Styleguide",
+    "player.signIn": "Đăng nhập như người chơi",
+    "player.adminOut": "Thoát chế độ admin",
   },
 });
 
@@ -24,7 +35,7 @@ addMessages({
 export const streakNow = ({ daySolves, ledger }: GameState) =>
   streakOf(Object.keys(daySolves), freezeDays(ledger), utcDay(Date.now()));
 
-/** The top bar's stars, the streak once there is one, and who is playing: a guest in admin mode gets the way to /admin. */
+/** The top bar's stars, the streak once there is one, and who is playing: a guest in admin mode gets the admin's menu. */
 export function PlayerBar() {
   const t = useT();
   const me = useMe();
@@ -73,11 +84,7 @@ export function PlayerBar() {
           {t("player.profile")} {me?.nickname}
         </span>
       </a>
-      {!me && admin && (
-        <a class="btn btn--secondary btn--sm" href="/admin">
-          Admin
-        </a>
-      )}
+      {!me && admin && <AdminMenu />}
       {!me && !admin && (
         <Button
           variant="secondary"
@@ -90,5 +97,50 @@ export function PlayerBar() {
         </Button>
       )}
     </div>
+  );
+}
+
+function AdminMenu() {
+  const t = useT();
+  const { route } = useLocation();
+  const leave = async () => {
+    if (!(await adminLogout())) toast(t("common.failed"));
+  };
+  return (
+    <Menu
+      text="Admin"
+      label="Admin"
+      variant="secondary"
+      items={[
+        {
+          key: "page",
+          icon: "flag",
+          text: t("player.adminPage"),
+          onPick: () => route("/admin"),
+        },
+        {
+          key: "styleguide",
+          icon: "slide",
+          text: t("player.styleguide"),
+          onPick: () => route("/styleguide"),
+        },
+        {
+          key: "player",
+          icon: "user",
+          text: t("player.signIn"),
+          onPick: openSignIn,
+        },
+        ...(isLocalAdmin()
+          ? []
+          : [
+              {
+                key: "leave",
+                icon: "sign-out" as const,
+                text: t("player.adminOut"),
+                onPick: leave,
+              },
+            ]),
+      ]}
+    />
   );
 }
