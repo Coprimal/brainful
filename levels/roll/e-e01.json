@@ -1,0 +1,27 @@
+{
+  "id": "e-e01",
+  "type": "roll",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Roll onto each mark, its number on top.",
+    "vi": "Lăn vào ô đánh dấu, mặt trên đúng số đó."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "4 is on the left side now. Save the roll to the right for last.",
+      "vi": "Số 4 đang ở cạnh trái. Hãy để dành lần lăn sang phải đến cuối."
+    }
+  ],
+  "data": {
+    "rows": [
+      ".S.",
+      "..4",
+      "..."
+    ]
+  }
+}

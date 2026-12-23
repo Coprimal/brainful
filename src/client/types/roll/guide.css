@@ -1,0 +1,35 @@
+/* The die's guide: the demo board, then the rules with a tiny picture each. */
+
+.rollg {
+  width: min(100%, 13rem);
+}
+
+/* The hand leads the die here: the game draws no path */
+.rollg .demo-trace {
+  display: none;
+}
+
+/* Their list is .guide-rules (help.css) */
+.rollg-strip {
+  flex: none;
+  width: 104px;
+}
+
+/* Beside the number on top, not on it */
+.demo-stage:has(.rollg) .demo-glove {
+  translate: 0.85rem 0.6rem;
+}
+
+.rollg-arrow circle {
+  fill: var(--board-cell);
+  stroke: color-mix(in oklab, var(--board-ink) 32%, var(--board-path));
+  stroke-width: 0.02;
+}
+
+.rollg-arrow path {
+  fill: none;
+  stroke: var(--board-given);
+  stroke-width: 0.035;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

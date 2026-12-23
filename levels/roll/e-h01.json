@@ -1,0 +1,33 @@
+{
+  "id": "e-h01",
+  "type": "roll",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Roll onto each mark, its number on top.",
+    "vi": "Lăn vào ô đánh dấu, mặt trên đúng số đó."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Meet the 5 first, then go up to the 1.",
+      "vi": "Hãy vào ô số 5 trước, rồi mới lên ô số 1."
+    },
+    {
+      "en": "You enter the 5 from the cell above it.",
+      "vi": "Bạn sẽ lăn vào ô số 5 từ ô ngay phía trên nó."
+    }
+  ],
+  "data": {
+    "rows": [
+      ".#..1",
+      ".....",
+      "....#",
+      "S..##",
+      "#.5.."
+    ]
+  }
+}

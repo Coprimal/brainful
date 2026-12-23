@@ -28,6 +28,8 @@ type GridProps = {
   over?: ComponentChildren;
   /** Room around the grid in cell units; give useBoardPointer the same. */
   pad?: number;
+  /** The widest a cell gets, in px (default: boardSize's). */
+  cellMax?: number;
   class?: string;
 };
 
@@ -49,7 +51,7 @@ export function Grid(props: GridProps): JSX.Element {
     pad = PAD,
   } = props;
   const clip = useId();
-  const { cell } = boardSize(w, h, Number.POSITIVE_INFINITY);
+  const cell = props.cellMax ?? boardSize(w, h, Number.POSITIVE_INFINITY).cell;
   const xs = Array.from({ length: w }, (_, i) => i);
   const ys = Array.from({ length: h }, (_, i) => i);
   const rid = (x: number, y: number) => regions?.[y]?.[x];
