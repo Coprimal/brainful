@@ -116,6 +116,7 @@ const ACCENT_HUES = [
   "fuchsia",
   "leaf",
   "grape",
+  "olive",
 ];
 const NEUTRALS = [
   "page",

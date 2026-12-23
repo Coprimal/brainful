@@ -1,0 +1,38 @@
+{
+  "id": "tw-m02",
+  "type": "twist",
+  "difficulty": "medium",
+  "no": 4,
+  "prompt": {
+    "en": "Turn blocks of four until the board matches the goal.",
+    "vi": "Xoay các khối bốn ô cho giống hình đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Start in the very middle of the board.",
+      "vi": "Bắt đầu ở chính giữa bàn."
+    },
+    {
+      "en": "Then turn two blocks on the left side.",
+      "vi": "Sau đó xoay hai khối ở phía bên trái."
+    }
+  ],
+  "data": {
+    "rows": [
+      "abaa",
+      "aaba",
+      "aabb",
+      "bbbb"
+    ],
+    "goal": [
+      "aaaa",
+      "aaaa",
+      "bbbb",
+      "bbbb"
+    ]
+  }
+}

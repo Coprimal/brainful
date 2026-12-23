@@ -1,5 +1,7 @@
 import { useId } from "preact/hooks";
 import { Outline, PAD, viewOf } from "../../board/Outline";
+import { Picture, Tile, Tiles } from "../../board/tiles";
+import { cellsOf, stateAfter } from "../../board/turns.ts";
 import { DemoTarget, DragDemo } from "../../help/DragDemo";
 import type { GuideProps } from "../registry";
 import {
@@ -12,8 +14,8 @@ import {
   TEXT,
   WAY,
 } from "./guide-data";
-import { boardOf, cellsOf, isRow, type State, stateAfter } from "./logic.ts";
-import { Arrow, Line, Picture, Tile, Tiles } from "./Shapes.tsx";
+import { boardOf, isRow, lineOf, type State } from "./logic.ts";
+import { Arrow, Line } from "./Shapes.tsx";
 import "./guide.css";
 
 export { KEYS as keys } from "./guide-data";
@@ -32,14 +34,14 @@ function Layer({ k }: { k: number }) {
   return (
     <g class="shiftg-layer" data-after={k > 0 ? 2 * k - 1 : undefined}>
       <rect class="shiftg-ground" width={B.n} height={B.n} />
-      <Tiles n={B.n} s={s} but={turn?.line} />
+      <Tiles n={B.n} s={s} but={turn && lineOf(B.n, turn.on)} />
       {turn && (
         <g
           data-pull={2 * k}
-          data-dx={isRow(turn.line) ? turn.by : 0}
-          data-dy={isRow(turn.line) ? 0 : turn.by}
+          data-dx={isRow(turn.on) ? turn.by : 0}
+          data-dy={isRow(turn.on) ? 0 : turn.by}
         >
-          <Line n={B.n} s={s} line={turn.line} />
+          <Line n={B.n} s={s} line={turn.on} />
         </g>
       )}
     </g>
@@ -53,7 +55,7 @@ function Row({ s, arrows }: { s: State; arrows?: boolean }) {
   const px = arrows ? 19 : 15;
   return (
     <svg
-      class="shift-picture"
+      class="tile-picture"
       viewBox={`${-PAD - more} ${-PAD} ${w + 2 * (PAD + more)} ${1 + 2 * PAD}`}
       style={{ width: `${(w + 2 * (PAD + more)) * px}px` }}
       aria-hidden="true"
@@ -96,7 +98,7 @@ export default function ShiftGuide({ locale }: GuideProps) {
           </div>
           <div class="shiftg-board" data-check-at>
             <svg
-              class="shift-picture"
+              class="tile-picture"
               viewBox={viewOf(cellsOf(B.n))}
               aria-hidden="true"
             >

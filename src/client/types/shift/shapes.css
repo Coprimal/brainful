@@ -1,21 +1,4 @@
-/* The shift board's drawings (Shapes.tsx). Colors only from --board-*. */
-
-.shift-tile.is-a {
-  fill: var(--board-key-3);
-}
-
-.shift-tile.is-b {
-  fill: var(--board-key-2);
-}
-
-.shift-tile.is-c {
-  fill: var(--board-key-1);
-}
-
-.shift-tile__mark {
-  fill: var(--board-cell);
-  opacity: 0.92;
-}
+/* The shift board's arrows (Shapes.tsx). Colors only from --board-*. */
 
 .shift-arrow {
   fill: none;
@@ -23,10 +6,4 @@
   stroke-width: 0.05;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.shift-picture {
-  display: block;
-  width: 100%;
-  height: auto;
 }

@@ -1,0 +1,36 @@
+{
+  "id": "tw-m01",
+  "type": "twist",
+  "difficulty": "medium",
+  "no": 3,
+  "prompt": {
+    "en": "Turn blocks of four until the board matches the goal.",
+    "vi": "Xoay các khối bốn ô cho giống hình đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "The first turn need not put any cell right.",
+      "vi": "Lần xoay đầu tiên không nhất thiết làm ô nào đúng thêm."
+    },
+    {
+      "en": "One block may turn twice in a row.",
+      "vi": "Một khối có thể xoay hai lần liên tiếp."
+    }
+  ],
+  "data": {
+    "rows": [
+      "aba",
+      "aba",
+      "aab"
+    ],
+    "goal": [
+      "aaa",
+      "aaa",
+      "bbb"
+    ]
+  }
+}

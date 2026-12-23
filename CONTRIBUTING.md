@@ -56,7 +56,7 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap` and `shift` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift` and `twist` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
 As a guide to sizes:
 
@@ -90,6 +90,7 @@ As a guide to sizes:
 | `pegs` | 3 to 5 pegs; no jump can lose, whatever the player takes | 4 to 6 pegs; a wrong jump leaves no jump at all, or shows after one more at the latest | 8 pegs or more; a wrong jump shows only several jumps later |
 | `swap` | 3 to 5 cells, 3 to 6 moves; pieces that move at random get there too | 5 to 7 cells, 7 to 10 moves; two or three pieces can go at a time, and half of the moves lead away | 8 cells or more, 11 moves and up; almost nobody gets there by trying |
 | `shift` | 3×3, 1 or 2 pushes that do not get in each other's way; the push that puts the most cells right is always a good one | 3×3 or 4×4, 2 or 3 pushes; a row and a column cross, so their order matters | 3×3 with 3 colors, 4 pushes and more; a good push often puts no more cells right |
+| `twist` | 3×3, 1 or 2 turns, each of another block; the turn that puts the most cells right is always a good one | 3×3 or 4×4 with 2 colors, 3 turns; the first good one need not put any cell right | 3×3 with 3 colors, 4 turns and more; blocks have to be turned again after others |
 
 ### The puzzle data
 

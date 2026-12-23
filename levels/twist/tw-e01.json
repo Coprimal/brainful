@@ -1,0 +1,36 @@
+{
+  "id": "tw-e01",
+  "type": "twist",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Turn blocks of four until the board matches the goal.",
+    "vi": "Xoay các khối bốn ô cho giống hình đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Only the block at the lower left is not right yet.",
+      "vi": "Chỉ khối ở góc dưới bên trái là chưa đúng."
+    },
+    {
+      "en": "Tap the dot in its middle: it turns clockwise.",
+      "vi": "Chạm vào chấm ở giữa khối: khối xoay theo chiều kim đồng hồ."
+    }
+  ],
+  "data": {
+    "rows": [
+      "aaa",
+      "aba",
+      "abb"
+    ],
+    "goal": [
+      "aaa",
+      "aaa",
+      "bbb"
+    ]
+  }
+}

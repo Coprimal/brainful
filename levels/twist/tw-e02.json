@@ -1,0 +1,36 @@
+{
+  "id": "tw-e02",
+  "type": "twist",
+  "difficulty": "easy",
+  "no": 2,
+  "prompt": {
+    "en": "Turn blocks of four until the board matches the goal.",
+    "vi": "Xoay các khối bốn ô cho giống hình đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Two turns are enough, each of another block.",
+      "vi": "Chỉ cần hai lần xoay, mỗi lần một khối khác nhau."
+    },
+    {
+      "en": "Start with the block at the lower left.",
+      "vi": "Bắt đầu với khối ở góc dưới bên trái."
+    }
+  ],
+  "data": {
+    "rows": [
+      "aab",
+      "acb",
+      "bcc"
+    ],
+    "goal": [
+      "aaa",
+      "bbb",
+      "ccc"
+    ]
+  }
+}
