@@ -66,6 +66,7 @@
   --scarlet: #e01414;
   --aqua: #00f0e1;
   --bronze: #aa7832;
+  --pine: #003c00;
 
   /* Neutrals */
   --page: #ffffff;
@@ -122,6 +123,7 @@
   --accent-flags: var(--scarlet);
   --accent-recall: var(--aqua);
   --accent-hanoi: var(--bronze);
+  --accent-mines: var(--pine);
 
   /* Spacing */
   --space-1: 4px;

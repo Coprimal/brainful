@@ -1,0 +1,108 @@
+/* The mines board's drawings (Shapes.tsx). Colors only from --board-*. */
+
+/* See-through, so the cell's hover and focus show */
+.mines-lid {
+  fill: color-mix(in oklab, var(--board-accent) 26%, transparent);
+  pointer-events: none;
+}
+
+.mines-num {
+  fill: var(--board-ink);
+  font-family: var(--font-sans);
+  font-size: 0.56px;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.mines-num--1 {
+  fill: var(--board-user);
+}
+
+.mines-num--2 {
+  fill: color-mix(in oklab, var(--board-ok) 78%, var(--board-ink));
+}
+
+.mines-num--3 {
+  fill: var(--board-error);
+}
+
+.mines-num--4 {
+  fill: color-mix(in oklab, var(--board-key-3) 70%, var(--board-ink));
+}
+
+.mines-num--5 {
+  fill: color-mix(in oklab, var(--board-sym-a) 68%, var(--board-ink));
+}
+
+.mines-num--6 {
+  fill: color-mix(in oklab, var(--board-sym-b) 70%, var(--board-ink));
+}
+
+.mines-flag {
+  pointer-events: none;
+}
+
+.mines-flag__cloth {
+  fill: var(--board-mark-red);
+  stroke: var(--board-mark-red);
+  stroke-width: 0.05;
+  stroke-linejoin: round;
+}
+
+.mines-flag__pole {
+  fill: none;
+  stroke: var(--board-wall);
+  stroke-width: 0.06;
+  stroke-linecap: round;
+}
+
+.mines-mine {
+  pointer-events: none;
+}
+
+.mines-mine__body {
+  fill: var(--board-wall);
+}
+
+.mines-mine__fuse {
+  fill: none;
+  stroke: var(--board-wall);
+  stroke-width: 0.05;
+  stroke-linecap: round;
+}
+
+.mines-mine__spark {
+  fill: var(--board-mark-yellow);
+}
+
+.mines-mine__shine {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 0.045;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.mines-hit {
+  fill: color-mix(in oklab, var(--board-error) 26%, var(--board-cell));
+  pointer-events: none;
+}
+
+.mines-ground {
+  fill: var(--board-cell);
+}
+
+.mines-lines {
+  fill: none;
+  stroke: var(--board-line);
+  stroke-width: 0.03;
+}
+
+.mines-frame {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-line-strong) 70%, var(--board-cell));
+  stroke-width: 0.045;
+}

@@ -1,0 +1,72 @@
+/* The mines guide: the board as it plays, and the pictures of the rules. */
+
+.mng-board {
+  --c: 42px;
+
+  position: relative;
+  width: calc(var(--c) * 4.1);
+  margin: 0 auto;
+}
+
+.mng-board .mines-lid {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.mng-board .mines-lid.is-pressed {
+  transform: scale(0.84);
+}
+
+.mng-board .demo-check.is-on {
+  opacity: 1;
+}
+
+.mng-hand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.5rem;
+  height: 1.8rem;
+  margin: -0.1rem 0 0 -0.675rem; /* the fingertip sits on the point */
+  transition: transform 480ms var(--ease-in-out);
+}
+
+.mng-hand > span {
+  display: block;
+  transform-origin: 45% 5%;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.mng-hand > span.is-down {
+  transform: scale(0.88);
+}
+
+.mng-hand svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(var(--shadow-md));
+}
+
+.mng-strip {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 84px;
+}
+
+/* One size of cell in every strip */
+.mng-strip svg {
+  display: block;
+  width: auto;
+  height: calc(var(--rows, 1) * 27px);
+}
+
+.mng-tick {
+  fill: none;
+  stroke: var(--board-ok);
+  stroke-width: 0.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

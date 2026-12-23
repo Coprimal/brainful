@@ -17,6 +17,7 @@ import * as latin from "./types/latin.ts";
 import * as lights from "./types/lights.ts";
 import * as link from "./types/link.ts";
 import * as maze from "./types/maze.ts";
+import * as mines from "./types/mines.ts";
 import * as mirror from "./types/mirror.ts";
 import * as nonogram from "./types/nonogram.ts";
 import * as patch from "./types/patch.ts";
@@ -103,6 +104,7 @@ export const registry = {
   flags,
   recall,
   hanoi,
+  mines,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

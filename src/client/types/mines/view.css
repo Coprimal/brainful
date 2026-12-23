@@ -1,0 +1,184 @@
+/* The mines board, the line above it and the switch under it. The drawings
+   are in shapes.css. */
+
+.mines {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  outline: none;
+}
+
+.mines__board {
+  width: 100%;
+}
+
+.mines .bf-grid {
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+.mines[data-state="play"] .bf-cell {
+  cursor: pointer;
+}
+
+.mines__note {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.mines__note.is-hit {
+  color: var(--warning);
+  font-weight: var(--weight-medium);
+}
+
+/* A lid dips under the finger and goes when its cell opens, outward from the
+   tap (--d, set inline) */
+.mines .bf-grid .mines-lid {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.mines .bf-grid .mines-lid.is-pressed {
+  transform: scale(0.9);
+}
+
+.mines .bf-grid .mines-lid.is-open {
+  opacity: 0;
+  transform: scale(0.9);
+  transition-delay: var(--d);
+}
+
+.mines[data-state="play"] .mines__num {
+  animation: fade-in var(--dur-fast) var(--ease-out) var(--d) backwards;
+}
+
+.mines[data-state="play"] .mines__flag {
+  transform-box: fill-box;
+  transform-origin: 40% 100%;
+  animation: mines-plant var(--dur-fast) var(--ease-out);
+}
+
+@keyframes mines-plant {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+/* Tapped, but its cell stays shut */
+.mines[data-state="play"] .mines__flag.is-nudged {
+  animation: mines-nudge var(--dur-slow) var(--ease-in-out);
+}
+
+@keyframes mines-nudge {
+  25% {
+    transform: rotate(-9deg);
+  }
+
+  60% {
+    transform: rotate(7deg);
+  }
+}
+
+/* Hint: the numbers it follows from, until the next step */
+.mines__by {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.055;
+  pointer-events: none;
+}
+
+/* The cell it changed: one pulse. Ends invisible, so reduced motion (a still
+   last frame) shows none. */
+.mines__hint {
+  fill: var(--board-accent);
+  pointer-events: none;
+  opacity: 0;
+  animation: mines-hint calc(2 * var(--dur-slow)) var(--ease-out) both;
+}
+
+@keyframes mines-hint {
+  30% {
+    opacity: 0.35;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.mines__switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.mines__switch > fieldset {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--subtle);
+}
+
+.mines__switch button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 var(--space-3) 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mines__switch button[aria-pressed="true"] {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+}
+
+@media (pointer: coarse) {
+  .mines__switch button::after {
+    content: "";
+    position: absolute;
+    inset: -6px 0;
+  }
+}
+
+.mines__switch svg {
+  width: 20px;
+  height: 20px;
+}
+
+.mines-lid.is-half {
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mines .bf-grid .mines-lid.is-open,
+  .mines[data-state="play"] .mines__num {
+    transition-delay: 0ms;
+    animation: none;
+  }
+}

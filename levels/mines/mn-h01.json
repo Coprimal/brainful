@@ -1,0 +1,37 @@
+{
+  "id": "mn-h01",
+  "type": "mines",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Open every colored cell, except the mines.",
+    "vi": "Mở hết các ô có màu, trừ ô có mìn."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Compare the 1 in row 1, column 3 with the 1 below it: the closed cell that only the lower one has is safe.",
+      "vi": "So số 1 ở hàng 1, cột 3 với số 1 ngay dưới nó: ô đóng chỉ số dưới có là an toàn."
+    },
+    {
+      "en": "When no two numbers settle a cell, suppose a mine on it and follow the numbers beside it: if one cannot come out right, the cell is safe.",
+      "vi": "Khi không cặp số nào đủ để kết luận, hãy giả sử một ô có mìn rồi lần theo các số bên cạnh: nếu có số không thể đúng, ô đó an toàn."
+    }
+  ],
+  "data": {
+    "rows": [
+      ".*....*.",
+      ".......*",
+      "........",
+      ".*......",
+      "...*.*..",
+      "........",
+      "..*.**..",
+      "*..*...*"
+    ],
+    "start": 3
+  }
+}
