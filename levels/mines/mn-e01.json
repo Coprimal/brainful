@@ -1,0 +1,34 @@
+{
+  "id": "mn-e01",
+  "type": "mines",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Open every cell that has no mine.",
+    "vi": "Mở hết các ô không có mìn."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "The 1 in row 4, column 2 has only one closed cell around it, so that cell is a mine.",
+      "vi": "Số 1 ở hàng 4, cột 2 chỉ có một ô đóng quanh nó, nên ô đó có mìn."
+    },
+    {
+      "en": "Once all the mines around a number are known, the other closed cells around it are safe.",
+      "vi": "Khi đã biết đủ mìn quanh một số, các ô đóng còn lại quanh nó đều an toàn."
+    }
+  ],
+  "data": {
+    "rows": [
+      "..*.*",
+      ".....",
+      "..*..",
+      ".....",
+      "....*"
+    ],
+    "start": 15
+  }
+}
