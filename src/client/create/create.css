@@ -99,15 +99,15 @@ html:has(.edit__top) {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--subtle);
+  background: var(--bar);
   box-shadow:
-    0 0 0 100vmax var(--subtle),
+    0 0 0 100vmax var(--bar),
     0 1px 0 100vmax var(--line);
   clip-path: inset(0 -100vmax -1px);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  /* The default hover tint is the bar's own colour */
+  /* The default hover tint is too close to the bar's colour */
   .edit__top .btn--icon:hover:not(:disabled) {
     background: var(--line);
   }
