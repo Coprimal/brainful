@@ -68,7 +68,8 @@ level. The worker checks it against the `ADMIN_PASSWORD` secret: copy
 it empty to keep admin mode off.
 
 The local site (`pnpm dev`, on `http://localhost`) is always in admin mode, no
-password needed.
+password needed. `BRAINFUL_ADMIN=0 BRAINFUL_PORT=5174 pnpm dev` starts a second
+one, on that port, without it: to try the site as a player.
 
 The admin can make levels on `/create` without signing in. Those drafts belong
 to the admin; a signed-in player sees their own there.

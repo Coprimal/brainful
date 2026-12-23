@@ -44,6 +44,10 @@ export default defineConfig(({ command }) => ({
                         type: "text",
                         value: `http://localhost:${port}`,
                       },
+                      // `BRAINFUL_ADMIN=0`: that one opens as a player.
+                      ...(process.env.BRAINFUL_ADMIN === "0"
+                        ? { DEV_ADMIN: { type: "text", value: "0" } }
+                        : {}),
                     },
                   },
                 })
