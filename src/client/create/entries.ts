@@ -3,8 +3,8 @@ import type { Difficulty } from "../../core/level.ts";
 import { api } from "../api.ts";
 import { isRecord } from "../store/guest.ts";
 import type { ClientType } from "../types/registry.ts";
-import { creationsPath } from "./draft.ts";
-import { nextUntitled } from "./untitled.ts";
+import { creationsPath, draftsClosing } from "./draft.ts";
+import { nextUntitled, untitledNumber } from "./untitled.ts";
 
 // What the server has of a player's own levels (or the admin's).
 
@@ -75,4 +75,23 @@ export async function newLevel(
   const title = nextUntitled(titlesOf(all), word);
   const body = { type, title, doc: { level: blank() } };
   return api("POST", creationsPath(player), body);
+}
+
+/** Stores a copy as a new draft; the answer has its `id`. */
+export async function copyLevel(
+  player: string,
+  id: string,
+  /** As the page knows it: the server's may be newer. */
+  shown: string,
+  /** The player's word for a level without a title. */
+  word: string,
+): Promise<unknown> {
+  await draftsClosing(); // its last edit belongs in the copy
+  const all = await fetchEntries(player);
+  const title = all.find((e) => e.id === id)?.title ?? shown;
+  const body =
+    untitledNumber(title, word) === undefined
+      ? {}
+      : { title: nextUntitled(titlesOf(all), word) };
+  return api("POST", creationsPath(player, `/${id}/copy`), body);
 }

@@ -6,6 +6,7 @@ import { type Level as LevelData, LevelId } from "../../core/level.ts";
 import type { LevelType } from "../../core/registry.ts";
 import { useAdmin } from "../admin.ts";
 import type { CommunityLevel } from "../community/data.ts";
+import type { EditCopy } from "../community/EditCopy";
 import type { ReportDialog } from "../community/ReportDialog";
 import type { communityRun } from "../community/run-community.ts";
 import { shouldAutoOpen } from "../help/seen";
@@ -37,6 +38,8 @@ type Community = Parts &
   CommunityLevel & {
     createRun: typeof communityRun;
     Report: typeof ReportDialog;
+    /** Only on the player's own level. */
+    Edit?: typeof EditCopy;
   };
 
 type Loaded = Official | Community | "missing" | "gone";
@@ -81,7 +84,10 @@ async function loadCommunity(id: string): Promise<Loaded> {
   const core = levelType(found.level.type);
   if (!core) return "missing";
   const client = clientType(found.level.type);
-  const view = await client?.view();
+  const [view, edit] = await Promise.all([
+    client?.view(),
+    found.mine ? import("../community/EditCopy") : undefined,
+  ]);
   return {
     ...found,
     core,
@@ -89,6 +95,7 @@ async function loadCommunity(id: string): Promise<Loaded> {
     View: view?.default,
     createRun: communityRun,
     Report: ReportDialog,
+    Edit: edit?.EditCopy,
   };
 }
 
@@ -207,6 +214,7 @@ function MadeLevel({
   past,
   createRun,
   Report,
+  Edit,
   core,
   client,
   View,
@@ -246,6 +254,7 @@ function MadeLevel({
       }
       verify={(submission) => core.verify(level, submission)}
       replay={replay}
+      tool={Edit && <Edit id={level.id} title={title} />}
       feedbackLabel="report.button"
       solution={admin ? () => core.solution(level.data) : undefined}
     >

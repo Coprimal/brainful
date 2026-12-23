@@ -55,6 +55,8 @@ type TopBarProps = {
   onHeart?(): void;
   onHelp(): void;
   onShare?(): void;
+  /** One more button, beside the guide's; on a phone it stays in the bar. */
+  tool?: ComponentChildren;
   onFeedback?(): void;
   /** What that button says, a message; else "Feedback". */
   feedbackLabel?: string;
@@ -158,6 +160,7 @@ export function ShellTopBar(props: TopBarProps) {
             onClick={props.onHelp}
           />
         </span>
+        {props.tool}
         {/* Stays here on a phone too: the bottom toolbar is full */}
         {props.onFeedback && (
           <Button
@@ -255,6 +258,8 @@ type ShellProps = {
   next?: string;
   /** Straight to play, even when it was solved before. */
   replay?: boolean;
+  /** One more button for the top bar. */
+  tool?: ComponentChildren;
   /** What the feedback button says, a message; else "Feedback". */
   feedbackLabel?: string;
   /** Admin mode only: a submission that solves the level, or null. */
@@ -274,6 +279,7 @@ export function LevelShell({
   verify,
   next,
   replay,
+  tool,
   feedbackLabel,
   solution,
   children,
@@ -527,6 +533,7 @@ export function LevelShell({
         onHeart={heart}
         onHelp={openHelp}
         onShare={share}
+        tool={tool}
         onFeedback={Feedback && (() => setFeedbackOpen(true))}
         feedbackLabel={feedbackLabel}
       />

@@ -2,25 +2,23 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { useLocation } from "preact-iso";
 import { openSignIn } from "../account/SignIn";
 import { useAdmin } from "../admin.ts";
-import { api } from "../api.ts";
 import {
   challengeOf,
   DeleteDialog,
   TakeDownDialog,
   useNewDraft,
 } from "../create/actions.tsx";
-import { creationsPath, draftsClosing } from "../create/draft.ts";
+import { draftsClosing } from "../create/draft.ts";
 import {
+  copyLevel,
   type Entry,
   fetchEntries,
   newLevel,
-  titlesOf,
 } from "../create/entries.ts";
 import { useOwner } from "../create/owner.ts";
 import { readAdded } from "../create/publish.ts";
 import "../create/create.css";
 import "../create/strings.ts";
-import { nextUntitled, untitledNumber } from "../create/untitled.ts";
 import { HelpDialog } from "../help/HelpDialog";
 import "../home/home.css";
 import { useLocale, useT } from "../i18n";
@@ -145,17 +143,9 @@ function MyLevels({ player }: { player: string }) {
             entry={entry}
             busy={busy}
             onCopy={() =>
-              make(entry.id, async () => {
-                await draftsClosing(); // its last edit belongs in the copy
-                const all = await fetchEntries(player);
-                const { title } = all.find((e) => e.id === entry.id) ?? entry;
-                const body =
-                  untitledNumber(title, word) === undefined
-                    ? {}
-                    : { title: nextUntitled(titlesOf(all), word) };
-                const path = creationsPath(player, `/${entry.id}/copy`);
-                return api("POST", path, body);
-              })
+              make(entry.id, () =>
+                copyLevel(player, entry.id, entry.title, word),
+              )
             }
             onDelete={() => setDeleting(entry)}
             onShare={() => share(entry)}
