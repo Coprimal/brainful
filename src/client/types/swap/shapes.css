@@ -24,13 +24,17 @@
 
 /* This place is as in the goal */
 .swap-tick {
+  fill: var(--board-ok);
+  /* Once the piece has landed */
+  animation: fade-in var(--dur-fast) var(--ease-out) var(--dur-base) backwards;
+}
+
+.swap-tick path {
   fill: none;
-  stroke: var(--board-accent);
+  stroke: var(--board-cell);
   stroke-width: 0.05;
   stroke-linecap: round;
   stroke-linejoin: round;
-  /* Once the piece has landed */
-  animation: fade-in var(--dur-fast) var(--ease-out) var(--dur-base) backwards;
 }
 
 .swap-picture {

@@ -8,6 +8,7 @@ import {
   KEYS,
   RULES,
   TEXT,
+  TICKS,
   WAY,
 } from "../../src/client/types/swap/guide-data.ts";
 import {
@@ -90,6 +91,18 @@ describe("swap guide", () => {
     WAY.forEach((m, k) => {
       const ways = waysOn(b, stateAfter(b, WAY.slice(0, k)));
       expect(ways.filter((q) => q.from === m.from)).toHaveLength(1);
+    });
+  });
+
+  it("ticks what stands as in the goal, after each tap", () => {
+    const b = boardOf(DEMO);
+    WAY.forEach((_, k) => {
+      const s = stateAfter(b, WAY.slice(0, k + 1));
+      const right = [...s].flatMap((c, i) =>
+        c !== "." && c === b.goal[i] ? i : [],
+      );
+      const ticks = TICKS.filter((q) => q.k <= k).map((q) => q.at);
+      expect(ticks.sort()).toEqual(right);
     });
   });
 

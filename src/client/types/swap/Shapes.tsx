@@ -6,6 +6,14 @@ import "./shapes.css";
 // The swap board's drawings, in their cell (0..1), shared by the view and the
 // guide: a cell with its tick, the two kinds of pieces, and a small picture.
 
+/** In a cell's corner, clear of the piece: it stands as in the goal. */
+export const Tick = () => (
+  <g class="swap-tick">
+    <circle cx={0.84} cy={0.16} r={0.14} />
+    <path d="M0.78 0.165L0.825 0.21L0.905 0.115" />
+  </g>
+);
+
 /** A cell; `isRight`: its piece stands as in the goal. */
 export const Cell = ({ isRight }: { isRight?: boolean }) => (
   <>
@@ -17,7 +25,7 @@ export const Cell = ({ isRight }: { isRight?: boolean }) => (
       height={0.88}
       rx={0.2}
     />
-    {isRight && <path class="swap-tick" d="M0.77 0.17L0.82 0.22L0.91 0.12" />}
+    {isRight && <Tick />}
   </>
 );
 

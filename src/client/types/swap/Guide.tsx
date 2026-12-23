@@ -3,9 +3,18 @@ import { spot } from "../../board/moves.ts";
 import { Outline, viewOf } from "../../board/Outline";
 import { TapDemo } from "../../help/TapDemo";
 import type { GuideProps } from "../registry";
-import { DEMO, RULES, type Strip, TAPS, TEXT, WAY } from "./guide-data";
+import {
+  DEMO,
+  PAUSE,
+  RULES,
+  type Strip,
+  TAPS,
+  TEXT,
+  TICKS,
+  WAY,
+} from "./guide-data";
 import { boardOf, cellsOf, kindAt, type State } from "./logic.ts";
-import { Cell, Picture, Piece } from "./Shapes.tsx";
+import { Cell, Picture, Piece, Tick } from "./Shapes.tsx";
 import "./guide.css";
 
 export { KEYS as keys } from "./guide-data";
@@ -52,7 +61,7 @@ const rowOf = (s: State) => ({
 
 function Row({ s, goal }: { s: State; goal?: State }) {
   return (
-    <span style={{ width: `${s.length * 15}px` }}>
+    <span style={{ width: `${s.length * (goal ? 30 : 15)}px` }}>
       <Picture b={rowOf(s)} s={s} goal={goal} />
     </span>
   );
@@ -75,7 +84,7 @@ function Rule({ strip: { from, to, goal } }: { strip: Strip }) {
 export default function SwapGuide({ locale }: GuideProps) {
   return (
     <>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS}>
+      <TapDemo locale={locale} text={TEXT} taps={TAPS} bands={PAUSE}>
         <div class="swapg-demo">
           <div class="swapg-goal">
             <span>{locale === "vi" ? "Đích" : "Goal"}</span>
@@ -86,6 +95,13 @@ export default function SwapGuide({ locale }: GuideProps) {
               <Outline b={B} draw={() => <Cell />} />
               {cellsOf(B.start).map((i) => (
                 <Mover key={i} i={i} />
+              ))}
+              {TICKS.map(({ at, k }) => (
+                <g key={at} transform={`translate(${at} 0)`}>
+                  <g class="swapg-tick" data-after={k}>
+                    <Tick />
+                  </g>
+                </g>
               ))}
               {/* A piece that jumps goes over the others */}
               {JUMPS.map(({ k, id }) => (

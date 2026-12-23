@@ -1,4 +1,5 @@
 import type { DemoText, KeyRow } from "../../help/script.ts";
+import type { Band } from "../../help/tap.ts";
 import type { State, Step, SwapData } from "./logic.ts";
 
 // The pure part of the swap guide: a small board the hand plays to its goal,
@@ -15,7 +16,19 @@ export const WAY: readonly Step[] = [
 ];
 export const TAPS = WAY.map((_, k) => `t${k}`);
 
-/** One row of cells, before and after; or beside its goal, with the ticks. */
+/** The cells that get their piece for good, and the tap that brings it. */
+export const TICKS: readonly { at: number; k: number }[] = [
+  { at: 3, k: 0 },
+  { at: 0, k: 2 },
+  { at: 2, k: 3 },
+];
+
+/** The solved board stands with all its ticks before the check comes. */
+export const PAUSE: readonly Band[] = [
+  { from: WAY.length - 1, to: WAY.length - 1, rest: 900 },
+];
+
+/** One row of cells, before and after; or, larger, with the goal's ticks. */
 export type Strip = { from: State; to?: State; goal?: State };
 
 export const RULES: readonly { text: DemoText; strip: Strip }[] = [
@@ -38,7 +51,7 @@ export const RULES: readonly { text: DemoText; strip: Strip }[] = [
       en: "A tick: this piece stands as in the goal.",
       vi: "Dấu tích: quân này đã đứng đúng như hình đích.",
     },
-    strip: { from: "ba.", goal: "b.a" },
+    strip: { from: "ba", goal: "b." },
   },
 ];
 

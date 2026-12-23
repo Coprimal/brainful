@@ -58,3 +58,8 @@
 .demo .swapg-top[data-during] {
   transition: none;
 }
+
+/* The tick comes once its piece has landed */
+.demo .swapg-tick[data-after].is-on {
+  transition-delay: var(--dur-slow);
+}
