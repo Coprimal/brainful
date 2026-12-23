@@ -120,7 +120,11 @@ export function TypeCards({ levels }: { levels: Levels }) {
   const { solves } = useGame();
   return (
     <section class="home__part">
-      <h2 class="section-title">{t("home.types")}</h2>
+      <h2 class="section-title">
+        <span>
+          {t("home.types")} <span class="home__count">{TYPES.length}</span>
+        </span>
+      </h2>
       <ul class="tcards">
         {TYPES.map(([id, type], i) => {
           const all = levels?.filter((l) => l.type === id) ?? [];
