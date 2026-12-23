@@ -73,15 +73,30 @@ export interface GameBackend {
   share(): Promise<void>;
 }
 
+/**
+ * Dev only: after a hot update, a page opened later loads this module a second
+ * time (`game.ts?t=...`). Both must hold the same game, or a solve made on one
+ * never shows on the other. A build has no `hot`.
+ */
+function shared<T>(name: string, create: () => T): T {
+  if (!import.meta.hot) return create();
+  import.meta.hot.data[name] ??= create();
+  return import.meta.hot.data[name];
+}
+
 const store = defaultStore();
-export const guest = createGuest({ store, now: Date.now, levels: allLevels });
-export const account = createAccount({
-  store,
-  api,
-  now: Date.now,
-  wait: sleep,
-  onSignedOut: () => toast(translate("session.ended")),
-});
+export const guest = shared("guest", () =>
+  createGuest({ store, now: Date.now, levels: allLevels }),
+);
+export const account = shared("account", () =>
+  createAccount({
+    store,
+    api,
+    now: Date.now,
+    wait: sleep,
+    onSignedOut: () => toast(translate("session.ended")),
+  }),
+);
 
 // Another tab of this browser changed the store.
 addEventListener("storage", (e) => {
