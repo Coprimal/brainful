@@ -276,24 +276,24 @@ function Made({
           {t("create.open")}
         </a>
         <Button
-          variant="ghost"
+          variant="icon"
           size="sm"
+          icon="copy"
+          label={`${t("create.copy")}: ${title}`}
+          data-tip={t("create.copy")}
           disabled={busy !== null}
           aria-busy={busy === entry.id}
-          aria-label={`${t("create.copy")}: ${title}`}
           onClick={onCopy}
-        >
-          {t("create.copy")}
-        </Button>
+        />
         {onDelete && (
           <Button
-            variant="ghost"
+            variant="icon"
             size="sm"
-            aria-label={`${t("create.delete")}: ${title}`}
+            icon="trash"
+            label={`${t("create.delete")}: ${title}`}
+            data-tip={t("create.delete")}
             onClick={onDelete}
-          >
-            {t("create.delete")}
-          </Button>
+          />
         )}
       </div>
     </li>
