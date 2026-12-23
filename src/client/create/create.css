@@ -15,6 +15,17 @@
   cursor: default;
 }
 
+/* The guide's button on the card's corner: it cannot be inside a button */
+.create__type {
+  position: relative;
+}
+
+.create__help {
+  position: absolute;
+  top: var(--space-1);
+  inset-inline-end: var(--space-1);
+}
+
 .create__wait {
   position: absolute;
   inset: 0;
@@ -63,6 +74,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.edit__type {
+  display: flex;
+  align-items: center;
   gap: var(--space-2);
 }
 

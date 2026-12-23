@@ -7,6 +7,7 @@ import { creationsPath, draftsClosing } from "../create/draft.ts";
 import { useOwner } from "../create/owner.ts";
 import "../create/create.css";
 import "../create/strings.ts";
+import { HelpDialog } from "../help/HelpDialog";
 import "../home/home.css";
 import { useLocale, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
@@ -123,6 +124,8 @@ function MyLevels({ player }: { player: string }) {
   const { entries, failed, load, drop } = useMyLevels(player);
   const { busy, make } = useNewDraft();
   const [deleting, setDeleting] = useState<Entry | null>(null);
+  /** The type whose guide is open. */
+  const [helping, setHelping] = useState<ClientType>();
 
   const list = (status: string, none: string) => {
     const some = entries?.filter((e) => e.status === status);
@@ -158,31 +161,41 @@ function MyLevels({ player }: { player: string }) {
         ) : (
           <div class="tcards">
             {EDITABLE.map(({ id, editor, name, accent, art: Art }) => (
-              <button
-                key={id}
-                type="button"
-                class="tcard create__tile"
-                style={{ "--card-accent": accent }}
-                disabled={busy !== null}
-                aria-busy={busy === id}
-                onClick={() =>
-                  make(id, async () => {
-                    const level = (await editor()).blank();
-                    const body = { type: id, doc: { level } };
-                    return api("POST", creationsPath(player), body);
-                  })
-                }
-              >
-                <span class="tcard__art">
-                  <Art size={48} />
-                </span>
-                <span class="tcard__name">{name[locale]}</span>
-                {busy === id && (
-                  <span class="wait create__wait">
-                    <span class="spinner" />
+              <div key={id} class="create__type">
+                <button
+                  type="button"
+                  class="tcard create__tile"
+                  style={{ "--card-accent": accent }}
+                  disabled={busy !== null}
+                  aria-busy={busy === id}
+                  onClick={() =>
+                    make(id, async () => {
+                      const level = (await editor()).blank();
+                      const body = { type: id, doc: { level } };
+                      return api("POST", creationsPath(player), body);
+                    })
+                  }
+                >
+                  <span class="tcard__art">
+                    <Art size={48} />
                   </span>
-                )}
-              </button>
+                  <span class="tcard__name">{name[locale]}</span>
+                  {busy === id && (
+                    <span class="wait create__wait">
+                      <span class="spinner" />
+                    </span>
+                  )}
+                </button>
+                <Button
+                  variant="icon"
+                  size="sm"
+                  icon="help"
+                  class="create__help"
+                  label={`${t("level.help")}: ${name[locale]}`}
+                  data-tip={t("level.help")}
+                  onClick={() => setHelping(clientType(id))}
+                />
+              </div>
             ))}
           </div>
         )}
@@ -199,6 +212,13 @@ function MyLevels({ player }: { player: string }) {
             {list("published", "create.noPublished")}
           </section>
         </>
+      )}
+      {helping && (
+        <HelpDialog
+          guide={helping.guide}
+          complex={helping.complexGuide}
+          onClose={() => setHelping(undefined)}
+        />
       )}
       {deleting && (
         <DeleteDialog

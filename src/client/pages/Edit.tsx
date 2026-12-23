@@ -38,6 +38,7 @@ import { type CheckResult, openChecker } from "../create/evaluate.ts";
 import { type Owner, useOwner } from "../create/owner.ts";
 import "../create/create.css";
 import "../create/strings.ts";
+import { HelpDialog } from "../help/HelpDialog";
 import { useLocale, useT } from "../i18n";
 import { LevelShell } from "../level/LevelShell";
 import { trialRun } from "../level/run-trial.ts";
@@ -238,6 +239,7 @@ function Editor({
   const t = useT();
   const locale = useLocale();
   const { route } = useLocation();
+  const [helpOpen, setHelpOpen] = useState(false);
 
   // The document as this page last read or wrote it, with its undo steps. When
   // the draft holds another one, it was replaced from outside.
@@ -351,7 +353,17 @@ function Editor({
     <section class="page-body edit">
       <div class="edit__top">
         <BackLink />
-        <span class="note">{client.name[locale]}</span>
+        <span class="edit__type">
+          <span class="note">{client.name[locale]}</span>
+          <Button
+            variant="secondary"
+            size="sm"
+            icon="help"
+            onClick={() => setHelpOpen(true)}
+          >
+            {t("level.help")}
+          </Button>
+        </span>
       </div>
       <h1 class="sr-only">{`${client.name[locale]}: ${title}`}</h1>
       <TitleField draft={draft} state={state} disabled={!editable} />
@@ -411,6 +423,13 @@ function Editor({
           result={result}
           solved={stored.solved !== undefined}
           onRetry={retry}
+        />
+      )}
+      {helpOpen && (
+        <HelpDialog
+          guide={client.guide}
+          complex={client.complexGuide}
+          onClose={() => setHelpOpen(false)}
         />
       )}
     </section>
