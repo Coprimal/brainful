@@ -19,14 +19,14 @@
 .pyramid-target text,
 .pyramid-sum {
   fill: var(--board-ink);
-  font-size: 0.48px;
+  font-size: 0.45px;
   font-weight: 600;
   text-anchor: middle;
 }
 
 /* The font's own sign is small beside the + */
 .pyramid-block .pyramid-times {
-  font-size: 0.6px;
+  font-size: 0.56px;
   font-weight: 500;
 }
 
@@ -48,9 +48,10 @@
 /* Multiplied first: the blocks over this line */
 .pyramid-product {
   fill: none;
-  stroke: var(--board-ink);
-  stroke-width: 0.07;
+  stroke: color-mix(in oklab, var(--board-accent) 65%, var(--board-cell));
+  stroke-width: 0.05;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .pyramid-frame {

@@ -35,7 +35,7 @@ export { KEYS as keys } from "./guide-data";
 // rules. What the board shows without a word is here too: the line under
 // multiplied blocks, and the framed row.
 
-const PAD = 0.2;
+const PAD = 0.24;
 const TAPS = DEMO.taps.map(String);
 /** The board after each tap, by the game's own rules. */
 const STATES: Play[] = [startOf(DEMO.d)];
@@ -91,7 +91,7 @@ function Demo({ locale }: GuideProps) {
           <Place />
         </At>
       ))}
-      <text class="pyramid-sum" x={EQUALS_X} y={y + 0.17}>
+      <text class="pyramid-sum" x={EQUALS_X} y={y + 0.16}>
         =
       </text>
       {STATES.slice(1).map((state, i) => (
@@ -101,7 +101,7 @@ function Demo({ locale }: GuideProps) {
           data-during={i < last ? i : undefined}
           data-after={i < last ? undefined : i}
         >
-          <text class="pyramid-sum" x={VALUE_X} y={y + 0.17}>
+          <text class="pyramid-sum" x={VALUE_X} y={y + 0.16}>
             {numberOf(totalOf(BLOCKS, state.rows[0] ?? []) ?? 0)}
           </text>
         </g>
@@ -162,10 +162,10 @@ function StripRow({ strip }: { strip: Strip & { kind: "row" } }) {
       {products(d, strip.row).map(([from, to]) => (
         <Product key={from} from={along(from)} to={along(to)} y={y} />
       ))}
-      <text class="pyramid-sum" x={3.75} y={y + 0.17}>
+      <text class="pyramid-sum" x={3.75} y={y + 0.16}>
         =
       </text>
-      <text class="pyramid-sum" x={4.5} y={y + 0.17}>
+      <text class="pyramid-sum" x={4.5} y={y + 0.16}>
         {numberOf(totalOf(blocks, strip.row) ?? 0)}
       </text>
     </svg>

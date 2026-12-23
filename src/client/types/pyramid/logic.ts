@@ -168,20 +168,20 @@ export function nextHint(d: PyramidData, play: Play): Hint | null {
   return { kind: "back", k: wrong, play: without(wrong) };
 }
 
-// ---- The picture, in units of a block's width ----
+// ---- The picture, in units of a little more than a block ----
 
 /** The board's width. */
 export const W = 6.5;
 /** A block, and the steps between two. */
-export const BLOCK_W = 1;
-export const BLOCK_H = 0.8;
+export const BLOCK_W = 0.92;
+export const BLOCK_H = 0.74;
 export const STEP_X = 1.07;
-const STEP_Y = 0.87;
+const STEP_Y = 0.85;
 /** From the pyramid to the first row, with the two words above the rows. */
 const GAP = 0.62;
 const ROW_H = 1.14;
 /** The room between the places of a row and the frame around them. */
-export const FRAME = 0.15;
+export const FRAME = 0.19;
 /** The middles of a row's target, first place, `=` and value. */
 export const TARGET_X = 0.6;
 const PLACE_X = 1.95;

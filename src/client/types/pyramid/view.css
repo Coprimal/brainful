@@ -79,7 +79,7 @@
 
 .pyramid__head {
   fill: var(--board-ink);
-  font-size: 0.27px;
+  font-size: 0.29px;
   font-weight: 500;
   text-anchor: middle;
   opacity: 0.7;

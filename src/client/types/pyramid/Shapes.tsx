@@ -23,7 +23,7 @@ const box = {
 export const Block = ({ block }: { block: BlockData }) => (
   <g class="pyramid-block">
     <rect {...box} />
-    <text y={0.17}>
+    <text y={0.16}>
       <tspan class={block.op === "x" ? "pyramid-times" : undefined}>
         {labelOf(block).slice(0, 1)}
       </tspan>
@@ -39,7 +39,7 @@ export const Place = () => <rect class="pyramid-place" {...box} />;
 export const Target = ({ n }: { n: number }) => (
   <g class="pyramid-target">
     <rect {...box} rx={BLOCK_H / 2} />
-    <text y={0.17}>{n}</text>
+    <text y={0.16}>{n}</text>
   </g>
 );
 
@@ -55,7 +55,12 @@ export const Frame = ({ places }: { places: number }) => (
   />
 );
 
-/** The line under blocks that are multiplied, from one middle to another. */
+/** One fold of the line under a product: half its length, and its height. */
+const FOLD = 0.1;
+const FOLD_H = 0.08;
+
+/** The folded line under blocks that are multiplied, from one middle to
+ * another. */
 export const Product = ({
   from,
   to,
@@ -64,9 +69,19 @@ export const Product = ({
   from: number;
   to: number;
   y: number;
-}) => (
-  <path
-    class="pyramid-product"
-    d={`M${from - 0.3} ${y + BLOCK_H / 2 + 0.075}H${to + 0.3}`}
-  />
-);
+}) => {
+  const [start, end] = [from - 0.32, to + 0.32];
+  const folds = 2 * Math.round((end - start) / FOLD / 2);
+  const step = (end - start) / folds;
+  const points = Array.from(
+    { length: folds + 1 },
+    (_, i) => `${start + i * step},${i % 2 ? FOLD_H : 0}`,
+  );
+  return (
+    <polyline
+      class="pyramid-product"
+      transform={`translate(0 ${y + BLOCK_H / 2 + 0.06})`}
+      points={points.join(" ")}
+    />
+  );
+};

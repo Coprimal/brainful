@@ -11,6 +11,11 @@
   width: 104px;
 }
 
+/* So small, the folds need a stronger line */
+.pyramidg-strip .pyramid-product {
+  stroke-width: 0.07;
+}
+
 .pyramidg-strip svg {
   display: block;
   width: 100%;

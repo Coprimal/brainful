@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { tick } from "../../board/haptic";
 import { type Point, useBoardPointer } from "../../board/pointer";
 import { useReplay } from "../../board/replay";
-import { BOARD_MAX, CELL_MAX, GRID_PAD } from "../../board/size";
+import { GRID_PAD } from "../../board/size";
 import { dirOfKey } from "../../board/steps";
 import { addMessages, useT } from "../../i18n";
 import { toast } from "../../ui/Toast";
@@ -81,6 +81,8 @@ addMessages({
   },
 });
 
+/** px per unit at most: small blocks, with room to tap between them. */
+const UNIT = 46;
 /** One block of admin's solution (ms). */
 const SOLUTION_MS = 700;
 /** A press that moves less than this (in units) is a tap. */
@@ -310,7 +312,6 @@ export default function PyramidView(props: ViewProps) {
     (a, b) => Number(a === top) - Number(b === top),
   );
   const [bw, bh] = [W + 2 * GRID_PAD, downOf(d) + 2 * GRID_PAD];
-  const unit = Math.min(CELL_MAX, BOARD_MAX / W);
   const shift = (p: Point) => ({ transform: `translate(${p.x}px, ${p.y}px)` });
   const valueOfRow = (r: number) => totalOf(blocks, shown.rows[r] ?? []);
   const at = cursor >= 0 ? blockAt(d, play, cursor) : null;
@@ -319,7 +320,7 @@ export default function PyramidView(props: ViewProps) {
   return (
     <div
       class="pyramid"
-      style={{ "--pyramid-w": `${Math.round(bw * unit)}px` }}
+      style={{ "--pyramid-w": `${Math.round(bw * UNIT)}px` }}
     >
       <div
         ref={boardRef}
@@ -382,14 +383,14 @@ export default function PyramidView(props: ViewProps) {
                     </g>
                   );
                 })}
-                <text class="pyramid-sum" x={EQUALS_X} y={y + 0.17}>
+                <text class="pyramid-sum" x={EQUALS_X} y={y + 0.16}>
                   =
                 </text>
                 {value !== null && (
                   <text
                     class="pyramid-sum pyramid__value"
                     x={VALUE_X}
-                    y={y + 0.17}
+                    y={y + 0.16}
                   >
                     {numberOf(value)}
                   </text>
