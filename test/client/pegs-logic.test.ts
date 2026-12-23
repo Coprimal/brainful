@@ -3,6 +3,7 @@ import e01 from "../../levels/pegs/pg-e01.json";
 import h01 from "../../levels/pegs/pg-h01.json";
 import m01 from "../../levels/pegs/pg-m01.json";
 import m02 from "../../levels/pegs/pg-m02.json";
+import { step, wayBy } from "../../src/client/board/moves.ts";
 import { checkText } from "../../src/client/help/script.ts";
 import {
   DEMO,
@@ -16,15 +17,14 @@ import {
   type Board,
   boardOf,
   isDead,
+  isLost,
   isSolved,
   type Jump,
-  jumpBy,
   movesOf,
   nextHint,
   pegsAfter,
   piecesOf,
   reviewJumps,
-  step,
   waysFrom,
   waysOn,
 } from "../../src/client/types/pegs/logic.ts";
@@ -43,7 +43,7 @@ const find = (b: Board, from: number, to: number): Jump => {
 function hinted(b: Board, start: readonly Jump[], max = 24) {
   let jumps = start;
   for (let n = 0; n < max && !isSolved(b, jumps); n++)
-    jumps = nextHint(b, jumps).jumps;
+    jumps = nextHint(b, jumps).moves;
   return jumps;
 }
 
@@ -63,12 +63,12 @@ describe("pegs board", () => {
     const b = boardOf({ rows: ["o#o", "o..", "..."] });
     expect(step(b, 0, "ArrowRight")).toBe(2);
     expect(step(b, 0, "ArrowLeft")).toBe(0);
-    expect(jumpBy(b, b.pegs, 0, "ArrowDown")).toEqual({
+    expect(wayBy(b, waysFrom(b, b.pegs, 0), "ArrowDown")).toEqual({
       from: 0,
       over: 3,
       to: 6,
     });
-    expect(jumpBy(b, b.pegs, 0, "ArrowRight")).toBeUndefined();
+    expect(wayBy(b, waysFrom(b, b.pegs, 0), "ArrowRight")).toBeUndefined();
     expect(waysFrom(b, b.pegs, 2)).toEqual([]);
   });
 
@@ -76,6 +76,20 @@ describe("pegs board", () => {
     expect(isDead(MEDIUM, [])).toBe(false);
     expect(isDead(MEDIUM, [find(MEDIUM, 16, 6)])).toBe(true);
     expect(isDead(MEDIUM, [find(MEDIUM, 11, 21)])).toBe(false);
+  });
+
+  it("tells it on a hard board only when no jump is left", () => {
+    const b = boardOf(h01.data);
+    let jumps = [find(b, 45, 31)];
+    expect(isDead(b, jumps)).toBe(true);
+    expect(isLost(b, jumps, false)).toBe(true);
+    expect(isLost(b, jumps, true)).toBe(false);
+    for (let w = waysOn(b, pegsAfter(b, jumps)); w.length > 0; ) {
+      jumps = [...jumps, ...w.slice(0, 1)];
+      w = waysOn(b, pegsAfter(b, jumps));
+    }
+    expect(isLost(b, jumps, true)).toBe(true);
+    expect(isLost(b, hinted(b, []), true)).toBe(false);
   });
 
   it("shows a review only when verify accepts it", () => {
@@ -105,8 +119,8 @@ describe("pegs hint", () => {
       jumps = [...jumps, ...waysOn(b, pegsAfter(b, jumps)).slice(0, 1)];
     const back = nextHint(b, jumps);
     expect(back.kind).toBe("back");
-    expect(back.jumps.length).toBeLessThan(jumps.length);
-    expect(isDead(b, back.jumps)).toBe(false);
+    expect(back.moves.length).toBeLessThan(jumps.length);
+    expect(isDead(b, back.moves)).toBe(false);
     expect(
       verify(h01 as unknown as Level, { moves: movesOf(hinted(b, jumps)) }),
     ).toEqual({ ok: true });

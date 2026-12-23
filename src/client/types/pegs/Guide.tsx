@@ -1,4 +1,6 @@
 import type { ComponentChildren } from "preact";
+import { spot } from "../../board/moves.ts";
+import { Outline, Ring, viewOf } from "../../board/Outline";
 import { TapDemo } from "../../help/TapDemo";
 import { Icon } from "../../ui/Icon";
 import type { GuideProps } from "../registry";
@@ -12,8 +14,8 @@ import {
   TEXT,
   WRONG,
 } from "./guide-data";
-import { boardOf, type Jump, type PegsData, spot, waysFrom } from "./logic.ts";
-import { Base, Peg, Ring, viewOf } from "./Shapes.tsx";
+import { boardOf, type Jump, type PegsData, waysFrom } from "./logic.ts";
+import { Hole, Peg } from "./Shapes.tsx";
 import "./guide.css";
 
 export { KEYS as keys } from "./guide-data";
@@ -82,7 +84,7 @@ function Board({ d, picked }: { d: PegsData; picked?: number }) {
   const ways = picked === undefined ? [] : waysFrom(b, b.pegs, picked);
   return (
     <svg class="pegsg-board" viewBox={viewOf(b)} aria-hidden="true">
-      <Base b={b} />
+      <Outline b={b} draw={() => <Hole />} />
       {ways.map((j) => (
         <Ring key={j.to} b={b} i={j.to} />
       ))}
@@ -126,7 +128,7 @@ export default function PegsGuide({ locale }: GuideProps) {
       <TapDemo locale={locale} text={TEXT} taps={TAPS} bands={RESTS}>
         <div class="pegsg-demo">
           <svg class="pegsg-board" viewBox={viewOf(B)} aria-hidden="true">
-            <Base b={B} />
+            <Outline b={B} draw={() => <Hole />} />
             {B.pegs.map((on, i) => (on ? <Piece key={i} i={i} /> : null))}
             {/* The first right jump goes over a peg drawn later: once more on
                 top, until the next tap */}
