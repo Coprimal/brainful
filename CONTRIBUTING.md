@@ -44,7 +44,7 @@ Thanks for helping! The easiest way in is a new level: it is **one new JSON file
 | `data` | required | The puzzle: see [below](#the-puzzle-data). |
 | `prompt` | optional | One sentence above the board, `en` and `vi`. |
 | `hints` | optional | 1 to 3, `en` and `vi`, at most 200 characters each. Say how to think, never the answer. |
-| `timeLimit` | optional | Seconds, 30 to 3600. Only for `trail`, `sudoku6`, `balance`, `gems`, `lights`, `maze`, `stroke`, `slide`, `scales`, `link`, `pyramid` and `flags` (which needs it on medium and hard, and has none on easy). Give a new player room to finish. |
+| `timeLimit` | optional | Seconds, 30 to 3600. Only for `trail`, `sudoku6`, `balance`, `gems`, `lights`, `maze`, `stroke`, `slide`, `scales`, `link`, `pyramid`, `flags` (which needs it on medium and hard, and has none on easy) and `recall` (which always needs it). Give a new player room to finish. |
 
 You can also draw a Pixel, Trail or Maze level on `/create` of the local site, which is in admin mode: publishing it there to the main levels writes this file for you; then put your own name in its `credit`. What players publish on the site itself are community levels: they stay in the database and never become files here.
 
@@ -58,7 +58,7 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump` and `flags` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags` and `recall` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
 As a guide to sizes:
 
@@ -95,6 +95,7 @@ As a guide to sizes:
 | `twist` | 3×3, 1 turn; it is the turn that puts the most cells right | 3×3 with 3 colors or 4×4 with 2, 2 turns of blocks that share cells, so their order matters | 3×3 or 4×4, 3 turns and more; a good turn often puts no more cells right, and blocks have to be turned again after others |
 | `jump` | 3×3, 2 or 3 leaps, no dead end; a player who tries is there soon | 4×4, 4 or 5 leaps; one or two cells lead on to the goal, so it pays to work back from it | 5×5 and up, some empty cells, 7 leaps and more; one cell leads on to the goal, and trying does not get there |
 | `flags` | 8 well-known flags, the four answers clearly different, no clock | 10 countries, two or three of them beside a flag that looks alike; 90 seconds | 15 countries that are seen less, most beside one or more look-alikes; 120 seconds |
+| `recall` | 3×3, up to 4 squares in the last round, each beside the one before; 60 seconds | 4×4, up to 5 squares that jump about, their path crosses itself at most once; 60 seconds | 5×5 and up, 7 squares and more, the path crosses itself again and again; 90 seconds and more |
 
 ### The puzzle data
 

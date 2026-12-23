@@ -1,0 +1,44 @@
+{
+  "id": "rc-e01",
+  "type": "recall",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Tap the squares in the order they light up.",
+    "vi": "Chạm các ô theo đúng thứ tự chúng sáng lên."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "timeLimit": 60,
+  "hints": [
+    {
+      "en": "See the squares of a round as one line or one shape, not one by one.",
+      "vi": "Hãy nhìn các ô của một vòng như một đường hay một hình, đừng nhớ từng ô."
+    }
+  ],
+  "data": {
+    "size": 3,
+    "rounds": [
+      [
+        4
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        6,
+        7,
+        4
+      ],
+      [
+        2,
+        5,
+        8,
+        7
+      ]
+    ]
+  }
+}

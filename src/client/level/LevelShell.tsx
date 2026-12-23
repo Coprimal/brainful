@@ -237,6 +237,7 @@ export type BoardApi = Pick<
   | "onCanUndo"
   | "hintKey"
   | "onHintIdle"
+  | "paused"
 > & { locale: Locale };
 
 /** The run's state; re-renders when it changes. */
@@ -322,6 +323,7 @@ export function LevelShell({
   const [earned, setEarned] = useState<Earned | null>();
   const [extra, setExtra] = useState(0); // seconds bought in this play
   const [sharing, setSharing] = useState<ShareData | null>(null);
+  const [systemSharing, setSystemSharing] = useState(false); // the phone's own sheet
   // Admin's solution on the board (null: hidden). Never counts as a solve.
   const [revealed, setRevealed] = useState<unknown>(null);
   const showing = revealed !== null;
@@ -466,6 +468,15 @@ export function LevelShell({
     if (found === null) toast(t("level.noSolution"));
     setRevealed(found);
   };
+  const paused =
+    !started ||
+    timeUp ||
+    helpOpen ||
+    hintOpen ||
+    resetOpen ||
+    feedbackOpen ||
+    systemSharing ||
+    sharing !== null;
   // Stable between clock ticks, so the view does not re-render every second.
   const api = useMemo<BoardApi>(
     () => ({
@@ -479,6 +490,7 @@ export function LevelShell({
       onCanUndo: setCanUndo,
       hintKey,
       onHintIdle: setHintIdle,
+      paused,
     }),
     [
       locale,
@@ -490,6 +502,7 @@ export function LevelShell({
       resetKey,
       undoKey,
       hintKey,
+      paused,
     ],
   );
   const frozen = timeUp || done || showing;
@@ -513,7 +526,9 @@ export function LevelShell({
         : t("share.challenge", { level: what, difficulty }),
       url: `${location.origin}/play/${level.id}`,
     };
+    setSystemSharing(true);
     const result = await systemShare(data);
+    setSystemSharing(false);
     if (result === "shared") void run.share?.();
     if (result === "none") setSharing(data);
   };

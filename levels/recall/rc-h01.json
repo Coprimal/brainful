@@ -1,0 +1,72 @@
+{
+  "id": "rc-h01",
+  "type": "recall",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Tap the squares in the order they light up.",
+    "vi": "Chạm các ô theo đúng thứ tự chúng sáng lên."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "timeLimit": 90,
+  "hints": [
+    {
+      "en": "Remember the squares in groups of two or three, like a phone number.",
+      "vi": "Hãy nhớ các ô theo nhóm hai hoặc ba ô, như khi nhớ số điện thoại."
+    },
+    {
+      "en": "Say each group to yourself as a shape: a long line, a corner, a zigzag.",
+      "vi": "Tự gọi tên mỗi nhóm bằng một hình: đường dài, góc vuông, đường gấp khúc."
+    }
+  ],
+  "data": {
+    "size": 5,
+    "rounds": [
+      [
+        12
+      ],
+      [
+        3,
+        20
+      ],
+      [
+        9,
+        16,
+        1
+      ],
+      [
+        22,
+        5,
+        13,
+        0
+      ],
+      [
+        4,
+        17,
+        10,
+        8,
+        21
+      ],
+      [
+        15,
+        2,
+        19,
+        6,
+        23,
+        14
+      ],
+      [
+        1,
+        18,
+        5,
+        24,
+        7,
+        20,
+        13
+      ]
+    ]
+  }
+}

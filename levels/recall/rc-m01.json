@@ -1,0 +1,55 @@
+{
+  "id": "rc-m01",
+  "type": "recall",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Tap the squares in the order they light up.",
+    "vi": "Chạm các ô theo đúng thứ tự chúng sáng lên."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "timeLimit": 60,
+  "hints": [
+    {
+      "en": "Follow the light with your finger in the air, and make the same move when it is your turn.",
+      "vi": "Đưa ngón tay theo ánh sáng trong không khí, rồi lặp lại đúng đường đó khi đến lượt bạn."
+    },
+    {
+      "en": "Split a long round in two: the first two squares, then the rest.",
+      "vi": "Chia vòng dài làm hai phần: hai ô đầu, rồi các ô còn lại."
+    }
+  ],
+  "data": {
+    "size": 4,
+    "rounds": [
+      [
+        6
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        0,
+        9,
+        3
+      ],
+      [
+        12,
+        5,
+        3,
+        10
+      ],
+      [
+        4,
+        11,
+        1,
+        14,
+        8
+      ]
+    ]
+  }
+}

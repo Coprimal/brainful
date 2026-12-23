@@ -81,6 +81,11 @@ export type BoardPointerOptions = {
    * press is ignored).
    */
   pad?: number;
+  /**
+   * A second finger presses too, while the first is still down (it takes the
+   * gesture over). For boards played with quick taps.
+   */
+  everyFinger?: boolean;
   /** `point` is the press in board units (see boardPoint). */
   onDown?: (cell: Cell, pointerType: string, point: Point) => void;
   /**
@@ -167,7 +172,8 @@ export function attachBoardPointer(
   const down = (e: PointerEvent) => {
     const o = getOpts();
     if (o.enabled === false) return;
-    if (!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
+    if (!e.isPrimary && !o.everyFinger) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
     // A new primary pointerdown always starts a fresh gesture: drop a stale one.
     if (active !== null && e.pointerId === active) return;
     if (active !== null) stop();

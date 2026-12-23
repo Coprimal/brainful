@@ -119,6 +119,7 @@ const ACCENT_HUES = [
   "olive",
   "lilac",
   "scarlet",
+  "aqua",
 ];
 const NEUTRALS = [
   "page",

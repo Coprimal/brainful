@@ -1,0 +1,81 @@
+/* The Flashback guide: the board as it plays, and the pictures of the rules. */
+
+.recallg {
+  --c: 44px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.recallg-board {
+  position: relative;
+  width: calc(var(--c) * 3.1);
+}
+
+.recallg .bf-lines {
+  display: none;
+}
+
+.recallg-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.recallg-dots i {
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--board-line-strong);
+  border-radius: var(--radius-full);
+}
+
+.recallg-dots i.is-on {
+  border-color: var(--board-accent);
+  background: var(--board-accent);
+}
+
+.recallg-hand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.5rem;
+  height: 1.8rem;
+  margin: -0.1rem 0 0 -0.675rem; /* the fingertip sits on the point */
+  transition: transform 400ms var(--ease-in-out);
+}
+
+.recallg-hand > span {
+  display: block;
+  transform-origin: 45% 5%;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.recallg-hand > span.is-down {
+  transform: scale(0.9);
+}
+
+.recallg-hand svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(var(--shadow-md));
+}
+
+.recallg .demo-check.is-on {
+  opacity: 1;
+}
+
+.recallg-strip {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 84px;
+  color: var(--muted);
+}
+
+.recallg-row {
+  width: 78px;
+  overflow: visible;
+}

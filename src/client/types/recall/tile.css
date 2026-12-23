@@ -1,0 +1,68 @@
+/* A square of the Flashback board and its light. It lies flat while the
+   board shows a round, and stands up from its lip (`.is-turn` around it) when
+   the player can press it. Colors only from --board-*, sizes in cells. */
+
+.recall-lip,
+.recall-face,
+.recall-light {
+  rx: 0.17px;
+}
+
+.recall-lip {
+  fill: color-mix(in oklab, var(--board-line-strong) 75%, var(--board-cell));
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.recall-face {
+  fill: var(--board-highlight);
+}
+
+.is-turn .recall-face {
+  fill: color-mix(in oklab, var(--board-highlight) 45%, var(--board-cell));
+  stroke: color-mix(in oklab, var(--board-line-strong) 60%, var(--board-cell));
+  stroke-width: 0.02px;
+}
+
+.is-turn .recall-lip {
+  opacity: 1;
+}
+
+.recall-top {
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.is-turn .recall-top {
+  transform: translateY(-0.04px);
+}
+
+/* On at once, off with a short fade */
+.recall-light {
+  fill: var(--board-accent);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.recall-light.is-lit {
+  opacity: 1;
+  transition: none;
+}
+
+.recall-light.is-wrong {
+  fill: var(--board-error);
+}
+
+.recall-cross {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 0.09px;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recall-lip,
+  .recall-top,
+  .recall-light {
+    transition: none;
+  }
+}

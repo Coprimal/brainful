@@ -23,6 +23,7 @@ import * as pegs from "./types/pegs.ts";
 import * as pipes from "./types/pipes.ts";
 import * as push from "./types/push.ts";
 import * as pyramid from "./types/pyramid.ts";
+import * as recall from "./types/recall.ts";
 import * as river from "./types/river.ts";
 import * as robot from "./types/robot.ts";
 import * as roll from "./types/roll.ts";
@@ -43,6 +44,8 @@ export type LevelType = {
   allowsTimeLimit: boolean;
   /** Levels of these difficulties need a time limit, the others have none. */
   timed?: readonly Difficulty[];
+  /** The shortest `timeLimit` a level with this data may have. */
+  minSeconds?(data: unknown): number;
   /** A submission `verify` accepts, for admin mode; null when none is found. */
   solution(data: unknown): unknown;
   unique?(data: unknown): "unique" | "none" | "multiple" | "unknown";
@@ -97,6 +100,7 @@ export const registry = {
   twist,
   jump,
   flags,
+  recall,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

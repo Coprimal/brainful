@@ -268,6 +268,23 @@ describe("levels:check", () => {
     expect(r.stderr).toContain("levels/flags/fg-m01.json: [time-limit]");
     expect(r.stderr).toContain("levels/flags/fg-e01.json: [time-limit]");
   });
+
+  it("refuses a timeLimit that nobody can meet, and a level without one", () => {
+    const dir = fixture();
+    const set = (id: string, timeLimit: number | undefined) => {
+      const path = join(dir, "levels", "recall", `${id}.json`);
+      const raw = JSON.parse(readFileSync(path, "utf8"));
+      writeFileSync(path, JSON.stringify({ ...raw, timeLimit }));
+    };
+    set("rc-e01", undefined);
+    set("rc-m01", 40);
+    const r = check(dir);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("levels/recall/rc-e01.json: [time-limit]");
+    expect(r.stderr).toContain(
+      "levels/recall/rc-m01.json: [time-limit] a timeLimit of 40 seconds is too short: this level needs at least 41",
+    );
+  });
 });
 
 describe("unstamped levels", () => {

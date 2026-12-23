@@ -75,6 +75,13 @@ export function checkLevel(level: LevelFile, raw: unknown): Problem[] {
     return problems;
   }
   problems.push(...unknownKeys(raw, { ...level, data: data.data }, "$"));
+  const least = lt.minSeconds?.(data.data) ?? 0;
+  if (level.timeLimit !== undefined && level.timeLimit < least) {
+    fail(
+      "time-limit",
+      `a timeLimit of ${level.timeLimit} seconds is too short: this level needs at least ${least}`,
+    );
+  }
   if (level.difficulty === "easy" && lt.direct?.(data.data) === false) {
     fail(
       "too-hard",

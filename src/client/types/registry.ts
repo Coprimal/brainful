@@ -27,6 +27,7 @@ import { pegs } from "./pegs/entry.ts";
 import { pipes } from "./pipes/entry.ts";
 import { push } from "./push/entry.ts";
 import { pyramid } from "./pyramid/entry.ts";
+import { recall } from "./recall/entry.ts";
 import { river } from "./river/entry.ts";
 import { robot } from "./robot/entry.ts";
 import { roll } from "./roll/entry.ts";
@@ -75,6 +76,12 @@ export type ViewProps = {
    * the board as it is.
    */
   onHintIdle(idle: boolean): void;
+  /**
+   * The player cannot watch the board now: the clock has not started, a
+   * dialog of the shell is open, or the time is up. Only for a view that
+   * shows something by itself.
+   */
+  paused: boolean;
 };
 
 export type GuideProps = { locale: Locale };
@@ -148,6 +155,7 @@ export const clientTypes = {
   twist,
   jump,
   flags,
+  recall,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

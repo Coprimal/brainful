@@ -1,0 +1,93 @@
+/* The Flashback board: the round and its dots above, whose turn it is below.
+   Every line keeps its height, so nothing moves from round to round. */
+
+.recall {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.recall__board {
+  width: 100%;
+}
+
+.recall .bf-lines {
+  display: none;
+}
+
+/* The ring of the focused square goes round its tile */
+.recall .bf-hit {
+  rx: 0.2px;
+}
+
+.recall__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: var(--recall-w);
+  min-height: 20px;
+  font-size: var(--text-sm);
+}
+
+.recall__round {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* One dot per square of the round, filled as it is tapped */
+.recall__dots {
+  display: flex;
+  gap: 5px;
+}
+
+.recall__dots i {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--board-line-strong);
+  border-radius: var(--radius-full);
+}
+
+.recall__dots i.is-on {
+  border-color: var(--board-accent);
+  background: var(--board-accent);
+}
+
+.recall__line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 24px;
+  color: var(--muted);
+  font-size: var(--text-base);
+}
+
+.recall__line.is-mine {
+  color: var(--board-ink);
+  font-weight: var(--weight-medium);
+}
+
+.recall__line.is-wrong {
+  color: var(--board-error);
+}
+
+.recall__no {
+  fill: var(--board-cell);
+  font-size: 0.42px;
+  font-weight: var(--weight-medium);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* Short phones: whose turn it is stays above the toolbar */
+@media (max-height: 620px) {
+  .recall__top,
+  .recall__board {
+    max-width: min(var(--recall-w), 240px);
+  }
+}
