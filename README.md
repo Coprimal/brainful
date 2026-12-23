@@ -77,9 +77,25 @@ client id and secret are in `.dev.vars`; `.dev.vars.example` says where to
 create them and which redirect URI to register. Only the provider's user id is
 stored: no email, no name.
 
-`pnpm dev` also has a test sign-in that needs neither: "Dev login" in the
-sign-in sheet, or `POST /api/auth/dev` with `{ "name": "Test" }` for another
-player. It does not exist in a build.
+### Test user
+
+`pnpm dev` has a ready test user, "Dev", with no password: Sign in, then "Dev
+login (this computer only)". It is always the same player, kept in the local
+database, and gets a random nickname. What you played as a guest moves to it.
+
+For another test player, run this in the browser's console:
+
+```js
+await fetch("/api/auth/dev", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ name: "Test" }),
+});
+location.assign("/?signedIn=1");
+```
+
+It works only in development mode on `localhost`: anywhere else the server
+answers 404 and the button is not there.
 
 ## Fake players
 
