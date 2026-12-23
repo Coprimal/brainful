@@ -1,0 +1,94 @@
+/* The hanoi guide: the goal above the tower, and a strip beside each rule. */
+
+.hanoig-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  /* Room for the hand, which taps the bar */
+  padding-bottom: var(--space-3);
+}
+
+.hanoig-goal {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.hanoig-goal svg {
+  width: 96px;
+}
+
+.hanoig-board {
+  display: block;
+  width: min(100%, 15rem);
+}
+
+.hanoig-strip {
+  flex: none;
+  width: 104px;
+}
+
+.hanoig-strip.is-tick {
+  width: 84px;
+  margin: 0 10px;
+}
+
+.hanoig-strip.is-ways .hanoi-way {
+  stroke-width: 0.07;
+}
+
+.hanoig-arrow {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 0.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A tap moves its disc on: it glides, never fades */
+.demo .hanoig-leg[data-after] {
+  opacity: 1;
+  transform: none;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.demo .hanoig-leg[data-after].is-on {
+  transform: var(--to);
+  transition-delay: var(--wait);
+}
+
+/* The places to choose from come and go in place */
+.demo .hanoig-ways[data-after] {
+  transform: none;
+}
+
+/* Red as long as it hangs over the smaller disc */
+.demo .hanoig-bad[data-after] {
+  opacity: 0;
+  transform: none;
+}
+
+.demo .hanoig-bad[data-after].is-on {
+  opacity: 0;
+  animation: hanoig-bad 1500ms linear;
+}
+
+@keyframes hanoig-bad {
+  0%,
+  12% {
+    opacity: 0;
+  }
+
+  16%,
+  95% {
+    opacity: 1;
+  }
+}
+
+/* The tick comes once its disc has landed */
+.demo .hanoig-tick[data-after].is-on {
+  transition-delay: 500ms;
+}

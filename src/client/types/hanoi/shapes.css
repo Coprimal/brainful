@@ -1,0 +1,64 @@
+/* The hanoi board's drawings (Shapes.tsx). Colors only from --board-*. */
+
+.hanoi-pegs {
+  fill: color-mix(in oklab, var(--board-line-strong) 80%, var(--board-cell));
+}
+
+.hanoi-disc.is-0 {
+  fill: var(--board-key-2);
+}
+
+.hanoi-disc.is-1 {
+  fill: var(--board-key-3);
+}
+
+.hanoi-disc.is-2 {
+  fill: var(--board-mark-blue);
+}
+
+.hanoi-disc.is-3 {
+  fill: var(--board-key-4);
+}
+
+.hanoi-disc.is-4 {
+  fill: var(--board-key-1);
+}
+
+.hanoi-disc.is-5 {
+  fill: var(--board-given);
+}
+
+.hanoi-tick circle {
+  fill: var(--board-ok);
+  stroke: var(--board-cell);
+  stroke-width: 0.045;
+}
+
+.hanoi-tick path {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 0.06;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Where the lifted disc can go */
+.hanoi-way {
+  fill: color-mix(in oklab, var(--board-accent) 10%, transparent);
+  stroke: var(--board-accent);
+  stroke-width: 0.05;
+  stroke-dasharray: 0.14 0.1;
+}
+
+/* Refused: it would lie on a smaller one */
+.hanoi-bad {
+  fill: none;
+  stroke: var(--board-error);
+  stroke-width: 0.08;
+}
+
+.hanoi-picture {
+  display: block;
+  width: 100%;
+  height: auto;
+}

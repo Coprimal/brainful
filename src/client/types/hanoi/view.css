@@ -1,0 +1,219 @@
+/* The hanoi board. The pegs' and discs' colors are in shapes.css. */
+
+.hanoi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+/* The focusable board (role application): its own width (set inline), never
+   wider than the screen; the shared focus ring */
+.hanoi__board {
+  width: var(--hanoi-w);
+  max-width: 100%;
+  min-width: 0;
+  border-radius: var(--radius-md);
+  touch-action: none;
+}
+
+.hanoi__svg {
+  -webkit-touch-callout: none;
+}
+
+.hanoi__svg[data-state="play"] {
+  cursor: pointer;
+}
+
+.hanoi__svg[data-state="drag"] {
+  cursor: grabbing;
+}
+
+/* The column under the disc in the hand, or the keyboard's */
+.hanoi__col {
+  fill: var(--board-accent);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.hanoi__col.is-on {
+  opacity: 0.12;
+}
+
+/* The key that picks the peg: only where there is a keyboard */
+.hanoi__key {
+  display: none;
+  fill: var(--board-ink);
+  font-size: 0.22px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  opacity: 0.55;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hanoi__key {
+    display: block;
+  }
+}
+
+.hanoi__way {
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+/* Lifted, dragged and put back; a move flies instead (below) */
+.hanoi__disc {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.hanoi__drop {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+/* As fast as a move goes up (RISE_MS), so that letting go of the button half
+   way does not show */
+.is-up .hanoi__drop {
+  transition: transform 150ms cubic-bezier(0.33, 0.33, 0.5, 1);
+}
+
+.hanoi__disc.is-held,
+.hanoi__disc.is-flying,
+.is-flying .hanoi__drop {
+  transition: none;
+}
+
+.hanoi__disc.is-up {
+  filter: drop-shadow(
+    0 0.05px 0.08px color-mix(in oklab, var(--board-ink) 40%, transparent)
+  );
+}
+
+/* A move: up, across and down, each a leg of its own that starts before the
+   one before it ends, so that the disc goes round in one curve. From wherever
+   the disc is now: the legs add up to that place. */
+.hanoi__rise {
+  animation: hanoi-rise var(--rise) cubic-bezier(0.33, 0.33, 0.5, 1) backwards;
+}
+
+.hanoi__across {
+  animation: hanoi-across var(--across) cubic-bezier(0.4, 0, 0.3, 1)
+    calc(var(--rise) * 0.5) backwards;
+}
+
+.hanoi__fall {
+  animation: hanoi-fall 190ms cubic-bezier(0.45, 0, 0.5, 1)
+    calc(var(--rise) * 0.5 + var(--across) * 0.55) backwards;
+}
+
+@keyframes hanoi-rise {
+  from {
+    transform: translateY(calc(var(--dy) - var(--up)));
+  }
+}
+
+@keyframes hanoi-across {
+  from {
+    transform: translateX(var(--dx));
+  }
+}
+
+@keyframes hanoi-fall {
+  from {
+    transform: translateY(var(--up));
+  }
+}
+
+/* Refused: it goes over the peg, shakes there, and comes back */
+.hanoi__disc.is-refused {
+  transition-delay: 560ms;
+}
+
+.is-refused .hanoi__drop {
+  transition-delay: 620ms;
+}
+
+.hanoi__shake {
+  animation: hanoi-shake 660ms var(--ease-in-out);
+}
+
+@keyframes hanoi-shake {
+  25%,
+  75% {
+    transform: translateX(var(--dx));
+  }
+
+  38%,
+  56% {
+    transform: translateX(calc(var(--dx) - 0.09px));
+  }
+
+  47%,
+  66% {
+    transform: translateX(calc(var(--dx) + 0.09px));
+  }
+}
+
+.hanoi__bad {
+  opacity: 0;
+  animation: hanoi-bad 900ms linear;
+}
+
+@keyframes hanoi-bad {
+  0%,
+  80% {
+    opacity: 1;
+  }
+}
+
+/* Once the disc has landed */
+.hanoi__tick {
+  animation: fade-in var(--dur-fast) var(--ease-out) 420ms backwards;
+}
+
+/* It has its tick already */
+.is-shaken .hanoi__tick {
+  animation: none;
+}
+
+/* Solved: a wave of small hops, from the largest disc up */
+.is-solved .hanoi__pop {
+  animation: hanoi-pop var(--dur-slow) var(--ease-out)
+    calc(var(--i, 0) * var(--stagger) + 440ms);
+}
+
+@keyframes hanoi-pop {
+  45% {
+    transform: translateY(-0.12px);
+  }
+}
+
+.hanoi__note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-4);
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+/* No way to see it shake: the red outline stays until the next touch */
+@media (prefers-reduced-motion: reduce) {
+  .hanoi__disc.is-refused,
+  .hanoi__disc .hanoi__drop {
+    transition-delay: 0ms;
+  }
+
+  .hanoi__rise,
+  .hanoi__across,
+  .hanoi__fall,
+  .hanoi__tick {
+    animation: none;
+  }
+
+  .hanoi__bad {
+    opacity: 1;
+    animation: none;
+  }
+}

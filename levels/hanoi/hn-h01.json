@@ -1,0 +1,28 @@
+{
+  "id": "hn-h01",
+  "type": "hanoi",
+  "difficulty": "hard",
+  "no": 4,
+  "prompt": {
+    "en": "Move the discs until they match the goal.",
+    "vi": "Chuyển các đĩa về đúng như hình đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "The largest disc needs to move only once. For that, the four others must all stand on the middle peg.",
+      "vi": "Đĩa lớn nhất chỉ cần đi một lần. Khi đó cả bốn đĩa kia phải đứng ở cọc giữa."
+    },
+    {
+      "en": "Then settle the discs that are not in place yet, the largest first.",
+      "vi": "Sau đó xếp những đĩa chưa đúng chỗ, đĩa lớn trước."
+    }
+  ],
+  "data": {
+    "start": "12100",
+    "goal": "00212"
+  }
+}

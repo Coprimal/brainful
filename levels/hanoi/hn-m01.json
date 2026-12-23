@@ -1,0 +1,28 @@
+{
+  "id": "hn-m01",
+  "type": "hanoi",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Move the discs until they match the goal.",
+    "vi": "Chuyển các đĩa về đúng như hình đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Before the largest disc can go to the right peg, the two smaller ones must wait on the middle peg.",
+      "vi": "Muốn đĩa lớn nhất sang cọc phải thì hai đĩa nhỏ hơn phải chờ ở cọc giữa."
+    },
+    {
+      "en": "To bring the second disc to the middle peg, the smallest one must first go the other way.",
+      "vi": "Muốn đưa đĩa thứ hai sang cọc giữa thì đĩa nhỏ nhất phải đi hướng khác trước."
+    }
+  ],
+  "data": {
+    "start": "000",
+    "goal": "222"
+  }
+}

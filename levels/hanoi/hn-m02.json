@@ -1,0 +1,28 @@
+{
+  "id": "hn-m02",
+  "type": "hanoi",
+  "difficulty": "medium",
+  "no": 3,
+  "prompt": {
+    "en": "Move the discs until they match the goal.",
+    "vi": "Chuyển các đĩa về đúng như hình đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Think from the largest disc: what lies on it has to go first.",
+      "vi": "Nghĩ từ đĩa lớn nhất: thứ nằm trên nó phải đi trước."
+    },
+    {
+      "en": "Once the largest disc is in place, the other three are a smaller tower of their own.",
+      "vi": "Khi đĩa lớn nhất đã đúng chỗ, ba đĩa còn lại là một tháp nhỏ hơn."
+    }
+  ],
+  "data": {
+    "start": "0110",
+    "goal": "2222"
+  }
+}
