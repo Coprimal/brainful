@@ -262,7 +262,7 @@
   box-shadow: var(--shadow-sm);
   color: var(--ink);
   font-size: var(--text-base);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   font-variant-numeric: tabular-nums;
   line-height: 1;
   cursor: pointer;
