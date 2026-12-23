@@ -9,7 +9,7 @@ import { removeText } from "../store/storage.ts";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
 import { toast } from "../ui/Toast";
-import { draftKey } from "./draft.ts";
+import { creationsPath, draftKey } from "./draft.ts";
 import "./strings.ts";
 
 // What both pages do with whole drafts: make one, delete one.
@@ -49,11 +49,14 @@ export function useNewDraft() {
 /** Asks, then deletes the draft, here and on the server. */
 export function DeleteDialog({
   id,
+  owner,
   title,
   onDeleted,
   onClose,
 }: {
   id: string;
+  /** The id of whose draft it is. */
+  owner: string;
   title: string;
   onDeleted(): void;
   onClose(): void;
@@ -65,7 +68,7 @@ export function DeleteDialog({
   const remove = async () => {
     setBusy(true);
     try {
-      await api("DELETE", `/api/creations/${id}`);
+      await api("DELETE", creationsPath(owner, `/${id}`));
     } catch (e) {
       // 404: deleted already, in another tab.
       if (!isStatus(e, 404)) {

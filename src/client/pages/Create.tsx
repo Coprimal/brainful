@@ -3,29 +3,33 @@ import type { Difficulty } from "../../core/level.ts";
 import { openSignIn } from "../account/SignIn";
 import { api } from "../api.ts";
 import { DeleteDialog, useNewDraft } from "../create/actions.tsx";
-import { draftsClosing } from "../create/draft.ts";
+import { creationsPath, draftsClosing } from "../create/draft.ts";
+import { useOwner } from "../create/owner.ts";
 import "../create/create.css";
 import "../create/strings.ts";
 import "../home/home.css";
 import { useLocale, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import "../shop/shop.css";
-import { useMe } from "../store/game.ts";
 import { isRecord } from "../store/guest.ts";
 import { type ClientType, clientType, clientTypes } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { DifficultyChip } from "../ui/Chip";
 
-/** /create: the player's own levels, and a new one. */
+/** /create: the player's own levels (or the admin's), and a new one. */
 export function Create() {
   const t = useT();
-  const me = useMe();
+  const owner = useOwner();
   return (
     <section class="page-body create">
       <h1 class="page-title">{t("create.title")}</h1>
-      {me ? (
-        <MyLevels key={me.id} player={me.id} />
-      ) : (
+      {owner && <MyLevels key={owner.id} player={owner.id} />}
+      {owner === undefined && (
+        <span class="wait" role="status" aria-label={t("common.loading")}>
+          <span class="spinner" />
+        </span>
+      )}
+      {owner === null && (
         <div class="profile__guest">
           <p>{t("create.guest")}</p>
           <Button onClick={openSignIn}>{t("signIn.button")}</Button>
@@ -85,7 +89,7 @@ function useMyLevels(player: string) {
   const load = () => {
     const at = ++turn.current;
     setFailed(false);
-    api("GET", "/api/creations").then(
+    api("GET", creationsPath(player)).then(
       (raw) => {
         const list = isRecord(raw) && Array.isArray(raw.entries);
         const entries = list ? (raw.entries as unknown[]) : [];
@@ -133,7 +137,7 @@ function MyLevels({ player }: { player: string }) {
             onCopy={() =>
               make(entry.id, async () => {
                 await draftsClosing(); // its last edit belongs in the copy
-                return api("POST", `/api/creations/${entry.id}/copy`);
+                return api("POST", creationsPath(player, `/${entry.id}/copy`));
               })
             }
             onDelete={
@@ -165,7 +169,7 @@ function MyLevels({ player }: { player: string }) {
                   make(id, async () => {
                     const level = (await editor()).blank();
                     const body = { type: id, doc: { level } };
-                    return api("POST", "/api/creations", body);
+                    return api("POST", creationsPath(player), body);
                   })
                 }
               >
@@ -199,6 +203,7 @@ function MyLevels({ player }: { player: string }) {
       {deleting && (
         <DeleteDialog
           id={deleting.id}
+          owner={player}
           title={deleting.title}
           onDeleted={() => drop(deleting.id)}
           onClose={() => setDeleting(null)}

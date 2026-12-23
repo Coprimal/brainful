@@ -70,6 +70,9 @@ it empty to keep admin mode off.
 The local site (`pnpm dev`, on `http://localhost`) is always in admin mode, no
 password needed.
 
+The admin can make levels on `/create` without signing in. Those drafts belong
+to the admin; a signed-in player sees their own there.
+
 ## Sign-in
 
 Google and GitHub, in `src/worker/auth.ts`. A provider stays off until its

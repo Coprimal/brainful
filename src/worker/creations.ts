@@ -11,7 +11,8 @@ import { json, NO_STORE, parseBody } from "./api.ts";
 import type { Call } from "./play.ts";
 
 // A player's own levels. Every statement names the owner, so another player's
-// id is simply not found.
+// id is simply not found. The owner can be ADMIN_OWNER (play.ts), which has no
+// row in `players`: do not join it.
 
 const answer = (body: unknown, status = 200) => json(body, status, NO_STORE);
 const refuse = (error: string, status: number) => answer({ error }, status);

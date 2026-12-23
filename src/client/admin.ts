@@ -7,7 +7,11 @@ import { useGame } from "./store/game.ts";
 // request for it.
 const FLAG = "brainful.admin";
 
-let admin = false;
+/** The local site is always in admin mode; a build drops that check. */
+const worthAsking = () => import.meta.env.DEV || flagged();
+
+/** Undefined: this browser is worth asking about, and has no answer yet. */
+let admin: boolean | undefined = worthAsking() ? undefined : false;
 let asked = false;
 const listeners = new Set<(admin: boolean) => void>();
 
@@ -77,16 +81,20 @@ export async function adminLogout(): Promise<boolean> {
 }
 
 /** Whether this browser is in admin mode; false until the worker says so. */
-export function useAdmin(): boolean {
+export const useAdmin = (): boolean => useAdminAnswer() ?? false;
+
+/** The same, but undefined while the worker is being asked. */
+export function useAdminAnswer(): boolean | undefined {
   const [on, setOn] = useState(admin);
   useEffect(() => {
     listeners.add(setOn);
     setOn(admin);
-    // The local site is always in admin mode; a build drops this check.
-    if (!asked && (import.meta.env.DEV || flagged())) {
+    if (!asked && worthAsking()) {
       asked = true;
       adminStatus().catch(() => {
         asked = false; // the next page asks again
+        admin ??= false;
+        for (const listener of listeners) listener(admin);
       });
     }
     return () => {

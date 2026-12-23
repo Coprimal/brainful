@@ -55,6 +55,11 @@ addMessages({
     "save.signed-out":
       "You are signed out. Your edits are kept in this browser; sign in to save them.",
     "save.signedOutFirst": "You are signed out. Sign in to open this level.",
+    "save.adminEnded":
+      "Admin mode has ended. Your edits are kept in this browser; turn it on again to save them.",
+    "save.adminEndedFirst":
+      "Admin mode has ended. Turn it on again to open this level.",
+    "save.toAdmin": "Go to Admin",
     "save.elsewhere": "You are editing this level in another tab.",
     "save.editHere": "Edit here",
     "save.gone": "This level is no draft any more, so it cannot be changed.",
@@ -127,6 +132,11 @@ addMessages({
     "save.signed-out":
       "Bạn đã đăng xuất. Các thay đổi vẫn được giữ trong trình duyệt này; hãy đăng nhập để lưu.",
     "save.signedOutFirst": "Bạn đã đăng xuất. Hãy đăng nhập để mở màn này.",
+    "save.adminEnded":
+      "Chế độ admin đã kết thúc. Các thay đổi vẫn được giữ trong trình duyệt này; hãy bật lại để lưu.",
+    "save.adminEndedFirst":
+      "Chế độ admin đã kết thúc. Hãy bật lại để mở màn này.",
+    "save.toAdmin": "Đến trang Admin",
     "save.elsewhere": "Bạn đang chỉnh sửa màn này ở một thẻ khác.",
     "save.editHere": "Chỉnh sửa ở đây",
     "save.gone": "Màn này không còn là bản nháp nên không sửa được nữa.",

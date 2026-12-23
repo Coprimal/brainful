@@ -4,7 +4,7 @@ import {
   draftKey,
   openDraft,
 } from "../../src/client/create/draft.ts";
-import { cleanTitle } from "../../src/core/creation.ts";
+import { ADMIN_OWNER, cleanTitle } from "../../src/core/creation.ts";
 
 const ID = "made-abcdefghijkl";
 const KEY = draftKey(ID);
@@ -40,6 +40,7 @@ function world() {
     disk,
     locks,
     gets: 0,
+    path: "" as unknown, // of the last request
     down: false, // no load gets an answer
     level: { rev: 1, title: "One", doc: "a" as unknown, status: "draft" },
     player: "ann", // signed in; the level is hers
@@ -69,7 +70,8 @@ function world() {
     w.level = { ...level, rev: rev + 1, title, doc };
     return Response.json({ rev: rev + 1 });
   }
-  const fetch = async (_path: unknown, init?: RequestInit) => {
+  const fetch = async (path: unknown, init?: RequestInit) => {
+    w.path = path;
     const mine = w.player === "ann";
     const notFound = () =>
       Response.json({ error: "not-found" }, { status: 404 });
@@ -401,6 +403,12 @@ describe("two players in one browser", () => {
     await pass(5_000);
     expect(w.level.doc).toBe("b");
     expect(w.copy()).toBeNull();
+
+    // Only the admin's requests ask for the admin's drafts.
+    expect(w.path).toBe(`/api/creations/${ID}`);
+    w.player = ADMIN_OWNER;
+    await w.open();
+    expect(w.path).toBe(`/api/creations/${ID}?as=admin`);
   });
 });
 

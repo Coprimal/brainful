@@ -7,6 +7,11 @@ export const MAX_PUBLISHED_A_DAY = 5;
 /** Of the document's JSON text, in UTF-8. */
 export const MAX_DOC_BYTES = 12 * 1024;
 export const TITLE_MAX = 40; // code points
+/**
+ * Owns what the admin makes without signing in, on requests with `?as=admin`.
+ * Not a player: it has no row in `players`, whose ids are UUIDs.
+ */
+export const ADMIN_OWNER = "admin";
 
 const ID = /^made-[a-z0-9]{12}$/;
 const ID_CHARS = "abcdefghijklmnopqrstuvwxyz0123456789";

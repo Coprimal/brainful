@@ -8,7 +8,7 @@ import {
   useState,
 } from "preact/hooks";
 import { useLocation } from "preact-iso";
-import { isCreationId, TITLE_MAX } from "../../core/creation.ts";
+import { ADMIN_OWNER, isCreationId, TITLE_MAX } from "../../core/creation.ts";
 import type { Level, LevelFile } from "../../core/level.ts";
 import type { LevelType } from "../../core/registry.ts";
 import { openSignIn } from "../account/SignIn";
@@ -25,6 +25,7 @@ import {
   undo,
 } from "../create/doc.ts";
 import {
+  creationsPath,
   type Draft,
   type DraftState,
   type DraftStatus,
@@ -34,13 +35,12 @@ import {
 import { canPlay, EvalPanel } from "../create/EvalPanel";
 import type { EditorModule, EditorResult } from "../create/editor.ts";
 import { type CheckResult, openChecker } from "../create/evaluate.ts";
+import { type Owner, useOwner } from "../create/owner.ts";
 import "../create/create.css";
 import "../create/strings.ts";
 import { useLocale, useT } from "../i18n";
 import { LevelShell } from "../level/LevelShell";
 import { trialRun } from "../level/run-trial.ts";
-import type { Me } from "../store/account.ts";
-import { useMe } from "../store/game.ts";
 import { defaultStore, removeText } from "../store/storage.ts";
 import { type ClientType, clientType, type ViewProps } from "../types/registry";
 import { Button } from "../ui/Button";
@@ -50,9 +50,10 @@ import { LevelSkeleton } from "./LevelSkeleton";
 /** /create/:id: the level editor; ?play=1: a test play of the level. */
 export function Edit({ id = "" }: { id?: string }) {
   const t = useT();
-  const me = useMe();
+  const owner = useOwner();
   if (!isCreationId(id)) return <Message>{t("edit.notFound")}</Message>;
-  if (!me) {
+  if (owner === undefined) return <Loading />;
+  if (!owner) {
     return (
       <Message>
         {t("edit.guest")}
@@ -60,8 +61,8 @@ export function Edit({ id = "" }: { id?: string }) {
       </Message>
     );
   }
-  // Another player, or none: this draft is closed, never saved as theirs.
-  return <OpenLevel key={`${me.id} ${id}`} id={id} me={me} />;
+  // Another owner, or none: this draft is closed, never saved as theirs.
+  return <OpenLevel key={`${owner.id} ${id}`} id={id} owner={owner} />;
 }
 
 function BackLink() {
@@ -81,6 +82,35 @@ function Message({ children }: { children: ComponentChildren }) {
       <BackLink />
       <div class="edit__message">{children}</div>
     </section>
+  );
+}
+
+/** The page's shape until the level is here; `children` go below. */
+function Loading({ children }: { children?: ComponentChildren }) {
+  const t = useT();
+  const { query } = useLocation();
+  if (query.play === "1") return <LevelSkeleton />;
+  return (
+    <section class="page-body" aria-busy="true">
+      <BackLink />
+      <div class="skel-level__stage">
+        <span class="skel skel--board" />
+        <span class="wait" role="status" aria-label={t("common.loading")}>
+          <span class="spinner" />
+        </span>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/** The admin's way back in: there is no player to sign in as. */
+function AdminLink() {
+  const t = useT();
+  return (
+    <a class="btn btn--secondary btn--sm" href="/admin">
+      {t("save.toAdmin")}
+    </a>
   );
 }
 
@@ -120,11 +150,11 @@ function useEditor(client: ClientType | undefined) {
   return { editor, load };
 }
 
-/** Keyed by the player and the level: one open draft, also in a test play. */
-function OpenLevel({ id, me }: { id: string; me: Me }) {
+/** Keyed by the owner and the level: one open draft, also in a test play. */
+function OpenLevel({ id, owner }: { id: string; owner: Owner }) {
   const t = useT();
   const play = useLocation().query.play === "1";
-  const [draft, state] = useDraft(id, me.id);
+  const [draft, state] = useDraft(id, owner.id);
   const { loaded, status, type } = state;
   const client = type === null ? undefined : clientType(type);
   const { editor, load } = useEditor(client);
@@ -146,10 +176,15 @@ function OpenLevel({ id, me }: { id: string; me: Me }) {
     );
   }
   if (client && editor && state.doc !== undefined) {
-    return <Editor {...{ draft, state, id, me, play, client, editor }} />;
+    return <Editor {...{ draft, state, id, owner, play, client, editor }} />;
   }
   if (status === "signed-out") {
-    return (
+    return owner.id === ADMIN_OWNER ? (
+      <Message>
+        {t("save.adminEndedFirst")}
+        <AdminLink />
+      </Message>
+    ) : (
       <Message>
         {t("save.signedOutFirst")}
         <Button onClick={openSignIn}>{t("signIn.button")}</Button>
@@ -165,22 +200,14 @@ function OpenLevel({ id, me }: { id: string; me: Me }) {
       </Message>
     );
   }
-  if (play) return <LevelSkeleton />;
   return (
-    <section class="page-body" aria-busy="true">
-      <BackLink />
-      <div class="skel-level__stage">
-        <span class="skel skel--board" />
-        <span class="wait" role="status" aria-label={t("common.loading")}>
-          <span class="spinner" />
-        </span>
-      </div>
+    <Loading>
       {status === "offline" && (
         <p class="note" role="status">
           {t("save.notLoaded")}
         </p>
       )}
-    </section>
+    </Loading>
   );
 }
 
@@ -195,7 +222,7 @@ function Editor({
   draft,
   state,
   id,
-  me,
+  owner,
   play,
   client,
   editor,
@@ -203,7 +230,7 @@ function Editor({
   draft: Draft;
   state: DraftState;
   id: string;
-  me: Me;
+  owner: Owner;
   play: boolean;
   client: ClientType;
   editor: EditorModule;
@@ -284,7 +311,7 @@ function Editor({
           id,
           type: state.type ?? "",
           difficulty: difficulty ?? "easy", // the shell shows only the run's
-          credit: { name: me.nickname },
+          credit: { name: owner.name },
           data,
         }}
         difficulty={difficulty}
@@ -303,7 +330,7 @@ function Editor({
   if (play && !noPlay) return <LevelSkeleton />;
 
   const editable = takesEdits(state);
-  const notice = <Notice draft={draft} state={state} id={id} />;
+  const notice = <Notice {...{ draft, state, id, owner }} />;
   if (!stored || !found) {
     return (
       <Message>
@@ -311,6 +338,7 @@ function Editor({
         <Broken
           draft={draft}
           id={id}
+          owner={owner}
           title={state.title}
           disabled={!editable}
           onStartOver={() => write({ level: editor.blank() }, NO_HISTORY)}
@@ -349,7 +377,7 @@ function Editor({
             />
           </>
         )}
-        <SavedState state={state} />
+        <SavedState state={state} owner={owner} />
         {!readOnly && (
           <Button
             icon="play"
@@ -456,8 +484,14 @@ function TitleField({
 }
 
 /** The sentence of a state that asks for something; else undefined. */
-function noticeOf({ status, unsent }: DraftState): string | undefined {
+function noticeOf(
+  { status, unsent }: DraftState,
+  owner: Owner,
+): string | undefined {
   if (status === "gone") return unsent ? "save.goneUnsent" : "save.gone";
+  if (status === "signed-out" && owner.id === ADMIN_OWNER) {
+    return "save.adminEnded";
+  }
   const asks = ["conflict", "signed-out", "elsewhere", "refused"];
   return asks.includes(status) ? `save.${status}` : undefined;
 }
@@ -476,10 +510,10 @@ const WORDS: Record<DraftStatus, string> = {
 };
 
 /** In a word or two, always on one spot; Notice says more. */
-function SavedState({ state }: { state: DraftState }) {
+function SavedState({ state, owner }: { state: DraftState; owner: Owner }) {
   const t = useT();
   const { status, loaded } = state;
-  const notice = noticeOf(state);
+  const notice = noticeOf(state, owner);
   const waits = ["loading", "unsaved", "saving"].includes(status);
   const offline = status === "offline" && !loaded;
   const text = t(offline ? "save.notLoaded" : WORDS[status]);
@@ -503,23 +537,26 @@ function Notice({
   draft,
   state,
   id,
+  owner,
 }: {
   draft: Draft;
   state: DraftState;
   id: string;
+  owner: Owner;
 }) {
   const t = useT();
   const { busy, make } = useNewDraft();
-  const text = noticeOf(state);
+  const text = noticeOf(state, owner);
   if (!text) return null;
   const { status, unsent } = state;
   const copy = () =>
     make("copy", async () => {
       const now = draft.state();
-      if (!now.unsent) return api("POST", `/api/creations/${id}/copy`);
+      if (!now.unsent)
+        return api("POST", creationsPath(owner.id, `/${id}/copy`));
       // The server does not have the last edits: they are only here.
       const level = { type: now.type, ...draft.toSave() };
-      const made = await api("POST", "/api/creations", level);
+      const made = await api("POST", creationsPath(owner.id), level);
       // An edit made meanwhile is not in the new draft: this one keeps it.
       if (draft.state() === now) removeText(draftKey(id));
       return made;
@@ -535,7 +572,12 @@ function Notice({
       {status === "conflict" && button("save.keepMine", draft.keepMine)}
       {status === "conflict" && button("save.useOther", draft.useOther)}
       {status === "elsewhere" && button("save.editHere", draft.editHere)}
-      {status === "signed-out" && button("signIn.button", openSignIn)}
+      {status === "signed-out" &&
+        (owner.id === ADMIN_OWNER ? (
+          <AdminLink />
+        ) : (
+          button("signIn.button", openSignIn)
+        ))}
       {(status === "refused" ||
         (status === "gone" &&
           (unsent || state.serverStatus !== "removed"))) && (
@@ -557,12 +599,14 @@ function Notice({
 function Broken({
   draft,
   id,
+  owner,
   title,
   disabled,
   onStartOver,
 }: {
   draft: Draft;
   id: string;
+  owner: Owner;
   title: string;
   disabled: boolean;
   onStartOver(): void;
@@ -594,6 +638,7 @@ function Broken({
       {deleting && (
         <DeleteDialog
           id={id}
+          owner={owner.id}
           title={title}
           onDeleted={deleted}
           onClose={() => setDeleting(false)}

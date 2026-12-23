@@ -1,4 +1,4 @@
-import { cleanTitle, isCreationId } from "../../core/creation.ts";
+import { ADMIN_OWNER, cleanTitle, isCreationId } from "../../core/creation.ts";
 import { isRecord } from "../store/guest.ts";
 import {
   parseJson,
@@ -92,6 +92,13 @@ const TIMEOUT_MS = 15_000;
 /** No request leaves in these. */
 const STOPPED: DraftStatus[] = ["conflict", "elsewhere", "gone", "refused"];
 
+/**
+ * Every request for an owner's levels goes here; `rest` follows the list's
+ * path. The admin's own say so: the worker takes all others for a player's.
+ */
+export const creationsPath = (owner: string, rest = "") =>
+  `/api/creations${rest}${owner === ADMIN_OWNER ? `?as=${ADMIN_OWNER}` : ""}`;
+
 /** Where the copy lies, for a page that deletes a draft or has copied it. */
 export const draftKey = (id: string) => storeKey(`draft.${id}`);
 
@@ -160,9 +167,10 @@ export const draftsClosing = () => closing;
 export function openDraft(deps: {
   id: string;
   /**
-   * The signed-in player's id. When another one signs in, the page closes this
-   * draft. They cannot write over the copy: the server answers 404 for a draft
-   * that is not theirs, so without a copy of their own it never loads.
+   * The owner: the signed-in player's id, or ADMIN_OWNER. When it becomes
+   * another one, the page closes this draft. They cannot write over the copy:
+   * the server answers 404 for a draft that is not theirs, so without a copy
+   * of their own it never loads.
    */
   player: string;
   fetch: typeof fetch;
@@ -259,7 +267,7 @@ export function openDraft(deps: {
   /** Status 0: no answer, or not one of our worker's (they are all JSON). */
   async function call(method: "GET" | "PUT", version?: Version) {
     try {
-      const res = await fetch(`/api/creations/${id}`, {
+      const res = await fetch(creationsPath(player, `/${id}`), {
         method,
         signal: AbortSignal.timeout(TIMEOUT_MS),
         ...(version && {
