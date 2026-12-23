@@ -13,7 +13,7 @@
 .shell__bar {
   --control-h: 40px;
   border-bottom: 1px solid var(--line);
-  background: var(--subtle);
+  background: var(--bar);
 }
 
 .shell__bar .btn--icon .icon {
@@ -22,7 +22,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  /* The default hover tint is the bar colour itself */
+  /* The default hover tint is too close to the bar colour */
   .shell__bar .btn--icon:hover:not(:disabled),
   .shell__bar .btn--ghost:hover:not(:disabled) {
     background: var(--line);
@@ -46,7 +46,7 @@
   inset: 0;
   z-index: -1;
   box-shadow:
-    0 0 0 100vmax var(--subtle),
+    0 0 0 100vmax var(--bar),
     0 1px 0 100vmax var(--line);
   clip-path: inset(0 -100vmax -1px);
 }

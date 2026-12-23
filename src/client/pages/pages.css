@@ -310,13 +310,13 @@
 }
 
 .skel-level__bar {
-  background: var(--subtle);
+  background: var(--bar);
   /* Full-bleed band without 100vw (which overflows by the scrollbar width):
      the colour and the bottom line are painted by shadows and clipped to
      the band's own height, so nothing adds to the scrollable width. */
   border-bottom: 0;
   box-shadow:
-    0 0 0 100vmax var(--subtle),
+    0 0 0 100vmax var(--bar),
     0 1px 0 100vmax var(--line);
   clip-path: inset(0 -100vmax -1px);
 }
