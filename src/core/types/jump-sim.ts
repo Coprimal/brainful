@@ -5,7 +5,7 @@ import type { VerifyResult } from "./common.ts";
 // the level guard, one leap, the replay and the shortest way.
 //
 // A level is a text map, one string per row (all rows the same length): a
-// digit 1 to 6 a cell to leap on from, `*` the goal, `.` no cell; and where
+// digit 1 to 6 a cell to leap on from, `*` the goal, `.` an empty cell; and where
 // the piece starts, [column, row]. A leap goes straight, exactly as many cells
 // as the number under the piece says. It must land on a cell; what lies
 // between does not matter, and a cell may be used again. The level is solved
@@ -22,7 +22,7 @@ export type Dir = (typeof DIRS)[number];
 export type JumpData = { rows: string[]; start: [number, number] };
 
 /** Cell i is (i % w, floor(i / w)). `far[i]`: how far a leap goes from there,
- * 0 on the goal, -1 where there is no cell. */
+ * 0 on the goal, -1 on an empty cell. */
 export type Board = {
   w: number;
   h: number;

@@ -11,11 +11,13 @@ export const Flag = () => (
   </g>
 );
 
-/** A cell: how far a leap goes from it, or the goal; `been`: used before. */
+/** A cell: how far a leap goes from it, or the goal, or nothing where no leap
+ * lands (-1); `been`: used before. */
 export const Cell = ({ far, been }: { far: number; been?: boolean }) => (
   <>
     {been && <Been />}
-    {far === 0 ? <Flag /> : <Far n={far} />}
+    {far === 0 && <Flag />}
+    {far > 0 && <Far n={far} />}
   </>
 );
 

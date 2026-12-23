@@ -308,7 +308,7 @@ function JumpBoard(props: ViewProps & { board: Board }) {
       >
         <Outline
           b={cells}
-          draw={(i) => <Cell far={b.far[i] ?? 0} been={walk.includes(i)} />}
+          draw={(i) => <Cell far={b.far[i] ?? -1} been={walk.includes(i)} />}
         />
         {ways.map(({ dir, to }) => (
           <g

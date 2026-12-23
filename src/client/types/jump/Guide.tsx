@@ -114,7 +114,7 @@ function Player() {
 /** A row of cells, the piece's leap to the right drawn over them. */
 function Row({ strip: { row, been = [] } }: { strip: Strip }) {
   const far = [...row].map((c) => (c === "*" ? 0 : c === "." ? -1 : Number(c)));
-  const b = { w: far.length, h: 1, open: far.map((n) => n >= 0) };
+  const b = { w: far.length, h: 1, open: far.map(() => true) };
   const to = far[0] ?? 0;
   const mid = 0.5 + to / 2;
   return (
@@ -127,7 +127,7 @@ function Row({ strip: { row, been = [] } }: { strip: Strip }) {
         b={b}
         draw={(i) => (
           <>
-            <Cell far={far[i] ?? 0} been={been.includes(i)} />
+            <Cell far={far[i] ?? -1} been={been.includes(i)} />
             {i === to && <Way />}
             {i === 0 && <Piece far={to} />}
           </>

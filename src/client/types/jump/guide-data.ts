@@ -34,8 +34,8 @@ export const RULES: readonly { text: DemoText; strip: Strip }[] = [
   },
   {
     text: {
-      en: "It leaps over any cell, even over a gap.",
-      vi: "Nó nhảy qua mọi ô, kể cả chỗ trống.",
+      en: "It leaps over any cell. It can't land on an empty one.",
+      vi: "Nhảy qua ô nào cũng được, nhưng không đáp vào ô trống.",
     },
     strip: { row: "3.21" },
   },

@@ -20,11 +20,12 @@ import { swipeDir } from "../../board/steps.ts";
 export type { Board, Dir };
 export type Way = { dir: Dir; to: number };
 
-/** The board as cells, for its drawing. */
+/** The board as cells, for its drawing: an empty one, where no leap lands, is
+ * a cell like the others, only without a number. */
 export const cellsOf = (b: Board): Cells => ({
   w: b.w,
   h: b.h,
-  open: b.far.map((n) => n >= 0),
+  open: b.far.map(() => true),
 });
 
 /** The cells the piece has been on, the start first; only the start when
