@@ -205,6 +205,12 @@ html:has(.edit__top) {
     padding: 0;
   }
 
+  .edit__help .icon {
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.5;
+  }
+
   .edit__help > span {
     position: absolute;
     width: 1px;
