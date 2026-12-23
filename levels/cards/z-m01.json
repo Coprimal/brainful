@@ -4,8 +4,8 @@
   "difficulty": "medium",
   "no": 2,
   "prompt": {
-    "en": "Pick the four cards that keep every rule.",
-    "vi": "Chọn bốn lá bài thoả mãn mọi luật."
+    "en": "Pick four cards, low to high, that keep every rule.",
+    "vi": "Chọn bốn lá từ nhỏ đến lớn, đúng mọi luật."
   },
   "credit": {
     "name": "Brainful"

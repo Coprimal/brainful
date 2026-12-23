@@ -45,8 +45,8 @@ export type Strip =
 export const RULES: readonly { text: DemoText; strip: Strip }[] = [
   {
     text: {
-      en: "The four cards line up by themselves, from low to high.",
-      vi: "Bốn lá đã chọn tự xếp từ nhỏ đến lớn.",
+      en: "Cards line up from low to high: the first is the lowest.",
+      vi: "Các lá xếp từ nhỏ đến lớn: lá thứ nhất nhỏ nhất.",
     },
     strip: { kind: "row", lit: [] },
   },
@@ -100,8 +100,8 @@ export const RULES: readonly { text: DemoText; strip: Strip }[] = [
 
 /** The instruction. */
 export const TEXT: DemoText = {
-  en: "Tap the four cards that keep every rule.",
-  vi: "Chạm bốn lá bài thoả mãn mọi luật.",
+  en: "Tap four cards, from low to high, that keep every rule.",
+  vi: "Chạm bốn lá, xếp từ nhỏ đến lớn, đúng mọi luật.",
 };
 
 /** Keyboard play, for How to play on computers (keys as on the caps). */
