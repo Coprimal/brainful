@@ -1,6 +1,7 @@
 import { useLocale, useT } from "../i18n";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
+import { NextLevel } from "./NextLevel";
 import type { PastSolve, RunCard } from "./run.ts";
 import "./strings";
 import { formatClock } from "./Timer";
@@ -10,12 +11,21 @@ type Props = {
   card: RunCard;
   /** The next level's ID in play order. */
   next?: string;
+  /** The list of this type's levels. */
+  typeHref?: string;
   onPlayAgain(): void;
   onShare?(): void;
 };
 
 /** A level solved before: when, how fast, and what to do now. */
-export function SolvedView({ solve, card, next, onPlayAgain, onShare }: Props) {
+export function SolvedView({
+  solve,
+  card,
+  next,
+  typeHref,
+  onPlayAgain,
+  onShare,
+}: Props) {
   const t = useT();
   const locale = useLocale();
   const date = new Date(solve.at).toLocaleDateString(locale, {
@@ -48,12 +58,7 @@ export function SolvedView({ solve, card, next, onPlayAgain, onShare }: Props) {
         <Button variant="secondary" onClick={onPlayAgain}>
           {t("level.playAgain")}
         </Button>
-        {next && (
-          <a class="btn btn--primary btn--md" href={`/play/${next}`}>
-            {t("level.nextLevel")}
-            <Icon name="next" size={16} />
-          </a>
-        )}
+        {next && <NextLevel next={next} typeHref={typeHref} />}
         {!next && card.action && (
           <a class="btn btn--primary btn--md" href={card.action.href}>
             {t(card.action.label)}

@@ -519,6 +519,7 @@ export function LevelShell({
   };
   const share = run.share && shareLevel;
   const Feedback = run.feedback;
+  const typeHref = `/type/${level.type}`;
 
   return (
     <section
@@ -528,7 +529,7 @@ export function LevelShell({
       <ShellTopBar
         typeName={name}
         art={art}
-        typeHref={`/type/${level.type}`}
+        typeHref={typeHref}
         no={level.no}
         label={run.label}
         by={run.by}
@@ -580,6 +581,7 @@ export function LevelShell({
           solve={past}
           card={run.card}
           next={next}
+          typeHref={typeHref}
           onPlayAgain={playAgain}
           onShare={share}
         />
@@ -591,6 +593,7 @@ export function LevelShell({
           earned={earned}
           card={run.card}
           next={next}
+          typeHref={typeHref}
           onPlayAgain={playAgain}
           onShare={share}
         />

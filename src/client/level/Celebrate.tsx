@@ -5,6 +5,7 @@ import { Button } from "../ui/Button";
 import { DifficultyChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
 import { Stars } from "./Hints";
+import { NextLevel } from "./NextLevel";
 import type { RunCard } from "./run.ts";
 import "./strings";
 import { formatClock } from "./Timer";
@@ -19,6 +20,8 @@ type Props = {
   card?: RunCard;
   /** The next level's ID in play order; none: only the card's action, or Home. */
   next?: string;
+  /** The list of this type's levels. */
+  typeHref?: string;
   onPlayAgain(): void;
   onShare?(): void;
 };
@@ -35,6 +38,7 @@ export function Celebrate({
   earned,
   card = OFFICIAL,
   next,
+  typeHref,
   onPlayAgain,
   onShare,
 }: Props) {
@@ -104,10 +108,7 @@ export function Celebrate({
           {t("level.playAgain")}
         </Button>
         {next ? (
-          <a class="btn btn--primary btn--md" href={`/play/${next}`}>
-            {t("level.nextLevel")}
-            <Icon name="next" size={16} />
-          </a>
+          <NextLevel next={next} typeHref={typeHref} />
         ) : (
           <a class="btn btn--primary btn--md" href={home.href}>
             {t(home.label)}
