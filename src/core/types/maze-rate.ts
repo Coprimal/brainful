@@ -5,7 +5,7 @@ import { beside, DIRS, type Dir, parseMaze, shortestWalk } from "./maze-sim.ts";
 // walk to the exit asks of the walker. No budget: the search behind it is
 // bounded by the map's size (see maze-sim.ts).
 
-/** Points for each key the walk needs: a detour, and an order to work out. */
+/** Points for each key that is a detour: an order to work out. */
 const KEY_POINTS = 20;
 /** Points for each junction on the walk: a choice to make. */
 const JUNCTION_POINTS = 3;
@@ -63,9 +63,18 @@ export function rate(data: unknown): Rating | "unrated" {
   );
   // The keys the walk needs: one for each colour of door it goes through.
   const keys = new Set([...visited].map((i) => door[i]).filter((k) => k >= 0));
+  // The detours among them: without its door the walk is shorter. A key that
+  // lies on the way is none, and two keys on one trip are one: when that trip
+  // is a loop, only without both doors.
+  const isShorter = (opens: (k: number) => boolean) => {
+    const opened = { ...maze, door: door.map((d) => (opens(d) ? -1 : d)) };
+    return (shortestWalk(opened) as string).length < moves.length;
+  };
+  const alone = [...keys].filter((k) => isShorter((d) => d === k)).length;
+  const detours = alone || Number(isShorter((d) => keys.has(d)));
 
   const score =
-    KEY_POINTS * keys.size +
+    KEY_POINTS * detours +
     JUNCTION_POINTS * junctions.length +
     DEAD_END_POINTS * deadEnds.length +
     moves.length / STEPS_A_POINT;
