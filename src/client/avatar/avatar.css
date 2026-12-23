@@ -1,0 +1,155 @@
+/* The player avatars (animals.tsx, Avatar.tsx): the six backgrounds and the
+   colours of the heads. Every background is a mid tint, so that white heads
+   and dark ones both stand out on all six. */
+
+.avatar {
+  flex: none;
+  --avatar-ink: color-mix(in oklab, var(--navy-600) 45%, var(--ink));
+  --avatar-white: #fff;
+  --avatar-cream: color-mix(in oklab, var(--sand) 26%, #fff);
+  --avatar-pink: color-mix(in oklab, var(--coral) 86%, #fff);
+  --avatar-red: var(--coral-600);
+  --avatar-orange: color-mix(in oklab, var(--orange) 88%, var(--scarlet));
+  --avatar-amber: color-mix(in oklab, var(--sun) 40%, var(--orange));
+  --avatar-yellow: color-mix(in oklab, var(--sun) 74%, var(--orange));
+  --avatar-rust: var(--orange-600);
+  --avatar-brown: var(--cocoa);
+  --avatar-tan: color-mix(in oklab, var(--sand) 45%, var(--orange-600));
+  --avatar-sand: color-mix(in oklab, var(--sand) 80%, var(--cocoa));
+  --avatar-green: color-mix(in oklab, var(--lime) 45%, var(--lime-600));
+  --avatar-grey: color-mix(in oklab, var(--slate) 62%, var(--navy));
+  --avatar-mist: color-mix(in oklab, var(--slate) 30%, #fff);
+  --avatar-steel: color-mix(in oklab, var(--slate) 25%, var(--navy));
+  --avatar-dark: color-mix(in oklab, var(--navy) 80%, var(--ink));
+  --avatar-mauve: color-mix(in oklab, var(--plum-600) 42%, var(--avatar-steel));
+  --avatar-orchid: color-mix(in oklab, var(--avatar-mauve) 76%, #fff);
+}
+
+/* The backgrounds, by the colour in the id */
+.avatar--1 {
+  --avatar-bg: color-mix(in oklab, var(--coral) 44%, #fff);
+}
+.avatar--2 {
+  --avatar-bg: color-mix(in oklab, var(--sky) 50%, #fff);
+}
+.avatar--3 {
+  --avatar-bg: color-mix(in oklab, var(--sun) 58%, #fff);
+}
+.avatar--4 {
+  --avatar-bg: color-mix(in oklab, var(--mint) 48%, #fff);
+}
+.avatar--5 {
+  --avatar-bg: color-mix(in oklab, var(--violet) 46%, #fff);
+}
+.avatar--6 {
+  --avatar-bg: color-mix(in oklab, var(--navy) 32%, #fff);
+}
+
+/* No avatar: anonymous, or an unknown id */
+.avatar--none {
+  --avatar-bg: var(--line);
+}
+
+/* The fills */
+.avatar-bg {
+  fill: var(--avatar-bg);
+}
+
+.avatar-ink {
+  fill: var(--avatar-ink);
+}
+
+.avatar-white {
+  fill: var(--avatar-white);
+}
+
+.avatar-cream {
+  fill: var(--avatar-cream);
+}
+
+.avatar-pink {
+  fill: var(--avatar-pink);
+}
+
+.avatar-red {
+  fill: var(--avatar-red);
+}
+
+.avatar-orange {
+  fill: var(--avatar-orange);
+}
+
+.avatar-amber {
+  fill: var(--avatar-amber);
+}
+
+.avatar-yellow {
+  fill: var(--avatar-yellow);
+}
+
+.avatar-rust {
+  fill: var(--avatar-rust);
+}
+
+.avatar-brown {
+  fill: var(--avatar-brown);
+}
+
+.avatar-tan {
+  fill: var(--avatar-tan);
+}
+
+.avatar-sand {
+  fill: var(--avatar-sand);
+}
+
+.avatar-green {
+  fill: var(--avatar-green);
+}
+
+.avatar-grey {
+  fill: var(--avatar-grey);
+}
+
+.avatar-mist {
+  fill: var(--avatar-mist);
+}
+
+.avatar-steel {
+  fill: var(--avatar-steel);
+}
+
+.avatar-dark {
+  fill: var(--avatar-dark);
+}
+
+.avatar-mauve {
+  fill: var(--avatar-mauve);
+}
+
+.avatar-orchid {
+  fill: var(--avatar-orchid);
+}
+
+/* Mouths and whiskers; an antler, a trunk's folds, a deer's spots */
+.avatar-line {
+  fill: none;
+  stroke: var(--avatar-ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.avatar-line--antler {
+  stroke: var(--avatar-brown);
+  stroke-width: 2.6;
+}
+
+.avatar-line--crease {
+  stroke: var(--avatar-steel);
+}
+
+.avatar-line--spot {
+  stroke: var(--avatar-white);
+  stroke-width: 2.4;
+}

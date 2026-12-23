@@ -1,6 +1,8 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
+import { ANIMALS, COLORS } from "../../core/avatar.ts";
 import { badges } from "../../core/economy/badges.ts";
+import { Avatar } from "../avatar/Avatar";
 import { Medal, MedalColors } from "../badges/Medal";
 import { SHAPES } from "../badges/shapes";
 import { celebrate } from "../badges/unlock.ts";
@@ -45,6 +47,9 @@ addMessages({
     "styleguide.typeArt": "Type art (56, 48, 24 px)",
     "styleguide.badges": "Badges",
     "styleguide.party": "Unlock {n}",
+    "styleguide.avatars": "Avatars",
+    "styleguide.avatarColors": "The six colors",
+    "styleguide.avatarMask": "Anonymous mask",
   },
   vi: {
     "styleguide.title": "Hướng dẫn kiểu dáng",
@@ -71,6 +76,9 @@ addMessages({
     "styleguide.typeArt": "Hình của từng loại (56, 48, 24 px)",
     "styleguide.badges": "Huy hiệu",
     "styleguide.party": "Mở khóa {n}",
+    "styleguide.avatars": "Ảnh đại diện",
+    "styleguide.avatarColors": "Sáu màu nền",
+    "styleguide.avatarMask": "Mặt nạ ẩn danh",
   },
 });
 
@@ -287,6 +295,47 @@ function BadgePictures() {
             number={i % 3 === 0 ? undefined : i * 10}
           />
         ))}
+      </div>
+    </Section>
+  );
+}
+
+const AVATAR_SIZES = [28, 40, 96];
+
+function Avatars() {
+  const t = useT();
+  return (
+    <Section title={t("styleguide.avatars")}>
+      <div class="row">
+        {ANIMALS.map((animal, i) => (
+          <div class="sg-art" key={animal}>
+            {AVATAR_SIZES.map((size) => (
+              <Avatar
+                key={size}
+                id={`${animal}-${COLORS[i % COLORS.length]}`}
+                size={size}
+              />
+            ))}
+            <code>{animal}</code>
+          </div>
+        ))}
+      </div>
+      <h3 class="sg-sub">{t("styleguide.avatarColors")}</h3>
+      <div class="icons">
+        {COLORS.map((color) => (
+          <div class="icon-cell" key={color}>
+            <Avatar id={`fox-${color}`} size={40} />
+            <code>fox-{color}</code>
+          </div>
+        ))}
+      </div>
+      <h3 class="sg-sub">{t("styleguide.avatarMask")}</h3>
+      <div class="row">
+        <div class="sg-art">
+          {AVATAR_SIZES.map((size) => (
+            <Avatar key={size} id="" size={size} />
+          ))}
+        </div>
       </div>
     </Section>
   );
@@ -693,6 +742,7 @@ export function Styleguide() {
       <Buttons />
       <Icons />
       <BadgePictures />
+      <Avatars />
       <Chips />
       <ToastSection />
       <ModalSection />
