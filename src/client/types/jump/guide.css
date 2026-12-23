@@ -1,0 +1,94 @@
+/* The jump guide: a small board with the game's Undo button beside it, and a
+   strip beside each rule. */
+
+.jumpg-demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+}
+
+.jumpg-board {
+  display: block;
+  width: 164px;
+  height: auto;
+}
+
+.jumpg-undo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.jumpg-strip {
+  display: block;
+  flex: none;
+  width: 92px;
+  height: auto;
+}
+
+/* The way of the leap */
+.jumpg-arc {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 0.09;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A leap moves its piece on: it glides, never fades */
+.demo .jumpg-move[data-after],
+.demo .jumpg-move[data-during] {
+  opacity: 1;
+  transform: none;
+  transition: transform var(--dur-slow) var(--ease-in-out);
+}
+
+.demo .jumpg-move[data-after].is-on,
+.demo .jumpg-move[data-during].is-on {
+  transform: translate(var(--dx), var(--dy));
+}
+
+.jumpg-lift {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.jumpg-move.is-on > .jumpg-lift {
+  animation: jumpg-lift var(--dur-slow) var(--ease-in-out);
+}
+
+@keyframes jumpg-lift {
+  50% {
+    transform: scale(1.32);
+  }
+}
+
+/* The number of the cell it lands on, and that it is lost there: as it lands;
+   until then it keeps the last one */
+.demo .jumpg-face,
+.demo .jumpg-ways.is-on {
+  transition-delay: calc(var(--dur-slow) - var(--dur-fast));
+}
+
+.demo .jumpg-dead.is-on {
+  transition-delay: calc(var(--dur-slow) + var(--dur-base));
+}
+
+.demo .jumpg-tint[data-after] {
+  transform: none;
+}
+
+/* The start's marks, there until the first tap */
+.demo .jumpg-until[data-after] {
+  opacity: 1;
+  transform: none;
+}
+
+.demo .jumpg-until[data-after].is-on {
+  opacity: 0;
+}

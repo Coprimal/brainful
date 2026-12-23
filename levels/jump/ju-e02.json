@@ -1,0 +1,35 @@
+{
+  "id": "ju-e02",
+  "type": "jump",
+  "difficulty": "easy",
+  "no": 2,
+  "prompt": {
+    "en": "Leap by the numbers to reach the flag.",
+    "vi": "Nhảy đúng số ô đã ghi để tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Three leaps are enough.",
+      "vi": "Chỉ cần ba cú nhảy."
+    },
+    {
+      "en": "Go down first.",
+      "vi": "Hãy nhảy xuống trước."
+    }
+  ],
+  "data": {
+    "rows": [
+      "12*",
+      "211",
+      "112"
+    ],
+    "start": [
+      0,
+      0
+    ]
+  }
+}

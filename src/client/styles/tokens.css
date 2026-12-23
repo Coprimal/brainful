@@ -62,6 +62,7 @@
   --leaf: #0fc81e;
   --grape: #5a0078;
   --olive: #645a00;
+  --lilac: #b4b4f0;
 
   /* Neutrals */
   --page: #ffffff;
@@ -114,6 +115,7 @@
   --accent-swap: var(--leaf);
   --accent-shift: var(--grape);
   --accent-twist: var(--olive);
+  --accent-jump: var(--lilac);
 
   /* Spacing */
   --space-1: 4px;

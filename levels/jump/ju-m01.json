@@ -1,0 +1,36 @@
+{
+  "id": "ju-m01",
+  "type": "jump",
+  "difficulty": "medium",
+  "no": 3,
+  "prompt": {
+    "en": "Leap by the numbers to reach the flag.",
+    "vi": "Nhảy đúng số ô đã ghi để tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Work back from the flag: only the two 1s beside it can land on it.",
+      "vi": "Đi ngược từ lá cờ: chỉ hai số 1 nằm cạnh mới nhảy tới nó được."
+    },
+    {
+      "en": "Go left twice first.",
+      "vi": "Trước hết, hãy nhảy sang trái hai lần."
+    }
+  ],
+  "data": {
+    "rows": [
+      "3211",
+      "3232",
+      "31*1",
+      "1223"
+    ],
+    "start": [
+      3,
+      0
+    ]
+  }
+}

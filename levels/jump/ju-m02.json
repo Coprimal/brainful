@@ -1,0 +1,36 @@
+{
+  "id": "ju-m02",
+  "type": "jump",
+  "difficulty": "medium",
+  "no": 4,
+  "prompt": {
+    "en": "Leap by the numbers to reach the flag.",
+    "vi": "Nhảy đúng số ô đã ghi để tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Work back from the flag: only the 1 right below can land on it.",
+      "vi": "Đi ngược từ lá cờ: chỉ số 1 ngay bên dưới mới nhảy tới nó được."
+    },
+    {
+      "en": "Go down, then right.",
+      "vi": "Hãy nhảy xuống, rồi sang phải."
+    }
+  ],
+  "data": {
+    "rows": [
+      "13*2",
+      "1212",
+      "2113",
+      "2221"
+    ],
+    "start": [
+      1,
+      0
+    ]
+  }
+}

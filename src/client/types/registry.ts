@@ -13,6 +13,7 @@ import { cards } from "./cards/entry.ts";
 import { fence } from "./fence/entry.ts";
 import { fleet } from "./fleet/entry.ts";
 import { gems } from "./gems/entry.ts";
+import { jump } from "./jump/entry.ts";
 import { knight } from "./knight/entry.ts";
 import { latin } from "./latin/entry.ts";
 import { lights } from "./lights/entry.ts";
@@ -144,6 +145,7 @@ export const clientTypes = {
   swap,
   shift,
   twist,
+  jump,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */
