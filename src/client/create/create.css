@@ -22,8 +22,16 @@
 
 .create__help {
   position: absolute;
-  top: var(--space-1);
-  inset-inline-end: var(--space-1);
+  top: 2px;
+  inset-inline-end: 2px;
+  color: var(--muted);
+}
+
+/* Big, with a thin line: it must not outweigh the card's art */
+.create__help .icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.25;
 }
 
 .create__wait {
