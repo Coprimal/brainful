@@ -4,15 +4,22 @@ import { json, NO_STORE, notFound } from "./api.ts";
 import { allLevels } from "./levels.ts";
 import type { Call } from "./play.ts";
 
-// Leaderboards: rank, nickname and value, never an id. Hidden players are on
-// none of them. Equal stars go to who got there first. The boards of stars are
-// also there for one puzzle type (`?type=`): the stars of its levels only, so
-// not those of a streak or of the daily three.
+// Leaderboards: rank, nickname, avatar and value, never an id. Anonymous
+// players (`hidden`) keep their rank, with an empty nickname and avatar: nothing
+// tells who they are, nor two of them apart. Equal stars go to who got there
+// first. The boards of stars are also there for one puzzle type (`?type=`): the
+// stars of its levels only, so not those of a streak or of the daily three.
 
 const PAGE_SIZE = 50; // the same in src/client/boards/Board.tsx
 const CACHE_SECONDS = 30;
 
-type Row = { rank: number; nickname: string; value: number; total: number };
+type Row = {
+  rank: number;
+  nickname: string;
+  avatar: string;
+  value: number;
+  total: number;
+};
 
 /**
  * Each board's `player_id, value, reached`; ?1 is its first day. `typed`: it can
@@ -72,12 +79,12 @@ function ranked(
     type === null ? "" : "AND level_id IN (SELECT value FROM json_each(?3))";
   const ids = allLevels.filter((l) => l.type === type).map((l) => l.id);
   return env.DB.prepare(
-    `SELECT rank, nickname, value, total FROM (
-       SELECT b.player_id, p.nickname, b.value, row_number() OVER
+    `SELECT rank, nickname, avatar, value, total FROM (
+       SELECT b.player_id, iif(p.hidden, '', p.nickname) AS nickname,
+         iif(p.hidden, '', p.avatar) AS avatar, b.value, row_number() OVER
          (ORDER BY b.value ${board.order}, b.reached, b.player_id) AS rank,
          count(*) OVER () AS total
        FROM (${board.sql(only)}) b JOIN players p ON p.id = b.player_id
-       WHERE p.hidden = 0
      ) WHERE ${where} ORDER BY rank`,
   ).bind(
     board.from(utcDay(Date.now())),
@@ -188,10 +195,8 @@ export async function typeStats(request: Request, env: Env): Promise<Response> {
   );
 }
 
-/** `GET /api/stats` → `{ players }`: how many are not hidden. */
+/** `GET /api/stats` → `{ players }`: how many there are, anonymous ones too. */
 export const stats = (request: Request, env: Env): Promise<Response> =>
   shared(request, () =>
-    env.DB.prepare(
-      "SELECT count(*) AS players FROM players WHERE hidden = 0",
-    ).first(),
+    env.DB.prepare("SELECT count(*) AS players FROM players").first(),
   );

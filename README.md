@@ -83,8 +83,10 @@ level's title, difficulty and author into the tags that link previews read
 (`src/worker/share-page.ts`). They live in the database, not in `levels/`.
 
 The author's name on a level leads to their page, `/player/<id>`: their stats,
-badges and published levels. A player who turned off "Show me on leaderboards"
-shows only the name and the levels there, and has no page without a level.
+badges and published levels. A player who turned on "Anonymous on the
+leaderboards" keeps their rank there as "Anonymous player"; their levels still
+name them, and their page shows only the name and the levels (no page without a
+level).
 
 A signed-in player can report a level. The admin sees the reports on `/admin`,
 where a level can be removed and restored; a report alone never hides one.

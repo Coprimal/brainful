@@ -1,5 +1,7 @@
+import type { D1Migration } from "cloudflare:test";
 import { env as testEnv } from "cloudflare:workers";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { isAvatar } from "../../src/core/avatar.ts";
 import { cleanNickname, randomNickname } from "../../src/core/nickname.ts";
 import { readCookie, sha256 } from "../../src/worker/api.ts";
 import worker from "../../src/worker/index.ts";
@@ -11,6 +13,7 @@ import {
   idOf,
   JSON_HEADERS,
   ORIGIN,
+  patch,
   post,
   signIn,
   withEnv,
@@ -322,6 +325,7 @@ describe("sessions", () => {
     expect(body).toEqual({
       id: expect.any(String),
       nickname: expect.stringMatching(/^\w+ \w+ \d{3}$/),
+      avatar: expect.any(String),
       hidden: false,
       theme: null,
     });
@@ -436,6 +440,52 @@ describe("nicknames", () => {
       "\ufe0f",
     ]) {
       expect(cleanNickname(bad)).toBeNull();
+    }
+  });
+});
+
+describe("avatars", () => {
+  it("gives a new player one, and stores only a known one", async () => {
+    const cookie = await signIn("Avatar");
+    const avatar = async () =>
+      ((await (await get("/api/me", cookie)).json()) as { avatar: string })
+        .avatar;
+    const first = await avatar();
+    expect(isAvatar(first)).toBe(true);
+    for (const bad of ["", "fox", "fox-7", "unicorn-1", 1, null]) {
+      expect((await patch("/api/me", { avatar: bad }, cookie)).status).toBe(
+        400,
+      );
+    }
+    expect(await avatar()).toBe(first);
+    const other = first === "owl-2" ? "owl-3" : "owl-2";
+    expect((await patch("/api/me", { avatar: other }, cookie)).status).toBe(
+      200,
+    );
+    expect(await avatar()).toBe(other);
+    const { me } = (await (await get("/api/progress", cookie)).json()) as {
+      me: unknown;
+    };
+    expect(me).toMatchObject({ avatar: other });
+  });
+
+  it("gave the older players only known ones", () => {
+    const { TEST_MIGRATIONS } = testEnv as unknown as {
+      TEST_MIGRATIONS: D1Migration[];
+    };
+    const sql =
+      TEST_MIGRATIONS.find((m) => m.name === "0005_avatar.sql")
+        ?.queries.find((q) => q.includes("UPDATE players"))
+        ?.replace(/^\s*--.*$/gm, "") ?? "";
+    const animals: string[] = JSON.parse(sql.match(/\[".*?"\]/s)?.[0] ?? "[]");
+    const [picks, colors] = [...sql.matchAll(/% (\d+)/g)].map((m) => +m[1]);
+    expect(animals.length).toBeGreaterThan(0);
+    expect(picks).toBe(animals.length);
+    expect(colors).toBeGreaterThan(0);
+    for (const animal of animals) {
+      for (let c = 1; c <= (colors ?? 0); c++) {
+        expect(isAvatar(`${animal}-${c}`)).toBe(true);
+      }
     }
   });
 });

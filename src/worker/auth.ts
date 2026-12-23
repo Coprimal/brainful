@@ -1,3 +1,4 @@
+import { randomAvatar } from "../core/avatar.ts";
 import { cleanNickname, randomNickname } from "../core/nickname.ts";
 import {
   cookieName,
@@ -220,11 +221,11 @@ async function playerOf(
        (provider, provider_user_id, player_id, created_at) VALUES (?, ?, ?, ?)`,
     ).bind(provider, userId, id, now),
     env.DB.prepare(
-      `INSERT INTO players (id, nickname, created_at)
-       SELECT ?1, ?2, ?3
+      `INSERT INTO players (id, nickname, avatar, created_at)
+       SELECT ?1, ?2, ?6, ?3
        WHERE EXISTS (SELECT 1 FROM oauth_identities
          WHERE provider = ?4 AND provider_user_id = ?5 AND player_id = ?1)`,
-    ).bind(id, randomNickname(), now, provider, userId),
+    ).bind(id, randomNickname(), now, provider, userId, randomAvatar()),
     env.DB.prepare(
       `SELECT player_id FROM oauth_identities
        WHERE provider = ? AND provider_user_id = ?`,

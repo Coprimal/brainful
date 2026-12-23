@@ -79,8 +79,8 @@ async function statsOf(env: Env, id: string): Promise<Stats> {
 
 /**
  * `GET /api/players/:id` → `{ nickname, stats }`. A part missing from `stats`
- * is one the player does not show: all of them when they are hidden from the
- * leaderboards. Their published levels name them all the same, so a hidden
+ * is one the player does not show: all of them when they are anonymous on the
+ * leaderboards. Their published levels name them all the same, so an anonymous
  * player without one has no page.
  */
 export async function playerPage(
@@ -88,7 +88,7 @@ export async function playerPage(
   env: Env,
   id: string,
 ): Promise<Response> {
-  // Asked each time, before any cache: hiding works at once.
+  // Asked each time, before any cache: going anonymous works at once.
   const player = await env.DB.prepare(
     `SELECT nickname, hidden, EXISTS (SELECT 1 FROM creations
        WHERE player_id = ?1 AND status = 'published') AS author

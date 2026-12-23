@@ -68,7 +68,7 @@ addMessages({
     "publish.final":
       "It cannot be changed afterwards, only duplicated or taken down.",
     "publish.nickname":
-      'Your nickname "{name}" is shown, also when you are hidden from the leaderboards.',
+      'Your nickname "{name}" is shown, also when you are anonymous on the leaderboards.',
     "publish.mainPublic": "It goes into levels/, for everyone to play.",
     "publish.mainStars": "It pays stars, like all main levels.",
     "publish.mainFinal": "Once it is committed, it cannot be taken back.",
@@ -213,7 +213,7 @@ addMessages({
     "publish.final":
       "Đăng rồi thì không sửa được nữa, chỉ có thể tạo bản sao hoặc gỡ xuống.",
     "publish.nickname":
-      'Biệt danh "{name}" của bạn sẽ hiện ra, kể cả khi bạn đang ẩn khỏi bảng xếp hạng.',
+      'Biệt danh "{name}" của bạn sẽ hiện ra, kể cả khi bạn đang ẩn danh trên bảng xếp hạng.',
     "publish.mainPublic": "Màn được thêm vào levels/ cho mọi người chơi.",
     "publish.mainStars": "Màn tặng sao như mọi màn chính khác.",
     "publish.mainFinal": "Đã commit thì không rút lại được nữa.",

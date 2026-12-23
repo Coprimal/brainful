@@ -57,6 +57,7 @@ const ADMIN_ROUTES: Routes = {
 const ADMIN: Player = {
   id: ADMIN_OWNER,
   nickname: "Brainful",
+  avatar: "fox-1",
   hidden: 0,
   theme: null,
 };

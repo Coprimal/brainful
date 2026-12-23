@@ -12,7 +12,7 @@ import { sessionPlayer } from "./session.ts";
 // Published levels of players, for everybody. Columns are always named: the
 // author's `solution` and `doc` are never in an answer. Nothing here pays
 // stars, so this file never imports economy.ts nor writes to the tables of the
-// game. An author hidden from the leaderboards is still named.
+// game. An author anonymous on the leaderboards is still named.
 
 const PAGE_SIZE = 24;
 

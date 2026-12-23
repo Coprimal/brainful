@@ -360,6 +360,13 @@
     font-size: var(--text-xs);
   }
 
+  /* Smaller than the low row */
+  .aside .board__row .avatar {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+  }
+
   /* One line: a block, as a flex box's own text gets no "..." */
   .aside .board__name {
     display: block;

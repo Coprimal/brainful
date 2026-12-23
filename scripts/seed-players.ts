@@ -3,6 +3,7 @@
 // Dated from now: run it again on another day. Only its own players (`fake-…`)
 // are ever replaced. Run as `pnpm db:seed`, or `pnpm db:seed 130` for more of
 // them (the boards' next pages); `--clear` only removes them.
+import { randomAvatar } from "../src/core/avatar.ts";
 import { utcDay, weekStart } from "../src/core/day.ts";
 import { type LedgerEntry, solveEarn } from "../src/core/economy/ledger.ts";
 import { earnFor } from "../src/core/economy/stars.ts";
@@ -19,13 +20,22 @@ type Fake = {
   week: number;
   /** Seconds on today's Puzzle of the Day. */
   daily?: number;
+  /** On the boards without the nickname and avatar. */
+  anonymous?: true;
 };
 
 // Some names are there to strain the layout: the longest allowed (24), one
 // without a space, one letter, other scripts. "Minh Anh" and "Hoàng Long" tie.
+// Two near the top are anonymous.
 const FAKES: readonly Fake[] = [
   { nickname: "Nguyễn Thị Phương Thảo", before: 30, week: 6, daily: 48 },
-  { nickname: "Matcha Otter 218", before: 22, week: 14, daily: 21 },
+  {
+    nickname: "Matcha Otter 218",
+    before: 22,
+    week: 14,
+    daily: 21,
+    anonymous: true,
+  },
   { nickname: "Minh Anh", before: 20, week: 9, daily: 75 },
   { nickname: "Hoàng Long", before: 20, week: 9, daily: 75 },
   { nickname: "WWWWWWWWWWWWWWWWWWWWWWWW", before: 14, week: 12, daily: 3725 },
@@ -36,7 +46,13 @@ const FAKES: readonly Fake[] = [
   { nickname: "さくら", before: 10, week: 7, daily: 57 },
   { nickname: "Neon Yeti 555", before: 15, week: 0 },
   { nickname: "K", before: 9, week: 5, daily: 88 },
-  { nickname: "puzzle_master_2026", before: 0, week: 13, daily: 29 },
+  {
+    nickname: "puzzle_master_2026",
+    before: 0,
+    week: 13,
+    daily: 29,
+    anonymous: true,
+  },
   { nickname: "Trần Quốc Bảo", before: 8, week: 4 },
   { nickname: "Disco Domino 314", before: 10, week: 0 },
   { nickname: "Алиса", before: 4, week: 5, daily: 143 },
@@ -103,7 +119,7 @@ await withLocalDb(async (db) => {
   }
   const players = fakes(Number(process.argv[2]) || 0);
   const add = players.flatMap((fake, i) => {
-    const { nickname, daily } = fake;
+    const { nickname, daily, anonymous } = fake;
     if (cleanNickname(nickname) !== nickname) {
       throw new Error(`db:seed: not a valid nickname: ${nickname}`);
     }
@@ -111,9 +127,16 @@ await withLocalDb(async (db) => {
     return [
       db
         .prepare(
-          "INSERT INTO players (id, nickname, created_at) VALUES (?, ?, ?)",
+          `INSERT INTO players (id, nickname, avatar, hidden, created_at)
+           VALUES (?, ?, ?, ?, ?)`,
         )
-        .bind(id, nickname, monday - fake.before * DAY_MS),
+        .bind(
+          id,
+          nickname,
+          randomAvatar(),
+          anonymous ? 1 : 0,
+          monday - fake.before * DAY_MS,
+        ),
       ...earns(fake).map((e) =>
         db
           .prepare(

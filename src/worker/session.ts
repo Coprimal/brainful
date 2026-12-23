@@ -22,6 +22,7 @@ const PURGE_MAX = 100;
 export type Player = {
   id: string;
   nickname: string;
+  avatar: string;
   hidden: number;
   theme: string | null;
 };
@@ -52,7 +53,7 @@ export async function sessionPlayer(
   const hash = await sha256(token);
   const now = Date.now();
   const row = await env.DB.prepare(
-    `SELECT p.id, p.nickname, p.hidden, p.theme, s.expires_at
+    `SELECT p.id, p.nickname, p.avatar, p.hidden, p.theme, s.expires_at
      FROM sessions s JOIN players p ON p.id = s.player_id
      WHERE s.id_hash = ? AND s.expires_at > ?`,
   )
@@ -114,6 +115,10 @@ export async function logout(request: Request, env: Env): Promise<Response> {
 
 /** `GET /api/me` */
 export function me({ player }: { player: Player }): Response {
-  const { id, nickname, hidden, theme } = player;
-  return json({ id, nickname, hidden: hidden === 1, theme }, 200, NO_STORE);
+  const { id, nickname, avatar, hidden, theme } = player;
+  return json(
+    { id, nickname, avatar, hidden: hidden === 1, theme },
+    200,
+    NO_STORE,
+  );
 }

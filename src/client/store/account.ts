@@ -26,7 +26,9 @@ export const ACCOUNT_KEY = storeKey("account.v1");
 export type Me = {
   id: string;
   nickname: string;
-  /** On no leaderboard. */
+  /** An id of core/avatar.ts; empty in a copy from before there were any. */
+  avatar: string;
+  /** Anonymous on the leaderboards. */
   hidden: boolean;
 };
 
@@ -45,9 +47,17 @@ type Session = { me: Me; data: GameData };
 
 function readSession(raw: unknown): Session | null {
   if (!isRecord(raw) || !isRecord(raw.me)) return null;
-  const { id, nickname, hidden } = raw.me;
+  const { id, nickname, avatar, hidden } = raw.me;
   if (typeof id !== "string" || typeof nickname !== "string") return null;
-  return { me: { id, nickname, hidden: hidden === true }, data: readData(raw) };
+  return {
+    me: {
+      id,
+      nickname,
+      avatar: typeof avatar === "string" ? avatar : "",
+      hidden: hidden === true,
+    },
+    data: readData(raw),
+  };
 }
 
 const EARNED: Earned = { base: 0, noHint: 0, daily: 0, trio: 0, streak: 0 };

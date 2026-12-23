@@ -22,7 +22,9 @@ addMessages({
     "profile.nicknameRule": "1 to {n} characters, shown on the leaderboards.",
     "profile.save": "Save",
     "profile.saved": "Saved.",
-    "profile.visible": "Show me on leaderboards, and my stats on my page",
+    "profile.anonymous": "Anonymous on the leaderboards",
+    "profile.anonymousNote":
+      'Others see your rank as "Anonymous player" and no stats on your page. It can take up to a minute.',
     "profile.signOut": "Sign out",
     "profile.stars": "Stars",
     "profile.streak": "Day streak",
@@ -38,8 +40,9 @@ addMessages({
     "profile.nicknameRule": "Từ 1 đến {n} ký tự, hiện trên bảng xếp hạng.",
     "profile.save": "Lưu",
     "profile.saved": "Đã lưu.",
-    "profile.visible":
-      "Hiện tôi trên bảng xếp hạng, và thống kê trên trang của tôi",
+    "profile.anonymous": "Ẩn danh trên bảng xếp hạng",
+    "profile.anonymousNote":
+      'Người khác thấy hạng của bạn là "Người chơi ẩn danh" và không xem được số liệu trên trang của bạn. Có thể mất đến một phút.',
     "profile.signOut": "Đăng xuất",
     "profile.stars": "Sao",
     "profile.streak": "Chuỗi ngày",
@@ -138,16 +141,18 @@ function Settings({ me }: { me: Me }) {
         <input
           type="checkbox"
           role="switch"
-          aria-checked={!me.hidden}
-          checked={!me.hidden}
+          aria-checked={me.hidden}
+          aria-describedby="anonymous-note"
+          checked={me.hidden}
           onChange={(e) =>
-            account
-              .editMe({ hidden: !e.currentTarget.checked })
-              .catch(failed(t))
+            account.editMe({ hidden: e.currentTarget.checked }).catch(failed(t))
           }
         />
-        {t("profile.visible")}
+        {t("profile.anonymous")}
       </label>
+      <p id="anonymous-note" class="note">
+        {t("profile.anonymousNote")}
+      </p>
     </div>
   );
 }
