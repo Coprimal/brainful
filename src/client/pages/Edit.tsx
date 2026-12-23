@@ -361,14 +361,6 @@ function Editor({
     <section class="page-body edit">
       <TopBar>
         <span class="edit__type">{client.name[locale]}</span>
-        <Button
-          variant="icon"
-          icon="help"
-          class="edit__help"
-          label={t("level.help")}
-          data-tip={t("level.help")}
-          onClick={() => setHelpOpen(true)}
-        />
         {!readOnly && (
           <>
             <Button
@@ -391,6 +383,15 @@ function Editor({
           </>
         )}
         <SavedState state={state} owner={owner} />
+        <Button
+          variant="ghost"
+          icon="help"
+          class="edit__help"
+          data-tip={t("level.help")}
+          onClick={() => setHelpOpen(true)}
+        >
+          <span>{t("level.help")}</span>
+        </Button>
         {!readOnly && (
           <Button
             icon="play"

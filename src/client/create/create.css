@@ -191,7 +191,29 @@ html:has(.edit__top) {
   }
 }
 
+/* The label says it already */
+@media (min-width: 721px) {
+  .edit__help::before {
+    display: none;
+  }
+}
+
 /* Room for what was saved: only the icon, the word stays for screen readers */
+@media (max-width: 720px) {
+  .edit__help {
+    width: var(--control-h);
+    padding: 0;
+  }
+
+  .edit__help > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
 @media (max-width: 480px) {
   .edit__play {
     width: var(--control-h);
