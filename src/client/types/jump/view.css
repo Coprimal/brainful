@@ -1,0 +1,124 @@
+/* The jump board. The pieces' colors are in shapes.css. */
+
+.jump {
+  width: 100%;
+}
+
+.jump-board {
+  outline: none;
+  -webkit-touch-callout: none;
+}
+
+.jump-to {
+  outline: none;
+}
+
+.jump-board[data-state="play"] .jump-to {
+  cursor: pointer;
+}
+
+.jump-way {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+/* The marked cell under the finger, or the way it swipes */
+.is-over .jump-way {
+  fill: color-mix(in oklab, var(--board-accent) 22%, transparent);
+  stroke-width: 0.065;
+  transform: scale(1.04);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .jump-board[data-state="play"] .jump-to:hover .jump-way {
+    fill: color-mix(in oklab, var(--board-accent) 18%, transparent);
+  }
+}
+
+/* The view writes the place of the piece; it glides there, but follows the
+   finger while it is held. */
+.jump-at {
+  pointer-events: none;
+  transition: transform var(--dur-slow) var(--ease-in-out);
+}
+
+.jump-at.is-held {
+  transition: none;
+}
+
+.jump-lift,
+.jump-fly {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.jump-lift {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.is-held .jump-lift {
+  transform: scale(1.14);
+}
+
+/* A leap: up toward the player and down again, whatever its way */
+.jump-fly {
+  animation: jump-fly var(--dur-slow) var(--ease-in-out);
+}
+
+@keyframes jump-fly {
+  50% {
+    transform: scale(1.32);
+  }
+}
+
+/* The number is that of the cell it lands on: it shows as it lands */
+.jump-fly .jump-piece__says {
+  animation: fade-in var(--dur-fast) var(--ease-out)
+    calc(var(--dur-slow) - var(--dur-fast)) backwards;
+}
+
+/* No leap that way: it gives a little, and stays */
+.jump-fly.is-nudge {
+  animation: jump-nudge var(--dur-base) var(--ease-out);
+}
+
+.is-nudge .jump-piece__says {
+  animation: none;
+}
+
+@keyframes jump-nudge {
+  40% {
+    transform: translate(var(--nx), var(--ny));
+  }
+}
+
+/* The keys leap the piece: a ring round it while they are in use */
+.jump-board[data-kbd=""]:focus-visible .jump-piece circle {
+  stroke: color-mix(in oklab, var(--board-accent) 35%, var(--board-cell));
+  stroke-width: 0.06;
+}
+
+/* The cell a hint leapt to: lit until the next leap */
+.jump-hint {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.05;
+  pointer-events: none;
+  animation: fade-in var(--dur-base) var(--ease-out) var(--dur-slow) backwards;
+}
+
+.jump__note {
+  min-height: calc(var(--text-sm) * 1.5);
+  margin: var(--space-2) 0 0;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.jump__note span {
+  display: block;
+  animation: fade-in var(--dur-base) var(--ease-out);
+}

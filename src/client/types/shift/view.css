@@ -68,8 +68,8 @@
   opacity: 0;
 }
 
-.shift-board[data-kbd] .shift-frame,
-.shift-board:focus-visible .shift-frame {
+.shift-board[data-kbd=""] .shift-frame,
+.shift-board:focus-visible:not([data-kbd="off"]) .shift-frame {
   opacity: 1;
 }
 

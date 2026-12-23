@@ -13,6 +13,7 @@ import { cards } from "./cards/entry.ts";
 import { fence } from "./fence/entry.ts";
 import { fleet } from "./fleet/entry.ts";
 import { gems } from "./gems/entry.ts";
+import { jump } from "./jump/entry.ts";
 import { knight } from "./knight/entry.ts";
 import { latin } from "./latin/entry.ts";
 import { lights } from "./lights/entry.ts";
@@ -37,6 +38,7 @@ import { sudoku6 } from "./sudoku6/entry.ts";
 import { sums } from "./sums/entry.ts";
 import { swap } from "./swap/entry.ts";
 import { trail } from "./trail/entry.ts";
+import { twist } from "./twist/entry.ts";
 
 // Client side of the puzzle types: one folder per type (`<type>/`), its view
 // and guide loaded lazily so the entry bundle never carries them.
@@ -142,6 +144,8 @@ export const clientTypes = {
   pegs,
   swap,
   shift,
+  twist,
+  jump,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

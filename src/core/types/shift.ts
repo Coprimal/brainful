@@ -1,20 +1,19 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
-import type { VerifyResult } from "./common.ts";
-import type * as sim from "./shift-sim.ts";
 import {
-  after,
-  boardOf,
   check,
-  EASY_MOVES,
+  isEasy,
   levelProblem,
   MAX_MOVES,
   MAX_SIDE,
+  type PictureData,
   shortest,
-} from "./shift-sim.ts";
+} from "../picture.ts";
+import type { VerifyResult } from "./common.ts";
+import { boardOf } from "./shift-sim.ts";
 
 // The schema side of the shift type (Shifting Rows). The rules live in
-// shift-sim.ts without zod. The zod bounds below only cap the work early;
+// shift-sim.ts and picture.ts without zod. The zod bounds below only cap the work early;
 // `levelProblem` is the authority and re-checks every bound.
 
 const Rows = z.array(z.string().max(MAX_SIDE)).max(MAX_SIDE);
@@ -36,9 +35,9 @@ export const allowsTimeLimit = false;
 export type ShiftData = z.infer<typeof schema>;
 export type ShiftSubmission = z.infer<typeof submissionSchema>;
 
-// The parsed shape must stay exactly shift-sim's plain type.
+// The parsed shape must stay exactly picture.ts's plain type.
 type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
-const sameShapes: [Same<ShiftData, sim.ShiftData>] = [true];
+const sameShapes: [Same<ShiftData, PictureData>] = [true];
 void sameShapes;
 
 export function verify(level: Level, submission: unknown): VerifyResult {
@@ -52,22 +51,12 @@ export function verify(level: Level, submission: unknown): VerifyResult {
 /** The fewest pushes that solve the level, or null. */
 export function solution(data: unknown): ShiftSubmission | null {
   if (levelProblem(data)) return null;
-  const b = boardOf(data as sim.ShiftData);
+  const b = boardOf(data as PictureData);
   const moves = shortest(b, b.start);
   return moves && { moves };
 }
 
 /** Easy: a push or two away, and the push that puts the most cells right is
  * always a good one. */
-export function direct(data: unknown): boolean {
-  if (levelProblem(data)) return false;
-  const b = boardOf(data as sim.ShiftData);
-  const far = shortest(b, b.start)?.length;
-  if (far === undefined || far > EASY_MOVES) return false;
-  const next = b.pushes.map((p) => after(b.n, b.start, p));
-  const fit = next.map((s) => [...s].filter((c, i) => c === b.goal[i]).length);
-  const most = Math.max(...fit);
-  return next.every(
-    (s, i) => fit[i] !== most || shortest(b, s)?.length === far - 1,
-  );
-}
+export const direct = (data: unknown): boolean =>
+  !levelProblem(data) && isEasy(boardOf(data as PictureData), 2);

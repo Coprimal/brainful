@@ -1,0 +1,36 @@
+{
+  "id": "tw-e02",
+  "type": "twist",
+  "difficulty": "easy",
+  "no": 2,
+  "prompt": {
+    "en": "Turn blocks of four until the board matches the goal.",
+    "vi": "Xoay các khối bốn ô cho giống hình đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "One turn is enough: the right column and the bottom row are right already.",
+      "vi": "Chỉ cần một lần xoay: cột bên phải và hàng dưới cùng đã đúng rồi."
+    },
+    {
+      "en": "Turn the block at the upper left clockwise.",
+      "vi": "Xoay khối ở góc trên bên trái theo chiều kim đồng hồ."
+    }
+  ],
+  "data": {
+    "rows": [
+      "bbc",
+      "aac",
+      "abc"
+    ],
+    "goal": [
+      "abc",
+      "abc",
+      "abc"
+    ]
+  }
+}

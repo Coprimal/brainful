@@ -58,7 +58,7 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap` and `shift` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist` and `jump` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
 As a guide to sizes:
 
@@ -92,6 +92,8 @@ As a guide to sizes:
 | `pegs` | 3 to 5 pegs; no jump can lose, whatever the player takes | 4 to 6 pegs; a wrong jump leaves no jump at all, or shows after one more at the latest | 8 pegs or more; a wrong jump shows only several jumps later |
 | `swap` | 3 to 5 cells, 3 to 6 moves; pieces that move at random get there too | 5 to 7 cells, 7 to 10 moves; two or three pieces can go at a time, and half of the moves lead away | 8 cells or more, 11 moves and up; almost nobody gets there by trying |
 | `shift` | 3×3, 1 or 2 pushes that do not get in each other's way; the push that puts the most cells right is always a good one | 3×3 or 4×4, 2 or 3 pushes; a row and a column cross, so their order matters | 3×3 with 3 colors, 4 pushes and more; a good push often puts no more cells right |
+| `twist` | 3×3, 1 turn; it is the turn that puts the most cells right | 3×3 with 3 colors or 4×4 with 2, 2 turns of blocks that share cells, so their order matters | 3×3 or 4×4, 3 turns and more; a good turn often puts no more cells right, and blocks have to be turned again after others |
+| `jump` | 3×3, 2 or 3 leaps, no dead end; a player who tries is there soon | 4×4, 4 or 5 leaps; one or two cells lead on to the goal, so it pays to work back from it | 5×5 and up, some empty cells, 7 leaps and more; one cell leads on to the goal, and trying does not get there |
 
 ### The puzzle data
 

@@ -1,0 +1,57 @@
+/* The jump board's drawings (Shapes.tsx). Colors only from --board-*. */
+
+.jump-far {
+  fill: var(--board-ink);
+  font-size: 0.46px;
+  font-weight: 500;
+  text-anchor: middle;
+}
+
+.jump-flag__pole {
+  fill: none;
+  stroke: var(--board-ink);
+  stroke-width: 0.07;
+  stroke-linecap: round;
+}
+
+.jump-flag__cloth {
+  fill: var(--board-ok);
+  stroke: var(--board-ok);
+  stroke-width: 0.06;
+  stroke-linejoin: round;
+}
+
+/* Used before: a light tint */
+.jump-been {
+  fill: color-mix(in oklab, var(--board-accent) 20%, var(--board-cell));
+}
+
+/* The piece can land here: an outline round the cell's number */
+.jump-way {
+  fill: color-mix(in oklab, var(--board-accent) 6%, transparent);
+  stroke: var(--board-accent);
+  stroke-width: 0.045;
+}
+
+.jump-piece circle {
+  fill: var(--board-accent);
+  transition: fill var(--dur-base) var(--ease-out);
+}
+
+.jump-piece.is-dead circle {
+  fill: var(--board-error);
+}
+
+.jump-piece .jump-far {
+  fill: var(--board-cell);
+  font-weight: 600;
+}
+
+.jump-piece .jump-flag__pole,
+.jump-piece .jump-flag__cloth {
+  stroke: var(--board-cell);
+}
+
+.jump-piece .jump-flag__cloth {
+  fill: var(--board-cell);
+}

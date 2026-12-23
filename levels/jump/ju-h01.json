@@ -1,0 +1,38 @@
+{
+  "id": "ju-h01",
+  "type": "jump",
+  "difficulty": "hard",
+  "no": 5,
+  "prompt": {
+    "en": "Leap by the numbers to reach the flag.",
+    "vi": "Nhảy đúng số ô đã ghi để tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Work back from the flag: the last leap goes along its own row.",
+      "vi": "Đi ngược từ lá cờ: cú nhảy cuối đi dọc theo hàng của nó."
+    },
+    {
+      "en": "A shortest way passes the lower right corner.",
+      "vi": "Đường ngắn nhất đi qua góc dưới bên phải."
+    }
+  ],
+  "data": {
+    "rows": [
+      "424121",
+      "224.2.",
+      "234124",
+      "*32221",
+      "233133",
+      "1433.2"
+    ],
+    "start": [
+      0,
+      4
+    ]
+  }
+}

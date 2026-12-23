@@ -1,0 +1,11 @@
+/* The twist board's drawings (Shapes.tsx). Colors only from --board-*. */
+
+.twist-plate {
+  fill: var(--board-cell);
+}
+
+.twist-dot {
+  fill: var(--board-cell);
+  stroke: color-mix(in oklab, var(--board-ink) 60%, var(--board-cell));
+  stroke-width: 0.05;
+}

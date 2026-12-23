@@ -1,0 +1,36 @@
+{
+  "id": "tw-h01",
+  "type": "twist",
+  "difficulty": "hard",
+  "no": 5,
+  "prompt": {
+    "en": "Turn blocks of four until the board matches the goal.",
+    "vi": "Xoay các khối bốn ô cho giống hình đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "The shortest way starts and ends with the same block.",
+      "vi": "Cách ngắn nhất bắt đầu và kết thúc ở cùng một khối."
+    },
+    {
+      "en": "That block is the one at the lower right.",
+      "vi": "Đó là khối ở góc dưới bên phải."
+    }
+  ],
+  "data": {
+    "rows": [
+      "acc",
+      "bcb",
+      "aba"
+    ],
+    "goal": [
+      "aaa",
+      "bbb",
+      "ccc"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "ju-e01",
+  "type": "jump",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Leap by the numbers to reach the flag.",
+    "vi": "Nhảy đúng số ô đã ghi để tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "The first leap goes one cell: right or down.",
+      "vi": "Cú nhảy đầu tiên đi một ô: sang phải hoặc xuống dưới."
+    },
+    {
+      "en": "Go right first.",
+      "vi": "Hãy nhảy sang phải trước."
+    }
+  ],
+  "data": {
+    "rows": [
+      "122",
+      "112",
+      "1*2"
+    ],
+    "start": [
+      0,
+      0
+    ]
+  }
+}

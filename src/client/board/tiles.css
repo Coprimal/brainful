@@ -1,0 +1,24 @@
+/* Colored tiles (tiles.tsx). Colors only from --board-*. */
+
+.tile.is-a {
+  fill: var(--board-key-3);
+}
+
+.tile.is-b {
+  fill: var(--board-key-2);
+}
+
+.tile.is-c {
+  fill: var(--board-key-1);
+}
+
+.tile__mark {
+  fill: var(--board-cell);
+  opacity: 0.92;
+}
+
+.tile-picture {
+  display: block;
+  width: 100%;
+  height: auto;
+}

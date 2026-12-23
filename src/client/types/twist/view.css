@@ -1,0 +1,132 @@
+/* The twist board (View.tsx). Colors only from --board-*. */
+
+.twist {
+  width: 100%;
+}
+
+.twist-board {
+  outline: none;
+  -webkit-touch-callout: none;
+}
+
+.twist-held,
+.twist-fly {
+  transform-origin: 0 0;
+}
+
+/* A turn: the block comes round from where it was let go, or from its old
+   place */
+.twist-fly {
+  animation: twist-fly var(--dur-slow) var(--ease-out);
+}
+
+@keyframes twist-fly {
+  from {
+    transform: var(--from);
+  }
+}
+
+/* A block on its way is one piece, over its neighbors */
+.twist-plate {
+  stroke: var(--board-line-strong);
+  stroke-width: 0.045;
+  stroke-opacity: 0;
+}
+
+.twist-held .twist-plate {
+  stroke-opacity: 1;
+}
+
+.twist-fly .twist-plate {
+  animation: twist-plate var(--dur-slow) var(--ease-out);
+}
+
+@keyframes twist-plate {
+  0%,
+  50% {
+    stroke-opacity: 1;
+  }
+}
+
+.twist-spot {
+  outline: none;
+}
+
+.twist-area {
+  fill: transparent;
+}
+
+.twist-board[data-state="play"] .twist-area {
+  cursor: pointer;
+}
+
+.twist-board[data-held] .twist-area {
+  cursor: grabbing;
+}
+
+.twist-spot.is-under .twist-dot {
+  animation: twist-under var(--dur-slow) var(--ease-out);
+}
+
+.twist-board[data-held] .is-under .twist-dot {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes twist-under {
+  0%,
+  50% {
+    opacity: 0;
+  }
+}
+
+/* The four cells a tap would turn */
+.twist-frame,
+.twist-key,
+.twist-hint {
+  fill: none;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.twist-frame {
+  stroke: color-mix(in oklab, var(--board-ink) 55%, transparent);
+  stroke-width: 0.05;
+}
+
+.twist-frame.is-on {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .twist-board[data-state="play"]:not([data-held])
+    .twist-spot:hover
+    .twist-frame {
+    opacity: 1;
+  }
+}
+
+/* The block the keys are on */
+.twist-key {
+  stroke: var(--board-ink);
+  stroke-width: 0.06;
+}
+
+.twist-board[data-kbd=""] .twist-key,
+.twist-board:focus-visible:not([data-kbd="off"]) .twist-key {
+  opacity: 1;
+}
+
+/* The block a hint turned: a frame that goes again */
+.twist-hint {
+  stroke: var(--board-accent);
+  stroke-width: 0.07;
+  animation: twist-hint 1100ms var(--ease-out);
+}
+
+@keyframes twist-hint {
+  20%,
+  60% {
+    opacity: 1;
+  }
+}

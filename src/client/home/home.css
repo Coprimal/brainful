@@ -33,6 +33,14 @@
   align-self: flex-start;
 }
 
+/* How many, quietly after a section's title */
+.home__count {
+  margin-inline-start: var(--space-1);
+  color: var(--muted);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
 .home__random {
   display: flex;
   flex-wrap: wrap;

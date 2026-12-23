@@ -1,0 +1,38 @@
+{
+  "id": "tw-m02",
+  "type": "twist",
+  "difficulty": "medium",
+  "no": 4,
+  "prompt": {
+    "en": "Turn blocks of four until the board matches the goal.",
+    "vi": "Xoay các khối bốn ô cho giống hình đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Two turns are enough, and their order matters.",
+      "vi": "Chỉ cần hai lần xoay, và phải đúng thứ tự."
+    },
+    {
+      "en": "First turn the middle block at the left edge counterclockwise.",
+      "vi": "Trước hết, xoay khối ở giữa cạnh trái ngược chiều kim đồng hồ."
+    }
+  ],
+  "data": {
+    "rows": [
+      "aaaa",
+      "baba",
+      "aabb",
+      "bbbb"
+    ],
+    "goal": [
+      "aaaa",
+      "aaaa",
+      "bbbb",
+      "bbbb"
+    ]
+  }
+}

@@ -1,19 +1,20 @@
+import type { Turn } from "../../board/turns.ts";
 import type { Kind } from "../../help/drag.ts";
 import type { DemoText, KeyRow } from "../../help/script.ts";
 import type { Band } from "../../help/tap.ts";
-import type { ShiftData, State, Turn } from "./logic.ts";
+import type { PictureData, State } from "./logic.ts";
 
 // The pure part of the shift guide: a small board the hand plays to its goal,
 // the rules, each with a strip, and the keys. No DOM, no i18n runtime.
 
 /** Not a level: a row, then a column. */
-export const DEMO: ShiftData = {
+export const DEMO: PictureData = {
   rows: ["bba", "bba", "aba"],
   goal: ["aba", "bbb", "aba"],
 };
 export const WAY: readonly Turn[] = [
-  { line: "r0", by: 1 },
-  { line: "c2", by: 1 },
+  { on: "r0", by: 1 },
+  { on: "c2", by: 1 },
 ];
 /** Where the hand takes hold and lets go, turn by turn: cells [x, y]. */
 export const HAND: readonly (readonly [number, number])[] = [

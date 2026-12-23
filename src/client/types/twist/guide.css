@@ -1,0 +1,96 @@
+/* The twist guide: the goal beside a small board, and a strip beside each
+   rule. */
+
+.twistg-demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+}
+
+.twistg-goal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.twistg-goal svg {
+  width: 62px;
+}
+
+.twistg-board {
+  width: 146px;
+}
+
+.twistg-board svg {
+  overflow: visible;
+}
+
+.twistg-ground {
+  fill: var(--board-cell);
+}
+
+/* The next board takes over at once, just as the tap or the hold lands */
+.demo .twistg-layer {
+  transform: none;
+  transition: none;
+}
+
+.twistg-layer.is-on .twistg-round {
+  animation: twistg-round var(--dur-slow) var(--ease-out);
+}
+
+@keyframes twistg-round {
+  from {
+    transform: rotate(-90deg);
+  }
+}
+
+.twistg-frame {
+  fill: transparent;
+  stroke: none;
+}
+
+.is-pressed .twistg-frame {
+  stroke: color-mix(in oklab, var(--board-ink) 55%, transparent);
+  stroke-width: 0.05;
+}
+
+.twistg-strip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 104px;
+}
+
+.twistg-strip .tile-picture {
+  flex: none;
+}
+
+/* Large enough to see in so small a picture */
+.twistg-dot {
+  transform: scale(1.7);
+}
+
+.twistg-ways {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.13;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.twistg-then {
+  flex: none;
+  width: 9px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

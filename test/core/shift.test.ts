@@ -5,16 +5,14 @@ import h01 from "../../levels/shift/sh-h01.json";
 import m01 from "../../levels/shift/sh-m01.json";
 import m02 from "../../levels/shift/sh-m02.json";
 import type { Level } from "../../src/core/level.ts";
+import { levelProblem } from "../../src/core/picture.ts";
 import {
   direct,
   schema,
   solution,
   verify,
 } from "../../src/core/types/shift.ts";
-import {
-  levelProblem,
-  after as pushed,
-} from "../../src/core/types/shift-sim.ts";
+import { after as pushed } from "../../src/core/types/shift-sim.ts";
 
 const level = (rows: string[], goal: string[]) =>
   ({ data: { rows, goal } }) as unknown as Level;
@@ -52,7 +50,7 @@ describe("shift verify", () => {
     expect(reason("r0-")).toBeUndefined();
     expect(reason()).toBe("not-the-goal");
     expect(reason("r0+")).toBe("not-the-goal");
-    expect(reason("r3+", "r0-")).toBe("not-a-push"); // a line of 4x4 only
+    expect(reason("r3+", "r0-")).toBe("not-a-move"); // a line of 4x4 only
     expect(reason("d0+")).toBe("invalid-submission");
     expect(reason(0)).toBe("invalid-submission");
   });
