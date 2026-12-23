@@ -178,10 +178,12 @@ export const BLOCK_H = 0.74;
 export const STEP_X = 1.07;
 const STEP_Y = 0.85;
 /** From the pyramid to the first row, with the two words above the rows. */
-const GAP = 0.62;
-const ROW_H = 1.14;
-/** The room between the places of a row and the frame around them. */
-export const FRAME = 0.19;
+const GAP = 0.68;
+const ROW_H = 1.26;
+/** The room between the places of a row and the frame around them: beside
+ * them, and over and under them, where the line of a product goes. */
+export const FRAME_X = 0.13;
+export const FRAME_Y = 0.27;
 /** The middles of a row's target, first place, `=` and value. */
 export const TARGET_X = 0.6;
 const PLACE_X = 1.95;
@@ -216,7 +218,7 @@ const footOf = (d: PyramidData) =>
 /** The middle line of row `r`, and of the words above the rows. */
 export const rowY = (d: PyramidData, r: number) =>
   footOf(d) + GAP + (r + 0.5) * ROW_H;
-export const headY = (d: PyramidData) => footOf(d) + GAP - 0.12;
+export const headY = (d: PyramidData) => footOf(d) + GAP - 0.16;
 export const downOf = (d: PyramidData) =>
   footOf(d) + GAP + d.targets.length * ROW_H;
 

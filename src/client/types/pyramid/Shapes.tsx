@@ -2,7 +2,8 @@ import {
   BLOCK_H,
   BLOCK_W,
   type Block as BlockData,
-  FRAME,
+  FRAME_X,
+  FRAME_Y,
   labelOf,
   STEP_X,
 } from "./logic.ts";
@@ -47,17 +48,17 @@ export const Target = ({ n }: { n: number }) => (
 export const Frame = ({ places }: { places: number }) => (
   <rect
     class="pyramid-frame"
-    x={box.x - FRAME}
-    y={box.y - FRAME}
-    width={STEP_X * (places - 1) + BLOCK_W + 2 * FRAME}
-    height={BLOCK_H + 2 * FRAME}
+    x={box.x - FRAME_X}
+    y={box.y - FRAME_Y}
+    width={STEP_X * (places - 1) + BLOCK_W + 2 * FRAME_X}
+    height={BLOCK_H + 2 * FRAME_Y}
     rx={0.26}
   />
 );
 
 /** One fold of the line under a product: half its length, and its height. */
 const FOLD = 0.1;
-const FOLD_H = 0.08;
+const FOLD_H = 0.07;
 
 /** The folded line under blocks that are multiplied, from one middle to
  * another. */
@@ -80,7 +81,7 @@ export const Product = ({
   return (
     <polyline
       class="pyramid-product"
-      transform={`translate(0 ${y + BLOCK_H / 2 + 0.06})`}
+      transform={`translate(0 ${y + BLOCK_H / 2 + 0.13})`}
       points={points.join(" ")}
     />
   );

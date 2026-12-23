@@ -35,7 +35,7 @@ export { KEYS as keys } from "./guide-data";
 // rules. What the board shows without a word is here too: the line under
 // multiplied blocks, and the framed row.
 
-const PAD = 0.24;
+const PAD = 0.31;
 const TAPS = DEMO.taps.map(String);
 /** The board after each tap, by the game's own rules. */
 const STATES: Play[] = [startOf(DEMO.d)];
@@ -162,10 +162,10 @@ function StripRow({ strip }: { strip: Strip & { kind: "row" } }) {
       {products(d, strip.row).map(([from, to]) => (
         <Product key={from} from={along(from)} to={along(to)} y={y} />
       ))}
-      <text class="pyramid-sum" x={3.75} y={y + 0.16}>
+      <text class="pyramid-sum" x={3.8} y={y + 0.16}>
         =
       </text>
-      <text class="pyramid-sum" x={4.5} y={y + 0.16}>
+      <text class="pyramid-sum" x={4.55} y={y + 0.16}>
         {numberOf(totalOf(blocks, strip.row) ?? 0)}
       </text>
     </svg>
@@ -174,7 +174,7 @@ function StripRow({ strip }: { strip: Strip & { kind: "row" } }) {
 
 function StripFrame({ strip }: { strip: Strip & { kind: "frame" } }) {
   const blocks = blocksOf({ blocks: strip.blocks, targets: [] });
-  const line = (r: number) => PAD + BLOCK_H / 2 + r * 1.05;
+  const line = (r: number) => PAD + BLOCK_H / 2 + r * 1.1;
   return (
     <svg viewBox={`0 0 5 ${line(1) + BLOCK_H / 2 + PAD}`} aria-hidden="true">
       {strip.rows.map((row, r) => (
