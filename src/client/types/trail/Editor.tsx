@@ -119,6 +119,7 @@ export default function TrailEditor({
   onChange,
   problems,
   second,
+  single,
   disabled,
 }: EditorProps<Doc>) {
   const t = useT();
@@ -442,7 +443,8 @@ export default function TrailEditor({
         <Button
           variant="secondary"
           size="sm"
-          disabled={disabled || suggested === null}
+          // With one solution a further number only makes the level easier
+          disabled={disabled || single || suggested === null}
           onClick={() => {
             const at = suggested === null ? undefined : path[suggested];
             if (suggested === null || !at) return;

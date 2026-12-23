@@ -42,6 +42,8 @@ export type EditorProps<Doc> = {
    * or none is known yet. Each type narrows `unknown`.
    */
   second: unknown;
+  /** The check found that `doc` has one solution; false until it is done. */
+  single: boolean;
   locale: Locale;
   /** Shows the document, takes no edit. */
   disabled: boolean;
