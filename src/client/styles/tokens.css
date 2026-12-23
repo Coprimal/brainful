@@ -54,6 +54,7 @@
   --forest: #2f6b3a;
   --cocoa: #7a5236;
   --sand: #c4a582;
+  --slate: #7d8ea3;
 
   /* Neutrals */
   --page: #ffffff;
@@ -98,6 +99,7 @@
   --accent-link: var(--forest);
   --accent-knight: var(--cocoa);
   --accent-pyramid: var(--sand);
+  --accent-cards: var(--slate);
 
   /* Spacing */
   --space-1: 4px;

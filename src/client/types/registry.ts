@@ -8,6 +8,7 @@ import type { IconName } from "../ui/Icon";
 import { answer } from "./answer/entry.ts";
 import { balance } from "./balance/entry.ts";
 import { blocks } from "./blocks/entry.ts";
+import { cards } from "./cards/entry.ts";
 import { fence } from "./fence/entry.ts";
 import { gems } from "./gems/entry.ts";
 import { knight } from "./knight/entry.ts";
@@ -125,6 +126,7 @@ export const clientTypes = {
   link,
   knight,
   pyramid,
+  cards,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

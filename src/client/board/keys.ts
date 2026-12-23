@@ -46,7 +46,7 @@ export function useBoardKeys(opts: BoardKeysOptions) {
 
   const cellProps = (x: number, y: number) => ({
     // lowercase: these are SVG attributes, which are case-sensitive.
-    role: "button",
+    role: "button" as const,
     tabindex: focus.x === x && focus.y === y ? 0 : -1,
     "aria-label": opts.label(x, y),
     "data-x": x,

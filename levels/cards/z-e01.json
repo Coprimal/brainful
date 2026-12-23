@@ -1,0 +1,78 @@
+{
+  "id": "z-e01",
+  "type": "cards",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Pick the four cards that keep every rule.",
+    "vi": "Chọn bốn lá bài thoả mãn mọi luật."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "The first card is given. The other three all have a higher number.",
+      "vi": "Lá thứ nhất đã cho sẵn. Ba lá còn lại đều có số lớn hơn."
+    }
+  ],
+  "data": {
+    "cards": [
+      {
+        "c": "b",
+        "s": "s"
+      },
+      {
+        "c": "y",
+        "s": "t"
+      },
+      {
+        "c": "b",
+        "s": "o"
+      },
+      {
+        "c": "b",
+        "s": "s"
+      },
+      {
+        "c": "r",
+        "s": "t"
+      },
+      {
+        "c": "b",
+        "s": "o"
+      },
+      {
+        "c": "r",
+        "s": "t"
+      },
+      {
+        "c": "y",
+        "s": "t"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "at",
+        "i": 1,
+        "is": 3
+      },
+      {
+        "kind": "at",
+        "i": 2,
+        "is": "s"
+      },
+      {
+        "kind": "at",
+        "i": 3,
+        "is": "o"
+      },
+      {
+        "kind": "at",
+        "i": 4,
+        "is": "y"
+      }
+    ]
+  }
+}

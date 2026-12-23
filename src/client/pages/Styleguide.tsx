@@ -109,6 +109,7 @@ const ACCENT_HUES = [
   "forest",
   "cocoa",
   "sand",
+  "slate",
 ];
 const NEUTRALS = [
   "page",

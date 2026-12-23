@@ -1,0 +1,142 @@
+/* The Four Cards guide: the demo's small board, and a strip beside each rule. */
+
+.cardsg {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(100%, 16rem);
+}
+
+.cardsg__check {
+  position: absolute;
+  top: 1rem;
+  right: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.cardsg__rules {
+  margin: 0;
+  padding: 0;
+  color: var(--board-ink);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  text-align: left;
+  list-style: none;
+}
+
+.cardsg__row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.cardsg__card,
+.cardsg__place {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  height: 32px;
+  border: 1.5px solid var(--board-line);
+  border-radius: var(--radius-sm);
+  background: var(--board-cell);
+  font-size: 0.75rem;
+}
+
+.cardsg__place {
+  width: 100%;
+  height: 28px;
+  border-style: dashed;
+  border-color: var(--board-line-strong);
+}
+
+.cardsg__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cardsg__nth {
+  color: var(--muted);
+  font-size: 0.6875rem;
+}
+
+.cardsg__put {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+/* The picked look, laid under the card's face */
+.cardsg__lit {
+  position: absolute;
+  inset: -1.5px;
+  border: 1.5px solid var(--board-accent);
+  border-radius: var(--radius-sm);
+  background: var(--board-same);
+}
+
+.demo .cardsg__lit[data-after] {
+  transform: none;
+}
+
+.cardsg__card .cards-n,
+.cardsg__card .cards-mark {
+  position: relative;
+}
+
+.cardsg-strip {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  gap: 3px;
+  width: 104px;
+}
+
+.cardsg-strip > .cards-mark {
+  width: 20px;
+  height: 20px;
+  margin-inline: 4px;
+}
+
+.cardsg-mini {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  box-sizing: border-box;
+  width: 23px;
+  padding: 2px 0 3px;
+  border: 1.5px solid var(--board-line);
+  border-radius: 4px;
+  background: var(--board-cell);
+  font-size: 0.625rem;
+  line-height: 1.1;
+}
+
+.cardsg-mini.is-lit {
+  border-color: var(--board-accent);
+  background: var(--board-same);
+}
+
+.cardsg-mini .cards-mark {
+  width: 13px;
+  height: 13px;
+}
+
+.cardsg-mini.is-out .cards-mark {
+  opacity: 0.32;
+}
+
+.cardsg-mini .cards-cross {
+  position: absolute;
+  inset: 0;
+  width: 16px;
+  height: 16px;
+  margin: auto;
+}
