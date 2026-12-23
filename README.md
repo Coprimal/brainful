@@ -82,8 +82,8 @@ stored: no email, no name.
 
 ### Test user
 
-`pnpm dev` has a ready test user, "Dev", with no password: Sign in, then "Dev
-login (this computer only)". It is always the same player, kept in the local
+`pnpm dev` has a ready test user, "Dev", with no password: "Sign in" on
+`/profile`, then "Dev login (this computer only)". It is always the same player, kept in the local
 database, and gets a random nickname. What you played as a guest moves to it.
 
 For another test player, run this in the browser's console:
