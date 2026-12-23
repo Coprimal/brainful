@@ -1,0 +1,7 @@
+/* The sight board (View.tsx); its selection and one-shots are digits.css. */
+
+/* A shape on its pad key */
+.sight-key {
+  display: block;
+  width: 100%;
+}

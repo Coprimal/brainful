@@ -27,6 +27,7 @@ import { river } from "./river/entry.ts";
 import { robot } from "./robot/entry.ts";
 import { roll } from "./roll/entry.ts";
 import { scales } from "./scales/entry.ts";
+import { sight } from "./sight/entry.ts";
 import { slide } from "./slide/entry.ts";
 import { stroke } from "./stroke/entry.ts";
 import { sudoku6 } from "./sudoku6/entry.ts";
@@ -132,6 +133,7 @@ export const clientTypes = {
   pyramid,
   cards,
   roll,
+  sight,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

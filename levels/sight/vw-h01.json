@@ -1,0 +1,32 @@
+{
+  "id": "vw-h01",
+  "type": "sight",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Place the shapes to match those at the edges.",
+    "vi": "Đặt các hình sao cho khớp với hình ở rìa."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Each row and column has two empty cells, so at most two stand in front of an edge shape.",
+      "vi": "Mỗi hàng, mỗi cột có hai ô trống, nên trước hình thấy từ rìa có nhiều nhất hai ô."
+    },
+    {
+      "en": "Two edges that show different shapes meet at a corner: that corner cell is empty.",
+      "vi": "Ở góc có hai rìa thấy hai hình khác nhau thì ô góc đó để trống."
+    }
+  ],
+  "data": {
+    "n": 5,
+    "shapes": 3,
+    "top": "ba..c",
+    "right": "bc..b",
+    "bottom": ".b...",
+    "left": ".bba."
+  }
+}

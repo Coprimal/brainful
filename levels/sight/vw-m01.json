@@ -1,0 +1,38 @@
+{
+  "id": "vw-m01",
+  "type": "sight",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Place the shapes to match those at the edges.",
+    "vi": "Đặt các hình sao cho khớp với hình ở rìa."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Start with the third column: from the top you see a circle, so it stands above the triangle.",
+      "vi": "Bắt đầu từ cột thứ ba: từ trên nhìn xuống thấy hình tròn, nên nó đứng trên hình tam giác."
+    },
+    {
+      "en": "Near the end, take one cell and ask what its row allows, then what its column allows.",
+      "vi": "Gần cuối, hãy chọn một ô, xem hàng cho phép hình nào, rồi xem cột cho phép hình nào."
+    }
+  ],
+  "data": {
+    "n": 4,
+    "shapes": 3,
+    "top": "abac",
+    "right": "cbab",
+    "bottom": "caba",
+    "left": "babc",
+    "givens": [
+      "....",
+      "..c.",
+      "....",
+      "..b."
+    ]
+  }
+}

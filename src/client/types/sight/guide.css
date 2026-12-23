@@ -1,0 +1,88 @@
+/* The sight guide's scene. Board colors only from --board-* variables; the
+   "complete" flash of a band uses --success, like the guide's check. */
+
+.sig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.sig-board {
+  width: 172px;
+}
+
+.sig-sel {
+  fill: var(--board-select);
+}
+
+/* A band: its cells, tinted under the shapes; on "done" the tint hands over
+   to a soft green, then the whole band fades out (help.css) */
+.sig-band__on {
+  fill: var(--board-accent);
+  fill-opacity: 0.16;
+}
+
+.sig-band__done {
+  fill: var(--success);
+  fill-opacity: 0.26;
+  opacity: 0;
+}
+
+.sig-band__on,
+.sig-band__done {
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.sig-band.is-done .sig-band__on {
+  opacity: 0;
+}
+
+.sig-band.is-done .sig-band__done {
+  opacity: 1;
+}
+
+.sig-band.is-wrong .sig-band__done {
+  fill: var(--board-error);
+  fill-opacity: 0.2;
+}
+
+.sig-pad {
+  grid-template-columns: repeat(2, 34px);
+  width: auto;
+}
+
+.sig-pad .bf-pad__key {
+  cursor: default;
+}
+
+.sig-pad svg {
+  display: block;
+  width: 100%;
+}
+
+/* A rule's strip: one row of the board (the list is .guide-rules, help.css) */
+.sig-strip {
+  flex: none;
+  width: 112px;
+}
+
+.sig-strip svg {
+  display: block;
+  width: 100%;
+}
+
+.sig-lines {
+  fill: none;
+  stroke: var(--board-line);
+  stroke-width: 0.03;
+}
+
+.sig-sight {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+  stroke-linecap: round;
+  stroke-dasharray: 0.02 0.17;
+}
