@@ -67,8 +67,8 @@ export const FRAMES: readonly Frame[] = framesOf(DEMO);
 
 /** The instruction: one short sentence under the demo. */
 export const TEXT: DemoText = {
-  en: "Open every cell that has no mine.",
-  vi: "Mở hết các ô không có mìn.",
+  en: "Open every colored cell, except the mines.",
+  vi: "Mở hết các ô có màu, trừ ô có mìn.",
 };
 
 export const RULES = {
