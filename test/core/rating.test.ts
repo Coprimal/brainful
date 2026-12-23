@@ -1,0 +1,75 @@
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import { readLevelFiles } from "../../scripts/level-files.ts";
+import type { Level } from "../../src/core/level.ts";
+import { rateBy } from "../../src/core/rating.ts";
+import { levelType } from "../../src/core/registry.ts";
+import * as nonogram from "../../src/core/types/nonogram.ts";
+import * as trail from "../../src/core/types/trail.ts";
+
+const ROOT = fileURLToPath(new URL("../..", import.meta.url));
+
+// Boards with more than one solution, written here only.
+const TRAIL = {
+  w: 3,
+  h: 3,
+  clues: [
+    { x: 0, y: 0, n: 1 },
+    { x: 2, y: 2, n: 2 },
+  ],
+};
+const PIXEL = { w: 2, h: 2, rows: [[1], [1]], cols: [[1], [1]] };
+
+describe("rating", () => {
+  it("gives a score on a cut the harder label", () => {
+    const label = (score: number) =>
+      rateBy(score, [20, 50], { en: "", vi: "" }).difficulty;
+    expect([19, 20, 49, 50].map(label)).toEqual([
+      "easy",
+      "medium",
+      "medium",
+      "hard",
+    ]);
+  });
+
+  it("never takes a spent budget for an answer", () => {
+    expect(trail.rate(TRAIL, 1)).toBe("unrated");
+    const known = trail.solution(TRAIL);
+    const seen = new Set<string>();
+    for (let budget = 1; budget <= 200; budget++) {
+      const r = trail.another(TRAIL, known, budget);
+      seen.add(typeof r === "string" ? r : "another");
+    }
+    // Too few steps to find the second path, then enough; never "unique".
+    expect([...seen]).toEqual(["unknown", "another"]);
+    const picture = nonogram.solution(PIXEL);
+    expect(nonogram.another(PIXEL, picture, 1)).toBe("unknown");
+  });
+
+  it.each([
+    ["trail", trail, TRAIL],
+    ["nonogram", nonogram, PIXEL],
+  ])("finds a second solution of a %s board", (_name, type, data) => {
+    const known = type.solution(data);
+    const other = type.another(data, known);
+    if (typeof other === "string") throw new Error(other);
+    expect(other.submission).not.toEqual(known);
+    const level = { data } as unknown as Level;
+    expect(type.verify(level, other.submission)).toEqual({ ok: true });
+  });
+
+  // The samples only: an estimate must not refuse a level someone adds later.
+  it("keeps the label of the sample levels of a rated type", () => {
+    const rated = readLevelFiles(ROOT).flatMap(({ file }) => {
+      if (!/-[emh]01$/.test(file.id)) return [];
+      const rating = levelType(file.type)?.rate?.(file.data);
+      return rating ? [{ file, rating }] : [];
+    });
+    expect(new Set(rated.map(({ file }) => file.type))).toEqual(
+      new Set(["trail", "nonogram", "maze"]),
+    );
+    for (const { file, rating } of rated) {
+      expect(rating, file.id).toMatchObject({ difficulty: file.difficulty });
+    }
+  });
+});

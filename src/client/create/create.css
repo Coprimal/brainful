@@ -1,0 +1,274 @@
+/* The level editor's pages. Tokens only. */
+.create {
+  gap: var(--space-5);
+}
+
+/* A type to make a new level of: Home's card, as a button */
+.create__tile {
+  width: 100%;
+  cursor: pointer;
+}
+
+.tcard.create__tile:disabled {
+  opacity: 0.5;
+  transform: none;
+  cursor: default;
+}
+
+/* The guide's button on the card's corner: it cannot be inside a button */
+.create__type {
+  position: relative;
+}
+
+.create__help {
+  position: absolute;
+  top: var(--space-1);
+  inset-inline-end: var(--space-1);
+}
+
+.create__wait {
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  padding: 0;
+}
+
+/* The player's levels, one row each; on the narrowest phones the buttons go
+   below, still at the end: their menu opens towards the start */
+.made {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.made__wait {
+  height: 74px;
+  border-radius: var(--radius-lg);
+}
+
+.made__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.made__what {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.made__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+
+.made .shop__text {
+  flex-basis: 120px;
+}
+
+/* The editor. Its bar, a full-width band like the one of a level that is
+   played (.shell__bar), stays below the site's bar (49px) */
+.page:has(> * > .edit__top) {
+  padding-top: 0;
+}
+
+/* What gets the focus is not scrolled under the two bars */
+html:has(.edit__top) {
+  scroll-padding-top: calc(110px + env(safe-area-inset-top));
+}
+
+.edit__top {
+  position: sticky;
+  top: calc(49px + env(safe-area-inset-top));
+  z-index: 3; /* over the board and its tooltips */
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) 0;
+}
+
+.edit__top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bar);
+  box-shadow:
+    0 0 0 100vmax var(--bar),
+    0 1px 0 100vmax var(--line);
+  clip-path: inset(0 -100vmax -1px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* The default hover tint is too close to the bar's colour */
+  .edit__top .btn--icon:hover:not(:disabled) {
+    background: var(--line);
+  }
+}
+
+/* Its glyph on the column's edge */
+.edit__back {
+  margin-inline-start: calc((16px - var(--control-h)) / 2);
+  text-decoration: none;
+}
+
+.edit__help .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.edit__type {
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.edit__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.edit__message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.edit__redo .icon {
+  transform: scaleX(-1);
+}
+
+/* At most two lines, so the bar keeps its height */
+.edit__saved {
+  flex: 1 1 0;
+  min-width: 0;
+  margin-inline: var(--space-1);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+}
+
+.edit__notice {
+  /* Never below the fold: it asks for something. Over the footer (37px) */
+  position: sticky;
+  bottom: calc(37px + var(--space-2) + env(safe-area-inset-bottom));
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--sun-200);
+  border-radius: var(--radius-lg);
+  background: var(--sun-50);
+}
+
+.edit__notice p {
+  flex: 1 1 240px;
+}
+
+/* Over the tabs of a phone */
+@media (max-width: 720px) {
+  .edit__notice {
+    bottom: calc(57px + var(--space-2) + env(safe-area-inset-bottom));
+  }
+}
+
+/* Room for what was saved: only the icon, the word stays for screen readers */
+@media (max-width: 480px) {
+  .edit__play {
+    width: var(--control-h);
+    padding: 0;
+  }
+
+  .edit__play > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (pointer: coarse) {
+  .edit .input {
+    height: 40px;
+  }
+}
+
+/* The board's size (SizeControl.tsx) */
+.size,
+.size__side {
+  display: flex;
+  align-items: center;
+}
+
+.size {
+  gap: var(--space-3);
+}
+
+/* The number keeps its room, so the buttons stay under the finger */
+.size__value {
+  min-width: 28px;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* What the check says: one height for every answer */
+.check {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  height: 116px;
+  overflow-y: auto;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+/* They keep their size, and the panel scrolls */
+.check > * {
+  flex: none;
+}
+
+.check__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.check__solved {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--success);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+}
+
+/* Most checks are done before it shows */
+.check__wait {
+  animation: fade-in var(--dur-fast) var(--ease-out) 150ms both;
+}
+
+/* A test play. A title stands where "#12" does on Brainful's own levels
+   (which is not plain text): it is cut, never the type's name. */
+.shell__bar .level-no:not(:has(*)) {
+  flex: 0 9999 auto;
+  min-width: 0;
+  max-width: 20rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

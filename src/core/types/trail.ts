@@ -6,7 +6,8 @@ import { check, levelProblem, MAX_SIDE } from "./trail-sim.ts";
 
 import { solve } from "./trail-solve.ts";
 
-export { unique } from "./trail-solve.ts";
+export { rate } from "./trail-rate.ts";
+export { another, unique } from "./trail-solve.ts";
 
 // The schema side of the trail type. The rules live in trail-sim.ts without
 // zod; `levelProblem` and `check` stay the authority.
@@ -41,6 +42,7 @@ export const submissionSchema = z.strictObject({
 });
 
 export const allowsTimeLimit = true;
+export const creatable = true;
 
 export type TrailData = z.infer<typeof schema>;
 export type TrailSubmission = z.infer<typeof submissionSchema>;

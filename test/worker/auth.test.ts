@@ -295,6 +295,27 @@ describe("sessions", () => {
     expect((await get("/api/me", strict, env)).status).toBe(200);
   });
 
+  it("keeps a cookie of its own on another local port", async () => {
+    const origin = "http://localhost:5174";
+    const env = withEnv({ DEV_LOGIN: "1", APP_ORIGIN: origin });
+    const res = await call(
+      "/api/auth/dev",
+      {
+        method: "POST",
+        headers: { ...JSON_HEADERS, Origin: origin },
+        body: '{"name":"Port"}',
+      },
+      env,
+    );
+    const own = cookieOf(res, "bf_session_5174") ?? "";
+    expect((await get("/api/me", own, env)).status).toBe(200);
+    // The 5173 name is unchanged, and not read there.
+    const cookie = await signIn("Port");
+    expect(cookie).toMatch(/^bf_session=/);
+    expect((await get("/api/me", cookie, env)).status).toBe(401);
+    expect((await get("/api/me", cookie)).status).toBe(200);
+  });
+
   it("/api/me gives the player, or 401", async () => {
     const cookie = await signIn("Me");
     const body = await (await get("/api/me", cookie)).json();

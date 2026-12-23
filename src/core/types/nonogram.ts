@@ -6,7 +6,8 @@ import { check, levelProblem, MAX_SIZE, MIN_SIZE } from "./nonogram-sim.ts";
 
 import { solve } from "./nonogram-solve.ts";
 
-export { unique } from "./nonogram-solve.ts";
+export { rate } from "./nonogram-rate.ts";
+export { another, unique } from "./nonogram-solve.ts";
 
 // The schema side of the nonogram type (Pixel). The rules themselves (a
 // line's runs, the check) live in nonogram-sim.ts without zod, so the
@@ -44,6 +45,7 @@ export const submissionSchema = z.strictObject({
 });
 
 export const allowsTimeLimit = false;
+export const creatable = true;
 
 export type NonogramData = z.infer<typeof schema>;
 export type NonogramSubmission = z.infer<typeof submissionSchema>;

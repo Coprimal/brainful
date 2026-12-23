@@ -5,6 +5,7 @@ import { addMessages, useLocale, useT } from "../i18n";
 import { useModal } from "../modal";
 import { clientType } from "../types/registry.ts";
 import { Button } from "../ui/Button";
+import { isBoardPage } from "../ui/SiteNav";
 import { Medal, MedalColors } from "./Medal";
 import { SHAPES } from "./shapes";
 import { hasPending, isBoardDone, onPending, takePending } from "./unlock.ts";
@@ -42,7 +43,9 @@ const BITS = Array.from({ length: 24 }, (_, i) => {
 
 /** Full screen, when badges are unlocked: all of one moment at once. */
 export function BadgeParty() {
-  const { path } = useLocation();
+  const location = useLocation();
+  const { path } = location;
+  const board = isBoardPage(location);
   const [party, setParty] = useState<{ badges: Badge[]; path: string }>();
   const [waiting, setWaiting] = useState(hasPending);
   useEffect(() => onPending(() => setWaiting(true)), []);
@@ -52,7 +55,7 @@ export function BadgeParty() {
   useEffect(() => {
     if (open || !waiting) return;
     const start = () => {
-      const playing = path.startsWith("/play/") && !isBoardDone();
+      const playing = board && !isBoardDone();
       if (playing || document.querySelector("[aria-modal]")) return;
       setParty({ badges: takePending(), path });
       setWaiting(false);
@@ -60,7 +63,7 @@ export function BadgeParty() {
     start();
     const timer = setInterval(start, RETRY_MS);
     return () => clearInterval(timer);
-  }, [open, waiting, path]);
+  }, [open, waiting, path, board]);
 
   if (!party || !open) return null;
   return (

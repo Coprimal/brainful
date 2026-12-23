@@ -2,19 +2,21 @@ import { useLocale, useT } from "../i18n";
 import type { Solve } from "../store/game.ts";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
+import type { RunCard } from "./run.ts";
 import "./strings";
 import { formatClock } from "./Timer";
 
 type Props = {
   solve: Solve;
+  card: RunCard;
   /** The next level's ID in play order. */
   next?: string;
   onPlayAgain(): void;
-  onShare(): void;
+  onShare?(): void;
 };
 
 /** A level solved before: when, how fast, and what to do now. */
-export function SolvedView({ solve, next, onPlayAgain, onShare }: Props) {
+export function SolvedView({ solve, card, next, onPlayAgain, onShare }: Props) {
   const t = useT();
   const locale = useLocale();
   const date = new Date(solve.at).toLocaleDateString(locale, {
@@ -32,14 +34,16 @@ export function SolvedView({ solve, next, onPlayAgain, onShare }: Props) {
         <p class="celebrate__time">{formatClock(solve.ms / 1000)}</p>
       </div>
       <div class="celebrate__actions">
-        <Button
-          variant="icon"
-          class="btn--secondary"
-          icon="share"
-          label={t("level.share")}
-          data-tip={t("level.share")}
-          onClick={onShare}
-        />
+        {onShare && (
+          <Button
+            variant="icon"
+            class="btn--secondary"
+            icon="share"
+            label={t("level.share")}
+            data-tip={t("level.share")}
+            onClick={onShare}
+          />
+        )}
         <Button variant="secondary" onClick={onPlayAgain}>
           {t("level.playAgain")}
         </Button>
@@ -49,11 +53,19 @@ export function SolvedView({ solve, next, onPlayAgain, onShare }: Props) {
             <Icon name="next" size={16} />
           </a>
         )}
+        {!next && card.action && (
+          <a class="btn btn--primary btn--md" href={card.action.href}>
+            {t(card.action.label)}
+          </a>
+        )}
       </div>
-      <p class="note">
-        {t(solve.hinted ? "level.withHints" : "level.withoutHints")}.{" "}
-        {t("level.practice")}
-      </p>
+      {(card.hints || card.note) && (
+        <p class="note">
+          {card.hints &&
+            `${t(solve.hinted ? "level.withHints" : "level.withoutHints")}. `}
+          {card.note && t(card.note)}
+        </p>
+      )}
     </section>
   );
 }

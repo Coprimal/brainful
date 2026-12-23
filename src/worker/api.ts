@@ -132,8 +132,13 @@ export function readCookie(request: Request, name: string): string | undefined {
 const isHttp = (env: Pick<Env, "APP_ORIGIN">) =>
   env.APP_ORIGIN.startsWith("http://");
 
-export const cookieName = (env: Pick<Env, "APP_ORIGIN">, name: string) =>
-  isHttp(env) ? name : `__Host-${name}`;
+// Browsers share cookies between the ports of localhost, so a dev server on
+// another port than 5173 ends its names with `_<port>`.
+export function cookieName(env: Pick<Env, "APP_ORIGIN">, name: string) {
+  if (!isHttp(env)) return `__Host-${name}`;
+  const { port } = new URL(env.APP_ORIGIN);
+  return port && port !== "5173" ? `${name}_${port}` : name;
+}
 
 /** An HttpOnly `Set-Cookie` value; `maxAge` 0 deletes the cookie. */
 export const setCookie = (

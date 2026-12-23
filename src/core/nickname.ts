@@ -9,12 +9,16 @@ const HIDDEN =
   /[\p{Cc}\p{Cf}\p{Co}\p{Cs}\p{Zl}\p{Zp}\u2800]|(?!\ufe0f)\p{Default_Ignorable_Code_Point}/u;
 const VISIBLE = /[\p{L}\p{N}\p{P}\p{S}]/u;
 
-/** The nickname the worker would store (trimmed), or null when it refuses it. */
-export function cleanNickname(input: string): string | null {
+/** Trimmed, or null when it is over `max` code points, blank or hides some. */
+export function cleanText(input: string, max: number): string | null {
   const s = input.trim();
-  if ([...s].length > NICKNAME_MAX) return null;
+  if ([...s].length > max) return null;
   return VISIBLE.test(s) && !HIDDEN.test(s) ? s : null;
 }
+
+/** The nickname the worker would store (trimmed), or null when it refuses it. */
+export const cleanNickname = (input: string): string | null =>
+  cleanText(input, NICKNAME_MAX);
 
 // Two words and 3 digits, e.g. "Astro Panda 042" (at most 19 characters).
 // Words that read the same in English and Vietnamese, ASCII only.

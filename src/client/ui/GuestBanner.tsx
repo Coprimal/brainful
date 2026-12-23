@@ -1,5 +1,6 @@
 import { useState } from "preact/hooks";
 import { openSignIn } from "../account/SignIn";
+import { useAdminAnswer } from "../admin.ts";
 import { addMessages, useT } from "../i18n";
 import { useGame, useMe } from "../store/game.ts";
 import { readText, storeKey, writeText } from "../store/storage.ts";
@@ -21,14 +22,18 @@ const KEY = storeKey("banner.v1");
 /** It comes back after this many more. */
 const AGAIN_AFTER = 5;
 
-/** Reminds a guest with something to lose where the progress is kept. */
+/**
+ * Reminds a guest with something to lose where the progress is kept. Not the
+ * admin, and not before the worker has said who it is: it must not flash.
+ */
 export function GuestBanner() {
   const t = useT();
   const me = useMe();
+  const admin = useAdminAnswer();
   const solved = Object.keys(useGame().solves).length;
   const [dismissed, setDismissed] = useState(() => Number(readText(KEY)) || 0);
   const from = dismissed === 0 ? 1 : dismissed + AGAIN_AFTER;
-  if (me || solved < from) return null;
+  if (me || admin !== false || solved < from) return null;
   return (
     <aside class="banner">
       <div class="banner__in">

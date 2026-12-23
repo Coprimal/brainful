@@ -2,6 +2,7 @@ import type { ComponentType } from "preact";
 import type { Level, LocaleText } from "../../core/level.ts";
 import type { VerifyResult } from "../../core/types/common.ts";
 import type { MedalShape } from "../badges/Medal";
+import type { EditorModule } from "../create/editor";
 import type { KeyRow } from "../help/script";
 import type { Locale } from "../i18n";
 import type { IconName } from "../ui/Icon";
@@ -89,6 +90,8 @@ export type ClientType = {
   icon: IconName;
   view(): Promise<ViewModule>;
   guide(): Promise<GuideModule>;
+  /** Players can make levels of it; needs `creatable` and `rate` in core. */
+  editor?(): Promise<EditorModule>;
   /** The guide needs more than a caption (opens as a full page). */
   complexGuide?: boolean;
   /** Hint shows on the board (the view handles `hintKey`), not as text. */

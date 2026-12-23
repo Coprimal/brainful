@@ -1,5 +1,5 @@
 import type { ComponentType } from "preact";
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useMemo, useState } from "preact/hooks";
 import { useLocation } from "preact-iso";
 import { type Level as LevelData, LevelId } from "../../core/level.ts";
 import type { LevelType } from "../../core/registry.ts";
@@ -7,7 +7,9 @@ import { useAdmin } from "../admin.ts";
 import { shouldAutoOpen } from "../help/seen";
 import { useT } from "../i18n";
 import { levelBody, typeLevels } from "../level/data.ts";
+import { FeedbackDialog } from "../level/FeedbackDialog";
 import { LevelShell } from "../level/LevelShell";
+import { officialRun } from "../level/run-official.ts";
 import "../level/strings";
 import { game } from "../store/game.ts";
 import type { ClientType, ViewProps } from "../types/registry";
@@ -76,11 +78,48 @@ export function Level({ id }: { id?: string }) {
   }
   // Never the old level under a new address.
   if (state === null || state.level.id !== id) return <LevelSkeleton />;
-  const { level, core, client, View, siblings, next } = state;
+  return (
+    <OfficialLevel
+      key={`${id} ${play} ${day}`}
+      {...state}
+      replay={play === "1"}
+      dailyDay={day}
+      admin={admin}
+    />
+  );
+}
+
+/** Keyed by the level and how it is played: one run for each. */
+function OfficialLevel({
+  level,
+  core,
+  client,
+  View,
+  siblings,
+  next,
+  replay,
+  dailyDay,
+  admin,
+}: Loaded & { replay: boolean; dailyDay?: string; admin: boolean }) {
+  // Once: the board and an open dialog depend on it staying the same.
+  const run = useMemo(
+    () =>
+      officialRun(level, {
+        dailyDay,
+        feedback: ({ onClose }) => (
+          <FeedbackDialog
+            level={level}
+            typeName={client?.name.en ?? level.type}
+            onClose={onClose}
+          />
+        ),
+      }),
+    [],
+  );
   return (
     <LevelShell
-      key={`${level.id} ${play} ${day}`}
       level={level}
+      run={run}
       typeName={client?.name}
       accent={client?.accent}
       boardHint={!!client?.boardHint}
@@ -95,8 +134,7 @@ export function Level({ id }: { id?: string }) {
       }
       verify={(submission) => core.verify(level, submission)}
       next={next}
-      replay={play === "1"}
-      dailyDay={day}
+      replay={replay}
       solution={admin ? () => core.solution(level.data) : undefined}
     >
       {(api) => View && <View level={level} {...api} />}
