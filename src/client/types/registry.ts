@@ -29,6 +29,7 @@ import { river } from "./river/entry.ts";
 import { robot } from "./robot/entry.ts";
 import { roll } from "./roll/entry.ts";
 import { scales } from "./scales/entry.ts";
+import { shift } from "./shift/entry.ts";
 import { sight } from "./sight/entry.ts";
 import { slide } from "./slide/entry.ts";
 import { stroke } from "./stroke/entry.ts";
@@ -140,6 +141,7 @@ export const clientTypes = {
   fleet,
   pegs,
   swap,
+  shift,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

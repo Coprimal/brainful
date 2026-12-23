@@ -60,6 +60,7 @@
   --cobalt: #0f3cff;
   --fuchsia: #e01ed2;
   --leaf: #0fc81e;
+  --grape: #5a0078;
 
   /* Neutrals */
   --page: #ffffff;
@@ -110,6 +111,7 @@
   --accent-fleet: var(--cobalt);
   --accent-pegs: var(--fuchsia);
   --accent-swap: var(--leaf);
+  --accent-shift: var(--grape);
 
   /* Spacing */
   --space-1: 4px;

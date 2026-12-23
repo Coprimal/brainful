@@ -1,20 +1,19 @@
 import { useMemo } from "preact/hooks";
 import { MoveBoard } from "../../board/MoveBoard";
 import { PAD } from "../../board/Outline";
+import { WithGoal } from "../../board/WithGoal";
 import { addMessages, useT } from "../../i18n";
 import type { ViewProps } from "../registry";
 import { boardOf, gameOf, kindAt, type SwapData } from "./logic.ts";
 import { Cell, Picture, Piece } from "./Shapes.tsx";
-import "./view.css";
 
 // The swap board: the shared MoveBoard with two kinds of pieces, and the goal
-// as a small picture beside it (above it on phones).
+// as a small picture beside it.
 
 addMessages({
   en: {
     "swap.board":
       "Trading Places board. Arrow keys move over the cells, Space moves the piece there; with two ways, an arrow then chooses. Backspace takes the last move back.",
-    "swap.goal": "Goal",
     "swap.a": "ring piece",
     "swap.b": "dot piece",
     "swap.empty": "empty",
@@ -24,7 +23,6 @@ addMessages({
   vi: {
     "swap.board":
       "Bàn Đổi chỗ. Phím mũi tên để đi qua các ô, phím cách để di chuyển quân ở đó; nếu có hai hướng thì bấm thêm mũi tên để chọn. Backspace để lùi lại một nước.",
-    "swap.goal": "Đích",
     "swap.a": "quân vòng",
     "swap.b": "quân chấm",
     "swap.empty": "trống",
@@ -52,17 +50,11 @@ export default function SwapView(props: ViewProps) {
     }),
   );
   return (
-    <div class="swap">
-      <figure
-        class="swap-goal"
-        role="img"
-        aria-label={`${t("swap.goal")}: ${rows.join("; ")}`}
-      >
-        <figcaption>{t("swap.goal")}</figcaption>
-        <span style={{ width: `${(b.w + 2 * PAD) * GOAL_CELL}px` }}>
-          <Picture b={b} s={b.goal} />
-        </span>
-      </figure>
+    <WithGoal
+      alt={rows.join("; ")}
+      width={(b.w + 2 * PAD) * GOAL_CELL}
+      picture={<Picture b={b} s={b.goal} />}
+    >
       <MoveBoard
         {...props}
         game={game}
@@ -75,6 +67,6 @@ export default function SwapView(props: ViewProps) {
         back={t("swap.back")}
         quick
       />
-    </div>
+    </WithGoal>
   );
 }

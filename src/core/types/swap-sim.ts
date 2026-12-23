@@ -1,3 +1,4 @@
+import { shortestWay } from "../shortest.ts";
 import type { VerifyResult } from "./common.ts";
 
 // The rules of the swap type (Trading Places) without zod, for `swap.ts`
@@ -118,27 +119,10 @@ export function after(s: State, { from, to }: Step): State {
   return cells.join("");
 }
 
-/** The fewest moves from `s` to the goal, or null when there is no way. It
- * looks at every arrangement at most once: 36,036 on the largest board. */
-export function shortest(b: Board, s: State): Step[] | null {
-  const came = new Map<State, { s: State; m: Step } | null>([[s, null]]);
-  let edge = [s];
-  while (edge.length > 0 && !came.has(b.goal)) {
-    const next: State[] = [];
-    for (const p of edge)
-      for (const m of waysOn(b, p)) {
-        const q = after(p, m);
-        if (came.has(q)) continue;
-        came.set(q, { s: p, m });
-        next.push(q);
-      }
-    edge = next;
-  }
-  if (!came.has(b.goal)) return null;
-  const way: Step[] = [];
-  for (let c = came.get(b.goal); c; c = came.get(c.s)) way.unshift(c.m);
-  return way;
-}
+/** The fewest moves from `s` to the goal, or null when there is no way. At
+ * most 36,036 arrangements on the largest board. */
+export const shortest = (b: Board, s: State): Step[] | null =>
+  shortestWay(s, b.goal, (p) => waysOn(b, p), after);
 
 /** Whether the moves bring the pieces to the goal. The first fault wins. */
 export function check(b: Board, moves: readonly Move[]): VerifyResult {

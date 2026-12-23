@@ -1,0 +1,91 @@
+/* The shift board (View.tsx). Colors only from --board-*. */
+
+.shift {
+  width: 100%;
+}
+
+.shift-board {
+  outline: none;
+  -webkit-touch-callout: none;
+}
+
+.shift-board[data-state="play"] .shift-cells {
+  cursor: grab;
+}
+
+.shift-board[data-held] .shift-cells {
+  cursor: grabbing;
+}
+
+/* A push: the line glides from where it was let go, or from its old place */
+.shift-fly {
+  animation: shift-fly var(--dur-base) var(--ease-out);
+}
+
+@keyframes shift-fly {
+  from {
+    transform: var(--from);
+  }
+}
+
+/* The arrows stay in place when the board is solved, so it never jumps */
+.shift-arrows {
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.shift-board[data-state="review"] .shift-arrows {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.shift-press {
+  cursor: pointer;
+  outline: none;
+}
+
+.shift-press rect {
+  fill: var(--board-ink);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shift-press:hover rect {
+    opacity: 0.07;
+  }
+}
+
+.shift-press:active rect {
+  opacity: 0.13;
+}
+
+/* The cell the keys are on */
+.shift-frame {
+  fill: none;
+  stroke: var(--board-ink);
+  stroke-width: 0.06;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.shift-board[data-kbd] .shift-frame,
+.shift-board:focus-visible .shift-frame {
+  opacity: 1;
+}
+
+/* The line a hint pushed: a frame that goes again */
+.shift-hint {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.07;
+  pointer-events: none;
+  opacity: 0;
+  animation: shift-hint 1100ms var(--ease-out);
+}
+
+@keyframes shift-hint {
+  20%,
+  60% {
+    opacity: 1;
+  }
+}

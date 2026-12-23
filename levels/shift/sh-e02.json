@@ -1,0 +1,36 @@
+{
+  "id": "sh-e02",
+  "type": "shift",
+  "difficulty": "easy",
+  "no": 2,
+  "prompt": {
+    "en": "Push rows and columns until they match the goal.",
+    "vi": "Đẩy các hàng và cột cho giống hình đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "The middle row is right already. Leave it, and push the other two.",
+      "vi": "Hàng giữa đã đúng rồi. Cứ để yên và đẩy hai hàng còn lại."
+    },
+    {
+      "en": "Each of the two rows needs one push only.",
+      "vi": "Mỗi hàng trong hai hàng đó chỉ cần một cú đẩy."
+    }
+  ],
+  "data": {
+    "rows": [
+      "cab",
+      "abc",
+      "bca"
+    ],
+    "goal": [
+      "abc",
+      "abc",
+      "abc"
+    ]
+  }
+}
