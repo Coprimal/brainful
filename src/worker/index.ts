@@ -13,6 +13,7 @@ import { board, stats, typeStats } from "./leaderboard.ts";
 import { listReports, moderate } from "./moderation.ts";
 import { playRoute } from "./play.ts";
 import { logout, renewalCookie } from "./session.ts";
+import { isPlayPage, sharePage } from "./share-page.ts";
 
 const route = async (request: Request, env: Env): Promise<Response> => {
   const { pathname } = new URL(request.url);
@@ -88,6 +89,8 @@ const route = async (request: Request, env: Env): Promise<Response> => {
 export default {
   async fetch(request: Request, env: Env) {
     try {
+      // A page, so none of the API's rules, and no limit of calls.
+      if (isPlayPage(request)) return await sharePage(request, env);
       const res = await route(request, env);
       const cookie = renewalCookie(request);
       if (!cookie || res.headers.has("Set-Cookie")) return res;

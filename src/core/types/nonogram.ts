@@ -46,6 +46,7 @@ export const submissionSchema = z.strictObject({
 
 export const allowsTimeLimit = false;
 export const creatable = true;
+export const englishName = "Pixel";
 
 export type NonogramData = z.infer<typeof schema>;
 export type NonogramSubmission = z.infer<typeof submissionSchema>;

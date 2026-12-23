@@ -55,6 +55,7 @@ export const submissionSchema = z.strictObject({
 
 export const allowsTimeLimit = true;
 export const creatable = true;
+export const englishName = "Trail";
 
 export type TrailData = z.infer<typeof schema>;
 export type TrailSubmission = z.infer<typeof submissionSchema>;
