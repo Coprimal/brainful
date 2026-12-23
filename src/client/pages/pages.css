@@ -727,6 +727,29 @@
   min-width: 0;
 }
 
+/* Room for the name beside "Create": only the icon, the words stay for screen
+   readers */
+@media (max-width: 480px) {
+  .levels__create + .levels__help {
+    width: var(--control-h-sm);
+    padding: 0;
+  }
+
+  .levels__create + .levels__help .icon {
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.5;
+  }
+
+  .levels__create + .levels__help > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
 .levels__tools {
   display: flex;
   flex-wrap: wrap;

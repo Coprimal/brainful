@@ -1,9 +1,14 @@
 import { useEffect, useRef, useState } from "preact/hooks";
-import type { Difficulty } from "../../core/level.ts";
 import { openSignIn } from "../account/SignIn";
 import { api } from "../api.ts";
 import { DeleteDialog, useNewDraft } from "../create/actions.tsx";
 import { creationsPath, draftsClosing } from "../create/draft.ts";
+import {
+  type Entry,
+  fetchEntries,
+  newLevel,
+  titlesOf,
+} from "../create/entries.ts";
 import { useOwner } from "../create/owner.ts";
 import "../create/create.css";
 import "../create/strings.ts";
@@ -13,7 +18,6 @@ import "../home/home.css";
 import { useLocale, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import "../shop/shop.css";
-import { isRecord } from "../store/guest.ts";
 import { type ClientType, clientType, clientTypes } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { DifficultyChip } from "../ui/Chip";
@@ -40,46 +44,6 @@ export function Create() {
       )}
     </section>
   );
-}
-
-type Entry = {
-  id: string;
-  type: string;
-  title: string;
-  status: string;
-  /** Null for a draft. */
-  difficulty: Difficulty | null;
-  /** Published, or last edited; epoch milliseconds. */
-  at: number;
-};
-
-const DIFFICULTIES = ["easy", "medium", "hard"] as const;
-
-function readEntry(v: unknown): Entry[] {
-  if (!isRecord(v)) return [];
-  const { id, type, title, status, difficulty, updatedAt, publishedAt } = v;
-  return typeof id === "string" &&
-    typeof type === "string" &&
-    typeof title === "string" &&
-    typeof status === "string" &&
-    typeof updatedAt === "number"
-    ? [
-        {
-          id,
-          type,
-          title,
-          status,
-          difficulty: DIFFICULTIES.find((d) => d === difficulty) ?? null,
-          at: typeof publishedAt === "number" ? publishedAt : updatedAt,
-        },
-      ]
-    : [];
-}
-
-async function fetchEntries(player: string): Promise<Entry[]> {
-  const raw = await api("GET", creationsPath(player));
-  const list = isRecord(raw) && Array.isArray(raw.entries);
-  return (list ? (raw.entries as unknown[]) : []).flatMap(readEntry);
 }
 
 /** The last answer of this visit: shown at once, then brought up to date. */
@@ -117,8 +81,6 @@ function useMyLevels(player: string) {
   };
   return { entries, failed, load, drop };
 }
-
-const titlesOf = (entries: Entry[]) => entries.map((e) => e.title);
 
 const EDITABLE = Object.entries<ClientType>(clientTypes).flatMap(
   ([id, { editor, ...type }]) => (editor ? [{ id, editor, ...type }] : []),
@@ -183,16 +145,7 @@ function MyLevels({ player }: { player: string }) {
                   disabled={busy !== null}
                   aria-busy={busy === id}
                   onClick={() =>
-                    make(id, async () => {
-                      // The list as it is now: this page's may be older.
-                      const [{ blank }, all] = await Promise.all([
-                        editor(),
-                        fetchEntries(player),
-                      ]);
-                      const title = nextUntitled(titlesOf(all), word);
-                      const body = { type: id, title, doc: { level: blank() } };
-                      return api("POST", creationsPath(player), body);
-                    })
+                    make(id, () => newLevel(player, id, editor, word))
                   }
                 >
                   <span class="tcard__art">

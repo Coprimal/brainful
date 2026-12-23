@@ -2,6 +2,9 @@ import { useEffect, useLayoutEffect, useState } from "preact/hooks";
 import { useLocation } from "preact-iso";
 import { randomUnsolved } from "../../core/economy/daily.ts";
 import type { Difficulty, LevelEntry } from "../../core/level.ts";
+import { useNewDraft } from "../create/actions.tsx";
+import { newLevel } from "../create/entries.ts";
+import { useOwner } from "../create/owner.ts";
 import { HelpDialog } from "../help/HelpDialog";
 import { TopFive } from "../home/Sections";
 import { addMessages, useLocale, useT } from "../i18n";
@@ -21,6 +24,8 @@ addMessages({
     "levels.all": "All",
     "levels.random": "Random unsolved",
     "levels.none": "No levels here yet.",
+    "levels.create": "Create",
+    "levels.createTip": "Draw your own {type} level and test play it",
   },
   vi: {
     "levels.count": "Đã giải {solved} trên {total} màn",
@@ -28,6 +33,8 @@ addMessages({
     "levels.all": "Tất cả",
     "levels.random": "Màn ngẫu nhiên chưa giải",
     "levels.none": "Chưa có màn nào.",
+    "levels.create": "Tạo màn",
+    "levels.createTip": "Tự vẽ một màn {type} của bạn và chơi thử",
   },
 });
 
@@ -104,9 +111,21 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
               : "\u00a0"}
           </p>
         </div>
-        <Button variant="secondary" size="sm" onClick={() => setHelpOpen(true)}>
+        {client.editor && (
+          <CreateButton
+            type={type}
+            name={client.name[locale]}
+            editor={client.editor}
+          />
+        )}
+        <Button
+          variant="secondary"
+          size="sm"
+          class="levels__help"
+          onClick={() => setHelpOpen(true)}
+        >
           <Icon name="help" size={20} />
-          {t("level.help")}
+          <span>{t("level.help")}</span>
         </Button>
       </header>
       <div class="levels__tools">
@@ -164,5 +183,41 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
         />
       )}
     </section>
+  );
+}
+
+/** Opens a new draft of this type; who cannot have one is told on /create. */
+function CreateButton({
+  type,
+  name,
+  editor,
+}: {
+  type: string;
+  name: string;
+  editor: NonNullable<ClientType["editor"]>;
+}) {
+  const t = useT();
+  const { route } = useLocation();
+  const owner = useOwner();
+  const { busy, make } = useNewDraft();
+  return (
+    <Button
+      variant="secondary"
+      size="sm"
+      icon="pencil"
+      class="levels__create"
+      data-tip={t("levels.createTip", { type: name })}
+      disabled={busy !== null}
+      aria-busy={busy !== null}
+      onClick={() =>
+        owner
+          ? make(type, () =>
+              newLevel(owner.id, type, editor, t("create.untitled")),
+            )
+          : route("/create")
+      }
+    >
+      {t("levels.create")}
+    </Button>
   );
 }
