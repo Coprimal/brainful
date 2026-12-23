@@ -42,7 +42,7 @@ type TopBarProps = {
   no?: number;
   /** What stands there for a level without a number. */
   label?: string;
-  /** Who made it, under the label. */
+  /** Who made it, under the label, after the difficulty. */
   by?: string;
   /** Where the back link leads on a page opened directly; else Home. */
   back?: string;
@@ -73,6 +73,9 @@ function goBack(e: MouseEvent) {
 export function ShellTopBar(props: TopBarProps) {
   const t = useT();
   const Art = props.art;
+  const chip = props.difficulty && (
+    <DifficultyChip difficulty={props.difficulty} />
+  );
   return (
     <header class="shell__bar">
       <div class="shell__bar-row">
@@ -114,12 +117,15 @@ export function ShellTopBar(props: TopBarProps) {
         ) : props.by ? (
           <span class="shell__made">
             <span class="shell__made-title">{props.label}</span>
-            <span class="shell__made-by">{props.by}</span>
+            <span class="shell__made-by">
+              {chip}
+              <span>{props.by}</span>
+            </span>
           </span>
         ) : (
           props.label && <span class="level-no">{props.label}</span>
         )}
-        {props.difficulty && <DifficultyChip difficulty={props.difficulty} />}
+        {!props.by && chip}
         <span class="shell__spacer" />
         {props.timer}
         {/* On a phone these move to the bottom toolbar (.shell__more) */}

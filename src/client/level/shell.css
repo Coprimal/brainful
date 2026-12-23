@@ -99,7 +99,8 @@
   line-height: var(--leading-snug);
 }
 
-.shell__made > span {
+.shell__made-title,
+.shell__made-by > span:last-child {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -110,6 +111,10 @@
 }
 
 .shell__made-by {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
   color: var(--muted);
   font-size: var(--text-xs);
 }
