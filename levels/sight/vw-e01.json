@@ -13,8 +13,8 @@
   "added": "2026-12-23",
   "hints": [
     {
-      "en": "From the top of the middle column you see a square, so it stands above the circle.",
-      "vi": "Từ trên nhìn xuống cột giữa, bạn thấy hình vuông, nên nó đứng trên hình tròn."
+      "en": "The middle row has its circle. From the left you see a square, so it stands before the circle.",
+      "vi": "Hàng giữa đã có hình tròn. Từ trái nhìn vào thấy hình vuông, nên nó đứng trước hình tròn."
     },
     {
       "en": "Once a row or a column has both shapes, its other cell stays empty.",
@@ -24,12 +24,12 @@
   "data": {
     "n": 3,
     "shapes": 2,
-    "top": "bb.",
-    "right": "a.b",
-    "bottom": "aa.",
-    "left": "b.a",
+    "top": "aab",
+    "right": "baa",
+    "bottom": "bba",
+    "left": "abb",
     "givens": [
-      "...",
+      "..b",
       ".a.",
       "..."
     ]

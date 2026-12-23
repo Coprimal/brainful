@@ -39,7 +39,24 @@ import {
 
 const LEVELS = [e01, m01, h01].map((l) => [l.id, l.data as SightData] as const);
 const EASY = e01.data as SightData;
-const MEDIUM = m01.data as SightData;
+/** Made up: the first row is seen as "b", or as "c" with three shapes. */
+const TWO: SightData = {
+  n: 3,
+  shapes: 2,
+  top: "bb.",
+  right: "a.b",
+  bottom: "aa.",
+  left: "b.a",
+  givens: ["...", ".a.", "..."],
+};
+const THREE: SightData = {
+  n: 4,
+  shapes: 3,
+  top: "....",
+  right: "....",
+  bottom: "....",
+  left: "c...",
+};
 
 /** Presses Hint from `board` until it has nothing to say. */
 function follow(data: SightData, board: Board): Board {
@@ -66,15 +83,15 @@ describe("sight hints", () => {
   );
 
   it("start with a shape that one row or column settles", () => {
-    // The square seen from the top stands above the given circle.
-    expect(nextHint(EASY, startBoard(EASY))).toEqual({ x: 1, y: 0, c: "b" });
+    // The square seen from the left stands before the given circle.
+    expect(nextHint(EASY, startBoard(EASY))).toEqual({ x: 0, y: 1, c: "b" });
   });
 });
 
 describe("sight board", () => {
   it("goes through the shapes, the note and nothing", () => {
     const round = ["a", "b", MARK, NONE];
-    expect(round.map((c) => nextInCell(EASY, c))).toEqual([
+    expect(round.map((c) => nextInCell(TWO, c))).toEqual([
       "b",
       MARK,
       NONE,
@@ -84,30 +101,30 @@ describe("sight board", () => {
 
   it("reads the keys, up to the level's shapes", () => {
     expect(
-      ["1", "2", "3", "0", "X", "Backspace", "q"].map((k) => keyCell(EASY, k)),
+      ["1", "2", "3", "0", "X", "Backspace", "q"].map((k) => keyCell(TWO, k)),
     ).toEqual(["a", "b", null, MARK, MARK, NONE, null]);
-    expect(keyCell(MEDIUM, "3")).toBe("c");
+    expect(keyCell(THREE, "3")).toBe("c");
   });
 
   it("never changes a given", () => {
-    const start = startBoard(EASY);
-    expect(setCell(EASY, start, { x: 1, y: 1 }, "b")).toBe(start);
+    const start = startBoard(TWO);
+    expect(setCell(TWO, start, { x: 1, y: 1 }, "b")).toBe(start);
   });
 
   it("marks a shape twice in a line, and one note too many", () => {
-    expect(clashes(EASY, ["a.a", ".a.", "..."])).toEqual(
+    expect(clashes(TWO, ["a.a", ".a.", "..."])).toEqual(
       new Set(["0,0", "2,0"]),
     );
-    expect(clashes(EASY, ["xx.", ".a.", "..."])).toEqual(
+    expect(clashes(TWO, ["xx.", ".a.", "..."])).toEqual(
       new Set(["0,0", "1,0"]),
     );
-    expect(clashes(EASY, [".xa", "ba.", "a.."]).size).toBe(0);
+    expect(clashes(TWO, [".xa", "ba.", "a.."]).size).toBe(0);
   });
 
   it("calls a view broken only when it is sure to be", () => {
     // The first row is seen as "b" from the left.
     const left = (row: string) =>
-      viewsOf(EASY, [row, ".a.", "..."]).find(
+      viewsOf(TWO, [row, ".a.", "..."]).find(
         (v) => v.side === "left" && v.at === 0,
       )?.state;
     expect(left("...")).toBe("open");
@@ -120,7 +137,7 @@ describe("sight board", () => {
     expect(left(".ba")).toBe("met");
     expect(left("b..")).toBe("open");
     // Three shapes: the triangle is there already, behind the circle.
-    const three = viewsOf(MEDIUM, [".ac.", "....", "....", "...."]);
+    const three = viewsOf(THREE, [".ac.", "....", "....", "...."]);
     expect(three.find((v) => v.side === "left" && v.at === 0)?.state).toBe(
       "broken",
     );

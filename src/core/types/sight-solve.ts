@@ -135,9 +135,10 @@ export function openOptions(d: SightData): Options {
 export const settled = (options: Options) =>
   options.every((r) => r.every((o) => o.length === 1));
 
-/** An easy board: two shapes on at most 4x4. */
+/** An easy board: two shapes on at most 4x4, a handful of them to place. */
 const EASY_SIZE = 4;
 const EASY_SHAPES = 2;
+const EASY_LEFT = 4;
 
 /** Whether a small board fills up from looks at one line at a time, each
  * settling a cell for good, with nothing to keep in mind. */
@@ -145,5 +146,7 @@ export function direct(data: unknown): boolean {
   if (levelProblem(data)) return false;
   const d = data as SightData;
   if (d.n > EASY_SIZE || d.shapes > EASY_SHAPES) return false;
+  const given = (d.givens ?? []).join("").replaceAll(NONE, "").length;
+  if (d.n * d.shapes - given > EASY_LEFT) return false;
   return settled(deduce(d, openOptions(d)));
 }

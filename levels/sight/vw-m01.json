@@ -13,26 +13,26 @@
   "added": "2026-12-23",
   "hints": [
     {
-      "en": "The triangle is the first shape in the top row, so the cell before it stays empty.",
-      "vi": "Tam giác là hình đầu tiên của hàng trên cùng, nên ô đứng trước nó để trống."
+      "en": "Start with the third column: from the top you see a circle, so it stands above the triangle.",
+      "vi": "Bắt đầu từ cột thứ ba: từ trên nhìn xuống thấy hình tròn, nên nó đứng trên hình tam giác."
     },
     {
-      "en": "Stuck? Take one cell and ask what its row allows, then what its column allows.",
-      "vi": "Bí rồi? Chọn một ô, xem hàng cho phép hình nào, rồi xem cột cho phép hình nào."
+      "en": "Near the end, take one cell and ask what its row allows, then what its column allows.",
+      "vi": "Gần cuối, hãy chọn một ô, xem hàng cho phép hình nào, rồi xem cột cho phép hình nào."
     }
   ],
   "data": {
     "n": 4,
     "shapes": 3,
-    "top": "a.ab",
-    "right": "bcac",
-    "bottom": "babc",
-    "left": "c.cb",
+    "top": "abac",
+    "right": "cbab",
+    "bottom": "caba",
+    "left": "babc",
     "givens": [
-      ".c..",
       "....",
+      "..c.",
       "....",
-      "...."
+      "..b."
     ]
   }
 }

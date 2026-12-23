@@ -136,6 +136,11 @@ describe("sight levels", () => {
     const bare = allViews([".ba", "ba.", "a.b"]);
     expect(unique(bare)).toBe("unique");
     expect(direct(bare)).toBe(false);
+    // One line at a time is enough, but five shapes are left to place.
+    const five = { ...bare, givens: ["...", ".a.", "..."] };
+    expect(unique(five)).toBe("unique");
+    expect(direct(five)).toBe(false);
+    expect(direct({ ...five, givens: ["...", ".a.", "..b"] })).toBe(true);
     expect(direct(m01.data)).toBe(false);
   });
 });
