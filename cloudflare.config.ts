@@ -8,11 +8,14 @@ export default defineConfig(({ mode }) => ({
     entrypoint,
     workersDev: false,
     assets: {
-      runWorkerFirst: ["/api/*"],
+      // Players' levels for their link previews (src/worker/share-page.ts);
+      // never all of /play/*, the official levels need no worker.
+      runWorkerFirst: ["/api/*", "/play/made-*"],
       notFoundHandling: "single-page-application",
     },
     env: {
       APP_ORIGIN: bindings.text("http://localhost:5173"),
+      ASSETS: bindings.assets(),
       // Local only: simulated in .cloudflare/state, no production id yet.
       DB: bindings.d1({ name: "brainful-db" }),
       // The owner's admin password (src/worker/admin.ts); see .dev.vars.example.

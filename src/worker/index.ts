@@ -8,9 +8,13 @@ import {
   wrongMethod,
 } from "./api.ts";
 import { callback, devLogin, providers, start } from "./auth.ts";
+import { getCommunity, listCommunity } from "./community.ts";
 import { board, stats, typeStats } from "./leaderboard.ts";
+import { listReports, moderate } from "./moderation.ts";
 import { playRoute } from "./play.ts";
+import { playerPage } from "./players.ts";
 import { logout, renewalCookie } from "./session.ts";
+import { isPlayPage, sharePage } from "./share-page.ts";
 
 const route = async (request: Request, env: Env): Promise<Response> => {
   const { pathname } = new URL(request.url);
@@ -40,6 +44,31 @@ const route = async (request: Request, env: Env): Promise<Response> => {
       ? board(request, env, boardName)
       : wrongMethod("GET");
   }
+  // Before playRoute, which lets no guest in; it has the longer paths.
+  if (pathname === "/api/community") {
+    return method === "GET" ? listCommunity(request, env) : wrongMethod("GET");
+  }
+  const communityId = /^\/api\/community\/([^/]+)$/.exec(pathname)?.[1];
+  if (communityId) {
+    return method === "GET"
+      ? getCommunity(request, env, communityId)
+      : wrongMethod("GET");
+  }
+  const playerId = /^\/api\/players\/([^/]+)$/.exec(pathname)?.[1];
+  if (playerId) {
+    return method === "GET"
+      ? playerPage(request, env, playerId)
+      : wrongMethod("GET");
+  }
+  if (pathname === "/api/admin/reports") {
+    return method === "GET" ? listReports(request, env) : wrongMethod("GET");
+  }
+  const moderated = /^\/api\/admin\/creations\/([^/]+)$/.exec(pathname)?.[1];
+  if (moderated) {
+    return method === "POST"
+      ? moderate(request, env, moderated)
+      : wrongMethod("POST");
+  }
   if (pathname === "/api/auth/logout") {
     return method === "POST" ? logout(request, env) : wrongMethod("POST");
   }
@@ -67,6 +96,8 @@ const route = async (request: Request, env: Env): Promise<Response> => {
 export default {
   async fetch(request: Request, env: Env) {
     try {
+      // A page, so none of the API's rules, and no limit of calls.
+      if (isPlayPage(request)) return await sharePage(request, env);
       const res = await route(request, env);
       const cookie = renewalCookie(request);
       if (!cookie || res.headers.has("Set-Cookie")) return res;

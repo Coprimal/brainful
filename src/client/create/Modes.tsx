@@ -1,3 +1,4 @@
+import type { ComponentChildren } from "preact";
 import { useId } from "preact/hooks";
 import "./create.css";
 
@@ -11,7 +12,7 @@ export function Modes<Mode extends string>({
 }: {
   /** For screen readers: what is chosen here. */
   label: string;
-  modes: { id: Mode; name: string }[];
+  modes: { id: Mode; name: ComponentChildren }[];
   value: Mode;
   disabled: boolean;
   onChange(mode: Mode): void;

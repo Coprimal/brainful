@@ -7,6 +7,14 @@ export const MAX_PUBLISHED_A_DAY = 5;
 /** Of the document's JSON text, in UTF-8. */
 export const MAX_DOC_BYTES = 12 * 1024;
 export const TITLE_MAX = 40; // code points
+/** Why a player reports a level, and why the admin removes one. */
+export const REPORT_REASONS = [
+  "offensive-title",
+  "broken",
+  "copied",
+  "other",
+] as const;
+export type ReportReason = (typeof REPORT_REASONS)[number];
 /**
  * Owns what the admin makes without signing in, on requests with `?as=admin`.
  * Not a player: it has no row in `players`, whose ids are UUIDs.

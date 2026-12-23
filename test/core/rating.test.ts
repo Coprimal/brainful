@@ -58,6 +58,20 @@ describe("rating", () => {
     expect(type.verify(level, other.submission)).toEqual({ ok: true });
   });
 
+  it("counts a maze's key only when it is a detour", () => {
+    const score = (...rows: string[]) => {
+      const rating = levelType("maze")?.rate?.({ rows });
+      return typeof rating === "object" ? rating.score : null;
+    };
+    expect(score("SaAbBcCdDE")).toBe(1);
+    expect(score("aS.AE")).toBe(21);
+    // One trip for both keys
+    expect(score("abS.ABE")).toBe(21);
+    // The same when the trip is a loop
+    expect(score(".ab.###", ".##.###", "S...ABE")).toBe(24);
+    expect(score(".a..###", ".##.###", "S...A.E")).toBe(24);
+  });
+
   // The samples only: an estimate must not refuse a level someone adds later.
   it("keeps the label of the sample levels of a rated type", () => {
     const rated = readLevelFiles(ROOT).flatMap(({ file }) => {

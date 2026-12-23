@@ -14,7 +14,6 @@ import { useBoardTheme } from "../admin.ts";
 import { setBoardDone } from "../badges/unlock.ts";
 import { HelpDialog } from "../help/HelpDialog";
 import { type Locale, useLocale, useT } from "../i18n";
-import type { Solve } from "../store/game.ts";
 import type { ClientType, ViewProps } from "../types/registry";
 import { Button } from "../ui/Button";
 import { DifficultyChip, LevelNo } from "../ui/Chip";
@@ -24,7 +23,7 @@ import { Celebrate } from "./Celebrate";
 import { HintSheet, Stars } from "./Hints";
 import { usePageKeys } from "./page-keys.ts";
 import { ResetDialog } from "./ResetDialog";
-import type { Run, RunState } from "./run.ts";
+import type { PastSolve, Run, RunState } from "./run.ts";
 import { type ShareData, ShareSheet, systemShare } from "./Share";
 import { SolvedView } from "./SolvedView";
 import { formatClock, Timer, useClock } from "./Timer";
@@ -43,7 +42,8 @@ type TopBarProps = {
   no?: number;
   /** What stands there for a level without a number. */
   label?: string;
-  by?: string;
+  /** Who made it, under the label, after the difficulty. */
+  by?: Run["by"];
   /** Where the back link leads on a page opened directly; else Home. */
   back?: string;
   /** The text of the back link, a message; else only its arrow. */
@@ -55,7 +55,11 @@ type TopBarProps = {
   onHeart?(): void;
   onHelp(): void;
   onShare?(): void;
+  /** One more button, beside the guide's; on a phone it stays in the bar. */
+  tool?: ComponentChildren;
   onFeedback?(): void;
+  /** What that button says, a message; else "Feedback". */
+  feedbackLabel?: string;
 };
 
 /** Back to the page before this one; a level opened directly has none, so its link is followed. */
@@ -71,6 +75,9 @@ function goBack(e: MouseEvent) {
 export function ShellTopBar(props: TopBarProps) {
   const t = useT();
   const Art = props.art;
+  const chip = props.difficulty && (
+    <DifficultyChip difficulty={props.difficulty} />
+  );
   return (
     <header class="shell__bar">
       <div class="shell__bar-row">
@@ -93,25 +100,48 @@ export function ShellTopBar(props: TopBarProps) {
             <Icon name="back" size={20} />
           </a>
         )}
-        {Art && (
-          <span class="shell__art">
-            <Art size={36} />
-          </span>
-        )}
-        <div class="shell__title">
-          <div class="shell__name">
-            <a class="shell__type" href={props.typeHref}>
-              {props.typeName}
+        {Art &&
+          (props.by ? (
+            // Its name is nowhere else in the bar
+            <a
+              class="shell__art"
+              href={props.typeHref}
+              aria-label={props.typeName}
+              data-tip={props.typeName}
+            >
+              <Art size={36} />
             </a>
-            {props.no !== undefined ? (
-              <LevelNo no={props.no} />
-            ) : (
-              props.label && <span class="level-no">{props.label}</span>
-            )}
-            {props.by && <span class="level-no">{props.by}</span>}
+          ) : (
+            <span class="shell__art">
+              <Art size={36} />
+            </span>
+          ))}
+        {props.by ? (
+          <span class="shell__made">
+            <span class="shell__made-title">{props.label}</span>
+            <span class="shell__made-by">
+              {chip}
+              <span>{props.by.before}</span>
+              <a class="shell__author" href={props.by.href}>
+                {props.by.name}
+              </a>
+            </span>
+          </span>
+        ) : (
+          <div class="shell__title">
+            <div class="shell__name">
+              <a class="shell__type" href={props.typeHref}>
+                {props.typeName}
+              </a>
+              {props.no !== undefined ? (
+                <LevelNo no={props.no} />
+              ) : (
+                props.label && <span class="level-no">{props.label}</span>
+              )}
+            </div>
+            {chip}
           </div>
-          {props.difficulty && <DifficultyChip difficulty={props.difficulty} />}
-        </div>
+        )}
         <span class="shell__spacer" />
         {props.timer}
         {/* On a phone these move to the bottom toolbar (.shell__more) */}
@@ -144,13 +174,14 @@ export function ShellTopBar(props: TopBarProps) {
             onClick={props.onHelp}
           />
         </span>
+        {props.tool}
         {/* Stays here on a phone too: the bottom toolbar is full */}
         {props.onFeedback && (
           <Button
             variant="icon"
             icon="flag"
-            label={t("feedback.title")}
-            data-tip={t("feedback.title")}
+            label={t(props.feedbackLabel ?? "feedback.title")}
+            data-tip={t(props.feedbackLabel ?? "feedback.title")}
             onClick={props.onFeedback}
           />
         )}
@@ -240,6 +271,10 @@ type ShellProps = {
   next?: string;
   /** Straight to play, even when it was solved before. */
   replay?: boolean;
+  /** One more button for the top bar. */
+  tool?: ComponentChildren;
+  /** What the feedback button says, a message; else "Feedback". */
+  feedbackLabel?: string;
   /** Admin mode only: a submission that solves the level, or null. */
   solution?: () => unknown;
   /** The board slot; empty until a type has a client entry. */
@@ -257,6 +292,8 @@ export function LevelShell({
   verify,
   next,
   replay,
+  tool,
+  feedbackLabel,
   solution,
   children,
 }: ShellProps) {
@@ -265,7 +302,7 @@ export function LevelShell({
   const { hearted, hintsTaken, balance, solvedBefore } = useRun(run);
   const theme = useBoardTheme();
   // Solved before (and still a solution): the level opens on that board.
-  const [past, setPast] = useState<Solve | undefined>(() => {
+  const [past, setPast] = useState<PastSolve | undefined>(() => {
     const solve = replay ? undefined : run.past();
     return solve && verify(solve.submission).ok ? solve : undefined;
   });
@@ -463,14 +500,14 @@ export function LevelShell({
     // Only an unchecked draft has none, and a draft is never shared.
     const difficulty = run.difficulty ? t(`difficulty.${run.difficulty}`) : "";
     const noHints = run.card.hints && (past ? !past.hinted : hintsTaken === 0);
-    const time = past ? past.ms / 1000 : seconds;
+    const time = past ? past.ms : seconds * 1000;
     const data = {
       text: done
         ? [
             "Brainful",
             what,
             difficulty,
-            formatClock(time),
+            ...(time === null ? [] : [formatClock(time / 1000)]),
             ...(noHints ? [t("share.noHints")] : []),
           ].join(" · ")
         : t("share.challenge", { level: what, difficulty }),
@@ -500,7 +537,7 @@ export function LevelShell({
         difficulty={run.difficulty}
         timer={
           past ? (
-            <Timer seconds={past.ms / 1000} />
+            past.ms !== null && <Timer seconds={past.ms / 1000} />
           ) : (
             <Timer seconds={seconds} limit={limit} />
           )
@@ -509,7 +546,9 @@ export function LevelShell({
         onHeart={heart}
         onHelp={openHelp}
         onShare={share}
+        tool={tool}
         onFeedback={Feedback && (() => setFeedbackOpen(true))}
+        feedbackLabel={feedbackLabel}
       />
       {/* Levels have no names: the heading is "<Type> #n" (or a draft's title), for screen readers */}
       <h1 class="sr-only">{`${name} ${run.label}`}</h1>

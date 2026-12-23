@@ -1,0 +1,120 @@
+/* The Community tab of a type's page: the level cards of pages.css, wider, as
+   they hold a title and an author. Tokens only. */
+.clist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.clist .lcards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+/* As high as a card */
+.clist .skel--card {
+  height: 167px;
+}
+
+/* No entrance: a filter, a sort and a page are picked all the time */
+.clist .lcard__item {
+  min-width: 0;
+  animation: none;
+}
+
+/* A player's words stay on one line, however long */
+.clist .clist__line {
+  min-width: 0;
+  overflow: hidden;
+  line-height: var(--leading-normal);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clist .lcard__meta {
+  gap: 0;
+}
+
+.clist__facts {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* One of the fixed reasons (ReportDialog.tsx) */
+.reasons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--text-sm);
+}
+
+.reasons legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-weight: var(--weight-medium);
+}
+
+.reasons__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.reasons__item input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.reasons__item:has(:checked) {
+  border-color: var(--ink);
+}
+
+.reasons:disabled .reasons__item {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reasons:enabled .reasons__item:hover {
+    background: var(--subtle);
+  }
+}
+
+@media (pointer: coarse) {
+  .reasons__item {
+    min-height: 44px;
+  }
+}
+
+/* The admin's lists on /admin (Reports.tsx): the rows of /create */
+.reports {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--space-5);
+  min-width: 0;
+  margin-top: var(--space-2);
+}
+
+.reports .shop__text {
+  display: grid;
+  gap: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.reports .made__what:empty {
+  display: none;
+}

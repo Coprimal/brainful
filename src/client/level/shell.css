@@ -107,6 +107,55 @@
   font-weight: var(--weight-semibold);
 }
 
+/* A player's level: its title over its maker, both cut before anything else
+   gives way. On one row at every width, so the board stays where it is. */
+.shell__bar-row:has(> .shell__made) {
+  flex-wrap: nowrap;
+}
+
+.shell__made {
+  display: grid;
+  flex: 0 9999 auto;
+  min-width: 0;
+  margin-inline: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.shell__made-title,
+.shell__author {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shell__made-title {
+  font-weight: var(--weight-semibold);
+}
+
+.shell__made-by {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+/* Taller than its text, to be hit with a finger */
+.shell__author {
+  margin: -6px calc(-1 * var(--space-1));
+  padding: 6px var(--space-1);
+  border-radius: var(--radius-sm);
+  color: inherit;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shell__author:hover {
+    color: var(--ink);
+  }
+}
+
 .shell__spacer {
   flex: 1 1 0;
 }

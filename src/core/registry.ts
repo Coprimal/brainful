@@ -50,6 +50,8 @@ export type LevelType = {
   direct?(data: unknown): boolean;
   /** The server accepts drafts of this type, made in the level editor. */
   creatable?: true;
+  /** Its name for link previews, as in the client's registry; with `creatable`. */
+  englishName?: string;
   /** An estimate of how hard the board is; "unrated" when the budget is spent. */
   rate?(data: unknown): Rating | "unrated";
   /** A solution that differs from `known`; "unknown" when the budget is spent. */

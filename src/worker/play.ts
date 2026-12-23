@@ -3,12 +3,19 @@ import { isAdmin } from "./admin.ts";
 import { json, NO_STORE, wrongMethod } from "./api.ts";
 import { extendAttempt, startAttempt, submitAttempt } from "./attempts.ts";
 import {
+  reportCommunity,
+  solveCommunity,
+  startCommunity,
+} from "./community.ts";
+import {
   copyCreation,
   createCreation,
   deleteCreation,
   getCreation,
   listCreations,
+  publishCreation,
   saveCreation,
+  withdrawCreation,
 } from "./creations.ts";
 import { importProgress } from "./import.ts";
 import { myRank } from "./leaderboard.ts";
@@ -66,6 +73,11 @@ const ROUTES: Routes = {
   "/api/favorites/*": { PUT: addFavorite, DELETE: removeFavorite },
   "/api/share": { POST: share },
   "/api/boards/*/me": { GET: myRank },
+  "/api/creations/*/publish": { POST: publishCreation },
+  "/api/creations/*/withdraw": { POST: withdrawCreation },
+  "/api/community/*/start": { POST: startCommunity },
+  "/api/community/*/solve": { POST: solveCommunity },
+  "/api/community/*/report": { POST: reportCommunity },
   ...ADMIN_ROUTES,
 };
 

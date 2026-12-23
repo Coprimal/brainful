@@ -6,9 +6,9 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { type ZodError, z } from "zod";
-import { type Level, LevelFile } from "../src/core/level.ts";
-import { levelType } from "../src/core/registry.ts";
+import { z } from "zod";
+import { LevelFile } from "../src/core/level.ts";
+import { boardKey, checkLevel, issues } from "./check-level.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
@@ -20,8 +20,9 @@ the schema does not know (anywhere in the level, \`data\` included); only
 regular files (no symlinks); levels/<type>/<id>.json matches its type and id;
 unique IDs; \`no\` and \`added\` both there or both missing (a new level leaves
 them out, \`pnpm levels:stamp\` writes them when it is published); each \`no\`
-unique within its type; \`timeLimit\` only on a type that allows it, and
-where a type lists its \`timed\` difficulties on exactly those; a type
+unique within its type; no two levels of a type with the same board;
+\`timeLimit\` only on a type that allows it, and where a type lists its
+\`timed\` difficulties on exactly those; a type
 with a \`unique\` hook needs exactly one solution, any other type a
 \`solution\` that its \`verify\` accepts; an easy level of a type with a
 \`direct\` hook never needs a guess; hints (optional) are 1-3
@@ -49,12 +50,6 @@ function usageError(msg: string): never {
   process.exit(2);
 }
 
-function issues(e: ZodError): string {
-  return e.issues
-    .map((i) => `${i.path.join(".") || "(root)"}: ${i.message}`)
-    .join("; ");
-}
-
 /** Repo-relative path with forward slashes. */
 function rel(abs: string): string {
   return relative(ROOT, abs).split(sep).join("/");
@@ -78,102 +73,7 @@ function walk(dir: string): Entry[] {
 
 const StrictLevel = z.strictObject(LevelFile.shape);
 
-/**
- * Keys of `raw` that the schema dropped from `parsed`: some schemas (prompt,
- * credit, a type's data) strip unknown keys instead of rejecting them.
- */
-function scanUnknown(
-  path: string,
-  raw: unknown,
-  parsed: unknown,
-  at: string,
-): void {
-  if (Array.isArray(raw)) {
-    if (!Array.isArray(parsed)) return;
-    raw.forEach((v, i) => {
-      scanUnknown(path, v, parsed[i], `${at}[${i}]`);
-    });
-  } else if (
-    typeof raw === "object" &&
-    raw !== null &&
-    typeof parsed === "object" &&
-    parsed !== null
-  ) {
-    for (const [k, v] of Object.entries(raw)) {
-      if (!Object.hasOwn(parsed, k)) {
-        fail(path, "unknown-key", `key "${k}" at ${at} is not in the schema`);
-      } else {
-        scanUnknown(
-          path,
-          v,
-          (parsed as Record<string, unknown>)[k],
-          `${at}.${k}`,
-        );
-      }
-    }
-  }
-}
-
 type Loaded = { path: string; level: LevelFile };
-
-function checkType(path: string, level: LevelFile, raw: unknown): void {
-  const lt = levelType(level.type);
-  if (lt === undefined) {
-    fail(path, "type", `unknown level type "${level.type}"`);
-    return;
-  }
-  if (level.timeLimit !== undefined && !lt.allowsTimeLimit) {
-    fail(path, "time-limit", `type "${level.type}" does not allow timeLimit`);
-  }
-  if (lt.timed !== undefined) {
-    const timed = lt.timed.includes(level.difficulty);
-    if (timed !== (level.timeLimit !== undefined)) {
-      fail(
-        path,
-        "time-limit",
-        `a level of type "${level.type}" and difficulty "${level.difficulty}" ${timed ? "needs a" : "has no"} timeLimit`,
-      );
-    }
-  }
-  const data = lt.schema.safeParse(level.data);
-  if (!data.success) {
-    fail(path, "data-schema", issues(data.error));
-    return;
-  }
-  scanUnknown(path, raw, { ...level, data: data.data }, "$");
-  if (level.difficulty === "easy" && lt.direct?.(data.data) === false) {
-    fail(
-      path,
-      "too-hard",
-      "an easy level must be solvable step by step, without trying anything out",
-    );
-  }
-  if (lt.unique !== undefined) {
-    const result = lt.unique(data.data);
-    if (result !== "unique") {
-      fail(
-        path,
-        "unique",
-        `the level must have exactly one solution, got: ${result}`,
-      );
-    }
-    return;
-  }
-  const answer = lt.solution(data.data);
-  if (answer === null) {
-    fail(path, "solvable", "no solution found");
-    return;
-  }
-  // A new level has no `no` and `added` yet; `verify` does not read them.
-  const result = lt.verify({ ...level, data: data.data } as Level, answer);
-  if (!result.ok) {
-    fail(
-      path,
-      "solvable",
-      `the type's solution does not pass verify: ${result.reason ?? "wrong"}`,
-    );
-  }
-}
 
 function loadLevels(): Loaded[] {
   const levels: Loaded[] = [];
@@ -201,7 +101,7 @@ function loadLevels(): Loaded[] {
       continue;
     }
     const level = env.data;
-    checkType(e.path, level, raw);
+    for (const { rule, msg } of checkLevel(level, raw)) fail(e.path, rule, msg);
     const want = `levels/${level.type}/${level.id}.json`;
     if (parts.length === 2 && e.path !== want) {
       fail(e.path, "location", `type and id say it belongs at ${want}`);
@@ -247,6 +147,20 @@ function checkIds(levels: Loaded[]): void {
     notice(
       `${unstamped} level(s) not numbered yet: pnpm levels:stamp does it when they are published`,
     );
+  }
+}
+
+function checkDuplicates(levels: Loaded[]): void {
+  const byBoard = new Map<string, string>();
+  for (const { path, level } of levels) {
+    const key = boardKey(level.type, level.data);
+    if (key === undefined) continue; // checkLevel said why
+    const first = byBoard.get(key);
+    if (first !== undefined) {
+      fail(path, "duplicate", `the same board as ${first}`);
+    } else {
+      byBoard.set(key, path);
+    }
   }
 }
 
@@ -402,6 +316,7 @@ if (values.help) {
 
 const levels = loadLevels();
 checkIds(levels);
+checkDuplicates(levels);
 checkBase(levels);
 
 if (failures.length > 0) {

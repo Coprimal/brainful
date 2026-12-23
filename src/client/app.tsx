@@ -116,6 +116,11 @@ const EditPage = lazyPage(
   () => (isBoardPage(useLocation()) ? <LevelSkeleton /> : <PageWait />),
 );
 
+const PlayerPage = lazyPage(
+  () => import("./pages/Player").then((m) => m.Player),
+  PageWait,
+);
+
 const PlayPage = lazyPage(
   () => import("./pages/Level").then((m) => m.Level),
   LevelSkeleton,
@@ -189,6 +194,7 @@ export function App() {
           <Route path="/create" component={CreatePage} />
           <Route path="/create/:id" component={EditPage} />
           <Route path="/play/:id" component={PlayPage} />
+          <Route path="/player/:id" component={PlayerPage} />
           <Route default component={NotFound} />
         </Router>
       </main>

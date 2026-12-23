@@ -1,0 +1,114 @@
+/* The maze editor: the size, the board with the view's shapes (shapes.css),
+   the tools, a line of text and the buttons. --board-* for the board, the
+   site's tokens for the tools. */
+
+.maze-edit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.maze-edit__stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+
+/* Nothing to paint: no hover, and a finger on the board scrolls the page */
+.maze-edit[data-disabled] .bf-grid {
+  --bf-hover: transparent;
+  touch-action: auto;
+}
+
+/* The cells below get the hover */
+.maze-edit__things,
+.maze-edit__focus {
+  pointer-events: none;
+}
+
+.maze-edit__band,
+.maze-edit__line {
+  fill: none;
+}
+
+.maze-edit__band {
+  stroke: var(--board-cell);
+  stroke-width: 0.16;
+}
+
+/* A cell that a problem is about: in ink, as a door has any other colour */
+.maze-edit__mark .maze-edit__line {
+  stroke: var(--board-ink);
+  stroke-width: 0.08;
+  stroke-dasharray: 0.16 0.1;
+}
+
+.maze-edit__focus {
+  display: none;
+}
+
+.maze-edit__focus .maze-edit__line {
+  stroke: var(--board-accent);
+  stroke-width: 0.08;
+}
+
+/* Keyboard only, as the cells' own (board.css) */
+.maze-edit .bf-grid[data-kbd]:has(.bf-cell:focus-visible) .maze-edit__focus {
+  display: inline;
+}
+
+.maze-edit__path {
+  fill: var(--board-cell);
+  stroke: var(--board-line-strong);
+  stroke-width: 0.05;
+}
+
+/* Six in one row, also on a narrow phone */
+.maze-edit__tools {
+  width: 100%;
+}
+
+.maze-edit__tools .modes__item {
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--space-1) 0;
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  white-space: nowrap;
+}
+
+/* Two lines high, whatever it says */
+.maze-edit__text {
+  display: grid;
+  place-items: center;
+  min-height: calc(2em * var(--leading-normal));
+  text-align: center;
+  text-wrap: balance;
+}
+
+.maze-edit__keys {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .maze-edit__keys {
+    display: inline;
+  }
+}
+
+.maze-edit__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.maze-edit__row .btn[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--subtle);
+}

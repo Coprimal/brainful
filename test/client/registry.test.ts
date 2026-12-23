@@ -18,6 +18,14 @@ describe("editor", () => {
     });
     expect(without).toEqual([]);
   });
+
+  it("goes with the same English name in the core", () => {
+    for (const type of Object.keys(clientTypes)) {
+      const core = levelType(type);
+      if (!core?.creatable) continue;
+      expect(core.englishName).toBe(clientType(type)?.name.en);
+    }
+  });
 });
 
 describe("badges", () => {

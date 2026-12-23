@@ -34,7 +34,19 @@ export const schema = z
   .superRefine((d, ctx) => {
     const problem = levelProblem(d);
     if (problem) ctx.addIssue({ code: "custom", message: problem });
-  });
+  })
+  // Neither list has an order of its own, and no walls are an empty list: the
+  // same board always comes out the same, so a second one can be told by its
+  // text (canonical.ts).
+  .transform(
+    ({ clues, walls = [], ...sides }): sim.TrailData => ({
+      ...sides,
+      clues: [...clues].sort((a, b) => a.n - b.n),
+      walls: [...walls].sort(
+        (a, b) => a.y - b.y || a.x - b.x || (a.side < b.side ? -1 : 1),
+      ),
+    }),
+  );
 
 // Each step is [x, y]; whether it is on this board is checked in check.
 export const submissionSchema = z.strictObject({
@@ -43,13 +55,14 @@ export const submissionSchema = z.strictObject({
 
 export const allowsTimeLimit = true;
 export const creatable = true;
+export const englishName = "Trail";
 
 export type TrailData = z.infer<typeof schema>;
 export type TrailSubmission = z.infer<typeof submissionSchema>;
 
-// The parsed shape must stay exactly trail-sim's plain type.
+// The shape must stay exactly trail-sim's plain type.
 type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
-const sameShapes: [Same<TrailData, sim.TrailData>] = [true];
+const sameShapes: [Same<z.input<typeof schema>, sim.TrailData>] = [true];
 void sameShapes;
 
 export function verify(level: Level, submission: unknown): VerifyResult {

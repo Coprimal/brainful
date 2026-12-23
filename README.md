@@ -8,6 +8,8 @@ in English and Vietnamese.
   one for the month, and an archive of past days.
 - Stars, streaks with freezes, badges, board themes, favorites, sharing.
 - Play as a guest, or sign in to keep your progress and join the leaderboards.
+- Make your own Pixel, Trail and Maze levels, publish them, and play what other
+  players made.
 
 Preact 11 + preact-iso, TypeScript, Vite, Vitest, Biome, on Cloudflare Workers
 and D1. New levels are welcome: see [CONTRIBUTING.md](./CONTRIBUTING.md).
@@ -60,6 +62,33 @@ merge. `pnpm dev` shows unstamped levels too; a build leaves them out.
 The client never loads the whole catalog: `scripts/level-data.ts` splits it
 into `/data/types/<type>.json` (a light list) and `/data/levels/<id>.json`.
 
+## Level editor
+
+`/create` is for signed-in players. A type can be made there once it has an
+editor: see [CONTRIBUTING.md](./CONTRIBUTING.md#give-a-type-an-editor).
+
+- A draft is saved by itself while you edit. It can be checked (is there one
+  solution, how hard is it) and played before it is published.
+- To publish a level, its author has to solve it first. A published level is
+  final: "Edit a copy" starts a new draft from it, and "Take down" removes it.
+- A player can have 50 drafts and publish 5 levels a day (UTC); the limits are
+  in `src/core/creation.ts`. A board its author has published already is refused.
+  So is one the admin removed, except for its title; one removed as copied is
+  refused only for the player who copied it.
+
+Published levels are in the Community tab of their type (`/type/<type>`) and at
+`/play/made-…`. Guests can play them too. They never earn stars, streaks or
+leaderboard times. The worker serves those pages itself, only to put the
+level's title, difficulty and author into the tags that link previews read
+(`src/worker/share-page.ts`). They live in the database, not in `levels/`.
+
+The author's name on a level leads to their page, `/player/<id>`: their stats,
+badges and published levels. A player who turned off "Show me on leaderboards"
+shows only the name and the levels there, and has no page without a level.
+
+A signed-in player can report a level. The admin sees the reports on `/admin`,
+where a level can be removed and restored; a report alone never hides one.
+
 ## Admin mode
 
 `/admin` asks for a password and then shows a "Show solution" button on every
@@ -68,10 +97,14 @@ level. The worker checks it against the `ADMIN_PASSWORD` secret: copy
 it empty to keep admin mode off.
 
 The local site (`pnpm dev`, on `http://localhost`) is always in admin mode, no
-password needed.
+password needed. `BRAINFUL_PORT=5174 pnpm dev` starts a second one beside it, on
+that port. With `BRAINFUL_ADMIN=0` in front it opens without admin mode, to try
+the site as a player.
 
 The admin can make levels on `/create` without signing in. Those drafts belong
-to the admin; a signed-in player sees their own there.
+to the admin; a signed-in player sees their own there. The admin publishes to
+the main levels instead: that writes a file into `levels/`, so it works only
+from `pnpm dev`, and refuses a board that is there already.
 
 ## Sign-in
 

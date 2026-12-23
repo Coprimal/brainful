@@ -46,6 +46,8 @@ Thanks for helping! The easiest way in is a new level: it is **one new JSON file
 | `hints` | optional | 1 to 3, `en` and `vi`, at most 200 characters each. Say how to think, never the answer. |
 | `timeLimit` | optional | Seconds, 30 to 3600. Only for `trail`, `sudoku6`, `balance`, `gems`, `lights`, `maze`, `stroke`, `slide`, `scales`, `link`, `pyramid` and `flags` (which needs it on medium and hard, and has none on easy). Give a new player room to finish. |
 
+You can also draw a Pixel, Trail or Maze level on `/create` of the local site, which is in admin mode: publishing it there to the main levels writes this file for you; then put your own name in its `credit`. What players publish on the site itself are community levels: they stay in the database and never become files here.
+
 A level has no name: players see its type and number, such as "Balance #4". Text needs both English and Vietnamese (with full diacritics); write what you can and say in the PR if you need help with the other. A key that is not listed is refused.
 
 ### Difficulty
@@ -164,6 +166,21 @@ Open an issue first, so we can agree on the idea. Then, in a **first PR**, the c
 Copy the type closest to yours. `verify` must be pure and bounded: the same answer always, no clock, no randomness, a cap on every size. The type is named only in its own files and the two registries; `pnpm lint` checks that. Animations follow `prefers-reduced-motion`.
 
 Its levels come in a **second PR**, once the type is on `main`.
+
+### Give a type an editor
+
+Optional, and best in its own PR. It lets players make levels of the type on `/create`. `trail`, `nonogram` and `maze` have one; copy the closest.
+
+| File | What it holds |
+| --- | --- |
+| `src/core/types/<type>.ts` | `creatable = true`: the server accepts drafts of the type. `englishName`: the same name as in `entry.ts`, for link previews. `rate(data)`: how hard the board is, with the reason in `en` and `vi`. `another(data, known)`: a second solution to show the author, when a puzzle must have one solution. |
+| `src/core/types/<type>-rate.ts` | The estimate behind `rate`, through `rateBy` of `src/core/rating.ts`. |
+| `src/client/types/<type>/edit.ts` | The pure part: the document an author edits, `blank`, `read` (a stored document, maybe broken), `toData` (a level's `data`, or what is still missing) and one function per edit. |
+| `src/client/types/<type>/Editor.tsx`, `editor.css` | The board and the type's own tools, for pointer, touch and keyboard. Together with `edit.ts` it is an `EditorModule` (`src/client/create/editor.ts`). |
+| `src/client/types/<type>/entry.ts` | The `editor` field, lazy: `editor: () => import("./Editor.tsx")`. |
+| `test/client/<type>-edit.test.ts`, `test/core/rating.test.ts` | The edits, and that the estimate gives the type's three sample levels (`…-e01`, `-m01`, `-h01`) their own difficulty: add the type to that test's list. |
+
+The page around the editor owns undo, saving, the check, the title, test play and publishing: a type never does any of these. `rate` and `another` need a budget and answer `"unrated"` or `"unknown"` when it is spent; they run in a web worker, never in the click.
 
 ## Checks
 

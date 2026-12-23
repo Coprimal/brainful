@@ -40,6 +40,7 @@ export const submissionSchema = z.strictObject({
 
 export const allowsTimeLimit = true;
 export const creatable = true;
+export const englishName = "Maze";
 
 export type MazeData = z.infer<typeof schema>;
 export type MazeSubmission = z.infer<typeof submissionSchema>;
