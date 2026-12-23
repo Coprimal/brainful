@@ -96,7 +96,9 @@ export function LatinArt({ size = 48 }: ArtProps) {
           rx="5.5"
           fill="none"
           stroke-width="0.94"
-          style={{ stroke: "var(--navy-600)" }}
+          style={{
+            stroke: "color-mix(in oklab, var(--navy-600) 35%, var(--surface))",
+          }}
         />
       </g>
     </svg>

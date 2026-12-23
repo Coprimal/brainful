@@ -71,7 +71,9 @@ export function BalanceArt({ size = 48 }: ArtProps) {
         rx="7"
         fill="none"
         stroke-width="1.2"
-        style={{ stroke: "var(--navy-600)" }}
+        style={{
+          stroke: "color-mix(in oklab, var(--navy-600) 35%, var(--surface))",
+        }}
       />
       {SYMS.map(([c, r, v]) => {
         const cx = X + (c + 0.5) * S;
