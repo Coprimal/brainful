@@ -1,0 +1,34 @@
+{
+  "id": "sw-m02",
+  "type": "swap",
+  "difficulty": "medium",
+  "no": 4,
+  "prompt": {
+    "en": "Move the pieces until they match the goal.",
+    "vi": "Đưa các quân về đúng như hình đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Start on the right: the piece above the empty cell steps down.",
+      "vi": "Bắt đầu từ bên phải: quân ở trên ô trống bước xuống."
+    },
+    {
+      "en": "Then jump along the top row, so that the empty cell comes to the left end.",
+      "vi": "Sau đó nhảy dọc hàng trên, để ô trống về đầu bên trái."
+    }
+  ],
+  "data": {
+    "rows": [
+      "aaa",
+      "bb."
+    ],
+    "goal": [
+      "bb.",
+      "aaa"
+    ]
+  }
+}

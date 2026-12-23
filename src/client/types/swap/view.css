@@ -1,0 +1,43 @@
+/* The goal above the board on phones, at its left where there is room. The
+   board stays in the middle: the empty column at its right is as wide. */
+
+.swap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.swap-goal {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--subtle);
+}
+
+.swap-goal figcaption {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+@media (min-width: 640px) {
+  .swap {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(
+        0,
+        1fr
+      );
+    gap: var(--space-4);
+  }
+
+  .swap-goal {
+    flex-direction: column;
+    gap: var(--space-2);
+    justify-self: end;
+  }
+}

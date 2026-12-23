@@ -30,6 +30,7 @@ import * as slide from "./types/slide.ts";
 import * as stroke from "./types/stroke.ts";
 import * as sudoku6 from "./types/sudoku6.ts";
 import * as sums from "./types/sums.ts";
+import * as swap from "./types/swap.ts";
 import * as trail from "./types/trail.ts";
 
 export type LevelType = {
@@ -83,6 +84,7 @@ export const registry = {
   sight,
   fleet,
   pegs,
+  swap,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

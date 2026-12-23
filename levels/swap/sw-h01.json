@@ -1,0 +1,36 @@
+{
+  "id": "sw-h01",
+  "type": "swap",
+  "difficulty": "hard",
+  "no": 5,
+  "prompt": {
+    "en": "Move the pieces until they match the goal.",
+    "vi": "Đưa các quân về đúng như hình đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "The first piece goes to the middle and can stay there until the very last move.",
+      "vi": "Quân đầu tiên vào ô giữa và có thể đứng đó đến tận nước cuối."
+    },
+    {
+      "en": "With the middle taken, the others jump over it or go along the edges.",
+      "vi": "Khi ô giữa có quân, các quân khác nhảy qua nó hoặc đi dọc theo các cạnh."
+    }
+  ],
+  "data": {
+    "rows": [
+      "aaa",
+      "a.b",
+      "bbb"
+    ],
+    "goal": [
+      "bbb",
+      "b.a",
+      "aaa"
+    ]
+  }
+}

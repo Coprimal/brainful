@@ -1,0 +1,32 @@
+{
+  "id": "sw-m01",
+  "type": "swap",
+  "difficulty": "medium",
+  "no": 3,
+  "prompt": {
+    "en": "Move the pieces until they match the goal.",
+    "vi": "Đưa các quân về đúng như hình đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "No piece ever needs to go back: each one only moves toward its new side.",
+      "vi": "Không quân nào cần đi lùi: quân nào cũng chỉ tiến về phía mới của mình."
+    },
+    {
+      "en": "After three moves, the two kinds take turns along the line.",
+      "vi": "Sau ba nước, hai loại quân đứng xen kẽ nhau trên hàng."
+    }
+  ],
+  "data": {
+    "rows": [
+      "aa.bb"
+    ],
+    "goal": [
+      "bb.aa"
+    ]
+  }
+}
