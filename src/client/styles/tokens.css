@@ -57,6 +57,7 @@
   --slate: #7d8ea3;
   --wine: #5a1a10;
   --ultra: #1414b4;
+  --cobalt: #0f3cff;
 
   /* Neutrals */
   --page: #ffffff;
@@ -104,6 +105,7 @@
   --accent-cards: var(--slate);
   --accent-roll: var(--wine);
   --accent-sight: var(--ultra);
+  --accent-fleet: var(--cobalt);
 
   /* Spacing */
   --space-1: 4px;

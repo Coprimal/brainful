@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import e01 from "../../levels/nonogram/n-e01.json";
 import h01 from "../../levels/nonogram/n-h01.json";
 import m01 from "../../levels/nonogram/n-m01.json";
+import { linePath, lockAxis, paint } from "../../src/client/board/paint.ts";
 import { BOARD_MAX, gutterSize } from "../../src/client/board/size.ts";
 import {
   act,
@@ -12,13 +13,10 @@ import {
   EMPTY,
   FILL,
   layoutOf,
-  linePath,
   lineStates,
-  lockAxis,
   type Mark,
   nextHint,
   nextMark,
-  paint,
   reviewMarks,
   solutionOf,
   solvedBy,

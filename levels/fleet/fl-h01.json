@@ -1,0 +1,41 @@
+{
+  "id": "fl-h01",
+  "type": "fleet",
+  "difficulty": "hard",
+  "no": 5,
+  "prompt": {
+    "en": "Find the ships. A number counts the ship cells around it.",
+    "vi": "Tìm các tàu. Mỗi số đếm các ô tàu quanh nó."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Start at the 0 in the bottom row. The 2 beside it then has just two open cells left.",
+      "vi": "Bắt đầu từ số 0 ở hàng cuối. Khi đó số 2 bên cạnh chỉ còn đúng hai ô trống."
+    },
+    {
+      "en": "When nothing follows any more, ask where the longest ship can still lie.",
+      "vi": "Khi không suy ra được gì nữa, hãy xem con tàu dài nhất còn có thể nằm ở đâu."
+    }
+  ],
+  "data": {
+    "rows": [
+      "13..0.",
+      "...2.1",
+      "......",
+      "2.....",
+      "....4.",
+      "...02."
+    ],
+    "ships": [
+      4,
+      3,
+      2,
+      1,
+      1
+    ]
+  }
+}

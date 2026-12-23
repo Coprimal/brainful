@@ -1,0 +1,54 @@
+/* The fleet board's drawings (Shapes.tsx). Colors only from --board-*. */
+
+.fleet-sea {
+  fill: color-mix(in oklab, var(--board-fill-1) 55%, var(--board-cell));
+  pointer-events: none;
+}
+
+.fleet-sea.is-wrong {
+  fill: var(--board-error-bg);
+}
+
+.fleet-hull {
+  fill: var(--board-wall);
+  pointer-events: none;
+}
+
+.fleet-hull__port {
+  fill: color-mix(in oklab, var(--board-cell) 70%, var(--board-wall));
+}
+
+.fleet-hull.is-wrong {
+  fill: var(--board-error);
+}
+
+.fleet-count {
+  fill: var(--board-ink);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.fleet-count.is-done {
+  fill-opacity: 0.36;
+}
+
+.fleet-count.is-wrong {
+  fill: var(--board-error);
+}
+
+.fleet-wave {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.fleet-lines {
+  fill: none;
+  stroke: var(--board-line);
+  stroke-width: 0.03;
+}

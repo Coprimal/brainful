@@ -1,0 +1,38 @@
+{
+  "id": "fl-m01",
+  "type": "fleet",
+  "difficulty": "medium",
+  "no": 3,
+  "prompt": {
+    "en": "Find the ships. A number counts the ship cells around it.",
+    "vi": "Tìm các tàu. Mỗi số đếm các ô tàu quanh nó."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "The 1 in the bottom left corner has only one open cell beside it, so that cell is a ship.",
+      "vi": "Số 1 ở góc dưới bên trái chỉ có một ô trống bên cạnh, nên ô đó là tàu."
+    },
+    {
+      "en": "Ships never touch, not even at a corner: the cells at the corners of a ship cell are water.",
+      "vi": "Các tàu không chạm nhau, kể cả ở góc: những ô chạm góc với một ô tàu đều là nước."
+    }
+  ],
+  "data": {
+    "rows": [
+      ".0...",
+      ".13..",
+      "..2.2",
+      ".21..",
+      "11.1."
+    ],
+    "ships": [
+      3,
+      2,
+      1
+    ]
+  }
+}

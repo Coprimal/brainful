@@ -1,0 +1,38 @@
+{
+  "id": "fl-e02",
+  "type": "fleet",
+  "difficulty": "easy",
+  "no": 2,
+  "prompt": {
+    "en": "Find the ships. A number counts the ship cells around it.",
+    "vi": "Tìm các tàu. Mỗi số đếm các ô tàu quanh nó."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "The 2 in the bottom left corner has just two open cells around it, so both are ships.",
+      "vi": "Số 2 ở góc dưới bên trái chỉ có đúng hai ô trống xung quanh, nên cả hai là tàu."
+    },
+    {
+      "en": "Once a number has all its ship cells, every other cell around it is water.",
+      "vi": "Khi một số đã đủ ô tàu, mọi ô còn lại xung quanh nó là nước."
+    }
+  ],
+  "data": {
+    "rows": [
+      "122.0",
+      "1..21",
+      "..32.",
+      "2..1.",
+      "2.2.."
+    ],
+    "ships": [
+      2,
+      2,
+      1
+    ]
+  }
+}

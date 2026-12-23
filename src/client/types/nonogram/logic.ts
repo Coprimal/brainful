@@ -9,6 +9,7 @@ import {
   type NonogramData,
 } from "../../../core/types/nonogram-sim.ts";
 import { solve, solveLine } from "../../../core/types/nonogram-solve.ts";
+import { type Cell, paint } from "../../board/paint.ts";
 import { CELL_MAX, gutterSize } from "../../board/size.ts";
 
 // The pure part of the pixel board. The board is one mark per cell
@@ -32,7 +33,6 @@ export const FILL = 1;
 export const CROSS = 2;
 export type Mark = typeof EMPTY | typeof FILL | typeof CROSS;
 export type Marks = readonly Mark[];
-export type Cell = { x: number; y: number };
 
 /** An empty board for the level. */
 export const blank = (d: NonogramData): Mark[] =>
@@ -44,63 +44,6 @@ export const nextMark = (cur: Mark): Mark =>
 
 /** A right-click's (or X's) change: a cross, or empty again from a cross. */
 export const crossMark = (cur: Mark): Mark => (cur === CROSS ? EMPTY : CROSS);
-
-/** x: along a row; y: along a column. */
-export type Axis = "x" | "y";
-
-/**
- * The axis a drag from `a` locks to once the pointer is on cell `b`, or null
- * while it is still on `a`. A diagonal step goes to the longer way, a tie to
- * the row.
- */
-export function lockAxis(a: Cell, b: Cell): Axis | null {
-  const dx = Math.abs(b.x - a.x);
-  const dy = Math.abs(b.y - a.y);
-  if (dx === 0 && dy === 0) return null;
-  return dx >= dy ? "x" : "y";
-}
-
-/**
- * The cells of a drag from `a` toward `b` on `axis`, `a` first: `b`
- * projected onto a's row (x) or column (y) and kept on the board. Only `a`
- * without an axis.
- */
-export function linePath(
-  a: Cell,
-  b: Cell,
-  axis: Axis | null,
-  w: number,
-  h: number,
-): Cell[] {
-  if (!axis) return [a];
-  const out: Cell[] = [];
-  if (axis === "x") {
-    const to = Math.min(w - 1, Math.max(0, b.x));
-    const step = to >= a.x ? 1 : -1;
-    for (let x = a.x; x !== to + step; x += step) out.push({ x, y: a.y });
-  } else {
-    const to = Math.min(h - 1, Math.max(0, b.y));
-    const step = to >= a.y ? 1 : -1;
-    for (let y = a.y; y !== to + step; y += step) out.push({ x: a.x, y });
-  }
-  return out;
-}
-
-/** `base` with every cell of `path` that holds `from` turned to `to`. */
-export function paint(
-  base: Marks,
-  w: number,
-  path: readonly Cell[],
-  from: Mark,
-  to: Mark,
-): Mark[] {
-  const next = [...base];
-  for (const { x, y } of path) {
-    const i = y * w + x;
-    if (next[i] === from) next[i] = to;
-  }
-  return next;
-}
 
 /** One cell changed by `change`: the tap cycle, or `crossMark`. */
 export function act(

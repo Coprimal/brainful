@@ -4,28 +4,30 @@ import type { NonogramData } from "../../../core/types/nonogram-sim.ts";
 import { Grid as Board, type CellAttrs } from "../../board/Grid";
 import { tick } from "../../board/haptic";
 import { useBoardKeys } from "../../board/keys";
+import {
+  type Axis,
+  type Cell,
+  linePath,
+  lockAxis,
+  paint,
+} from "../../board/paint";
 import { cellAt, type Point, useBoardPointer } from "../../board/pointer";
 import { useT } from "../../i18n";
 import type { ViewProps } from "../registry";
 import {
-  type Axis,
   act,
   applyHint,
   blank,
-  type Cell,
   CROSS,
   crossMark,
   FILL,
   layoutOf,
-  linePath,
   lineStates,
-  lockAxis,
   type Mark,
   type Marks,
   nextHint,
   nextMark,
   numbersOf,
-  paint,
   reviewMarks,
   solvedBy,
   submissionOf,
