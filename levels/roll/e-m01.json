@@ -1,0 +1,32 @@
+{
+  "id": "e-m01",
+  "type": "roll",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Roll onto each mark, its number on top.",
+    "vi": "Lăn vào ô đánh dấu, mặt trên đúng số đó."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "The shortest ways bring up a wrong number. Go a longer way round.",
+      "vi": "Các đường ngắn nhất đều ra sai số. Hãy đi vòng xa hơn."
+    },
+    {
+      "en": "Come to the mark from the cell above it.",
+      "vi": "Hãy lăn vào ô đánh dấu từ ô ngay phía trên nó."
+    }
+  ],
+  "data": {
+    "rows": [
+      "S..#",
+      "....",
+      ".1..",
+      "#.#."
+    ]
+  }
+}

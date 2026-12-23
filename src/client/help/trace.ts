@@ -123,14 +123,21 @@ export type TraceClock = {
 /**
  * Loops the trace on one clock: `onFrame` now, then once per animation frame.
  * The time counted per frame is capped (MAX_STEP_MS), so a hidden tab, which
- * gets no frames, pauses and resumes in place. Returns the stop.
+ * gets no frames, pauses and resumes in place. The loop takes `slow` times as
+ * long. Returns the stop.
  */
 export function runTrace(
   length: number,
   clock: TraceClock,
   onFrame: (frame: TraceFrame) => void,
+  slow = 1,
 ): () => void {
-  return runFrames((ms) => frameAt(ms, length), STILL_FRAME, clock, onFrame);
+  return runFrames(
+    (ms) => frameAt(ms / slow, length),
+    STILL_FRAME,
+    clock,
+    onFrame,
+  );
 }
 
 /**

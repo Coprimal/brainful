@@ -20,6 +20,7 @@ import * as push from "./types/push.ts";
 import * as pyramid from "./types/pyramid.ts";
 import * as river from "./types/river.ts";
 import * as robot from "./types/robot.ts";
+import * as roll from "./types/roll.ts";
 import * as scales from "./types/scales.ts";
 import * as slide from "./types/slide.ts";
 import * as stroke from "./types/stroke.ts";
@@ -65,6 +66,7 @@ export const registry = {
   knight,
   pyramid,
   cards,
+  roll,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

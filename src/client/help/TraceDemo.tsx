@@ -30,6 +30,7 @@ export function TraceDemo({
   starts,
   mark,
   tints = true,
+  slow = 1,
   children,
   onReach,
 }: {
@@ -43,6 +44,8 @@ export function TraceDemo({
   mark?: (i: number) => Record<string, unknown>;
   /** Tint each cell the hand has reached (off: the walk may meet a cell twice). */
   tints?: boolean;
+  /** How many times slower than usual, when each step has something to read. */
+  slow?: number;
   /** The board, with `layer` (cell units) placed inside its SVG. */
   children: (layer: ComponentChildren) => ComponentChildren;
   /** Called with the number of cells reached, only when it changes. */
@@ -144,12 +147,13 @@ export function TraceDemo({
         }
         h.classList.toggle("is-held", f.phase === "draw" && !lifts.has(n));
       },
+      slow,
     );
     return () => {
       stop();
       ro?.disconnect();
     };
-  }, [replay, points, starts, calm]);
+  }, [replay, points, starts, calm, slow]);
 
   const last = Math.max(1, points.length - 1);
   const layer = (

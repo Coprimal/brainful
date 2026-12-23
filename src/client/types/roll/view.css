@@ -1,0 +1,22 @@
+/* The die's board. Inside the board's SVG, 1px is one cell. */
+
+.roll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* The focusable board (role application): its width is set inline, never
+   wider than the screen; the shared focus ring */
+.roll__board {
+  width: var(--roll-board-w);
+  max-width: 100%;
+  min-width: 0;
+  border-radius: var(--radius-md);
+  touch-action: none;
+}
+
+.roll__board .bf-grid {
+  -webkit-touch-callout: none;
+}

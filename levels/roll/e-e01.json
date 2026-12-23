@@ -1,0 +1,27 @@
+{
+  "id": "e-e01",
+  "type": "roll",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Roll onto each mark, its number on top.",
+    "vi": "Lăn vào ô đánh dấu, mặt trên đúng số đó."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Before the last roll, 6 must be on the right side of the die.",
+      "vi": "Trước lần lăn cuối, số 6 phải nằm ở cạnh phải của xúc xắc."
+    }
+  ],
+  "data": {
+    "rows": [
+      "#.S",
+      "6..",
+      "..."
+    ]
+  }
+}
