@@ -56,6 +56,7 @@
   --sand: #c4a582;
   --slate: #7d8ea3;
   --wine: #5a1a10;
+  --ultra: #1414b4;
 
   /* Neutrals */
   --page: #ffffff;
@@ -102,6 +103,7 @@
   --accent-pyramid: var(--sand);
   --accent-cards: var(--slate);
   --accent-roll: var(--wine);
+  --accent-sight: var(--ultra);
 
   /* Spacing */
   --space-1: 4px;

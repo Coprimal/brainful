@@ -1,0 +1,37 @@
+{
+  "id": "vw-e01",
+  "type": "sight",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Place the shapes to match those at the edges.",
+    "vi": "Đặt các hình sao cho khớp với hình ở rìa."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "From the top of the middle column you see a square, so it stands above the circle.",
+      "vi": "Từ trên nhìn xuống cột giữa, bạn thấy hình vuông, nên nó đứng trên hình tròn."
+    },
+    {
+      "en": "Once a row or a column has both shapes, its other cell stays empty.",
+      "vi": "Khi một hàng hay một cột đã có đủ hai hình, ô còn lại để trống."
+    }
+  ],
+  "data": {
+    "n": 3,
+    "shapes": 2,
+    "top": "bb.",
+    "right": "a.b",
+    "bottom": "aa.",
+    "left": "b.a",
+    "givens": [
+      "...",
+      ".a.",
+      "..."
+    ]
+  }
+}

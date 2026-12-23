@@ -1,0 +1,38 @@
+{
+  "id": "vw-m01",
+  "type": "sight",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Place the shapes to match those at the edges.",
+    "vi": "Đặt các hình sao cho khớp với hình ở rìa."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "The triangle is the first shape in the top row, so the cell before it stays empty.",
+      "vi": "Tam giác là hình đầu tiên của hàng trên cùng, nên ô đứng trước nó để trống."
+    },
+    {
+      "en": "Stuck? Take one cell and ask what its row allows, then what its column allows.",
+      "vi": "Bí rồi? Chọn một ô, xem hàng cho phép hình nào, rồi xem cột cho phép hình nào."
+    }
+  ],
+  "data": {
+    "n": 4,
+    "shapes": 3,
+    "top": "a.ab",
+    "right": "bcac",
+    "bottom": "babc",
+    "left": "c.cb",
+    "givens": [
+      ".c..",
+      "....",
+      "....",
+      "...."
+    ]
+  }
+}

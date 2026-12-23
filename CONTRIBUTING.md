@@ -56,7 +56,7 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards` and `roll` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll` and `sight` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
 As a guide to sizes:
 
@@ -85,6 +85,7 @@ As a guide to sizes:
 | `pyramid` | 6 blocks, one target, only `+` and `-`; about 3 of the 20 sets of three make it | 6 blocks, two targets; one of them needs `x`, and each has one set of three | 10 blocks, three targets with 3 to 6 sets each; most choices for one target spoil another |
 | `cards` | 8 cards, four `at` rules, one of them gives a card's number; looking at one rule at a time finds every card | 8 cards, two `at` rules, one `count` and a `sum` that decides the last two cards | 16 cards, 6 rules, at most one `at`; the player goes through a few cases |
 | `roll` | 3×3, one or two marks, each 1 or 2 rolls from the one before | 4×4, one mark, about 5 rolls; every shortest way across brings the wrong number up, so a longer way round is needed | 5×5 and up with cells left out, 2 marks or more, 10 rolls and more |
+| `sight` | 3×3, 2 shapes, one of them given; looking at one row or column at a time fills the board | 4×4, 3 shapes, one given and most edge shapes; one time or two, a cell has to be looked at from its row and its column together | 5×5, 3 shapes, none given, about half of the edge shapes |
 
 ### The puzzle data
 
