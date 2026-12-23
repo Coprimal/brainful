@@ -1,0 +1,103 @@
+/* The fleet board and the list of ships under it. Colors only from
+   --board-* variables; the drawings are in shapes.css. */
+
+.fleet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  outline: none;
+}
+
+.fleet .bf-grid {
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+.fleet[data-state="review"] .bf-cell {
+  cursor: default;
+}
+
+/* A new part settles in (from a slight dip, never from nothing) */
+.fleet[data-state="play"] .bf-grid .fleet-hull,
+.fleet[data-state="play"] .bf-grid .fleet-wave {
+  animation: fleet-in var(--dur-fast) var(--ease-out);
+}
+
+@keyframes fleet-in {
+  from {
+    opacity: 0.4;
+  }
+}
+
+/* Solved: every ship rides one wave, all at once so that no hull breaks (the
+   board is in review by then). A px is a board unit here: a tenth of a cell */
+.fleet .bf-grid .fleet-hull.is-solved {
+  animation: fleet-ride calc(2 * var(--dur-slow)) var(--ease-in-out);
+}
+
+@keyframes fleet-ride {
+  30% {
+    transform: translateY(-0.1px);
+  }
+
+  65% {
+    transform: translateY(0.05px);
+  }
+}
+
+/* Hint: a soft ring on the cell the hint just changed, pulsing once. Ends
+   invisible, so reduced motion (a still last frame) shows none. */
+.fleet__hint {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.08;
+  pointer-events: none;
+  opacity: 0;
+  animation: fleet-hint var(--dur-slow) var(--ease-out) both;
+}
+
+@keyframes fleet-hint {
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.fleet__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.fleet__list ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fleet__list svg {
+  display: block;
+}
+
+/* Found: quiet, so the ones left stand out */
+.fleet__list li {
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.fleet__list li.is-found {
+  opacity: 0.28;
+}

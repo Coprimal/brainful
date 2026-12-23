@@ -1,0 +1,30 @@
+/* The fleet guide's scene. Board colors only from --board-* variables. */
+
+.flg-board {
+  width: 176px;
+}
+
+/* A mark that takes the place of the one before does not pop */
+.demo .flg-still[data-after] {
+  transform: none;
+}
+
+/* A rule's picture (the list is .guide-rules, help.css) */
+.flg-strip {
+  flex: none;
+  width: 84px;
+}
+
+.flg-strip svg {
+  display: block;
+  width: 100%;
+}
+
+.flg-strip--one svg {
+  width: 30px;
+  margin: 0 auto;
+}
+
+.flg-around {
+  fill: var(--board-highlight);
+}

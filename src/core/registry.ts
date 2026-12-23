@@ -7,6 +7,7 @@ import * as blocks from "./types/blocks.ts";
 import * as cards from "./types/cards.ts";
 import type { VerifyResult } from "./types/common.ts";
 import * as fence from "./types/fence.ts";
+import * as fleet from "./types/fleet.ts";
 import * as gems from "./types/gems.ts";
 import * as knight from "./types/knight.ts";
 import * as latin from "./types/latin.ts";
@@ -79,6 +80,7 @@ export const registry = {
   cards,
   roll,
   sight,
+  fleet,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;
