@@ -25,6 +25,7 @@ export function trialRun({
     label,
     difficulty,
     back,
+    backLabel: "level.exitTest",
     card: {
       stars: false,
       hints: false,

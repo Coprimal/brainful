@@ -42,6 +42,8 @@ export type Run = {
   difficulty: Difficulty | null;
   /** Where the back link leads on a page opened directly; else Home. */
   back?: string;
+  /** The text of the back link, a message; else only its arrow. */
+  backLabel?: string;
   card: RunCard;
   /** A new badge's party waits for this solve. */
   badges: boolean;

@@ -44,6 +44,8 @@ type TopBarProps = {
   by?: string;
   /** Where the back link leads on a page opened directly; else Home. */
   back?: string;
+  /** The text of the back link, a message; else only its arrow. */
+  backLabel?: string;
   /** The timer node (a <Timer /> in the shell). */
   timer: ComponentChildren;
   /** Among the player's favorites. */
@@ -69,15 +71,25 @@ export function ShellTopBar(props: TopBarProps) {
   return (
     <header class="shell__bar">
       <div class="shell__bar-row">
-        <a
-          class="shell__back btn btn--icon btn--md btn--ghost"
-          href={props.back ?? "/"}
-          onClick={goBack}
-          aria-label={t("common.back")}
-          data-tip={t("common.back")}
-        >
-          <Icon name="back" size={20} />
-        </a>
+        {props.backLabel ? (
+          <a
+            class="btn btn--secondary btn--sm"
+            href={props.back ?? "/"}
+            onClick={goBack}
+          >
+            {t(props.backLabel)}
+          </a>
+        ) : (
+          <a
+            class="shell__back btn btn--icon btn--md btn--ghost"
+            href={props.back ?? "/"}
+            onClick={goBack}
+            aria-label={t("common.back")}
+            data-tip={t("common.back")}
+          >
+            <Icon name="back" size={20} />
+          </a>
+        )}
         <a class="shell__type" href={props.typeHref}>
           {props.typeName}
         </a>
@@ -469,6 +481,7 @@ export function LevelShell({
         label={run.label}
         by={run.by}
         back={run.back}
+        backLabel={run.backLabel}
         difficulty={run.difficulty}
         timer={
           past ? (

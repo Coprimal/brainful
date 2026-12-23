@@ -58,6 +58,7 @@
   gap: var(--space-1);
   width: 100%;
   max-width: var(--content-max);
+  min-height: 56px; /* the skeleton's, also without an icon button */
   margin: 0 auto;
   padding: var(--space-2) 0;
 }
