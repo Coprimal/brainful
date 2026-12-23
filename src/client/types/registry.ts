@@ -20,6 +20,7 @@ import { knight } from "./knight/entry.ts";
 import { latin } from "./latin/entry.ts";
 import { lights } from "./lights/entry.ts";
 import { link } from "./link/entry.ts";
+import { matrix } from "./matrix/entry.ts";
 import { maze } from "./maze/entry.ts";
 import { mines } from "./mines/entry.ts";
 import { mirror } from "./mirror/entry.ts";
@@ -160,6 +161,7 @@ export const clientTypes = {
   recall,
   hanoi,
   mines,
+  matrix,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

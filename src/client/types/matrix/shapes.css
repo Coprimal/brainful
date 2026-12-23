@@ -1,0 +1,52 @@
+/* The pictures of Missing Picture. What is filled differs by its area, never
+   only by its color. Colors only from --board-*, sizes in cells. */
+
+.matrix-fig {
+  stroke-linejoin: round;
+}
+
+.matrix-fig__in {
+  fill: var(--board-cell);
+}
+
+.matrix-fig__fill {
+  fill: var(--board-accent);
+}
+
+.matrix-fig__line {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-accent) 50%, var(--board-ink));
+}
+
+.matrix-dot {
+  fill: var(--board-cell);
+  stroke: var(--board-line-strong);
+  stroke-width: 0.022px;
+}
+
+.matrix-dot.is-on {
+  fill: var(--board-accent);
+  stroke: color-mix(in oklab, var(--board-accent) 50%, var(--board-ink));
+}
+
+.matrix-tile {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.matrix-gap {
+  fill: none;
+  stroke: var(--board-line-strong);
+  stroke-width: 0.028px;
+  stroke-linecap: round;
+  stroke-dasharray: 0.07px 0.075px;
+}
+
+.matrix-gap__q {
+  fill: var(--board-clue-ink);
+  font-size: 0.4px;
+  font-weight: var(--weight-medium);
+  text-anchor: middle;
+  dominant-baseline: central;
+}

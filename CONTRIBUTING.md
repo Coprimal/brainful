@@ -58,7 +58,7 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi` and `mines` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines` and `matrix` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
 As a guide to sizes:
 
@@ -98,6 +98,7 @@ As a guide to sizes:
 | `recall` | 3×3, up to 4 squares in the last round, each beside the one before; 60 seconds | 4×4, up to 5 squares that jump about, their path crosses itself at most once; 60 seconds | 5×5 and up, 7 squares and more, the path crosses itself again and again; 90 seconds and more |
 | `hanoi` | 3 discs, up to 5 moves; the largest disc can go to its place at once | 3 or 4 discs, 7 to 11 moves; smaller discs have to wait on a peg that is not theirs | 5 discs and more, 15 moves and more, the start or the goal spread over the pegs |
 | `mines` | 5×5, 3 mines, up to 8 cells to open; each is settled by one number alone | 6×6, 5 mines, about 8 cells to open; once two numbers have to be compared | 8×8, 12 mines; two numbers compared again and again, and once or more every way to lay the mines |
+| `matrix` | 3 questions; one or two things change, and a line is all alike or goes on by the same step | 4 questions, two things at most; also turns, sums, and the same three pictures in another order | 5 questions, up to three things at once, and dots that are added or taken away |
 
 ### The puzzle data
 

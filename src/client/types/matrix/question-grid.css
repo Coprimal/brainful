@@ -1,0 +1,41 @@
+/* The question's grid: only to look at, so a finger scrolls the page over it. */
+
+.matrix-grid {
+  touch-action: auto;
+}
+
+/* These cells are large: the frame stays as thin as on other boards */
+.matrix-grid .bf-outline {
+  stroke-width: 0.03;
+}
+
+.matrix-grid__mine {
+  fill: color-mix(in oklab, var(--board-accent) 12%, var(--board-cell));
+}
+
+.matrix-grid__put {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+
+  @starting-style {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+}
+
+/* The lines a rule speaks of */
+.matrix-grid__line {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.03px;
+  opacity: 0.75;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+}

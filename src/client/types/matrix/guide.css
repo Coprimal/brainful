@@ -1,0 +1,174 @@
+/* The Missing Picture guide: the round as it plays, and the rules' pictures. */
+
+.mxg {
+  --c: 40px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Narrow phones: the options still fit beside the grid */
+@media (max-width: 380px) {
+  .mxg {
+    --c: 31px;
+  }
+}
+
+.mxg-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+}
+
+.mxg-play {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.mxg-grid {
+  flex: none;
+  width: calc(var(--c) * 3.1);
+}
+
+.mxg-options {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, var(--c));
+  gap: 6px;
+}
+
+.mxg-hand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.5rem;
+  height: 1.8rem;
+  margin: -0.1rem 0 0 -0.675rem; /* the fingertip sits on the point */
+  transition: transform 480ms var(--ease-in-out);
+}
+
+.mxg-hand > span {
+  display: block;
+  transform-origin: 45% 5%;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.mxg-hand > span.is-down {
+  transform: scale(0.88);
+}
+
+.mxg-hand svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(var(--shadow-md));
+}
+
+.mxg-options > span:not(.mxg-hand) {
+  height: var(--c);
+  border: 1px solid var(--board-line-strong);
+  border-radius: 8px;
+  background: var(--board-cell);
+}
+
+.mxg-options > .is-mine:not(.mxg-hand) {
+  border-color: var(--board-accent);
+  background: color-mix(in oklab, var(--board-accent) 12%, var(--board-cell));
+  box-shadow: inset 0 0 0 1px var(--board-accent);
+}
+
+.mxg .demo-check.is-on {
+  opacity: 1;
+}
+
+.mxg-marks {
+  display: flex;
+  gap: 5px;
+}
+
+.mxg-marks i {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--board-line-strong);
+  border-radius: 50%;
+  background: var(--board-cell);
+  color: var(--board-ink);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: var(--weight-medium);
+}
+
+.mxg-marks i.is-on {
+  border-color: var(--board-accent);
+  background: color-mix(in oklab, var(--board-accent) 22%, var(--board-cell));
+}
+
+.mxg-marks i.is-at {
+  box-shadow:
+    0 0 0 1.5px var(--surface),
+    0 0 0 3px var(--board-accent);
+}
+
+.mxg-right {
+  color: var(--board-error);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.mxg-strip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 116px;
+}
+
+.mxg-row {
+  display: flex;
+}
+
+.mxg-row .matrix-tile {
+  width: 30px;
+  height: 30px;
+  margin: 0 -3.4px;
+}
+
+.mxg-sum {
+  display: flex;
+  align-items: center;
+  color: var(--board-clue-ink);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+}
+
+.mxg-sum .matrix-tile {
+  width: 36px;
+  height: 36px;
+  margin: -4px -2px;
+}
+
+.mxg-lines {
+  width: 48px;
+  height: 48px;
+  overflow: visible;
+}
+
+.mxg-lines path {
+  fill: none;
+  stroke: var(--board-line-strong);
+  stroke-width: 0.05px;
+}
+
+.mxg-lines rect {
+  fill: color-mix(in oklab, var(--board-accent) 14%, transparent);
+  stroke: var(--board-accent);
+  stroke-width: 0.1px;
+}

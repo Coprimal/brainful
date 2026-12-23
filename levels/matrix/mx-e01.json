@@ -1,0 +1,220 @@
+{
+  "id": "mx-e01",
+  "type": "matrix",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Which picture belongs in the empty place?",
+    "vi": "Hình nào hợp với ô còn trống?"
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Look along one row: what do its three pictures have in common?",
+      "vi": "Nhìn theo một hàng: ba hình trong hàng đó có điểm gì chung?"
+    },
+    {
+      "en": "Now look down one column. The missing picture has to fit its row and its column.",
+      "vi": "Giờ hãy nhìn theo một cột. Hình còn thiếu phải hợp với cả hàng lẫn cột của nó."
+    }
+  ],
+  "data": {
+    "questions": [
+      {
+        "kind": "figure",
+        "cells": [
+          {
+            "shape": "diamond",
+            "fill": 2
+          },
+          {
+            "shape": "diamond",
+            "fill": 2
+          },
+          {
+            "shape": "diamond",
+            "fill": 2
+          },
+          {
+            "shape": "circle",
+            "fill": 2
+          },
+          {
+            "shape": "circle",
+            "fill": 2
+          },
+          {
+            "shape": "circle",
+            "fill": 2
+          },
+          {
+            "shape": "star",
+            "fill": 2
+          },
+          {
+            "shape": "star",
+            "fill": 2
+          }
+        ],
+        "options": [
+          {
+            "shape": "star",
+            "fill": 0
+          },
+          {
+            "shape": "circle",
+            "fill": 2
+          },
+          {
+            "shape": "star",
+            "fill": 2
+          },
+          {
+            "shape": "diamond",
+            "fill": 2
+          },
+          {
+            "shape": "star",
+            "fill": 1
+          },
+          {
+            "shape": "circle",
+            "fill": 0
+          }
+        ],
+        "answer": 2
+      },
+      {
+        "kind": "figure",
+        "cells": [
+          {
+            "shape": "square",
+            "count": 1
+          },
+          {
+            "shape": "square",
+            "count": 2
+          },
+          {
+            "shape": "square",
+            "count": 3
+          },
+          {
+            "shape": "triangle",
+            "count": 1
+          },
+          {
+            "shape": "triangle",
+            "count": 2
+          },
+          {
+            "shape": "triangle",
+            "count": 3
+          },
+          {
+            "shape": "circle",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "count": 2
+          }
+        ],
+        "options": [
+          {
+            "shape": "circle",
+            "count": 2
+          },
+          {
+            "shape": "triangle",
+            "count": 3
+          },
+          {
+            "shape": "circle",
+            "count": 1
+          },
+          {
+            "shape": "circle",
+            "count": 4
+          },
+          {
+            "shape": "circle",
+            "count": 3
+          },
+          {
+            "shape": "square",
+            "count": 3
+          }
+        ],
+        "answer": 4
+      },
+      {
+        "kind": "figure",
+        "cells": [
+          {
+            "shape": "star",
+            "fill": 2
+          },
+          {
+            "shape": "square",
+            "fill": 2
+          },
+          {
+            "shape": "diamond",
+            "fill": 2
+          },
+          {
+            "shape": "star",
+            "fill": 1
+          },
+          {
+            "shape": "square",
+            "fill": 1
+          },
+          {
+            "shape": "diamond",
+            "fill": 1
+          },
+          {
+            "shape": "star",
+            "fill": 0
+          },
+          {
+            "shape": "square",
+            "fill": 0
+          }
+        ],
+        "options": [
+          {
+            "shape": "square",
+            "fill": 0
+          },
+          {
+            "shape": "diamond",
+            "fill": 0
+          },
+          {
+            "shape": "diamond",
+            "fill": 1
+          },
+          {
+            "shape": "diamond",
+            "fill": 2
+          },
+          {
+            "shape": "star",
+            "fill": 0
+          },
+          {
+            "shape": "star",
+            "fill": 2
+          }
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

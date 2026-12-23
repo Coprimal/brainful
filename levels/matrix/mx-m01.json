@@ -1,0 +1,288 @@
+{
+  "id": "mx-m01",
+  "type": "matrix",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Which picture belongs in the empty place?",
+    "vi": "Hình nào hợp với ô còn trống?"
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Look at one thing at a time: first the shape, then the size, the filling or the number.",
+      "vi": "Mỗi lần chỉ xét một điểm: hình dạng trước, rồi đến kích cỡ, phần tô hoặc số lượng."
+    },
+    {
+      "en": "In some questions every row has the same three shapes, only in another order. Which one is still missing?",
+      "vi": "Có câu mà hàng nào cũng gồm đúng ba hình dạng đó, chỉ khác thứ tự. Hàng cuối còn thiếu hình nào?"
+    },
+    {
+      "en": "When the number of figures changes, try to add the first two of a row.",
+      "vi": "Khi số lượng hình thay đổi, hãy thử cộng hai ô đầu của một hàng."
+    }
+  ],
+  "data": {
+    "questions": [
+      {
+        "kind": "figure",
+        "cells": [
+          {
+            "shape": "arrow",
+            "turn": 0
+          },
+          {
+            "shape": "arrow",
+            "turn": 2
+          },
+          {
+            "shape": "arrow",
+            "turn": 4
+          },
+          {
+            "shape": "arrow",
+            "turn": 3
+          },
+          {
+            "shape": "arrow",
+            "turn": 5
+          },
+          {
+            "shape": "arrow",
+            "turn": 7
+          },
+          {
+            "shape": "arrow",
+            "turn": 6
+          },
+          {
+            "shape": "arrow",
+            "turn": 0
+          }
+        ],
+        "options": [
+          {
+            "shape": "arrow",
+            "turn": 0
+          },
+          {
+            "shape": "arrow",
+            "turn": 4
+          },
+          {
+            "shape": "arrow",
+            "turn": 1
+          },
+          {
+            "shape": "arrow",
+            "turn": 2
+          },
+          {
+            "shape": "arrow",
+            "turn": 6
+          },
+          {
+            "shape": "arrow",
+            "turn": 3
+          }
+        ],
+        "answer": 3
+      },
+      {
+        "kind": "figure",
+        "cells": [
+          {
+            "shape": "circle",
+            "size": 0
+          },
+          {
+            "shape": "star",
+            "size": 1
+          },
+          {
+            "shape": "triangle",
+            "size": 2
+          },
+          {
+            "shape": "star",
+            "size": 0
+          },
+          {
+            "shape": "triangle",
+            "size": 1
+          },
+          {
+            "shape": "circle",
+            "size": 2
+          },
+          {
+            "shape": "triangle",
+            "size": 0
+          },
+          {
+            "shape": "circle",
+            "size": 1
+          }
+        ],
+        "options": [
+          {
+            "shape": "star",
+            "size": 2
+          },
+          {
+            "shape": "triangle",
+            "size": 2
+          },
+          {
+            "shape": "star",
+            "size": 1
+          },
+          {
+            "shape": "circle",
+            "size": 2
+          },
+          {
+            "shape": "star",
+            "size": 0
+          },
+          {
+            "shape": "triangle",
+            "size": 1
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "figure",
+        "cells": [
+          {
+            "shape": "diamond",
+            "count": 1
+          },
+          {
+            "shape": "diamond",
+            "count": 2
+          },
+          {
+            "shape": "diamond",
+            "count": 3
+          },
+          {
+            "shape": "square",
+            "count": 3
+          },
+          {
+            "shape": "square",
+            "count": 1
+          },
+          {
+            "shape": "square",
+            "count": 4
+          },
+          {
+            "shape": "circle",
+            "count": 2
+          },
+          {
+            "shape": "circle",
+            "count": 3
+          }
+        ],
+        "options": [
+          {
+            "shape": "circle",
+            "count": 4
+          },
+          {
+            "shape": "circle",
+            "count": 3
+          },
+          {
+            "shape": "square",
+            "count": 5
+          },
+          {
+            "shape": "diamond",
+            "count": 5
+          },
+          {
+            "shape": "circle",
+            "count": 6
+          },
+          {
+            "shape": "circle",
+            "count": 5
+          }
+        ],
+        "answer": 5
+      },
+      {
+        "kind": "figure",
+        "cells": [
+          {
+            "shape": "square",
+            "fill": 0
+          },
+          {
+            "shape": "circle",
+            "fill": 1
+          },
+          {
+            "shape": "diamond",
+            "fill": 2
+          },
+          {
+            "shape": "diamond",
+            "fill": 1
+          },
+          {
+            "shape": "square",
+            "fill": 2
+          },
+          {
+            "shape": "circle",
+            "fill": 0
+          },
+          {
+            "shape": "circle",
+            "fill": 2
+          },
+          {
+            "shape": "diamond",
+            "fill": 0
+          }
+        ],
+        "options": [
+          {
+            "shape": "square",
+            "fill": 0
+          },
+          {
+            "shape": "circle",
+            "fill": 1
+          },
+          {
+            "shape": "square",
+            "fill": 1
+          },
+          {
+            "shape": "square",
+            "fill": 2
+          },
+          {
+            "shape": "diamond",
+            "fill": 1
+          },
+          {
+            "shape": "diamond",
+            "fill": 2
+          }
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}
