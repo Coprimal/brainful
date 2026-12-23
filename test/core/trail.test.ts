@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { canonical } from "../../src/core/canonical.ts";
 import type { Level } from "../../src/core/level.ts";
-import { unique, verify } from "../../src/core/types/trail.ts";
+import { schema, unique, verify } from "../../src/core/types/trail.ts";
 
 // 3x3, clue 1 at the top-left, clue 2 at the bottom-left; snake path.
 const DATA = {
@@ -48,5 +49,25 @@ describe("trail", () => {
       "unique",
     );
     expect(unique(single)).toBe("multiple");
+  });
+
+  it("reads the same board the same way, whatever the order of its lists", () => {
+    const walls = [
+      { x: 1, y: 0, side: "d" },
+      { x: 0, y: 1, side: "r" },
+      { x: 0, y: 1, side: "d" },
+    ];
+    const text = (data: unknown) => canonical(schema.parse(data));
+    const board = text({ ...DATA, walls });
+    expect(
+      text({
+        walls: [...walls].reverse(),
+        clues: [...DATA.clues].reverse(),
+        h: 3,
+        w: 3,
+      }),
+    ).toBe(board);
+    expect(text({ ...DATA, walls: walls.slice(1) })).not.toBe(board);
+    expect(text({ ...DATA, walls: [] })).toBe(text(DATA));
   });
 });

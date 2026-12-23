@@ -1,10 +1,11 @@
 // Vite plugin: serves (dev) and emits (build) the level data the client
 // fetches: /data/types/<type>.json and /data/levels/<id>.json. The originals
-// stay in levels/, one file per level.
+// stay in levels/, one file per level. In dev, `POST /dev/levels` adds one.
 import { sep } from "node:path";
 import type { Plugin } from "vite";
 import { utcDay } from "../src/core/day.ts";
 import { dataFiles, readLevelFiles, stamp } from "./level-files.ts";
+import { publishRoute } from "./publish-level.ts";
 
 export function levelData(root: string): Plugin {
   return {
@@ -20,6 +21,12 @@ export function levelData(root: string): Plugin {
       });
       server.middlewares.use((req, res, next) => {
         const path = (req.url ?? "").replace(/[?#].*$/, "");
+        if (path === "/dev/levels") {
+          // Not left to the watcher, which may be later than the next request.
+          return void publishRoute(root, req, res, () => {
+            files = undefined;
+          });
+        }
         if (!path.startsWith("/data/")) return next();
         try {
           files ??= dataFiles(

@@ -8,7 +8,9 @@ import {
   wrongMethod,
 } from "./api.ts";
 import { callback, devLogin, providers, start } from "./auth.ts";
+import { getCommunity, listCommunity } from "./community.ts";
 import { board, stats, typeStats } from "./leaderboard.ts";
+import { listReports, moderate } from "./moderation.ts";
 import { playRoute } from "./play.ts";
 import { logout, renewalCookie } from "./session.ts";
 
@@ -39,6 +41,25 @@ const route = async (request: Request, env: Env): Promise<Response> => {
     return method === "GET"
       ? board(request, env, boardName)
       : wrongMethod("GET");
+  }
+  // Before playRoute, which lets no guest in; it has the longer paths.
+  if (pathname === "/api/community") {
+    return method === "GET" ? listCommunity(request, env) : wrongMethod("GET");
+  }
+  const communityId = /^\/api\/community\/([^/]+)$/.exec(pathname)?.[1];
+  if (communityId) {
+    return method === "GET"
+      ? getCommunity(request, env, communityId)
+      : wrongMethod("GET");
+  }
+  if (pathname === "/api/admin/reports") {
+    return method === "GET" ? listReports(request, env) : wrongMethod("GET");
+  }
+  const moderated = /^\/api\/admin\/creations\/([^/]+)$/.exec(pathname)?.[1];
+  if (moderated) {
+    return method === "POST"
+      ? moderate(request, env, moderated)
+      : wrongMethod("POST");
   }
   if (pathname === "/api/auth/logout") {
     return method === "POST" ? logout(request, env) : wrongMethod("POST");

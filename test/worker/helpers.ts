@@ -3,6 +3,7 @@ import { expect } from "vitest";
 import type { Level } from "../../src/core/level.ts";
 import { levelType } from "../../src/core/registry.ts";
 import worker from "../../src/worker/index.ts";
+import { allLevels } from "../../src/worker/levels.ts";
 
 // The whole worker, called as a browser on the app's own page would.
 
@@ -107,3 +108,27 @@ export async function giveStars(cookie: string, amount: number) {
     .bind(await idOf(cookie), amount)
     .run();
 }
+
+/** Levels of the site that a player could have made. */
+export const boards = allLevels.filter((l) => levelType(l.type)?.creatable);
+export const board = boards[0] as Level;
+
+/** A new draft of the level's type; its path. */
+export const draft = async (cookie: string, { type, data }: Level = board) => {
+  const body = { type, title: "One", doc: { level: data } };
+  const res = await post("/api/creations", body, cookie);
+  expect(res.status).toBe(200);
+  return `/api/creations/${((await res.json()) as { id: string }).id}`;
+};
+export const bodyOf = (level: Level) => ({
+  rev: 1,
+  data: level.data,
+  submission: solutionOf(level),
+  difficulty: "medium",
+});
+export const publish = (
+  path: string,
+  cookie: string,
+  level: Level = board,
+  change: object = {},
+) => post(`${path}/publish`, { ...bodyOf(level), ...change }, cookie);

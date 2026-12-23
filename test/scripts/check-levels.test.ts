@@ -102,14 +102,23 @@ function edit(dir: string, id: string, change: Record<string, unknown>): void {
   );
 }
 
-/** Writes a copy of t-e01 as `id` with a fresh `no`, with `change` applied. */
+/**
+ * Writes a copy of t-e01 as `id` with a fresh `no`, with `change` applied. Its
+ * board is mirrored, left to right or top to bottom by turns: no duplicate.
+ */
 function trail(
   dir: string,
   id: string,
   change: Record<string, unknown> = {},
 ): void {
   cpSync(file(dir, "t-e01"), file(dir, id));
-  edit(dir, id, { id, no: nextNo++, ...change });
+  const { data } = JSON.parse(readFileSync(file(dir, id), "utf8"));
+  const no = nextNo++;
+  for (const clue of data.clues) {
+    if (no % 2) clue.x = data.w - 1 - clue.x;
+    else clue.y = data.h - 1 - clue.y;
+  }
+  edit(dir, id, { id, no, data, ...change });
 }
 
 function stampLevels(dir: string) {
@@ -125,6 +134,14 @@ describe("levels:check", () => {
     const r = check(fixture());
     expect(r.status, r.stderr).toBe(0);
     expect(r.stdout).toMatch(/levels:check: OK \(\d+ levels/);
+  });
+
+  it("passes a trail with an empty list of walls, as CONTRIBUTING has it", () => {
+    const dir = fixture();
+    const { data } = JSON.parse(readFileSync(file(dir, "t-e01"), "utf8"));
+    edit(dir, "t-e01", { data: { ...data, walls: [] } });
+    const r = check(dir);
+    expect(r.status, r.stderr).toBe(0);
   });
 
   it("never prints a line starting with :: for a hostile key", () => {
@@ -204,6 +221,22 @@ describe("levels:check", () => {
     expect(r.status).toBe(1);
     expect(r.stderr).toContain(
       'levels/trail/t-m01.json: [unique-no] no 2 of type "trail" is also used by levels/trail/t-h02.json',
+    );
+  });
+
+  it("fails two levels of one type with the same board", () => {
+    const dir = fixture();
+    const { data } = JSON.parse(readFileSync(file(dir, "t-e01"), "utf8"));
+    const { w, h, clues } = data;
+    trail(dir, "t-new1", {
+      no: undefined,
+      added: undefined,
+      data: { clues, h, w },
+    });
+    const r = check(dir);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain(
+      "levels/trail/t-new1.json: [duplicate] the same board as levels/trail/t-e01.json",
     );
   });
 

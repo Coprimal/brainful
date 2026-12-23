@@ -1,13 +1,17 @@
 import { z } from "zod";
+import { canonical } from "../core/canonical.ts";
 import {
   cleanTitle,
   isCreationId,
   MAX_DOC_BYTES,
   MAX_DRAFTS,
+  MAX_PUBLISHED_A_DAY,
   newCreationId,
 } from "../core/creation.ts";
+import { utcDay } from "../core/day.ts";
+import { Difficulty, type Level } from "../core/level.ts";
 import { levelType } from "../core/registry.ts";
-import { json, NO_STORE, parseBody } from "./api.ts";
+import { json, NO_STORE, parseBody, sha256 } from "./api.ts";
 import type { Call } from "./play.ts";
 
 // A player's own levels. Every statement names the owner, so another player's
@@ -187,4 +191,125 @@ export async function copyCreation(call: Call) {
   const row = await own(call);
   if (!row) return notFound();
   return refuse(row.status === "removed" ? "removed" : "limit", 409);
+}
+
+/** Any JSON that can be stored and read back. */
+export const Flat = z.unknown().refine((value) => flatEnough(value));
+const Publish = z.object({
+  rev: z.int().min(1),
+  data: Flat,
+  submission: Flat,
+  difficulty: Difficulty,
+});
+
+// What stops a draft from being published. The UPDATE and the look for the
+// reason after it share these, and so their first six parameters: ?1 id,
+// ?2 player, ?3 type, ?4 data_hash, ?5 the start of the day, ?6 the limit.
+const DAY_IS_FULL = `(SELECT count(*) FROM creations
+  WHERE player_id = ?2 AND published_at >= ?5) >= ?6`;
+const PUBLISHED_BEFORE = `EXISTS (SELECT 1 FROM creations
+  WHERE type = ?3 AND data_hash = ?4 AND status = 'published'
+    AND player_id = ?2)`;
+// "copied" stops only the player it was taken from: the real author may
+// publish it. "offensive-title" stops nobody, the board was fine.
+const REMOVED_BEFORE = `EXISTS (SELECT 1 FROM creations
+  WHERE type = ?3 AND data_hash = ?4 AND status = 'removed'
+    AND (removed_reason IN ('broken', 'other')
+      OR (removed_reason = 'copied' AND player_id = ?2)))`;
+
+/**
+ * `POST /api/creations/:id/publish` `{ rev, data, submission, difficulty }` →
+ * `{ ok: true }` or `{ ok: false, reason }`. The submission is the author's own
+ * solve; whether it is the only one was the editor's to check.
+ */
+export async function publishCreation(call: Call) {
+  const { request, env, player, id } = call;
+  const row = await own(call);
+  if (!row) return notFound();
+  const body = await parseBody(request, Publish);
+  const type = levelType(row.type);
+  if (!body || !type?.creatable) return badRequest();
+  const parsed = type.schema.safeParse(body.data);
+  if (!parsed.success) return badRequest();
+  const { rev, submission, difficulty } = body;
+  const { data } = parsed;
+  const now = Date.now();
+  const today = utcDay(now);
+  const level: Level = {
+    id,
+    type: row.type,
+    difficulty,
+    no: 1,
+    credit: { name: player.nickname },
+    added: today,
+    data,
+  };
+  const no = (reason: string) => answer({ ok: false, reason });
+  if (!type.verify(level, submission).ok) return no("wrong");
+
+  const shared = [
+    id,
+    player.id,
+    row.type,
+    await sha256(canonical(data)),
+    Date.parse(today),
+    MAX_PUBLISHED_A_DAY,
+  ];
+  // Every condition is part of the update, so two requests cannot both pass.
+  const { meta } = await env.DB.prepare(
+    `UPDATE creations SET status = 'published', data = ?7, solution = ?8,
+       difficulty = ?9, data_hash = ?4, published_at = ?10
+     WHERE id = ?1 AND player_id = ?2 AND status = 'draft' AND rev = ?11
+       AND NOT (${DAY_IS_FULL})
+       AND NOT ${PUBLISHED_BEFORE} AND NOT ${REMOVED_BEFORE}`,
+  )
+    .bind(
+      ...shared,
+      JSON.stringify(data),
+      JSON.stringify(submission),
+      difficulty,
+      now,
+      rev,
+    )
+    .run();
+  if (meta.changes === 1) return answer({ ok: true });
+  const why = await env.DB.prepare(
+    `SELECT status, rev, data_hash = ?4 AS same, ${DAY_IS_FULL} AS full,
+       ${PUBLISHED_BEFORE} AS published, ${REMOVED_BEFORE} AS removed
+     FROM creations WHERE id = ?1 AND player_id = ?2`,
+  )
+    .bind(...shared)
+    .first<
+      Pick<Row, "status" | "rev"> &
+        Record<"same" | "full" | "published" | "removed", number | null>
+    >();
+  if (!why) return notFound();
+  // Published by an earlier request whose answer got lost.
+  if (why.status === "published" && why.same) return answer({ ok: true });
+  if (why.status !== "draft") return refuse("not-draft", 409);
+  if (why.rev !== rev) return no("stale");
+  if (why.full) return no("daily-limit");
+  if (why.published) return no("published-before");
+  if (why.removed) return no("removed-before");
+  return no("stale"); // what stopped it is gone again: trying again helps
+}
+
+/**
+ * `POST /api/creations/:id/withdraw`: the author takes a published level down.
+ * It can be copied, but never published again.
+ */
+export async function withdrawCreation(call: Call) {
+  const { env, player, id } = call;
+  const { meta } = await env.DB.prepare(
+    `UPDATE creations SET status = 'withdrawn'
+     WHERE id = ? AND player_id = ? AND status = 'published'`,
+  )
+    .bind(id, player.id)
+    .run();
+  if (meta.changes === 1) return answer({ ok: true });
+  const row = await own(call);
+  if (!row) return notFound();
+  return row.status === "withdrawn"
+    ? answer({ ok: true })
+    : refuse("not-published", 409);
 }

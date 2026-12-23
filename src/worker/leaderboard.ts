@@ -90,7 +90,7 @@ function ranked(
  * One answer per path and `query` for everyone, kept for 30 s in each colo.
  * `query` is only what was checked, never as it came: it could bust the cache.
  */
-async function shared(
+export async function shared(
   request: Request,
   compute: () => Promise<unknown>,
   query: Record<string, string> = {},
