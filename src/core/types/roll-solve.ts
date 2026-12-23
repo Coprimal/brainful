@@ -1,6 +1,7 @@
 import {
   type Board,
   DIRS,
+  type Dir,
   isSolved,
   parseBoard,
   type State,
@@ -13,6 +14,7 @@ import {
 
 const keyOf = ({ at, die, met }: State) =>
   `${at} ${die.top}${die.north}${die.east} ${met.map(Number).join("")}`;
+const keyMet = ({ met }: State) => met.map(Number).join("");
 
 const same = (a: State, b: State) => keyOf(a) === keyOf(b);
 
@@ -40,13 +42,22 @@ export function solve(board: Board, state: State, goal?: State): string | null {
   return null;
 }
 
-/** Rolls of an easy level at most: few enough to see to the end. */
-const EASY_ROLLS = 4;
+/** Rolls to each mark of an easy level at most: few enough to see both ways
+ * there at a glance. */
+const EASY_ROLLS = 2;
+const EASY_MARKS = 2;
 
-/** Whether the level is one short way: one mark, a few rolls. */
+/** Whether every mark is a roll or two from the one before it. */
 export function direct(data: unknown): boolean {
   const board = parseBoard(data);
-  if (board?.marks.length !== 1) return false;
-  const moves = solve(board, startOf(board));
-  return moves !== null && moves.length <= EASY_ROLLS;
+  if (!board || board.marks.length > EASY_MARKS) return false;
+  let state: State | null = startOf(board);
+  let since = 0;
+  for (const c of solve(board, state) ?? "") {
+    const next: State | null = step(board, state, c as Dir);
+    if (!next || ++since > EASY_ROLLS) return false;
+    if (keyMet(next) !== keyMet(state)) since = 0;
+    state = next;
+  }
+  return isSolved(state);
 }

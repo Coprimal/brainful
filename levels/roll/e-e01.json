@@ -13,14 +13,14 @@
   "added": "2026-12-23",
   "hints": [
     {
-      "en": "Before the last roll, 6 must be on the right side of the die.",
-      "vi": "Trước lần lăn cuối, số 6 phải nằm ở cạnh phải của xúc xắc."
+      "en": "4 is on the left side now. Save the roll to the right for last.",
+      "vi": "Số 4 đang ở cạnh trái. Hãy để dành lần lăn sang phải đến cuối."
     }
   ],
   "data": {
     "rows": [
-      "#.S",
-      "6..",
+      ".S.",
+      "..4",
       "..."
     ]
   }

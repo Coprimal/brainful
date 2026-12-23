@@ -76,10 +76,13 @@ describe("roll schema", () => {
 });
 
 describe("roll direct", () => {
-  it("is one mark in a few rolls", () => {
-    expect(direct({ rows: ["S..", "..6"] })).toBe(true);
-    // 2 comes up there only after 5 rolls.
-    expect(direct({ rows: ["S2.", "..."] })).toBe(false);
-    expect(direct({ rows: ["S4", "2."] })).toBe(false);
+  it("is a roll or two to each mark", () => {
+    expect(direct({ rows: ["S..", ".4."] })).toBe(true);
+    expect(direct({ rows: ["S4", "2."] })).toBe(true);
+    // Three rolls, six rolls (the two short ways bring up 4 and 2), and three
+    // marks.
+    expect(direct({ rows: ["S..", "..6"] })).toBe(false);
+    expect(direct({ rows: ["S..", ".6."] })).toBe(false);
+    expect(direct({ rows: ["S46", ".3."] })).toBe(false);
   });
 });
