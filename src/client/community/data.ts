@@ -8,6 +8,7 @@ const Answer = z.object({
   /** May be empty. */
   title: z.string(),
   author: z.string(),
+  authorId: z.string(),
   /** The player's own level. */
   mine: z.boolean(),
   /** The player's first solve; `ms` is null when its start was not stored. */

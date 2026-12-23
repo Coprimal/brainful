@@ -1432,6 +1432,67 @@ code {
   line-height: var(--leading-tight);
 }
 
+/* /player/:id, a player's public page */
+.public__name {
+  overflow-wrap: anywhere;
+}
+
+/* As high as a tile */
+.public__wait {
+  height: 77px;
+  border-radius: var(--radius-lg);
+}
+
+.public__counts,
+.public__types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  list-style: none;
+}
+
+.public__counts li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.public__types {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-2);
+}
+
+.public__types a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  color: inherit;
+}
+
+.public__types span {
+  flex: 1;
+  min-width: 0;
+}
+
+.public__types b {
+  font-weight: var(--weight-semibold);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .public__types a:hover {
+    border-color: var(--line-strong);
+  }
+}
+
 .profile__name {
   display: flex;
   align-items: flex-end;

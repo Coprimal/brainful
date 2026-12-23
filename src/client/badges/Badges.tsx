@@ -36,7 +36,6 @@ const series = (badge: Badge) => badge.id.replace(/-\d+$/, "");
  */
 export function Badges({ few }: { few?: number }) {
   const t = useT();
-  const locale = useLocale();
   const state = useGame();
   const { levels, failed, retry } = useLevels();
 
@@ -90,32 +89,50 @@ export function Badges({ few }: { few?: number }) {
           data-few={few ? "" : undefined}
           data-loading={levels ? undefined : ""}
         >
-          {shown.map(({ badge, count }) => {
-            const type = badge.type ? clientType(badge.type) : undefined;
-            const done = count >= badge.goal;
-            return (
-              <li
-                key={badge.id}
-                class="badges__item"
-                data-earned={done || undefined}
-              >
-                <Medal
-                  shape={type?.medal ?? SHAPES[badge.icon]}
-                  share={admin ? 1 : count / badge.goal}
-                  number={badge.goal > 1 ? badge.goal : undefined}
-                />
-                <span class="badges__name">
-                  {type && `${type.name[locale]}: `}
-                  {badge.name[locale]}
-                </span>
-                <span class="badges__count">
-                  {done ? t("badges.earned") : `${count}/${badge.goal}`}
-                </span>
-              </li>
-            );
-          })}
+          {shown.map(({ badge, count }) => (
+            <BadgeItem
+              key={badge.id}
+              badge={badge}
+              count={count}
+              full={admin}
+            />
+          ))}
         </ul>
       )}
     </section>
+  );
+}
+
+/** One badge; without a `count` an earned one. `full`: in color all the same. */
+export function BadgeItem({
+  badge,
+  count,
+  full,
+}: {
+  badge: Badge;
+  count?: number;
+  full?: boolean;
+}) {
+  const t = useT();
+  const locale = useLocale();
+  const type = badge.type ? clientType(badge.type) : undefined;
+  const done = count === undefined || count >= badge.goal;
+  return (
+    <li class="badges__item" data-earned={done || undefined}>
+      <Medal
+        shape={type?.medal ?? SHAPES[badge.icon]}
+        share={full || count === undefined ? 1 : count / badge.goal}
+        number={badge.goal > 1 ? badge.goal : undefined}
+      />
+      <span class="badges__name">
+        {type && `${type.name[locale]}: `}
+        {badge.name[locale]}
+      </span>
+      {count !== undefined && (
+        <span class="badges__count">
+          {done ? t("badges.earned") : `${count}/${badge.goal}`}
+        </span>
+      )}
+    </li>
   );
 }

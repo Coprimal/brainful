@@ -123,7 +123,7 @@
 }
 
 .shell__made-title,
-.shell__made-by > span:last-child {
+.shell__author {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -140,6 +140,20 @@
   min-width: 0;
   color: var(--muted);
   font-size: var(--text-xs);
+}
+
+/* Taller than its text, to be hit with a finger */
+.shell__author {
+  margin: -6px calc(-1 * var(--space-1));
+  padding: 6px var(--space-1);
+  border-radius: var(--radius-sm);
+  color: inherit;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shell__author:hover {
+    color: var(--ink);
+  }
 }
 
 .shell__spacer {

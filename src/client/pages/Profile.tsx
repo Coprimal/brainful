@@ -22,7 +22,7 @@ addMessages({
     "profile.nicknameRule": "1 to {n} characters, shown on the leaderboards.",
     "profile.save": "Save",
     "profile.saved": "Saved.",
-    "profile.visible": "Show me on leaderboards",
+    "profile.visible": "Show me on leaderboards, and my stats on my page",
     "profile.signOut": "Sign out",
     "profile.stars": "Stars",
     "profile.streak": "Day streak",
@@ -38,7 +38,8 @@ addMessages({
     "profile.nicknameRule": "Từ 1 đến {n} ký tự, hiện trên bảng xếp hạng.",
     "profile.save": "Lưu",
     "profile.saved": "Đã lưu.",
-    "profile.visible": "Hiện tôi trên bảng xếp hạng",
+    "profile.visible":
+      "Hiện tôi trên bảng xếp hạng, và thống kê trên trang của tôi",
     "profile.signOut": "Đăng xuất",
     "profile.stars": "Sao",
     "profile.streak": "Chuỗi ngày",

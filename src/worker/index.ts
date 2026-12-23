@@ -12,6 +12,7 @@ import { getCommunity, listCommunity } from "./community.ts";
 import { board, stats, typeStats } from "./leaderboard.ts";
 import { listReports, moderate } from "./moderation.ts";
 import { playRoute } from "./play.ts";
+import { playerPage } from "./players.ts";
 import { logout, renewalCookie } from "./session.ts";
 import { isPlayPage, sharePage } from "./share-page.ts";
 
@@ -51,6 +52,12 @@ const route = async (request: Request, env: Env): Promise<Response> => {
   if (communityId) {
     return method === "GET"
       ? getCommunity(request, env, communityId)
+      : wrongMethod("GET");
+  }
+  const playerId = /^\/api\/players\/([^/]+)$/.exec(pathname)?.[1];
+  if (playerId) {
+    return method === "GET"
+      ? playerPage(request, env, playerId)
       : wrongMethod("GET");
   }
   if (pathname === "/api/admin/reports") {

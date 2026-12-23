@@ -201,8 +201,7 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
       {tab ? (
         <CommunityList
           key={`${difficulty} ${sort}`}
-          type={type}
-          client={client}
+          of={{ type }}
           difficulty={difficulty}
           sort={sort}
           page={page}

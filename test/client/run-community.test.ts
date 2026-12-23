@@ -34,6 +34,7 @@ function world({ signedIn = true, title = "Cat", past = false } = {}) {
   const run = communityRun(level, {
     title,
     author: "Mai",
+    authorId: "p1",
     past: past ? PAST : null,
     signedIn: () => w.signedIn,
     call,
@@ -153,8 +154,9 @@ it("counts as solved before from the first solve on", async () => {
 
 it("names the level and its author in the language of the moment", () => {
   const { run } = world({ title: "" });
-  expect([run.label, run.by]).toEqual(["Untitled", "by Mai"]);
+  const by = (before: string) => ({ before, name: "Mai", href: "/player/p1" });
+  expect([run.label, run.by]).toEqual(["Untitled", by("by")]);
   setLocale("vi");
-  expect([run.label, run.by]).toEqual(["Chưa đặt tên", "của Mai"]);
+  expect([run.label, run.by]).toEqual(["Chưa đặt tên", by("của")]);
   expect(world({ title: "<b>x</b>" }).run.label).toBe("<b>x</b>");
 });

@@ -211,6 +211,7 @@ function MadeLevel({
   level: file,
   title,
   author,
+  authorId,
   mine,
   past,
   createRun,
@@ -230,6 +231,7 @@ function MadeLevel({
       createRun(level, {
         title,
         author,
+        authorId,
         past,
         signedIn: () => account.me() !== null,
         feedback: mine

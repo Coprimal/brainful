@@ -2,9 +2,9 @@ import { useEffect, useState } from "preact/hooks";
 import type { Difficulty } from "../../core/level.ts";
 import { api } from "../api.ts";
 import "../create/strings.ts";
-import { addMessages, useT } from "../i18n";
+import { addMessages, useLocale, useT } from "../i18n";
 import { ListSkeleton, LoadFailed } from "../level/LevelList";
-import type { ClientType } from "../types/registry.ts";
+import { clientType } from "../types/registry.ts";
 import { DifficultyChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
 import { Pager } from "../ui/Pager";
@@ -14,6 +14,7 @@ import {
   type Entry,
   type Listing,
   listPath,
+  type Of,
   readListing,
   solvedPercent,
 } from "./listing.ts";
@@ -26,6 +27,7 @@ addMessages({
     "clist.many": "{n} plays · {percent}% solved",
     "clist.none": "No community levels here yet. Make the first one!",
     "clist.noneOf": "No community levels of this difficulty yet.",
+    "clist.noneBy": "No published levels yet.",
   },
   vi: {
     "clist.by": "của {name}",
@@ -34,38 +36,45 @@ addMessages({
     "clist.many": "{n} lượt chơi · {percent}% giải được",
     "clist.none": "Chưa có màn nào của cộng đồng. Hãy tạo màn đầu tiên nhé!",
     "clist.noneOf": "Cộng đồng chưa có màn nào ở độ khó này.",
+    "clist.noneBy": "Chưa đăng màn nào.",
   },
 });
 
 /**
- * A page of the players' levels of one type, with its waiting, empty and failed
+ * A page of the players' levels, of one type or one author, with its waiting, empty and failed
  * looks. Its `key` is the filter and the sort, so the pager stays while another
  * page of the same list loads.
  */
 export function CommunityList({
-  type,
-  client,
+  of,
   difficulty,
   sort,
   page: asked,
   href,
+  onList,
 }: {
-  type: string;
-  client: ClientType;
+  of: Of;
   difficulty?: Difficulty;
   sort?: "played";
   page: number;
   href(page: number): string;
+  /** Each answer, for what the page says above the list. */
+  onList?(list: Listing | undefined): void;
 }) {
   const t = useT();
-  const path = listPath(type, { difficulty, sort, page: asked });
+  const path = listPath(of, { difficulty, sort, page: asked });
   /** The last answer and what it is for; without a `list` it failed. */
   const [got, setGot] = useState<{ path: string; list?: Listing }>();
   const [tries, setTries] = useState(0);
   useEffect(() => {
     let live = true; // only the newest answer counts
     api("GET", path).then(
-      (raw) => live && setGot({ path, list: readListing(raw) }),
+      (raw) => {
+        if (!live) return;
+        const list = readListing(raw);
+        setGot({ path, list });
+        onList?.(list);
+      },
       () => live && setGot({ path }),
     );
     return () => {
@@ -100,12 +109,20 @@ export function CommunityList({
         />
       )}
       {entries?.length === 0 && (
-        <p class="note">{t(difficulty ? "clist.noneOf" : "clist.none")}</p>
+        <p class="note">
+          {t(
+            "player" in of
+              ? "clist.noneBy"
+              : difficulty
+                ? "clist.noneOf"
+                : "clist.none",
+          )}
+        </p>
       )}
       {entries && entries.length > 0 && (
         <ul class="lcards">
           {entries.map((entry) => (
-            <Card key={entry.id} entry={entry} client={client} />
+            <Card key={entry.id} entry={entry} named={"type" in of} />
           ))}
         </ul>
       )}
@@ -114,10 +131,16 @@ export function CommunityList({
   );
 }
 
-/** As in LevelCards, with the player's title in place of the number. */
-function Card({ entry, client }: { entry: Entry; client: ClientType }) {
+/**
+ * As in LevelCards, with the player's title in place of the number; under it
+ * the author's name, or the type's on the author's own page.
+ */
+function Card({ entry, named }: { entry: Entry; named: boolean }) {
   const t = useT();
+  const locale = useLocale();
   const { id, title, difficulty, author, plays, solves } = entry;
+  const client = clientType(entry.type);
+  if (!client) return null; // a type this version does not know
   const Art = client.art;
   return (
     <li class="lcard__item">
@@ -135,7 +158,7 @@ function Card({ entry, client }: { entry: Entry; client: ClientType }) {
               {title || t("create.untitled")}
             </span>
             <span class="note clist__line">
-              {t("clist.by", { name: author })}
+              {named ? t("clist.by", { name: author }) : client.name[locale]}
             </span>
           </span>
         </span>

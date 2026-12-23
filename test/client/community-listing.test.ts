@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import {
   listPath,
+  playerHref,
   readListing,
   solvedPercent,
   typeHref,
@@ -22,15 +23,23 @@ it("keeps the view in the page's address, without what is the default", () => {
 });
 
 it("asks the server only for what is chosen, and for a page it knows", () => {
-  expect(listPath("some", {})).toBe("/api/community?type=some");
-  expect(listPath("some", { sort: "played", page: Infinity })).toBe(
+  expect(listPath({ type: "some" }, {})).toBe("/api/community?type=some");
+  expect(listPath({ type: "some" }, { sort: "played", page: Infinity })).toBe(
     "/api/community?sort=played&page=9999&type=some",
   );
+  expect(listPath({ player: "p1" }, { page: 2 })).toBe(
+    "/api/community?page=2&player=p1",
+  );
+  expect([playerHref("p1"), playerHref("p1", 2)]).toEqual([
+    "/player/p1",
+    "/player/p1?page=2",
+  ]);
 });
 
 it("reads the list, drops broken levels and refuses another shape", () => {
   const entry = {
     id: "made-abcdefghij12",
+    type: "some",
     title: "",
     difficulty: "easy",
     author: "Ann",
@@ -42,6 +51,7 @@ it("reads the list, drops broken levels and refuses another shape", () => {
     { ...entry, id: "../admin" },
     { ...entry, difficulty: "odd" },
     { ...entry, plays: "2" },
+    { ...entry, type: undefined },
   ];
   expect(readListing({ entries: [...broken, entry], total: 5 })).toEqual({
     entries: [entry],

@@ -82,6 +82,10 @@ leaderboard times. The worker serves those pages itself, only to put the
 level's title, difficulty and author into the tags that link previews read
 (`src/worker/share-page.ts`). They live in the database, not in `levels/`.
 
+The author's name on a level leads to their page, `/player/<id>`: their stats,
+badges and published levels. A player who turned off "Show me on leaderboards"
+shows only the name and the levels there, and has no page without a level.
+
 A signed-in player can report a level. The admin sees the reports on `/admin`,
 where a level can be removed and restored; a report alone never hides one.
 

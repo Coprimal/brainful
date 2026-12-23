@@ -31,16 +31,24 @@ export function typeHref(type: string, view: View): string {
   return `/type/${type}${q.size > 0 ? `?${q}` : ""}`;
 }
 
-/** The API's path for a page of a type's community levels. */
-export function listPath(type: string, view: Omit<View, "tab">): string {
+/** The page of an author. */
+export const playerHref = (id: string, page = 1) =>
+  `/player/${id}${page > 1 ? `?page=${page}` : ""}`;
+
+/** Whose or which levels a list has. */
+export type Of = { type: string } | { player: string };
+
+/** The API's path for a page of community levels. */
+export function listPath(of: Of, view: Omit<View, "tab">): string {
   const page = Math.min(MAX_PAGE, view.page ?? 1);
   const q = params({ ...view, page });
-  q.set("type", type);
+  for (const [name, value] of Object.entries(of)) q.set(name, value);
   return `/api/community?${q}`;
 }
 
 export type Entry = {
   id: string;
+  type: string;
   /** Empty for a level without one. */
   title: string;
   difficulty: Difficulty;
@@ -53,16 +61,17 @@ export type Listing = { entries: Entry[]; total: number };
 
 function readEntry(v: unknown): Entry[] {
   if (!isRecord(v)) return [];
-  const { id, title, author, plays, solves } = v;
+  const { id, type, title, author, plays, solves } = v;
   const difficulty = FILTERS.find((d) => d === v.difficulty);
   return typeof id === "string" &&
     isCreationId(id) &&
+    typeof type === "string" &&
     typeof title === "string" &&
     typeof author === "string" &&
     typeof plays === "number" &&
     typeof solves === "number" &&
     difficulty
-    ? [{ id, title, difficulty, author, plays, solves }]
+    ? [{ id, type, title, difficulty, author, plays, solves }]
     : [];
 }
 

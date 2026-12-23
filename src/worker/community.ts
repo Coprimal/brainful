@@ -34,8 +34,9 @@ type Entry = {
 };
 
 /**
- * `GET /api/community?type=&difficulty=&sort=new|played&page=` →
- * `{ entries, total }`, 24 a page. Pages are as on the leaderboards.
+ * `GET /api/community?type=&difficulty=&player=&sort=new|played&page=` →
+ * `{ entries, total }`, 24 a page. Pages are as on the leaderboards. `player`:
+ * one author's; somebody without a level looks like nobody.
  */
 export async function listCommunity(
   request: Request,
@@ -47,6 +48,10 @@ export async function listCommunity(
   if (type !== null && !levelType(type)?.creatable) return notFound();
   if (difficulty !== null && !Difficulty.safeParse(difficulty).success) {
     return notFound();
+  }
+  const by = searchParams.get("player");
+  if (by !== null && !z.uuid().safeParse(by).success) {
+    return json({ entries: [], total: 0 }, 200, NO_STORE);
   }
   const sort = searchParams.get("sort") === "played" ? "played" : "new";
   const asked = searchParams.get("page") ?? "";
@@ -67,11 +72,12 @@ export async function listCommunity(
            WHERE c.status = 'published'
              ${type === null ? "" : "AND c.type = ?1"}
              ${difficulty === null ? "" : "AND c.difficulty = ?2"}
+             ${by === null ? "" : "AND c.player_id = ?3"}
            GROUP BY c.id
-         ) WHERE (n - 1) / ${PAGE_SIZE} = min(?3, (total - 1) / ${PAGE_SIZE})
+         ) WHERE (n - 1) / ${PAGE_SIZE} = min(?4, (total - 1) / ${PAGE_SIZE})
          ORDER BY n`,
       )
-        .bind(type, difficulty, page - 1)
+        .bind(type, difficulty, by, page - 1)
         .all<Entry & { total: number }>();
       return {
         entries: results.map(({ total: _, ...entry }) => entry),
@@ -81,6 +87,7 @@ export async function listCommunity(
     {
       ...(type === null ? {} : { type }),
       ...(difficulty === null ? {} : { difficulty }),
+      ...(by === null ? {} : { player: by }),
       sort,
       page: String(page),
     },
@@ -88,8 +95,8 @@ export async function listCommunity(
 }
 
 /**
- * `GET /api/community/:id` → `{ level, title, author, plays, solves, mine,
- * past }`. `past` is the signed-in player's first solve, `{ at, ms, submission }`
+ * `GET /api/community/:id` → `{ level, title, author, authorId, plays, solves,
+ * mine, past }`. `authorId` is the address of their page. `past` is the signed-in player's first solve, `{ at, ms, submission }`
  * or null; its `ms` is null when the start was not stored.
  */
 export async function getCommunity(
@@ -102,7 +109,7 @@ export async function getCommunity(
   // For a guest ?2 is null, which equals no player.
   const row = await env.DB.prepare(
     `SELECT c.type, c.title, c.difficulty, c.data, p.nickname AS author,
-       c.player_id = ?2 AS mine,
+       p.id AS authorId, c.player_id = ?2 AS mine,
        (SELECT count(*) FROM creation_plays WHERE creation_id = c.id) AS plays,
        (SELECT count(solved_at) FROM creation_plays WHERE creation_id = c.id)
          AS solves,
@@ -115,6 +122,7 @@ export async function getCommunity(
     .bind(id, player?.id ?? null)
     .first<
       Omit<Entry, "id" | "publishedAt"> & {
+        authorId: string;
         data: string;
         mine: number | null;
         at: number | null;
@@ -123,7 +131,8 @@ export async function getCommunity(
       }
     >();
   if (!row) return notFound();
-  const { type, title, difficulty, author, plays, solves, at, ms } = row;
+  const { type, title, difficulty, author, authorId, at, ms } = row;
+  const { plays, solves } = row;
   const level: LevelFile = {
     id,
     type,
@@ -135,7 +144,7 @@ export async function getCommunity(
   const past =
     at === null ? null : { at, ms, submission: JSON.parse(row.submission) };
   return json(
-    { level, title, author, plays, solves, mine, past },
+    { level, title, author, authorId, plays, solves, mine, past },
     200,
     NO_STORE,
   );

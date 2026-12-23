@@ -128,6 +128,27 @@ it("lists published levels only, by type and difficulty", async () => {
   }
 });
 
+it("lists one author's published levels, and says nothing of others", async () => {
+  const [ann, bob, cat] = await Promise.all(
+    ["Ann", "Bob", "Cat"].map(async (name) => idOf(await signIn(name))),
+  );
+  await testEnv.DB.batch([
+    insert(ann ?? "", 1),
+    insert(ann ?? "", 2, { type: other }),
+    insert(ann ?? "", 3, { status: "withdrawn" }),
+    insert(bob ?? "", 4),
+    insert(cat ?? "", 5, { status: "draft" }),
+  ]);
+  expect(await ids(`?player=${ann}`)).toEqual([idAt(2), idAt(1)]);
+  expect(await ids(`?player=${ann}&type=${other}`)).toEqual([idAt(2)]);
+  const none = { entries: [], total: 0 };
+  expect(await list(`?player=${cat}`)).toEqual(none);
+  expect(await list(`?player=${crypto.randomUUID()}`)).toEqual(none);
+  for (const id of ["", "admin", `${ann}'`]) {
+    expect(await list(`?player=${id}`)).toEqual(none);
+  }
+});
+
 it("sorts by date or plays, 24 a page", async () => {
   const by = await idOf(await signIn("Author"));
   await testEnv.DB.batch([
@@ -180,10 +201,11 @@ it("caches a list by what was checked, never by the query as it came", async () 
     `type=${board.type}`,
     "difficulty=easy",
     "sort=played",
+    `player=${crypto.randomUUID()}`,
   ]) {
     await get(`/api/community?${query}`);
   }
-  expect(kept.size).toBe(4);
+  expect(kept.size).toBe(5);
 });
 
 it("gives everybody a level, and each player only their own solve", async () => {
@@ -210,6 +232,7 @@ it("gives everybody a level, and each player only their own solve", async () => 
     },
     title: "Level 1",
     author: nickname,
+    authorId: await idOf(author),
     plays: 2,
     solves: 1,
   };

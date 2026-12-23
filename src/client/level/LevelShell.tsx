@@ -43,7 +43,7 @@ type TopBarProps = {
   /** What stands there for a level without a number. */
   label?: string;
   /** Who made it, under the label, after the difficulty. */
-  by?: string;
+  by?: Run["by"];
   /** Where the back link leads on a page opened directly; else Home. */
   back?: string;
   /** The text of the back link, a message; else only its arrow. */
@@ -121,7 +121,10 @@ export function ShellTopBar(props: TopBarProps) {
             <span class="shell__made-title">{props.label}</span>
             <span class="shell__made-by">
               {chip}
-              <span>{props.by}</span>
+              <span>{props.by.before}</span>
+              <a class="shell__author" href={props.by.href}>
+                {props.by.name}
+              </a>
             </span>
           </span>
         ) : (

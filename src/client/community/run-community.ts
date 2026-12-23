@@ -4,6 +4,7 @@ import { markPlayed } from "../help/seen.ts";
 import { translate } from "../i18n";
 import type { Run, RunCard, RunState } from "../level/run.ts";
 import type { CommunityLevel } from "./data.ts";
+import { playerHref } from "./listing.ts";
 import "./strings.ts";
 
 const CARD: RunCard = {
@@ -33,12 +34,13 @@ export function communityRun(
   {
     title,
     author,
+    authorId,
     past,
     signedIn,
     feedback,
     call = api,
     wait = sleep,
-  }: Pick<CommunityLevel, "title" | "author" | "past"> & {
+  }: Pick<CommunityLevel, "title" | "author" | "authorId" | "past"> & {
     signedIn(): boolean;
     feedback?: Run["feedback"];
     call?: Api;
@@ -67,7 +69,11 @@ export function communityRun(
       return title || translate("made.untitled");
     },
     get by() {
-      return translate("made.by", { name: author });
+      return {
+        before: translate("made.byLink"),
+        name: author,
+        href: playerHref(authorId),
+      };
     },
     get card() {
       return signedIn() ? CARD : GUEST_CARD;
