@@ -58,8 +58,8 @@
 
 .lights-goal__bg {
   fill: var(--board-cell);
-  stroke: var(--board-line-strong);
-  stroke-width: 0.08;
+  stroke: color-mix(in oklab, var(--board-line-strong) 70%, var(--board-cell));
+  stroke-width: 0.06;
 }
 
 .lights-goal__dot {

@@ -7,7 +7,7 @@
 
 .answer-frame {
   fill: none;
-  stroke: var(--board-line-strong);
+  stroke: color-mix(in oklab, var(--board-line-strong) 70%, var(--board-cell));
   stroke-width: 0.04;
 }
 

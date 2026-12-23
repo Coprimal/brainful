@@ -88,7 +88,7 @@
 
 .bf-regions-border line {
   stroke: var(--board-line-strong);
-  stroke-width: 0.06;
+  stroke-width: 0.045;
   stroke-linecap: round;
 }
 
@@ -98,10 +98,11 @@
   stroke-linecap: round;
 }
 
+/* Light: the frame never outweighs what is on the board */
 .bf-outline {
   fill: none;
-  stroke: var(--board-line-strong);
-  stroke-width: var(--bf-wall-w);
+  stroke: color-mix(in oklab, var(--board-line-strong) 70%, var(--board-cell));
+  stroke-width: 0.045;
 }
 
 /* Path colour: --board-path to --board-path-2 by step (--bf-mix, set inline) */
