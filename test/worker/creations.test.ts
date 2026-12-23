@@ -169,6 +169,14 @@ describe("the admin's drafts", () => {
     const copied = await post(`${path}/copy${AS_ADMIN}`, {}, admin, site);
     expect(copied.status).toBe(200);
     const copy = `/api/creations/${((await copied.json()) as { id: string }).id}`;
+    expect(await read(copy + AS_ADMIN, admin, site)).toMatchObject({
+      title: "Two",
+    });
+    const named = { title: " Three " };
+    const other = await post(`${path}/copy${AS_ADMIN}`, named, admin, site);
+    const { id } = (await other.json()) as { id: string };
+    const made = await read(`/api/creations/${id}${AS_ADMIN}`, admin, site);
+    expect(made).toMatchObject({ title: "Three", doc: DOC, rev: 1 });
     const both = expect.arrayContaining([path, copy]);
     expect(await listed(admin, AS_ADMIN)).toEqual(both);
     expect((await del(path + AS_ADMIN, {}, admin, site)).status).toBe(200);

@@ -14,7 +14,8 @@ addMessages({
     "create.noPublished": "Nothing published yet.",
     "create.untitled": "Untitled",
     "create.open": "Open",
-    "create.copy": "Copy",
+    "create.copy": "Duplicate",
+    "create.more": "More",
     "create.delete": "Delete",
     "create.noEditor": "This kind of level cannot be edited here right now.",
     "create.limit":
@@ -92,6 +93,7 @@ addMessages({
     "create.untitled": "Chưa đặt tên",
     "create.open": "Mở",
     "create.copy": "Tạo bản sao",
+    "create.more": "Thêm",
     "create.delete": "Xóa",
     "create.noEditor": "Hiện chưa chỉnh sửa được loại màn chơi này ở đây.",
     "create.limit":

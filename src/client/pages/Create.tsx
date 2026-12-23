@@ -7,6 +7,7 @@ import { creationsPath, draftsClosing } from "../create/draft.ts";
 import { useOwner } from "../create/owner.ts";
 import "../create/create.css";
 import "../create/strings.ts";
+import { nextUntitled, untitledNumber } from "../create/untitled.ts";
 import { HelpDialog } from "../help/HelpDialog";
 import "../home/home.css";
 import { useLocale, useT } from "../i18n";
@@ -16,6 +17,7 @@ import { isRecord } from "../store/guest.ts";
 import { type ClientType, clientType, clientTypes } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { DifficultyChip } from "../ui/Chip";
+import { Menu } from "../ui/Menu";
 
 /** /create: the player's own levels (or the admin's), and a new one. */
 export function Create() {
@@ -74,6 +76,12 @@ function readEntry(v: unknown): Entry[] {
     : [];
 }
 
+async function fetchEntries(player: string): Promise<Entry[]> {
+  const raw = await api("GET", creationsPath(player));
+  const list = isRecord(raw) && Array.isArray(raw.entries);
+  return (list ? (raw.entries as unknown[]) : []).flatMap(readEntry);
+}
+
 /** The last answer of this visit: shown at once, then brought up to date. */
 let seen: { player: string; entries: Entry[] } | undefined;
 
@@ -90,12 +98,8 @@ function useMyLevels(player: string) {
   const load = () => {
     const at = ++turn.current;
     setFailed(false);
-    api("GET", creationsPath(player)).then(
-      (raw) => {
-        const list = isRecord(raw) && Array.isArray(raw.entries);
-        const entries = list ? (raw.entries as unknown[]) : [];
-        if (at === turn.current) show(entries.flatMap(readEntry));
-      },
+    fetchEntries(player).then(
+      (entries) => at === turn.current && show(entries),
       () => at === turn.current && setFailed(true),
     );
   };
@@ -114,6 +118,8 @@ function useMyLevels(player: string) {
   return { entries, failed, load, drop };
 }
 
+const titlesOf = (entries: Entry[]) => entries.map((e) => e.title);
+
 const EDITABLE = Object.entries<ClientType>(clientTypes).flatMap(
   ([id, { editor, ...type }]) => (editor ? [{ id, editor, ...type }] : []),
 );
@@ -123,6 +129,7 @@ function MyLevels({ player }: { player: string }) {
   const locale = useLocale();
   const { entries, failed, load, drop } = useMyLevels(player);
   const { busy, make } = useNewDraft();
+  const word = t("create.untitled");
   const [deleting, setDeleting] = useState<Entry | null>(null);
   /** The type whose guide is open. */
   const [helping, setHelping] = useState<ClientType>();
@@ -140,7 +147,14 @@ function MyLevels({ player }: { player: string }) {
             onCopy={() =>
               make(entry.id, async () => {
                 await draftsClosing(); // its last edit belongs in the copy
-                return api("POST", creationsPath(player, `/${entry.id}/copy`));
+                const all = await fetchEntries(player);
+                const { title } = all.find((e) => e.id === entry.id) ?? entry;
+                const body =
+                  untitledNumber(title, word) === undefined
+                    ? {}
+                    : { title: nextUntitled(titlesOf(all), word) };
+                const path = creationsPath(player, `/${entry.id}/copy`);
+                return api("POST", path, body);
               })
             }
             onDelete={
@@ -170,8 +184,13 @@ function MyLevels({ player }: { player: string }) {
                   aria-busy={busy === id}
                   onClick={() =>
                     make(id, async () => {
-                      const level = (await editor()).blank();
-                      const body = { type: id, doc: { level } };
+                      // The list as it is now: this page's may be older.
+                      const [{ blank }, all] = await Promise.all([
+                        editor(),
+                        fetchEntries(player),
+                      ]);
+                      const title = nextUntitled(titlesOf(all), word);
+                      const body = { type: id, title, doc: { level: blank() } };
                       return api("POST", creationsPath(player), body);
                     })
                   }
@@ -275,26 +294,31 @@ function Made({
         >
           {t("create.open")}
         </a>
-        <Button
-          variant="icon"
-          size="sm"
-          icon="copy"
-          label={`${t("create.copy")}: ${title}`}
-          data-tip={t("create.copy")}
+        <Menu
+          icon="more"
+          label={`${t("create.more")}: ${title}`}
+          tip={t("create.more")}
           disabled={busy !== null}
-          aria-busy={busy === entry.id}
-          onClick={onCopy}
+          busy={busy === entry.id}
+          items={[
+            {
+              key: "copy",
+              text: t("create.copy"),
+              icon: "copy",
+              onPick: onCopy,
+            },
+            ...(onDelete
+              ? [
+                  {
+                    key: "delete",
+                    text: t("create.delete"),
+                    icon: "trash" as const,
+                    onPick: onDelete,
+                  },
+                ]
+              : []),
+          ]}
         />
-        {onDelete && (
-          <Button
-            variant="icon"
-            size="sm"
-            icon="trash"
-            label={`${t("create.delete")}: ${title}`}
-            data-tip={t("create.delete")}
-            onClick={onDelete}
-          />
-        )}
       </div>
     </li>
   );

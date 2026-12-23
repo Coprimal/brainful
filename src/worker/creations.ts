@@ -160,22 +160,28 @@ export async function deleteCreation(call: Call) {
   return (await own(call)) ? refuse("not-draft", 409) : notFound();
 }
 
+const Copy = z.object({ title: Title.optional() });
+
 /**
- * `POST /api/creations/:id/copy` → `{ id, rev }`: a new draft with the same
- * document, the author's solve in it included. Not of a level the admin removed.
+ * `POST /api/creations/:id/copy` `{ title? }` → `{ id, rev }`: a new draft with
+ * the same document, the author's solve in it included, and the same title when
+ * none is given. Not of a level the admin removed.
  */
 export async function copyCreation(call: Call) {
-  const { env, player } = call;
+  const { request, env, player } = call;
+  const body = await parseBody(request, Copy);
+  if (!body) return badRequest();
   const id = newCreationId();
   const { meta } = await env.DB.prepare(
     `INSERT INTO creations
      (id, player_id, type, title, doc, created_at, updated_at)
-     SELECT ?1, player_id, type, title, doc, ?2, ?2 FROM creations
+     SELECT ?1, player_id, type, coalesce(?6, title), doc, ?2, ?2
+     FROM creations
      WHERE id = ?3 AND player_id = ?4 AND status <> 'removed'
        AND (SELECT count(*) FROM creations
             WHERE player_id = ?4 AND status = 'draft') < ?5`,
   )
-    .bind(id, Date.now(), call.id, player.id, MAX_DRAFTS)
+    .bind(id, Date.now(), call.id, player.id, MAX_DRAFTS, body.title ?? null)
     .run();
   if (meta.changes === 1) return answer({ id, rev: 1 });
   const row = await own(call);
