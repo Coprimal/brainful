@@ -65,6 +65,7 @@
   --lilac: #b4b4f0;
   --scarlet: #e01414;
   --aqua: #00f0e1;
+  --bronze: #aa7832;
 
   /* Neutrals */
   --page: #ffffff;
@@ -120,6 +121,7 @@
   --accent-jump: var(--lilac);
   --accent-flags: var(--scarlet);
   --accent-recall: var(--aqua);
+  --accent-hanoi: var(--bronze);
 
   /* Spacing */
   --space-1: 4px;

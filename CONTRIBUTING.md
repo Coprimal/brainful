@@ -58,7 +58,7 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags` and `recall` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall` and `hanoi` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
 As a guide to sizes:
 
@@ -96,6 +96,7 @@ As a guide to sizes:
 | `jump` | 3×3, 2 or 3 leaps, no dead end; a player who tries is there soon | 4×4, 4 or 5 leaps; one or two cells lead on to the goal, so it pays to work back from it | 5×5 and up, some empty cells, 7 leaps and more; one cell leads on to the goal, and trying does not get there |
 | `flags` | 8 well-known flags, the four answers clearly different, no clock | 10 countries, two or three of them beside a flag that looks alike; 90 seconds | 15 countries that are seen less, most beside one or more look-alikes; 120 seconds |
 | `recall` | 3×3, up to 4 squares in the last round, each beside the one before; 60 seconds | 4×4, up to 5 squares that jump about, their path crosses itself at most once; 60 seconds | 5×5 and up, 7 squares and more, the path crosses itself again and again; 90 seconds and more |
+| `hanoi` | 3 discs, up to 5 moves; the largest disc can go to its place at once | 3 or 4 discs, 7 to 11 moves; smaller discs have to wait on a peg that is not theirs | 5 discs and more, 15 moves and more, the start or the goal spread over the pegs |
 
 ### The puzzle data
 

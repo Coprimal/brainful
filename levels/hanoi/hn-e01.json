@@ -1,0 +1,28 @@
+{
+  "id": "hn-e01",
+  "type": "hanoi",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Move the discs until they match the goal.",
+    "vi": "Chuyển các đĩa về đúng như hình đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Only the top disc of a peg can move, and never onto a smaller one.",
+      "vi": "Chỉ đĩa trên cùng của cọc mới chuyển được, và không được đặt lên đĩa nhỏ hơn."
+    },
+    {
+      "en": "Start with the largest disc: nothing lies on it.",
+      "vi": "Bắt đầu từ đĩa lớn nhất: không có gì nằm trên nó."
+    }
+  ],
+  "data": {
+    "start": "110",
+    "goal": "222"
+  }
+}

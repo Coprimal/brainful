@@ -10,6 +10,7 @@ import * as fence from "./types/fence.ts";
 import * as flags from "./types/flags.ts";
 import * as fleet from "./types/fleet.ts";
 import * as gems from "./types/gems.ts";
+import * as hanoi from "./types/hanoi.ts";
 import * as jump from "./types/jump.ts";
 import * as knight from "./types/knight.ts";
 import * as latin from "./types/latin.ts";
@@ -101,6 +102,7 @@ export const registry = {
   jump,
   flags,
   recall,
+  hanoi,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;
