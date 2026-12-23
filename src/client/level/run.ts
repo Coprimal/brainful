@@ -6,6 +6,13 @@ import type { Solve, SolveResult, SpendResult } from "../store/game.ts";
 // never the player's game, so a play that must not give stars simply has no
 // way to. One file per run: its imports show what it can touch.
 
+/** An earlier solve. Not every run knows its time, or if hints helped. */
+export type PastSolve = Pick<Solve, "at" | "submission"> & {
+  /** Null: not known, so no time is shown. */
+  ms: number | null;
+  hinted?: boolean;
+};
+
 export type RunState = {
   /** Among the player's favorites. */
   hearted: boolean;
@@ -49,7 +56,7 @@ export type Run = {
   badges: boolean;
 
   /** The earlier solve, not checked. */
-  past(): Solve | undefined;
+  past(): PastSolve | undefined;
   /** The clock starts. Gives the play's id, never empty. */
   start(): Promise<string>;
   /** A verified solve; `ms` is the player's clock. */
@@ -57,7 +64,9 @@ export type Run = {
     playId: string,
     submission: unknown,
     ms: number,
-  ): Promise<SolveResult | { ok: true; earned: null }>;
+  ): Promise<
+    SolveResult | { ok: true; earned: null } | { ok: false; reason: "gone" }
+  >;
   /** A lost play: a wrong solution, or null when out of time. */
   fail(playId: string, submission: unknown): Promise<void>;
   /** The type counts as played: its guide no longer opens by itself. */

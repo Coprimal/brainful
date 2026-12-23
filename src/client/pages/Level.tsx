@@ -1,9 +1,13 @@
 import type { ComponentType } from "preact";
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { useLocation } from "preact-iso";
+import { isCreationId } from "../../core/creation.ts";
 import { type Level as LevelData, LevelId } from "../../core/level.ts";
 import type { LevelType } from "../../core/registry.ts";
 import { useAdmin } from "../admin.ts";
+import type { CommunityLevel } from "../community/data.ts";
+import type { ReportDialog } from "../community/ReportDialog";
+import type { communityRun } from "../community/run-community.ts";
 import { shouldAutoOpen } from "../help/seen";
 import { useT } from "../i18n";
 import { levelBody, typeLevels } from "../level/data.ts";
@@ -11,22 +15,35 @@ import { FeedbackDialog } from "../level/FeedbackDialog";
 import { LevelShell } from "../level/LevelShell";
 import { officialRun } from "../level/run-official.ts";
 import "../level/strings";
-import { game } from "../store/game.ts";
+import { account, game } from "../store/game.ts";
 import type { ClientType, ViewProps } from "../types/registry";
 import { LevelSkeleton } from "./LevelSkeleton";
 
-type Loaded = {
-  level: LevelData;
+type Parts = {
   core: LevelType;
   client: ClientType | undefined;
   View: ComponentType<ViewProps> | undefined;
+};
+
+type Official = Parts & {
+  level: LevelData;
   /** The type's levels: one solved (on any device) means it was played. */
   siblings: readonly string[];
   next: string | undefined;
 };
 
+/** The run and the dialog come with it: official play never loads them. */
+type Community = Parts &
+  CommunityLevel & {
+    createRun: typeof communityRun;
+    Report: typeof ReportDialog;
+  };
+
+type Loaded = Official | Community | "missing" | "gone";
+
 /** Fetches the one level; every module loads lazily so a click never waits on them. */
-async function load(id: string | undefined): Promise<Loaded | "missing"> {
+async function load(id: string | undefined): Promise<Loaded> {
+  if (id !== undefined && isCreationId(id)) return loadCommunity(id);
   if (!LevelId.safeParse(id).success || id === undefined) return "missing";
   const [body, { levelType }, { clientType }] = await Promise.all([
     levelBody(id),
@@ -46,14 +63,41 @@ async function load(id: string | undefined): Promise<Loaded | "missing"> {
   return { level, core, client, View: view?.default, siblings, next };
 }
 
+async function loadCommunity(id: string): Promise<Loaded> {
+  const [
+    found,
+    { communityRun },
+    { ReportDialog },
+    { levelType },
+    { clientType },
+  ] = await Promise.all([
+    import("../community/data.ts").then((m) => m.communityLevel(id)),
+    import("../community/run-community.ts"),
+    import("../community/ReportDialog"),
+    import("../../core/registry.ts"),
+    import("../types/registry"),
+  ]);
+  if (found === "gone") return "gone";
+  const core = levelType(found.level.type);
+  if (!core) return "missing";
+  const client = clientType(found.level.type);
+  const view = await client?.view();
+  return {
+    ...found,
+    core,
+    client,
+    View: view?.default,
+    createRun: communityRun,
+    Report: ReportDialog,
+  };
+}
+
 export function Level({ id }: { id?: string }) {
   const t = useT();
   const admin = useAdmin();
   // ?play=1: play even a solved level; ?day=: a past Puzzle of the Day.
   const { play, day } = useLocation().query;
-  const [state, setState] = useState<Loaded | "missing" | "failed" | null>(
-    null,
-  );
+  const [state, setState] = useState<Loaded | "failed" | null>(null);
   useEffect(() => {
     let live = true;
     setState(null);
@@ -66,10 +110,12 @@ export function Level({ id }: { id?: string }) {
     };
   }, [id]);
 
-  if (state === "missing" || state === "failed") {
+  if (state === "missing" || state === "gone" || state === "failed") {
     return (
       <section class="page-body">
-        <h1 class="page-title">{t("level.notFound")}</h1>
+        <h1 class="page-title">
+          {t(state === "gone" ? "made.gone" : "level.notFound")}
+        </h1>
         <a class="back" href="/">
           {t("nav.home")}
         </a>
@@ -78,6 +124,16 @@ export function Level({ id }: { id?: string }) {
   }
   // Never the old level under a new address.
   if (state === null || state.level.id !== id) return <LevelSkeleton />;
+  if ("createRun" in state) {
+    return (
+      <MadeLevel
+        key={`${id} ${play}`}
+        {...state}
+        replay={play === "1"}
+        admin={admin}
+      />
+    );
+  }
   return (
     <OfficialLevel
       key={`${id} ${play} ${day}`}
@@ -100,7 +156,7 @@ function OfficialLevel({
   replay,
   dailyDay,
   admin,
-}: Loaded & { replay: boolean; dailyDay?: string; admin: boolean }) {
+}: Official & { replay: boolean; dailyDay?: string; admin: boolean }) {
   // Once: the board and an open dialog depend on it staying the same.
   const run = useMemo(
     () =>
@@ -135,6 +191,61 @@ function OfficialLevel({
       verify={(submission) => core.verify(level, submission)}
       next={next}
       replay={replay}
+      solution={admin ? () => core.solution(level.data) : undefined}
+    >
+      {(api) => View && <View level={level} {...api} />}
+    </LevelShell>
+  );
+}
+
+/** A player's level. Keyed as the official ones. */
+function MadeLevel({
+  level: file,
+  title,
+  author,
+  mine,
+  past,
+  createRun,
+  Report,
+  core,
+  client,
+  View,
+  replay,
+  admin,
+}: Community & { replay: boolean; admin: boolean }) {
+  // No type reads the number and day that only official levels have.
+  const level = file as LevelData;
+  // Once: the board and an open dialog depend on it staying the same.
+  const run = useMemo(
+    () =>
+      createRun(level, {
+        title,
+        author,
+        past,
+        signedIn: () => account.me() !== null,
+        feedback: mine
+          ? undefined
+          : ({ onClose }) => <Report id={level.id} onClose={onClose} />,
+      }),
+    [],
+  );
+  return (
+    <LevelShell
+      level={level}
+      run={run}
+      typeName={client?.name}
+      accent={client?.accent}
+      boardHint={!!client?.boardHint}
+      help={
+        client && {
+          guide: client.guide,
+          complex: client.complexGuide,
+          auto: () => shouldAutoOpen(level.type),
+        }
+      }
+      verify={(submission) => core.verify(level, submission)}
+      replay={replay}
+      feedbackLabel="report.button"
       solution={admin ? () => core.solution(level.data) : undefined}
     >
       {(api) => View && <View level={level} {...api} />}

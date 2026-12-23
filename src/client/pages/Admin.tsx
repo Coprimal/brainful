@@ -7,6 +7,7 @@ import {
   type LoginResult,
   useAdmin,
 } from "../admin.ts";
+import { Reports } from "../community/Reports";
 import { addMessages, useT } from "../i18n";
 import { useMe } from "../store/game.ts";
 import { Button } from "../ui/Button";
@@ -42,7 +43,10 @@ addMessages({
   },
 });
 
-/** /admin: the password form, or the way out and the players' sign-in. */
+/**
+ * /admin: the password form, or the way out, the players' sign-in and what
+ * players reported.
+ */
 export function Admin() {
   const t = useT();
   const admin = useAdmin();
@@ -127,6 +131,7 @@ export function Admin() {
         </form>
       )}
       {error && <p role="alert">{t(`admin.${error}`)}</p>}
+      {admin && <Reports />}
     </section>
   );
 }

@@ -84,6 +84,44 @@
   font-weight: var(--weight-semibold);
 }
 
+/* A player's level: its title over its maker, both cut before anything else
+   gives way. On one row at every width, so the board stays where it is. */
+.shell__bar-row:has(> .shell__made) {
+  flex-wrap: nowrap;
+}
+
+.shell__made {
+  display: grid;
+  flex: 0 9999 auto;
+  min-width: 0;
+  margin-inline-end: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.shell__made > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shell__made-title {
+  font-weight: var(--weight-semibold);
+}
+
+.shell__made-by {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+/* On a phone the title takes the room of the type's name: the board shows which
+   type it is, and the page's heading says it */
+@media (max-width: 480px) {
+  .shell__type:has(+ .shell__made) {
+    display: none;
+  }
+}
+
 .shell__spacer {
   flex: 1 1 0;
 }

@@ -14,7 +14,6 @@ import { useBoardTheme } from "../admin.ts";
 import { setBoardDone } from "../badges/unlock.ts";
 import { HelpDialog } from "../help/HelpDialog";
 import { type Locale, useLocale, useT } from "../i18n";
-import type { Solve } from "../store/game.ts";
 import type { ClientType, ViewProps } from "../types/registry";
 import { Button } from "../ui/Button";
 import { DifficultyChip, LevelNo } from "../ui/Chip";
@@ -24,7 +23,7 @@ import { Celebrate } from "./Celebrate";
 import { HintSheet, Stars } from "./Hints";
 import { usePageKeys } from "./page-keys.ts";
 import { ResetDialog } from "./ResetDialog";
-import type { Run, RunState } from "./run.ts";
+import type { PastSolve, Run, RunState } from "./run.ts";
 import { type ShareData, ShareSheet, systemShare } from "./Share";
 import { SolvedView } from "./SolvedView";
 import { formatClock, Timer, useClock } from "./Timer";
@@ -41,6 +40,7 @@ type TopBarProps = {
   no?: number;
   /** What stands there for a level without a number. */
   label?: string;
+  /** Who made it, under the label. */
   by?: string;
   /** Where the back link leads on a page opened directly; else Home. */
   back?: string;
@@ -54,6 +54,8 @@ type TopBarProps = {
   onHelp(): void;
   onShare?(): void;
   onFeedback?(): void;
+  /** What that button says, a message; else "Feedback". */
+  feedbackLabel?: string;
 };
 
 /** Back to the page before this one; a level opened directly has none, so its link is followed. */
@@ -95,10 +97,14 @@ export function ShellTopBar(props: TopBarProps) {
         </a>
         {props.no !== undefined ? (
           <LevelNo no={props.no} />
+        ) : props.by ? (
+          <span class="shell__made">
+            <span class="shell__made-title">{props.label}</span>
+            <span class="shell__made-by">{props.by}</span>
+          </span>
         ) : (
           props.label && <span class="level-no">{props.label}</span>
         )}
-        {props.by && <span class="level-no">{props.by}</span>}
         {props.difficulty && <DifficultyChip difficulty={props.difficulty} />}
         <span class="shell__spacer" />
         {props.timer}
@@ -137,8 +143,8 @@ export function ShellTopBar(props: TopBarProps) {
           <Button
             variant="icon"
             icon="flag"
-            label={t("feedback.title")}
-            data-tip={t("feedback.title")}
+            label={t(props.feedbackLabel ?? "feedback.title")}
+            data-tip={t(props.feedbackLabel ?? "feedback.title")}
             onClick={props.onFeedback}
           />
         )}
@@ -227,6 +233,8 @@ type ShellProps = {
   next?: string;
   /** Straight to play, even when it was solved before. */
   replay?: boolean;
+  /** What the feedback button says, a message; else "Feedback". */
+  feedbackLabel?: string;
   /** Admin mode only: a submission that solves the level, or null. */
   solution?: () => unknown;
   /** The board slot; empty until a type has a client entry. */
@@ -243,6 +251,7 @@ export function LevelShell({
   verify,
   next,
   replay,
+  feedbackLabel,
   solution,
   children,
 }: ShellProps) {
@@ -251,7 +260,7 @@ export function LevelShell({
   const { hearted, hintsTaken, balance, solvedBefore } = useRun(run);
   const theme = useBoardTheme();
   // Solved before (and still a solution): the level opens on that board.
-  const [past, setPast] = useState<Solve | undefined>(() => {
+  const [past, setPast] = useState<PastSolve | undefined>(() => {
     const solve = replay ? undefined : run.past();
     return solve && verify(solve.submission).ok ? solve : undefined;
   });
@@ -449,14 +458,14 @@ export function LevelShell({
     // Only an unchecked draft has none, and a draft is never shared.
     const difficulty = run.difficulty ? t(`difficulty.${run.difficulty}`) : "";
     const noHints = run.card.hints && (past ? !past.hinted : hintsTaken === 0);
-    const time = past ? past.ms / 1000 : seconds;
+    const time = past ? past.ms : seconds * 1000;
     const data = {
       text: done
         ? [
             "Brainful",
             what,
             difficulty,
-            formatClock(time),
+            ...(time === null ? [] : [formatClock(time / 1000)]),
             ...(noHints ? [t("share.noHints")] : []),
           ].join(" · ")
         : t("share.challenge", { level: what, difficulty }),
@@ -485,7 +494,7 @@ export function LevelShell({
         difficulty={run.difficulty}
         timer={
           past ? (
-            <Timer seconds={past.ms / 1000} />
+            past.ms !== null && <Timer seconds={past.ms / 1000} />
           ) : (
             <Timer seconds={seconds} limit={limit} />
           )
@@ -495,6 +504,7 @@ export function LevelShell({
         onHelp={openHelp}
         onShare={share}
         onFeedback={Feedback && (() => setFeedbackOpen(true))}
+        feedbackLabel={feedbackLabel}
       />
       {/* Levels have no names: the heading is "<Type> #n" (or a draft's title), for screen readers */}
       <h1 class="sr-only">{`${name} ${run.label}`}</h1>

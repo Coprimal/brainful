@@ -1,7 +1,14 @@
 import { useEffect, useRef, useState } from "preact/hooks";
+import { useLocation } from "preact-iso";
 import { openSignIn } from "../account/SignIn";
+import { useAdmin } from "../admin.ts";
 import { api } from "../api.ts";
-import { DeleteDialog, useNewDraft } from "../create/actions.tsx";
+import {
+  challengeOf,
+  DeleteDialog,
+  TakeDownDialog,
+  useNewDraft,
+} from "../create/actions.tsx";
 import { creationsPath, draftsClosing } from "../create/draft.ts";
 import {
   type Entry,
@@ -10,6 +17,7 @@ import {
   titlesOf,
 } from "../create/entries.ts";
 import { useOwner } from "../create/owner.ts";
+import { readAdded } from "../create/publish.ts";
 import "../create/create.css";
 import "../create/strings.ts";
 import { nextUntitled, untitledNumber } from "../create/untitled.ts";
@@ -17,11 +25,13 @@ import { HelpDialog } from "../help/HelpDialog";
 import "../home/home.css";
 import { useLocale, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
+import { type ShareData, ShareSheet, systemShare } from "../level/Share";
 import "../shop/shop.css";
 import { type ClientType, clientType, clientTypes } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { DifficultyChip } from "../ui/Chip";
-import { Menu } from "../ui/Menu";
+import type { IconName } from "../ui/Icon";
+import { Menu, type MenuItem } from "../ui/Menu";
 
 /** /create: the player's own levels (or the admin's), and a new one. */
 export function Create() {
@@ -30,6 +40,7 @@ export function Create() {
   return (
     <section class="page-body create">
       <h1 class="page-title">{t("create.title")}</h1>
+      <AddedLine />
       {owner && <MyLevels key={owner.id} player={owner.id} />}
       {owner === undefined && (
         <span class="wait" role="status" aria-label={t("common.loading")}>
@@ -43,6 +54,24 @@ export function Create() {
         </div>
       )}
     </section>
+  );
+}
+
+/** /create?added=…&no=…: the admin has just added a main level (Edit.tsx). */
+function AddedLine() {
+  const t = useT();
+  const locale = useLocale();
+  const admin = useAdmin();
+  const { query } = useLocation();
+  const added = admin ? readAdded(query.added, query.no) : null;
+  // A new level's id is its type's, a dash and six characters.
+  const type = added && clientType(added.id.slice(0, -7));
+  if (!type) return null;
+  return (
+    <p class="create__added" role="status">
+      {t("create.added", { level: `${type.name[locale]} #${added.no}` })}{" "}
+      <a href={`/play/${added.id}`}>{t("create.look")}</a>
+    </p>
   );
 }
 
@@ -75,11 +104,12 @@ function useMyLevels(player: string) {
       turn.current = -1;
     };
   }, []);
-  const drop = (id: string) => {
-    show((seen?.entries ?? []).filter((e) => e.id !== id));
+  /** After a change on the server: shown at once, then loaded again. */
+  const change = (next: (entries: Entry[]) => Entry[]) => {
+    show(next(seen?.entries ?? []));
     load();
   };
-  return { entries, failed, load, drop };
+  return { entries, failed, load, change };
 }
 
 const EDITABLE = Object.entries<ClientType>(clientTypes).flatMap(
@@ -89,15 +119,23 @@ const EDITABLE = Object.entries<ClientType>(clientTypes).flatMap(
 function MyLevels({ player }: { player: string }) {
   const t = useT();
   const locale = useLocale();
-  const { entries, failed, load, drop } = useMyLevels(player);
+  const { entries, failed, load, change } = useMyLevels(player);
   const { busy, make } = useNewDraft();
   const word = t("create.untitled");
   const [deleting, setDeleting] = useState<Entry | null>(null);
+  const [takingDown, setTakingDown] = useState<Entry | null>(null);
+  const [sharing, setSharing] = useState<ShareData | null>(null);
   /** The type whose guide is open. */
   const [helping, setHelping] = useState<ClientType>();
 
-  const list = (status: string, none: string) => {
-    const some = entries?.filter((e) => e.status === status);
+  const share = async (entry: Entry) => {
+    const data = challengeOf(entry, t, locale);
+    if ((await systemShare(data)) === "none") setSharing(data);
+  };
+
+  const list = (statuses: string[], none: string) => {
+    const some =
+      entries && statuses.flatMap((s) => entries.filter((e) => e.status === s));
     if (some?.length === 0) return <p class="note">{t(none)}</p>;
     return (
       <ul class="made" aria-busy={!some}>
@@ -119,9 +157,9 @@ function MyLevels({ player }: { player: string }) {
                 return api("POST", path, body);
               })
             }
-            onDelete={
-              entry.status === "draft" ? () => setDeleting(entry) : undefined
-            }
+            onDelete={() => setDeleting(entry)}
+            onShare={() => share(entry)}
+            onTakeDown={() => setTakingDown(entry)}
           />
         )) ?? <li class="skel made__wait" />}
       </ul>
@@ -177,11 +215,11 @@ function MyLevels({ player }: { player: string }) {
         <>
           <section class="home__part">
             <h2 class="section-title">{t("create.drafts")}</h2>
-            {list("draft", "create.noDrafts")}
+            {list(["draft"], "create.noDrafts")}
           </section>
           <section class="home__part">
             <h2 class="section-title">{t("create.published")}</h2>
-            {list("published", "create.noPublished")}
+            {list(["published", "withdrawn", "removed"], "create.noPublished")}
           </section>
         </>
       )}
@@ -197,8 +235,34 @@ function MyLevels({ player }: { player: string }) {
           id={deleting.id}
           owner={player}
           title={deleting.title}
-          onDeleted={() => drop(deleting.id)}
+          onDeleted={() =>
+            change((all) => all.filter((e) => e.id !== deleting.id))
+          }
           onClose={() => setDeleting(null)}
+        />
+      )}
+      {takingDown && (
+        <TakeDownDialog
+          id={takingDown.id}
+          owner={player}
+          title={takingDown.title}
+          onTakenDown={() =>
+            change((all) =>
+              all.map((e) =>
+                e.id === takingDown.id
+                  ? { ...e, status: "withdrawn", difficulty: null }
+                  : e,
+              ),
+            )
+          }
+          onClose={() => setTakingDown(null)}
+        />
+      )}
+      {sharing && (
+        <ShareSheet
+          data={sharing}
+          onShared={() => {}} // counts toward no badge
+          onClose={() => setSharing(null)}
         />
       )}
     </>
@@ -211,12 +275,16 @@ function Made({
   busy,
   onCopy,
   onDelete,
+  onShare,
+  onTakeDown,
 }: {
   entry: Entry;
   /** What waits for a new draft: this level's copy when it is its id. */
   busy: string | null;
   onCopy(): void;
-  onDelete?(): void;
+  onDelete(): void;
+  onShare(): void;
+  onTakeDown(): void;
 }) {
   const t = useT();
   const locale = useLocale();
@@ -226,6 +294,37 @@ function Made({
   const date = new Date(entry.at).toLocaleDateString(locale, {
     dateStyle: "medium",
   });
+  const { status, plays, solves, removedReason } = entry;
+  const state =
+    status === "published"
+      ? t(plays === 1 ? "create.playedOnce" : "create.played", {
+          plays: String(plays),
+          solves: String(solves),
+        })
+      : status === "withdrawn"
+        ? t("create.takenDown")
+        : status === "removed"
+          ? t(`create.removed.${removedReason ?? "other"}`)
+          : !type?.editor && t("create.noEditor");
+  const open =
+    status === "draft"
+      ? { text: t("create.open"), href: `/create/${entry.id}` }
+      : status === "published"
+        ? { text: t("create.play"), href: `/play/${entry.id}` }
+        : undefined;
+  const item = (key: string, icon: IconName, onPick: () => void): MenuItem => ({
+    key,
+    text: t(`create.${key}`),
+    icon,
+    onPick,
+  });
+  const items = [
+    ...(status === "published" ? [item("share", "share", onShare)] : []),
+    // The server gives no copy of what the admin removed.
+    ...(status !== "removed" ? [item("copy", "copy", onCopy)] : []),
+    ...(status === "published" ? [item("takeDown", "close", onTakeDown)] : []),
+    ...(status === "draft" ? [item("delete", "trash", onDelete)] : []),
+  ];
   return (
     <li class="shop__item">
       <span class="lcard__art" style={type && { "--card-accent": type.accent }}>
@@ -237,42 +336,29 @@ function Made({
           {type ? type.name[locale] : entry.type} · {date}
           {entry.difficulty && <DifficultyChip difficulty={entry.difficulty} />}
         </p>
-        {!type?.editor && <p class="note">{t("create.noEditor")}</p>}
+        {state && <p class="note">{state}</p>}
       </div>
-      <div class="made__actions">
-        <a
-          class="btn btn--secondary btn--sm"
-          href={`/create/${entry.id}`}
-          aria-label={`${t("create.open")}: ${title}`}
-        >
-          {t("create.open")}
-        </a>
-        <Menu
-          icon="more"
-          label={`${t("create.more")}: ${title}`}
-          tip={t("create.more")}
-          disabled={busy !== null}
-          busy={busy === entry.id}
-          items={[
-            {
-              key: "copy",
-              text: t("create.copy"),
-              icon: "copy",
-              onPick: onCopy,
-            },
-            ...(onDelete
-              ? [
-                  {
-                    key: "delete",
-                    text: t("create.delete"),
-                    icon: "trash" as const,
-                    onPick: onDelete,
-                  },
-                ]
-              : []),
-          ]}
-        />
-      </div>
+      {items.length > 0 && (
+        <div class="made__actions">
+          {open && (
+            <a
+              class="btn btn--secondary btn--sm"
+              href={open.href}
+              aria-label={`${open.text}: ${title}`}
+            >
+              {open.text}
+            </a>
+          )}
+          <Menu
+            icon="more"
+            label={`${t("create.more")}: ${title}`}
+            tip={t("create.more")}
+            disabled={busy !== null}
+            busy={busy === entry.id}
+            items={items}
+          />
+        </div>
+      )}
     </li>
   );
 }

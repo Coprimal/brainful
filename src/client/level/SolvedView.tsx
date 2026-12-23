@@ -1,13 +1,12 @@
 import { useLocale, useT } from "../i18n";
-import type { Solve } from "../store/game.ts";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
-import type { RunCard } from "./run.ts";
+import type { PastSolve, RunCard } from "./run.ts";
 import "./strings";
 import { formatClock } from "./Timer";
 
 type Props = {
-  solve: Solve;
+  solve: PastSolve;
   card: RunCard;
   /** The next level's ID in play order. */
   next?: string;
@@ -31,7 +30,9 @@ export function SolvedView({ solve, card, next, onPlayAgain, onShare }: Props) {
           </span>
           {t("level.solvedOn", { date })}
         </h2>
-        <p class="celebrate__time">{formatClock(solve.ms / 1000)}</p>
+        {solve.ms !== null && (
+          <p class="celebrate__time">{formatClock(solve.ms / 1000)}</p>
+        )}
       </div>
       <div class="celebrate__actions">
         {onShare && (

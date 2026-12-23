@@ -36,6 +36,12 @@ import { canPlay, EvalPanel } from "../create/EvalPanel";
 import type { EditorModule, EditorResult } from "../create/editor.ts";
 import { type CheckResult, openChecker } from "../create/evaluate.ts";
 import { type Owner, useOwner } from "../create/owner.ts";
+import {
+  PublishDialog,
+  type Subject,
+  useLocalSite,
+} from "../create/PublishDialog";
+import { missingFor } from "../create/publish.ts";
 import "../create/create.css";
 import "../create/strings.ts";
 import { HelpDialog } from "../help/HelpDialog";
@@ -46,12 +52,14 @@ import { defaultStore, removeText } from "../store/storage.ts";
 import { type ClientType, clientType, type ViewProps } from "../types/registry";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
+import { toast } from "../ui/Toast";
 import { LevelSkeleton } from "./LevelSkeleton";
 
 /** /create/:id: the level editor; ?play=1: a test play of the level. */
 export function Edit({ id = "" }: { id?: string }) {
   const t = useT();
   const owner = useOwner();
+  const [turn, setTurn] = useState(0);
   if (!isCreationId(id)) return <Message>{t("edit.notFound")}</Message>;
   if (owner === undefined) return <Loading />;
   if (!owner) {
@@ -63,7 +71,14 @@ export function Edit({ id = "" }: { id?: string }) {
     );
   }
   // Another owner, or none: this draft is closed, never saved as theirs.
-  return <OpenLevel key={`${owner.id} ${id}`} id={id} owner={owner} />;
+  return (
+    <OpenLevel
+      key={`${owner.id} ${id} ${turn}`}
+      id={id}
+      owner={owner}
+      onReload={() => setTurn(turn + 1)}
+    />
+  );
 }
 
 /** Stays while the page scrolls; without `children`, only the way back. */
@@ -160,7 +175,16 @@ function useEditor(client: ClientType | undefined) {
 }
 
 /** Keyed by the owner and the level: one open draft, also in a test play. */
-function OpenLevel({ id, owner }: { id: string; owner: Owner }) {
+function OpenLevel({
+  id,
+  owner,
+  onReload,
+}: {
+  id: string;
+  owner: Owner;
+  /** Opens the draft again. */
+  onReload(): void;
+}) {
   const t = useT();
   const play = useLocation().query.play === "1";
   const [draft, state] = useDraft(id, owner.id);
@@ -185,7 +209,11 @@ function OpenLevel({ id, owner }: { id: string; owner: Owner }) {
     );
   }
   if (client && editor && state.doc !== undefined) {
-    return <Editor {...{ draft, state, id, owner, play, client, editor }} />;
+    return (
+      <Editor
+        {...{ draft, state, id, owner, play, client, editor, onReload }}
+      />
+    );
   }
   if (status === "signed-out") {
     return owner.id === ADMIN_OWNER ? (
@@ -235,6 +263,7 @@ function Editor({
   play,
   client,
   editor,
+  onReload,
 }: {
   draft: Draft;
   state: DraftState;
@@ -243,11 +272,17 @@ function Editor({
   play: boolean;
   client: ClientType;
   editor: EditorModule;
+  onReload(): void;
 }) {
   const t = useT();
   const locale = useLocale();
   const { route } = useLocation();
   const [helpOpen, setHelpOpen] = useState(false);
+  /** While the dialog is there, also hidden: the level takes no edits. */
+  const [publishing, setPublishing] = useState<Subject | null>(null);
+  const locked = useRef(false);
+  locked.current = publishing !== null;
+  const local = useLocalSite();
 
   // The document as this page last read or wrote it, with its undo steps. When
   // the draft holds another one, it was replaced from outside.
@@ -275,7 +310,7 @@ function Editor({
   /** Reads no props: several edits may come before the next render. */
   const change = (next: (now: Step) => Step | null) => {
     const { stored, history } = work.current;
-    if (!stored || !takesEdits(draft.state())) return;
+    if (!stored || locked.current || !takesEdits(draft.state())) return;
     const step = next({ level: stored.level, history });
     if (step) write({ level: step.level }, step.history);
   };
@@ -303,9 +338,13 @@ function Editor({
   }, [play]);
 
   // A test play was asked for and cannot be: back to the editor's address, or
-  // it would open by itself after a later edit.
-  const playable = data !== undefined && canPlay(result);
-  const noPlay = play && !playable && (readOnly || !data || result !== null);
+  // it would open by itself after a later edit. Nor while publishing (the
+  // browser's Forward): the dialog has to stay until it has its answer.
+  const playable = data !== undefined && canPlay(result) && !publishing;
+  const noPlay =
+    play &&
+    !playable &&
+    (readOnly || !data || result !== null || publishing !== null);
   const address = `/create/${id}`;
   useEffect(() => {
     if (noPlay) route(address, true);
@@ -339,7 +378,7 @@ function Editor({
   }
   if (play && !noPlay) return <LevelSkeleton />;
 
-  const editable = takesEdits(state);
+  const editable = takesEdits(state) && !publishing;
   const notice = <Notice {...{ draft, state, id, owner }} />;
   if (!stored || !found) {
     return (
@@ -356,6 +395,26 @@ function Editor({
       </Message>
     );
   }
+  const missing = takesEdits(state)
+    ? missingFor({
+        found,
+        result,
+        solved: stored.solved !== undefined,
+        titleError: state.titleError,
+      })
+    : (noticeOf(state, owner) ?? "save.notLoaded");
+  const publish = () => {
+    if (missing) toast(t(missing));
+    else if (stored.solved && result?.status === "fine") {
+      setPublishing({
+        type: state.type ?? "",
+        doc: state.doc,
+        data,
+        submission: stored.solved.submission,
+        difficulty: result.rating.difficulty,
+      });
+    }
+  };
   const Board = editor.default;
   return (
     <section class="page-body edit">
@@ -402,6 +461,18 @@ function Editor({
             <span>{t("edit.play")}</span>
           </Button>
         )}
+        {!readOnly && (
+          <Button
+            variant="secondary"
+            icon="send"
+            class="edit__publish"
+            aria-disabled={missing !== null}
+            data-tip={t(missing ?? "edit.publish")}
+            onClick={publish}
+          >
+            <span>{t("edit.publish")}</span>
+          </Button>
+        )}
       </TopBar>
       <h1 class="sr-only">{`${client.name[locale]}: ${title}`}</h1>
       <TitleField draft={draft} state={state} disabled={!editable} />
@@ -429,6 +500,13 @@ function Editor({
           result={result}
           solved={stored.solved !== undefined}
           onRetry={retry}
+        />
+      )}
+      {publishing && (
+        <PublishDialog
+          {...{ draft, id, owner, local, onReload }}
+          subject={publishing}
+          onClose={() => setPublishing(null)}
         />
       )}
       {helpOpen && (

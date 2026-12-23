@@ -3,6 +3,7 @@ import { useT } from "../i18n";
 import { useModal } from "../modal";
 import { Icon } from "../ui/Icon";
 import { toast } from "../ui/Toast";
+import "./shell.css"; // .share__…; /create shows this without the shell
 import "./strings";
 
 export type ShareData = { text: string; url: string };
@@ -27,7 +28,18 @@ export async function systemShare(
   }
 }
 
-const SITES: { name: string; href(data: ShareData): string }[] = [
+// WhatsApp and Telegram get spaces as %20: they may show a "+" as it is.
+export const SITES: { name: string; href(data: ShareData): string }[] = [
+  {
+    name: "WhatsApp",
+    href: ({ text, url }) =>
+      `https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`,
+  },
+  {
+    name: "Telegram",
+    href: ({ text, url }) =>
+      `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`,
+  },
   {
     name: "X",
     href: ({ text, url }) =>

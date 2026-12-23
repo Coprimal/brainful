@@ -1,3 +1,4 @@
+import { REPORT_REASONS, type ReportReason } from "../../core/creation.ts";
 import type { Difficulty } from "../../core/level.ts";
 import { api } from "../api.ts";
 import { isRecord } from "../store/guest.ts";
@@ -16,6 +17,10 @@ export type Entry = {
   difficulty: Difficulty | null;
   /** Published, or last edited; epoch milliseconds. */
   at: number;
+  plays: number;
+  solves: number;
+  /** Why the admin removed it; null unless the status is "removed". */
+  removedReason: ReportReason | null;
 };
 
 const DIFFICULTIES = ["easy", "medium", "hard"] as const;
@@ -23,6 +28,7 @@ const DIFFICULTIES = ["easy", "medium", "hard"] as const;
 function readEntry(v: unknown): Entry[] {
   if (!isRecord(v)) return [];
   const { id, type, title, status, difficulty, updatedAt, publishedAt } = v;
+  const { plays, solves, removedReason } = v;
   return typeof id === "string" &&
     typeof type === "string" &&
     typeof title === "string" &&
@@ -36,16 +42,23 @@ function readEntry(v: unknown): Entry[] {
           status,
           difficulty: DIFFICULTIES.find((d) => d === difficulty) ?? null,
           at: typeof publishedAt === "number" ? publishedAt : updatedAt,
+          plays: typeof plays === "number" ? plays : 0,
+          solves: typeof solves === "number" ? solves : 0,
+          removedReason:
+            REPORT_REASONS.find((r) => r === removedReason) ?? null,
         },
       ]
     : [];
 }
 
-export async function fetchEntries(player: string): Promise<Entry[]> {
-  const raw = await api("GET", creationsPath(player));
-  const list = isRecord(raw) && Array.isArray(raw.entries);
-  return (list ? (raw.entries as unknown[]) : []).flatMap(readEntry);
-}
+/** The server's list; an entry that is none is left out. */
+export const readEntries = (raw: unknown): Entry[] =>
+  isRecord(raw) && Array.isArray(raw.entries)
+    ? raw.entries.flatMap(readEntry)
+    : [];
+
+export const fetchEntries = async (player: string): Promise<Entry[]> =>
+  readEntries(await api("GET", creationsPath(player)));
 
 export const titlesOf = (entries: Entry[]) => entries.map((e) => e.title);
 

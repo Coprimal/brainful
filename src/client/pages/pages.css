@@ -730,6 +730,13 @@
 /* Room for the name beside "Create": only the icon, the words stay for screen
    readers */
 @media (max-width: 480px) {
+  /* A long tooltip: from the button's right edge, or the page gets wider */
+  .levels__create[data-tip]::before {
+    right: 0;
+    left: auto;
+    translate: 50% 0; /* cancels the centring */
+  }
+
   .levels__create + .levels__help {
     width: var(--control-h-sm);
     padding: 0;
@@ -793,8 +800,17 @@
   }
 }
 
+/* Brainful's levels or the players': as wide as the list, unlike the filters
+   under it */
+.levels__tabs .segments__item {
+  flex: 1;
+  justify-content: center;
+  min-height: 36px;
+}
+
 @media (pointer: coarse) {
-  .segments__item {
+  .segments__item,
+  .levels__tabs .segments__item {
     min-height: 40px;
   }
 }

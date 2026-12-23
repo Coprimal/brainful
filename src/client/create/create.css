@@ -79,6 +79,14 @@
   margin-inline-start: auto;
 }
 
+/* A main level was just added */
+.create__added {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--mint-200);
+  border-radius: var(--radius-lg);
+  background: var(--mint-50);
+}
+
 .made .shop__text {
   flex-basis: 120px;
 }
@@ -157,8 +165,12 @@ html:has(.edit__top) {
   transform: scaleX(-1);
 }
 
-/* At most two lines, so the bar keeps its height */
+/* At most two lines, so the bar keeps its height; screen readers get it all */
 .edit__saved {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   flex: 1 1 0;
   min-width: 0;
   margin-inline: var(--space-1);
@@ -222,6 +234,21 @@ html:has(.edit__top) {
   }
 }
 
+@media (max-width: 600px) {
+  .edit__publish {
+    width: var(--control-h);
+    padding: 0;
+  }
+
+  .edit__publish > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
 @media (max-width: 480px) {
   .edit__play {
     width: var(--control-h);
@@ -237,10 +264,71 @@ html:has(.edit__top) {
   }
 }
 
+/* Six buttons beside the words */
+@media (max-width: 420px) {
+  .edit__top {
+    gap: 2px;
+  }
+
+  .edit__top .btn {
+    width: 32px;
+  }
+
+  .edit__top .edit__back {
+    margin-inline-start: calc((16px - 32px) / 2);
+  }
+}
+
+/* A click still says what is missing, and its tooltip is not faded */
+.edit__publish[aria-disabled="true"] {
+  color: color-mix(in oklab, var(--ink) 50%, transparent);
+}
+
+/* The label says it already */
+@media (min-width: 601px) {
+  .edit__publish[aria-disabled="false"]::before {
+    display: none;
+  }
+}
+
 @media (pointer: coarse) {
   .edit .input {
     height: 40px;
   }
+}
+
+/* What is missing takes more than a line: from the button's right edge, or the
+   page gets wider */
+.edit__publish[data-tip]::before {
+  right: 0;
+  left: auto;
+  width: max-content;
+  max-width: 240px;
+  text-align: start;
+  white-space: normal;
+  translate: 50% 0; /* cancels the centring */
+}
+
+.publish__level {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.publish__facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: var(--space-4);
+}
+
+.create__added a,
+.publish a:not(.btn) {
+  color: inherit;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 /* The board's size (SizeControl.tsx) */
@@ -272,6 +360,10 @@ html:has(.edit__top) {
   border: 0;
   border-radius: var(--radius-md);
   background: var(--subtle);
+}
+
+.publish .modes {
+  align-self: flex-start;
 }
 
 .modes__item {

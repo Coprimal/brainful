@@ -1,8 +1,10 @@
 import { useEffect, useLayoutEffect, useState } from "preact/hooks";
 import { useLocation } from "preact-iso";
 import { randomUnsolved } from "../../core/economy/daily.ts";
-import type { Difficulty, LevelEntry } from "../../core/level.ts";
+import type { LevelEntry } from "../../core/level.ts";
 import { openSignInToCreate } from "../account/SignIn";
+import { CommunityList } from "../community/CommunityList";
+import { FILTERS, typeHref, type View } from "../community/listing.ts";
 import { useNewDraft } from "../create/actions.tsx";
 import { newLevel } from "../create/entries.ts";
 import { useOwner } from "../create/owner.ts";
@@ -27,6 +29,12 @@ addMessages({
     "levels.none": "No levels here yet.",
     "levels.create": "Create",
     "levels.createTip": "Draw your own {type} level and test play it",
+    "levels.tabs": "Whose levels",
+    "levels.official": "Brainful",
+    "levels.community": "Community",
+    "levels.sort": "Sort by",
+    "levels.new": "New",
+    "levels.played": "Most played",
   },
   vi: {
     "levels.count": "Đã giải {solved} trên {total} màn",
@@ -36,13 +44,22 @@ addMessages({
     "levels.none": "Chưa có màn nào.",
     "levels.create": "Tạo màn",
     "levels.createTip": "Tự vẽ một màn {type} của bạn và chơi thử",
+    "levels.tabs": "Màn của ai",
+    "levels.official": "Brainful",
+    "levels.community": "Cộng đồng",
+    "levels.sort": "Sắp xếp",
+    "levels.new": "Mới nhất",
+    "levels.played": "Chơi nhiều nhất",
   },
 });
 
 const PAGE_SIZE = 24;
-const FILTERS = ["easy", "medium", "hard"] as const;
 
-/** /type/:type: every level of one type, 24 a page; the URL keeps the filter and the page. */
+/**
+ * /type/:type: every level of one type, 24 a page, and in a second tab the
+ * players' own when the type has an editor; the URL keeps the tab, the filter,
+ * the sort and the page.
+ */
 export function Levels({ type = "" }: { type?: string }) {
   const t = useT();
   const client = clientType(type);
@@ -78,15 +95,15 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
     (l) => difficulty === undefined || l.difficulty === difficulty,
   );
   const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
-  const page = Math.min(pages, pageOf(query.page));
+  const tab =
+    client.editor && query.tab === "community" ? "community" : undefined;
+  const sort = tab && query.sort === "played" ? "played" : undefined;
+  const asked = pageOf(query.page);
+  const page = tab ? asked : Math.min(pages, asked);
   useLayoutEffect(() => scrollTo(0, 0), [page]);
 
-  const href = (to: { difficulty?: Difficulty; page?: number }) => {
-    const q = new URLSearchParams();
-    if (to.difficulty) q.set("difficulty", to.difficulty);
-    if (to.page && to.page > 1) q.set("page", String(to.page));
-    return `/type/${type}${q.size > 0 ? `?${q}` : ""}`;
-  };
+  // Another tab, filter or sort starts at its first page.
+  const href = (to: View) => typeHref(type, { tab, difficulty, sort, ...to });
   const solved = new Set(Object.keys(solves));
   const left = shown.some((l) => !solved.has(l.id));
   const random = () => {
@@ -96,7 +113,7 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
   const Art = client.art;
 
   return (
-    <section class="page-body has-aside">
+    <section class={tab ? "page-body" : "page-body has-aside"}>
       <header class="levels__head">
         <span class="lcard__art" style={{ "--card-accent": client.accent }}>
           <Art size={48} />
@@ -129,6 +146,20 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
           <span>{t("level.help")}</span>
         </Button>
       </header>
+      {client.editor && (
+        <nav class="segments levels__tabs" aria-label={t("levels.tabs")}>
+          {([undefined, "community"] as const).map((of) => (
+            <a
+              key={of ?? "official"}
+              class="segments__item"
+              href={href({ tab: of, sort: undefined })}
+              aria-current={of === tab ? "true" : undefined}
+            >
+              {t(`levels.${of ?? "official"}`)}
+            </a>
+          ))}
+        </nav>
+      )}
       <div class="levels__tools">
         <nav class="segments" aria-label={t("levels.filter")}>
           {[undefined, ...FILTERS].map((d) => (
@@ -142,40 +173,67 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
             </a>
           ))}
         </nav>
-        <Button
-          variant="secondary"
-          size="sm"
-          icon="shuffle"
-          disabled={!left}
-          onClick={random}
-        >
-          {t("levels.random")}
-        </Button>
+        {tab ? (
+          <nav class="segments" aria-label={t("levels.sort")}>
+            {([undefined, "played"] as const).map((by) => (
+              <a
+                key={by ?? "new"}
+                class="segments__item"
+                href={href({ sort: by })}
+                aria-current={by === sort ? "true" : undefined}
+              >
+                {t(`levels.${by ?? "new"}`)}
+              </a>
+            ))}
+          </nav>
+        ) : (
+          <Button
+            variant="secondary"
+            size="sm"
+            icon="shuffle"
+            disabled={!left}
+            onClick={random}
+          >
+            {t("levels.random")}
+          </Button>
+        )}
       </div>
-      {!levels && !failed && <ListSkeleton count={6} />}
-      {failed && <LoadFailed onRetry={load} />}
-      {levels && shown.length === 0 && <p class="note">{t("levels.none")}</p>}
-      {shown.length > 0 && (
-        <LevelCards
-          levels={shown.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)}
+      {tab ? (
+        <CommunityList
+          key={`${difficulty} ${sort}`}
+          type={type}
+          client={client}
+          difficulty={difficulty}
+          sort={sort}
+          page={page}
+          href={(n) => href({ page: n })}
         />
+      ) : (
+        <>
+          {!levels && !failed && <ListSkeleton count={6} />}
+          {failed && <LoadFailed onRetry={load} />}
+          {levels && shown.length === 0 && (
+            <p class="note">{t("levels.none")}</p>
+          )}
+          {shown.length > 0 && (
+            <LevelCards
+              levels={shown.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)}
+            />
+          )}
+          <Pager page={page} pages={pages} href={(n) => href({ page: n })} />
+          <aside class="aside aside--left">
+            <div class="aside__stack">
+              {!failed && <TypeStats type={type} levels={levels} />}
+            </div>
+          </aside>
+          <aside class="aside">
+            <div class="aside__stack">
+              <TopFive type={type} />
+              <TopFive tab="all" type={type} />
+            </div>
+          </aside>
+        </>
       )}
-      <Pager
-        page={page}
-        pages={pages}
-        href={(n) => href({ difficulty, page: n })}
-      />
-      <aside class="aside aside--left">
-        <div class="aside__stack">
-          {!failed && <TypeStats type={type} levels={levels} />}
-        </div>
-      </aside>
-      <aside class="aside">
-        <div class="aside__stack">
-          <TopFive type={type} />
-          <TopFive tab="all" type={type} />
-        </div>
-      </aside>
       {helpOpen && (
         <HelpDialog
           guide={client.guide}

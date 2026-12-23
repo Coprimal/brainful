@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { useLocation } from "preact-iso";
 import { MAX_DRAFTS } from "../../core/creation.ts";
+import type { Difficulty } from "../../core/level.ts";
 import { api, isStatus } from "../api.ts";
-import { useT } from "../i18n";
+import { type Locale, type Translate, useT } from "../i18n";
+import type { ShareData } from "../level/Share";
 import { useModal } from "../modal";
 import { isRecord } from "../store/guest.ts";
 import { removeText } from "../store/storage.ts";
+import { clientType } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
 import { toast } from "../ui/Toast";
@@ -46,38 +49,58 @@ export function useNewDraft() {
   return { busy, make };
 }
 
-/** Asks, then deletes the draft, here and on the server. */
-export function DeleteDialog({
-  id,
-  owner,
-  title,
-  onDeleted,
+/** "Challenge a friend": what is sent, the same text as on the level's page. */
+export function challengeOf(
+  level: {
+    id: string;
+    type: string;
+    title: string;
+    difficulty: Difficulty | null;
+  },
+  t: Translate,
+  locale: Locale,
+): ShareData {
+  const { id, type, title, difficulty } = level;
+  const name = clientType(type)?.name[locale] ?? type;
+  return {
+    text: t("share.challenge", {
+      level: `${name} ${title || t("create.untitled")}`,
+      difficulty: difficulty ? t(`difficulty.${difficulty}`) : "",
+    }),
+    url: `${location.origin}/play/${id}`,
+  };
+}
+
+/** Asks before something that cannot be taken back, then does it. */
+function AskDialog({
+  heading,
+  text,
+  action,
+  run,
+  onDone,
   onClose,
 }: {
-  id: string;
-  /** The id of whose draft it is. */
-  owner: string;
-  title: string;
-  onDeleted(): void;
+  heading: string;
+  text: string;
+  /** The button's word. */
+  action: string;
+  run(): Promise<unknown>;
+  onDone(): void;
   onClose(): void;
 }) {
   const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   const close = useModal(ref, onClose);
   const [busy, setBusy] = useState(false);
-  const remove = async () => {
+  const go = async () => {
     setBusy(true);
     try {
-      await api("DELETE", creationsPath(owner, `/${id}`));
-    } catch (e) {
-      // 404: deleted already, in another tab.
-      if (!isStatus(e, 404)) {
-        toast(t("common.failed"));
-        return setBusy(false);
-      }
+      await run();
+    } catch {
+      toast(t("common.failed"));
+      return setBusy(false);
     }
-    removeText(draftKey(id));
-    onDeleted();
+    onDone();
     close();
   };
   return (
@@ -94,12 +117,12 @@ export function DeleteDialog({
         class="dialog"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="delete-title"
+        aria-labelledby="ask-title"
         tabIndex={-1}
       >
         <div class="dialog__header">
-          <h2 id="delete-title" class="dialog__title">
-            {t("delete.title")}
+          <h2 id="ask-title" class="dialog__title">
+            {heading}
           </h2>
           <button
             type="button"
@@ -111,19 +134,83 @@ export function DeleteDialog({
           </button>
         </div>
         <div class="dialog__body">
-          <p class="made__title">
-            {t("delete.text", { title: title || t("create.untitled") })}
-          </p>
+          <p class="made__title">{text}</p>
         </div>
         <div class="dialog__footer">
           <Button variant="secondary" size="sm" onClick={close}>
             {t("common.cancel")}
           </Button>
-          <Button size="sm" disabled={busy} onClick={remove}>
-            {t("create.delete")}
+          <Button size="sm" disabled={busy} onClick={go}>
+            {action}
           </Button>
         </div>
       </div>
     </div>
+  );
+}
+
+type Ask = {
+  id: string;
+  /** The id of whose level it is. */
+  owner: string;
+  title: string;
+  onClose(): void;
+};
+
+/** Asks, then deletes the draft, here and on the server. */
+export function DeleteDialog({
+  id,
+  owner,
+  title,
+  onDeleted,
+  onClose,
+}: Ask & { onDeleted(): void }) {
+  const t = useT();
+  const remove = async () => {
+    try {
+      await api("DELETE", creationsPath(owner, `/${id}`));
+    } catch (e) {
+      if (!isStatus(e, 404)) throw e; // else deleted already, in another tab
+    }
+    removeText(draftKey(id));
+  };
+  return (
+    <AskDialog
+      heading={t("delete.title")}
+      text={t("delete.text", { title: title || t("create.untitled") })}
+      action={t("create.delete")}
+      run={remove}
+      onDone={onDeleted}
+      onClose={onClose}
+    />
+  );
+}
+
+/** Asks, then takes a published level down. */
+export function TakeDownDialog({
+  id,
+  owner,
+  title,
+  onTakenDown,
+  onClose,
+}: Ask & { onTakenDown(): void }) {
+  const t = useT();
+  const takeDown = async () => {
+    try {
+      await api("POST", creationsPath(owner, `/${id}/withdraw`));
+    } catch (e) {
+      // Else it is down already: the admin removed it meanwhile.
+      if (!isStatus(e, 409)) throw e;
+    }
+  };
+  return (
+    <AskDialog
+      heading={t("takeDown.title")}
+      text={t("takeDown.text", { title: title || t("create.untitled") })}
+      action={t("create.takeDown")}
+      run={takeDown}
+      onDone={onTakenDown}
+      onClose={onClose}
+    />
   );
 }

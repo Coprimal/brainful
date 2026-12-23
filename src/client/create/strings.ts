@@ -20,6 +20,22 @@ addMessages({
     "create.noEditor": "This kind of level cannot be edited here right now.",
     "create.limit":
       "You have {n} drafts, the most there can be. Delete one first.",
+    "create.play": "Play",
+    "create.share": "Share",
+    "create.takeDown": "Take down",
+    "create.played": "{plays} plays · {solves} solved",
+    "create.playedOnce": "1 play · {solves} solved",
+    "create.takenDown": "Taken down",
+    "create.removed.offensive-title": "Removed: offensive title or nickname",
+    "create.removed.broken": "Removed: it cannot be solved or is broken",
+    "create.removed.copied": "Removed: it copies someone else's level",
+    "create.removed.other": "Removed by the admin",
+    "create.added":
+      "Added to the main levels as {level}. It goes live after pnpm levels:stamp and the next publish.",
+    "create.look": "Look at it",
+    "takeDown.title": "Take this level down?",
+    "takeDown.text":
+      'Nobody can play "{title}" any more, and it cannot be published again. You can still duplicate it.',
     "delete.title": "Delete this level?",
     "delete.text": '"{title}" will be gone for good.',
 
@@ -35,6 +51,57 @@ addMessages({
     "edit.nameRule": "At most {n} characters, none of them hidden.",
     "edit.redo": "Redo",
     "edit.play": "Test play",
+
+    "edit.publish": "Publish",
+    "publish.unfinished":
+      "This level is not finished yet. The box below the board says what is missing.",
+    "publish.checking": "The check is still running. Try again in a moment.",
+    "publish.unchecked":
+      "The check has not found exactly one solution yet. The box below the board says more.",
+    "publish.unsolved": "Solve it once in a test play first.",
+    "publish.badTitle":
+      "This title is too long or has hidden characters. Change it first.",
+    "publish.where": "Where to publish",
+    "publish.main": "Main levels",
+    "publish.community": "Community",
+    "publish.public": "Everyone can see it and play it.",
+    "publish.final":
+      "It cannot be changed afterwards, only duplicated or taken down.",
+    "publish.nickname":
+      'Your nickname "{name}" is shown, also when you are hidden from the leaderboards.',
+    "publish.mainPublic": "It goes into levels/, for everyone to play.",
+    "publish.mainStars": "It pays stars, like all main levels.",
+    "publish.mainFinal": "Once it is committed, it cannot be taken back.",
+    "publish.notHere":
+      "Admin mode has no Community levels, and main levels are added on the dev server.",
+    "publish.busyNow": "Publishing…",
+    "publish.done": "Published",
+    "publish.soon":
+      "It may take half a minute until the Community tab shows it.",
+    "publish.challenge": "Challenge a friend",
+    "publish.play": "Play it",
+    "publish.offline":
+      "No connection, so nothing was published. Your edits are kept on this device.",
+    "publish.conflict":
+      "This level was also changed somewhere else. Close this, then choose which one to keep.",
+    "publish.stale":
+      "This level has changed since you opened it. Close this to load the newest one, then publish again.",
+    "publish.wrong":
+      "Your solve does not fit this level any more. Solve it again in a test play.",
+    "publish.daily-limit":
+      "You have published {n} levels today, the most for one day. The next day starts at midnight UTC.",
+    "publish.published-before": "You have already published this very board.",
+    "publish.removed-before":
+      "This board was taken down by the admin, so it cannot be published again.",
+    "publish.refused":
+      "This level was not accepted. Reload the page, then try again.",
+    "publish.signed-out":
+      "You are signed out, so nothing was published. Your level is saved.",
+    "publish.busy": "The server is busy right now. Try again in a moment.",
+    "publish.lost":
+      "The connection was lost. Just try again: it will not be published twice.",
+    "publish.duplicate": "Nothing was added. The same board as",
+    "publish.invalid": "This cannot be a main level as it is.",
 
     "size.width": "Width",
     "size.widthLess": "Reduce width",
@@ -98,6 +165,22 @@ addMessages({
     "create.noEditor": "Hiện chưa chỉnh sửa được loại màn chơi này ở đây.",
     "create.limit":
       "Bạn đã có {n} bản nháp, mức nhiều nhất có thể. Hãy xóa bớt một bản.",
+    "create.play": "Chơi",
+    "create.share": "Chia sẻ",
+    "create.takeDown": "Gỡ xuống",
+    "create.played": "{plays} lượt chơi · {solves} lượt giải được",
+    "create.playedOnce": "1 lượt chơi · {solves} lượt giải được",
+    "create.takenDown": "Đã gỡ xuống",
+    "create.removed.offensive-title": "Bị gỡ: tên màn hoặc biệt danh phản cảm",
+    "create.removed.broken": "Bị gỡ: không giải được hoặc bị lỗi",
+    "create.removed.copied": "Bị gỡ: sao chép màn của người khác",
+    "create.removed.other": "Bị quản trị viên gỡ",
+    "create.added":
+      "Đã thêm vào các màn chính: {level}. Màn sẽ lên trang sau khi chạy pnpm levels:stamp và lần phát hành tiếp theo.",
+    "create.look": "Xem màn này",
+    "takeDown.title": "Gỡ màn này xuống?",
+    "takeDown.text":
+      'Sẽ không ai chơi được "{title}" nữa, và không thể đăng lại. Bạn vẫn có thể tạo bản sao.',
     "delete.title": "Xóa màn này?",
     "delete.text": '"{title}" sẽ bị xóa vĩnh viễn.',
 
@@ -113,6 +196,56 @@ addMessages({
     "edit.nameRule": "Tối đa {n} ký tự, không có ký tự ẩn.",
     "edit.redo": "Làm lại bước vừa hoàn tác",
     "edit.play": "Chơi thử",
+
+    "edit.publish": "Đăng",
+    "publish.unfinished":
+      "Màn này chưa hoàn chỉnh. Khung bên dưới bàn chơi cho biết còn thiếu gì.",
+    "publish.checking": "Vẫn đang kiểm tra. Bạn thử lại sau giây lát nhé.",
+    "publish.unchecked":
+      "Chưa xác nhận được màn này có đúng một lời giải. Xem thêm ở khung bên dưới bàn chơi.",
+    "publish.unsolved": "Hãy chơi thử và giải được màn này một lần trước đã.",
+    "publish.badTitle":
+      "Tên màn quá dài hoặc có ký tự ẩn. Hãy sửa lại trước đã.",
+    "publish.where": "Đăng ở đâu",
+    "publish.main": "Màn chính",
+    "publish.community": "Cộng đồng",
+    "publish.public": "Mọi người đều xem và chơi được.",
+    "publish.final":
+      "Đăng rồi thì không sửa được nữa, chỉ có thể tạo bản sao hoặc gỡ xuống.",
+    "publish.nickname":
+      'Biệt danh "{name}" của bạn sẽ hiện ra, kể cả khi bạn đang ẩn khỏi bảng xếp hạng.',
+    "publish.mainPublic": "Màn được thêm vào levels/ cho mọi người chơi.",
+    "publish.mainStars": "Màn tặng sao như mọi màn chính khác.",
+    "publish.mainFinal": "Đã commit thì không rút lại được nữa.",
+    "publish.notHere":
+      "Chế độ admin không đăng màn cộng đồng; màn chính được thêm trên máy chủ dev.",
+    "publish.busyNow": "Đang đăng…",
+    "publish.done": "Đã đăng",
+    "publish.soon": "Có thể mất nửa phút để màn hiện trong thẻ Cộng đồng.",
+    "publish.challenge": "Thách đố bạn bè",
+    "publish.play": "Chơi ngay",
+    "publish.offline":
+      "Không có kết nối nên chưa đăng được. Các thay đổi vẫn được giữ trên máy này.",
+    "publish.conflict":
+      "Màn này cũng đã được sửa ở nơi khác. Hãy đóng hộp thoại rồi chọn bản muốn giữ.",
+    "publish.stale":
+      "Màn này đã thay đổi kể từ lúc bạn mở. Hãy đóng hộp thoại để tải bản mới nhất rồi đăng lại.",
+    "publish.wrong":
+      "Lời giải của bạn không còn khớp với màn này. Hãy chơi thử và giải lại.",
+    "publish.daily-limit":
+      "Hôm nay bạn đã đăng {n} màn, mức nhiều nhất trong một ngày. Ngày mới bắt đầu lúc nửa đêm giờ UTC.",
+    "publish.published-before": "Bạn đã đăng đúng bàn chơi này rồi.",
+    "publish.removed-before":
+      "Bàn chơi này đã bị quản trị viên gỡ nên không thể đăng lại.",
+    "publish.refused":
+      "Màn này chưa được chấp nhận. Hãy tải lại trang rồi thử lại.",
+    "publish.signed-out":
+      "Bạn đã đăng xuất nên chưa đăng được. Màn của bạn vẫn được lưu.",
+    "publish.busy": "Máy chủ đang bận. Bạn thử lại sau giây lát nhé.",
+    "publish.lost":
+      "Bị mất kết nối. Bạn cứ thử lại: màn sẽ không bị đăng hai lần.",
+    "publish.duplicate": "Chưa thêm gì cả. Bàn chơi này trùng với",
+    "publish.invalid": "Màn này hiện chưa thể làm màn chính.",
 
     "size.width": "Rộng",
     "size.widthLess": "Giảm chiều rộng",
