@@ -22,26 +22,28 @@ export function PatchArt({ size = 48 }: ArtProps) {
           fill: "color-mix(in oklab, var(--accent-patch) 15%, var(--surface))",
         }}
       />
-      <g stroke-width="3" stroke-linejoin="round">
-        <path
-          d="M8.5 12.5H34.5V38.5H8.5Z"
-          style={{
-            fill: "color-mix(in oklab, var(--accent-patch) 38%, var(--surface))",
-            stroke:
-              "color-mix(in oklab, var(--accent-patch) 38%, var(--surface))",
-          }}
-        />
-        <path
-          d="M9.5 13.5H16V26.5H24.5V37.5H9.5Z"
-          style={{
-            fill: "var(--accent-patch)",
-            stroke: "var(--accent-patch)",
-          }}
-        />
-        <path
-          d="M23.5 8.5H39.5V32.5H32V20H23.5Z"
-          style={{ fill: "var(--board-cell)", stroke: "var(--board-cell)" }}
-        />
+      <g transform="translate(24 24) scale(1.18) translate(-24 -23.5)">
+        <g stroke-width="3" stroke-linejoin="round">
+          <path
+            d="M8.5 12.5H34.5V38.5H8.5Z"
+            style={{
+              fill: "color-mix(in oklab, var(--accent-patch) 38%, var(--surface))",
+              stroke:
+                "color-mix(in oklab, var(--accent-patch) 38%, var(--surface))",
+            }}
+          />
+          <path
+            d="M9.5 13.5H16V26.5H24.5V37.5H9.5Z"
+            style={{
+              fill: "var(--accent-patch)",
+              stroke: "var(--accent-patch)",
+            }}
+          />
+          <path
+            d="M23.5 8.5H39.5V32.5H32V20H23.5Z"
+            style={{ fill: "var(--board-cell)", stroke: "var(--board-cell)" }}
+          />
+        </g>
       </g>
     </svg>
   );

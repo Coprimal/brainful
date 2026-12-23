@@ -44,7 +44,7 @@
 
 .bf-digit.is-given text {
   fill: var(--board-given);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .bf-digit.is-user text {

@@ -9,8 +9,8 @@
 
 .piece-board__edge {
   fill: var(--board-cell);
-  stroke: var(--board-line-strong);
-  stroke-width: 0.09;
+  stroke: color-mix(in oklab, var(--board-line-strong) 70%, var(--board-cell));
+  stroke-width: 0.045;
 }
 
 .piece-board__lines {

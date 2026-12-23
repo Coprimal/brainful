@@ -1,0 +1,52 @@
+/* A card's number and shape, for the board and the guide. */
+
+.cards-mark {
+  display: block;
+  flex: none;
+  width: 1.75em;
+  height: 1.75em;
+}
+
+.cards-mark[data-color="r"] {
+  --mark: var(--board-mark-red);
+}
+
+.cards-mark[data-color="y"] {
+  --mark: var(--board-mark-yellow);
+}
+
+.cards-mark[data-color="b"] {
+  --mark: var(--board-mark-blue);
+}
+
+.cards-mark__body {
+  fill: var(--mark);
+  stroke: var(--mark);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+.cards-mark__dots,
+.cards-mark__stripes {
+  fill: none;
+  stroke: color-mix(in oklab, var(--mark) 48%, var(--board-ink));
+  stroke-width: 2.1;
+  stroke-linecap: round;
+}
+
+.cards-mark__dots {
+  stroke-width: 3;
+}
+
+.cards-n {
+  color: var(--board-ink);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.cards-cross {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 45%, var(--board-cell));
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}

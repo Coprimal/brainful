@@ -1,0 +1,281 @@
+/* The "cards" board: the rules, the cards in rows of four, and the four places
+   that the picked cards line up in. The shapes are in shapes.css. */
+
+.fourcards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+/* As wide as the cards; the rules may be wider (see the end) */
+.fourcards__rules,
+.fourcards__cards,
+.fourcards__places {
+  width: min(100%, 22.5rem);
+}
+
+.fourcards__rules {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}
+
+.fourcards__rules li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: 1px var(--space-2) 1px 2px;
+  border-radius: var(--radius-sm);
+  color: var(--board-ink);
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+
+/* A dot before each rule; with four cards picked, whether it is kept */
+.fourcards__sign {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.35em;
+  height: 1.35em;
+}
+
+.fourcards__sign:empty::before {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--board-line-strong);
+  content: "";
+}
+
+.fourcards__rules .is-broken {
+  background: var(--board-error-bg);
+  color: var(--board-error);
+}
+
+.fourcards__rules .is-kept .fourcards__sign {
+  color: var(--success);
+}
+
+.fourcards__cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fourcards__card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  height: 48px;
+  padding: 0;
+  border: 1.5px solid var(--board-line);
+  border-radius: var(--radius-md);
+  background: var(--board-cell);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease;
+}
+
+.fourcards__card:disabled {
+  cursor: default;
+}
+
+.fourcards__card:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+
+.fourcards__card:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fourcards__card:hover:not(:disabled, .is-pick) {
+    border-color: var(--board-line-strong);
+  }
+}
+
+.fourcards__card.is-pick {
+  border-color: var(--board-accent);
+  background: var(--board-same);
+}
+
+.fourcards__card .cards-n,
+.fourcards__card .cards-mark {
+  transition: opacity var(--dur-fast) ease;
+}
+
+.fourcards__card.is-out .cards-n,
+.fourcards__card.is-out .cards-mark {
+  opacity: 0.32;
+}
+
+.fourcards__card .cards-cross {
+  position: absolute;
+  inset: 0;
+  width: 26px;
+  height: 26px;
+  margin: auto;
+}
+
+.fourcards__card.is-hinted {
+  z-index: 1;
+}
+
+/* The card a hint changed: a ring that lights up and goes */
+.fourcards__card.is-hinted::after {
+  position: absolute;
+  inset: -5px;
+  border: 3px solid var(--board-path-glow);
+  border-radius: var(--radius-lg);
+  content: "";
+  opacity: 0;
+  animation: fourcards-hint calc(var(--dur-slow) * 2) var(--ease-out);
+}
+
+@keyframes fourcards-hint {
+  30% {
+    opacity: 1;
+  }
+}
+
+.fourcards__places {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The places rise from the first to the fourth: a "<" between two */
+.fourcards__places li + li .fourcards__place::before {
+  position: absolute;
+  right: 100%;
+  width: 21px;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  content: "<";
+}
+
+.fourcards__places li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.fourcards__place {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 40px;
+  border: 1.5px dashed var(--board-line-strong);
+  border-radius: var(--radius-md);
+}
+
+.fourcards__place.is-full {
+  border-style: solid;
+  border-color: var(--board-accent);
+  background: var(--board-cell);
+}
+
+.fourcards__put {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 0.9375rem;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+.fourcards__nth {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.3;
+}
+
+/* A wide screen has room for the rules in two columns */
+@media (min-width: 640px) {
+  .fourcards__rules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    column-gap: var(--space-5);
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* A short phone: 16 cards, their rules and the places on one screen */
+@media (max-height: 600px) {
+  .fourcards {
+    gap: var(--space-2);
+  }
+
+  .fourcards__rules {
+    row-gap: 0;
+  }
+
+  .fourcards__cards {
+    gap: 6px;
+  }
+
+  .fourcards__card {
+    height: 36px;
+  }
+
+  .fourcards__place {
+    height: 30px;
+  }
+}
+
+/* Solved: a small hop from the first place to the fourth */
+.is-solved .fourcards__place {
+  animation: fourcards-hop var(--dur-slow) var(--ease-out)
+    calc(var(--i) * var(--stagger));
+}
+
+@keyframes fourcards-hop {
+  45% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fourcards__card:active:not(:disabled) {
+    transform: none;
+  }
+
+  .is-solved .fourcards__place,
+  .fourcards__card.is-hinted::after {
+    animation: none;
+  }
+}

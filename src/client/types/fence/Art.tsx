@@ -7,8 +7,8 @@ import type { ArtProps } from "../registry.ts";
 // imports nothing heavy (no Shapes, no CSS).
 
 /** The dots: 4 x 4, S units apart, from (X, X). */
-const S = 10.6;
-const X = 8.1;
+const S = 11.8;
+const X = 6.3;
 const at = (n: number) => X + n * S;
 const DOTS = [0, 1, 2, 3].flatMap((y) => [0, 1, 2, 3].map((x) => ({ x, y })));
 
@@ -30,11 +30,11 @@ export function FenceArt({ size = 48 }: ArtProps) {
         }}
       />
       <rect
-        x="3.6"
-        y="3.6"
-        width="40.8"
-        height="40.8"
-        rx="7"
+        x="2.2"
+        y="2.2"
+        width="43.6"
+        height="43.6"
+        rx="8.3"
         style={{ fill: "var(--board-cell)" }}
       />
       {DOTS.map(({ x, y }) => (
@@ -58,7 +58,7 @@ export function FenceArt({ size = 48 }: ArtProps) {
         y={at(1.5)}
         text-anchor="middle"
         dominant-baseline="central"
-        font-size="8.5"
+        font-size="9.5"
         font-weight="700"
         style={{ fill: "var(--navy-600)" }}
       >

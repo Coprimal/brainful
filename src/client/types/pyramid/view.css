@@ -1,0 +1,115 @@
+/* The Number Pyramid board. The blocks' colors are in shapes.css. */
+
+.pyramid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* The focusable board (role application): its own width (set inline), never
+   wider than the screen; the shared focus ring */
+.pyramid__board {
+  width: var(--pyramid-w);
+  max-width: 100%;
+  min-width: 0;
+  border-radius: var(--radius-md);
+  touch-action: none;
+}
+
+.pyramid__svg {
+  -webkit-touch-callout: none;
+}
+
+.pyramid__svg[data-state="play"] {
+  cursor: pointer;
+}
+
+.pyramid__svg[data-state="drag"] {
+  cursor: grabbing;
+}
+
+/* A block glides between the pyramid and the rows */
+.pyramid__block {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.pyramid__block.is-air {
+  transition: none;
+}
+
+.pyramid__block.is-air .pyramid-block {
+  filter: drop-shadow(
+    0 0.05px 0.08px color-mix(in oklab, var(--board-ink) 40%, transparent)
+  );
+}
+
+.pyramid__row .pyramid-target rect {
+  transition: fill var(--dur-base) var(--ease-out);
+}
+
+.pyramid__block.is-hinted .pyramid-block rect {
+  stroke: var(--board-accent);
+  stroke-width: 0.08;
+}
+
+/* The place under the block in the air */
+.pyramid__aim {
+  fill: var(--board-accent);
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.pyramid__frame {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* The block the keys are on */
+.pyramid__cursor {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.08;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pyramid__board:focus-visible .pyramid__cursor {
+  opacity: 1;
+}
+
+.pyramid__head {
+  fill: var(--board-ink);
+  font-size: 0.29px;
+  font-weight: 500;
+  text-anchor: middle;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Full, but not the target */
+.pyramid__row.is-off .pyramid__value {
+  fill: var(--board-error);
+}
+
+/* Solved: a wave of small lifts, row by row */
+.pyramid__block.is-solved .pyramid-block {
+  animation: pyramid-pop var(--dur-slow) var(--ease-out)
+    calc(var(--i, 0) * var(--stagger) + var(--dur-base));
+}
+
+@keyframes pyramid-pop {
+  45% {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pyramid__block,
+  .pyramid__frame {
+    transition: none;
+  }
+
+  .pyramid__block.is-solved .pyramid-block {
+    animation: none;
+  }
+}

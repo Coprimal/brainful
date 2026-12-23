@@ -1,0 +1,37 @@
+{
+  "id": "j-h01",
+  "type": "knight",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Move the knight so that it lands on every square exactly once.",
+    "vi": "Đưa quân mã đi sao cho mỗi ô đều được đáp xuống đúng một lần."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "The corners have only two ways in and out. When the knight can jump to one, take it.",
+      "vi": "Mỗi góc chỉ có hai lối ra vào. Khi tới được một góc thì hãy đi qua nó luôn."
+    },
+    {
+      "en": "Go round the edge first and leave the middle for later: from the middle there are many ways on.",
+      "vi": "Đi vòng ngoài trước, để phần giữa lại sau: ở giữa có nhiều đường đi tiếp hơn."
+    },
+    {
+      "en": "Not sure? Of the squares you can reach, take the one with the fewest ways on.",
+      "vi": "Phân vân? Trong các ô tới được, hãy chọn ô có ít đường đi tiếp nhất."
+    }
+  ],
+  "data": {
+    "rows": [
+      "S....",
+      ".....",
+      ".....",
+      ".....",
+      "....."
+    ]
+  }
+}

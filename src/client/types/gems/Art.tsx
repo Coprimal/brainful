@@ -11,8 +11,8 @@ import type { ArtProps } from "../registry.ts";
 const MIN_FACET_PX = 40;
 
 /** The board: 4 x 4 cells of S units, from (X, X). */
-const S = 8.5;
-const X = 7;
+const S = 10.9;
+const X = 2.2;
 const N = 4;
 
 /** Region letters, row by row. */
@@ -57,7 +57,7 @@ export function GemsArt({ size = 48 }: ArtProps) {
     >
       <defs>
         <clipPath id={clip}>
-          <rect x={X} y={X} width={N * S} height={N * S} rx="3.5" />
+          <rect x={X} y={X} width={N * S} height={N * S} rx="7" />
         </clipPath>
       </defs>
       <rect width="48" height="48" rx="10.5" style={{ fill: tint(16) }} />
@@ -83,7 +83,7 @@ export function GemsArt({ size = 48 }: ArtProps) {
         />
         <path
           d={borders}
-          stroke-width="1.1"
+          stroke-width="1"
           stroke-linecap="round"
           style={{ stroke: "var(--navy-600)" }}
         />
@@ -93,10 +93,12 @@ export function GemsArt({ size = 48 }: ArtProps) {
         y={X}
         width={N * S}
         height={N * S}
-        rx="3.5"
+        rx="7"
         fill="none"
-        stroke-width="1.6"
-        style={{ stroke: "var(--navy-600)" }}
+        stroke-width="1.2"
+        style={{
+          stroke: "color-mix(in oklab, var(--navy-600) 35%, var(--surface))",
+        }}
       />
       {GEMS.map(([c, r]) => (
         <g

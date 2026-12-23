@@ -30,41 +30,43 @@ export function SumsArt({ size = 48 }: ArtProps) {
           fill: "color-mix(in oklab, var(--accent-sums) 13%, var(--surface))",
         }}
       />
-      <g fill="none" stroke-width="2.6">
-        <rect
-          x="24.6"
-          y="9.6"
-          width="15.8"
-          height="30.8"
-          rx="5"
-          style={{
-            stroke:
-              "color-mix(in oklab, var(--accent-sums) 45%, var(--surface))",
-          }}
-        />
-        <rect
-          x="6.6"
-          y="6.6"
-          width="34.8"
-          height="17.8"
-          rx="5"
-          style={{ stroke: "var(--accent-sums)" }}
-        />
+      <g transform="translate(24 24) scale(1.1) translate(-24 -23.8)">
+        <g fill="none" stroke-width="2">
+          <rect
+            x="24.6"
+            y="9.6"
+            width="15.8"
+            height="30.8"
+            rx="5"
+            style={{
+              stroke:
+                "color-mix(in oklab, var(--accent-sums) 45%, var(--surface))",
+            }}
+          />
+          <rect
+            x="6.6"
+            y="6.6"
+            width="34.8"
+            height="17.8"
+            rx="5"
+            style={{ stroke: "var(--accent-sums)" }}
+          />
+        </g>
+        {DIGITS.map(({ x, y, n }) => (
+          <text
+            key={`${x},${y}`}
+            x={x}
+            y={y + 0.4}
+            text-anchor="middle"
+            dominant-baseline="central"
+            font-size="12.5"
+            font-weight="700"
+            style={{ fill: "var(--accent-sums)" }}
+          >
+            {n}
+          </text>
+        ))}
       </g>
-      {DIGITS.map(({ x, y, n }) => (
-        <text
-          key={`${x},${y}`}
-          x={x}
-          y={y + 0.4}
-          text-anchor="middle"
-          dominant-baseline="central"
-          font-size="12.5"
-          font-weight="700"
-          style={{ fill: "var(--accent-sums)" }}
-        >
-          {n}
-        </text>
-      ))}
     </svg>
   );
 }

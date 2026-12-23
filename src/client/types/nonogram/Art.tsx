@@ -11,18 +11,21 @@ const MIN_DETAIL_PX = 40;
 
 /** The heart, row by row (`#` filled). */
 const HEART = [
-  ".##.##.",
-  "#######",
-  "#######",
-  ".#####.",
-  "..###..",
-  "...#...",
+  ".........",
+  "..##.##..",
+  ".#######.",
+  ".#######.",
+  ".#######.",
+  "..#####..",
+  "...###...",
+  "....#....",
+  ".........",
 ];
-const COLS = 7;
+const COLS = 9;
 const ROWS = HEART.length;
 
 /** The grid: cells of S units, from (X, Y). */
-const S = 4.6;
+const S = 43.6 / COLS;
 const X = (48 - COLS * S) / 2;
 const Y = (48 - ROWS * S) / 2;
 
@@ -55,7 +58,7 @@ export function NonogramArt({ size = 48 }: ArtProps) {
         y={Y}
         width={COLS * S}
         height={ROWS * S}
-        rx="2.5"
+        rx="7"
         style={{ fill: "var(--board-cell)" }}
       />
       {detail && (
@@ -87,10 +90,12 @@ export function NonogramArt({ size = 48 }: ArtProps) {
         y={Y}
         width={COLS * S}
         height={ROWS * S}
-        rx="2.5"
+        rx="7"
         fill="none"
-        stroke-width="1.4"
-        style={{ stroke: "var(--navy-600)" }}
+        stroke-width="1.2"
+        style={{
+          stroke: "color-mix(in oklab, var(--navy-600) 35%, var(--surface))",
+        }}
       />
     </svg>
   );

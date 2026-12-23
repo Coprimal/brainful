@@ -9,8 +9,10 @@ import type { IconName } from "../ui/Icon";
 import { answer } from "./answer/entry.ts";
 import { balance } from "./balance/entry.ts";
 import { blocks } from "./blocks/entry.ts";
+import { cards } from "./cards/entry.ts";
 import { fence } from "./fence/entry.ts";
 import { gems } from "./gems/entry.ts";
+import { knight } from "./knight/entry.ts";
 import { latin } from "./latin/entry.ts";
 import { lights } from "./lights/entry.ts";
 import { link } from "./link/entry.ts";
@@ -20,6 +22,7 @@ import { nonogram } from "./nonogram/entry.ts";
 import { patch } from "./patch/entry.ts";
 import { pipes } from "./pipes/entry.ts";
 import { push } from "./push/entry.ts";
+import { pyramid } from "./pyramid/entry.ts";
 import { river } from "./river/entry.ts";
 import { robot } from "./robot/entry.ts";
 import { scales } from "./scales/entry.ts";
@@ -124,6 +127,9 @@ export const clientTypes = {
   mirror,
   sums,
   link,
+  knight,
+  pyramid,
+  cards,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

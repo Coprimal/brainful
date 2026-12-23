@@ -4,9 +4,11 @@ import type { Rating } from "./rating.ts";
 import * as answer from "./types/answer.ts";
 import * as balance from "./types/balance.ts";
 import * as blocks from "./types/blocks.ts";
+import * as cards from "./types/cards.ts";
 import type { VerifyResult } from "./types/common.ts";
 import * as fence from "./types/fence.ts";
 import * as gems from "./types/gems.ts";
+import * as knight from "./types/knight.ts";
 import * as latin from "./types/latin.ts";
 import * as lights from "./types/lights.ts";
 import * as link from "./types/link.ts";
@@ -16,6 +18,7 @@ import * as nonogram from "./types/nonogram.ts";
 import * as patch from "./types/patch.ts";
 import * as pipes from "./types/pipes.ts";
 import * as push from "./types/push.ts";
+import * as pyramid from "./types/pyramid.ts";
 import * as river from "./types/river.ts";
 import * as robot from "./types/robot.ts";
 import * as scales from "./types/scales.ts";
@@ -69,6 +72,9 @@ export const registry = {
   mirror,
   sums,
   link,
+  knight,
+  pyramid,
+  cards,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

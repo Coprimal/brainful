@@ -11,8 +11,8 @@ import type { ArtProps } from "../registry.ts";
 const MIN_MARK_PX = 40;
 
 /** The board: 4 x 4 cells of S units, from (X, X). */
-const S = 8.5;
-const X = 7;
+const S = 10.9;
+const X = 2.2;
 const N = 4;
 /** Half a symbol: 58% of a cell across. */
 const H = S * 0.29;
@@ -49,7 +49,7 @@ export function BalanceArt({ size = 48 }: ArtProps) {
     >
       <defs>
         <clipPath id={clip}>
-          <rect x={X} y={X} width={N * S} height={N * S} rx="3.5" />
+          <rect x={X} y={X} width={N * S} height={N * S} rx="7" />
         </clipPath>
       </defs>
       <rect width="48" height="48" rx="10.5" style={{ fill: tint(16) }} />
@@ -68,10 +68,12 @@ export function BalanceArt({ size = 48 }: ArtProps) {
         y={X}
         width={N * S}
         height={N * S}
-        rx="3.5"
+        rx="7"
         fill="none"
-        stroke-width="1.6"
-        style={{ stroke: "var(--navy-600)" }}
+        stroke-width="1.2"
+        style={{
+          stroke: "color-mix(in oklab, var(--navy-600) 35%, var(--surface))",
+        }}
       />
       {SYMS.map(([c, r, v]) => {
         const cx = X + (c + 0.5) * S;
@@ -98,10 +100,10 @@ export function BalanceArt({ size = 48 }: ArtProps) {
       })}
       {size >= MIN_MARK_PX && (
         <g>
-          <circle cx={mx} cy={my} r="1.7" style={{ fill: "var(--surface)" }} />
+          <circle cx={mx} cy={my} r="2.2" style={{ fill: "var(--surface)" }} />
           <path
-            d={`M${mx - 0.9} ${my - 0.45}h1.8M${mx - 0.9} ${my + 0.45}h1.8`}
-            stroke-width="0.6"
+            d={`M${mx - 1.1} ${my - 0.6}h2.2M${mx - 1.1} ${my + 0.6}h2.2`}
+            stroke-width="0.8"
             stroke-linecap="round"
             style={{ stroke: "var(--navy-600)" }}
           />

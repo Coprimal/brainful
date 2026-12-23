@@ -1,0 +1,70 @@
+/* The blocks and the rows (Shapes.tsx), for the view and the guide. Colors
+   only from --board-* variables; units are board units. */
+
+.pyramid-block,
+.pyramid-place,
+.pyramid-target,
+.pyramid-product,
+.pyramid-sum {
+  pointer-events: none;
+}
+
+.pyramid-block rect {
+  fill: var(--board-region-2);
+  stroke: color-mix(in oklab, var(--board-ink) 38%, var(--board-region-2));
+  stroke-width: 0.045;
+}
+
+.pyramid-block text,
+.pyramid-target text,
+.pyramid-sum {
+  fill: var(--board-ink);
+  font-size: 0.45px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+/* The font's own sign is small beside the + */
+.pyramid-block .pyramid-times {
+  font-size: 0.56px;
+  font-weight: 500;
+}
+
+.pyramid-place {
+  fill: var(--board-cell);
+  stroke: var(--board-line-strong);
+  stroke-width: 0.035;
+  stroke-dasharray: 0.09 0.07;
+}
+
+.pyramid-target rect {
+  fill: var(--board-clue-bg);
+}
+
+.pyramid-target text {
+  fill: var(--board-clue-ink);
+}
+
+/* Multiplied first: the blocks over this line */
+.pyramid-product {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-accent) 65%, var(--board-cell));
+  stroke-width: 0.05;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pyramid-frame {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.05;
+  pointer-events: none;
+}
+
+.is-right .pyramid-target rect {
+  fill: color-mix(in oklab, var(--board-path-2) 74%, var(--board-ink));
+}
+
+.is-right .pyramid-target text {
+  fill: var(--board-cell);
+}

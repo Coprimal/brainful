@@ -1,0 +1,53 @@
+/* The Number Pyramid guide: the demo's board, and a strip beside each rule. */
+
+.pyramidg {
+  display: block;
+  width: min(100%, 14.5rem);
+  overflow: visible;
+}
+
+.pyramidg-strip {
+  flex: none;
+  width: 104px;
+}
+
+/* So small, the folds need a stronger line */
+.pyramidg-strip .pyramid-product {
+  stroke-width: 0.07;
+}
+
+.pyramidg-strip svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pyramidg-head {
+  fill: var(--board-ink);
+  font-size: 0.32px;
+  font-weight: 500;
+  text-anchor: middle;
+  opacity: 0.7;
+}
+
+.pyramidg-tap {
+  fill: none;
+}
+
+/* A tap moves a block: it glides, never fades (help.css hides what comes
+   after a tap) */
+.demo .pyramidg-move[data-after] {
+  opacity: 1;
+  transform: none;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.demo .pyramidg-move[data-after].is-on {
+  transform: var(--to);
+}
+
+.demo .pyramidg-still[data-after] {
+  transform: none;
+}

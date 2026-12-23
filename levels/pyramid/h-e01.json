@@ -1,0 +1,33 @@
+{
+  "id": "h-e01",
+  "type": "pyramid",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Pick three blocks that make the target.",
+    "vi": "Chọn ba khối để ghép ra đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-22",
+  "hints": [
+    {
+      "en": "Start with a big number, then see how much is still missing.",
+      "vi": "Bắt đầu bằng một số lớn, rồi xem còn thiếu bao nhiêu."
+    }
+  ],
+  "data": {
+    "blocks": [
+      "+3",
+      "+1",
+      "+5",
+      "-1",
+      "+4",
+      "+2"
+    ],
+    "targets": [
+      8
+    ]
+  }
+}

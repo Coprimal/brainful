@@ -47,6 +47,10 @@
   --board-key-2: #e8a93a;
   --board-key-3: #9a82e0;
   --board-key-4: #8db548;
+  /* Card boards (cards): the three colors, each also with its own pattern */
+  --board-mark-red: #ee4b57;
+  --board-mark-yellow: #f2c230;
+  --board-mark-blue: #3c97e3;
 }
 
 [data-board-theme="mint"] {
@@ -90,6 +94,10 @@
   --board-key-2: #e2a83b;
   --board-key-3: #9a84dc;
   --board-key-4: #6f84d6;
+  /* Card boards (cards): the three colors, each also with its own pattern */
+  --board-mark-red: #ee4b57;
+  --board-mark-yellow: #f2c230;
+  --board-mark-blue: #3c97e3;
 }
 
 [data-board-theme="peach"] {
@@ -133,6 +141,10 @@
   --board-key-2: #d9ad3a;
   --board-key-3: #9483db;
   --board-key-4: #5f95d9;
+  /* Card boards (cards): the three colors, each also with its own pattern */
+  --board-mark-red: #ee4b57;
+  --board-mark-yellow: #f2c230;
+  --board-mark-blue: #3c97e3;
 }
 
 [data-board-theme="lilac"] {
@@ -176,4 +188,8 @@
   --board-key-2: #e2ad3d;
   --board-key-3: #45ae9c;
   --board-key-4: #5c96d8;
+  /* Card boards (cards): the three colors, each also with its own pattern */
+  --board-mark-red: #ee4b57;
+  --board-mark-yellow: #f2c230;
+  --board-mark-blue: #3c97e3;
 }

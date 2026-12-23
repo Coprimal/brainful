@@ -11,8 +11,8 @@ import type { ArtProps } from "../registry.ts";
 const MIN_NUMBER_PX = 32;
 
 /** The board: 4 x 4 cells of S units, from (X, X). */
-const S = 8.5;
-const X = 7;
+const S = 10.9;
+const X = 2.2;
 const N = 4;
 
 /** The blocks: [x, y, w, h] in cells, a region tint, and the number's cell. */
@@ -46,7 +46,7 @@ export function BlocksArt({ size = 48 }: ArtProps) {
     >
       <defs>
         <clipPath id={clip}>
-          <rect x={X} y={X} width={N * S} height={N * S} rx="3.5" />
+          <rect x={X} y={X} width={N * S} height={N * S} rx="7" />
         </clipPath>
       </defs>
       <rect width="48" height="48" rx="10.5" style={{ fill: tint(16) }} />
@@ -76,7 +76,7 @@ export function BlocksArt({ size = 48 }: ArtProps) {
         <path
           d={edges}
           fill="none"
-          stroke-width="1.1"
+          stroke-width="1"
           stroke-linejoin="round"
           style={{ stroke: "var(--navy-600)" }}
         />
@@ -86,10 +86,12 @@ export function BlocksArt({ size = 48 }: ArtProps) {
         y={X}
         width={N * S}
         height={N * S}
-        rx="3.5"
+        rx="7"
         fill="none"
-        stroke-width="1.6"
-        style={{ stroke: "var(--navy-600)" }}
+        stroke-width="1.2"
+        style={{
+          stroke: "color-mix(in oklab, var(--navy-600) 35%, var(--surface))",
+        }}
       />
       {size >= MIN_NUMBER_PX &&
         BLOCKS.map(({ r: [, , w, h], at: [cx, cy] }) => (
@@ -98,7 +100,7 @@ export function BlocksArt({ size = 48 }: ArtProps) {
             transform={`translate(${X + (cx + 0.5) * S} ${X + (cy + 0.5) * S})`}
           >
             <circle
-              r={2.9}
+              r={3.7}
               stroke-width="0.5"
               style={{
                 fill: "var(--board-cell)",
@@ -109,7 +111,7 @@ export function BlocksArt({ size = 48 }: ArtProps) {
               y={0.2}
               text-anchor="middle"
               dominant-baseline="central"
-              font-size="4.2"
+              font-size="5.4"
               font-weight="700"
               style={{ fill: "var(--board-clue-ink)" }}
             >

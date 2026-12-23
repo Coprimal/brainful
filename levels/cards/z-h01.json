@@ -1,0 +1,126 @@
+{
+  "id": "z-h01",
+  "type": "cards",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Pick four cards, low to high, that keep every rule.",
+    "vi": "Chọn bốn lá từ nhỏ đến lớn, đúng mọi luật."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Only a few pairs of cards are that far apart: they are the first and the fourth. Try each pair.",
+      "vi": "Chỉ có vài cặp lá cách nhau đúng chừng ấy: đó là lá thứ nhất và lá thứ tư. Hãy thử từng cặp."
+    },
+    {
+      "en": "The third card is the only yellow one. A pair with a yellow card in it is out.",
+      "vi": "Lá thứ ba là lá màu vàng duy nhất. Cặp nào có lá màu vàng thì loại."
+    },
+    {
+      "en": "With a pair in hand, the sum tells what the second and third cards add up to.",
+      "vi": "Khi đã có một cặp, tổng cho biết lá thứ hai và lá thứ ba cộng lại bằng bao nhiêu."
+    }
+  ],
+  "data": {
+    "cards": [
+      {
+        "c": "y",
+        "s": "o"
+      },
+      {
+        "c": "r",
+        "s": "s"
+      },
+      {
+        "c": "b",
+        "s": "t"
+      },
+      {
+        "c": "b",
+        "s": "o"
+      },
+      {
+        "c": "b",
+        "s": "s"
+      },
+      {
+        "c": "y",
+        "s": "s"
+      },
+      {
+        "c": "b",
+        "s": "s"
+      },
+      {
+        "c": "r",
+        "s": "o"
+      },
+      {
+        "c": "y",
+        "s": "t"
+      },
+      {
+        "c": "r",
+        "s": "s"
+      },
+      {
+        "c": "y",
+        "s": "t"
+      },
+      {
+        "c": "y",
+        "s": "s"
+      },
+      {
+        "c": "y",
+        "s": "t"
+      },
+      {
+        "c": "b",
+        "s": "o"
+      },
+      {
+        "c": "b",
+        "s": "s"
+      },
+      {
+        "c": "r",
+        "s": "s"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "sum",
+        "n": 33
+      },
+      {
+        "kind": "span",
+        "n": 12
+      },
+      {
+        "kind": "count",
+        "of": "o",
+        "n": 1
+      },
+      {
+        "kind": "count",
+        "of": "r",
+        "n": 1
+      },
+      {
+        "kind": "count",
+        "of": "y",
+        "n": 1
+      },
+      {
+        "kind": "at",
+        "i": 3,
+        "is": "y"
+      }
+    ]
+  }
+}

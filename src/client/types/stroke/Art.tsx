@@ -35,44 +35,46 @@ export function StrokeArt({ size = 48 }: ArtProps) {
         }}
       />
       <rect
-        x="3.6"
-        y="3.6"
-        width="40.8"
-        height="40.8"
-        rx="7"
+        x="2.2"
+        y="2.2"
+        width="43.6"
+        height="43.6"
+        rx="8.3"
         style={{ fill: "var(--board-cell)" }}
       />
-      <polygon
-        points={line(STAR)}
-        fill="none"
-        stroke-width="2.6"
-        stroke-linejoin="round"
-        style={{ stroke: "var(--board-line-strong)" }}
-      />
-      <polyline
-        points={line(STAR.slice(0, 4))}
-        fill="none"
-        stroke-width="3.4"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        style={{ stroke: "var(--accent-stroke)" }}
-      />
-      {STAR.map(([cx, cy]) => (
-        <circle
-          key={`${cx},${cy}`}
-          cx={cx}
-          cy={cy}
-          r="2.7"
-          style={{ fill: "var(--accent-stroke)" }}
+      <g transform="translate(24 24) scale(1.12) translate(-24 -23.25)">
+        <polygon
+          points={line(STAR)}
+          fill="none"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          style={{ stroke: "var(--board-line-strong)" }}
         />
-      ))}
-      <circle
-        cx={x}
-        cy={y}
-        r="3"
-        stroke-width="1.8"
-        style={{ fill: "var(--board-cell)", stroke: "var(--sky)" }}
-      />
+        <polyline
+          points={line(STAR.slice(0, 4))}
+          fill="none"
+          stroke-width="3.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          style={{ stroke: "var(--accent-stroke)" }}
+        />
+        {STAR.map(([cx, cy]) => (
+          <circle
+            key={`${cx},${cy}`}
+            cx={cx}
+            cy={cy}
+            r="2.7"
+            style={{ fill: "var(--accent-stroke)" }}
+          />
+        ))}
+        <circle
+          cx={x}
+          cy={y}
+          r="3"
+          stroke-width="1.8"
+          style={{ fill: "var(--board-cell)", stroke: "var(--sky)" }}
+        />
+      </g>
     </svg>
   );
 }

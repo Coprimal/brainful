@@ -10,8 +10,8 @@ import type { ArtProps } from "../registry.ts";
 const MIN_DETAIL_PX = 40;
 
 /** The board: 3 x 3 cells of S units, from (X, X). */
-const S = 11.4;
-const X = 6.9;
+const S = 43.6 / 3;
+const X = 2.2;
 const N = 3;
 
 /** Lit lanterns, row by row. */
@@ -41,7 +41,7 @@ export function LightsArt({ size = 48 }: ArtProps) {
         y={X}
         width={N * S}
         height={N * S}
-        rx="3.5"
+        rx="7"
         style={{ fill: "var(--board-cell)" }}
       />
       <path
@@ -113,10 +113,12 @@ export function LightsArt({ size = 48 }: ArtProps) {
         y={X}
         width={N * S}
         height={N * S}
-        rx="3.5"
+        rx="7"
         fill="none"
-        stroke-width="1.6"
-        style={{ stroke: "var(--navy-600)" }}
+        stroke-width="1.2"
+        style={{
+          stroke: "color-mix(in oklab, var(--navy-600) 35%, var(--surface))",
+        }}
       />
     </svg>
   );

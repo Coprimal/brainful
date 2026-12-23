@@ -1,0 +1,81 @@
+{
+  "id": "z-m01",
+  "type": "cards",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Pick four cards, low to high, that keep every rule.",
+    "vi": "Chọn bốn lá từ nhỏ đến lớn, đúng mọi luật."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Find the first two cards first, then see how much the sum still needs.",
+      "vi": "Tìm hai lá đầu trước, rồi xem tổng còn thiếu bao nhiêu."
+    },
+    {
+      "en": "Once you have the only circle, every other circle can be crossed out.",
+      "vi": "Khi đã có lá hình tròn duy nhất, hãy gạch bỏ các lá hình tròn khác."
+    }
+  ],
+  "data": {
+    "cards": [
+      {
+        "c": "b",
+        "s": "s"
+      },
+      {
+        "c": "b",
+        "s": "o"
+      },
+      {
+        "c": "r",
+        "s": "t"
+      },
+      {
+        "c": "r",
+        "s": "s"
+      },
+      {
+        "c": "r",
+        "s": "t"
+      },
+      {
+        "c": "y",
+        "s": "t"
+      },
+      {
+        "c": "r",
+        "s": "o"
+      },
+      {
+        "c": "y",
+        "s": "s"
+      }
+    ],
+    "rules": [
+      {
+        "kind": "at",
+        "i": 1,
+        "is": "o"
+      },
+      {
+        "kind": "at",
+        "i": 2,
+        "is": "s"
+      },
+      {
+        "kind": "count",
+        "of": "o",
+        "n": 1
+      },
+      {
+        "kind": "sum",
+        "n": 19
+      }
+    ]
+  }
+}

@@ -24,20 +24,22 @@ export function RobotArt({ size = 48 }: ArtProps) {
           fill: "color-mix(in oklab, var(--accent-robot) 22%, var(--surface))",
         }}
       />
-      <g style={{ fill: HEAD }}>
-        <rect x="22.8" y="12" width="2.4" height="7" />
-        <rect x="6.5" y="24" width="5" height="9" rx="2" />
-        <rect x="36.5" y="24" width="5" height="9" rx="2" />
-        <rect x="10" y="17.5" width="28" height="23" rx="6" />
-      </g>
-      <path
-        d="M24 4L25.9 7.9L30.2 8.5L27.1 11.5L27.8 15.8L24 13.8L20.2 15.8L20.9 11.5L17.8 8.5L22.1 7.9Z"
-        style={{ fill: "var(--board-lit)" }}
-      />
-      <g style={{ fill: "var(--board-cell)" }}>
-        <circle cx="18.2" cy="26.5" r="3.4" />
-        <circle cx="29.8" cy="26.5" r="3.4" />
-        <rect x="17.5" y="33.3" width="13" height="2.8" rx="1.4" />
+      <g transform="translate(24 24) scale(1.1) translate(-24 -22.4)">
+        <g style={{ fill: HEAD }}>
+          <rect x="22.8" y="12" width="2.4" height="7" />
+          <rect x="6.5" y="24" width="5" height="9" rx="2" />
+          <rect x="36.5" y="24" width="5" height="9" rx="2" />
+          <rect x="10" y="17.5" width="28" height="23" rx="6" />
+        </g>
+        <path
+          d="M24 4L25.9 7.9L30.2 8.5L27.1 11.5L27.8 15.8L24 13.8L20.2 15.8L20.9 11.5L17.8 8.5L22.1 7.9Z"
+          style={{ fill: "var(--board-lit)" }}
+        />
+        <g style={{ fill: "var(--board-cell)" }}>
+          <circle cx="18.2" cy="26.5" r="3.4" />
+          <circle cx="29.8" cy="26.5" r="3.4" />
+          <rect x="17.5" y="33.3" width="13" height="2.8" rx="1.4" />
+        </g>
       </g>
     </svg>
   );
