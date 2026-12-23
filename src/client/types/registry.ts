@@ -21,6 +21,7 @@ import { maze } from "./maze/entry.ts";
 import { mirror } from "./mirror/entry.ts";
 import { nonogram } from "./nonogram/entry.ts";
 import { patch } from "./patch/entry.ts";
+import { pegs } from "./pegs/entry.ts";
 import { pipes } from "./pipes/entry.ts";
 import { push } from "./push/entry.ts";
 import { pyramid } from "./pyramid/entry.ts";
@@ -136,6 +137,7 @@ export const clientTypes = {
   roll,
   sight,
   fleet,
+  pegs,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

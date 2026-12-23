@@ -17,6 +17,7 @@ import * as maze from "./types/maze.ts";
 import * as mirror from "./types/mirror.ts";
 import * as nonogram from "./types/nonogram.ts";
 import * as patch from "./types/patch.ts";
+import * as pegs from "./types/pegs.ts";
 import * as pipes from "./types/pipes.ts";
 import * as push from "./types/push.ts";
 import * as pyramid from "./types/pyramid.ts";
@@ -81,6 +82,7 @@ export const registry = {
   roll,
   sight,
   fleet,
+  pegs,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

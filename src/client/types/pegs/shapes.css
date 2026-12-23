@@ -1,0 +1,56 @@
+/* The pegs board's drawings (Shapes.tsx). Colors only from --board-*. */
+
+.pegs-base {
+  pointer-events: none;
+}
+
+.pegs-base__edge,
+.pegs-base__top {
+  stroke-linejoin: round;
+}
+
+/* The rim: the board a little wider than its cells, with a thin pale edge */
+.pegs-base__edge {
+  --pegs-edge: color-mix(
+    in oklab,
+    var(--board-line-strong) 70%,
+    var(--board-cell)
+  );
+  fill: var(--pegs-edge);
+  stroke: var(--pegs-edge);
+  stroke-width: 0.36;
+}
+
+.pegs-base__top {
+  fill: var(--board-cell);
+  stroke: var(--board-cell);
+  stroke-width: 0.27;
+}
+
+.pegs-hole {
+  fill: color-mix(in oklab, var(--board-line-strong) 55%, var(--board-cell));
+}
+
+.pegs-peg {
+  fill: var(--board-accent);
+  transition: fill var(--dur-base) var(--ease-out);
+}
+
+.pegs-peg__shine {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 0.06;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+/* No way to leave a single peg any more */
+.pegs-peg.is-dead {
+  fill: var(--board-error);
+}
+
+.pegs-ring {
+  fill: var(--board-same);
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+}

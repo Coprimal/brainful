@@ -1,0 +1,33 @@
+{
+  "id": "pg-m01",
+  "type": "pegs",
+  "difficulty": "medium",
+  "no": 3,
+  "prompt": {
+    "en": "Jump over pegs to take them off. Leave just one.",
+    "vi": "Nhảy qua để ăn viên khác, chừa lại một viên."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Two jumps are possible at the start. Only one of them lands beside another peg.",
+      "vi": "Lúc đầu có hai cách nhảy. Chỉ một cách đáp xuống cạnh một viên khác."
+    },
+    {
+      "en": "A peg that stands alone can only be reached by one that lands beside it.",
+      "vi": "Một viên đứng lẻ chỉ dùng được khi có viên khác đáp xuống cạnh nó."
+    }
+  ],
+  "data": {
+    "rows": [
+      "#...#",
+      ".....",
+      ".o...",
+      ".o.o.",
+      "#.o.#"
+    ]
+  }
+}

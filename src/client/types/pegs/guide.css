@@ -1,0 +1,81 @@
+/* The pegs guide: a row of holes with the game's Undo button under it, and a
+   strip beside each rule. */
+
+.pegsg-board {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pegsg-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 210px;
+}
+
+.pegsg-undo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.pegsg-strip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 104px;
+}
+
+.pegsg-arrow {
+  flex: none;
+  width: 9px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A jump moves its peg on: it glides, never fades */
+.demo .pegsg-move[data-after],
+.demo .pegsg-move[data-during] {
+  opacity: 1;
+  transform: none;
+  transition: transform var(--dur-slow) var(--ease-in-out);
+}
+
+.demo .pegsg-move[data-after].is-on,
+.demo .pegsg-move[data-during].is-on {
+  transform: translateX(var(--dx));
+}
+
+/* The peg jumped over goes once the other one has landed */
+.demo .pegsg-gone[data-after],
+.demo .pegsg-gone[data-during] {
+  opacity: 1;
+  transform: none;
+}
+
+.demo .pegsg-gone[data-after].is-on,
+.demo .pegsg-gone[data-during].is-on {
+  opacity: 0;
+  transition-delay: var(--dur-slow);
+}
+
+/* The copy of a jumping peg shows and goes at once */
+.demo .pegsg-top[data-during] {
+  transition: none;
+}
+
+/* Lost: the pegs left turn red, as in the game */
+.demo .pegsg-red.is-on {
+  transition-delay: calc(var(--dur-slow) + var(--dur-base));
+}

@@ -113,6 +113,7 @@ const ACCENT_HUES = [
   "wine",
   "ultra",
   "cobalt",
+  "fuchsia",
 ];
 const NEUTRALS = [
   "page",

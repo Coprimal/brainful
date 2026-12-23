@@ -1,0 +1,33 @@
+{
+  "id": "pg-e02",
+  "type": "pegs",
+  "difficulty": "easy",
+  "no": 2,
+  "prompt": {
+    "en": "Jump over pegs to take them off. Leave just one.",
+    "vi": "Nhảy qua để ăn viên khác, chừa lại một viên."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Look for two pegs side by side: one of them can jump over the other.",
+      "vi": "Tìm hai viên đứng cạnh nhau: một viên có thể nhảy qua viên kia."
+    },
+    {
+      "en": "No jump can go wrong here: go on until one peg is left.",
+      "vi": "Ở đây nhảy thế nào cũng đúng: cứ nhảy đến khi còn một viên."
+    }
+  ],
+  "data": {
+    "rows": [
+      "#..o#",
+      "#..o#",
+      "o....",
+      "#o..#",
+      "#o..#"
+    ]
+  }
+}

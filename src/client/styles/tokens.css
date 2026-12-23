@@ -58,6 +58,7 @@
   --wine: #5a1a10;
   --ultra: #1414b4;
   --cobalt: #0f3cff;
+  --fuchsia: #e01ed2;
 
   /* Neutrals */
   --page: #ffffff;
@@ -106,6 +107,7 @@
   --accent-roll: var(--wine);
   --accent-sight: var(--ultra);
   --accent-fleet: var(--cobalt);
+  --accent-pegs: var(--fuchsia);
 
   /* Spacing */
   --space-1: 4px;
