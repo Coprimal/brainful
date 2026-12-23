@@ -13,8 +13,8 @@
   "added": "2026-12-23",
   "hints": [
     {
-      "en": "The 1 in row 4, column 2 has only one closed cell around it, so that cell is a mine.",
-      "vi": "Số 1 ở hàng 4, cột 2 chỉ có một ô đóng quanh nó, nên ô đó có mìn."
+      "en": "The 1 in row 2, column 1 has only one closed cell around it, so that cell is a mine.",
+      "vi": "Số 1 ở hàng 2, cột 1 chỉ có một ô đóng quanh nó, nên ô đó có mìn."
     },
     {
       "en": "Once all the mines around a number are known, the other closed cells around it are safe.",
@@ -23,12 +23,12 @@
   ],
   "data": {
     "rows": [
-      "..*.*",
       ".....",
+      ".....",
+      "*....",
       "..*..",
-      ".....",
-      "....*"
+      "..*.."
     ],
-    "start": 15
+    "start": 7
   }
 }

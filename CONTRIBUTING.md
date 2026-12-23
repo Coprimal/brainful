@@ -97,7 +97,7 @@ As a guide to sizes:
 | `flags` | 8 well-known flags, the four answers clearly different, no clock | 10 countries, two or three of them beside a flag that looks alike; 90 seconds | 15 countries that are seen less, most beside one or more look-alikes; 120 seconds |
 | `recall` | 3×3, up to 4 squares in the last round, each beside the one before; 60 seconds | 4×4, up to 5 squares that jump about, their path crosses itself at most once; 60 seconds | 5×5 and up, 7 squares and more, the path crosses itself again and again; 90 seconds and more |
 | `hanoi` | 3 discs, up to 5 moves; the largest disc can go to its place at once | 3 or 4 discs, 7 to 11 moves; smaller discs have to wait on a peg that is not theirs | 5 discs and more, 15 moves and more, the start or the goal spread over the pegs |
-| `mines` | 5×5, 4 mines, up to 12 cells to open; each is settled by one number alone | 6×6, 6 mines; once or twice two numbers have to be compared | 8×8, 12 mines; two numbers compared again and again, and once or more every way to lay the mines |
+| `mines` | 5×5, 3 mines, up to 8 cells to open; each is settled by one number alone | 6×6, 5 mines, about 8 cells to open; once two numbers have to be compared | 8×8, 12 mines; two numbers compared again and again, and once or more every way to lay the mines |
 
 ### The puzzle data
 
