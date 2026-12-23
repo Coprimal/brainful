@@ -75,21 +75,21 @@ describe("mines board", () => {
       .join("")
       .split("")
       .map((): typeof CLOSED => CLOSED);
-    const got = openAt(d, flagged(shut, 20), 15);
-    expect(got.kind === "open" && got.cells[0]).toBe(15);
-    expect(got.kind === "open" && got.marks[20]).toBe(FLAG);
+    const got = openAt(d, flagged(shut, 24), 7);
+    expect(got.kind === "open" && got.cells[0]).toBe(7);
+    expect(got.kind === "open" && got.marks[24]).toBe(FLAG);
     expect(got.kind === "open" && got.marks[0]).toBe(OPEN);
-    expect(openAt(d, shut, 2).kind).toBe("mine");
-    expect(openAt(d, flagged(shut, 2), 2).kind).toBe("none");
-    expect(openAt(d, opening(d), 15).kind).toBe("none");
+    expect(openAt(d, shut, 10).kind).toBe("mine");
+    expect(openAt(d, flagged(shut, 10), 10).kind).toBe("none");
+    expect(openAt(d, opening(d), 7).kind).toBe("none");
   });
 
   it("counts mines less flags and shows a solved board only", () => {
     const start = opening(d);
-    expect(minesLeft(d, flagged(start, 2))).toBe(3);
-    expect(flagged(start, 15)).toBe(start);
-    expect(solvedBy(d, reviewMarks(d, { mines: [2, 4, 12, 24] }))).toBe(true);
-    expect(reviewMarks(d, { mines: [2] })).toEqual(start);
+    expect(minesLeft(d, flagged(start, 10))).toBe(2);
+    expect(flagged(start, 7)).toBe(start);
+    expect(solvedBy(d, reviewMarks(d, { mines: [10, 17, 22] }))).toBe(true);
+    expect(reviewMarks(d, { mines: [10] })).toEqual(start);
     expect(reviewMarks(d, null)).toEqual(start);
   });
 });

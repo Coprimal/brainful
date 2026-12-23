@@ -13,23 +13,23 @@
   "added": "2026-12-23",
   "hints": [
     {
-      "en": "The 1 in row 2, column 2 has only one closed cell around it, so that cell is a mine.",
-      "vi": "Số 1 ở hàng 2, cột 2 chỉ có một ô đóng quanh nó, nên ô đó có mìn."
+      "en": "The 1 in row 3, column 5 has only one closed cell around it, so that cell is a mine.",
+      "vi": "Số 1 ở hàng 3, cột 5 chỉ có một ô đóng quanh nó, nên ô đó có mìn."
     },
     {
-      "en": "Compare the first two numbers of row 4: the first one's closed cells are all around the second one too, so the cell only the second one has is safe.",
-      "vi": "So hai số đầu của hàng 4: các ô đóng quanh số thứ nhất cũng nằm quanh số thứ hai, nên ô chỉ số thứ hai có là an toàn."
+      "en": "Compare the 1s at the top of column 2: the first one's closed cells are all around the second one too, so the cell only the second one has is safe.",
+      "vi": "So hai số 1 trên cùng của cột 2: các ô đóng quanh số thứ nhất cũng nằm quanh số thứ hai, nên ô chỉ số thứ hai có là an toàn."
     }
   ],
   "data": {
     "rows": [
-      "..*...",
       "......",
-      ".....*",
+      "*.....",
       "......",
-      ".*..*.",
-      ".*...*"
+      "*....*",
+      "......",
+      "...*.*"
     ],
-    "start": 12
+    "start": 15
   }
 }

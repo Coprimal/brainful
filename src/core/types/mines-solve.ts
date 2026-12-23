@@ -288,7 +288,7 @@ export function unique(
 }
 
 /** The most safe cells an easy level leaves to open. */
-const EASY_CLOSED = 12;
+const EASY_CLOSED = 8;
 
 /** Easy: few cells to open, each settled by one number alone. */
 export function direct(data: unknown): boolean {

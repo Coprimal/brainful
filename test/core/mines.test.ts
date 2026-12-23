@@ -37,7 +37,7 @@ describe("mines levels", () => {
     const all = [e01, m01, h01].map((l) => l.data);
     expect(all.map(unique)).toEqual(["unique", "unique", "unique"]);
     expect(all.map(direct)).toEqual([true, false, false]);
-    expect(climb(m01.data).rounds).toEqual([8, 1, 0, 0]);
+    expect(climb(m01.data).rounds).toEqual([4, 1, 0, 0]);
     expect(climb(h01.data).rounds[2]).toBeGreaterThan(0);
   });
 
@@ -64,9 +64,9 @@ describe("mines levels", () => {
     expect(bad({ rows: rows.map(() => ".....") })).toBe("mines");
     expect(bad({ start: 25 })).toBe("start");
     // On a mine, and beside one.
-    expect(bad({ start: 2 })).toBe("start-mine");
-    expect(bad({ start: 1 })).toBe("start-mine");
-    expect(schema.safeParse({ rows, start: 1 }).success).toBe(false);
+    expect(bad({ start: 10 })).toBe("start-mine");
+    expect(bad({ start: 5 })).toBe("start-mine");
+    expect(schema.safeParse({ rows, start: 5 }).success).toBe(false);
     const corner = ["**...", "*....", ".....", ".....", "....."];
     expect(bad({ rows: corner, start: 24 })).toBe("open-already");
   });
