@@ -417,6 +417,7 @@ function Editor({
         }
         problems={"problems" in found ? found.problems : (found.notes ?? [])}
         second={result?.status === "several" ? result.second : null}
+        single={result?.status === "fine"}
         locale={locale}
         disabled={!editable}
       />

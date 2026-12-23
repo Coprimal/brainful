@@ -8,25 +8,12 @@ import { useBoardKeys } from "../../board/keys";
 import { PathLayer, type TailHandle } from "../../board/PathLayer";
 import { mixStyle, tailPoint } from "../../board/pathStyle.ts";
 import { type Cell, type Point, useBoardPointer } from "../../board/pointer";
-import { addMessages, useT } from "../../i18n";
+import { useT } from "../../i18n";
 import type { ViewProps } from "../registry";
+import { ClueDisc } from "./ClueDisc.tsx";
 import { canStep, enter, full, nextHint, type Path, undo } from "./path.ts";
+import "./strings.ts";
 import "./view.css";
-
-addMessages({
-  en: {
-    "trail.board": "Trail board",
-    "trail.cell": "Row {row}, column {col}",
-    "trail.clue": "clue {n}",
-    "trail.onPath": "on the path",
-  },
-  vi: {
-    "trail.board": "Bàn Lối đi",
-    "trail.cell": "Hàng {row}, cột {col}",
-    "trail.clue": "số {n}",
-    "trail.onPath": "trên đường đi",
-  },
-});
 
 const DIRS: Record<string, [number, number]> = {
   ArrowLeft: [-1, 0],
@@ -238,20 +225,7 @@ export default function TrailView(props: ViewProps) {
           "--i": String(n - 1),
         }}
       >
-        <g class="trail__clue-body">
-          <circle class="trail__clue-disc" cx={0.5} cy={0.5} r={0.29} />
-          <text
-            class="trail__clue-num"
-            x={0.5}
-            y={0.5}
-            text-anchor="middle"
-            dominant-baseline="central"
-            font-size={0.3}
-            font-weight={700}
-          >
-            {n}
-          </text>
-        </g>
+        <ClueDisc n={n} />
       </g>
     );
   };

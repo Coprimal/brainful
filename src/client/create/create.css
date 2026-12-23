@@ -22,8 +22,16 @@
 
 .create__help {
   position: absolute;
-  top: var(--space-1);
-  inset-inline-end: var(--space-1);
+  top: 2px;
+  inset-inline-end: 2px;
+  color: var(--muted);
+}
+
+/* Big, with a thin line: it must not outweigh the card's art */
+.create__help .icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.25;
 }
 
 .create__wait {
@@ -222,6 +230,61 @@ html:has(.edit__top) {
   font-weight: var(--weight-medium);
   font-variant-numeric: tabular-nums;
   text-align: center;
+}
+
+/* What a press on the board does (Modes.tsx) */
+.modes {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 2px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--subtle);
+}
+
+.modes__item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.modes__item:has(:checked) {
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+}
+
+.modes__item:has(:focus-visible) {
+  outline: var(--ring-width) solid var(--focus-color);
+}
+
+.modes:disabled {
+  opacity: 0.5;
+}
+
+.modes:disabled .modes__item {
+  cursor: not-allowed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .modes:enabled .modes__item:hover {
+    color: var(--ink);
+  }
+}
+
+@media (pointer: coarse) {
+  .modes__item {
+    min-height: 40px;
+  }
 }
 
 /* What the check says: one height for every answer */
