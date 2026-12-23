@@ -1,4 +1,4 @@
-/* The trail editor: the view's board (view.css) in a square, the modes, a line
+/* The trail editor: the size, the view's board (view.css), the modes, a line
    of text and the tools. --board-* for the board, the site's tokens for the
    tools. */
 
@@ -14,7 +14,6 @@
   display: grid;
   place-items: center;
   width: 100%;
-  aspect-ratio: 1;
 }
 
 /* Every edit shows at once: the last number moves with each step */
@@ -100,15 +99,6 @@
   .trail-edit__keys {
     display: inline;
   }
-}
-
-/* Two rows on a phone, one where there is room */
-.trail-edit__tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2) var(--space-5);
 }
 
 .trail-edit__row {

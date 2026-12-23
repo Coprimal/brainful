@@ -155,13 +155,22 @@ export default function NonogramEditor({
     onActivate: (cell) => edit(setCell(now.current, cell, !isFilled(cell))),
   });
 
-  // The board stands in a square that is the same for every size, so the tools
-  // below keep their place too; a tall board is as high as the square.
+  // A tall board is as high as the stage is wide.
   const across = layout.left + w + 2 * GRID_PAD;
   const down = layout.top + h + 2 * GRID_PAD;
 
   return (
     <div class="pixel pixel-edit" data-disabled={disabled || undefined}>
+      {/* Above the board, whose height it changes: a next press hits it too */}
+      <SizeControl
+        w={w}
+        h={h}
+        min={MIN_SIZE}
+        maxW={MAX_SIZE}
+        maxH={MAX_SIZE}
+        disabled={disabled}
+        onChange={(w, h) => edit(resize(now.current, w, h))}
+      />
       {/* biome-ignore lint/a11y/noStaticElementInteractions: key events bubble from the board inside */}
       <div
         class="pixel-edit__stage"
@@ -230,15 +239,6 @@ export default function NonogramEditor({
         </span>
       </p>
       <div class="pixel-edit__tools">
-        <SizeControl
-          w={w}
-          h={h}
-          min={MIN_SIZE}
-          maxW={MAX_SIZE}
-          maxH={MAX_SIZE}
-          disabled={disabled}
-          onChange={(w, h) => edit(resize(now.current, w, h))}
-        />
         <div class="pixel-edit__row">
           <div class="pixel-edit__moves">
             <span aria-hidden="true">{t("nonogram.move")}</span>

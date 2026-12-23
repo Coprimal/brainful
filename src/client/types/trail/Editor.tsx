@@ -310,8 +310,7 @@ export default function TrailEditor({
       ? hover
       : null;
 
-  // The board stands in a square that is the same for every size, so the tools
-  // below keep their place too; a tall board is as high as the square.
+  // A tall board is as high as the stage is wide.
   const share = Math.min(1, (w + 2 * GRID_PAD) / (h + 2 * GRID_PAD));
 
   return (
@@ -320,6 +319,16 @@ export default function TrailEditor({
       data-mode={mode}
       data-disabled={disabled || undefined}
     >
+      {/* Above the board, whose height it changes: a next press hits it too */}
+      <SizeControl
+        w={w}
+        h={h}
+        min={MIN_SIDE}
+        maxW={MAX_SIDE}
+        maxH={MAX_SIDE}
+        disabled={disabled}
+        onChange={(w, h) => edit(resize(now.current, w, h))}
+      />
       {/* biome-ignore lint/a11y/noStaticElementInteractions: key events bubble from the board inside */}
       <div
         class="trail-edit__stage"
@@ -428,49 +437,38 @@ export default function TrailEditor({
           )}
         </span>
       </p>
-      <div class="trail-edit__tools">
-        {/* First, so it is right below what the line says */}
-        <div class="trail-edit__row">
-          <Button
-            variant="secondary"
-            size="sm"
-            disabled={disabled || suggested === null}
-            onClick={() => {
-              const at = suggested === null ? undefined : path[suggested];
-              if (suggested === null || !at) return;
-              edit(toggleMark(now.current, suggested));
-              const cell = { x: at[0], y: at[1] };
-              setHinted((old) => ({ cell, n: (old?.n ?? 0) + 1 }));
-            }}
-          >
-            {t("trail.suggest")}
-          </Button>
-          <Button
-            variant="secondary"
-            size="sm"
-            disabled={disabled}
-            onClick={() => edit(randomize(now.current, Math.random))}
-          >
-            {t("trail.random")}
-          </Button>
-          <Button
-            variant="secondary"
-            size="sm"
-            disabled={disabled}
-            onClick={() => edit(clear(now.current))}
-          >
-            {t("trail.clear")}
-          </Button>
-        </div>
-        <SizeControl
-          w={w}
-          h={h}
-          min={MIN_SIDE}
-          maxW={MAX_SIDE}
-          maxH={MAX_SIDE}
+      {/* First, so it is right below what the line says */}
+      <div class="trail-edit__row">
+        <Button
+          variant="secondary"
+          size="sm"
+          disabled={disabled || suggested === null}
+          onClick={() => {
+            const at = suggested === null ? undefined : path[suggested];
+            if (suggested === null || !at) return;
+            edit(toggleMark(now.current, suggested));
+            const cell = { x: at[0], y: at[1] };
+            setHinted((old) => ({ cell, n: (old?.n ?? 0) + 1 }));
+          }}
+        >
+          {t("trail.suggest")}
+        </Button>
+        <Button
+          variant="secondary"
+          size="sm"
           disabled={disabled}
-          onChange={(w, h) => edit(resize(now.current, w, h))}
-        />
+          onClick={() => edit(randomize(now.current, Math.random))}
+        >
+          {t("trail.random")}
+        </Button>
+        <Button
+          variant="secondary"
+          size="sm"
+          disabled={disabled}
+          onClick={() => edit(clear(now.current))}
+        >
+          {t("trail.clear")}
+        </Button>
       </div>
     </div>
   );

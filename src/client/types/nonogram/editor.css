@@ -1,11 +1,10 @@
-/* The pixel editor: the view's board (view.css) in a square, a line of text
+/* The pixel editor: the size, the view's board (view.css), a line of text
    and the tools. --board-* for the board, the site's tokens for the tools. */
 
 .pixel-edit__stage {
   display: grid;
   place-items: center;
   width: 100%;
-  aspect-ratio: 1;
 }
 
 /* Every edit shows at once, a "0" that turns into a number too */
