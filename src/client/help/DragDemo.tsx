@@ -19,6 +19,8 @@ import "./drag-demo.css";
 //   data-until="j"    ... until target j lands (none: until the fade);
 //   data-live="i"     the outline of the drag that starts at target i, from
 //                     cell data-a to cell data-b, growing as the hand moves;
+//   data-pull="i"     what the drag that starts at target i carries along by
+//                     (data-dx, data-dy) cells; it stays there until the fade;
 //   data-band="i"     band i: .is-on while lit, .is-done after its flash.
 // Reduced motion: every target landed, the hand on the last one, the check.
 
@@ -73,6 +75,15 @@ export function DragDemo({
           num(el, "data-live") ?? 0,
           cellOf(el.getAttribute("data-a")),
           cellOf(el.getAttribute("data-b")),
+        ] as const,
+    );
+    const pulls = [...st.querySelectorAll<SVGElement>("[data-pull]")].map(
+      (el) =>
+        [
+          el,
+          num(el, "data-pull") ?? 0,
+          num(el, "data-dx") ?? 0,
+          num(el, "data-dy") ?? 0,
         ] as const,
     );
     const lit = [...st.querySelectorAll<Element>("[data-band]")].map(
@@ -166,6 +177,11 @@ export function DragDemo({
           const fx = ax + (bx - ax) * k;
           const fy = ay + (by - ay) * k;
           el.style.transform = `translate(${Math.min(ax, fx)}px, ${Math.min(ay, fy)}px) scale(${Math.abs(fx - ax) + 1}, ${Math.abs(fy - ay) + 1})`;
+        }
+        for (const [el, s, dx, dy] of pulls) {
+          const k = fading || f.taps <= s ? 0 : f.taps > s + 1 ? 1 : f.k;
+          const at = f.taps === s + 1 && f.to !== s + 1 ? 0 : k;
+          el.style.transform = `translate(${dx * at}px, ${dy * at}px)`;
         }
         for (const [el, i] of lit) {
           const b = f.bands[i];

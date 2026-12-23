@@ -8,6 +8,7 @@
   --board-fill-3: var(--sun-100);
   --board-fill-4: var(--coral-100);
   --board-accent: var(--sky);
+  --board-ok: var(--success);
   --board-ink: var(--ink);
   --board-wall: var(--navy);
   --board-clue-bg: var(--navy-50);
@@ -62,6 +63,7 @@
   --board-fill-3: #e8f4cf;
   --board-fill-4: #cdeee8;
   --board-accent: #1f9a72;
+  --board-ok: var(--success);
   --board-ink: #1c2a24;
   --board-wall: #2f5b4a;
   --board-clue-bg: #e1f1ea;
@@ -109,6 +111,7 @@
   --board-fill-3: #fbd9d6;
   --board-fill-4: #f9e4c4;
   --board-accent: #e8774a;
+  --board-ok: var(--success);
   --board-ink: #2b2019;
   --board-wall: #6a4a3a;
   --board-clue-bg: #f9e8dc;
@@ -156,6 +159,7 @@
   --board-fill-3: #f2dcf0;
   --board-fill-4: #d9ecf6;
   --board-accent: #7b63d1;
+  --board-ok: var(--success);
   --board-ink: #221d33;
   --board-wall: #4a3f78;
   --board-clue-bg: #ebe6f7;

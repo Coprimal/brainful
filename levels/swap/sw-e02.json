@@ -1,0 +1,36 @@
+{
+  "id": "sw-e02",
+  "type": "swap",
+  "difficulty": "easy",
+  "no": 2,
+  "prompt": {
+    "en": "Move the pieces until they match the goal.",
+    "vi": "Đưa các quân về đúng như hình đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Put one piece in the middle: the piece across from its old place can then jump over it.",
+      "vi": "Đưa một quân vào giữa: quân ở phía đối diện chỗ cũ của nó sẽ nhảy qua được."
+    },
+    {
+      "en": "Trade two pieces that face each other first, then the other two.",
+      "vi": "Đổi chỗ hai quân đối diện nhau trước, rồi đến hai quân còn lại."
+    }
+  ],
+  "data": {
+    "rows": [
+      "#a#",
+      "a.b",
+      "#b#"
+    ],
+    "goal": [
+      "#b#",
+      "b.a",
+      "#a#"
+    ]
+  }
+}

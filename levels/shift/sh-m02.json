@@ -1,0 +1,38 @@
+{
+  "id": "sh-m02",
+  "type": "shift",
+  "difficulty": "medium",
+  "no": 4,
+  "prompt": {
+    "en": "Push rows and columns until they match the goal.",
+    "vi": "Đẩy các hàng và cột cho giống hình đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Get the two middle cells of the bottom row up first.",
+      "vi": "Đưa hai ô ở giữa hàng dưới cùng lên trước."
+    },
+    {
+      "en": "A row brings in the last cell, from the left.",
+      "vi": "Ô cuối cùng vào chỗ từ bên trái, nhờ một cú đẩy hàng."
+    }
+  ],
+  "data": {
+    "rows": [
+      "aaaa",
+      "baaa",
+      "abaa",
+      "abba"
+    ],
+    "goal": [
+      "aaaa",
+      "abba",
+      "abba",
+      "aaaa"
+    ]
+  }
+}

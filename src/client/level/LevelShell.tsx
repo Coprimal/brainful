@@ -1,4 +1,4 @@
-import type { ComponentChildren, ComponentType } from "preact";
+import type { ComponentChildren } from "preact";
 import {
   useCallback,
   useEffect,
@@ -14,7 +14,7 @@ import { useBoardTheme } from "../admin.ts";
 import { setBoardDone } from "../badges/unlock.ts";
 import { HelpDialog } from "../help/HelpDialog";
 import { type Locale, useLocale, useT } from "../i18n";
-import type { ArtProps, ClientType, ViewProps } from "../types/registry";
+import type { ClientType, ViewProps } from "../types/registry";
 import { Button } from "../ui/Button";
 import { DifficultyChip, LevelNo } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
@@ -32,10 +32,10 @@ import "./strings";
 
 type TopBarProps = {
   typeName: string;
+  /** The type's art tile, its logo in the bar. */
+  art?: ClientType["art"];
   /** The list of this type's levels. */
   typeHref?: string;
-  /** The type's logo, in place of its name. */
-  art?: ComponentType<ArtProps>;
   /** Null: no chip. */
   difficulty: LevelFile["difficulty"] | null;
   /** The level's number within its type, shown as "#n". */
@@ -100,23 +100,23 @@ export function ShellTopBar(props: TopBarProps) {
             <Icon name="back" size={20} />
           </a>
         )}
-        {Art ? (
-          <a
-            class="shell__art"
-            href={props.typeHref}
-            aria-label={props.typeName}
-            data-tip={props.typeName}
-          >
-            <Art size={32} />
-          </a>
-        ) : (
-          <a class="shell__type" href={props.typeHref}>
-            {props.typeName}
-          </a>
-        )}
-        {props.no !== undefined ? (
-          <LevelNo no={props.no} />
-        ) : props.by ? (
+        {Art &&
+          (props.by ? (
+            // Its name is nowhere else in the bar
+            <a
+              class="shell__art"
+              href={props.typeHref}
+              aria-label={props.typeName}
+              data-tip={props.typeName}
+            >
+              <Art size={36} />
+            </a>
+          ) : (
+            <span class="shell__art">
+              <Art size={36} />
+            </span>
+          ))}
+        {props.by ? (
           <span class="shell__made">
             <span class="shell__made-title">{props.label}</span>
             <span class="shell__made-by">
@@ -125,9 +125,20 @@ export function ShellTopBar(props: TopBarProps) {
             </span>
           </span>
         ) : (
-          props.label && <span class="level-no">{props.label}</span>
+          <div class="shell__title">
+            <div class="shell__name">
+              <a class="shell__type" href={props.typeHref}>
+                {props.typeName}
+              </a>
+              {props.no !== undefined ? (
+                <LevelNo no={props.no} />
+              ) : (
+                props.label && <span class="level-no">{props.label}</span>
+              )}
+            </div>
+            {chip}
+          </div>
         )}
-        {!props.by && chip}
         <span class="shell__spacer" />
         {props.timer}
         {/* On a phone these move to the bottom toolbar (.shell__more) */}
@@ -242,8 +253,7 @@ type ShellProps = {
   run: Run;
   /** The type's display name; the raw `type` shows when there is no entry. */
   typeName?: LocaleText;
-  /** The type's logo, for the top bar in place of its name. */
-  art?: ComponentType<ArtProps>;
+  art?: ClientType["art"];
   accent?: string;
   /** Hint draws on the board (bumps `hintKey`); else there are no hints. */
   boardHint?: boolean;
@@ -514,8 +524,8 @@ export function LevelShell({
     >
       <ShellTopBar
         typeName={name}
-        typeHref={`/type/${level.type}`}
         art={art}
+        typeHref={`/type/${level.type}`}
         no={level.no}
         label={run.label}
         by={run.by}

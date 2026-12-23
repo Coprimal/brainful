@@ -13,9 +13,11 @@ export function LevelSkeleton() {
       <div class="skel-level__bar">
         <div class="skel-level__row">
           <span class="skel skel--icon" />
-          <span class="skel skel--word" />
-          <span class="skel skel--chip" />
-          <span class="skel skel--chip" />
+          <span class="skel skel--art" />
+          <span class="skel-level__title">
+            <span class="skel skel--word" />
+            <span class="skel skel--chip" />
+          </span>
           <span class="skel-level__spacer" />
           <span class="skel skel--word" />
         </div>

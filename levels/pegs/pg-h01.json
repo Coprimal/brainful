@@ -1,0 +1,35 @@
+{
+  "id": "pg-h01",
+  "type": "pegs",
+  "difficulty": "hard",
+  "no": 5,
+  "prompt": {
+    "en": "Jump over pegs to take them off. Leave just one.",
+    "vi": "Nhảy qua để ăn viên khác, chừa lại một viên."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "At the start only three jumps are possible: one on the left, one on the right, one at the bottom.",
+      "vi": "Lúc đầu chỉ có ba cách nhảy: một bên trái, một bên phải, một ở dưới."
+    },
+    {
+      "en": "Think backwards: the last jump needs two pegs side by side and a hole behind one of them.",
+      "vi": "Nghĩ ngược lại: lần nhảy cuối cần hai viên cạnh nhau và một lỗ trống phía sau."
+    }
+  ],
+  "data": {
+    "rows": [
+      "##...##",
+      "##...##",
+      ".o....o",
+      ".o....o",
+      "..o..o.",
+      "##.o.##",
+      "##.o.##"
+    ]
+  }
+}

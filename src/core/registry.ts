@@ -17,6 +17,7 @@ import * as maze from "./types/maze.ts";
 import * as mirror from "./types/mirror.ts";
 import * as nonogram from "./types/nonogram.ts";
 import * as patch from "./types/patch.ts";
+import * as pegs from "./types/pegs.ts";
 import * as pipes from "./types/pipes.ts";
 import * as push from "./types/push.ts";
 import * as pyramid from "./types/pyramid.ts";
@@ -24,11 +25,13 @@ import * as river from "./types/river.ts";
 import * as robot from "./types/robot.ts";
 import * as roll from "./types/roll.ts";
 import * as scales from "./types/scales.ts";
+import * as shift from "./types/shift.ts";
 import * as sight from "./types/sight.ts";
 import * as slide from "./types/slide.ts";
 import * as stroke from "./types/stroke.ts";
 import * as sudoku6 from "./types/sudoku6.ts";
 import * as sums from "./types/sums.ts";
+import * as swap from "./types/swap.ts";
 import * as trail from "./types/trail.ts";
 
 export type LevelType = {
@@ -81,6 +84,9 @@ export const registry = {
   roll,
   sight,
   fleet,
+  pegs,
+  swap,
+  shift,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

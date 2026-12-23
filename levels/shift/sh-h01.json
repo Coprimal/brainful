@@ -1,0 +1,36 @@
+{
+  "id": "sh-h01",
+  "type": "shift",
+  "difficulty": "hard",
+  "no": 5,
+  "prompt": {
+    "en": "Push rows and columns until they match the goal.",
+    "vi": "Đẩy các hàng và cột cho giống hình đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "The shortest way starts with a column.",
+      "vi": "Cách ngắn nhất bắt đầu bằng một cột."
+    },
+    {
+      "en": "Do not count the cells that fit: a good push may not add any.",
+      "vi": "Đừng đếm số ô đã khớp: có cú đẩy tốt mà không thêm ô nào khớp."
+    }
+  ],
+  "data": {
+    "rows": [
+      "bba",
+      "aca",
+      "ccb"
+    ],
+    "goal": [
+      "aaa",
+      "bbb",
+      "ccc"
+    ]
+  }
+}

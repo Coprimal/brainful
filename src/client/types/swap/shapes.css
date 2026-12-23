@@ -1,0 +1,44 @@
+/* The swap board's drawings (Shapes.tsx). Colors only from --board-*. */
+
+.swap-cell {
+  fill: color-mix(in oklab, var(--board-line) 45%, var(--board-cell));
+}
+
+.swap-piece.is-a {
+  fill: var(--board-sym-a);
+}
+
+.swap-piece.is-b {
+  fill: var(--board-sym-b);
+}
+
+.swap-piece.is-a .swap-piece__mark {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 0.06;
+}
+
+.swap-piece.is-b .swap-piece__mark {
+  fill: var(--board-cell);
+}
+
+/* This place is as in the goal */
+.swap-tick {
+  fill: var(--board-ok);
+  /* Once the piece has landed */
+  animation: fade-in var(--dur-fast) var(--ease-out) var(--dur-base) backwards;
+}
+
+.swap-tick path {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 0.05;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.swap-picture {
+  display: block;
+  width: 100%;
+  height: auto;
+}

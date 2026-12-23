@@ -113,6 +113,9 @@ const ACCENT_HUES = [
   "wine",
   "ultra",
   "cobalt",
+  "fuchsia",
+  "leaf",
+  "grape",
 ];
 const NEUTRALS = [
   "page",
@@ -580,6 +583,7 @@ function ShellBarSection() {
     <Section title={t("styleguide.shellBar")}>
       <ShellTopBar
         typeName="Trail"
+        art={clientTypes.trail.art}
         no={2}
         difficulty="medium"
         timer={<Timer seconds={60} limit={180} />}

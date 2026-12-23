@@ -1,0 +1,33 @@
+{
+  "id": "pg-m02",
+  "type": "pegs",
+  "difficulty": "medium",
+  "no": 4,
+  "prompt": {
+    "en": "Jump over pegs to take them off. Leave just one.",
+    "vi": "Nhảy qua để ăn viên khác, chừa lại một viên."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Before you jump, look at the pegs that stay behind: each one needs a neighbor again.",
+      "vi": "Trước khi nhảy, nhìn các viên còn lại: viên nào cũng cần có viên khác đến cạnh."
+    },
+    {
+      "en": "The same peg may jump several times in a row.",
+      "vi": "Một viên có thể nhảy nhiều lần liên tiếp."
+    }
+  ],
+  "data": {
+    "rows": [
+      "#.o.#",
+      "#o.o#",
+      "...o.",
+      "#.o.#",
+      "#.o.#"
+    ]
+  }
+}

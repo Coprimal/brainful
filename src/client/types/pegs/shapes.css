@@ -1,0 +1,23 @@
+/* The pegs board's drawings (Shapes.tsx). Colors only from --board-*. */
+
+.pegs-hole {
+  fill: color-mix(in oklab, var(--board-line-strong) 55%, var(--board-cell));
+}
+
+.pegs-peg {
+  fill: var(--board-accent);
+  transition: fill var(--dur-base) var(--ease-out);
+}
+
+.pegs-peg__shine {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 0.06;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+/* No way to leave a single peg any more */
+.pegs-peg.is-dead {
+  fill: var(--board-error);
+}

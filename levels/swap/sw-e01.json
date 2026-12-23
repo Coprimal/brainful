@@ -1,0 +1,32 @@
+{
+  "id": "sw-e01",
+  "type": "swap",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Move the pieces until they match the goal.",
+    "vi": "Đưa các quân về đúng như hình đích."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "A piece steps into the empty cell beside it, or jumps over one piece into it.",
+      "vi": "Một quân bước vào ô trống bên cạnh, hoặc nhảy qua một quân để vào ô trống."
+    },
+    {
+      "en": "Take one step first. Then the other piece can jump over it.",
+      "vi": "Bước một bước trước. Sau đó quân kia nhảy qua được."
+    }
+  ],
+  "data": {
+    "rows": [
+      "a.b"
+    ],
+    "goal": [
+      "b.a"
+    ]
+  }
+}

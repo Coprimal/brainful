@@ -21,6 +21,7 @@ import { maze } from "./maze/entry.ts";
 import { mirror } from "./mirror/entry.ts";
 import { nonogram } from "./nonogram/entry.ts";
 import { patch } from "./patch/entry.ts";
+import { pegs } from "./pegs/entry.ts";
 import { pipes } from "./pipes/entry.ts";
 import { push } from "./push/entry.ts";
 import { pyramid } from "./pyramid/entry.ts";
@@ -28,11 +29,13 @@ import { river } from "./river/entry.ts";
 import { robot } from "./robot/entry.ts";
 import { roll } from "./roll/entry.ts";
 import { scales } from "./scales/entry.ts";
+import { shift } from "./shift/entry.ts";
 import { sight } from "./sight/entry.ts";
 import { slide } from "./slide/entry.ts";
 import { stroke } from "./stroke/entry.ts";
 import { sudoku6 } from "./sudoku6/entry.ts";
 import { sums } from "./sums/entry.ts";
+import { swap } from "./swap/entry.ts";
 import { trail } from "./trail/entry.ts";
 
 // Client side of the puzzle types: one folder per type (`<type>/`), its view
@@ -136,6 +139,9 @@ export const clientTypes = {
   roll,
   sight,
   fleet,
+  pegs,
+  swap,
+  shift,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */
