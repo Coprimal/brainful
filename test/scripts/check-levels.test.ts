@@ -220,6 +220,21 @@ describe("levels:check", () => {
       'levels/blocks/k-e01.json: [time-limit] type "blocks" does not allow timeLimit',
     );
   });
+
+  it("wants a timeLimit on exactly the timed difficulties of a type", () => {
+    const dir = fixture();
+    const set = (id: string, timeLimit: number | undefined) => {
+      const path = join(dir, "levels", "flags", `${id}.json`);
+      const raw = JSON.parse(readFileSync(path, "utf8"));
+      writeFileSync(path, JSON.stringify({ ...raw, timeLimit }));
+    };
+    set("fg-m01", undefined);
+    set("fg-e01", 60);
+    const r = check(dir);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("levels/flags/fg-m01.json: [time-limit]");
+    expect(r.stderr).toContain("levels/flags/fg-e01.json: [time-limit]");
+  });
 });
 
 describe("unstamped levels", () => {

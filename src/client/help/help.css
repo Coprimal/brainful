@@ -163,6 +163,50 @@
   text-align: start;
 }
 
+/* A tab per mechanic (GuideTabs.tsx) */
+.guide-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background: var(--subtle);
+}
+
+.guide-tabs button {
+  flex: 1;
+  min-width: 0;
+  height: var(--control-h-sm);
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: calc(var(--radius-md) - 3px);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.guide-tabs button[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .guide-tabs button:hover {
+    color: var(--ink);
+  }
+}
+
+.guide-lesson {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
 /* A type's rules under the demo: a tiny board and a line of words each */
 .guide-rules {
   display: flex;

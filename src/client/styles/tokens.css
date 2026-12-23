@@ -63,6 +63,7 @@
   --grape: #5a0078;
   --olive: #645a00;
   --lilac: #b4b4f0;
+  --scarlet: #e01414;
 
   /* Neutrals */
   --page: #ffffff;
@@ -116,6 +117,7 @@
   --accent-shift: var(--grape);
   --accent-twist: var(--olive);
   --accent-jump: var(--lilac);
+  --accent-flags: var(--scarlet);
 
   /* Spacing */
   --space-1: 4px;

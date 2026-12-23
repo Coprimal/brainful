@@ -1,0 +1,110 @@
+{
+  "id": "fg-m02",
+  "type": "flags",
+  "difficulty": "medium",
+  "no": 4,
+  "prompt": {
+    "en": "Pick the country each flag belongs to.",
+    "vi": "Chọn đúng tên nước của từng lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "timeLimit": 90,
+  "hints": [
+    {
+      "en": "Both have a small British flag and stars. New Zealand's four stars are red, Australia's stars are white.",
+      "vi": "Cả hai đều có cờ Anh nhỏ và các ngôi sao. Bốn ngôi sao của New Zealand màu đỏ, sao của Úc màu trắng."
+    },
+    {
+      "en": "Red cross on blue is Iceland, blue cross on red is Norway.",
+      "vi": "Chữ thập đỏ trên nền xanh là Iceland, chữ thập xanh trên nền đỏ là Na Uy."
+    }
+  ],
+  "data": {
+    "show": "flag",
+    "questions": [
+      {
+        "ask": "gr",
+        "others": [
+          "il",
+          "cy",
+          "al"
+        ]
+      },
+      {
+        "ask": "pt",
+        "others": [
+          "es",
+          "it",
+          "br"
+        ]
+      },
+      {
+        "ask": "no",
+        "others": [
+          "is",
+          "se",
+          "fi"
+        ]
+      },
+      {
+        "ask": "ma",
+        "others": [
+          "dz",
+          "tn",
+          "eg"
+        ]
+      },
+      {
+        "ask": "be",
+        "others": [
+          "fr",
+          "nl",
+          "at"
+        ]
+      },
+      {
+        "ask": "nz",
+        "others": [
+          "au",
+          "gb",
+          "fj"
+        ]
+      },
+      {
+        "ask": "ph",
+        "others": [
+          "cz",
+          "cu",
+          "id"
+        ]
+      },
+      {
+        "ask": "co",
+        "others": [
+          "ec",
+          "pe",
+          "br"
+        ]
+      },
+      {
+        "ask": "sa",
+        "others": [
+          "pk",
+          "ir",
+          "iq"
+        ]
+      },
+      {
+        "ask": "pl",
+        "others": [
+          "cz",
+          "at",
+          "lt"
+        ]
+      }
+    ]
+  }
+}

@@ -1,51 +1,8 @@
-/* The robot guide: the tabs; the demo's map, its rows with the tools, and Run;
+/* The robot guide: the demo's map, its rows with the tools, and Run;
    then the rules (their list is .guide-rules in help.css). */
 
-.robotg-tabs {
-  display: flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: var(--radius-md);
-  background: var(--subtle);
-}
-
-.robotg-tabs button {
-  flex: 1;
-  min-width: 0;
-  height: var(--control-h-sm);
-  padding: 0 var(--space-1);
-  border: 0;
-  border-radius: calc(var(--radius-md) - 3px);
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: var(--text-sm);
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: color var(--dur-fast) var(--ease-out);
-}
-
-.robotg-tabs button[aria-selected="true"] {
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: var(--shadow-sm);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .robotg-tabs button:hover {
-    color: var(--ink);
-  }
-}
-
-.robotg-lesson {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
 /* The tiles bring their own space above and below */
-.robotg-lesson .guide-rules {
+#robotg-lesson .guide-rules {
   gap: var(--space-1);
 }
 

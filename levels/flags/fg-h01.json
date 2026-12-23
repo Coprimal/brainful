@@ -1,0 +1,150 @@
+{
+  "id": "fg-h01",
+  "type": "flags",
+  "difficulty": "hard",
+  "no": 5,
+  "prompt": {
+    "en": "Pick the flag of each country.",
+    "vi": "Chọn đúng lá cờ của từng nước."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "timeLimit": 120,
+  "hints": [
+    {
+      "en": "Qatar's flag is dark maroon with nine points, Bahrain's is bright red with five.",
+      "vi": "Cờ Qatar màu đỏ sẫm với chín mũi nhọn, cờ Bahrain màu đỏ tươi với năm mũi."
+    },
+    {
+      "en": "Syria's flag has three red stars in a row, on white between green and black.",
+      "vi": "Cờ Syria có ba ngôi sao đỏ xếp hàng, trên sọc trắng giữa sọc xanh lá và sọc đen."
+    }
+  ],
+  "data": {
+    "show": "name",
+    "questions": [
+      {
+        "ask": "is",
+        "others": [
+          "no",
+          "gb",
+          "do"
+        ]
+      },
+      {
+        "ask": "ci",
+        "others": [
+          "ie",
+          "it",
+          "ne"
+        ]
+      },
+      {
+        "ask": "lu",
+        "others": [
+          "nl",
+          "py",
+          "ru"
+        ]
+      },
+      {
+        "ask": "qa",
+        "others": [
+          "bh",
+          "lv",
+          "at"
+        ]
+      },
+      {
+        "ask": "si",
+        "others": [
+          "sk",
+          "ru",
+          "rs"
+        ]
+      },
+      {
+        "ask": "jo",
+        "others": [
+          "ps",
+          "sd",
+          "kw"
+        ]
+      },
+      {
+        "ask": "ve",
+        "others": [
+          "co",
+          "ec",
+          "am"
+        ]
+      },
+      {
+        "ask": "ad",
+        "others": [
+          "ro",
+          "md",
+          "be"
+        ]
+      },
+      {
+        "ask": "sv",
+        "others": [
+          "hn",
+          "ni",
+          "gt"
+        ]
+      },
+      {
+        "ask": "so",
+        "others": [
+          "fm",
+          "hn",
+          "mm"
+        ]
+      },
+      {
+        "ask": "cr",
+        "others": [
+          "th",
+          "kp",
+          "is"
+        ]
+      },
+      {
+        "ask": "ml",
+        "others": [
+          "sn",
+          "gn",
+          "cm"
+        ]
+      },
+      {
+        "ask": "sy",
+        "others": [
+          "iq",
+          "ye",
+          "eg"
+        ]
+      },
+      {
+        "ask": "lr",
+        "others": [
+          "us",
+          "my",
+          "tg"
+        ]
+      },
+      {
+        "ask": "bo",
+        "others": [
+          "gh",
+          "et",
+          "lt"
+        ]
+      }
+    ]
+  }
+}

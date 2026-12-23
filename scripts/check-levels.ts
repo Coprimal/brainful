@@ -20,7 +20,8 @@ the schema does not know (anywhere in the level, \`data\` included); only
 regular files (no symlinks); levels/<type>/<id>.json matches its type and id;
 unique IDs; \`no\` and \`added\` both there or both missing (a new level leaves
 them out, \`pnpm levels:stamp\` writes them when it is published); each \`no\`
-unique within its type; \`timeLimit\` only on a type that allows it; a type
+unique within its type; \`timeLimit\` only on a type that allows it, and
+where a type lists its \`timed\` difficulties on exactly those; a type
 with a \`unique\` hook needs exactly one solution, any other type a
 \`solution\` that its \`verify\` accepts; an easy level of a type with a
 \`direct\` hook never needs a guess; hints (optional) are 1-3
@@ -123,6 +124,16 @@ function checkType(path: string, level: LevelFile, raw: unknown): void {
   }
   if (level.timeLimit !== undefined && !lt.allowsTimeLimit) {
     fail(path, "time-limit", `type "${level.type}" does not allow timeLimit`);
+  }
+  if (lt.timed !== undefined) {
+    const timed = lt.timed.includes(level.difficulty);
+    if (timed !== (level.timeLimit !== undefined)) {
+      fail(
+        path,
+        "time-limit",
+        `a level of type "${level.type}" and difficulty "${level.difficulty}" ${timed ? "needs a" : "has no"} timeLimit`,
+      );
+    }
   }
   const data = lt.schema.safeParse(level.data);
   if (!data.success) {

@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "5.3.1",
+    "flag-icons": "7.9.0",
     "preact": "^11.2.0",
     "preact-iso": "^2.12.2",
     "zod": "^4.6.7"
