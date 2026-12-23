@@ -1,0 +1,150 @@
+{
+  "id": "fg-h02",
+  "type": "flags",
+  "difficulty": "hard",
+  "no": 6,
+  "prompt": {
+    "en": "Pick the country each flag belongs to.",
+    "vi": "Chọn đúng tên nước của từng lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "timeLimit": 120,
+  "hints": [
+    {
+      "en": "Red, yellow and green upright: Guinea begins with red on the left, Mali with green.",
+      "vi": "Đỏ, vàng, xanh lá theo chiều dọc: cờ Guinea bắt đầu bằng đỏ ở bên trái, cờ Mali bắt đầu bằng xanh lá."
+    },
+    {
+      "en": "Five blue stars on the white stripe are Honduras. El Salvador and Nicaragua have a coat of arms there.",
+      "vi": "Năm ngôi sao xanh trên sọc trắng là Honduras. El Salvador và Nicaragua có quốc huy ở chỗ đó."
+    }
+  ],
+  "data": {
+    "show": "flag",
+    "questions": [
+      {
+        "ask": "tn",
+        "others": [
+          "tr",
+          "dz",
+          "az"
+        ]
+      },
+      {
+        "ask": "ro",
+        "others": [
+          "md",
+          "ad",
+          "be"
+        ]
+      },
+      {
+        "ask": "uy",
+        "others": [
+          "ar",
+          "gr",
+          "cu"
+        ]
+      },
+      {
+        "ask": "bg",
+        "others": [
+          "hu",
+          "lt",
+          "by"
+        ]
+      },
+      {
+        "ask": "sk",
+        "others": [
+          "si",
+          "rs",
+          "hr"
+        ]
+      },
+      {
+        "ask": "ae",
+        "others": [
+          "kw",
+          "jo",
+          "om"
+        ]
+      },
+      {
+        "ask": "ec",
+        "others": [
+          "co",
+          "ve",
+          "pe"
+        ]
+      },
+      {
+        "ask": "gh",
+        "others": [
+          "bo",
+          "sn",
+          "et"
+        ]
+      },
+      {
+        "ask": "py",
+        "others": [
+          "lu",
+          "nl",
+          "uy"
+        ]
+      },
+      {
+        "ask": "bh",
+        "others": [
+          "qa",
+          "mt",
+          "ge"
+        ]
+      },
+      {
+        "ask": "tz",
+        "others": [
+          "kn",
+          "ke",
+          "mz"
+        ]
+      },
+      {
+        "ask": "hn",
+        "others": [
+          "sv",
+          "ni",
+          "gt"
+        ]
+      },
+      {
+        "ask": "ye",
+        "others": [
+          "eg",
+          "iq",
+          "sy"
+        ]
+      },
+      {
+        "ask": "gn",
+        "others": [
+          "ml",
+          "sn",
+          "bj"
+        ]
+      },
+      {
+        "ask": "tl",
+        "others": [
+          "pg",
+          "ph",
+          "mz"
+        ]
+      }
+    ]
+  }
+}

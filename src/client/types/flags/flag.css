@@ -1,0 +1,34 @@
+/* One flag: a fixed 4:3 tile with a thin border, for white flags. */
+
+.flag-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--flag-radius, 8px);
+  background: var(--board-clue-bg);
+  overflow: hidden;
+}
+
+.flag-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in oklab, var(--board-ink) 22%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.flag-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.flag-tile img[data-ready] {
+  opacity: 1;
+}

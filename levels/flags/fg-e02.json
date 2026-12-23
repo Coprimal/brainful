@@ -1,0 +1,89 @@
+{
+  "id": "fg-e02",
+  "type": "flags",
+  "difficulty": "easy",
+  "no": 2,
+  "prompt": {
+    "en": "Pick the country each flag belongs to.",
+    "vi": "Chọn đúng tên nước của từng lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Red with five yellow stars, one large and four small: that is China's flag.",
+      "vi": "Nền đỏ với năm ngôi sao vàng, một to bốn nhỏ: đó là cờ Trung Quốc."
+    }
+  ],
+  "data": {
+    "show": "flag",
+    "questions": [
+      {
+        "ask": "cn",
+        "others": [
+          "jp",
+          "th",
+          "kr"
+        ]
+      },
+      {
+        "ask": "gb",
+        "others": [
+          "fr",
+          "de",
+          "us"
+        ]
+      },
+      {
+        "ask": "it",
+        "others": [
+          "es",
+          "br",
+          "gb"
+        ]
+      },
+      {
+        "ask": "es",
+        "others": [
+          "pt",
+          "it",
+          "gr"
+        ]
+      },
+      {
+        "ask": "in",
+        "others": [
+          "cn",
+          "th",
+          "ph"
+        ]
+      },
+      {
+        "ask": "au",
+        "others": [
+          "ca",
+          "za",
+          "br"
+        ]
+      },
+      {
+        "ask": "ch",
+        "others": [
+          "fr",
+          "se",
+          "be"
+        ]
+      },
+      {
+        "ask": "th",
+        "others": [
+          "vn",
+          "la",
+          "my"
+        ]
+      }
+    ]
+  }
+}

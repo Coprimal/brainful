@@ -60,6 +60,15 @@ export function checkLevel(level: LevelFile, raw: unknown): Problem[] {
   if (level.timeLimit !== undefined && !lt.allowsTimeLimit) {
     fail("time-limit", `type "${level.type}" does not allow timeLimit`);
   }
+  if (lt.timed !== undefined) {
+    const timed = lt.timed.includes(level.difficulty);
+    if (timed !== (level.timeLimit !== undefined)) {
+      fail(
+        "time-limit",
+        `a level of type "${level.type}" and difficulty "${level.difficulty}" ${timed ? "needs a" : "has no"} timeLimit`,
+      );
+    }
+  }
   const data = lt.schema.safeParse(level.data);
   if (!data.success) {
     fail("data-schema", issues(data.error));

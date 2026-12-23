@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import type { Level } from "./level.ts";
+import type { Difficulty, Level } from "./level.ts";
 import type { Rating } from "./rating.ts";
 import * as answer from "./types/answer.ts";
 import * as balance from "./types/balance.ts";
@@ -7,6 +7,7 @@ import * as blocks from "./types/blocks.ts";
 import * as cards from "./types/cards.ts";
 import type { VerifyResult } from "./types/common.ts";
 import * as fence from "./types/fence.ts";
+import * as flags from "./types/flags.ts";
 import * as fleet from "./types/fleet.ts";
 import * as gems from "./types/gems.ts";
 import * as jump from "./types/jump.ts";
@@ -40,6 +41,8 @@ export type LevelType = {
   schema: z.ZodType;
   verify(level: Level, submission: unknown): VerifyResult;
   allowsTimeLimit: boolean;
+  /** Levels of these difficulties need a time limit, the others have none. */
+  timed?: readonly Difficulty[];
   /** A submission `verify` accepts, for admin mode; null when none is found. */
   solution(data: unknown): unknown;
   unique?(data: unknown): "unique" | "none" | "multiple" | "unknown";
@@ -93,6 +96,7 @@ export const registry = {
   shift,
   twist,
   jump,
+  flags,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

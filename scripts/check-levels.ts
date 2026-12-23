@@ -21,7 +21,8 @@ regular files (no symlinks); levels/<type>/<id>.json matches its type and id;
 unique IDs; \`no\` and \`added\` both there or both missing (a new level leaves
 them out, \`pnpm levels:stamp\` writes them when it is published); each \`no\`
 unique within its type; no two levels of a type with the same board;
-\`timeLimit\` only on a type that allows it; a type
+\`timeLimit\` only on a type that allows it, and where a type lists its
+\`timed\` difficulties on exactly those; a type
 with a \`unique\` hook needs exactly one solution, any other type a
 \`solution\` that its \`verify\` accepts; an easy level of a type with a
 \`direct\` hook never needs a guess; hints (optional) are 1-3

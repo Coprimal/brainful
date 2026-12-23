@@ -1,0 +1,89 @@
+{
+  "id": "fg-e01",
+  "type": "flags",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Pick the flag of each country.",
+    "vi": "Chọn đúng lá cờ của từng nước."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "hints": [
+    {
+      "en": "Japan's flag is a red circle on white. No other flag here is that plain.",
+      "vi": "Cờ Nhật Bản là hình tròn đỏ trên nền trắng. Không lá cờ nào khác ở đây đơn giản như vậy."
+    }
+  ],
+  "data": {
+    "show": "name",
+    "questions": [
+      {
+        "ask": "vn",
+        "others": [
+          "fr",
+          "jp",
+          "br"
+        ]
+      },
+      {
+        "ask": "jp",
+        "others": [
+          "us",
+          "de",
+          "se"
+        ]
+      },
+      {
+        "ask": "us",
+        "others": [
+          "kr",
+          "it",
+          "gr"
+        ]
+      },
+      {
+        "ask": "fr",
+        "others": [
+          "cn",
+          "gb",
+          "ca"
+        ]
+      },
+      {
+        "ask": "br",
+        "others": [
+          "in",
+          "jp",
+          "ch"
+        ]
+      },
+      {
+        "ask": "ca",
+        "others": [
+          "vn",
+          "es",
+          "gr"
+        ]
+      },
+      {
+        "ask": "de",
+        "others": [
+          "us",
+          "ua",
+          "br"
+        ]
+      },
+      {
+        "ask": "kr",
+        "others": [
+          "cn",
+          "fr",
+          "au"
+        ]
+      }
+    ]
+  }
+}

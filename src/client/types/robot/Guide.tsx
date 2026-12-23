@@ -1,4 +1,4 @@
-import { useRef, useState } from "preact/hooks";
+import { GuideTabs } from "../../help/GuideTabs";
 import { TapDemo } from "../../help/TapDemo";
 import type { Locale } from "../../i18n";
 import { Icon } from "../../ui/Icon";
@@ -180,52 +180,19 @@ function Rules({ rules, locale }: { rules: Lesson["rules"]; locale: Locale }) {
 }
 
 export default function RobotGuide({ locale }: GuideProps) {
-  const [on, setOn] = useState(0);
-  const tabs = useRef<HTMLDivElement>(null);
-  const lesson = LESSONS[on];
-  /** The arrow keys go through the tabs, around the ends. */
-  const onKeyDown = (e: KeyboardEvent) => {
-    const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-    if (!by || e.altKey || e.ctrlKey || e.metaKey) return;
-    e.preventDefault();
-    const next = (on + by + LESSONS.length) % LESSONS.length;
-    setOn(next);
-    tabs.current?.querySelectorAll("button")[next]?.focus();
-  };
   return (
-    <>
-      <div
-        ref={tabs}
-        class="robotg-tabs"
-        role="tablist"
-        aria-labelledby="help-title"
-        onKeyDown={onKeyDown}
-      >
-        {LESSONS.map(({ id, name }, i) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            id={`robotg-tab-${id}`}
-            aria-selected={i === on}
-            aria-controls="robotg-lesson"
-            tabIndex={i === on ? 0 : -1}
-            onClick={() => setOn(i)}
-          >
-            {name[locale]}
-          </button>
-        ))}
-      </div>
-      <div
-        id="robotg-lesson"
-        class="robotg-lesson"
-        role="tabpanel"
-        aria-labelledby={`robotg-tab-${lesson?.id}`}
-      >
-        {/* A new demo per tab: it starts from the beginning */}
-        <Demo key={on} index={on} locale={locale} />
-        {lesson && <Rules rules={lesson.rules} locale={locale} />}
-      </div>
-    </>
+    <GuideTabs
+      id="robotg"
+      names={LESSONS.map(({ name }) => name)}
+      locale={locale}
+    >
+      {(on) => (
+        <>
+          {/* A new demo per tab: it starts from the beginning */}
+          <Demo key={on} index={on} locale={locale} />
+          <Rules rules={LESSONS[on]?.rules ?? []} locale={locale} />
+        </>
+      )}
+    </GuideTabs>
   );
 }

@@ -1,0 +1,110 @@
+{
+  "id": "fg-m01",
+  "type": "flags",
+  "difficulty": "medium",
+  "no": 3,
+  "prompt": {
+    "en": "Pick the flag of each country.",
+    "vi": "Chọn đúng lá cờ của từng nước."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-23",
+  "timeLimit": 90,
+  "hints": [
+    {
+      "en": "Egypt and Iraq share the same three stripes. Egypt's has a golden eagle, Iraq's has green writing.",
+      "vi": "Cờ Ai Cập và Iraq có ba sọc giống nhau. Cờ Ai Cập có đại bàng vàng, cờ Iraq có chữ màu xanh lá."
+    },
+    {
+      "en": "Ireland and Ivory Coast have the same colors the other way round. Ireland's starts with green on the left.",
+      "vi": "Cờ Ireland và Bờ Biển Ngà cùng màu nhưng ngược nhau. Cờ Ireland có màu xanh lá ở bên trái."
+    }
+  ],
+  "data": {
+    "show": "name",
+    "questions": [
+      {
+        "ask": "se",
+        "others": [
+          "fi",
+          "dk",
+          "ua"
+        ]
+      },
+      {
+        "ask": "tr",
+        "others": [
+          "ma",
+          "pk",
+          "cn"
+        ]
+      },
+      {
+        "ask": "ie",
+        "others": [
+          "ci",
+          "it",
+          "fr"
+        ]
+      },
+      {
+        "ask": "ar",
+        "others": [
+          "uy",
+          "gr",
+          "il"
+        ]
+      },
+      {
+        "ask": "ua",
+        "others": [
+          "se",
+          "kz",
+          "ro"
+        ]
+      },
+      {
+        "ask": "my",
+        "others": [
+          "us",
+          "vn",
+          "sg"
+        ]
+      },
+      {
+        "ask": "ke",
+        "others": [
+          "za",
+          "jm",
+          "gh"
+        ]
+      },
+      {
+        "ask": "pk",
+        "others": [
+          "sa",
+          "bd",
+          "tr"
+        ]
+      },
+      {
+        "ask": "eg",
+        "others": [
+          "iq",
+          "at",
+          "hu"
+        ]
+      },
+      {
+        "ask": "cl",
+        "others": [
+          "cz",
+          "cu",
+          "pa"
+        ]
+      }
+    ]
+  }
+}
