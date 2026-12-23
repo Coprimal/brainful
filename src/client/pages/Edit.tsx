@@ -66,13 +66,21 @@ export function Edit({ id = "" }: { id?: string }) {
   return <OpenLevel key={`${owner.id} ${id}`} id={id} owner={owner} />;
 }
 
-function BackLink() {
+/** Stays while the page scrolls; without `children`, only the way back. */
+function TopBar({ children }: { children?: ComponentChildren }) {
   const t = useT();
   return (
-    <a class="back" href="/create">
-      <Icon name="back" size={16} />
-      {t("create.title")}
-    </a>
+    <div class="edit__top">
+      <a
+        class="edit__back btn btn--icon btn--md btn--ghost"
+        href="/create"
+        aria-label={t("common.back")}
+        data-tip={t("common.back")}
+      >
+        <Icon name="back" size={16} />
+      </a>
+      {children}
+    </div>
   );
 }
 
@@ -80,7 +88,7 @@ function BackLink() {
 function Message({ children }: { children: ComponentChildren }) {
   return (
     <section class="page-body">
-      <BackLink />
+      <TopBar />
       <div class="edit__message">{children}</div>
     </section>
   );
@@ -93,7 +101,7 @@ function Loading({ children }: { children?: ComponentChildren }) {
   if (query.play === "1") return <LevelSkeleton />;
   return (
     <section class="page-body" aria-busy="true">
-      <BackLink />
+      <TopBar />
       <div class="skel-level__stage">
         <span class="skel skel--board" />
         <span class="wait" role="status" aria-label={t("common.loading")}>
@@ -351,23 +359,15 @@ function Editor({
   const Board = editor.default;
   return (
     <section class="page-body edit">
-      <div class="edit__top">
-        <BackLink />
-        <span class="edit__type">
-          <span class="note">{client.name[locale]}</span>
-          <Button
-            variant="secondary"
-            size="sm"
-            icon="help"
-            onClick={() => setHelpOpen(true)}
-          >
-            {t("level.help")}
-          </Button>
-        </span>
-      </div>
-      <h1 class="sr-only">{`${client.name[locale]}: ${title}`}</h1>
-      <TitleField draft={draft} state={state} disabled={!editable} />
-      <div class="edit__bar">
+      <TopBar>
+        <span class="edit__type">{client.name[locale]}</span>
+        <Button
+          variant="icon"
+          icon="help"
+          label={t("level.help")}
+          data-tip={t("level.help")}
+          onClick={() => setHelpOpen(true)}
+        />
         {!readOnly && (
           <>
             <Button
@@ -393,13 +393,16 @@ function Editor({
         {!readOnly && (
           <Button
             icon="play"
+            class="edit__play"
             disabled={!editable || !playable}
             onClick={() => route(`${address}?play=1`)}
           >
-            {t("edit.play")}
+            <span>{t("edit.play")}</span>
           </Button>
         )}
-      </div>
+      </TopBar>
+      <h1 class="sr-only">{`${client.name[locale]}: ${title}`}</h1>
+      <TitleField draft={draft} state={state} disabled={!editable} />
       {/* Above a board that takes no edits. One that is being drawn on must
           not move, so there it comes below. */}
       {!editable && notice}

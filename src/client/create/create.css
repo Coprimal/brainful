@@ -67,19 +67,61 @@
   gap: var(--space-2);
 }
 
-/* The editor */
-.edit__top,
-.edit__label,
-.edit__bar {
+/* The editor. Its bar, a full-width band like the one of a level that is
+   played (.shell__bar), stays below the site's bar (49px) */
+.page:has(> * > .edit__top) {
+  padding-top: 0;
+}
+
+/* What gets the focus is not scrolled under the two bars */
+html:has(.edit__top) {
+  scroll-padding-top: calc(110px + env(safe-area-inset-top));
+}
+
+.edit__top {
+  position: sticky;
+  top: calc(49px + env(safe-area-inset-top));
+  z-index: 3; /* over the board and its tooltips */
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
+  gap: var(--space-1);
+  padding: var(--space-2) 0;
+}
+
+.edit__top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--subtle);
+  box-shadow:
+    0 0 0 100vmax var(--subtle),
+    0 1px 0 100vmax var(--line);
+  clip-path: inset(0 -100vmax -1px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* The default hover tint is the bar's own colour */
+  .edit__top .btn--icon:hover:not(:disabled) {
+    background: var(--line);
+  }
+}
+
+/* Its glyph on the column's edge */
+.edit__back {
+  margin-inline-start: calc((16px - var(--control-h)) / 2);
+  text-decoration: none;
 }
 
 .edit__type {
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.edit__label {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-2);
 }
 
@@ -90,18 +132,15 @@
   gap: var(--space-3);
 }
 
-.edit__bar {
-  min-height: 40px;
-}
-
 .edit__redo .icon {
   transform: scaleX(-1);
 }
 
-/* At most two lines, so the bar and the board below keep their place */
+/* At most two lines, so the bar keeps its height */
 .edit__saved {
   flex: 1 1 0;
   min-width: 0;
+  margin-inline: var(--space-1);
   color: var(--muted);
   font-size: var(--text-xs);
   line-height: var(--leading-snug);
@@ -130,6 +169,22 @@
 @media (max-width: 720px) {
   .edit__notice {
     bottom: calc(57px + var(--space-2) + env(safe-area-inset-bottom));
+  }
+}
+
+/* Room for what was saved: only the icon, the word stays for screen readers */
+@media (max-width: 480px) {
+  .edit__play {
+    width: var(--control-h);
+    padding: 0;
+  }
+
+  .edit__play > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 

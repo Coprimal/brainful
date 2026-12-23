@@ -44,7 +44,7 @@ addMessages({
 
     "save.saved": "Saved",
     "save.saving": "Saving…",
-    "save.offline": "Not sent yet, kept in this browser",
+    "save.offline": "Not sent, kept on this device",
     "save.notLoaded": "No connection. Trying again…",
     "save.not": "Not saved",
     "save.locked": "View only",
@@ -121,7 +121,7 @@ addMessages({
 
     "save.saved": "Đã lưu",
     "save.saving": "Đang lưu…",
-    "save.offline": "Chưa gửi được, đang giữ trong trình duyệt này",
+    "save.offline": "Chưa gửi, đang giữ trên máy này",
     "save.notLoaded": "Không có kết nối. Đang thử lại…",
     "save.not": "Chưa lưu",
     "save.locked": "Chỉ xem",
