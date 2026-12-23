@@ -566,6 +566,274 @@ export const ANIMAL_HEADS: Record<Animal, () => JSX.Element> = {
       <ellipse cx="24" cy="34.5" rx="3.6" ry="2.8" class="avatar-ink" />
     </>
   ),
+
+  // Two knobbed horns, brown patches on a long face
+  giraffe: () => (
+    <>
+      <Pair>
+        <path d="M17 15L15.5 8.5H19.5L22 14Z" class="avatar-yellow" />
+        <circle cx="17.3" cy="7" r="3" class="avatar-brown" />
+        <path
+          d="M14 21C10 14.5 5.5 14 3.5 16C4.5 21 9 24.5 14 24.5Z"
+          class="avatar-yellow"
+        />
+      </Pair>
+      <path
+        d="M24 11.5C32 11.5 36 15.5 35.5 22C35 28 34 31 33.5 36C33 41 29 43.5 24 43.5S15 41 14.5 36C14 31 13 28 12.5 22C12 15.5 16 11.5 24 11.5Z"
+        class="avatar-yellow"
+      />
+      <path d="M21 12.5H27L29 16L26 19.5H22L19 16Z" class="avatar-brown" />
+      <Pair>
+        <path
+          d="M13.8 28.5L18 27.5L20 30.5L17 33L14.5 32.5Z"
+          class="avatar-brown"
+        />
+      </Pair>
+      <ellipse cx="24" cy="37.5" rx="9.5" ry="6" class="avatar-white" />
+      <Eyes y={23} gap={7.5} />
+      <Pair>
+        <ellipse cx="20.8" cy="36.5" rx="1.3" ry="1.7" class="avatar-ink" />
+      </Pair>
+    </>
+  ),
+
+  // An upright mane, stripes, a dark muzzle
+  zebra: () => (
+    <>
+      <Pair>
+        <path
+          d="M13 19C9.5 14 9.5 9.5 11.5 6.5C16 8.5 18.5 12 19 16Z"
+          class="avatar-white"
+        />
+        <path
+          d="M13.8 15.5C12 13 12 11.5 12.7 9.8C15 11.3 16 13 16.3 15Z"
+          class="avatar-dark"
+        />
+      </Pair>
+      <path
+        d="M24 10.5C32 10.5 36 15.5 35.5 22C35 28 33.5 31 33 36C32.5 41 29 43.5 24 43.5S15.5 41 15 36C14.5 31 13 28 12.5 22C12 15.5 16 10.5 24 10.5Z"
+        class="avatar-white"
+      />
+      <path
+        d="M18.5 15L17.5 7.5L20.5 8.5L21.3 4L24 6.5L26.7 4L27.5 8.5L30.5 7.5L29.5 15L24 21Z"
+        class="avatar-dark"
+      />
+      <Pair>
+        <path
+          d="M12.4 21L12.7 18L19 20ZM13.3 27.5L12.7 24.5L18 28.5ZM14.6 33L14 30L19.5 32.5Z"
+          class="avatar-dark"
+        />
+      </Pair>
+      <path
+        d="M14.8 35.5Q24 30.5 33.2 35.5C33 41 29 43.5 24 43.5S15 41 14.8 35.5Z"
+        class="avatar-dark"
+      />
+      <Eyes y={24} gap={6.5} />
+      <Pair>
+        <ellipse cx="20.5" cy="37.5" rx="1.4" ry="1.7" class="avatar-white" />
+      </Pair>
+    </>
+  ),
+
+  // A big horn on the snout, a small one above it
+  rhino: () => (
+    <>
+      <Pair>
+        <path
+          d="M11 19C7.5 14 8 9.5 10.5 7.5C15 9 17.5 12.5 18 16Z"
+          class="avatar-stone"
+        />
+      </Pair>
+      <path
+        d="M24 12C34 12 38 17 38 24C38 28 40 30 40 34C40 40 33 43 24 43S8 40 8 34C8 30 10 28 10 24C10 17 14 12 24 12Z"
+        class="avatar-stone"
+      />
+      <path
+        d="M24 8C24.8 10.5 25.7 12.5 27 14.5Q24 16.5 21 14.5C22.3 12.5 23.2 10.5 24 8Z"
+        class="avatar-white"
+      />
+      <path
+        d="M24 17.5C25 23 27.5 28.5 30.5 32Q24 36.5 17.5 32C20.5 28.5 23 23 24 17.5Z"
+        class="avatar-white"
+      />
+      <Eyes y={23.5} gap={9} />
+      <Pair>
+        <ellipse cx="15" cy="35" rx="1.8" ry="1.3" class="avatar-ink" />
+      </Pair>
+      <path d="M18 39.5Q24 41.5 30 39.5" class="avatar-line" />
+    </>
+  ),
+
+  // A long wide snout, zigzag teeth
+  crocodile: () => (
+    <>
+      <Pair>
+        <circle cx="15" cy="12.5" r="6" class="avatar-jade" />
+      </Pair>
+      <path d="M8 33H40C40 40 34 43 24 43S8 40 8 33Z" class="avatar-forest" />
+      <path
+        d="M24 11C33 11 35 16 36 21C37 25 43 28 43 33Q43 36 40 36H8Q5 36 5 33C5 28 11 25 12 21C13 16 15 11 24 11Z"
+        class="avatar-jade"
+      />
+      <path
+        d="M8 35.5H40L37 40L33.8 35.5L30.5 40L27.2 35.5L24 40L20.8 35.5L17.5 40L14.2 35.5L11 40Z"
+        class="avatar-white"
+      />
+      <Eyes y={13} gap={9} />
+      <Pair>
+        <ellipse cx="18" cy="28" rx="1.8" ry="1.3" class="avatar-ink" />
+      </Pair>
+    </>
+  ),
+
+  // Two long tusks under whiskered pads
+  walrus: () => (
+    <>
+      <path
+        d="M24 6C35 6 41.5 14 41.5 24C41.5 33 35 39 24 39S6.5 33 6.5 24C6.5 14 13 6 24 6Z"
+        class="avatar-clay"
+      />
+      <Pair>
+        <path
+          d="M15.5 32H21.5C21.5 38 20.5 42 18 44.5C16 42 15.5 38 15.5 32Z"
+          class="avatar-white"
+        />
+        <ellipse cx="17.5" cy="28.5" rx="8" ry="6.5" class="avatar-cream" />
+        <path
+          d="M13.5 27.5V27.6M17.5 30V30.1M13.8 31.5V31.6"
+          class="avatar-line"
+        />
+      </Pair>
+      <Eyes y={18} gap={8.5} />
+      <ellipse cx="24" cy="23.5" rx="3.8" ry="2.7" class="avatar-ink" />
+    </>
+  ),
+
+  // Dark stripes that droop from the eyes, shaggy hair
+  sloth: () => (
+    <>
+      <path
+        d="M24 7C35 7 41.5 13 42 23L44 29L40.5 30L41 34.5L36.5 35C33.5 39.5 29 41.5 24 41.5S14.5 39.5 11.5 35L7 34.5L7.5 30L4 29L6 23C6.5 13 13 7 24 7Z"
+        class="avatar-sand"
+      />
+      <path
+        d="M24 17C34 17 38 21 38 27C38 34 32 38.5 24 38.5S10 34 10 27C10 21 14 17 24 17Z"
+        class="avatar-white"
+      />
+      <path
+        d="M10 22L13 14H35L38 22L32 18.5L28 21L24 18L20 21L16 18.5Z"
+        class="avatar-sand"
+      />
+      <Pair>
+        <path
+          d="M20.5 24C17 21.5 12 23 9.5 32C13 33.5 20 31 20.5 24Z"
+          class="avatar-brown"
+        />
+      </Pair>
+      <Eyes y={26} gap={7.5} />
+      <ellipse cx="24" cy="29.5" rx="3.3" ry="2.3" class="avatar-ink" />
+      <path d="M18.5 33.5Q24 37 29.5 33.5" class="avatar-line" />
+    </>
+  ),
+
+  // A big hooked beak, a crest
+  parrot: () => (
+    <>
+      <Pair>
+        <path
+          d="M21 13C15 12 12.5 9 12.5 5.5C17 5 21 7 24 12Z"
+          class="avatar-red"
+        />
+      </Pair>
+      <path
+        d="M24 13C20.5 9 21 5.5 24 2.8C27 5.5 27.5 9 24 13Z"
+        class="avatar-yellow"
+      />
+      <path
+        d="M24 9.5C34 9.5 40 16 40 26C40 36 34 42.5 24 42.5S8 36 8 26C8 16 14 9.5 24 9.5Z"
+        class="avatar-red"
+      />
+      <Pair>
+        <ellipse cx="15.3" cy="23.5" rx="6" ry="6.5" class="avatar-white" />
+      </Pair>
+      <Eyes y={23} gap={9.5} />
+      <path
+        d="M24 22C28.5 22 31.5 25 31 29.5C30.5 33 26.5 34.5 24 41C21.5 34.5 17.5 33 17 29.5C16.5 25 19.5 22 24 22Z"
+        class="avatar-yellow"
+      />
+      <path d="M21.8 27V27.1M26.2 27V27.1" class="avatar-line" />
+    </>
+  ),
+
+  // Huge pointed ears, two fangs
+  bat: () => (
+    <>
+      <Pair>
+        <path
+          d="M9.5 7.5C2.5 15 3 26 11 31L24 21C21 14 16 9 9.5 7.5Z"
+          class="avatar-grape"
+        />
+        <path
+          d="M10 12C6.5 17 7 23 11.5 27L19 20C17 16 14 13.5 10 12Z"
+          class="avatar-orchid"
+        />
+      </Pair>
+      <circle cx="24" cy="29.5" r="13" class="avatar-grape" />
+      <Eyes y={27.5} gap={6.5} />
+      <ellipse cx="24" cy="31.5" rx="3" ry="2" class="avatar-orchid" />
+      <path
+        d="M19.3 35.6L22.8 36.6L21 41ZM28.7 35.6L25.2 36.6L27 41Z"
+        class="avatar-white"
+      />
+      <path d="M17.5 34.5Q24 38 30.5 34.5" class="avatar-line" />
+    </>
+  ),
+
+  // Two big front teeth, wide cheeks
+  beaver: () => (
+    <>
+      <Pair>
+        <circle cx="12" cy="12.5" r="4.5" class="avatar-tan" />
+      </Pair>
+      <path
+        d="M24 8.5C33 8.5 37 14 38 21C41.5 24 42.5 28 41.5 31.5C40 37 33 39.5 24 39.5S8 37 6.5 31.5C5.5 28 6.5 24 10 21C11 14 15 8.5 24 8.5Z"
+        class="avatar-tan"
+      />
+      <Pair>
+        <rect
+          x="18.2"
+          y="33"
+          width="5.2"
+          height="11"
+          rx="1.6"
+          class="avatar-white"
+        />
+      </Pair>
+      <Pair>
+        <ellipse cx="17.5" cy="30.5" rx="7.5" ry="5.5" class="avatar-sand" />
+      </Pair>
+      <Eyes y={20.5} gap={8} />
+      <ellipse cx="24" cy="26" rx="4.2" ry="3" class="avatar-ink" />
+    </>
+  ),
+
+  // A dome with curled arms
+  octopus: () => (
+    <>
+      <Pair>
+        <path
+          d="M15 27C13 33 9 35 6.5 32.5M19 29C18.5 37 14.5 41 11 39M22.5 30V38C22.5 41 20.5 42.5 18.5 42"
+          class="avatar-line avatar-line--arm"
+        />
+      </Pair>
+      <path
+        d="M24 5C33.5 5 39 11.5 39 19C39 25 35.5 28 34.5 32H13.5C12.5 28 9 25 9 19C9 11.5 14.5 5 24 5Z"
+        class="avatar-violet"
+      />
+      <Eyes y={21} gap={7} />
+      <path d="M20.5 26Q24 29.5 27.5 26" class="avatar-line" />
+    </>
+  ),
 };
 
 /** Nobody in particular: a party mask. */

@@ -27,6 +27,16 @@ export const ANIMALS = [
   "deer",
   "raccoon",
   "hedgehog",
+  "giraffe",
+  "zebra",
+  "rhino",
+  "crocodile",
+  "walrus",
+  "sloth",
+  "parrot",
+  "bat",
+  "beaver",
+  "octopus",
 ] as const;
 export type Animal = (typeof ANIMALS)[number];
 

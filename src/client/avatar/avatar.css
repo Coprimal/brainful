@@ -23,6 +23,12 @@
   --avatar-dark: color-mix(in oklab, var(--navy) 80%, var(--ink));
   --avatar-mauve: color-mix(in oklab, var(--plum-600) 42%, var(--avatar-steel));
   --avatar-orchid: color-mix(in oklab, var(--avatar-mauve) 76%, #fff);
+  --avatar-stone: color-mix(in oklab, var(--sand) 45%, var(--slate));
+  --avatar-jade: color-mix(in oklab, var(--mint-600) 70%, var(--forest));
+  --avatar-forest: var(--forest);
+  --avatar-clay: color-mix(in oklab, var(--coral) 40%, var(--cocoa));
+  --avatar-grape: color-mix(in oklab, var(--grape) 50%, var(--slate));
+  --avatar-violet: var(--violet);
 }
 
 /* The backgrounds, by the colour in the id */
@@ -131,7 +137,32 @@
   fill: var(--avatar-orchid);
 }
 
-/* Mouths and whiskers; an antler, a trunk's folds, a deer's spots */
+.avatar-stone {
+  fill: var(--avatar-stone);
+}
+
+.avatar-jade {
+  fill: var(--avatar-jade);
+}
+
+.avatar-forest {
+  fill: var(--avatar-forest);
+}
+
+.avatar-clay {
+  fill: var(--avatar-clay);
+}
+
+.avatar-grape {
+  fill: var(--avatar-grape);
+}
+
+.avatar-violet {
+  fill: var(--avatar-violet);
+}
+
+/* Mouths and whiskers; an antler, a trunk's folds, a deer's spots, an
+   octopus's arms */
 .avatar-line {
   fill: none;
   stroke: var(--avatar-ink);
@@ -152,4 +183,9 @@
 .avatar-line--spot {
   stroke: var(--avatar-white);
   stroke-width: 2.4;
+}
+
+.avatar-line--arm {
+  stroke: var(--avatar-violet);
+  stroke-width: 4.6;
 }
