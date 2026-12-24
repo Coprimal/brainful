@@ -8,7 +8,7 @@ addMessages({
     "privacy.title": "Privacy",
     "privacy.updated": "Last updated: December 24, 2026",
     "privacy.lead":
-      "Brainful stores only what the game needs. There are no ads, no analytics and no tracking.",
+      "This page says what Brainful stores, who can see it, and how to have it deleted. There are no ads.",
     "privacy.guest": "When you play as a guest",
     "privacy.guest.local":
       "Your progress, stars, favorites and settings are kept in your browser's local storage, not on our server.",
@@ -23,6 +23,8 @@ addMessages({
       "We store your nickname and settings, and your game: the levels you solved or failed, your solutions, times, stars, purchases, favorites, and how many times you shared.",
     "privacy.account.levels":
       "We also store the levels you create, your plays of other players' levels, and the reports you send.",
+    "privacy.account.stats":
+      "From this we work out statistics, such as how many players there are and which levels are played or failed the most. The ones we show name nobody.",
     "privacy.account.copy":
       "Your browser keeps a copy of your progress, which signing out removes. A draft that was not fully saved can stay in the browser until your next visit.",
     "privacy.public": "What others can see",
@@ -47,7 +49,7 @@ addMessages({
     "privacy.title": "Quyền riêng tư",
     "privacy.updated": "Cập nhật lần cuối: 24/12/2026",
     "privacy.lead":
-      "Brainful chỉ lưu những gì trò chơi cần. Không quảng cáo, không công cụ phân tích, không theo dõi.",
+      "Trang này cho biết Brainful lưu gì, ai xem được và cách yêu cầu xóa. Brainful không có quảng cáo.",
     "privacy.guest": "Khi bạn chơi với tư cách khách",
     "privacy.guest.local":
       "Tiến độ, sao, màn yêu thích và cài đặt nằm trong bộ nhớ cục bộ của trình duyệt, không nằm trên máy chủ của chúng tôi.",
@@ -62,6 +64,8 @@ addMessages({
       "Chúng tôi lưu biệt danh, cài đặt và quá trình chơi của bạn: các màn đã giải hoặc đã thua, lời giải, thời gian, sao, những thứ đã đổi, màn yêu thích và số lần chia sẻ.",
     "privacy.account.levels":
       "Chúng tôi cũng lưu các màn bạn tạo, các lượt bạn chơi màn của người khác và các báo cáo bạn gửi.",
+    "privacy.account.stats":
+      "Từ đó chúng tôi tính các số liệu thống kê, như có bao nhiêu người chơi, màn nào được chơi hay bị thua nhiều nhất. Số liệu được hiển thị không nêu tên ai.",
     "privacy.account.copy":
       "Trình duyệt giữ một bản sao tiến độ của bạn, bản này bị xóa khi bạn đăng xuất. Bản nháp chưa lưu xong có thể còn trong trình duyệt đến lần bạn ghé lại.",
     "privacy.public": "Những gì người khác thấy",
@@ -86,7 +90,7 @@ addMessages({
 
 const PARTS: [part: string, points: string[]][] = [
   ["guest", ["local", "clear", "move"]],
-  ["account", ["id", "game", "levels", "copy"]],
+  ["account", ["id", "game", "levels", "stats", "copy"]],
   ["public", ["boards", "levels"]],
   ["cookies", ["text"]],
   ["others", ["host", "share"]],
