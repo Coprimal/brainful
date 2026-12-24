@@ -35,7 +35,7 @@
   gap: var(--space-2);
   align-items: center;
   justify-content: center;
-  width: 104px;
+  width: 80px;
 }
 
 .climbg-turn {
@@ -51,7 +51,7 @@
 .climbg-go path {
   fill: none;
   stroke: var(--board-ink);
-  stroke-width: 4;
+  stroke-width: 4.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -79,5 +79,10 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--space-2) var(--space-4);
+  }
+
+  /* The last rule has the row for itself */
+  .climbg-wide {
+    grid-column: 1 / -1;
   }
 }

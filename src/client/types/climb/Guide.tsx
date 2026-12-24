@@ -96,7 +96,9 @@ const zOf = (cell: number, state: { crates: readonly { cell: number }[] }) =>
   (BOARD.ground[cell] ?? 0) +
   state.crates.filter((c) => c.cell === cell).length;
 
-function SignMark({ sign, at }: { sign: Sign; at: At }) {
+/** `size`: larger on the small pictures of the rules, to stay readable. */
+function SignMark(props: { sign: Sign; at: At; size?: number }) {
+  const { sign, at, size = 1 } = props;
   if (sign.kind === "go") {
     const a = at(sign.from[0], 0.5, sign.from[1]);
     const b = at(sign.to[0], 0.5, sign.to[1]);
@@ -106,14 +108,17 @@ function SignMark({ sign, at }: { sign: Sign; at: At }) {
         <path d={`M${a.x} ${a.y}L${b.x} ${b.y}`} />
         <path
           d="M-9 -8L0 0L-9 8"
-          transform={`translate(${b.x} ${b.y}) rotate(${turn})`}
+          transform={`translate(${b.x} ${b.y}) rotate(${turn}) scale(${size})`}
         />
       </g>
     );
   }
   const p = at(sign.at + 0.5, 0.5, sign.z);
   return (
-    <g class={`climbg-${sign.kind}`} transform={`translate(${p.x} ${p.y})`}>
+    <g
+      class={`climbg-${sign.kind}`}
+      transform={`translate(${p.x} ${p.y}) scale(${size})`}
+    >
       <circle r={12} />
       <path
         d={
@@ -147,16 +152,22 @@ function Strip({ rule }: { rule: Rule }) {
       h={1}
       top={topOf(board)}
       items={itemsOf(board, state, "R")}
-      scale={0.62}
+      scale={0.47}
       over={(at) =>
-        rule.signs.map((sign, i) => <SignMark key={i} sign={sign} at={at} />)
+        rule.signs.map((sign, i) => (
+          <SignMark key={i} sign={sign} at={at} size={1.25} />
+        ))
       }
     />
   );
 }
 
-const Row = (props: { text: string; children: ComponentChildren }) => (
-  <li>
+const Row = (props: {
+  text: string;
+  class?: string;
+  children: ComponentChildren;
+}) => (
+  <li class={props.class}>
     <span class="climbg-strip" aria-hidden="true">
       {props.children}
     </span>
@@ -177,7 +188,7 @@ export default function ClimbGuide({ locale }: GuideProps) {
             <Strip rule={rule} />
           </Row>
         ))}
-        <Row text={TURN[locale]}>
+        <Row text={TURN[locale]} class="climbg-wide">
           <span class="climbg-turn">
             <Icon name="turnLeft" size={18} />
           </span>
