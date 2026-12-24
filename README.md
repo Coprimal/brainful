@@ -29,6 +29,7 @@ pnpm dev            # local dev server
 pnpm test           # vitest
 pnpm levels:check   # validates every level file
 pnpm levels:stamp   # publishes new levels: writes their number and date
+pnpm levels:verdicts  # levels that felt easier or harder than their label
 pnpm lint           # biome + type-name check
 pnpm typecheck
 pnpm build
@@ -61,6 +62,15 @@ merge. `pnpm dev` shows unstamped levels too; a build leaves them out.
 
 The client never loads the whole catalog: `scripts/level-data.ts` splits it
 into `/data/types/<type>.json` (a light list) and `/data/levels/<id>.json`.
+
+### How hard a level feels
+
+On the local site, "Feedback" on a level asks the admin how hard it is, with an
+optional note. The answer goes into `verdicts/<type>.json` (commit it), together
+with the board, so it stays true when the level gets another one. `label` is the
+difficulty that was shown, `null` in a blind test. `pnpm levels:verdicts` lists
+the levels that were judged unlike their label; what to do about them is decided
+by hand.
 
 ## Level editor
 

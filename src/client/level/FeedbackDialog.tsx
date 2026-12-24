@@ -4,10 +4,13 @@ import { VOTES, type Vote } from "../../core/vote.ts";
 import { api } from "../api.ts";
 import { useT } from "../i18n";
 import { useModal } from "../modal";
+import { DIFFICULTIES } from "../store/prefs.ts";
+import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
 import { toast } from "../ui/Toast";
 import { problemUrl } from "./feedback.ts";
 import "./strings";
+import { sendVerdict, useJudge } from "./verdict.ts";
 
 /** What the player can tell us about a level. */
 export function FeedbackDialog({
@@ -24,11 +27,15 @@ export function FeedbackDialog({
   const ref = useRef<HTMLDivElement>(null);
   const close = useModal(ref, onClose);
   const [busy, setBusy] = useState(false);
+  const judge = useJudge();
+  const [note, setNote] = useState("");
 
-  const send = async (vote: Vote) => {
+  const vote = (v: Vote) =>
+    api("POST", "/api/votes", { levelId: level.id, vote: v });
+  const send = async (answer: Promise<unknown>) => {
     setBusy(true);
     try {
-      await api("POST", "/api/votes", { levelId: level.id, vote });
+      await answer;
       toast(t("feedback.thanks"));
       close();
     } catch {
@@ -68,22 +75,48 @@ export function FeedbackDialog({
           </button>
         </div>
         <div class="dialog__body">
-          {VOTES[level.difficulty].map((vote) => (
-            <button
-              key={vote}
-              type="button"
-              class="feedback__option"
-              disabled={busy}
-              onClick={() => send(vote)}
-            >
-              <Icon name={vote === "too-hard" ? "up" : "down"} size={20} />
-              <span class="feedback__name">
-                {t(`feedback.${vote}`, {
-                  difficulty: t(`difficulty.${level.difficulty}`),
-                })}
-              </span>
-            </button>
-          ))}
+          {judge ? (
+            <fieldset class="feedback__judge" disabled={busy}>
+              <legend>{t("feedback.judge")}</legend>
+              <textarea
+                class="input"
+                rows={2}
+                maxLength={500}
+                aria-label={t("feedback.note")}
+                placeholder={t("feedback.note")}
+                value={note}
+                onInput={(e) => setNote(e.currentTarget.value)}
+              />
+              <div class="feedback__verdicts">
+                {DIFFICULTIES.map((verdict) => (
+                  <Button
+                    key={verdict}
+                    variant="secondary"
+                    onClick={() => send(sendVerdict(level, verdict, note))}
+                  >
+                    {t(`difficulty.${verdict}`)}
+                  </Button>
+                ))}
+              </div>
+            </fieldset>
+          ) : (
+            VOTES[level.difficulty].map((v) => (
+              <button
+                key={v}
+                type="button"
+                class="feedback__option"
+                disabled={busy}
+                onClick={() => send(vote(v))}
+              >
+                <Icon name={v === "too-hard" ? "up" : "down"} size={20} />
+                <span class="feedback__name">
+                  {t(`feedback.${v}`, {
+                    difficulty: t(`difficulty.${level.difficulty}`),
+                  })}
+                </span>
+              </button>
+            ))
+          )}
           <a
             class="feedback__option"
             href={problemUrl(level, typeName, location.origin)}

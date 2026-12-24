@@ -16,7 +16,8 @@
     "db:local": "node scripts/d1-local.ts",
     "db:seed": "node scripts/seed-players.ts",
     "levels:check": "node scripts/check-levels.ts",
-    "levels:stamp": "node scripts/stamp-levels.ts"
+    "levels:stamp": "node scripts/stamp-levels.ts",
+    "levels:verdicts": "node scripts/list-verdicts.ts"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "5.3.1",
