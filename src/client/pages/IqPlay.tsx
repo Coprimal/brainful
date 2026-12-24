@@ -8,6 +8,7 @@ import { loadIq, type Result, useIq } from "../iq/state.ts";
 import { TestFlow } from "../iq/TestFlow";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
+import { TabTitle } from "../ui/TabTitle";
 import { LevelSkeleton } from "./LevelSkeleton";
 import "../iq/iq.css";
 import "../iq/strings";
@@ -17,6 +18,16 @@ import "../iq/strings";
  * open test, so after a reload or on the way back too, this page is /iq.
  */
 export function IqPlay() {
+  const t = useT();
+  return (
+    <>
+      <TabTitle text={t("iq.name")} />
+      <Play />
+    </>
+  );
+}
+
+function Play() {
   const t = useT();
   const { route } = useLocation();
   const state = useIq();

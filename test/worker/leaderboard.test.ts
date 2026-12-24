@@ -2,7 +2,7 @@ import { env as testEnv } from "cloudflare:workers";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { utcDay, weekStart } from "../../src/core/day.ts";
 import { puzzleOfDay } from "../../src/core/economy/daily.ts";
-import { boardFrom } from "../../src/core/iq.ts";
+import { boardFrom, SCALE } from "../../src/core/iq.ts";
 import { allLevels } from "../../src/worker/levels.ts";
 import {
   get,
@@ -69,8 +69,8 @@ const names = async (name: string) =>
   (await board(name)).map((e) => e.nickname);
 const rank = async (name: string, cookie: string) =>
   (await get(`/api/boards/${name}/me`, cookie)).json();
-/** A finished IQ test of the player, `at` in epoch ms. */
-const finishedIq = async (cookie: string, at: number, theta: number) =>
+/** A finished IQ test of the player, `at` in epoch ms, `score` not rounded. */
+const finishedIq = async (cookie: string, at: number, score: number) =>
   testEnv.DB.prepare(
     `INSERT INTO iq_tests (id, player_id, week, size, created_at, started_at,
        finished_at, theta, se, model)
@@ -81,7 +81,7 @@ const finishedIq = async (cookie: string, at: number, theta: number) =>
       await idOf(cookie),
       weekStart(utcDay(at)),
       at,
-      theta,
+      SCALE.zero + (score / 100) * (SCALE.full - SCALE.zero),
     )
     .run();
 
@@ -209,7 +209,7 @@ it("keeps an anonymous player's rank, and says nothing else of them", async () =
     const id = await startPlay(cookie, daily.id);
     vi.setSystemTime(NOW + i * 60_000 + (i + 1) * 4000);
     await submit(cookie, id, solutionOf(daily));
-    await finishedIq(cookie, NOW, 1 - i / 2);
+    await finishedIq(cookie, NOW, 60 - 10 * i);
   }
   const id = await idOf(bob);
   const boards = ["stars-week", "stars-all", "daily", "iq"];
@@ -242,17 +242,17 @@ it("ranks IQ by each player's average, the one their own page shows", async () =
   const bob = await player("Bob");
   const cat = await player("Cat");
   const dan = await player("Dan");
-  // Alone 100, 100 and 101 points, but their mean is 100.73. The fourth last
+  // Alone 60, 60 and 61 %, but their mean is 60.73. The fourth last
   // would lift it, and is not the first one stored.
-  await finishedIq(ann, NOW - 7 * DAY, 0.4 / 15);
-  await finishedIq(ann, NOW - 21 * DAY, 4);
-  await finishedIq(ann, NOW, 1.4 / 15);
-  await finishedIq(ann, NOW - 14 * DAY, 0.4 / 15);
-  // The mean is 107.5 with the first day that counts.
-  await finishedIq(bob, Date.parse(boardFrom(utcDay(NOW))), 1);
-  await finishedIq(bob, NOW, 0);
+  await finishedIq(ann, NOW - 7 * DAY, 60.4);
+  await finishedIq(ann, NOW - 21 * DAY, 100);
+  await finishedIq(ann, NOW, 61.4);
+  await finishedIq(ann, NOW - 14 * DAY, 60.4);
+  // The mean is 67.6 with the first day that counts.
+  await finishedIq(bob, Date.parse(boardFrom(utcDay(NOW))), 75.2);
+  await finishedIq(bob, NOW, 60);
   // The same score as Ann, but earlier.
-  await finishedIq(dan, NOW - DAY, 1 / 15);
+  await finishedIq(dan, NOW - DAY, 61);
   // An open test is no result yet.
   await post("/api/iq", {}, cat);
 
@@ -263,21 +263,21 @@ it("ranks IQ by each player's average, the one their own page shows", async () =
     return ((await res.json()) as { average: { score: number } }).average.score;
   };
   expect(await scores()).toEqual([
-    ["Bob", 108],
-    ["Dan", 101],
-    ["Ann", 101],
+    ["Bob", 68],
+    ["Dan", 61],
+    ["Ann", 61],
   ]);
-  expect([await own(bob), await own(ann)]).toEqual([108, 101]);
-  expect(await rank("iq", ann)).toEqual({ rank: 3, value: 101 });
+  expect([await own(bob), await own(ann)]).toEqual([68, 61]);
+  expect(await rank("iq", ann)).toEqual({ rank: 3, value: 61 });
   expect(await rank("iq", cat)).toEqual({ rank: null, value: null });
 
   vi.setSystemTime(NOW + 7 * DAY);
   expect(await scores()).toEqual([
-    ["Dan", 101],
-    ["Ann", 101],
-    ["Bob", 100],
+    ["Dan", 61],
+    ["Ann", 61],
+    ["Bob", 60],
   ]);
-  expect(await own(bob)).toBe(100);
+  expect(await own(bob)).toBe(60);
 });
 
 it("shares one answer for 30 s, but never a player's own rank", async () => {

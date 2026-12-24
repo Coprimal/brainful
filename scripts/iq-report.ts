@@ -1,17 +1,13 @@
-// What the IQ tests of the local D1 of `pnpm dev` say, to set the reference
-// point (SCALE in src/core/iq.ts) and the time limits (`exam.seconds` of each
-// type) by. Reads only. Run as `pnpm iq:report` for all players but the fake
+// What the IQ tests of the local D1 of `pnpm dev` say: the players' scores, and
+// what to set the time limits (`exam.seconds` of each type) by. Reads only. Run as `pnpm iq:report` for all players but the fake
 // ones of `pnpm db:seed`, whose times are invented; `--fake` takes only those,
 // to try this script, and `--player <nickname>` only that player.
 import { parseArgs } from "node:util";
-import { MODEL, type Outcome } from "../src/core/iq.ts";
+import { MODEL, type Outcome, scoreOf } from "../src/core/iq.ts";
 import { DIFFICULTY_ORDER, type Difficulty } from "../src/core/level.ts";
 import { levelType, registry } from "../src/core/registry.ts";
 import { readLevelFiles } from "./level-files.ts";
 import { ROOT, withLocalDb } from "./local-db.ts";
-
-/** Fewer first tests than this are no reference point. */
-const ENOUGH = 100;
 
 type Puzzle = {
   type: string;
@@ -57,7 +53,7 @@ function spread(list: readonly number[]): [mean: string, sd: string] {
   const n = list.length;
   const mean = sum(list) / n;
   const sd = Math.sqrt(sum(list.map((x) => (x - mean) ** 2)) / (n - 1));
-  return [n > 0 ? mean.toFixed(3) : "-", n > 1 ? sd.toFixed(3) : "-"];
+  return [n > 0 ? mean.toFixed(1) : "-", n > 1 ? sd.toFixed(1) : "-"];
 }
 
 /** The usual time, in whole seconds: the median. */
@@ -194,12 +190,11 @@ await withLocalDb(async (db) => {
     .all<Solve>();
 
   console.log(`First tests, all puzzles started, of scoring model ${MODEL}\n`);
-  const few = firsts.length < ENOUGH ? `too few (under ${ENOUGH})` : "";
-  const thetas = firsts.map((t) => t.theta);
+  const scores = firsts.map((t) => scoreOf(t.theta));
   print(
     [
-      ["tests", "mean", "sd", ""],
-      [String(thetas.length), ...spread(thetas), few],
+      ["tests", "mean score", "sd"],
+      [String(scores.length), ...spread(scores)],
     ],
     0,
   );

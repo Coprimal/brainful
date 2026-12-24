@@ -10,6 +10,7 @@ import { ResultCard, ScoreNotes } from "../iq/Result";
 import { type IqState, loadIq, openTest, useIq } from "../iq/state.ts";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
+import { TabTitle } from "../ui/TabTitle";
 import "../iq/iq.css";
 import "../iq/strings";
 
@@ -33,6 +34,7 @@ export function Iq() {
   });
   return (
     <section class="page-body iq-page">
+      <TabTitle text={t("iq.name")} />
       <header class="iq-page__head">
         <IqArt size={48} />
         <h1 class="page-title">{t("iq.name")}</h1>

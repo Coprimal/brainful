@@ -1,12 +1,5 @@
 import { utcDay, weekStart } from "../core/day.ts";
-import {
-  BOARD_TESTS,
-  boardFrom,
-  HIGH,
-  LOW,
-  POINTS,
-  SCALE,
-} from "../core/iq.ts";
+import { BOARD_TESTS, boardFrom, SCALE } from "../core/iq.ts";
 import { levelType } from "../core/registry.ts";
 import { json, NO_STORE, notFound } from "./api.ts";
 import { allLevels } from "./levels.ts";
@@ -71,8 +64,8 @@ const BOARDS: Record<
   // `averageOf` of src/core/iq.ts in SQL: the mean theta of the last tests, and
   // only then `scoreOf`. round() and Math.round agree on all that is above 0.
   iq: {
-    sql: () => `SELECT player_id, min(${HIGH}, max(${LOW}, round(
-        100 + ${POINTS} * (avg(theta) - (${SCALE.mean})) / ${SCALE.sd}
+    sql: () => `SELECT player_id, min(100, max(0, round(
+        100 * (avg(theta) - (${SCALE.zero})) / (${SCALE.full} - (${SCALE.zero}))
       ))) AS value, max(finished_at) AS reached
       FROM (SELECT player_id, theta, finished_at, row_number() OVER
           (PARTITION BY player_id ORDER BY finished_at DESC, created_at DESC)

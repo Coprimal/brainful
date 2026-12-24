@@ -14,6 +14,8 @@ import { type PathCell, PathLayer } from "../board/PathLayer";
 import type { RegionMap } from "../board/Regions";
 import { DELTA } from "../board/steps";
 import { addMessages, useLocale, useT } from "../i18n";
+import { ResultCard } from "../iq/Result";
+import type { Done } from "../iq/state.ts";
 import { Celebrate } from "../level/Celebrate";
 import { ReviewBadge, ShellTopBar, TimeUpCard } from "../level/LevelShell";
 import { Timer } from "../level/Timer";
@@ -58,6 +60,7 @@ addMessages({
     "styleguide.avatarMask": "Anonymous mask",
     "styleguide.iso": "3D board",
     "styleguide.forces": "Forces",
+    "styleguide.iq": "IQ test result",
   },
   vi: {
     "styleguide.title": "Hướng dẫn kiểu dáng",
@@ -89,6 +92,7 @@ addMessages({
     "styleguide.avatarMask": "Mặt nạ ẩn danh",
     "styleguide.iso": "Bàn chơi 3D",
     "styleguide.forces": "Các lực",
+    "styleguide.iq": "Kết quả bài kiểm tra IQ",
   },
 });
 
@@ -849,6 +853,48 @@ function BoardThemes() {
   );
 }
 
+/** Any ten types; only the score is the one that was asked for. */
+const IQ_DONE: Done[] = Object.keys(clientTypes)
+  .slice(0, 10)
+  .map((type, i) => ({
+    type,
+    outcome: ([3, 2, 0, 1, 2] as const)[i % 5],
+    ms: 0,
+  }));
+
+/** The result as a test just ended, without having to take one. */
+function IqResult() {
+  const t = useT();
+  const [run, setRun] = useState({ score: 64, n: 0 });
+  return (
+    <Section title={t("styleguide.iq")}>
+      <div class="samples">
+        {[0, 25, 64, 100].map((score) => (
+          <Button
+            key={score}
+            variant="secondary"
+            onClick={() => setRun({ score, n: run.n + 1 })}
+          >
+            {score}%
+          </Button>
+        ))}
+      </div>
+      <ResultCard
+        key={run.n}
+        fresh
+        result={{
+          score: run.score,
+          margin: 11,
+          size: 10,
+          done: IQ_DONE,
+          average: null,
+          trend: null,
+        }}
+      />
+    </Section>
+  );
+}
+
 export function Styleguide() {
   const t = useT();
   return (
@@ -874,6 +920,7 @@ export function Styleguide() {
       <ShellBarSection />
       <HintsDemo />
       <CardsSection />
+      <IqResult />
       <BoardThemes />
     </div>
   );

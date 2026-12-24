@@ -13,13 +13,13 @@ import "../home/home.css";
 addMessages({
   en: {
     "iq.homeText":
-      "Once a week, {size} puzzles give you a score on an IQ-like scale.",
+      "Once a week, {size} puzzles show how much of your brain power you use.",
     "iq.homeNow": "This week's test is waiting for you.",
     "iq.homeOpen": "Your test is open: puzzle {n} of {size}.",
   },
   vi: {
     "iq.homeText":
-      "Mỗi tuần một lần, {size} câu đố cho bạn một điểm theo thang kiểu IQ.",
+      "Mỗi tuần một lần, {size} câu đố đo xem bạn dùng bao nhiêu công suất não bộ.",
     "iq.homeNow": "Bài của tuần này đang chờ bạn.",
     "iq.homeOpen": "Bài của bạn đang mở: câu {n} trên {size}.",
   },

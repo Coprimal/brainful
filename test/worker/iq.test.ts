@@ -242,8 +242,8 @@ describe("the end of a test", () => {
       { outcome: 3 },
       { outcome: 0, ms: 10_000 },
     ]);
-    // The eight puzzles never seen count as not solved.
-    expect(last?.score).toBeLessThan(100);
+    // The eight puzzles never seen count as not solved: well under half.
+    expect(last?.score).toBeLessThan(40);
     expect(history).toMatchObject([{ played: 2, size: SIZE }]);
     expect(await testsOf(cookie)).toMatchObject([{ finished_at: closesAt }]);
   });

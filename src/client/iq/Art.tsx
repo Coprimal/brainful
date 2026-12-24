@@ -1,6 +1,7 @@
 import type { ArtProps } from "../types/registry";
+import { HALF } from "./shape.ts";
 
-/** The test's tile, beside those of the puzzle types: scores as a bell curve. */
+/** The test's tile, beside those of the puzzle types: a brain, partly filled. */
 export function IqArt({ size = 48 }: ArtProps) {
   return (
     <svg
@@ -11,20 +12,19 @@ export function IqArt({ size = 48 }: ArtProps) {
       focusable="false"
     >
       <rect width="48" height="48" rx="10.5" fill="var(--navy-50)" />
-      <path
-        d="M7 35C17 35 17 13 24 13S31 35 41 35Z"
-        fill="var(--sky-200)"
+      <g
+        transform="translate(6 9) scale(0.18)"
         stroke="var(--navy)"
-        stroke-width="2.5"
+        stroke-width="13"
         stroke-linejoin="round"
-      />
-      <path
-        d="M24 19V35"
-        stroke="var(--navy)"
-        stroke-width="2.5"
-        stroke-linecap="round"
-        stroke-dasharray="0.1 5"
-      />
+      >
+        <path d={HALF} fill="var(--sky-200)" />
+        <path
+          d={HALF}
+          fill="var(--surface)"
+          transform="matrix(-1 0 0 1 200 0)"
+        />
+      </g>
     </svg>
   );
 }

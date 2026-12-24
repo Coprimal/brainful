@@ -67,18 +67,17 @@ test("a better outcome never lowers the score", () => {
   }
 });
 
-test("all unsolved and all fastest stay within 55 to 145", () => {
+test("nothing solved is 0 %, everything solved fastest is 100 %", () => {
   const [worst, best] = ([0, 3] as const).map((outcome) => {
     const outcomes = always(outcome);
     const { theta, se } = rate(stair(outcomes), outcomes);
+    // The very ends, not only a score that is cut off there.
+    expect(theta).toBeCloseTo(outcome ? SCALE.full : SCALE.zero, 2);
     const score = scoreOf(theta);
-    for (const shown of [score, ...rangeOf(score, marginOf(se))]) {
-      expect(shown).toBeGreaterThanOrEqual(55);
-      expect(shown).toBeLessThanOrEqual(145);
-    }
-    return score;
+    return [score, ...rangeOf(score, marginOf(se))];
   });
-  expect(worst).toBeLessThan(best);
+  expect(worst).toEqual([0, 0, expect.any(Number)]);
+  expect(best).toEqual([100, expect.any(Number), 100]);
 });
 
 test("today's levels give 10 puzzles of 10 types, whatever the outcomes", () => {
@@ -172,29 +171,29 @@ test("quitting never scores better than playing on and failing", () => {
 });
 
 test("an average is of the last 3 tests' thetas, not of their scores", () => {
-  /** A test that ended on that day, `points` from a score of 100. */
-  const finished = (day: string, points: number) => ({
+  /** A test that ended on that day, with that score before rounding. */
+  const finished = (day: string, score: number) => ({
     week: day,
     finishedAt: Date.parse(day),
-    theta: SCALE.mean + (SCALE.sd * points) / 15,
+    theta: SCALE.zero + (score / 100) * (SCALE.full - SCALE.zero),
     se: 0.4,
   });
-  // As scores 101, 101 and 100, whose mean would round to 101.
+  // As scores 61, 61 and 60, whose mean would round to 61.
   const last = [
-    finished("2026-12-21", 0.6),
-    finished("2026-12-07", 0.6),
-    finished("2026-12-14", 0.1),
+    finished("2026-12-21", 60.6),
+    finished("2026-12-07", 60.6),
+    finished("2026-12-14", 60.1),
   ];
-  const older = finished("2026-11-30", 40);
+  const older = finished("2026-11-30", 95);
   const from = "2026-11-30";
   expect(averageOf([...last, older], from)).toMatchObject({
-    score: 100,
+    score: 60,
     tests: 3,
   });
   // Before the window a test does not count, even when there are fewer than 3.
-  const before = finished("2026-11-23", 40);
+  const before = finished("2026-11-23", 95);
   expect(averageOf([before, last[2]], from)).toMatchObject({
-    score: 100,
+    score: 60,
     tests: 1,
   });
 });

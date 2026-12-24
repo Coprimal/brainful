@@ -19,10 +19,10 @@ addMessages({
     "iq.leftOver":
       "Puzzles left 24 hours after your first Start count as not solved.",
     "iq.known": "Puzzles you know can come back in another form.",
-    "iq.notClinical":
-      "A Brainful score on an IQ-like scale. It is not a clinical IQ.",
-    "iq.provisional":
-      "100 is a provisional reference point until enough players have taken the test.",
+    "iq.ownScore":
+      "Brainful made this score up itself, from how hard your puzzles were and how fast you solved them. It follows no standard and is not a real IQ, so take it only as a fun guide.",
+    "iq.ends":
+      "0% means no puzzle solved, 100% all {size} solved in under a quarter of their time.",
     "iq.guest": "You need an account: your results are saved to it.",
     "iq.begin": "Start the test",
     "iq.beginNote": "Nothing is timed until you start the first puzzle.",
@@ -63,14 +63,16 @@ addMessages({
     // The result
     "iq.result": "Your result",
     "iq.lastResult": "Your last result",
-    "iq.range": "Most likely between {low} and {high}",
+    "iq.brainPower": "of your brain power used",
+    "iq.range": "Most likely between {low}% and {high}%",
+    "iq.solvedOf": "{n} of {size} puzzles solved",
     "iq.marks": "Your {size} puzzles",
     "iq.mark": "Puzzle {n}, {type}: {outcome}",
     "iq.markLeft": "Puzzle {n}: not started, counts as not solved",
     "iq.trendUp":
-      "Your latest tests are {n} points higher than the ones before.",
+      "Your latest tests are {n} percentage points higher than the ones before.",
     "iq.trendDown":
-      "Your latest tests are {n} points lower than the ones before.",
+      "Your latest tests are {n} percentage points lower than the ones before.",
     "iq.wasLeft":
       "This test was not finished within 24 hours, so it was scored as it was. The puzzles left count as not solved.",
   },
@@ -85,10 +87,10 @@ addMessages({
     "iq.leftOver":
       "Sau 24 giờ kể từ lần bấm Bắt đầu đầu tiên, các câu còn lại tính là không giải được.",
     "iq.known": "Câu đố bạn từng gặp có thể trở lại dưới dạng khác.",
-    "iq.notClinical":
-      "Điểm của Brainful theo thang kiểu IQ, không phải IQ lâm sàng.",
-    "iq.provisional":
-      "Mốc 100 là tạm thời, cho đến khi có đủ người làm bài test.",
+    "iq.ownScore":
+      "Điểm này do chính Brainful tự đặt ra, dựa trên độ khó của các câu đố và tốc độ giải của bạn. Nó không theo chuẩn nào và không phải IQ thật, nên bạn chỉ nên tham khảo cho vui.",
+    "iq.ends":
+      "0% là không giải được câu nào, 100% là giải cả {size} câu khi chưa hết một phần tư thời gian.",
     "iq.guest": "Bạn cần có tài khoản: kết quả được lưu vào đó.",
     "iq.begin": "Bắt đầu làm bài",
     "iq.beginNote": "Chưa tính giờ cho đến khi bạn bắt đầu câu đầu tiên.",
@@ -124,13 +126,16 @@ addMessages({
 
     "iq.result": "Kết quả của bạn",
     "iq.lastResult": "Kết quả gần nhất của bạn",
-    "iq.range": "Nhiều khả năng nằm trong khoảng {low} đến {high}",
+    "iq.brainPower": "công suất não bộ bạn đã dùng",
+    "iq.range": "Nhiều khả năng từ {low}% đến {high}%",
+    "iq.solvedOf": "Giải được {n} trên {size} câu",
     "iq.marks": "{size} câu đố của bạn",
     "iq.mark": "Câu {n}, {type}: {outcome}",
     "iq.markLeft": "Câu {n}: chưa bắt đầu, tính là không giải được",
-    "iq.trendUp": "Các bài gần đây của bạn cao hơn các bài trước đó {n} điểm.",
+    "iq.trendUp":
+      "Các bài gần đây của bạn cao hơn các bài trước đó {n} điểm phần trăm.",
     "iq.trendDown":
-      "Các bài gần đây của bạn thấp hơn các bài trước đó {n} điểm.",
+      "Các bài gần đây của bạn thấp hơn các bài trước đó {n} điểm phần trăm.",
     "iq.wasLeft":
       "Bài này chưa làm xong trong 24 giờ nên được chấm theo những gì đã có. Các câu còn lại tính là không giải được.",
   },

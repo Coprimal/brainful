@@ -38,6 +38,18 @@
   text-wrap: pretty;
 }
 
+/* Under a new result, where it is read: larger, and set apart */
+.iq-result .iq-notes {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--subtle);
+  color: var(--ink);
+  font-size: var(--text-sm);
+}
+
 /* What to do now: room for a line and a button in every state */
 .iq-page__go {
   --control-h: 40px;
@@ -330,8 +342,65 @@
 .card.iq-result {
   gap: var(--space-3);
   max-width: none;
-  padding: var(--space-5) var(--space-4);
+  padding: 0 var(--space-4) var(--space-5);
   text-wrap: pretty;
+}
+
+/* The brain and the score, on a pale sky up to the card's edges */
+.iq-result__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+  gap: var(--space-2);
+  margin-inline: calc(-1 * var(--space-4));
+  padding: var(--space-5) var(--space-4);
+  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+  background: linear-gradient(
+    180deg in oklab,
+    color-mix(in oklab, var(--violet) 14%, var(--surface)),
+    color-mix(in oklab, var(--sky) 12%, var(--surface)) 55%,
+    var(--surface)
+  );
+}
+
+.iq-brain {
+  width: min(248px, 72%);
+  margin-block: var(--space-2) var(--space-1);
+  overflow: visible;
+}
+
+.iq-brain__empty {
+  fill: var(--surface);
+  stroke: var(--navy-200);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.iq-brain__fold {
+  fill: none;
+  stroke: var(--navy-200);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.iq-brain__fold--full {
+  stroke: rgb(255 255 255 / 0.75);
+}
+
+/* Lit once the brain is that full, and grey until then */
+.iq-brain__spark {
+  fill: var(--navy-100);
+  transform: scale(0.7);
+  transition:
+    fill var(--dur-base) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+
+.iq-brain__spark[data-on] {
+  fill: var(--spark);
+  transform: scale(1);
 }
 
 /* On /iq: as far from what to do now as the parts of other pages are apart */
@@ -363,8 +432,22 @@
   white-space: nowrap;
 }
 
+.iq-result__of {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
 .iq-result__range {
-  font-weight: var(--weight-medium);
+  color: var(--muted);
+}
+
+/* Not before the number is there: it would tell */
+.iq-result[data-fresh] .iq-result__range {
+  animation: fade-in var(--dur-slow) var(--ease-out) 1950ms backwards;
+}
+
+.iq-result__solved {
+  font-weight: var(--weight-semibold);
 }
 
 .iq-result__note {
@@ -394,6 +477,12 @@
 .iq-mark__art {
   width: 40px;
   height: 40px;
+}
+
+/* A new result: they come one after the other while the brain fills */
+.iq-result[data-fresh] .iq-mark {
+  animation: pop var(--dur-base) var(--ease-out) backwards;
+  animation-delay: calc(350ms + var(--i) * 2 * var(--stagger));
 }
 
 /* Not solved: it steps back, without a red */
@@ -476,18 +565,35 @@
 }
 
 .iq-legend {
-  display: grid;
-  gap: var(--space-1);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1) var(--space-4);
   margin: 0;
   padding: 0;
   color: var(--muted);
   font-size: var(--text-xs);
   list-style: none;
-  text-align: start;
 }
 
 .iq-legend > li {
   display: flex;
   align-items: center;
   gap: var(--space-2);
+}
+
+/* One under the other where they do not fit in a row or two */
+@media (max-width: 560px) {
+  .iq-legend {
+    display: grid;
+    text-align: start;
+  }
+}
+
+/* The result is all there at once, without the waits */
+@media (prefers-reduced-motion: reduce) {
+  .iq-result[data-fresh] .iq-mark,
+  .iq-result[data-fresh] .iq-result__range {
+    animation: none;
+  }
 }

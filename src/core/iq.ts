@@ -19,14 +19,11 @@ export const OPEN_MS = 24 * 60 * 60 * 1000;
 export const MODEL = 1;
 
 /**
- * The reference point: the mean and sd of theta that stand for 100 and 15
- * points. `provisional` until both come from real players.
+ * The score's own scale, by no standard: the theta of a test with nothing
+ * solved is 0 %, that of one with every puzzle in under a quarter of its limit
+ * is 100 %. They follow from DIFFICULTY, STEPS, SLOPE and the prior.
  */
-export const SCALE: { mean: number; sd: number; provisional: boolean } = {
-  mean: 0,
-  sd: 1,
-  provisional: true,
-};
+export const SCALE = { zero: -2.42, full: 3.28 };
 
 /** A player's average: this many of the last tests, of this many weeks. */
 export const BOARD_TESTS = 3;
@@ -59,17 +56,15 @@ const SLOPE = 1.7;
 /** The values of theta that are weighed: -4 to 4 by 0.1. */
 const GRID = Array.from({ length: 81 }, (_, i) => (i - 40) / 10);
 
-/** The limits of a score, and the points one sd of theta is worth. */
-export const LOW = 55;
-export const HIGH = 145;
-export const POINTS = 15;
+/** The percentage points one of theta is worth. */
+const POINTS = 100 / (SCALE.full - SCALE.zero);
 /** Standard errors on each side of a 90 % range. */
 const Z90 = 1.645;
 
 const sum = (list: readonly number[]): number =>
   list.reduce((a, b) => a + b, 0);
 
-const within = (score: number): number => Math.min(HIGH, Math.max(LOW, score));
+const within = (score: number): number => Math.min(100, Math.max(0, score));
 
 /** Math.round without its -0. */
 const whole = (x: number): number => Math.round(x) + 0;
@@ -116,17 +111,17 @@ export function estimate(
   return { theta, se: Math.sqrt(spread / total) };
 }
 
-/** The score shown for a theta: whole points, 55 to 145. */
+/** The score shown for a theta: a whole percentage, 0 to 100. */
 export const scoreOf = (theta: number): number =>
-  within(Math.round(100 + (POINTS * (theta - SCALE.mean)) / SCALE.sd));
+  within(Math.round(POINTS * (theta - SCALE.zero)));
 
 /** The 90 % margin in points, not rounded: only for working on with it. */
-const exactMargin = (se: number): number => (Z90 * POINTS * se) / SCALE.sd;
+const exactMargin = (se: number): number => Z90 * POINTS * se;
 
 /** The 90 % margin as it is shown: whole points, so ranges are whole too. */
 export const marginOf = (se: number): number => whole(exactMargin(se));
 
-/** The range shown for a score, both ends within 55 to 145. */
+/** The range shown for a score, both ends within 0 to 100. */
 export const rangeOf = (
   score: number,
   margin: number,
@@ -247,7 +242,7 @@ export function trendOf(
   const sorted = byEnd(tests);
   const now = meanOf(sorted.slice(-k));
   const before = meanOf(sorted.slice(-2 * k, -k));
-  const change = (POINTS * (now.theta - before.theta)) / SCALE.sd;
+  const change = POINTS * (now.theta - before.theta);
   const margin = exactMargin(Math.hypot(now.se, before.se));
   return {
     change: whole(change),
