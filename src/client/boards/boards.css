@@ -84,6 +84,11 @@
   background: var(--sky-50);
 }
 
+/* Closer to its name than the row's gap */
+.board__row .avatar {
+  margin-inline-end: calc(var(--space-2) - var(--space-3));
+}
+
 .board__name {
   display: flex;
   flex: 1;
@@ -93,6 +98,10 @@
   color: color-mix(in oklab, var(--ink) 80%, var(--surface));
   font-weight: var(--weight-medium);
   overflow-wrap: anywhere;
+}
+
+:is(.board__name, .podium__name)[data-anonymous] {
+  color: var(--muted);
 }
 
 .board__time {
@@ -152,15 +161,14 @@
   grid-column: 2;
 }
 
+/* The avatar fills it up to the border (sizes in Board.tsx). The background is
+   the border's colour, so no line shows between the two. */
 .podium__icon {
-  display: grid;
-  place-items: center;
   width: 44px;
   height: 44px;
   border: 2px solid var(--edge);
   border-radius: var(--radius-full);
-  background: var(--tint);
-  color: var(--deep);
+  background: var(--edge);
 }
 
 .podium__place[data-top="1"] .podium__icon {
@@ -339,6 +347,11 @@
 
 .boards__hide {
   align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
 }

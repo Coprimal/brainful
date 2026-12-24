@@ -1,3 +1,4 @@
+import { randomAvatar } from "../core/avatar.ts";
 import { cleanNickname, randomNickname } from "../core/nickname.ts";
 import {
   cookieName,
@@ -13,10 +14,19 @@ import {
   sha256,
   TOKEN,
 } from "./api.ts";
-import { startSession } from "./session.ts";
+import type { Call } from "./play.ts";
+import {
+  isRecent,
+  type Player,
+  RECENT_MS,
+  sessionHash,
+  sessionPlayer,
+  startSession,
+} from "./session.ts";
 
 // Sign-in with Google or GitHub: the OAuth code flow with state and PKCE, in
 // plain fetch. Only the provider's user id is read; its tokens are dropped.
+// The same flow links an identity to the player who is signed in.
 
 const COOKIE = "bf_oauth";
 const COOKIE_SECONDS = 10 * 60;
@@ -116,10 +126,13 @@ function redirect(location: string, cookies: string[]): Response {
   return res;
 }
 
-/** `GET /api/auth/:provider/start` */
-export async function start(env: Env, name: string): Promise<Response> {
+/**
+ * The provider's page to open and the cookie its answer needs, to sign in or,
+ * with `linkTo`, to link to that player; null when it is not set up.
+ */
+async function begin(env: Env, name: string, linkTo?: string) {
   const found = setUp(env, name);
-  if (!found) return notFound();
+  if (!found) return null;
   const state = randomToken();
   const verifier = randomToken();
   const url = new URL(found.provider.authorizeUrl);
@@ -134,8 +147,31 @@ export async function start(env: Env, name: string): Promise<Response> {
   }).toString();
   // The provider's name too, so one provider's answer never completes the
   // sign-in started with the other.
-  const value = `${name}.${state}.${verifier}`;
-  return redirect(url.href, [setCookie(env, COOKIE, value, COOKIE_SECONDS)]);
+  const parts = [name, state, verifier];
+  if (linkTo) parts.push(linkTo);
+  return {
+    url: url.href,
+    cookie: setCookie(env, COOKIE, parts.join("."), COOKIE_SECONDS),
+  };
+}
+
+/** `GET /api/auth/:provider/start` */
+export async function start(env: Env, name: string): Promise<Response> {
+  const begun = await begin(env, name);
+  return begun ? redirect(begun.url, [begun.cookie]) : notFound();
+}
+
+/**
+ * `POST /api/links/:provider` → `{ url }`. An old sign-in will do: with an
+ * identity the player has already, this is how they sign in again.
+ */
+export async function startLink({ env, player, id }: Call) {
+  const begun = await begin(env, id, player.id);
+  if (!begun) return notFound();
+  return json({ url: begun.url }, 200, {
+    ...NO_STORE,
+    "Set-Cookie": begun.cookie,
+  });
 }
 
 /** `GET /api/auth/:provider/callback`: always ends on Home. */
@@ -151,32 +187,49 @@ export async function callback(
 
   const query = new URL(request.url).searchParams;
   const cookie = readCookie(request, cookieName(env, COOKIE)) ?? "";
-  const [startedWith, state = "", verifier = ""] = cookie.split(".");
+  const [startedWith, state = "", verifier = "", ...more] = cookie.split(".");
+  // Whatever the fourth part says, even nothing: with it this never signs in,
+  // so it never makes a player.
+  const linking = more.length > 0;
+  const failed = linking ? "?link=failed" : "?signIn=failed";
   if (
     startedWith !== name ||
     !TOKEN.test(state) ||
     !TOKEN.test(verifier) ||
     query.get("state") !== state
   ) {
-    return home("?signIn=failed"); // not this sign-in: it may still finish
+    return home(failed); // not this sign-in: it may still finish
   }
   const used = setCookie(env, COOKIE, "", 0); // one try per start
   if (query.get("error") === "access_denied") return home("", used);
   const code = query.get("code");
-  if (!code) return home("?signIn=failed", used);
+  if (!code) return home(failed, used);
 
   try {
+    if (linking) {
+      const player = await sessionPlayer(request, env);
+      // The cookie comes from the browser: only the session says who this is.
+      if (!player || more.join(".") !== player.id) return home(failed, used);
+      const userId = await exchange(env, name, found, code, verifier);
+      if (!userId) return home(failed, used);
+      const end = await link(request, env, player, name, userId);
+      if (end !== "own") return home(`?link=${end}`, used);
+      const way = { provider: name, userId };
+      const session = await startSession(request, env, player.id, way);
+      return session ? home("?link=ok", used, session) : home(failed, used);
+    }
     const userId = await exchange(env, name, found, code, verifier);
     if (userId) {
       const player = await playerOf(env, name, userId);
-      const session = await startSession(request, env, player);
-      return home("?signedIn=1", used, session);
+      const way = { provider: name, userId };
+      const session = await startSession(request, env, player, way);
+      if (session) return home("?signedIn=1", used, session);
     }
   } catch (e) {
     // The provider or D1 failed: the player still lands on Home.
     logError(e);
   }
-  return home("?signIn=failed", used);
+  return home(failed, used);
 }
 
 /** Swaps the code for tokens; the user's id, or null when refused. */
@@ -220,11 +273,11 @@ async function playerOf(
        (provider, provider_user_id, player_id, created_at) VALUES (?, ?, ?, ?)`,
     ).bind(provider, userId, id, now),
     env.DB.prepare(
-      `INSERT INTO players (id, nickname, created_at)
-       SELECT ?1, ?2, ?3
+      `INSERT INTO players (id, nickname, avatar, created_at)
+       SELECT ?1, ?2, ?6, ?3
        WHERE EXISTS (SELECT 1 FROM oauth_identities
          WHERE provider = ?4 AND provider_user_id = ?5 AND player_id = ?1)`,
-    ).bind(id, randomNickname(), now, provider, userId),
+    ).bind(id, randomNickname(), now, provider, userId, randomAvatar()),
     env.DB.prepare(
       `SELECT player_id FROM oauth_identities
        WHERE provider = ? AND provider_user_id = ?`,
@@ -235,8 +288,51 @@ async function playerOf(
   return found;
 }
 
+/**
+ * Links an identity to the player. "own": it was theirs already; "taken": it is
+ * another player's; "again": this needs a recent sign-in.
+ */
+async function link(
+  request: Request,
+  env: Env,
+  player: Player,
+  provider: string,
+  userId: string,
+): Promise<"ok" | "own" | "taken" | "again" | "failed"> {
+  const now = Date.now();
+  // The conditions are part of the insert: while the provider answered, this
+  // session may have ended or the player been deleted. IGNORE: the identity is
+  // somebody's, or the player has another one of this provider.
+  const [linked, identity] = await env.DB.batch<{ player_id: string }>([
+    env.DB.prepare(
+      `INSERT OR IGNORE INTO oauth_identities
+       (provider, provider_user_id, player_id, created_at)
+       SELECT ?1, ?2, ?3, ?4
+       WHERE EXISTS (SELECT 1 FROM players WHERE id = ?3)
+         AND EXISTS (SELECT 1 FROM sessions
+           WHERE id_hash = ?5 AND player_id = ?3
+             AND expires_at > ?4 AND signed_in_at > ?6)`,
+    ).bind(
+      provider,
+      userId,
+      player.id,
+      now,
+      (await sessionHash(request, env)) ?? "",
+      now - RECENT_MS,
+    ),
+    env.DB.prepare(
+      `SELECT player_id FROM oauth_identities
+       WHERE provider = ? AND provider_user_id = ?`,
+    ).bind(provider, userId),
+  ]);
+  if (linked?.meta.changes === 1) return "ok";
+  const owner = identity?.results[0]?.player_id;
+  if (owner) return owner === player.id ? "own" : "taken";
+  return isRecent(player) ? "failed" : "again";
+}
+
 /** Local only: both the development-mode var and a localhost address. */
-const devLoginOn = (env: Env): boolean =>
+export const devLoginOn = (env: Env): boolean =>
   env.DEV_LOGIN === "1" && isLocalSite(env.APP_ORIGIN);
 
 /** `GET /api/auth/providers`: the sign-ins that are set up. */
@@ -254,8 +350,8 @@ export async function devLogin(request: Request, env: Env): Promise<Response> {
   const name = typeof body?.name === "string" ? cleanNickname(body.name) : null;
   if (!name) return json({ error: "bad-request" }, 400);
   const player = await playerOf(env, "dev", name);
-  return json({ ok: true }, 200, {
-    ...NO_STORE,
-    "Set-Cookie": await startSession(request, env, player),
-  });
+  const way = { provider: "dev", userId: name };
+  const session = await startSession(request, env, player, way);
+  if (!session) return json({ error: "bad-request" }, 400);
+  return json({ ok: true }, 200, { ...NO_STORE, "Set-Cookie": session });
 }

@@ -5,11 +5,13 @@ import { celebrate, watchBadges } from "./badges/unlock.ts";
 import { countVisit } from "./count.ts";
 import { allLevels } from "./level/data.ts";
 import { account, game } from "./store/game.ts";
+import { startPrefs } from "./store/prefs.ts";
 import { clientTypes } from "./types/registry.ts";
 import "./styles/tokens.css";
 import "./styles/motion.css";
 import "./styles/themes.css";
 
+startPrefs();
 const root = document.getElementById("app");
 if (root) render(<App />, root);
 countVisit();

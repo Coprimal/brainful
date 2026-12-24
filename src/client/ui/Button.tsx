@@ -5,7 +5,7 @@ import "./ui.css";
 type Native = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "size" | "icon">;
 
 type TextButton = Native & {
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "ghost" | "danger";
   size?: "sm" | "md";
   icon?: IconName;
   children?: ComponentChildren;

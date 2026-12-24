@@ -16,7 +16,12 @@ export type View = {
   page?: number;
 };
 
-const params = ({ tab, difficulty, sort, page = 1 }: View) => {
+const params = ({
+  tab,
+  difficulty,
+  sort,
+  page = 1,
+}: Omit<View, "difficulty"> & { difficulty?: string }) => {
   const q = new URLSearchParams();
   if (tab) q.set("tab", tab);
   if (difficulty) q.set("difficulty", difficulty);
@@ -38,10 +43,21 @@ export const playerHref = (id: string, page = 1) =>
 /** Whose or which levels a list has. */
 export type Of = { type: string } | { player: string };
 
-/** The API's path for a page of community levels. */
-export function listPath(of: Of, view: Omit<View, "tab">): string {
-  const page = Math.min(MAX_PAGE, view.page ?? 1);
-  const q = params({ ...view, page });
+/** The API's path for a page of community levels, of some difficulties or all. */
+export function listPath(
+  of: Of,
+  {
+    difficulties = FILTERS,
+    sort,
+    page = 1,
+  }: Pick<View, "sort" | "page"> & { difficulties?: readonly Difficulty[] },
+): string {
+  const q = params({
+    difficulty:
+      difficulties.length < FILTERS.length ? difficulties.join() : undefined,
+    sort,
+    page: Math.min(MAX_PAGE, page),
+  });
   for (const [name, value] of Object.entries(of)) q.set(name, value);
   return `/api/community?${q}`;
 }

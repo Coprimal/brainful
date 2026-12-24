@@ -1,5 +1,7 @@
+import type { D1Migration } from "cloudflare:test";
 import { env as testEnv } from "cloudflare:workers";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { isAvatar } from "../../src/core/avatar.ts";
 import { cleanNickname, randomNickname } from "../../src/core/nickname.ts";
 import { readCookie, sha256 } from "../../src/worker/api.ts";
 import worker from "../../src/worker/index.ts";
@@ -11,10 +13,12 @@ import {
   idOf,
   JSON_HEADERS,
   ORIGIN,
+  patch,
   post,
   signIn,
   withEnv,
 } from "./helpers.ts";
+import { begin, GOOGLE_TOKEN, idToken, provider, reply } from "./oauth.ts";
 
 const HTTPS = "https://brainful.example";
 
@@ -23,48 +27,13 @@ const count = async (table: string) =>
     "n",
   )) ?? 0;
 
-/** An id token as Google sends it; its signature is never read. */
-const idToken = (claims: Record<string, unknown>) =>
-  `e30.${btoa(
-    JSON.stringify({
-      iss: "https://accounts.google.com",
-      aud: "test-google-id",
-      exp: Date.now() / 1000 + 600,
-      ...claims,
-    }),
-  )}.x`;
-
-const reply = (body: unknown, status = 200) => Response.json(body, { status });
-
-type Answers = Partial<Record<string, () => Response>>;
-
-/** Stands in for the providers; answers by URL. */
-function provider(answers: Answers) {
-  const mock = vi.fn(async (url: string | URL, _init?: RequestInit) => {
-    const answer = answers[String(url)];
-    if (!answer) throw new Error(`unexpected call: ${url}`);
-    return answer();
-  });
-  vi.stubGlobal("fetch", mock);
-  return mock;
-}
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
 
-const GOOGLE_TOKEN = "https://oauth2.googleapis.com/token";
 const GITHUB_TOKEN = "https://github.com/login/oauth/access_token";
 const GITHUB_USER = "https://api.github.com/user";
-
-/** Starts a sign-in: its cookie, and where the provider was opened. */
-async function begin(name: string) {
-  const res = await get(`/api/auth/${name}/start`);
-  expect(res.status).toBe(302);
-  const to = new URL(res.headers.get("Location") ?? "");
-  const state = to.searchParams.get("state") ?? "";
-  return { res, to, state, cookie: cookieOf(res, "bf_oauth") ?? "" };
-}
 
 describe("OAuth sign-in", () => {
   it("opens the provider with state, PKCE and the app's own address", async () => {
@@ -322,6 +291,7 @@ describe("sessions", () => {
     expect(body).toEqual({
       id: expect.any(String),
       nickname: expect.stringMatching(/^\w+ \w+ \d{3}$/),
+      avatar: expect.any(String),
       hidden: false,
       theme: null,
     });
@@ -394,7 +364,10 @@ describe("router guards", () => {
 
   it("answers a wrong method with 405 and an unknown path with 404", async () => {
     const res = await post("/api/me");
-    expect([res.status, res.headers.get("Allow")]).toEqual([405, "GET, PATCH"]);
+    expect([res.status, res.headers.get("Allow")]).toEqual([
+      405,
+      "GET, PATCH, DELETE",
+    ]);
     expect((await get("/api/auth/logout")).status).toBe(405);
     expect((await get("/api/nope")).status).toBe(404);
   });
@@ -436,6 +409,52 @@ describe("nicknames", () => {
       "\ufe0f",
     ]) {
       expect(cleanNickname(bad)).toBeNull();
+    }
+  });
+});
+
+describe("avatars", () => {
+  it("gives a new player one, and stores only a known one", async () => {
+    const cookie = await signIn("Avatar");
+    const avatar = async () =>
+      ((await (await get("/api/me", cookie)).json()) as { avatar: string })
+        .avatar;
+    const first = await avatar();
+    expect(isAvatar(first)).toBe(true);
+    for (const bad of ["", "fox", "fox-7", "unicorn-1", 1, null]) {
+      expect((await patch("/api/me", { avatar: bad }, cookie)).status).toBe(
+        400,
+      );
+    }
+    expect(await avatar()).toBe(first);
+    const other = first === "owl-2" ? "owl-3" : "owl-2";
+    expect((await patch("/api/me", { avatar: other }, cookie)).status).toBe(
+      200,
+    );
+    expect(await avatar()).toBe(other);
+    const { me } = (await (await get("/api/progress", cookie)).json()) as {
+      me: unknown;
+    };
+    expect(me).toMatchObject({ avatar: other });
+  });
+
+  it("gave the older players only known ones", () => {
+    const { TEST_MIGRATIONS } = testEnv as unknown as {
+      TEST_MIGRATIONS: D1Migration[];
+    };
+    const sql =
+      TEST_MIGRATIONS.find((m) => m.name === "0005_avatar.sql")
+        ?.queries.find((q) => q.includes("UPDATE players"))
+        ?.replace(/^\s*--.*$/gm, "") ?? "";
+    const animals: string[] = JSON.parse(sql.match(/\[".*?"\]/s)?.[0] ?? "[]");
+    const [picks, colors] = [...sql.matchAll(/% (\d+)/g)].map((m) => +m[1]);
+    expect(animals.length).toBeGreaterThan(0);
+    expect(picks).toBe(animals.length);
+    expect(colors).toBeGreaterThan(0);
+    for (const animal of animals) {
+      for (let c = 1; c <= (colors ?? 0); c++) {
+        expect(isAvatar(`${animal}-${c}`)).toBe(true);
+      }
     }
   });
 });

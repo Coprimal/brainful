@@ -6,7 +6,11 @@ import {
   useRef,
   useState,
 } from "preact/hooks";
-import { TIME_BONUS_MS, TIME_PRICE } from "../../core/economy/rules.ts";
+import {
+  HINT_PRICE,
+  TIME_BONUS_MS,
+  TIME_PRICE,
+} from "../../core/economy/rules.ts";
 import type { Earned } from "../../core/economy/solve.ts";
 import type { LevelFile, LocaleText } from "../../core/level.ts";
 import type { VerifyResult } from "../../core/types/common.ts";
@@ -15,6 +19,7 @@ import { setBoardDone } from "../badges/unlock.ts";
 import { usePlayCount } from "../count.ts";
 import { HelpDialog } from "../help/HelpDialog";
 import { type Locale, useLocale, useT } from "../i18n";
+import { usePrefs } from "../store/prefs.ts";
 import type { ClientType, ViewProps } from "../types/registry";
 import { Button } from "../ui/Button";
 import { DifficultyChip, LevelNo, ThreeDChip } from "../ui/Chip";
@@ -128,9 +133,13 @@ export function ShellTopBar(props: TopBarProps) {
             <span class="shell__made-by">
               {chips}
               <span>{props.by.before}</span>
-              <a class="shell__author" href={props.by.href}>
-                {props.by.name}
-              </a>
+              {props.by.href ? (
+                <a class="shell__author" href={props.by.href}>
+                  {props.by.name}
+                </a>
+              ) : (
+                <span>{props.by.name}</span>
+              )}
             </span>
           </span>
         ) : (
@@ -291,6 +300,9 @@ type ShellProps = {
   children?: (api: BoardApi) => ComponentChildren;
 };
 
+/** Two presses closer than this pay one hint: a double click, a held key. */
+const AGAIN_MS = 500;
+
 export function LevelShell({
   level,
   run,
@@ -313,6 +325,7 @@ export function LevelShell({
   const locale = useLocale();
   const { hearted, hintsTaken, balance, solvedBefore } = useRun(run);
   const theme = useBoardTheme();
+  const { hideTimer, quickHint } = usePrefs();
   // Solved before (and still a solution): the level opens on that board.
   const [past, setPast] = useState<PastSolve | undefined>(() => {
     const solve = replay ? undefined : run.past();
@@ -326,9 +339,13 @@ export function LevelShell({
   const [hintKey, setHintKey] = useState(0);
   const [hintIdle, setHintIdle] = useState(false); // the next one shows nothing new
   const [hintOpen, setHintOpen] = useState(false);
+  const [paying, setPaying] = useState(false); // a hint used without asking
+  const payingNow = useRef(false); // the same, before the next render too
+  const lastAsk = useRef(0);
   const [resetOpen, setResetOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const hintsUsed = useRef(0); // on this board, since the last reset
+  const hintBoard = useRef<number | null>(null);
   const [solved, setSolved] = useState<unknown>(past?.submission);
   const [done, setDone] = useState(!!past);
   const [earned, setEarned] = useState<Earned | null>();
@@ -406,8 +423,14 @@ export function LevelShell({
 
   /** The n-th hint of a level is paid for once; on a fresh board it is free. */
   const askHint = () => {
+    const now = Date.now();
+    const again = now - lastAsk.current < AGAIN_MS;
+    lastAsk.current = now;
+    if (payingNow.current) return;
     if (hintIdle) setHintKey((k) => k + 1);
     else if (run.hint === "free" || hintsUsed.current < hintsTaken) showHint();
+    else if (quickHint && again) return;
+    else if (quickHint && balance >= HINT_PRICE) void payHint();
     else setHintOpen(true);
   };
   const showHint = () => {
@@ -419,6 +442,16 @@ export function LevelShell({
     const result = await run.hint(hintsUsed.current + 1);
     if (!result.ok) toast(t("common.failed"));
     return result.ok;
+  };
+  /** Without the sheet. What the board no longer takes is free the next time. */
+  const payHint = async () => {
+    const board = hintBoard.current;
+    payingNow.current = true;
+    setPaying(true);
+    const ok = await takeHint();
+    payingNow.current = false;
+    setPaying(false);
+    if (ok && hintBoard.current === board) showHint();
   };
 
   const moreTime = async () => {
@@ -522,6 +555,8 @@ export function LevelShell({
     ],
   );
   const frozen = timeUp || done || showing;
+  // For a payment's late answer: another board, or none that takes a hint.
+  hintBoard.current = frozen || hintIdle ? null : resetKey;
   const name = typeName ? typeName[locale] : level.type;
 
   const shareLevel = async () => {
@@ -572,7 +607,11 @@ export function LevelShell({
           past ? (
             past.ms !== null && <Timer seconds={past.ms / 1000} />
           ) : (
-            <Timer seconds={seconds} limit={limit} />
+            <Timer
+              seconds={seconds}
+              limit={limit}
+              hidden={hideTimer && limit === undefined && !done}
+            />
           )
         }
         hearted={hearted}
@@ -671,7 +710,7 @@ export function LevelShell({
             <Button
               variant="secondary"
               icon="bulb"
-              disabled={frozen || !boardHint}
+              disabled={frozen || !boardHint || paying}
               onClick={askHint}
             >
               {t("common.hint")}

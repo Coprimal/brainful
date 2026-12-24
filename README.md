@@ -83,8 +83,10 @@ level's title, difficulty and author into the tags that link previews read
 (`src/worker/share-page.ts`). They live in the database, not in `levels/`.
 
 The author's name on a level leads to their page, `/player/<id>`: their stats,
-badges and published levels. A player who turned off "Show me on leaderboards"
-shows only the name and the levels there, and has no page without a level.
+badges and published levels. A player who turned on "Anonymous on the
+leaderboards" keeps their rank there as "Anonymous player"; their levels still
+name them, and their page shows only the name and the levels (no page without a
+level).
 
 A signed-in player can report a level. The admin sees the reports on `/admin`,
 where a level can be removed and restored; a report alone never hides one.
@@ -129,10 +131,19 @@ BRAINFUL_ADMIN=0 BRAINFUL_PORT=5174 pnpm dev
 
 ## Sign-in
 
-Google and GitHub, in `src/worker/auth.ts`. A provider stays off until its
+Google, GitHub and passkeys. Of a provider only the user id is stored; of a
+passkey its public key and the name the player gave it. No email, no real name.
+A player can link both providers and add passkeys. Adding or removing a way to
+sign in and deleting the account need a sign-in within the last 10 minutes.
+
+Google and GitHub are in `src/worker/auth.ts`. A provider stays off until its
 client id and secret are in `.dev.vars`; `.dev.vars.example` says where to
-create them and which redirect URI to register. Only the provider's user id is
-stored: no email, no name.
+create them and which redirect URI to register.
+
+Passkeys are in `src/worker/passkeys.ts` and belong to the host name. On
+`localhost` they are shared between ports, the databases may not be: a passkey
+made on another port can be unknown here. The production host name must not
+change once there are passkeys, or they all stop working.
 
 ### Test user
 

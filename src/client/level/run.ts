@@ -43,8 +43,8 @@ export type Run = {
 
   /** Which level it is, beside the type's name: "#12", or a title. */
   label: string;
-  /** Who made it, when that is worth saying: "by", a name and its page. */
-  by?: { before: string; name: string; href: string };
+  /** Who made it, when that is worth saying: "by", a name and its page, if any. */
+  by?: { before: string; name: string; href?: string };
   /** Null: not known yet, so no chip. */
   difficulty: Difficulty | null;
   /** Where the back link leads on a page opened directly; else Home. */

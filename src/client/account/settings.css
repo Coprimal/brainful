@@ -1,0 +1,362 @@
+/* The settings dialog and its parts. Tokens only. */
+
+.settings .dialog {
+  max-width: 448px;
+}
+
+/* As high for every part, so the dialog keeps its size; shrinks where the
+   screen has less room */
+.settings .dialog__body {
+  flex: 0 1 500px;
+  gap: var(--space-5);
+  /* A long tooltip in the last column is wider than the body */
+  overflow-x: hidden;
+}
+
+/* The parts to pick from: above the body, so they stay put when it scrolls */
+.settings__parts {
+  flex: none;
+  margin: var(--space-3) var(--space-4) 0;
+}
+
+.settings__parts .segments__item {
+  flex: 1;
+  justify-content: center;
+}
+
+/* A phone: the whole screen, clear of the notch and the home bar */
+@media (max-width: 480px) {
+  .backdrop.settings {
+    align-items: flex-start;
+    padding: 0;
+  }
+
+  .settings .dialog {
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+    border: 0;
+    border-radius: 0;
+  }
+
+  .settings .dialog__body {
+    flex-grow: 1;
+  }
+}
+
+/* The avatar, its edit button and the panel under it */
+.picker {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.picker__face {
+  position: relative;
+  display: flex;
+}
+
+/* On the avatar's edge, lower right */
+.btn.picker__edit {
+  position: absolute;
+  right: calc(-1 * var(--space-2));
+  bottom: calc(-1 * var(--space-1));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+}
+
+.picker__busy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: color-mix(in oklab, var(--surface) 70%, transparent);
+  animation: fade-in var(--dur-base) var(--ease-out) 150ms both;
+}
+
+.picker__panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  z-index: 1;
+  width: 208px;
+  max-width: 100%;
+  padding: var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  transform-origin: top center;
+  animation: menu-in var(--dur-fast) var(--ease-out) both;
+}
+
+.picker__panel--animals,
+.picker__panel--colors {
+  width: 320px;
+}
+
+.picker__panel .menu__item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.picker__icon {
+  display: grid;
+  flex: none;
+  width: 16px;
+}
+
+.picker__text {
+  flex: 1;
+}
+
+.picker__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.picker__grid {
+  --cell: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--cell), 1fr));
+}
+
+@media (pointer: coarse) {
+  .picker__grid {
+    --cell: 44px;
+  }
+}
+
+.picker__item {
+  position: relative;
+  padding: var(--space-1);
+  cursor: pointer;
+}
+
+/* The radio lies over its picture and draws only the rings: its border when
+   picked, the usual outline around that on keyboard focus. */
+.picker__item input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  appearance: none;
+  cursor: pointer;
+}
+
+.picker__item input:checked {
+  border-color: var(--ink);
+}
+
+.picker__item .avatar,
+.picker__color {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.picker__color {
+  border-radius: var(--radius-full);
+  background: var(--avatar-bg);
+}
+
+/* Security: the ways to sign in */
+.ways,
+.ways__part {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ways {
+  gap: var(--space-5);
+}
+
+.ways__part {
+  gap: var(--space-2);
+}
+
+.ways__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.ways__title:focus {
+  outline: none;
+}
+
+.ways__only {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--sun-50);
+  font-size: var(--text-sm);
+}
+
+.ways__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ways__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: var(--space-2) 0;
+}
+
+.ways__row + .ways__row {
+  border-top: 1px solid var(--line);
+}
+
+/* A long name wraps; the buttons keep their place */
+.ways__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Far enough apart for two touch targets of 44px */
+.ways__actions {
+  display: flex;
+  flex: none;
+  gap: var(--space-3);
+}
+
+/* Under the name, or in its place: the whole row */
+.ways__ask,
+.ways__rename {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ways__ask .note,
+.ways__rename .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.ways__add {
+  align-self: flex-start;
+}
+
+.ways__confirm {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.ways__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Preferences */
+.prefs__part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.prefs__switch {
+  display: flex;
+  flex-direction: column;
+}
+
+.prefs__part .segments {
+  align-self: flex-start;
+}
+
+/* Several can be on at once: apart from each other, and a check on each */
+.prefs__shown {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  /* Room for two lines of the note beside them */
+  min-height: calc(2 * var(--text-xs) * var(--leading-normal));
+}
+
+.prefs__shown .segments {
+  flex: none;
+  gap: 2px;
+}
+
+.prefs__shown .segments__item {
+  gap: var(--space-1);
+  padding: 0 var(--space-3) 0 var(--space-2);
+}
+
+.prefs__shown .segments__item[aria-pressed="false"] .icon {
+  visibility: hidden;
+}
+
+.prefs__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.prefs__themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.prefs__theme {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.prefs__theme[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.prefs__swatch {
+  display: inline-flex;
+}
+
+.prefs__swatch i {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--surface);
+  border-radius: var(--radius-full);
+  background: var(--board-fill-1);
+}
+
+.prefs__swatch i + i {
+  margin-inline-start: -4px;
+  background: var(--board-path);
+}
+
+.prefs__swatch i + i + i {
+  background: var(--board-wall);
+}

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { useLocation } from "preact-iso";
+import { openSettings } from "../account/Settings";
 import { openSignIn } from "../account/SignIn";
 import { api } from "../api.ts";
 import { Board, BoardValue, boardHref, TABS } from "../boards/Board";
@@ -26,9 +27,9 @@ addMessages({
     "boards.dailyText": "The fastest on today's Puzzle of the Day.",
     "boards.guest":
       "You are playing as a guest. Sign in to get your place on the boards.",
-    "boards.hidden": "You are hidden from the boards.",
-    "boards.settings": "Change it in your profile",
-    "boards.hide": "Change your name here or hide it, in your profile",
+    "boards.hidden": 'Others see you as "Anonymous player".',
+    "boards.settings": "Change how others see you",
+    "boards.hide": "Change your name or go anonymous",
     "boards.mine": "Your rank",
     "boards.unranked": "Not on this board yet",
   },
@@ -46,9 +47,9 @@ addMessages({
     "boards.dailyText": "Nhanh nhất với Câu đố trong ngày hôm nay.",
     "boards.guest":
       "Bạn đang chơi với tư cách khách. Đăng nhập để có tên trên bảng xếp hạng.",
-    "boards.hidden": "Bạn đang ẩn khỏi bảng xếp hạng.",
-    "boards.settings": "Đổi trong hồ sơ",
-    "boards.hide": "Đổi hoặc ẩn tên của bạn trong hồ sơ",
+    "boards.hidden": 'Người khác thấy bạn là "Người chơi ẩn danh".',
+    "boards.settings": "Đổi cách người khác thấy bạn",
+    "boards.hide": "Đổi tên hoặc chuyển sang ẩn danh",
     "boards.mine": "Hạng của bạn",
     "boards.unranked": "Chưa có tên trên bảng này",
   },
@@ -75,9 +76,9 @@ export function Leaderboards() {
     value: number;
   }>();
   // Another board or player: the old rank is not theirs.
-  const of = `${name} ${type} ${me?.id} ${me?.hidden}`;
+  const of = `${name} ${type} ${me?.id}`;
   useEffect(() => {
-    if (!me || me.hidden) return;
+    if (!me) return;
     let live = true;
     api("GET", `/api/boards/${name}/me${type ? `?type=${type}` : ""}`)
       .then((raw) => {
@@ -134,14 +135,23 @@ export function Leaderboards() {
         href={(page) => boardHref(tab, picked, page)}
         mine={
           me && mine && mine.rank !== null
-            ? { rank: mine.rank, nickname: me.nickname, value: mine.value }
+            ? {
+                rank: mine.rank,
+                nickname: me.hidden ? "" : me.nickname,
+                avatar: me.hidden ? "" : me.avatar,
+                value: mine.value,
+              }
             : undefined
         }
       />
-      {me && !me.hidden && (
-        <a class="note boards__hide" href="/profile">
-          {t("boards.hide")}
-        </a>
+      {me && (
+        <button
+          type="button"
+          class="note boards__hide"
+          onClick={() => openSettings()}
+        >
+          {t(me.hidden ? "boards.settings" : "boards.hide")}
+        </button>
       )}
     </section>
   );
@@ -188,7 +198,7 @@ function Types({ tab, type }: { tab: string; type?: string }) {
   );
 }
 
-/** The player's own row, or what keeps them off the boards. */
+/** The player's own rank; a guest is asked to sign in for one. */
 function Mine({
   me,
   children,
@@ -209,16 +219,11 @@ function Mine({
   }
   return (
     <div class="boards__mine">
-      <span class="boards__say">
-        {t(me.hidden ? "boards.hidden" : "boards.mine")}
-      </span>
-      {me.hidden ? (
-        <a class="btn btn--secondary btn--sm" href="/profile">
-          {t("boards.settings")}
-        </a>
-      ) : (
-        children
-      )}
+      <div class="boards__say">
+        {t("boards.mine")}
+        {me.hidden && <p class="note">{t("boards.hidden")}</p>}
+      </div>
+      {children}
     </div>
   );
 }

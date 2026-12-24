@@ -12,7 +12,8 @@ import { sessionPlayer } from "./session.ts";
 // Published levels of players, for everybody. Columns are always named: the
 // author's `solution` and `doc` are never in an answer. Nothing here pays
 // stars, so this file never imports economy.ts nor writes to the tables of the
-// game. An author hidden from the leaderboards is still named.
+// game. An author anonymous on the leaderboards is still named; the author of a
+// level whose account is gone has an empty name and id.
 
 const PAGE_SIZE = 24;
 
@@ -35,8 +36,9 @@ type Entry = {
 
 /**
  * `GET /api/community?type=&difficulty=&player=&sort=new|played&page=` →
- * `{ entries, total }`, 24 a page. Pages are as on the leaderboards. `player`:
- * one author's; somebody without a level looks like nobody.
+ * `{ entries, total }`, 24 a page. Pages are as on the leaderboards.
+ * `difficulty`: one or more, with commas between. `player`: one author's;
+ * somebody without a level looks like nobody.
  */
 export async function listCommunity(
   request: Request,
@@ -44,11 +46,12 @@ export async function listCommunity(
 ): Promise<Response> {
   const { searchParams } = new URL(request.url);
   const type = searchParams.get("type");
-  const difficulty = searchParams.get("difficulty");
+  const wanted = searchParams.get("difficulty")?.split(",");
   if (type !== null && !levelType(type)?.creatable) return notFound();
-  if (difficulty !== null && !Difficulty.safeParse(difficulty).success) {
-    return notFound();
-  }
+  if (wanted?.some((d) => !Difficulty.safeParse(d).success)) return notFound();
+  // In one order and each once, so the same ones share an answer.
+  const some = Difficulty.options.filter((d) => wanted?.includes(d) ?? true);
+  const difficulties = some.length < Difficulty.options.length ? some : null;
   const by = searchParams.get("player");
   if (by !== null && !z.uuid().safeParse(by).success) {
     return json({ entries: [], total: 0 }, 200, NO_STORE);
@@ -63,21 +66,22 @@ export async function listCommunity(
         `SELECT id, type, title, difficulty, author, publishedAt, plays, solves,
            total
          FROM (
-           SELECT c.id, c.type, c.title, c.difficulty, p.nickname AS author,
+           SELECT c.id, c.type, c.title, c.difficulty,
+             coalesce(p.nickname, '') AS author,
              c.published_at AS publishedAt, count(s.player_id) AS plays,
              count(s.solved_at) AS solves, count(*) OVER () AS total,
              row_number() OVER (ORDER BY ${ORDER[sort]}) AS n
-           FROM creations c JOIN players p ON p.id = c.player_id
+           FROM creations c LEFT JOIN players p ON p.id = c.player_id
              LEFT JOIN creation_plays s ON s.creation_id = c.id
            WHERE c.status = 'published'
              ${type === null ? "" : "AND c.type = ?1"}
-             ${difficulty === null ? "" : "AND c.difficulty = ?2"}
+             ${difficulties === null ? "" : "AND c.difficulty IN (SELECT value FROM json_each(?2))"}
              ${by === null ? "" : "AND c.player_id = ?3"}
            GROUP BY c.id
          ) WHERE (n - 1) / ${PAGE_SIZE} = min(?4, (total - 1) / ${PAGE_SIZE})
          ORDER BY n`,
       )
-        .bind(type, difficulty, by, page - 1)
+        .bind(type, difficulties && JSON.stringify(difficulties), by, page - 1)
         .all<Entry & { total: number }>();
       return {
         entries: results.map(({ total: _, ...entry }) => entry),
@@ -86,7 +90,7 @@ export async function listCommunity(
     },
     {
       ...(type === null ? {} : { type }),
-      ...(difficulty === null ? {} : { difficulty }),
+      ...(difficulties === null ? {} : { difficulty: difficulties.join() }),
       ...(by === null ? {} : { player: by }),
       sort,
       page: String(page),
@@ -108,13 +112,14 @@ export async function getCommunity(
   const player = await sessionPlayer(request, env);
   // For a guest ?2 is null, which equals no player.
   const row = await env.DB.prepare(
-    `SELECT c.type, c.title, c.difficulty, c.data, p.nickname AS author,
-       p.id AS authorId, c.player_id = ?2 AS mine,
+    `SELECT c.type, c.title, c.difficulty, c.data,
+       coalesce(p.nickname, '') AS author, coalesce(p.id, '') AS authorId,
+       c.player_id = ?2 AS mine,
        (SELECT count(*) FROM creation_plays WHERE creation_id = c.id) AS plays,
        (SELECT count(solved_at) FROM creation_plays WHERE creation_id = c.id)
          AS solves,
        own.solved_at AS at, own.duration_ms AS ms, own.submission
-     FROM creations c JOIN players p ON p.id = c.player_id
+     FROM creations c LEFT JOIN players p ON p.id = c.player_id
        LEFT JOIN creation_plays own
          ON own.creation_id = c.id AND own.player_id = ?2
      WHERE c.id = ?1 AND c.status = 'published'`,
@@ -137,7 +142,7 @@ export async function getCommunity(
     id,
     type,
     difficulty,
-    credit: { name: author },
+    credit: { name: author || "?" }, // no name may be empty
     data: JSON.parse(row.data),
   };
   const mine = row.mine === 1;

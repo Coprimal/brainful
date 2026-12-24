@@ -39,6 +39,11 @@
   cursor: not-allowed;
 }
 
+/* Looks disabled but keeps the focus, for when it is done */
+.btn[aria-busy="true"] {
+  opacity: 0.5;
+}
+
 .btn:active:not(:disabled) {
   transform: scale(0.97);
 }
@@ -50,6 +55,13 @@
 
 .btn--primary {
   background: var(--ink);
+  color: var(--surface);
+}
+
+/* What cannot be taken back. A little darker than the token, so that its text
+   can be read well */
+.btn--danger {
+  background: color-mix(in oklab, var(--coral-600) 90%, var(--ink));
   color: var(--surface);
 }
 
@@ -91,6 +103,10 @@
 @media (hover: hover) and (pointer: fine) {
   .btn--primary:hover:not(:disabled) {
     background: color-mix(in oklab, var(--ink) 85%, var(--surface));
+  }
+
+  .btn--danger:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--coral-600) 80%, var(--ink));
   }
 
   .btn--secondary:hover:not(:disabled),
@@ -336,6 +352,7 @@
   background: transparent;
   font-size: var(--text-sm);
   text-align: start;
+  white-space: nowrap;
   cursor: pointer;
   touch-action: manipulation;
 }

@@ -109,6 +109,17 @@ it("lists published levels only, by type and difficulty", async () => {
     total: 1,
   });
   expect(await list("?difficulty=hard")).toEqual({ entries: [], total: 0 });
+  await insert(by, 7, { difficulty: "hard" }).run();
+  for (const [query, found] of [
+    ["easy,medium", [3, 2, 1]],
+    ["hard,easy", [7, 2]],
+    ["easy%2Chard,easy", [7, 2]],
+    ["hard,medium,easy", [7, 3, 2, 1]],
+  ] as const) {
+    const { entries, total } = await list(`?difficulty=${query}`);
+    expect(entries.map((e) => e.id)).toEqual(found.map(idAt));
+    expect(total).toBe(found.length);
+  }
 
   const notCreatable = Object.keys(registry).find(
     (type) => !levelType(type)?.creatable,
@@ -120,6 +131,9 @@ it("lists published levels only, by type and difficulty", async () => {
     "type=",
     "difficulty=extreme",
     "difficulty=constructor",
+    "difficulty=",
+    "difficulty=easy,extreme",
+    "difficulty=easy,",
   ]) {
     expect((await get(`/api/community?${query}`)).status).toBe(404);
   }
@@ -190,6 +204,7 @@ it("caches a list by what was checked, never by the query as it came", async () 
     "?page=x&sort=junk",
     "?sort=new&page=1",
     "?page=-1&page=2",
+    "?difficulty=hard,easy,medium",
   ]) {
     const res = await get(`/api/community${query}`);
     expect(res.headers.get("Cache-Control")).toBe("public, max-age=30");
@@ -206,6 +221,10 @@ it("caches a list by what was checked, never by the query as it came", async () 
     await get(`/api/community?${query}`);
   }
   expect(kept.size).toBe(5);
+  for (const both of ["easy,medium", "medium,easy", "easy,medium,easy"]) {
+    await get(`/api/community?difficulty=${both}`);
+  }
+  expect(kept.size).toBe(6);
 });
 
 it("gives everybody a level, and each player only their own solve", async () => {

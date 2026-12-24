@@ -8,7 +8,7 @@ export function isLocalSite(url: string): boolean {
   return protocol === "http:" && hostname === "localhost";
 }
 
-/** The largest body any route reads. */
+/** The largest body a route reads, unless it says otherwise. */
 export const MAX_BODY_BYTES = 16 * 1024;
 
 export const NO_STORE = { "Cache-Control": "private, no-store" };

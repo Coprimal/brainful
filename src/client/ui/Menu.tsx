@@ -13,19 +13,24 @@ export type MenuItem = {
   onPick(): void;
 };
 
-/** An icon button opening a small list (WAI-ARIA menu button pattern). */
+/** A button opening a small list (WAI-ARIA menu button pattern). */
 export function Menu({
   icon,
   text,
+  face,
+  variant = "ghost",
   label,
   tip,
   disabled,
   busy,
   items,
 }: {
-  icon: IconName;
-  /** Short text next to the icon. */
+  icon?: IconName;
+  /** Short text next to the icon, or alone. */
   text?: string;
+  /** In place of the icon and the text, such as an avatar. */
+  face?: ComponentChildren;
+  variant?: "ghost" | "secondary";
   label: string;
   tip?: string;
   disabled?: boolean;
@@ -110,8 +115,8 @@ export function Menu({
       <button
         ref={trigger}
         type="button"
-        class={`btn btn--sm btn--ghost ${text ? "menu__trigger" : "btn--icon"}`}
-        aria-label={text ? `${label}: ${text}` : label}
+        class={`btn btn--sm btn--${variant} ${text ? (icon ? "menu__trigger" : "") : "btn--icon"}`}
+        aria-label={text && text !== label ? `${label}: ${text}` : label}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-busy={busy}
@@ -120,8 +125,12 @@ export function Menu({
         onClick={() => (open ? close(false) : openWith(current))}
         onKeyDown={onTriggerKey}
       >
-        <Icon name={icon} size={16} />
-        {text}
+        {face ?? (
+          <>
+            {icon && <Icon name={icon} size={16} />}
+            {text}
+          </>
+        )}
       </button>
       {open && (
         <div

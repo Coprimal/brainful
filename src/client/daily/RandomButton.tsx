@@ -1,8 +1,10 @@
+import { useMemo } from "preact/hooks";
 import { useLocation } from "preact-iso";
 import { randomUnsolved } from "../../core/economy/daily.ts";
 import type { Difficulty, LevelEntry } from "../../core/level.ts";
 import { addMessages, useT } from "../i18n";
 import { useGame } from "../store/game.ts";
+import { usePrefs } from "../store/prefs.ts";
 import { Button } from "../ui/Button";
 
 addMessages({
@@ -10,7 +12,7 @@ addMessages({
   vi: { "daily.randomGo": "Chọn giúp tôi" },
 });
 
-/** Opens any level the player has not solved; off once there is none. */
+/** Opens any level the player has not solved, of the difficulties they show; off once there is none. */
 export function RandomButton({
   levels,
   difficulty,
@@ -21,9 +23,15 @@ export function RandomButton({
   const t = useT();
   const { route } = useLocation();
   const { solves } = useGame();
+  const { difficulties } = usePrefs();
+  // The same list from render to render: it is sorted once for each.
+  const shown = useMemo(
+    () => levels?.filter((l) => difficulties.includes(l.difficulty)),
+    [levels, difficulties],
+  );
   const pick = (seed: string) =>
-    levels
-      ? randomUnsolved(levels, new Set(Object.keys(solves)), seed, difficulty)
+    shown
+      ? randomUnsolved(shown, new Set(Object.keys(solves)), seed, difficulty)
       : null;
   return (
     <Button

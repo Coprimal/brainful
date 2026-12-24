@@ -1,11 +1,11 @@
-import { useEffect, useLayoutEffect, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { api } from "../api.ts";
-import { addMessages, useT } from "../i18n";
+import { Avatar } from "../avatar/Avatar";
+import { addMessages, type Translate, useT } from "../i18n";
 import { Stars } from "../level/Hints";
 import { LoadFailed } from "../level/LevelList";
 import { formatClock } from "../level/Timer";
 import { isRecord } from "../store/guest.ts";
-import { Icon } from "../ui/Icon";
 import { Pager } from "../ui/Pager";
 import "./boards.css";
 
@@ -13,24 +13,42 @@ addMessages({
   en: {
     "boards.empty": "Nobody is here yet. Be the first!",
     "boards.you": "You",
+    "boards.anonymous": "Anonymous player",
   },
   vi: {
     "boards.empty": "Chưa có ai ở đây. Hãy là người đầu tiên!",
     "boards.you": "Bạn",
+    "boards.anonymous": "Người chơi ẩn danh",
   },
 });
 
 /** The boards of the API: stars, or milliseconds for "daily". */
 export type BoardName = "stars-week" | "stars-all" | "daily";
-export type BoardRow = { rank: number; nickname: string; value: number };
+/** `nickname` and `avatar` are empty for an anonymous player. */
+export type BoardRow = {
+  rank: number;
+  nickname: string;
+  avatar: string;
+  value: number;
+};
+
+const shownName = (row: BoardRow, t: Translate) =>
+  row.nickname || t("boards.anonymous");
 
 function readRow(v: unknown): BoardRow[] {
   if (!isRecord(v)) return [];
-  const { rank, nickname, value } = v;
+  const { rank, nickname, avatar, value } = v;
   return typeof rank === "number" &&
     typeof nickname === "string" &&
     typeof value === "number"
-    ? [{ rank, nickname, value }]
+    ? [
+        {
+          rank,
+          nickname,
+          avatar: typeof avatar === "string" ? avatar : "",
+          value,
+        },
+      ]
     : [];
 }
 
@@ -114,15 +132,16 @@ export function BoardValue({
 }
 
 /**
- * Whether `row` is the player's own, `mine`. All of it has to match: the board
- * may be older, with somebody else at that rank.
+ * Whether `row` is the player's own, `mine`. Rank, nickname and value have to
+ * match: the board may be older, with somebody else at that rank. `mine` is as
+ * the board shows it, so without a nickname for an anonymous player.
  */
 const isMine = (row: BoardRow, mine: BoardRow | undefined) =>
   row.rank === mine?.rank &&
   row.nickname === mine.nickname &&
   row.value === mine.value;
 
-/** Rank, nickname and value; `mine` is the player's own row. */
+/** Rank, avatar, name and value; `mine` is the player's own row. */
 export function BoardRows({
   name,
   rows,
@@ -143,8 +162,9 @@ export function BoardRows({
           data-mine={isMine(row, mine) || undefined}
         >
           <span class="board__rank">{row.rank}</span>
-          <span class="board__name">
-            {row.nickname}
+          <Avatar id={row.avatar} />
+          <span class="board__name" data-anonymous={!row.nickname || undefined}>
+            {shownName(row, t)}
             {isMine(row, mine) && <span class="chip">{t("boards.you")}</span>}
           </span>
           <BoardValue name={name} value={row.value} />
@@ -178,20 +198,16 @@ function Podium({
       {rows.map((row) => (
         <li key={row.rank} class="podium__place" data-top={row.rank}>
           <span class="podium__icon">
-            <Icon
-              name={
-                row.rank === 1
-                  ? "trophy"
-                  : row.rank <= PODIUM
-                    ? "badge"
-                    : "star"
-              }
-              size={row.rank === 1 ? 28 : 22}
-            />
+            <Avatar id={row.avatar} size={row.rank === 1 ? 52 : 40} />
           </span>
           {isMine(row, mine) && <span class="chip">{t("boards.you")}</span>}
-          <span class="podium__who" data-tip={row.nickname}>
-            <span class="podium__name">{row.nickname}</span>
+          <span class="podium__who" data-tip={shownName(row, t)}>
+            <span
+              class="podium__name"
+              data-anonymous={!row.nickname || undefined}
+            >
+              {shownName(row, t)}
+            </span>
           </span>
           <BoardValue name={name} value={row.value} />
           <span class="podium__step">{row.rank}</span>
@@ -216,7 +232,18 @@ export function Board({
   mine?: BoardRow;
 }) {
   const t = useT();
-  const { rows, total, failed, retry } = useBoard(name, type, asked);
+  const { rows: loaded, total, failed, retry } = useBoard(name, type, asked);
+  // The own row may be older than a change in Settings: it is known by any name
+  // the player had since the page opened, and shows the one they have now.
+  const names = useRef(new Set<string>()).current;
+  if (mine) names.add(mine.nickname);
+  const rows = loaded?.map((row) =>
+    mine &&
+    names.has(row.nickname) &&
+    isMine({ ...row, nickname: mine.nickname }, mine)
+      ? mine
+      : row,
+  );
   const pages = Math.max(1, Math.ceil((total ?? 0) / PAGE_SIZE));
   const page = Math.min(pages, asked);
   useLayoutEffect(() => scrollTo(0, 0), [asked]);

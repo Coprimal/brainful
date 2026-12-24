@@ -47,9 +47,11 @@ type TimerProps = {
   seconds: number;
   /** Counts down from this many seconds when set. */
   limit?: number;
+  /** Not shown, but its room is kept. */
+  hidden?: boolean;
 };
 
-export function Timer({ seconds, limit }: TimerProps) {
+export function Timer({ seconds, limit, hidden }: TimerProps) {
   const t = useT();
   const left = limit === undefined ? undefined : Math.max(0, limit - seconds);
   // The last 10 s of a countdown: warning colour, one soft pulse per second
@@ -57,7 +59,7 @@ export function Timer({ seconds, limit }: TimerProps) {
   const low = left !== undefined && left <= 10;
   return (
     <span
-      class={low ? "timer timer--low" : "timer"}
+      class={`timer${low ? " timer--low" : ""}${hidden ? " timer--hidden" : ""}`}
       role="timer"
       aria-label={t(left === undefined ? "level.elapsed" : "level.timeLeft")}
     >

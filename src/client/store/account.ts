@@ -26,7 +26,9 @@ export const ACCOUNT_KEY = storeKey("account.v1");
 export type Me = {
   id: string;
   nickname: string;
-  /** On no leaderboard. */
+  /** As core/avatar.ts says; empty in a copy from before there were any. */
+  avatar: string;
+  /** Anonymous on the leaderboards. */
   hidden: boolean;
 };
 
@@ -38,16 +40,28 @@ export type Account = GameBackend & {
   /** Reads the copy again (another tab wrote it, or signed out). */
   reload(): void;
   editMe(change: Partial<Omit<Me, "id">>): Promise<void>;
+  /** The player's own picture as their avatar: a JPEG in base64. */
+  setPicture(data: string): Promise<void>;
   signOut(): Promise<void>;
+  /** Deletes the account for good; then this is a guest's browser again. */
+  deleteAccount(): Promise<void>;
 };
 
 type Session = { me: Me; data: GameData };
 
 function readSession(raw: unknown): Session | null {
   if (!isRecord(raw) || !isRecord(raw.me)) return null;
-  const { id, nickname, hidden } = raw.me;
+  const { id, nickname, avatar, hidden } = raw.me;
   if (typeof id !== "string" || typeof nickname !== "string") return null;
-  return { me: { id, nickname, hidden: hidden === true }, data: readData(raw) };
+  return {
+    me: {
+      id,
+      nickname,
+      avatar: typeof avatar === "string" ? avatar : "",
+      hidden: hidden === true,
+    },
+    data: readData(raw),
+  };
 }
 
 const EARNED: Earned = { base: 0, noHint: 0, daily: 0, trio: 0, streak: 0 };
@@ -85,9 +99,15 @@ export function createAccount(deps: {
   let changes = 0; // a change got its answer
   let pending = 0; // changes on their way: their end syncs
   let hearts: Promise<unknown> = Promise.resolve();
+  let profile: Promise<unknown> = Promise.resolve();
+  let edits: Partial<Me>[] = []; // of `me`, not settled yet, oldest first
+  let saved: Partial<Me> = {}; // `me` as the server has it, while there are any
 
   function set(next: Session | null) {
-    if (next?.me.id !== session?.me.id) player++;
+    if (next?.me.id !== session?.me.id) {
+      player++;
+      edits = [];
+    }
     session = next;
     state = next
       ? { ...next.data, balance: balance(next.data.ledger) }
@@ -311,19 +331,63 @@ export function createAccount(deps: {
 
     async editMe(change) {
       if (!session) return;
-      const { me } = session;
-      const old = Object.fromEntries(
-        Object.keys(change).map((key) => [key, me[key as keyof Me]]),
-      );
-      const to = (me: Partial<Me>) => (s: Session) => ({
-        ...s,
-        me: { ...s.me, ...me },
+      const at = player;
+      if (edits.length === 0) saved = session.me;
+      edits = [...edits, change];
+      const keys = Object.keys(change) as (keyof typeof change)[];
+      /** Changed again since: this value is no longer wanted. */
+      const newer = (key: keyof typeof change) =>
+        edits.slice(edits.indexOf(change) + 1).some((edit) => key in edit);
+      const undo = (s: Session) => {
+        // To what the server has: the value before may have failed as well.
+        const back = keys.filter((k) => !newer(k) && s.me[k] === change[k]);
+        const old = Object.fromEntries(back.map((k) => [k, saved[k]]));
+        return { ...s, me: { ...s.me, ...old } };
+      };
+      await show(
+        (s) => ({ ...s, me: { ...s.me, ...change } }),
+        undo,
+        () => {
+          // One after another: the last change is the one that stays.
+          const sent = profile.then(async () => {
+            if (at !== player) throw new Error("another player"); // not saved
+            if (keys.every(newer)) return;
+            await send("PATCH", "/api/me", change);
+            if (at === player) saved = { ...saved, ...change };
+          });
+          profile = sent.catch(() => {});
+          return sent;
+        },
+      ).finally(() => {
+        edits = edits.filter((edit) => edit !== change);
       });
-      await show(to(change), to(old), () => send("PATCH", "/api/me", change));
+    },
+
+    async setPicture(data) {
+      const at = player;
+      // In line with the edits: an animal picked after it stays.
+      const sent = profile.then(async () => {
+        if (at !== player) throw new Error("another player");
+        const answer = await send("POST", "/api/me/picture", { data });
+        if (!isRecord(answer) || typeof answer.avatar !== "string") {
+          throw new Error("/api/me/picture: no avatar");
+        }
+        const { avatar } = answer;
+        if (!session || at !== player) return;
+        saved = { ...saved, avatar };
+        if (edits.some((edit) => "avatar" in edit)) return;
+        save({ ...session, me: { ...session.me, avatar } });
+      });
+      profile = sent.catch(() => {});
+      await sent;
     },
 
     async signOut() {
       await deps.api("POST", "/api/auth/logout");
+      drop();
+    },
+    async deleteAccount() {
+      await call("DELETE", "/api/me");
       drop();
     },
   };

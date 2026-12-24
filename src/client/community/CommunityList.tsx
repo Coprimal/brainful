@@ -12,12 +12,14 @@ import "./community.css";
 import {
   COMMUNITY_PAGE,
   type Entry,
+  FILTERS,
   type Listing,
   listPath,
   type Of,
   readListing,
   solvedPercent,
 } from "./listing.ts";
+import "./strings.ts";
 
 addMessages({
   en: {
@@ -27,6 +29,7 @@ addMessages({
     "clist.many": "{n} plays · {percent}% solved",
     "clist.none": "No community levels here yet. Make the first one!",
     "clist.noneOf": "No community levels of this difficulty yet.",
+    "clist.noneShown": "No community levels of the shown difficulties yet.",
     "clist.noneBy": "No published levels yet.",
   },
   vi: {
@@ -36,6 +39,7 @@ addMessages({
     "clist.many": "{n} lượt chơi · {percent}% giải được",
     "clist.none": "Chưa có màn nào của cộng đồng. Hãy tạo màn đầu tiên nhé!",
     "clist.noneOf": "Cộng đồng chưa có màn nào ở độ khó này.",
+    "clist.noneShown": "Cộng đồng chưa có màn nào ở các độ khó đang hiện.",
     "clist.noneBy": "Chưa đăng màn nào.",
   },
 });
@@ -47,14 +51,15 @@ addMessages({
  */
 export function CommunityList({
   of,
-  difficulty,
+  difficulties,
   sort,
   page: asked,
   href,
   onList,
 }: {
   of: Of;
-  difficulty?: Difficulty;
+  /** Only these; left out: all. */
+  difficulties?: readonly Difficulty[];
   sort?: "played";
   page: number;
   href(page: number): string;
@@ -62,7 +67,7 @@ export function CommunityList({
   onList?(list: Listing | undefined): void;
 }) {
   const t = useT();
-  const path = listPath(of, { difficulty, sort, page: asked });
+  const path = listPath(of, { difficulties, sort, page: asked });
   /** The last answer and what it is for; without a `list` it failed. */
   const [got, setGot] = useState<{ path: string; list?: Listing }>();
   const [tries, setTries] = useState(0);
@@ -113,9 +118,11 @@ export function CommunityList({
           {t(
             "player" in of
               ? "clist.noneBy"
-              : difficulty
-                ? "clist.noneOf"
-                : "clist.none",
+              : !difficulties || difficulties.length === FILTERS.length
+                ? "clist.none"
+                : difficulties.length === 1
+                  ? "clist.noneOf"
+                  : "clist.noneShown",
           )}
         </p>
       )}
@@ -158,7 +165,9 @@ function Card({ entry, named }: { entry: Entry; named: boolean }) {
               {title || t("create.untitled")}
             </span>
             <span class="note clist__line">
-              {named ? t("clist.by", { name: author }) : client.name[locale]}
+              {named
+                ? t("clist.by", { name: author || t("made.deleted") })
+                : client.name[locale]}
             </span>
           </span>
         </span>

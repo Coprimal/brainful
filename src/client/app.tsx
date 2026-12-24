@@ -1,59 +1,20 @@
-import type { ComponentType } from "preact";
-import { useEffect, useState } from "preact/hooks";
 import { LocationProvider, Route, Router, useLocation } from "preact-iso";
 import { PlayerBar } from "./account/PlayerBar";
+import { Settings } from "./account/Settings";
 import { SignIn } from "./account/SignIn";
 import { BadgeParty } from "./badges/BadgeParty";
 import { useT } from "./i18n";
+import { lazyPage } from "./lazy";
 import { Welcome } from "./onboard/Welcome";
 import "./pages/pages.css";
 import { Home } from "./pages/Home";
 import { LevelSkeleton } from "./pages/LevelSkeleton";
-import { Button } from "./ui/Button";
 import { GuestBanner } from "./ui/GuestBanner";
 import { LanguageMenu } from "./ui/LanguageMenu";
 import { SiteFooter } from "./ui/SiteFooter";
 import { isBoardPage, SiteNav } from "./ui/SiteNav";
 import { Toaster } from "./ui/Toast";
 import { Wordmark } from "./ui/Wordmark";
-
-/** Loads a page chunk; a same-shape placeholder shows at once, its spinner fades in after ~150 ms. */
-function lazyPage<P extends object>(
-  load: () => Promise<ComponentType<P>>,
-  Placeholder: ComponentType,
-) {
-  return (props: P) => {
-    const t = useT();
-    const [Page, setPage] = useState<ComponentType<P> | null>(null);
-    const [failed, setFailed] = useState(false);
-    const [tries, setTries] = useState(0);
-    useEffect(() => {
-      load().then(
-        (p) => setPage(() => p),
-        () => setFailed(true),
-      );
-    }, [tries]);
-    if (Page) return <Page {...props} />;
-    if (failed) {
-      return (
-        <section class="page-body">
-          <p role="alert">{t("common.notFound")}</p>
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => {
-              setFailed(false);
-              setTries(tries + 1);
-            }}
-          >
-            {t("common.reset")}
-          </Button>
-        </section>
-      );
-    }
-    return <Placeholder />;
-  };
-}
 
 function PageWait() {
   const t = useT();
@@ -212,6 +173,7 @@ export function App() {
       </main>
       <SiteFooter />
       <SignIn />
+      <Settings />
       <BadgeParty />
       <Toaster />
     </LocationProvider>

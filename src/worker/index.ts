@@ -4,6 +4,7 @@ import {
   crossSite,
   json,
   logError,
+  NO_STORE,
   notFound,
   wrongMethod,
 } from "./api.ts";
@@ -11,6 +12,8 @@ import { callback, devLogin, providers, start } from "./auth.ts";
 import { getCommunity, listCommunity } from "./community.ts";
 import { board, stats, typeStats } from "./leaderboard.ts";
 import { listReports, moderate } from "./moderation.ts";
+import { passkeySignIn, signInOptions } from "./passkeys.ts";
+import { listPictures, picture, removePicture } from "./pictures.ts";
 import { playRoute } from "./play.ts";
 import { playerPage } from "./players.ts";
 import { logout, renewalCookie } from "./session.ts";
@@ -29,6 +32,13 @@ const route = async (request: Request, env: Env): Promise<Response> => {
 
   if (pathname === "/api/health") {
     return method === "GET" ? json({ ok: true }) : wrongMethod("GET");
+  }
+  // Before the limit: a page of a leaderboard can show 50 of them.
+  const pictureName = /^\/api\/pictures\/([^/]+)$/.exec(pathname)?.[1];
+  if (pictureName) {
+    return method === "GET"
+      ? picture(request, env, pictureName)
+      : wrongMethod("GET");
   }
   if (!(await env.API_CALLS.limit({ key: clientKey(request) })).success) {
     return json({ error: "too-many" }, 429);
@@ -80,6 +90,15 @@ const route = async (request: Request, env: Env): Promise<Response> => {
       ? moderate(request, env, moderated)
       : wrongMethod("POST");
   }
+  if (pathname === "/api/admin/pictures") {
+    return method === "GET" ? listPictures(request, env) : wrongMethod("GET");
+  }
+  const unwanted = /^\/api\/admin\/pictures\/([^/]+)$/.exec(pathname)?.[1];
+  if (unwanted) {
+    return method === "DELETE"
+      ? removePicture(request, env, unwanted)
+      : wrongMethod("DELETE");
+  }
   if (pathname === "/api/auth/logout") {
     return method === "POST" ? logout(request, env) : wrongMethod("POST");
   }
@@ -88,6 +107,17 @@ const route = async (request: Request, env: Env): Promise<Response> => {
   }
   if (pathname === "/api/auth/dev") {
     return method === "POST" ? devLogin(request, env) : notFound();
+  }
+  const passkey = /^\/api\/auth\/passkey(\/options)?$/.exec(pathname);
+  if (passkey) {
+    if (method !== "POST") return wrongMethod("POST");
+    // Anybody can ask, and each call writes: a tighter limit of its own.
+    if (!(await env.SIGN_INS.limit({ key: clientKey(request) })).success) {
+      return json({ error: "too-many" }, 429, NO_STORE);
+    }
+    return passkey[1]
+      ? signInOptions(request, env)
+      : passkeySignIn(request, env);
   }
   const oauth = /^\/api\/auth\/([a-z]+)\/(start|callback)$/.exec(pathname);
   if (oauth) {

@@ -5,6 +5,7 @@ import { puzzleOfDay } from "../../src/core/economy/daily.ts";
 import { allLevels } from "../../src/worker/levels.ts";
 import {
   get,
+  idOf,
   patch,
   play,
   post,
@@ -52,7 +53,12 @@ async function player(name: string): Promise<string> {
   await patch("/api/me", { nickname: name }, cookie);
   return cookie;
 }
-type Entry = { rank: number; nickname: string; value: number };
+type Entry = {
+  rank: number;
+  nickname: string;
+  avatar: string;
+  value: number;
+};
 const board = async (name: string) =>
   ((await (await get(`/api/boards/${name}`)).json()) as { entries: Entry[] })
     .entries;
@@ -105,6 +111,8 @@ it("ranks today's puzzle by time, also when it was solved before", async () => {
     bob,
   );
   expect(await board("daily")).toEqual([]);
+  await patch("/api/me", { avatar: "fox-1" }, ann);
+  await patch("/api/me", { avatar: "owl-2" }, bob);
   for (const [cookie, ms] of [
     [ann, 9000],
     [bob, 4000],
@@ -114,10 +122,10 @@ it("ranks today's puzzle by time, also when it was solved before", async () => {
     vi.setSystemTime(NOW + ms);
     await submit(cookie, id, solutionOf(daily));
   }
-  // Nothing but these three fields.
+  // Nothing but these four fields.
   expect(await board("daily")).toEqual([
-    { rank: 1, nickname: "Bob", value: 4000 },
-    { rank: 2, nickname: "Ann", value: 9000 },
+    { rank: 1, nickname: "Bob", avatar: "owl-2", value: 4000 },
+    { rank: 2, nickname: "Ann", avatar: "fox-1", value: 9000 },
   ]);
   vi.setSystemTime(NOW + DAY);
   expect(await board("daily")).toEqual([]);
@@ -140,14 +148,16 @@ it("ranks the stars of one type on its own board", async () => {
   vi.setSystemTime(NOW - 7 * DAY); // last week
   await play(ann, a);
   vi.setSystemTime(NOW);
-  for (const cookie of [bob, cat]) await play(cookie, other);
+  await play(bob, other);
+  vi.setSystemTime(NOW + 1000);
+  await play(cat, other);
   const mine = `?type=${a.type}`;
   const theirs = `?type=${other.type}`;
-  expect(await names("stars-all")).toHaveLength(2);
+  expect(await names("stars-all")).toHaveLength(3);
   expect(await names(`stars-all${mine}`)).toEqual(["Ann"]);
   expect(await names(`stars-week${mine}`)).toEqual([]);
-  expect(await names(`stars-all${theirs}`)).toEqual(["Bob"]);
-  expect(await names(`stars-week${theirs}`)).toEqual(["Bob"]);
+  expect(await names(`stars-all${theirs}`)).toEqual(["Bob", ""]);
+  expect(await names(`stars-week${theirs}`)).toEqual(["Bob", ""]);
   const own = async (query: string, cookie: string) =>
     (await get(`/api/boards/stars-all/me${query}`, cookie)).json();
   expect(await own(mine, ann)).toMatchObject({ rank: 1 });
@@ -163,17 +173,48 @@ it("ranks the stars of one type on its own board", async () => {
   }
 });
 
-it("never shows a hidden player", async () => {
+it("keeps an anonymous player's rank, and says nothing else of them", async () => {
   const ann = await player("Ann");
-  const bob = await player("Bob");
-  for (const cookie of [ann, bob]) await play(cookie, daily);
-  await patch("/api/me", { hidden: true }, ann);
-  for (const name of ["stars-week", "stars-all", "daily"]) {
-    expect(await names(name)).toEqual(["Bob"]);
-    expect(await rank(name, ann)).toEqual({ rank: null, value: null });
-    expect(await rank(name, bob)).toMatchObject({ rank: 1 });
+  const bob = await player("Bobby");
+  const cat = await player("Cat");
+  // One after the other, each slower: the same order on every board.
+  for (const [i, [cookie, avatar]] of (
+    [
+      [ann, "fox-1"],
+      [bob, "owl-2"],
+      [cat, "bat-3"],
+    ] as const
+  ).entries()) {
+    await patch("/api/me", { avatar }, cookie);
+    vi.setSystemTime(NOW + i * 60_000);
+    const id = await startPlay(cookie, daily.id);
+    vi.setSystemTime(NOW + i * 60_000 + (i + 1) * 4000);
+    await submit(cookie, id, solutionOf(daily));
   }
-  expect(await (await get("/api/stats")).json()).toEqual({ players: 1 });
+  const id = await idOf(bob);
+  const boards = ["stars-week", "stars-all", "daily"];
+  const text = async (name: string) =>
+    (await get(`/api/boards/${name}`)).text();
+  for (const name of boards) {
+    expect(await text(name)).toMatch(/Bobby.*owl-2/);
+  }
+  await patch("/api/me", { hidden: true }, bob);
+  for (const name of boards) {
+    const raw = await text(name);
+    for (const secret of ["Bobby", "owl-2", id]) {
+      expect(raw).not.toContain(secret);
+    }
+    expect(await board(name)).toMatchObject([
+      { rank: 1, nickname: "Ann", avatar: "fox-1" },
+      { rank: 2, nickname: "", avatar: "" },
+      { rank: 3, nickname: "Cat", avatar: "bat-3" },
+    ]);
+    expect(await rank(name, bob)).toEqual({
+      rank: 2,
+      value: (await board(name))[1]?.value,
+    });
+  }
+  expect(await (await get("/api/stats")).json()).toEqual({ players: 3 });
 });
 
 it("shares one answer for 30 s, but never a player's own rank", async () => {

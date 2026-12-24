@@ -13,6 +13,9 @@ const worthAsking = () => import.meta.env.DEV || flagged();
 /** Undefined: this browser is worth asking about, and has no answer yet. */
 let admin: boolean | undefined = worthAsking() ? undefined : false;
 let asked = false;
+/** The local site: always in admin mode, so there is no way out of it. */
+let local = false;
+export const isLocalAdmin = () => local;
 const listeners = new Set<(admin: boolean) => void>();
 
 function setAdmin(on: boolean): void {
@@ -44,6 +47,7 @@ export async function adminStatus(): Promise<{
   const res = await fetch("/api/admin");
   if (!res.ok) throw new Error(`/api/admin: ${res.status}`);
   const status = await res.json();
+  local = status.local === true; // first: setAdmin renders
   setAdmin(status.admin);
   return status;
 }

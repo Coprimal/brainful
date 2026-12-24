@@ -326,7 +326,7 @@ function Row({
         <p class="note made__what">
           <span>
             {type ? type.name[locale] : level.type} ·{" "}
-            {t("made.by", { name: level.author })}
+            {t("made.by", { name: level.author || t("made.deleted") })}
           </span>
           {facts}
         </p>

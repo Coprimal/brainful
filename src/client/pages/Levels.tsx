@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState } from "preact/hooks";
 import { useLocation } from "preact-iso";
 import { randomUnsolved } from "../../core/economy/daily.ts";
 import type { LevelEntry } from "../../core/level.ts";
+import { openSettings } from "../account/Settings";
 import { openSignInToCreate } from "../account/SignIn";
 import { CommunityList } from "../community/CommunityList";
 import { FILTERS, typeHref, type View } from "../community/listing.ts";
@@ -15,6 +16,7 @@ import { typeLevels } from "../level/data.ts";
 import { LevelCards, ListSkeleton, LoadFailed } from "../level/LevelList";
 import { TypeStats } from "../level/TypeStats";
 import { useGame } from "../store/game.ts";
+import { usePrefs } from "../store/prefs.ts";
 import { type ClientType, clientType } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { ThreeDChip } from "../ui/Chip";
@@ -28,6 +30,8 @@ addMessages({
     "levels.all": "All",
     "levels.random": "Random unsolved",
     "levels.none": "No levels here yet.",
+    "levels.noneShown": "No levels of the shown difficulties yet.",
+    "levels.hidden": "Some difficulties hidden",
     "levels.create": "Create",
     "levels.createTip": "Draw your own {type} level and test play it",
     "levels.tabs": "Whose levels",
@@ -43,6 +47,8 @@ addMessages({
     "levels.all": "Tất cả",
     "levels.random": "Màn ngẫu nhiên chưa giải",
     "levels.none": "Chưa có màn nào.",
+    "levels.noneShown": "Chưa có màn nào ở các độ khó đang hiện.",
+    "levels.hidden": "Một số độ khó đang ẩn",
     "levels.create": "Tạo màn",
     "levels.createTip": "Tự vẽ một màn {type} của bạn và chơi thử",
     "levels.tabs": "Màn của ai",
@@ -91,10 +97,12 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
   };
   useEffect(load, []);
 
-  const difficulty = FILTERS.find((d) => d === query.difficulty);
-  const shown = (levels ?? []).filter(
-    (l) => difficulty === undefined || l.difficulty === difficulty,
-  );
+  // One the player has hidden counts as All, which is what they show.
+  const { difficulties } = usePrefs();
+  const some = difficulties.length < FILTERS.length;
+  const difficulty = difficulties.find((d) => d === query.difficulty);
+  const wanted = difficulty ? [difficulty] : difficulties;
+  const shown = (levels ?? []).filter((l) => wanted.includes(l.difficulty));
   const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
   const tab =
     client.editor && query.tab === "community" ? "community" : undefined;
@@ -165,18 +173,31 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
         </nav>
       )}
       <div class="levels__tools">
-        <nav class="segments" aria-label={t("levels.filter")}>
-          {[undefined, ...FILTERS].map((d) => (
-            <a
-              key={d ?? "all"}
-              class="segments__item"
-              href={href({ difficulty: d })}
-              aria-current={d === difficulty ? "true" : undefined}
+        <div class="levels__filter">
+          {difficulties.length > 1 && (
+            <nav class="segments" aria-label={t("levels.filter")}>
+              {[undefined, ...difficulties].map((d) => (
+                <a
+                  key={d ?? "all"}
+                  class="segments__item"
+                  href={href({ difficulty: d })}
+                  aria-current={d === difficulty ? "true" : undefined}
+                >
+                  {t(d ? `difficulty.${d}` : "levels.all")}
+                </a>
+              ))}
+            </nav>
+          )}
+          {some && (
+            <button
+              type="button"
+              class="levels__hidden"
+              onClick={() => openSettings("preferences")}
             >
-              {t(d ? `difficulty.${d}` : "levels.all")}
-            </a>
-          ))}
-        </nav>
+              {t("levels.hidden")}
+            </button>
+          )}
+        </div>
         {tab ? (
           <nav class="segments" aria-label={t("levels.sort")}>
             {([undefined, "played"] as const).map((by) => (
@@ -204,9 +225,9 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
       </div>
       {tab ? (
         <CommunityList
-          key={`${difficulty} ${sort}`}
+          key={`${wanted} ${sort}`}
           of={{ type }}
-          difficulty={difficulty}
+          difficulties={wanted}
           sort={sort}
           page={page}
           href={(n) => href({ page: n })}
@@ -216,7 +237,13 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
           {!levels && !failed && <ListSkeleton count={6} />}
           {failed && <LoadFailed onRetry={load} />}
           {levels && shown.length === 0 && (
-            <p class="note">{t("levels.none")}</p>
+            <p class="note">
+              {t(
+                some && !difficulty && levels.length > 0
+                  ? "levels.noneShown"
+                  : "levels.none",
+              )}
+            </p>
           )}
           {shown.length > 0 && (
             <LevelCards
