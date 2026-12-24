@@ -27,11 +27,13 @@ import { ICON_NAMES, Icon } from "../ui/Icon";
 import { TabTitle } from "../ui/TabTitle";
 import { toast } from "../ui/Toast";
 import { ForcesSpecimen } from "./ForcesSpecimen";
+import "../home/home.css"; // .aside
 import "./pages.css";
 
 addMessages({
   en: {
     "styleguide.title": "Styleguide",
+    "styleguide.contents": "Contents",
     "styleguide.replay": "Replay",
     "styleguide.showToast": "Show toast",
     "styleguide.toastText": "Saved. Nice work!",
@@ -64,6 +66,7 @@ addMessages({
   },
   vi: {
     "styleguide.title": "Hướng dẫn kiểu dáng",
+    "styleguide.contents": "Mục lục",
     "styleguide.replay": "Phát lại",
     "styleguide.showToast": "Hiện thông báo",
     "styleguide.toastText": "Đã lưu. Làm tốt lắm!",
@@ -895,33 +898,93 @@ function IqResult() {
   );
 }
 
+const Forces = () => (
+  <Section title={useT()("styleguide.forces")}>
+    <ForcesSpecimen />
+  </Section>
+);
+
+/** Every part, by its name in the texts and in the address (`#motion`). */
+const PARTS = [
+  ["palette", Palette],
+  ["type", TypeScale],
+  ["buttons", Buttons],
+  ["icons", Icons],
+  ["badges", BadgePictures],
+  ["avatars", Avatars],
+  ["chips", Chips],
+  ["toast", ToastSection],
+  ["modal", ModalSection],
+  ["motion", Motion],
+  ["regions", RegionsSection],
+  ["path", PathSection],
+  ["forces", Forces],
+  ["iso", IsoSection],
+  ["shellBar", ShellBarSection],
+  ["hints", HintsDemo],
+  ["cards", CardsSection],
+  ["iq", IqResult],
+  ["boardThemes", BoardThemes],
+] as const;
+
+/** Under the top bar, with some room: a part whose top is above this is read. */
+const READ_LINE = 120;
+
+/** The part being read: the last one whose top went by, or the page's last. */
+function useReading(): string {
+  const [reading, setReading] = useState<string>(PARTS[0][0]);
+  useEffect(() => {
+    const look = () => {
+      const { scrollHeight } = document.documentElement;
+      const isEnd = innerHeight + scrollY >= scrollHeight - 2;
+      const gone = PARTS.filter(([id]) => {
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        return top !== undefined && (isEnd || top < READ_LINE);
+      });
+      setReading((gone.at(-1) ?? PARTS[0])[0]);
+    };
+    // The page came after the address, so the browser found no part there yet.
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    look();
+    addEventListener("scroll", look, { passive: true });
+    return () => removeEventListener("scroll", look);
+  }, []);
+  return reading;
+}
+
+function Contents() {
+  const t = useT();
+  const reading = useReading();
+  return (
+    <aside class="aside aside--left">
+      <nav class="sg-toc" aria-label={t("styleguide.contents")}>
+        {PARTS.map(([id]) => (
+          <a
+            key={id}
+            class="sg-toc__link"
+            href={`#${id}`}
+            aria-current={id === reading ? "location" : undefined}
+          >
+            {t(`styleguide.${id}`)}
+          </a>
+        ))}
+      </nav>
+    </aside>
+  );
+}
+
 export function Styleguide() {
   const t = useT();
   return (
-    <div class="page-body styleguide">
+    <div class="page-body styleguide has-aside">
       <TabTitle text={t("styleguide.title")} />
       <h1 class="page-title">{t("styleguide.title")}</h1>
-      <Palette />
-      <TypeScale />
-      <Buttons />
-      <Icons />
-      <BadgePictures />
-      <Avatars />
-      <Chips />
-      <ToastSection />
-      <ModalSection />
-      <Motion />
-      <RegionsSection />
-      <PathSection />
-      <Section title={t("styleguide.forces")}>
-        <ForcesSpecimen />
-      </Section>
-      <IsoSection />
-      <ShellBarSection />
-      <HintsDemo />
-      <CardsSection />
-      <IqResult />
-      <BoardThemes />
+      <Contents />
+      {PARTS.map(([id, Part]) => (
+        <div key={id} id={id} class="sg-part">
+          <Part />
+        </div>
+      ))}
     </div>
   );
 }

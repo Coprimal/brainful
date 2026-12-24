@@ -926,6 +926,48 @@
   gap: var(--space-5);
 }
 
+/* A link to it stops under the top bar */
+.sg-part {
+  min-width: 0;
+  scroll-margin-top: calc(48px + env(safe-area-inset-top) + var(--space-5));
+}
+
+/* The contents: links in rows, or one under the other beside the column */
+.sg-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.sg-toc__link {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.sg-toc__link[aria-current] {
+  background: var(--subtle);
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sg-toc__link:hover {
+    color: var(--ink);
+  }
+}
+
+@media (min-width: 1200px) {
+  .sg-toc {
+    flex-flow: column;
+    gap: 0;
+    /* Between the top bar and the footer, which stay */
+    max-height: calc(100dvh - 48px - 38px - 2 * var(--space-5));
+    overflow-y: auto;
+  }
+}
+
 .sg-section {
   display: flex;
   flex-direction: column;
