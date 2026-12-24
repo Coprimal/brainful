@@ -1,24 +1,8 @@
-/* The Step Up board, its turn buttons and the line under them. */
+/* The Step Up board. */
 
 .climb {
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
-}
-
-/* Says that the flag can't be reached any more. Its line is always there, so
-   nothing moves when it shows */
-.climb__dead {
-  min-height: calc(var(--text-sm) * 1.5);
-  margin: var(--space-2) 0 0;
-  color: var(--ink);
-  font-size: var(--text-sm);
-  line-height: 1.5;
-  text-align: center;
-}
-
-.climb__dead span {
-  display: block;
-  animation: fade-up var(--dur-base) var(--ease-out);
 }

@@ -10,12 +10,12 @@ import {
 import { addMessages, useT } from "../i18n";
 import type { ViewProps } from "../types/registry";
 import { toast } from "../ui/Toast";
+import { DeadLine } from "./DeadLine";
 import { IsoBoard } from "./IsoBoard";
 import type { IsoItem } from "./IsoPicture";
 import { useReplay } from "./replay";
 import { createHints, reviewMoves, stateOf } from "./room.ts";
 import { adjacentDir } from "./steps";
-import "./room.css";
 
 // The board of a walker in a room, for any game of core/room.ts: the play as
 // one string of moves, undo, reset, hints, the look for a dead end and the
@@ -201,6 +201,7 @@ export function RoomBoard<State extends { at: number }>(props: Props<State>) {
   return (
     <div
       class={shake ? "room anim-shake" : "room"}
+      data-lost={dead ? "" : undefined}
       onAnimationEnd={(e) => {
         if (e.animationName === "shake") setShake(false);
       }}
@@ -240,9 +241,7 @@ export function RoomBoard<State extends { at: number }>(props: Props<State>) {
           ? props.children(look)
           : props.children}
       </IsoBoard>
-      <p class="room__dead" role="status">
-        {dead && <span>{t("room.dead")}</span>}
-      </p>
+      <DeadLine text={dead ? t("room.dead") : null} />
     </div>
   );
 }

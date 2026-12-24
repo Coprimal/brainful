@@ -166,6 +166,7 @@ function Walker(props: Wear & { at: At }) {
                     cy={look.y * 0.25}
                     r={2}
                   />
+                  <path class="room-cross" d="M-2 -2L2 2M2 -2L-2 2" />
                 </g>
               ))}
             </g>

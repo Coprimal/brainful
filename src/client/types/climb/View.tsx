@@ -8,6 +8,7 @@ import {
   parseBoard,
   step,
 } from "../../../core/types/climb-sim.ts";
+import { DeadLine } from "../../board/DeadLine";
 import { IsoBoard } from "../../board/IsoBoard";
 import type { Bump } from "../../board/RoomPieces";
 import { useReplay } from "../../board/replay";
@@ -182,6 +183,7 @@ function ClimbBoard(props: ViewProps & { board: Board }) {
   return (
     <div
       class={shake ? "climb anim-shake" : "climb"}
+      data-lost={dead ? "" : undefined}
       onAnimationEnd={(e) => {
         if (e.animationName === "shake") setShake(false);
       }}
@@ -218,9 +220,7 @@ function ClimbBoard(props: ViewProps & { board: Board }) {
           undo();
         }}
       />
-      <p class="climb__dead" role="status">
-        {dead && <span>{t("climb.dead")}</span>}
-      </p>
+      <DeadLine text={dead ? t("climb.dead") : null} />
     </div>
   );
 }
