@@ -1,0 +1,493 @@
+/* The weekly IQ test: its page, the ready card, what the test shell adds to a
+   level's shell (level/shell.css), and the result. Tokens only. */
+
+/* /iq, and the end of a test. It takes the focus there, only to be a place for
+   it. */
+.iq-page:focus {
+  outline: none;
+}
+
+.iq-page__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.iq-rules {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iq-rules > li {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* In the middle of the first line */
+.iq-rules .icon {
+  height: calc(1em * var(--leading-normal));
+  color: var(--muted);
+}
+
+.iq-notes {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  text-wrap: pretty;
+}
+
+/* What to do now: room for a line and a button in every state */
+.iq-page__go {
+  --control-h: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: calc(
+    var(--text-sm) *
+    var(--leading-normal) +
+    var(--space-3) +
+    var(--control-h)
+  );
+  text-align: center;
+  text-wrap: balance;
+}
+
+.iq-page__go .btn {
+  min-width: 200px;
+}
+
+.iq-page__go .wait {
+  padding: 0;
+}
+
+.iq-page__next {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: calc(var(--text-sm) * var(--leading-normal));
+  font-weight: var(--weight-medium);
+}
+
+.iq-page__about {
+  --control-h: 40px;
+  align-self: center;
+}
+
+/* A line may take two there */
+@media (max-width: 389px) {
+  .iq-page__go {
+    min-height: calc(
+      var(--text-sm) *
+      var(--leading-normal) *
+      2 +
+      var(--space-3) +
+      var(--control-h)
+    );
+  }
+}
+
+/* The puzzles of a test, one dot each. Without a red: a miss is no alarm. */
+.iq__dots {
+  display: flex;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Those to come */
+.iq__dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  background-color: transparent;
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+}
+
+.iq__dot[aria-current] {
+  border-color: var(--ink);
+  background-color: var(--ink);
+}
+
+/* Not solved: grey and full */
+.iq__dot[data-outcome] {
+  border-color: var(--line-strong);
+  background-color: var(--line-strong);
+}
+
+.iq__dot[data-outcome="1"] {
+  border-color: var(--mint);
+  background-color: var(--mint);
+}
+
+.iq__dot[data-outcome="2"],
+.iq__dot[data-outcome="3"] {
+  border-color: var(--success);
+  background-color: var(--success);
+}
+
+/* The ready card. As .card too: which stylesheet comes last depends on the way
+   here, so its own rules must be the stronger ones. */
+.card.iq-ready__card {
+  --control-h: 40px;
+  --rise: 8px;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding: var(--space-5) var(--space-4);
+  animation: fade-up var(--dur-base) var(--ease-out);
+}
+
+.iq-ready__n {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.iq-ready__facts {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: center;
+}
+
+.iq-ready__limit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.iq-ready__note {
+  color: var(--muted);
+}
+
+.iq-ready__says > p {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--subtle);
+  text-wrap: pretty;
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+.iq-ready__go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.iq-ready__go .btn {
+  flex: 1 1 auto;
+}
+
+/* The test shell. It takes the focus after Start, only to be a place for it. */
+.iq:focus {
+  outline: none;
+}
+
+/* Time up or skipped: the board stays, but is out of play */
+.iq .shell__board[data-dim] {
+  opacity: 0.55;
+}
+
+/* A round that was handed in looks the same, right or wrong */
+.iq__once {
+  --board-ok: var(--board-accent);
+}
+
+/* In the board's place while it cannot load */
+.iq__failed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 240px;
+}
+
+.iq__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* One line, also while it is empty */
+.iq__say {
+  min-height: calc(var(--text-sm) * var(--leading-normal));
+  text-align: center;
+}
+
+.iq__line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  font-weight: var(--weight-medium);
+  text-wrap: balance;
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+.iq__line--late {
+  color: var(--muted);
+  animation-delay: 150ms;
+  animation-fill-mode: backwards;
+}
+
+.iq__check {
+  color: var(--success);
+}
+
+/* Next and the like, where Undo, Reset and Skip were */
+.iq__go {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* Two labels in one place, one of them shown */
+.iq__either {
+  display: grid;
+  place-items: center;
+}
+
+.iq__either > span {
+  display: flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.iq__either > [data-off] {
+  visibility: hidden;
+}
+
+/* Phone: the actions are the fixed toolbar of shell.css (61px high). Next takes
+   its place, and the line lies over it, with room below the board. */
+@media (max-width: 560px) {
+  .shell.iq {
+    padding-bottom: calc(124px + env(safe-area-inset-bottom));
+  }
+
+  .iq__say {
+    position: fixed;
+    right: 0;
+    bottom: calc(61px + env(safe-area-inset-bottom));
+    left: 0;
+    z-index: 50;
+    min-height: 0;
+    pointer-events: none;
+  }
+
+  .iq__line {
+    padding: var(--space-2) var(--space-4);
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .iq__go {
+    --control-h: 44px;
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+    padding: var(--space-2) max(var(--space-4), env(safe-area-inset-right))
+      calc(var(--space-2) + env(safe-area-inset-bottom))
+      max(var(--space-4), env(safe-area-inset-left));
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .iq__go .btn {
+    flex: 1 1 0;
+    max-width: 320px;
+  }
+
+  /* The tools are equally wide there: no room to keep, two short lines fit */
+  .iq__either {
+    line-height: 1.15;
+    white-space: normal;
+  }
+
+  .iq__either > span {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .iq__either > [data-off] {
+    display: none;
+  }
+}
+
+/* The result, as wide as the page; stronger than .card, like the ready card */
+.card.iq-result {
+  gap: var(--space-3);
+  max-width: none;
+  padding: var(--space-5) var(--space-4);
+  text-wrap: pretty;
+}
+
+/* On /iq: as far from what to do now as the parts of other pages are apart */
+.iq-page__go + .iq-result {
+  margin-top: calc(var(--space-5) - var(--space-4));
+}
+
+.iq-result__score {
+  display: grid;
+  font-size: calc(var(--text-3xl) * 2);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-bold);
+  line-height: 1;
+}
+
+/* It counts up in the last number's room and from its start: the font's digits
+   are not equally wide, even as tabular ones */
+.iq-result__final,
+.iq-result__shown {
+  grid-area: 1 / 1;
+}
+
+.iq-result__final {
+  opacity: 0;
+}
+
+.iq-result__shown {
+  width: 0;
+  white-space: nowrap;
+}
+
+.iq-result__range {
+  font-weight: var(--weight-medium);
+}
+
+.iq-result__note {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--subtle);
+}
+
+/* Its puzzles: one row, two on a phone */
+.iq-marks {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-2);
+  width: 100%;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iq-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.iq-mark__art {
+  width: 40px;
+  height: 40px;
+}
+
+/* Not solved: it steps back, without a red */
+.iq-mark__art[data-missed] {
+  opacity: 0.45;
+}
+
+/* Never started, so nobody knows what it was */
+.iq-mark__art:empty {
+  border: 2px dashed var(--muted);
+  border-radius: 22%;
+}
+
+/* A sentence, so it wraps */
+.iq-mark[data-tip]::before {
+  width: max-content;
+  max-width: 170px;
+  text-align: center;
+  white-space: normal;
+}
+
+/* At the card's edges it starts, or ends, with its mark; `translate` cancels
+   the centring */
+.iq-mark:first-child::before {
+  left: 0;
+  translate: 50% 0;
+}
+
+.iq-mark:last-child::before {
+  right: 0;
+  left: auto;
+  translate: 50% 0;
+}
+
+@media (max-width: 560px) {
+  .iq-marks {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .iq-mark:nth-child(5n + 1)::before {
+    left: 0;
+    translate: 50% 0;
+  }
+
+  .iq-mark:nth-child(5n)::before {
+    right: 0;
+    left: auto;
+    translate: 50% 0;
+  }
+}
+
+/* An outcome: a dash, or one to three of three filled */
+.iq-pips {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 32px;
+  height: 8px;
+}
+
+.iq-pips__pip {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.iq-pips__pip[data-on] {
+  border-color: var(--success);
+  background: var(--success);
+}
+
+.iq-pips__none {
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--muted);
+}
+
+.iq-legend {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  list-style: none;
+  text-align: start;
+}
+
+.iq-legend > li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}

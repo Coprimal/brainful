@@ -129,6 +129,20 @@
   }
 }
 
+/* The IQ test: on a phone the room of its longest text, two lines, from the
+   start */
+.home__iq-wait {
+  width: min(100%, 180px);
+  height: 10px;
+  margin-block: 4px;
+}
+
+@media (max-width: 560px) {
+  .home__iq {
+    min-height: 84px;
+  }
+}
+
 .home__random {
   display: flex;
   flex-wrap: wrap;
