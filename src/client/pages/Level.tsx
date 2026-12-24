@@ -18,6 +18,7 @@ import { useT } from "../i18n";
 import { levelBody, typeLevels } from "../level/data.ts";
 import { FeedbackDialog } from "../level/FeedbackDialog";
 import { LevelShell } from "../level/LevelShell";
+import { RateRow } from "../level/RateRow";
 import { officialRun } from "../level/run-official.ts";
 import "../level/strings";
 import { account, game } from "../store/game.ts";
@@ -212,6 +213,7 @@ function OfficialLevel({
       }
       verify={(submission) => core.verify(level, submission)}
       next={following}
+      afterSolve={(first) => <RateRow level={level} first={first} />}
       replay={replay}
       counted
       solution={admin ? () => core.solution(level.data) : undefined}

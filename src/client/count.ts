@@ -51,12 +51,19 @@ export function countVisit() {
 /**
  * Counts the plays of a level: started, solved, and the time the page was
  * visible. Every `runKey` is a new play; `playing` ends with it, while more
- * time can still be bought after `timeUp`.
+ * time can still be bought after `timeUp`. An official level's own starts and
+ * solves are counted until the player's first solve.
  */
 export function usePlayCount(
   type: string,
   runKey: number,
-  now: { playing: boolean; timeUp: boolean; done: boolean },
+  now: {
+    playing: boolean;
+    timeUp: boolean;
+    done: boolean;
+    /** The level, unless the player has solved it before. */
+    levelId?: string;
+  },
 ) {
   const { playing, timeUp } = now;
   const latest = useRef(now);
@@ -64,6 +71,7 @@ export function usePlayCount(
   const follow = useRef<() => void>(undefined);
   useEffect(() => {
     if (!playing) return;
+    const { levelId } = latest.current; // of the start: a solve takes it away
     let seen = false; // a play starts once its page is visible
     let started = false; // not reported yet, as `ms`
     let ms = 0;
@@ -75,7 +83,13 @@ export function usePlayCount(
     const send = (solved: boolean) => {
       const seconds = Math.floor(ms / 1000);
       if (seconds === 0 && !started && !solved) return;
-      void report("/api/plays", { type, seconds, started, solved });
+      void report("/api/plays", {
+        type,
+        seconds,
+        started,
+        solved,
+        levelId,
+      });
       ms -= seconds * 1000;
       started = false;
     };

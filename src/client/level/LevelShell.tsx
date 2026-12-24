@@ -292,6 +292,8 @@ type ShellProps = {
   counted?: boolean;
   /** One more button for the top bar. */
   tool?: ComponentChildren;
+  /** Under the solved card. `first`: it was never solved before this play. */
+  afterSolve?: (first: boolean) => ComponentChildren;
   /** What the feedback button says, a message; else "Feedback". */
   feedbackLabel?: string;
   /** Admin mode only: a submission that solves the level, or null. */
@@ -317,6 +319,7 @@ export function LevelShell({
   replay,
   counted,
   tool,
+  afterSolve,
   feedbackLabel,
   solution,
   children,
@@ -382,12 +385,15 @@ export function LevelShell({
     playing: !!counted && playing,
     timeUp,
     done,
+    levelId: solvedBefore ? undefined : level.id,
   });
   const boardRef = useRef<HTMLDivElement>(null);
   usePageKeys(boardRef, playing && !timeUp);
   const play = useRef<Promise<string>>(undefined);
+  const first = useRef(false); // as the play started: saving its solve ends it
   useEffect(() => {
     if (!playing) return;
+    first.current = !solvedBefore;
     run.markPlayed();
     play.current = run.start();
   }, [playing, runKey]);
@@ -669,6 +675,7 @@ export function LevelShell({
           onShare={share}
         />
       )}
+      {done && !past && afterSolve?.(first.current)}
       {/* Always there where time is sold, so nothing moves when it fills */}
       {run.extendTime && left !== undefined && !done && (
         <div class="shell__extend">

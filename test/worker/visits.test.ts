@@ -1,6 +1,8 @@
 import { env as testEnv } from "cloudflare:workers";
 import { beforeEach, expect, it } from "vitest";
 import { addDays, utcDay } from "../../src/core/day.ts";
+import type { Level } from "../../src/core/level.ts";
+import { allLevels } from "../../src/worker/levels.ts";
 import {
   board,
   call,
@@ -23,6 +25,7 @@ const IPHONE =
   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
 const EDGE =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 Edg/130.0.0.0";
+const medium = allLevels.find((l) => l.difficulty === "medium") as Level;
 const TODAY = utcDay(Date.now());
 let admin = "";
 
@@ -30,6 +33,8 @@ beforeEach(async () => {
   await testEnv.DB.batch([
     testEnv.DB.prepare("DELETE FROM visit_counts"),
     testEnv.DB.prepare("DELETE FROM play_counts"),
+    testEnv.DB.prepare("DELETE FROM level_counts"),
+    testEnv.DB.prepare("DELETE FROM level_votes"),
   ]);
   const login = { password: ADMIN_PASSWORD };
   const res = await post("/api/admin/login", login, "", site);
@@ -61,6 +66,9 @@ const played = (more: object = {}, by = {}) =>
     by,
   );
 
+const answer = (vote: string, by = {}, levelId = medium.id) =>
+  report("/api/votes", { levelId, vote, solved: true }, by);
+
 const setCount = (day: string, name: string, value: string, n: number) =>
   testEnv.DB.prepare("INSERT INTO visit_counts VALUES (?, ?, ?, ?)").bind(
     day,
@@ -85,12 +93,13 @@ const referrers = async () =>
       .filter(({ name }) => name === "referrer")
       .map(({ value, n }) => [value, n]),
   );
-/** Every row of both tables. */
+/** Every row of the three tables. */
 const stored = async () =>
   (
     await testEnv.DB.batch<Record<string, unknown>>([
       testEnv.DB.prepare("SELECT * FROM visit_counts"),
       testEnv.DB.prepare("SELECT * FROM play_counts"),
+      testEnv.DB.prepare("SELECT * FROM level_counts"),
     ])
   ).flatMap((r) => r.results);
 
@@ -117,6 +126,7 @@ it("adds visits and plays to the totals, and stores nobody", async () => {
     ],
     plays: [{ type: board.type, starts: 1, solves: 1, seconds: 15 }],
     full: [],
+    levels: [],
   });
   const rows = JSON.stringify(await stored());
   for (const text of [IP, "Mozilla", "18_0", "130.0"]) {
@@ -188,13 +198,50 @@ it("shows 30 days and deletes what is older than 13 months", async () => {
 
 it("leaves the admin out, who alone reads the totals", async () => {
   expect(await visit("example.com", true, { cookie: admin })).toBe(200);
-  expect(await played({}, { cookie: admin })).toBe(200);
+  expect(await played({ levelId: board.id }, { cookie: admin })).toBe(200);
+  expect(await answer("about-right", { cookie: admin })).toBe(200);
   expect(await stored()).toEqual([]);
   for (const cookie of ["", await signIn("Player"), "bf_admin=1.a"]) {
     const res = await get("/api/admin/visits", cookie, site);
     expect([res.status, await res.json()]).toEqual([
       403,
       { error: "forbidden" },
+    ]);
+  }
+});
+
+it("adds up a level's plays, and takes no other level's name for it", async () => {
+  const { id, type, no, difficulty } = board;
+  await played({ levelId: id });
+  await played({ levelId: id, started: false, solved: true });
+  await played({ levelId: id, started: false }); // only more time
+  await played({ levelId: "no-such-level" });
+  await played({ levelId: allLevels.find((l) => l.type !== type)?.id });
+  const { levels, plays } = await totals();
+  expect(levels).toMatchObject([
+    { id, type, no, difficulty, starts: 1, solves: 1, mismatch: null },
+  ]);
+  expect(plays).toMatchObject([{ type, starts: 3, solves: 1 }]);
+});
+
+it("proposes a level once 20 were asked and half of them disagree", async () => {
+  const add = (hard: number, right: number) =>
+    testEnv.DB.prepare(
+      `INSERT OR REPLACE INTO level_counts
+         (level_id, difficulty, about_right, too_hard) VALUES (?, 'medium', ?, ?)`,
+    )
+      .bind(medium.id, right, hard)
+      .run();
+  // The button's votes are shown, but prove nothing.
+  await report("/api/votes", { levelId: medium.id, vote: "too-hard" });
+  for (const [hard, right, found] of [
+    [10, 9, null],
+    [9, 11, null],
+    [10, 10, "too-hard"],
+  ] as const) {
+    await add(hard, right);
+    expect((await totals()).levels).toMatchObject([
+      { id: medium.id, tooHard: hard, saidHard: 1, mismatch: found },
     ]);
   }
 });
