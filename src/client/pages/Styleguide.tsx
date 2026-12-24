@@ -22,6 +22,7 @@ import { clientTypes } from "../types/registry";
 import { Button } from "../ui/Button";
 import { DifficultyChip, LevelNo, ThreeDChip, TimedChip } from "../ui/Chip";
 import { ICON_NAMES, Icon } from "../ui/Icon";
+import { TabTitle } from "../ui/TabTitle";
 import { toast } from "../ui/Toast";
 import "./pages.css";
 
@@ -849,6 +850,7 @@ export function Styleguide() {
   const t = useT();
   return (
     <div class="page-body styleguide">
+      <TabTitle text={t("styleguide.title")} />
       <h1 class="page-title">{t("styleguide.title")}</h1>
       <Palette />
       <TypeScale />

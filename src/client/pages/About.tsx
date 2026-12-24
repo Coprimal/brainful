@@ -1,4 +1,5 @@
 import { addMessages, useT } from "../i18n";
+import { TabTitle } from "../ui/TabTitle";
 import "./prose.css";
 
 addMessages({
@@ -53,6 +54,7 @@ export function About() {
   const t = useT();
   return (
     <article class="page-body prose">
+      <TabTitle text={t("footer.about")} />
       <h1 class="page-title">{t("about.title")}</h1>
       <p>{t("about.lead")}</p>
       <section class="prose__part">

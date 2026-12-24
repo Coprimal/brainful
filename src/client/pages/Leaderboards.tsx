@@ -11,6 +11,7 @@ import { isRecord } from "../store/guest.ts";
 import { clientType, clientTypes } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { pageOf } from "../ui/Pager";
+import { TabTitle } from "../ui/TabTitle";
 
 addMessages({
   en: {
@@ -96,6 +97,7 @@ export function Leaderboards() {
 
   return (
     <section class="page-body">
+      <TabTitle text={t("boards.title")} />
       <h1 class="page-title">{t("boards.title")}</h1>
       <nav class="segments boards__tabs" aria-label={t("boards.title")}>
         {Object.keys(TABS).map((key) => (

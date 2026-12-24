@@ -17,6 +17,7 @@ import { BuyButton } from "../shop/BuyButton";
 import { useGame } from "../store/game.ts";
 import { clientType } from "../types/registry.ts";
 import { Icon } from "../ui/Icon";
+import { TabTitle } from "../ui/TabTitle";
 import "../daily/daily.css";
 
 addMessages({
@@ -63,6 +64,7 @@ export function Archive() {
         <Icon name="back" size={16} />
         {t("archive.back")}
       </a>
+      <TabTitle text={t("archive.title")} />
       <h1 class="page-title">{t("archive.title")}</h1>
       {!open && (
         <div class="archive__lock">

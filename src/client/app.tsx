@@ -6,6 +6,7 @@ import { BadgeParty } from "./badges/BadgeParty";
 import { useT } from "./i18n";
 import { lazyPage } from "./lazy";
 import { Welcome } from "./onboard/Welcome";
+import { TabTitle } from "./ui/TabTitle";
 import "./pages/pages.css";
 import { Home } from "./pages/Home";
 import { LevelSkeleton } from "./pages/LevelSkeleton";
@@ -138,6 +139,7 @@ function NotFound() {
   const t = useT();
   return (
     <section class="page-body">
+      <TabTitle text={t("common.notFound")} />
       <h1 class="page-title">{t("common.notFound")}</h1>
       <a class="back" href="/">
         {t("nav.home")}

@@ -42,6 +42,7 @@ import {
   useLocalSite,
 } from "../create/PublishDialog";
 import { missingFor } from "../create/publish.ts";
+import { TabTitle } from "../ui/TabTitle";
 import "../create/create.css";
 import "../create/strings.ts";
 import { HelpDialog } from "../help/HelpDialog";
@@ -474,6 +475,7 @@ function Editor({
           </Button>
         )}
       </TopBar>
+      <TabTitle text={`${client.name[locale]}: ${title}`} />
       <h1 class="sr-only">{`${client.name[locale]}: ${title}`}</h1>
       <TitleField draft={draft} state={state} disabled={!editable} />
       {/* Above a board that takes no edits. One that is being drawn on must

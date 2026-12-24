@@ -22,6 +22,7 @@ import { Button } from "../ui/Button";
 import { ThreeDChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
 import { Pager, pageOf } from "../ui/Pager";
+import { TabTitle } from "../ui/TabTitle";
 
 addMessages({
   en: {
@@ -73,6 +74,7 @@ export function Levels({ type = "" }: { type?: string }) {
   if (!client) {
     return (
       <section class="page-body">
+        <TabTitle text={t("common.notFound")} />
         <h1 class="page-title">{t("common.notFound")}</h1>
         <a class="back" href="/">
           {t("nav.home")}
@@ -123,6 +125,7 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
 
   return (
     <section class={tab ? "page-body" : "page-body has-aside"}>
+      <TabTitle text={client.name[locale]} />
       <header class="levels__head">
         <span class="lcard__art" style={{ "--card-accent": client.accent }}>
           <Art size={48} />

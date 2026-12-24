@@ -24,6 +24,7 @@ import type { ClientType, ViewProps } from "../types/registry";
 import { Button } from "../ui/Button";
 import { DifficultyChip, LevelNo, ThreeDChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
+import { TabTitle } from "../ui/TabTitle";
 import { toast } from "../ui/Toast";
 import { Celebrate } from "./Celebrate";
 import { HintSheet, Stars } from "./Hints";
@@ -628,6 +629,7 @@ export function LevelShell({
         onFeedback={Feedback && (() => setFeedbackOpen(true))}
         feedbackLabel={feedbackLabel}
       />
+      <TabTitle text={`${name} ${run.label}`} />
       {/* Levels have no names: the heading is "<Type> #n" (or a draft's title), for screen readers */}
       <h1 class="sr-only">{`${name} ${run.label}`}</h1>
       {level.prompt && <p class="shell__prompt">{level.prompt[locale]}</p>}

@@ -21,6 +21,7 @@ import { game, useGame } from "../store/game.ts";
 import { Button } from "../ui/Button";
 import { DifficultyChip } from "../ui/Chip";
 import { Icon, type IconName } from "../ui/Icon";
+import { TabTitle } from "../ui/TabTitle";
 import { toast } from "../ui/Toast";
 import "../shop/shop.css";
 import "../shop/strings.ts";
@@ -78,6 +79,7 @@ export function Shop() {
   const owns = (id: string) => state.ledger.some((e) => e.id === id);
   return (
     <section class="page-body shop">
+      <TabTitle text={t("shop.title")} />
       <header class="shop__head">
         <h1 class="page-title">{t("shop.title")}</h1>
         <span class="shop__balance">

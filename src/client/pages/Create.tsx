@@ -17,6 +17,7 @@ import {
 } from "../create/entries.ts";
 import { useOwner } from "../create/owner.ts";
 import { readAdded } from "../create/publish.ts";
+import { TabTitle } from "../ui/TabTitle";
 import "../create/create.css";
 import "../create/strings.ts";
 import { HelpDialog } from "../help/HelpDialog";
@@ -37,6 +38,7 @@ export function Create() {
   const owner = useOwner();
   return (
     <section class="page-body create">
+      <TabTitle text={t("create.title")} />
       <h1 class="page-title">{t("create.title")}</h1>
       <AddedLine />
       {owner && <MyLevels key={owner.id} player={owner.id} />}
