@@ -19,6 +19,7 @@ import { useGame } from "../store/game.ts";
 import { usePrefs } from "../store/prefs.ts";
 import { type ClientType, clientType } from "../types/registry.ts";
 import { Button } from "../ui/Button";
+import { ThreeDChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
 import { Pager, pageOf } from "../ui/Pager";
 
@@ -127,7 +128,10 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
           <Art size={48} />
         </span>
         <div class="levels__title">
-          <h1 class="page-title">{client.name[locale]}</h1>
+          <div class="levels__name">
+            <h1 class="page-title">{client.name[locale]}</h1>
+            {client.is3d && <ThreeDChip />}
+          </div>
           <p class="note">
             {levels
               ? t("levels.count", {

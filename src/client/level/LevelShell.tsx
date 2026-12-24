@@ -21,7 +21,7 @@ import { type Locale, useLocale, useT } from "../i18n";
 import { usePrefs } from "../store/prefs.ts";
 import type { ClientType, ViewProps } from "../types/registry";
 import { Button } from "../ui/Button";
-import { DifficultyChip, LevelNo } from "../ui/Chip";
+import { DifficultyChip, LevelNo, ThreeDChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
 import { toast } from "../ui/Toast";
 import { Celebrate } from "./Celebrate";
@@ -43,6 +43,8 @@ type TopBarProps = {
   typeHref?: string;
   /** Null: no chip. */
   difficulty: LevelFile["difficulty"] | null;
+  /** The type is played in 3D: a chip beside the difficulty. */
+  is3d?: boolean;
   /** The level's number within its type, shown as "#n". */
   no?: number;
   /** What stands there for a level without a number. */
@@ -80,8 +82,11 @@ function goBack(e: MouseEvent) {
 export function ShellTopBar(props: TopBarProps) {
   const t = useT();
   const Art = props.art;
-  const chip = props.difficulty && (
-    <DifficultyChip difficulty={props.difficulty} />
+  const chips = (
+    <>
+      {props.difficulty && <DifficultyChip difficulty={props.difficulty} />}
+      {props.is3d && <ThreeDChip />}
+    </>
   );
   return (
     <header class="shell__bar">
@@ -125,7 +130,7 @@ export function ShellTopBar(props: TopBarProps) {
           <span class="shell__made">
             <span class="shell__made-title">{props.label}</span>
             <span class="shell__made-by">
-              {chip}
+              {chips}
               <span>{props.by.before}</span>
               {props.by.href ? (
                 <a class="shell__author" href={props.by.href}>
@@ -148,7 +153,7 @@ export function ShellTopBar(props: TopBarProps) {
                 props.label && <span class="level-no">{props.label}</span>
               )}
             </div>
-            {chip}
+            <div class="shell__chips">{chips}</div>
           </div>
         )}
         <span class="shell__spacer" />
@@ -268,6 +273,7 @@ type ShellProps = {
   typeName?: LocaleText;
   art?: ClientType["art"];
   accent?: string;
+  is3d?: boolean;
   /** Hint draws on the board (bumps `hintKey`); else there are no hints. */
   boardHint?: boolean;
   /** The type's guide; "?" opens it, `auto`: open it at once (the type's first level). */
@@ -300,6 +306,7 @@ export function LevelShell({
   typeName,
   art,
   accent,
+  is3d,
   boardHint,
   help,
   verify,
@@ -586,6 +593,7 @@ export function LevelShell({
         back={run.back}
         backLabel={run.backLabel}
         difficulty={run.difficulty}
+        is3d={is3d}
         timer={
           past ? (
             past.ms !== null && <Timer seconds={past.ms / 1000} />

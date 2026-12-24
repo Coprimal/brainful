@@ -25,7 +25,9 @@ unique within its type; no two levels of a type with the same board;
 \`timed\` difficulties on exactly those, never under its \`minSeconds\`; a type
 with a \`unique\` hook needs exactly one solution, any other type a
 \`solution\` that its \`verify\` accepts; an easy level of a type with a
-\`direct\` hook never needs a guess; hints (optional) are 1-3
+\`direct\` hook never needs a guess; where a type has a \`seen\` hook (3D
+boards), no cell the player needs is hidden from all four sides, and an easy
+level shows every cell in the first view; hints (optional) are 1-3
 {en, vi} of at most 200 characters each; against the base, no level is
 removed and a stamped level keeps its type, \`no\` and \`added\`.
 

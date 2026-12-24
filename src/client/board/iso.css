@@ -22,6 +22,13 @@
   cursor: pointer;
 }
 
+.iso__picture {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  height: auto;
+}
+
 .iso__face {
   stroke-width: 1;
   stroke-linejoin: round;
@@ -45,7 +52,9 @@
   stroke-linecap: round;
 }
 
-/* The mark shows where the keys are, better than a ring round it all */
+/* No ring after a click (Chrome rings a focused svg); with keys, the mark shows
+   where they are, better than a ring round it all */
+.iso__board:focus:not(:focus-visible),
 .iso__board[data-kbd]:has(.iso__mark):focus-visible {
   outline: none;
 }

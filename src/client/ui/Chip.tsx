@@ -44,3 +44,14 @@ export function TimedChip({ seconds }: { seconds?: number }) {
     </span>
   );
 }
+
+/** The mark of a type played in 3D; `corner`: on the corner of its art tile. */
+export function ThreeDChip({ corner }: { corner?: boolean }) {
+  const t = useT();
+  const chip = (
+    <span class="chip chip--3d" data-tip={t("threeD")}>
+      3D
+    </span>
+  );
+  return corner ? <span class="corner-3d">{chip}</span> : chip;
+}

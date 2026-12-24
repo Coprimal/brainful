@@ -201,6 +201,27 @@
   color: var(--muted);
 }
 
+/* Played in 3D: neutral, so it is never read as a difficulty */
+.chip--3d {
+  background: var(--subtle);
+  border-color: var(--line-strong);
+}
+
+/* On the lower corner of an art tile; the tile is its positioned parent */
+.corner-3d {
+  position: absolute;
+  right: -8px;
+  bottom: -5px;
+  display: flex;
+}
+
+.corner-3d .chip {
+  padding: 0 4px;
+  background: var(--surface);
+  font-size: 10px;
+  line-height: 14px;
+}
+
 /* A number of stars */
 .stars {
   display: inline-flex;

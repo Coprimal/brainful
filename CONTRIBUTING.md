@@ -58,7 +58,9 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence` and `labyrinth` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth` and `climb` do), `pnpm levels:check` refuses an easy level that needs a guess.
+
+On a 3D board (`climb`) the check also refuses what a player can't see (`[hidden]`): a cell that is needed must show at least half of its top in one of the four views, and on an easy level every cell must show that much in the first view. High blocks belong at the back and on the left. A block hides a cell right behind it, or one that is two steps lower on its left; a crate does not. A pit one step deep in the middle of the floor can't be seen from anywhere: put a hole that is needed at an edge, or into a trench.
 
 As a guide to sizes:
 
@@ -101,6 +103,7 @@ As a guide to sizes:
 | `matrix` | 3 questions; one or two things change, and a line is all alike or goes on by the same step | 4 questions, two things at most; also turns, sums, and the same three pictures in another order | 5 questions, up to three things at once, and dots that are added or taken away |
 | `sequence` | 3 rows of numbers up to 100; each adds, takes away, multiplies or divides by the same all the way | 4 rows; also steps that grow, two steps in turn, and the sum of the two before | 5 rows; multiply and add together or in turn, steps that are multiplied, three steps in turn, two rows mixed |
 | `labyrinth` | 6×6; no wrong way goes deeper than 3 cells, so each dead end is seen at a glance | 9×9; two or three wrong ways of 4 cells and more, the deepest 6 to 12 | 16×16, 60 steps and more; four or more such wrong ways, the deepest 30 cells and more |
+| `climb` | 4×4, 1 crate, up to 8 moves with one push | 5×5, 2 crates, 2 or 3 pushes, up to 12 moves; one crate closes a gap | 6×6, 3 crates, 5 pushes and more; crates on top of each other, or steps that can't be taken back |
 
 ### The puzzle data
 
@@ -152,6 +155,12 @@ Positions are `x` (from the left) and `y` (from the top), both from 0. Every puz
 
 ```json
 { "rows": ["#######", "#S..#.#", "#.#...#", "#.###.#", "#####E#"] }
+```
+
+**`climb`** (Step Up): from `S` to `F`, one step up at a time, down from any height. Up to 6 rows and columns. `ground` holds the height of each cell, 0 to 3; `items` puts one `S`, one `F` and 1 to 3 crates (`B`) on it, `.` for nothing. A crate is one step high; it is pushed when the cell behind it is no higher than its foot, else climbed, and it never goes onto the flag's cell. Any way to the flag wins, but there must be none without a push.
+
+```json
+{ "ground": ["0020", "0000", "0000"], "items": ["..F.", ".B..", "S..."] }
 ```
 
 ## Add a puzzle type

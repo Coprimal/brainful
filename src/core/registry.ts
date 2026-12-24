@@ -5,6 +5,7 @@ import * as answer from "./types/answer.ts";
 import * as balance from "./types/balance.ts";
 import * as blocks from "./types/blocks.ts";
 import * as cards from "./types/cards.ts";
+import * as climb from "./types/climb.ts";
 import type { VerifyResult } from "./types/common.ts";
 import * as fence from "./types/fence.ts";
 import * as flags from "./types/flags.ts";
@@ -56,6 +57,11 @@ export type LevelType = {
   unique?(data: unknown): "unique" | "none" | "multiple" | "unknown";
   /** Solvable one plain step at a time, never by trying: every easy level is. */
   direct?(data: unknown): boolean;
+  /**
+   * On a 3D board: `home` when every cell shows in the first view, `never` when
+   * one the player needs is hidden in all four, else `turned`.
+   */
+  seen?(data: unknown): "home" | "turned" | "never";
   /** The server accepts drafts of this type, made in the level editor. */
   creatable?: true;
   /** Its name for link previews, as in the client's registry; with `creatable`. */
@@ -111,6 +117,7 @@ export const registry = {
   matrix,
   sequence,
   labyrinth,
+  climb,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

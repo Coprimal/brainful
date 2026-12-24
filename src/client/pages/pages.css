@@ -555,6 +555,13 @@
   gap: var(--space-2);
 }
 
+/* Ends at the chip: a card cuts off what sticks out */
+.lcard__chips .chip--3d::before {
+  right: 0;
+  left: auto;
+  translate: 50% 0; /* cancels the centring */
+}
+
 /* Timed levels: a clock only; hovering it shows "Timed" (not the limit) */
 .lcard__timed {
   position: relative;
@@ -736,6 +743,13 @@
 .levels__title {
   flex: 1 1 0;
   min-width: 0;
+}
+
+.levels__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-2);
 }
 
 /* Room for the name beside "Create": only the icon, the words stay for screen

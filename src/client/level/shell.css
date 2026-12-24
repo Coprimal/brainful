@@ -91,6 +91,15 @@
   padding-block: 0;
 }
 
+.shell__chips {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.shell__chips:empty {
+  display: none;
+}
+
 .shell__name {
   display: flex;
   gap: var(--space-1);

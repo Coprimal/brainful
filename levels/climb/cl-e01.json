@@ -1,0 +1,34 @@
+{
+  "id": "cl-e01",
+  "type": "climb",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Reach the flag. Push crates and use them as steps.",
+    "vi": "Hãy tới lá cờ. Đẩy thùng để làm bậc mà leo."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "The flag is two steps up. What could make one step in front of it?",
+      "vi": "Cờ ở trên hai bậc. Cái gì có thể thành một bậc ngay trước nó?"
+    }
+  ],
+  "data": {
+    "ground": [
+      "2001",
+      "0000",
+      "0000",
+      "0000"
+    ],
+    "items": [
+      "F...",
+      ".B..",
+      "....",
+      "..S."
+    ]
+  }
+}

@@ -199,6 +199,7 @@ function OfficialLevel({
       typeName={client?.name}
       art={client?.art}
       accent={client?.accent}
+      is3d={client?.is3d}
       boardHint={!!client?.boardHint}
       help={
         client && {
@@ -260,6 +261,7 @@ function MadeLevel({
       typeName={client?.name}
       art={client?.art}
       accent={client?.accent}
+      is3d={client?.is3d}
       boardHint={!!client?.boardHint}
       help={
         client && {

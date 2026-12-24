@@ -10,6 +10,7 @@ import { answer } from "./answer/entry.ts";
 import { balance } from "./balance/entry.ts";
 import { blocks } from "./blocks/entry.ts";
 import { cards } from "./cards/entry.ts";
+import { climb } from "./climb/entry.ts";
 import { fence } from "./fence/entry.ts";
 import { flags } from "./flags/entry.ts";
 import { fleet } from "./fleet/entry.ts";
@@ -114,6 +115,8 @@ export type ClientType = {
   editor?(): Promise<EditorModule>;
   /** The guide needs more than a caption (opens as a full page). */
   complexGuide?: boolean;
+  /** The board is drawn in 3D and height is in the rules; shown as "3D". */
+  is3d?: boolean;
   /** Hint shows on the board (the view handles `hintKey`), not as text. */
   boardHint?: boolean;
   /**
@@ -166,6 +169,7 @@ export const clientTypes = {
   matrix,
   sequence,
   labyrinth,
+  climb,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

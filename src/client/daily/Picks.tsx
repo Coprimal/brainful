@@ -15,7 +15,7 @@ import { levelCode } from "../level/code.ts";
 import { Stars } from "../level/Hints";
 import { useGame } from "../store/game.ts";
 import { clientType } from "../types/registry.ts";
-import { DifficultyChip } from "../ui/Chip";
+import { DifficultyChip, ThreeDChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
 import "./daily.css";
 
@@ -128,6 +128,7 @@ export function DayCard({ levels }: { levels: Levels }) {
         </span>
         <span class="day__chips">
           <DifficultyChip difficulty={level.difficulty} />
+          {type?.is3d && <ThreeDChip />}
           {!Object.hasOwn(solves, level.id) && (
             <span class="chip day__double">
               {t("daily.double", { n: String(DAILY_FACTOR) })}
@@ -173,7 +174,10 @@ export function Pick({
       data-done={done || undefined}
       style={type ? { "--card-accent": type.accent } : undefined}
     >
-      <span class="pick__art">{Art && <Art size={40} />}</span>
+      <span class="pick__art">
+        {Art && <Art size={40} />}
+        {type?.is3d && <ThreeDChip corner />}
+      </span>
       <span class="pick__text">
         <span class="pick__label">{label}</span>
         <span class="pick__name">
