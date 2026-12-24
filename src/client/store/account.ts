@@ -95,9 +95,15 @@ export function createAccount(deps: {
   let changes = 0; // a change got its answer
   let pending = 0; // changes on their way: their end syncs
   let hearts: Promise<unknown> = Promise.resolve();
+  let profile: Promise<unknown> = Promise.resolve();
+  let edits: Partial<Me>[] = []; // of `me`, not settled yet, oldest first
+  let saved: Partial<Me> = {}; // `me` as the server has it, while there are any
 
   function set(next: Session | null) {
-    if (next?.me.id !== session?.me.id) player++;
+    if (next?.me.id !== session?.me.id) {
+      player++;
+      edits = [];
+    }
     session = next;
     state = next
       ? { ...next.data, balance: balance(next.data.ledger) }
@@ -321,15 +327,36 @@ export function createAccount(deps: {
 
     async editMe(change) {
       if (!session) return;
-      const { me } = session;
-      const old = Object.fromEntries(
-        Object.keys(change).map((key) => [key, me[key as keyof Me]]),
-      );
-      const to = (me: Partial<Me>) => (s: Session) => ({
-        ...s,
-        me: { ...s.me, ...me },
+      const at = player;
+      if (edits.length === 0) saved = session.me;
+      edits = [...edits, change];
+      const keys = Object.keys(change) as (keyof typeof change)[];
+      /** Changed again since: this value is no longer wanted. */
+      const newer = (key: keyof typeof change) =>
+        edits.slice(edits.indexOf(change) + 1).some((edit) => key in edit);
+      const undo = (s: Session) => {
+        // To what the server has: the value before may have failed as well.
+        const back = keys.filter((k) => !newer(k) && s.me[k] === change[k]);
+        const old = Object.fromEntries(back.map((k) => [k, saved[k]]));
+        return { ...s, me: { ...s.me, ...old } };
+      };
+      await show(
+        (s) => ({ ...s, me: { ...s.me, ...change } }),
+        undo,
+        () => {
+          // One after another: the last change is the one that stays.
+          const sent = profile.then(async () => {
+            if (at !== player) throw new Error("another player"); // not saved
+            if (keys.every(newer)) return;
+            await send("PATCH", "/api/me", change);
+            if (at === player) saved = { ...saved, ...change };
+          });
+          profile = sent.catch(() => {});
+          return sent;
+        },
+      ).finally(() => {
+        edits = edits.filter((edit) => edit !== change);
       });
-      await show(to(change), to(old), () => send("PATCH", "/api/me", change));
     },
 
     async signOut() {

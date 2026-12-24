@@ -347,6 +347,11 @@
 
 .boards__hide {
   align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
 }

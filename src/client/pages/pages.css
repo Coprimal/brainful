@@ -1361,15 +1361,9 @@ code {
   color: var(--success);
 }
 
-.player__avatar {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
+/* The avatar's button is round, as it is */
+.player .btn:has(> .avatar) {
   border-radius: var(--radius-full);
-  background: var(--sky-100);
-  color: var(--navy-600);
-  font-weight: var(--weight-semibold);
 }
 
 /* Profile */
@@ -1387,6 +1381,17 @@ code {
 
 .profile__guest {
   align-items: flex-start;
+}
+
+.profile__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.profile__head .page-title {
+  flex: 1;
+  min-width: 0;
 }
 
 .section-title {
@@ -1503,10 +1508,6 @@ code {
   flex: 1;
   min-width: 0;
   max-width: 320px;
-}
-
-.profile__out {
-  align-self: flex-start;
 }
 
 .note--error {

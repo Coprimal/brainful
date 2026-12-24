@@ -42,7 +42,7 @@ function world() {
     setItem: (k: string, v: string) => void disk.set(k, v),
     removeItem: (k: string) => void disk.delete(k),
   };
-  type Player = GameData & { imports: ImportBody[] };
+  type Player = GameData & { imports: ImportBody[]; me: object };
   const players: Record<string, Player> = {};
   const w = {
     disk,
@@ -57,7 +57,7 @@ function world() {
     /** Runs on the way back. */
     after: async (_path: string) => {},
     signInAs(id: string) {
-      players[id] ??= { ...readData({}), imports: [] };
+      players[id] ??= { ...readData({}), imports: [], me: {} };
       w.cookie = id;
     },
   };
@@ -70,11 +70,17 @@ function world() {
     }
     const p = w.cookie === null ? undefined : players[w.cookie];
     if (!p) throw new HttpError(401);
-    const me = { id: w.cookie, nickname: `Player ${w.cookie}`, hidden: false };
+    const me = {
+      id: w.cookie,
+      nickname: `Player ${w.cookie}`,
+      avatar: "fox-1",
+      hidden: false,
+      ...p.me,
+    };
     let answer: unknown = { ok: true };
     if (path === "/api/progress") {
       const { imports: _, ...data } = p;
-      answer = structuredClone({ me, ...data });
+      answer = structuredClone({ ...data, me });
     } else if (path === "/api/progress/import") {
       const chunk = structuredClone(body) as ImportBody;
       p.imports.push(chunk);
@@ -90,7 +96,8 @@ function world() {
       p.daySolves = { [utcDay(T)]: [level.id] };
       p.ledger = [solveEarn(level.id, 2, T)];
       answer = { ok: true, earned: EARNED, durationMs: 1 };
-    } else if (method === "PUT") p.hearts = [...p.hearts, "maze-001"];
+    } else if (path === "/api/me") p.me = { ...p.me, ...(body as object) };
+    else if (method === "PUT") p.hearts = [...p.hearts, "maze-001"];
     else if (method === "DELETE") p.hearts = [];
     await w.after(path);
     return answer;
@@ -444,6 +451,96 @@ describe("playing on an account", () => {
     expect(hearts()).toEqual(["maze-001"]);
     await expect(failed).rejects.toThrow("offline");
     expect(hearts()).toEqual([]);
+  });
+
+  describe("quick changes of the profile", () => {
+    /** What was sent to /api/me; the calls in `fail` (from 1) never arrive. */
+    const watch = (...fail: number[]) => {
+      const sent: unknown[] = [];
+      w.before = (path, body) => {
+        if (path !== "/api/me") return;
+        sent.push(body);
+        if (fail.includes(sent.length)) throw offline();
+      };
+      return sent;
+    };
+
+    /** The screen shows what the store made of it, not the next sync. */
+    const noSync = () => {
+      w.after = async (path) => {
+        if (path === "/api/progress") throw offline();
+      };
+    };
+
+    it("sends them one by one, without those changed again meanwhile", async () => {
+      const account = await signedIn();
+      const sent = watch();
+      let running = 0;
+      w.after = async (path) => {
+        if (path !== "/api/me") return;
+        expect(++running).toBe(1);
+        await settle();
+        running--;
+      };
+      const first = account.editMe({ avatar: "cat-1" });
+      await Promise.resolve(); // on its way
+      const rest = [
+        account.editMe({ avatar: "dog-1" }),
+        account.editMe({ nickname: "Ann", avatar: "bear-1" }),
+        account.editMe({ avatar: "panda-1" }),
+      ];
+      expect(account.me()?.avatar).toBe("panda-1");
+      await Promise.all([first, ...rest]);
+      await settle();
+      expect(sent).toEqual([
+        { avatar: "cat-1" },
+        { nickname: "Ann", avatar: "bear-1" }, // its name is still wanted
+        { avatar: "panda-1" },
+      ]);
+      const last = { nickname: "Ann", avatar: "panda-1" };
+      expect(account.me()).toMatchObject(last);
+      expect(w.players.a?.me).toEqual(last);
+    });
+
+    it("keeps a newer change when an older one fails", async () => {
+      const account = await signedIn();
+      watch(1);
+      noSync();
+      const first = account.editMe({ avatar: "cat-1", hidden: true });
+      await Promise.resolve();
+      const second = account.editMe({ avatar: "dog-1" });
+      await expect(first).rejects.toThrow("offline");
+      expect(account.me()).toMatchObject({ avatar: "dog-1", hidden: false });
+      await second;
+      await settle();
+      expect(account.me()?.avatar).toBe("dog-1");
+      expect(w.players.a?.me).toEqual({ avatar: "dog-1" });
+    });
+
+    it("goes back to what the server has when the last one fails", async () => {
+      const account = await signedIn();
+      watch(1, 2);
+      noSync();
+      const first = account.editMe({ avatar: "cat-1" });
+      await Promise.resolve();
+      const second = account.editMe({ avatar: "dog-1" });
+      const ends = await Promise.allSettled([first, second]);
+      expect(ends.map((end) => end.status)).toEqual(["rejected", "rejected"]);
+      expect(account.me()?.avatar).toBe("fox-1");
+    });
+
+    it("sends nothing that waited to the next player", async () => {
+      const account = await signedIn();
+      const sent = watch();
+      const first = account.editMe({ avatar: "cat-1" });
+      await Promise.resolve();
+      const second = account.editMe({ nickname: "Ann" });
+      await account.signOut();
+      await first;
+      await expect(second).rejects.toThrow(); // so nothing says "Saved."
+      expect(sent).toEqual([{ avatar: "cat-1" }]);
+      expect(account.me()).toBeNull();
+    });
   });
 });
 

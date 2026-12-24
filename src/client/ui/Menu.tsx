@@ -17,6 +17,7 @@ export type MenuItem = {
 export function Menu({
   icon,
   text,
+  face,
   variant = "ghost",
   label,
   tip,
@@ -27,6 +28,8 @@ export function Menu({
   icon?: IconName;
   /** Short text next to the icon, or alone. */
   text?: string;
+  /** In place of the icon and the text, such as an avatar. */
+  face?: ComponentChildren;
   variant?: "ghost" | "secondary";
   label: string;
   tip?: string;
@@ -122,8 +125,12 @@ export function Menu({
         onClick={() => (open ? close(false) : openWith(current))}
         onKeyDown={onTriggerKey}
       >
-        {icon && <Icon name={icon} size={16} />}
-        {text}
+        {face ?? (
+          <>
+            {icon && <Icon name={icon} size={16} />}
+            {text}
+          </>
+        )}
       </button>
       {open && (
         <div

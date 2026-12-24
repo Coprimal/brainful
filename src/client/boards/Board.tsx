@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { api } from "../api.ts";
 import { Avatar } from "../avatar/Avatar";
 import { addMessages, type Translate, useT } from "../i18n";
@@ -232,7 +232,18 @@ export function Board({
   mine?: BoardRow;
 }) {
   const t = useT();
-  const { rows, total, failed, retry } = useBoard(name, type, asked);
+  const { rows: loaded, total, failed, retry } = useBoard(name, type, asked);
+  // The own row may be older than a change in Settings: it is known by any name
+  // the player had since the page opened, and shows the one they have now.
+  const names = useRef(new Set<string>()).current;
+  if (mine) names.add(mine.nickname);
+  const rows = loaded?.map((row) =>
+    mine &&
+    names.has(row.nickname) &&
+    isMine({ ...row, nickname: mine.nickname }, mine)
+      ? mine
+      : row,
+  );
   const pages = Math.max(1, Math.ceil((total ?? 0) / PAGE_SIZE));
   const page = Math.min(pages, asked);
   useLayoutEffect(() => scrollTo(0, 0), [asked]);
