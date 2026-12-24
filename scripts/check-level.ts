@@ -91,6 +91,8 @@ export function checkLevel(level: LevelFile, raw: unknown): Problem[] {
   const view = lt.seen?.(data.data);
   if (view === "never") {
     fail("hidden", "a cell the player needs is hidden from all four sides");
+  } else if (view === "lost") {
+    fail("hidden", "a piece can't be seen in the first view");
   } else if (view === "turned" && level.difficulty === "easy") {
     fail("hidden", "an easy level must show every cell in the first view");
   }

@@ -13,29 +13,33 @@
   "added": "2026-12-24",
   "hints": [
     {
-      "en": "Turn the board: the high blocks hide part of the floor.",
-      "vi": "Hãy xoay bàn: các khối cao che mất một phần sàn."
+      "en": "The last step up takes two crates, one on top of the other.",
+      "vi": "Bậc cuối cùng cần hai thùng chồng lên nhau."
     },
     {
-      "en": "A crate pushed off an edge can land on another crate.",
-      "vi": "Thùng bị đẩy khỏi mép có thể rơi lên trên một thùng khác."
+      "en": "To push the crate on the low block toward the edge, you have to stand as high as its foot.",
+      "vi": "Muốn đẩy thùng trên khối thấp ra phía mép, bạn phải đứng cao bằng chân của nó."
+    },
+    {
+      "en": "The crate on the floor can be that stand. After that, push it back to where it was.",
+      "vi": "Thùng dưới sàn có thể làm chỗ đứng đó. Xong thì đẩy nó về lại chỗ cũ."
     }
   ],
   "data": {
     "ground": [
-      "003311",
-      "003311",
-      "000011",
-      "000333",
-      "000333",
-      "000333"
+      "333300",
+      "000300",
+      "000330",
+      "000000",
+      "000110",
+      "000111"
     ],
     "items": [
-      "..F...",
+      "F.....",
       "......",
+      "...B..",
       "....B.",
-      "..BS..",
-      "....B.",
+      ".S.B..",
       "......"
     ]
   }
