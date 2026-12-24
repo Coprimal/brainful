@@ -55,7 +55,6 @@ export function ShareResult({
     pictureOf(ratio, {
       score,
       outcomes: Array.from({ length: size }, (_, i) => done[i]?.outcome ?? 0),
-      title: t("iq.name"),
       of: t("iq.shareOf"),
       solved: t("iq.solvedOf", {
         n: String(done.filter((d) => d.outcome > 0).length),

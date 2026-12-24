@@ -17,11 +17,10 @@ export type Shown = {
   score: number;
   /** Of each puzzle, in order. */
   outcomes: readonly Outcome[];
-  title: string;
   /** What the score is of, under it. */
   of: string;
   solved: string;
-  /** That it is no real IQ. */
+  /** What was taken, and who scored it. */
   note: string;
   /** The address, as it is read. */
   link: string;
@@ -29,13 +28,14 @@ export type Shown = {
 
 /** Where the parts go. `x`: the middle of the brain, and of the texts. */
 type Layout = {
+  /** The logo and the name, in the first row: middle, and height of the logo. */
+  brand: { x: number; y: number; size: number };
   /** Of the brain: middle, top, and width of its 200 units. */
   brain: { x: number; y: number; width: number };
   /** Baselines; `width`: the most a line of text may take. */
   text: {
     x: number;
     width: number;
-    title: number;
     score: number;
     of: number;
     dots: number;
@@ -48,49 +48,49 @@ type Layout = {
 
 const LAYOUTS: Record<Ratio, Layout> = {
   "1:1": {
-    brain: { x: 540, y: 138, width: 440 },
+    brand: { x: 540, y: 98, size: 100 },
+    brain: { x: 540, y: 186, width: 410 },
     text: {
       x: 540,
       width: 920,
-      title: 100,
-      score: 696,
-      of: 764,
-      dots: 822,
-      solved: 886,
+      score: 708,
+      of: 776,
+      dots: 832,
+      solved: 894,
     },
-    scoreSize: 200,
-    link: { x: 540, y: 962 },
-    note: { x: 540, y: 1042 },
+    scoreSize: 196,
+    link: { x: 540, y: 964 },
+    note: { x: 540, y: 1040 },
   },
   "3:4": {
-    brain: { x: 540, y: 250, width: 620 },
+    brand: { x: 540, y: 146, size: 128 },
+    brain: { x: 540, y: 270, width: 600 },
     text: {
       x: 540,
       width: 920,
-      title: 162,
       score: 1012,
       of: 1092,
       dots: 1164,
       solved: 1236,
     },
     scoreSize: 240,
-    link: { x: 540, y: 1318 },
-    note: { x: 540, y: 1394 },
+    link: { x: 540, y: 1314 },
+    note: { x: 540, y: 1396 },
   },
   "4:3": {
-    brain: { x: 410, y: 268, width: 560 },
+    brand: { x: 720, y: 136, size: 124 },
+    brain: { x: 410, y: 286, width: 560 },
     text: {
       x: 1035,
       width: 640,
-      title: 262,
-      score: 508,
-      of: 584,
-      dots: 662,
-      solved: 736,
+      score: 500,
+      of: 576,
+      dots: 654,
+      solved: 728,
     },
-    scoreSize: 230,
-    link: { x: 720, y: 928 },
-    note: { x: 720, y: 1008 },
+    scoreSize: 240,
+    link: { x: 720, y: 890 },
+    note: { x: 720, y: 980 },
   },
 };
 
@@ -99,11 +99,12 @@ const SKY = [
   [0.07, 0.1, 22, "sun"],
   [0.93, 0.08, 16, "plum"],
   [0.05, 0.52, 14, "mint"],
-  [0.95, 0.47, 20, "sky"],
+  [0.96, 0.34, 20, "sky"],
   [0.09, 0.88, 18, "violet"],
   [0.92, 0.86, 24, "sun"],
 ] as const;
 
+const NAME = "Brainful";
 /** Those of the name, letter by letter, as in ui/Wordmark. */
 const LETTERS = ["#d9435d", "#2b7fd9", "#e2a228", "#1f9a72", "#263d58"];
 
@@ -151,7 +152,7 @@ export async function pictureOf(ratio: Ratio, shown: Shown): Promise<Blob> {
     y: number,
     weight: number,
     size: number,
-    fill: string,
+    fill: string | CanvasGradient,
     width: number = at.text.width,
   ) => {
     c.font = font(weight, size);
@@ -237,10 +238,14 @@ export async function pictureOf(ratio: Ratio, shown: Shown): Promise<Blob> {
   c.restore();
 
   const { text } = at;
-  const ink = color("ink");
-  line(shown.title, text.x, text.title, 600, 44, color("navy-600"));
-  line(`${shown.score}%`, text.x, text.score, 700, at.scoreSize, ink);
-  line(shown.of, text.x, text.of, 600, 50, ink);
+  // The colors of the filling, from the left; it is as wide as the number.
+  const score = `${shown.score}%`;
+  c.font = font(700, at.scoreSize);
+  const reach = c.measureText(score).width / 2;
+  const colors = c.createLinearGradient(text.x - reach, 0, text.x + reach, 0);
+  for (const s of FILL) colors.addColorStop(s.at, color(s.color));
+  line(score, text.x, text.score, 700, at.scoreSize, colors);
+  line(shown.of, text.x, text.of, 600, 50, color("ink"));
 
   // One dot per puzzle, in the colors of the test's own (iq.css)
   const gap = 46;
@@ -253,35 +258,38 @@ export async function pictureOf(ratio: Ratio, shown: Shown): Promise<Blob> {
   });
   line(shown.solved, text.x, text.solved, 500, 34, color("navy-600"));
 
-  // The logo, the name and the address in a pill
-  const NAME = "Brainful";
-  const [logoSize, pad, pillH] = [54, 30, 84];
-  c.font = font(700, 40);
-  const nameW = c.measureText(NAME).width;
-  c.font = font(500, 32);
-  const linkW = c.measureText(shown.link).width;
-  const pillW = pad + logoSize + 14 + nameW + 24 + linkW + pad;
-  let x = at.link.x - pillW / 2;
-  c.fillStyle = color("surface");
-  c.beginPath();
-  c.roundRect(x, at.link.y - pillH / 2, pillW, pillH, pillH / 2);
-  c.fill();
+  // The logo and the name
   c.textAlign = "left";
   c.textBaseline = "middle";
-  x += pad;
-  c.drawImage(logo, x, at.link.y - logoSize / 2, logoSize, logoSize);
-  x += logoSize + 14;
-  c.font = font(700, 40);
+  const { brand } = at;
+  c.font = font(700, brand.size * 0.8);
+  const space = brand.size * 0.2;
+  let x = brand.x - (brand.size + space + c.measureText(NAME).width) / 2;
+  c.drawImage(logo, x, brand.y - brand.size / 2, brand.size, brand.size);
+  x += brand.size + space;
   [...NAME].forEach((letter, i) => {
     c.fillStyle = LETTERS[i % LETTERS.length];
     // By what is before it, so the letters stay as close as in the word.
-    c.fillText(letter, x + c.measureText(NAME.slice(0, i)).width, at.link.y);
+    c.fillText(letter, x + c.measureText(NAME.slice(0, i)).width, brand.y);
   });
-  c.font = font(500, 32);
-  c.fillStyle = color("navy");
-  c.fillText(shown.link, x + nameW + 24, at.link.y);
+
+  // The address in a pill
+  c.font = font(600, 36);
+  const pillW = c.measureText(shown.link).width + 72;
+  const pillH = 76;
+  c.fillStyle = color("surface");
+  c.beginPath();
+  c.roundRect(
+    at.link.x - pillW / 2,
+    at.link.y - pillH / 2,
+    pillW,
+    pillH,
+    pillH / 2,
+  );
+  c.fill();
+  line(shown.link, at.link.x, at.link.y, 600, 36, color("sky-600"));
   c.textBaseline = "alphabetic";
-  line(shown.note, at.note.x, at.note.y, 500, 28, color("navy"), w * 0.85);
+  line(shown.note, at.note.x, at.note.y, 500, 32, color("navy"), w * 0.85);
 
   return new Promise((resolve, reject) =>
     canvas.toBlob(

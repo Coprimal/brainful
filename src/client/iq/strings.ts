@@ -74,7 +74,7 @@ addMessages({
       "I used {n}% of my brain power in Brainful's IQ test. How about you?",
     // In the picture, for others to read
     "iq.shareOf": "of my brain power used",
-    "iq.shareNote": "Just for fun, not a real IQ",
+    "iq.shareNote": "IQ test made and scored by Brainful",
     "iq.shareSave": "Save image",
     "iq.shareCopyImage": "Copy image",
     "iq.shareCopyText": "Copy text",
@@ -149,7 +149,7 @@ addMessages({
     "iq.shareText":
       "Mình đã dùng {n}% công suất não bộ trong bài kiểm tra IQ của Brainful. Còn bạn?",
     "iq.shareOf": "công suất não bộ mình đã dùng",
-    "iq.shareNote": "Cho vui thôi, không phải IQ thật",
+    "iq.shareNote": "Bài kiểm tra IQ do Brainful soạn và chấm điểm",
     "iq.shareSave": "Lưu ảnh",
     "iq.shareCopyImage": "Sao chép ảnh",
     "iq.shareCopyText": "Sao chép chữ",
