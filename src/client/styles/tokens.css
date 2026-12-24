@@ -74,6 +74,7 @@
   --violetred: #8c00a0;
   --rose: #f0a0be;
   --iris: #b46efa;
+  --orchid: #fa6efa;
 
   /* Neutrals */
   --page: #ffffff;
@@ -147,6 +148,7 @@
   --accent-shadow: var(--violetred);
   --accent-cubes: var(--rose);
   --accent-slice: var(--iris);
+  --accent-beam: var(--orchid);
 
   /* Spacing */
   --space-1: 4px;

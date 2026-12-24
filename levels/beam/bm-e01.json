@@ -1,0 +1,63 @@
+{
+  "id": "bm-e01",
+  "type": "beam",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Turn the pillars until the light reaches the crystal.",
+    "vi": "Xoay các cột để tia sáng chạm tới viên pha lê."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "Follow the light to the first pillar. The other pillar stands in the same column: send the light there.",
+      "vi": "Đi theo tia sáng tới cột đầu tiên. Cột kia nằm thẳng hàng với nó: hãy đưa tia sáng sang đó."
+    },
+    {
+      "en": "The crystal is one level higher than the light. The mirror on the second pillar can lift it.",
+      "vi": "Viên pha lê ở cao hơn tia sáng một tầng. Tấm gương trên cột thứ hai có thể đưa tia sáng lên."
+    }
+  ],
+  "data": {
+    "n": 3,
+    "light": {
+      "side": "W",
+      "at": 2,
+      "z": 1
+    },
+    "pillars": [
+      {
+        "x": 2,
+        "y": 0,
+        "pieces": ".Ud",
+        "turns": [
+          0,
+          0,
+          1
+        ],
+        "start": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "pieces": ".T.",
+        "turns": [
+          0,
+          2,
+          0
+        ],
+        "start": 3
+      }
+    ],
+    "crystals": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": 2
+      }
+    ]
+  }
+}

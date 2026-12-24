@@ -1,0 +1,85 @@
+{
+  "id": "bm-m01",
+  "type": "beam",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Turn the pillars until the light reaches the crystal.",
+    "vi": "Xoay các cột để tia sáng chạm tới viên pha lê."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "The light comes in on the top level, but the crystal is on the lowest. Only one piece on the board can send light down.",
+      "vi": "Tia sáng đi vào ở tầng trên cùng, còn viên pha lê ở tầng dưới cùng. Trên bàn chỉ có một mảnh đưa được tia sáng xuống."
+    },
+    {
+      "en": "The first pillar that bends the light bends it once more later, on the lowest level.",
+      "vi": "Cột đầu tiên bẻ hướng tia sáng sẽ bẻ nó thêm một lần nữa ở tầng dưới cùng."
+    }
+  ],
+  "data": {
+    "n": 4,
+    "light": {
+      "side": "W",
+      "at": 0,
+      "z": 2
+    },
+    "pillars": [
+      {
+        "x": 3,
+        "y": 0,
+        "pieces": "T.T",
+        "turns": [
+          0,
+          0,
+          2
+        ],
+        "start": 0
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "pieces": "tuT",
+        "turns": [
+          0,
+          2,
+          2
+        ],
+        "start": 3
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "pieces": "u.d",
+        "turns": [
+          2,
+          0,
+          2
+        ],
+        "start": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "pieces": "Tt.",
+        "turns": [
+          2,
+          2,
+          0
+        ],
+        "start": 3
+      }
+    ],
+    "crystals": [
+      {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      }
+    ]
+  }
+}

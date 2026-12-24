@@ -1,0 +1,120 @@
+/* What the Light Beam board and its guide draw (Pieces.tsx, Shapes.tsx): colors
+   only from --board-*; units are about 1 px. */
+
+.iso__board,
+.iso__picture {
+  --beam-wood: color-mix(in oklab, var(--board-key-2) 40%, var(--board-cell));
+  --beam-glass: color-mix(in oklab, var(--board-path) 70%, var(--board-cell));
+  --beam-base: color-mix(in oklab, var(--board-ink) 9%, var(--board-cell));
+  --beam-lamp: color-mix(in oklab, var(--board-ink) 62%, var(--board-cell));
+}
+
+.beam__wood,
+.beam__glass {
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.beam__axle,
+.beam__stand {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 20%, var(--board-cell));
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.beam__glow,
+.beam__light {
+  fill: none;
+  stroke: var(--board-lit-glow);
+  stroke-width: 9;
+  opacity: 0.6;
+}
+
+.beam__light {
+  stroke: var(--board-lit);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  opacity: 1;
+}
+
+.beam__tube {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-path) 34%, var(--board-cell));
+  stroke-width: 11;
+}
+
+.beam__tube.is-edge {
+  stroke: color-mix(in oklab, var(--board-ink) 34%, var(--board-path));
+  stroke-width: 13.25;
+}
+
+.is-lit .beam__tube:not(.is-edge) {
+  stroke: color-mix(in oklab, var(--board-lit) 26%, var(--board-cell));
+}
+
+.beam__inside {
+  fill: none;
+  stroke: var(--board-lit);
+  stroke-width: 5;
+  opacity: 0.38;
+}
+
+.beam__mouth {
+  fill: color-mix(in oklab, var(--board-ink) 34%, var(--board-path));
+  stroke: color-mix(in oklab, var(--board-ink) 34%, var(--board-path));
+  stroke-width: 1.25;
+}
+
+.beam__mouth.is-back {
+  fill: color-mix(in oklab, var(--board-path) 34%, var(--board-cell));
+}
+
+.beam__xray {
+  fill: none;
+  stroke: var(--board-lit);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  opacity: 0.3;
+}
+
+.beam__spot {
+  fill: var(--board-lit-glow);
+  opacity: 0.7;
+}
+
+.beam__crystal path {
+  stroke: color-mix(in oklab, var(--board-ink) 40%, var(--board-key-3));
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.beam__crystal .is-1 {
+  fill: var(--board-cell);
+}
+
+.beam__crystal .is-2 {
+  fill: color-mix(in oklab, var(--board-key-3) 14%, var(--board-cell));
+}
+
+.beam__crystal .is-3 {
+  fill: color-mix(in oklab, var(--board-key-3) 30%, var(--board-cell));
+}
+
+.beam__crystal.is-lit .is-1 {
+  fill: color-mix(in oklab, var(--board-key-3) 60%, var(--board-cell));
+}
+
+.beam__crystal.is-lit .is-2 {
+  fill: var(--board-key-3);
+}
+
+.beam__crystal.is-lit .is-3 {
+  fill: color-mix(in oklab, var(--board-ink) 18%, var(--board-key-3));
+}
+
+.beam__crystal .beam__rays path {
+  stroke: var(--board-lit);
+  stroke-width: 3;
+  stroke-linecap: round;
+}

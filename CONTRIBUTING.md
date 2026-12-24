@@ -58,9 +58,9 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth`, `climb`, `shadow`, `cubes` and `slice` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth`, `climb`, `shadow`, `cubes`, `slice` and `beam` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
-On a 3D board the check also refuses what a player can't see (`[hidden]`). In `cubes` every tower and every empty cell of the floor must show about a third of its top in one of the four views, and on an easy level in the first one. In `climb` a cell that is needed must show at least half of its top in one of the four views, the walker, the flag and the crates must show in the first view, and on an easy level every cell must show that much in the first view. High blocks belong at the back and on the left. A block hides a cell right behind it, or one that is two steps lower on its left; a crate does not. A pit one step deep in the middle of the floor can't be seen from anywhere: put a hole that is needed at an edge, or into a trench. In `slice` a plane must not be seen nearly edge-on, in the first view on an easy level.
+On a 3D board the check also refuses what a player can't see (`[hidden]`). In `cubes` every tower and every empty cell of the floor must show about a third of its top in one of the four views, and on an easy level in the first one. In `climb` a cell that is needed must show at least half of its top in one of the four views, the walker, the flag and the crates must show in the first view, and on an easy level every cell must show that much in the first view. High blocks belong at the back and on the left. A block hides a cell right behind it, or one that is two steps lower on its left; a crate does not. A pit one step deep in the middle of the floor can't be seen from anywhere: put a hole that is needed at an edge, or into a trench. In `slice` a plane must not be seen nearly edge-on, in the first view on an easy level. In `beam` every piece and every crystal must show at least half of itself in one of the four views, and on an easy level all of them in the first one; pillars that stand side by side soon hide each other, so leave a cell between them.
 
 As a guide to sizes:
 
@@ -107,6 +107,7 @@ As a guide to sizes:
 | `shadow` | 3×3 or 4×4, up to 6 cubes to add; every height above 1 is wanted by one column and one row only, and a tower stands where they cross | 3×3 or 4×4; two columns and two rows want the same height, so the player has to pair them, and on 4×4 a wrong pair costs a cube or more | 5×5, heights up to 4; two heights are wanted on one wall only, and about 1 choice of pairs in 8 works |
 | `cubes` | 3 questions, only `stack` and `missing`, floors up to 3×2, answers up to 10, everything in sight in the first view | 4 questions, one of each kind: floors up to 3×3 with about 10 cubes, a tower that shows only after a turn, a painted box two cubes high, a single hole | 5 questions, floors up to 4×4: a painted building that is no box, and three holes that cross |
 | `slice` | 3 questions; every plane lies level or stands upright, and the options differ in their number of corners, or else by far | 4 questions: one or two slanted planes, and the shape as it only looks from the side among the options | 5 questions, nearly all slanted: shapes with 5 to 8 edges, or a round one with a straight edge |
+| `beam` | 3×3, 2 pillars and 1 crystal; the light meets at most 2 pillars | 4×4, 4 pillars that are all needed, 1 crystal; the light changes levels and comes back to a pillar that bent it before | 5×5, 5 or 6 pillars, 2 crystals; the light uses all three levels and comes back to two or more pillars that bent it before, and a pillar may be there for nothing |
 
 ### The puzzle data
 
@@ -221,6 +222,19 @@ Positions are `x` (from the left) and `y` (from the top), both from 0. Every puz
       "at": 1
     }
   ]
+}
+```
+
+**`beam`** (Light Beam): light comes in from the side; tubes and mirrors on pillars bend it, and it has to reach every crystal. A tap turns a whole pillar by a quarter, clockwise seen from above. `n` is the size of the square floor, 3 to 5, with three levels above it. `light` says where it comes in: from `side` `W` or `E` along row `at`, from `N` or `S` along column `at`, on level `z` (0 is the lowest). `pillars` holds 1 to 6 of them: `x` and `y`, `pieces` from the bottom up, how far each piece is turned against its pillar in `turns` (quarters, 0 to 3; 0 where there is no piece), and how the pillar stands at the `start` (0 to 3). The pieces: `t` is two bends side by side, on one level; `u` joins a side with the top, `d` a side with the bottom; `.` is nothing, and light passes. Small letters are tubes; `T` and `U` are mirrors that bend light the same way, so mix both on a board. There is no mirror for `d`: its glass could never be seen. Turned by 0, `u` and `d` open to the north, and `t` joins west with north and east with south; each quarter turns them clockwise. Light that meets anything but an open end stops. `crystals` holds 1 to 3 places (`x`, `y`, `z`), never in a pillar's cell; light goes on through them. Any setting that lights them all wins. The start must not be solved already.
+
+```json
+{
+  "n": 4,
+  "light": { "side": "W", "at": 1, "z": 0 },
+  "pillars": [
+    { "x": 1, "y": 1, "pieces": "U.d", "turns": [0, 0, 2], "start": 1 }
+  ],
+  "crystals": [{ "x": 3, "y": 1, "z": 2 }]
 }
 ```
 
