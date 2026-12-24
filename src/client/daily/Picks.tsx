@@ -119,7 +119,6 @@ export function DayCard({ levels }: { levels: Levels }) {
       class="day"
       href={playHref(level.id, done)}
       data-done={done || undefined}
-      style={type ? { "--card-accent": type.accent } : undefined}
     >
       <span class="day__art">{Art && <Art size={72} />}</span>
       <span class="day__text">
