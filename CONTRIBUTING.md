@@ -44,7 +44,7 @@ Thanks for helping! The easiest way in is a new level: it is **one new JSON file
 | `data` | required | The puzzle: see [below](#the-puzzle-data). |
 | `prompt` | optional | One sentence above the board, `en` and `vi`. |
 | `hints` | optional | 1 to 3, `en` and `vi`, at most 200 characters each. Say how to think, never the answer. |
-| `timeLimit` | optional | Seconds, 30 to 3600. Only for `trail`, `sudoku6`, `balance`, `gems`, `lights`, `maze`, `stroke`, `slide`, `scales`, `link`, `pyramid`, `flags` (which needs it on medium and hard, and has none on easy) and `recall` (which always needs it). Give a new player room to finish. |
+| `timeLimit` | optional | Seconds, 30 to 3600. Only for `trail`, `sudoku6`, `balance`, `gems`, `lights`, `maze`, `stroke`, `slide`, `scales`, `link`, `pyramid`, `labyrinth`, `flags` (which needs it on medium and hard, and has none on easy) and `recall` (which always needs it). Give a new player room to finish. |
 
 You can also draw a Pixel, Trail or Maze level on `/create` of the local site, which is in admin mode: publishing it there to the main levels writes this file for you; then put your own name in its `credit`. What players publish on the site itself are community levels: they stay in the database and never become files here.
 
@@ -58,7 +58,7 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix` and `sequence` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence` and `labyrinth` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
 As a guide to sizes:
 
@@ -100,6 +100,7 @@ As a guide to sizes:
 | `mines` | 5×5, 3 mines, up to 8 cells to open; each is settled by one number alone | 6×6, 5 mines, about 8 cells to open; once two numbers have to be compared | 8×8, 12 mines; two numbers compared again and again, and once or more every way to lay the mines |
 | `matrix` | 3 questions; one or two things change, and a line is all alike or goes on by the same step | 4 questions, two things at most; also turns, sums, and the same three pictures in another order | 5 questions, up to three things at once, and dots that are added or taken away |
 | `sequence` | 3 rows of numbers up to 100; each adds, takes away, multiplies or divides by the same all the way | 4 rows; also steps that grow, two steps in turn, and the sum of the two before | 5 rows; multiply and add together or in turn, steps that are multiplied, three steps in turn, two rows mixed |
+| `labyrinth` | 6×6; no wrong way goes deeper than 3 cells, so each dead end is seen at a glance | 9×9; two or three wrong ways of 4 cells and more, the deepest 6 to 12 | 16×16, 60 steps and more; four or more such wrong ways, the deepest 30 cells and more |
 
 ### The puzzle data
 

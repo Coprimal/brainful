@@ -1,0 +1,39 @@
+{
+  "id": "lb-m01",
+  "type": "labyrinth",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Find the way from the entrance to the exit.",
+    "vi": "Tìm đường từ lối vào tới lối ra."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "Before you turn, follow each way with your eyes until it ends.",
+      "vi": "Trước khi rẽ, hãy dõi mắt theo từng đường tới tận cùng."
+    },
+    {
+      "en": "Start from the exit as well: the way comes down to it along the right edge.",
+      "vi": "Thử đi ngược từ lối ra: đường đi xuống đó dọc theo cạnh phải."
+    }
+  ],
+  "data": {
+    "rows": [
+      "010023000",
+      "123102312",
+      "321222310",
+      "003220222",
+      "122021120",
+      "103212230",
+      "120320220",
+      "232201210",
+      "000010010"
+    ],
+    "in": "T0",
+    "out": "R8"
+  }
+}

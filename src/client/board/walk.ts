@@ -56,7 +56,17 @@ export type WalkOptions = {
    */
   step(dir: Dir, aside: boolean): StepResult;
   /** Show the bump of a step that answered "bump". */
-  bump(dir: Dir, kind: string): void;
+  bump?(dir: Dir, kind: string): void;
+  /** Room around the grid in cell units (see useBoardPointer). */
+  pad?: number;
+  /** Whether a press on cell i takes hold of the piece, not only one on it. */
+  holds?(i: number): boolean;
+  /** Take a held piece to the finger by a way of its own; false: step there. */
+  lead?(p: Point): boolean;
+  /** The finger while it holds the piece, each frame; null once it let go. */
+  track?(p: Point | null): void;
+  /** A tap on cell i, instead of a step onto a neighbour. */
+  tap?(i: number): void;
 };
 
 /** Attaches the gesture; the returned function drops a running one (Reset). */
@@ -64,12 +74,14 @@ export function useWalk(
   rootRef: RefObject<Element>,
   opts: WalkOptions,
 ): () => void {
-  const { w, h, at, done, step, bump } = opts;
+  const { w, h, at, done, step } = opts;
+  const bump = (dir: Dir, kind: string) => opts.bump?.(dir, kind);
   const gesture = useRef<Gesture | null>(null);
 
   /** A drag from the piece: step toward the finger, one cell at a time,
    * until it is under the finger or something stops it. */
   const follow = (g: Gesture, p: Point) => {
+    if (opts.lead?.(p)) return;
     for (let n = 0; n < w + h; n++) {
       const from = at();
       const dirs = followDirs([from % w, Math.floor(from / w)], p);
@@ -133,12 +145,13 @@ export function useWalk(
     cols: w,
     rows: h,
     enabled: opts.enabled,
+    pad: opts.pad,
     onDown: (c, kind) => {
       gesture.current = null;
       if (done()) return;
       const i = c.y * w + c.x;
       gesture.current = {
-        mode: i === at() ? "follow" : "swipe",
+        mode: i === at() || opts.holds?.(i) ? "follow" : "swipe",
         kind,
         down: i,
         t0: performance.now(),
@@ -153,13 +166,21 @@ export function useWalk(
       if (!g) return;
       g.from ??= p;
       g.last = p;
-      if (g.mode === "follow") follow(g, p);
-      else swipe(g, p);
+      if (g.mode === "follow") {
+        follow(g, p);
+        opts.track?.(p);
+      } else swipe(g, p);
     },
     onUp: (tap) => {
       const g = gesture.current;
       gesture.current = null;
+      if (g?.mode === "follow") {
+        opts.track?.(null);
+        // Up again before any frame saw it: such a short press is a tap.
+        if (tap && !g.last) opts.tap?.(g.down);
+      }
       if (!g || g.mode === "follow" || g.stepped) return;
+      if (tap && opts.tap) return opts.tap(g.down);
       let d: Dir | null = null;
       if (tap) d = adjacentDir(w, h, at(), g.down);
       else if (g.from && g.last)

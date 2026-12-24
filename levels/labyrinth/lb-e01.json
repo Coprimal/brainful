@@ -1,0 +1,32 @@
+{
+  "id": "lb-e01",
+  "type": "labyrinth",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Find the way from the entrance to the exit.",
+    "vi": "Tìm đường từ lối vào tới lối ra."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "At each fork, look a few cells ahead. The wrong ways here end at once.",
+      "vi": "Tới mỗi ngã rẽ, hãy nhìn trước vài ô. Các đường sai ở đây cụt ngay."
+    }
+  ],
+  "data": {
+    "rows": [
+      "022220",
+      "121030",
+      "302020",
+      "211122",
+      "211300",
+      "000010"
+    ],
+    "in": "T0",
+    "out": "B5"
+  }
+}

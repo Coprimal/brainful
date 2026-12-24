@@ -13,6 +13,7 @@ import * as gems from "./types/gems.ts";
 import * as hanoi from "./types/hanoi.ts";
 import * as jump from "./types/jump.ts";
 import * as knight from "./types/knight.ts";
+import * as labyrinth from "./types/labyrinth.ts";
 import * as latin from "./types/latin.ts";
 import * as lights from "./types/lights.ts";
 import * as link from "./types/link.ts";
@@ -109,6 +110,7 @@ export const registry = {
   mines,
   matrix,
   sequence,
+  labyrinth,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

@@ -1,0 +1,21 @@
+/* The Classic Maze board. Shapes.tsx draws the maze, PathLayer the line. */
+
+.labyrinth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* The focusable board (role application), its width set inline */
+.labyrinth__board {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+/* A line on paper: the cells it runs through are not colored in */
+.labyrinth .bf-path-tint {
+  display: none;
+}

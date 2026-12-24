@@ -1,0 +1,101 @@
+/* The Classic Maze guide: the maze as it is walked, and the rules' pictures. */
+
+.lbg {
+  position: relative;
+  width: min(100%, 14.5rem);
+}
+
+.lbg .bf-path-tint {
+  display: none;
+}
+
+/* The line grows and shrinks at the hand's speed */
+.lbg .bf-path.anim-draw {
+  animation-duration: var(--step);
+  animation-timing-function: linear;
+}
+
+.lbg .bf-path--leaving {
+  animation-duration: var(--step);
+}
+
+.lbg .bf-path-head--glide {
+  transition: transform var(--step) linear;
+}
+
+/* As large as the board, so that its shift in percent is a place on it */
+.lbg-hand {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--step) linear;
+}
+
+.lbg-hand.is-back {
+  transition: none;
+}
+
+.lbg-hand > span {
+  display: block;
+  width: 1.75rem;
+  height: 2.1rem;
+  margin: -0.1rem 0 0 -0.79rem; /* the fingertip sits on the point */
+  transform-origin: 45% 5%;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.lbg-hand > span.is-down {
+  transform: scale(0.88);
+}
+
+.lbg .demo-check.is-on {
+  opacity: 1;
+}
+
+.lbg-strip {
+  flex: none;
+  width: 104px;
+  overflow: visible;
+}
+
+.lbg-strip .lab-walls {
+  stroke-width: 0.1;
+}
+
+.lbg-line {
+  fill: none;
+  stroke: var(--board-path);
+  stroke-width: 0.26;
+  stroke-linecap: round;
+}
+
+/* Rubbed out, or not drawn yet */
+.lbg-line.is-gone {
+  opacity: 0.55;
+  stroke-width: 0.12;
+  stroke-dasharray: 0.01 0.3;
+}
+
+.lbg-dot {
+  fill: var(--board-cell);
+  stroke: var(--board-path);
+  stroke-width: 0.1;
+}
+
+.lbg-tap {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.07;
+}
+
+.lbg-tap.is-mid {
+  fill: var(--board-accent);
+}
+
+/* An outline: a white glove would be lost on white paper */
+.lbg-hand svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 0.6px var(--navy-600))
+    drop-shadow(0 0 0.6px var(--navy-600)) drop-shadow(var(--shadow-md));
+}
