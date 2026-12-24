@@ -353,15 +353,7 @@
   align-items: center;
   align-self: stretch;
   gap: var(--space-2);
-  margin-inline: calc(-1 * var(--space-4));
-  padding: var(--space-5) var(--space-4);
-  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
-  background: linear-gradient(
-    180deg in oklab,
-    color-mix(in oklab, var(--violet) 14%, var(--surface)),
-    color-mix(in oklab, var(--sky) 12%, var(--surface)) 55%,
-    var(--surface)
-  );
+  padding-block: var(--space-5);
 }
 
 .iq-brain {
@@ -389,18 +381,22 @@
   stroke: rgb(255 255 255 / 0.75);
 }
 
-/* Lit once the brain is that full, and grey until then */
-.iq-brain__spark {
-  fill: var(--navy-100);
-  transform: scale(0.7);
-  transition:
-    fill var(--dur-base) var(--ease-out),
-    transform var(--dur-slow) var(--ease-out);
+.iq-brain__seam {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 4;
 }
 
-.iq-brain__spark[data-on] {
-  fill: var(--spark);
-  transform: scale(1);
+/* Lit once the brain is that full, and grey until then */
+.iq-brain__ray {
+  stroke: var(--navy-100);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke var(--dur-base) var(--ease-out);
+}
+
+.iq-brain__ray[data-on] {
+  stroke: var(--ray);
 }
 
 /* On /iq: as far from what to do now as the parts of other pages are apart */

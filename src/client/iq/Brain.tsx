@@ -1,11 +1,13 @@
 import { useId } from "preact/hooks";
-import { FILL, FOLDS, HALF, SPARKS, star, WAVES, waveAt } from "./shape.ts";
+import { above, FOLDS, HALF, PIECES, RAYS, WAVES, waveAt } from "./shape.ts";
+
+const MIRROR = "matrix(-1 0 0 1 200 0)";
 
 /** Both halves of a path of the left one. */
 const Both = ({ d, class: name }: { d: string; class?: string }) => (
   <>
     <path class={name} d={d} />
-    <path class={name} d={d} transform="matrix(-1 0 0 1 200 0)" />
+    <path class={name} d={d} transform={MIRROR} />
   </>
 );
 
@@ -24,45 +26,36 @@ export function Brain({ level, flow = 0 }: { level: number; flow?: number }) {
       focusable="false"
     >
       <defs>
-        <linearGradient
-          id={`${id}g`}
-          gradientUnits="userSpaceOnUse"
-          x1="0"
-          y1="160"
-          x2="0"
-          y2="8"
-        >
-          {FILL.map(({ at, color }) => (
-            <stop key={at} offset={at} stop-color={`var(--${color})`} />
-          ))}
-        </linearGradient>
-        <clipPath id={`${id}a`}>
+        <clipPath id={`${id}w`}>
           <path d={WAVES} transform={`translate(${-100 * (flow % 1)} ${y})`} />
         </clipPath>
-        <clipPath id={`${id}b`}>
-          <path
-            d={WAVES}
-            transform={`translate(${100 * (flow % 1) - 50} ${y - 3})`}
-          />
+        <clipPath id={`${id}h`}>
+          <path d={HALF} />
         </clipPath>
       </defs>
-      {SPARKS.map(({ at, x, y, r, color }) => (
-        <g key={at} transform={`translate(${x} ${y})`}>
-          <path
-            class="iq-brain__spark"
-            d={star(r)}
-            data-on={level >= at || undefined}
-            style={{ "--spark": `var(--${color})` }}
-          />
-        </g>
+      {RAYS.map(({ at, d, color }) => (
+        <path
+          key={at}
+          class="iq-brain__ray"
+          d={d}
+          data-on={level >= at || undefined}
+          style={{ "--ray": `var(--${color})` }}
+        />
       ))}
       <Both class="iq-brain__empty" d={HALF} />
       <Both class="iq-brain__fold" d={FOLDS} />
-      <g clip-path={`url(#${id}b)`} fill={`url(#${id}g)`} opacity="0.35">
-        <Both d={HALF} />
-      </g>
-      <g clip-path={`url(#${id}a)`} fill={`url(#${id}g)`}>
-        <Both d={HALF} />
+      <g clip-path={`url(#${id}w)`}>
+        {PIECES.map(({ top, bottom, seam }, i) => (
+          <g
+            key={top}
+            transform={i ? MIRROR : undefined}
+            clip-path={`url(#${id}h)`}
+          >
+            <path d={HALF} fill={`var(--${bottom})`} />
+            <path d={above(seam)} fill={`var(--${top})`} />
+            <path class="iq-brain__seam" d={seam} />
+          </g>
+        ))}
         <Both class="iq-brain__fold iq-brain__fold--full" d={FOLDS} />
       </g>
     </svg>

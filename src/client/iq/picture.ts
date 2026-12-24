@@ -1,5 +1,5 @@
 import type { Outcome } from "../../core/iq.ts";
-import { FILL, FOLDS, HALF, SPARKS, star, WAVES, waveAt } from "./shape.ts";
+import { above, FOLDS, HALF, PIECES, RAYS, WAVES, waveAt } from "./shape.ts";
 
 // The result as a picture to share, drawn in the browser: nothing is sent
 // anywhere. Each ratio has a layout of its own. Colors and the font are those
@@ -81,9 +81,9 @@ const LAYOUTS: Record<Ratio, Layout> = {
   "4:3": {
     logo: { x: 720, y: 130, size: 164 },
     link: { x: 720, y: 270, size: 44 },
-    brain: { x: 410, y: 364, width: 560 },
+    brain: { x: 385, y: 392, width: 500 },
     text: {
-      x: 1035,
+      x: 1050,
       width: 640,
       score: 580,
       of: 656,
@@ -95,15 +95,23 @@ const LAYOUTS: Record<Ratio, Layout> = {
   },
 };
 
-/** Stars in the background, as parts of the width and the height. */
-const SKY = [
-  [0.07, 0.1, 22, "sun"],
-  [0.93, 0.08, 16, "plum"],
-  [0.05, 0.52, 14, "mint"],
-  [0.96, 0.34, 20, "sky"],
-  [0.09, 0.88, 18, "violet"],
-  [0.92, 0.86, 24, "sun"],
+/** A piece of a puzzle, 100 by 100 without its knob. */
+const PIECE =
+  "M10 0H36C41 0 42-4 40-8A12 12 0 1 1 60-8C58-4 59 0 64 0H90A10 10 0 0 1 100 10V36C100 41 96 42 92 40A12 12 0 1 0 92 60C96 58 100 59 100 64V90A10 10 0 0 1 90 100H10A10 10 0 0 1 0 90V10A10 10 0 0 1 10 0Z";
+
+/**
+ * The pieces in the corners: middle as parts of the width and the height, size
+ * in pixels, turn in degrees.
+ */
+const CORNERS = [
+  { x: 0.05, y: 0.06, size: 300, turn: 14, color: "coral-100" },
+  { x: 0.96, y: 0.09, size: 280, turn: 196, color: "sky-100" },
+  { x: 0.02, y: 0.95, size: 240, turn: 78, color: "sun-100" },
+  { x: 0.98, y: 0.96, size: 250, turn: -20, color: "mint-100" },
 ] as const;
+
+/** Of the characters of the score, as in the name (ui/Wordmark.tsx). */
+const INKS = ["coral-600", "sky-600", "sun-600", "mint-600"] as const;
 
 /** Draws it at full size; the promise fails when the browser cannot. */
 export async function pictureOf(ratio: Ratio, shown: Shown): Promise<Blob> {
@@ -135,13 +143,6 @@ export async function pictureOf(ratio: Ratio, shown: Shown): Promise<Blob> {
     c.arc(x, y, r, 0, 2 * Math.PI);
     c.fill();
   };
-  const spark = (x: number, y: number, r: number, fill: string) => {
-    c.save();
-    c.translate(x, y);
-    c.fillStyle = fill;
-    c.fill(new Path2D(star(r)));
-    c.restore();
-  };
   /** One line around x, smaller when it would be too wide. */
   const line = (
     text: string,
@@ -149,7 +150,7 @@ export async function pictureOf(ratio: Ratio, shown: Shown): Promise<Blob> {
     y: number,
     weight: number,
     size: number,
-    fill: string | CanvasGradient,
+    fill: string,
     width: number = at.text.width,
   ) => {
     c.font = font(weight, size);
@@ -160,23 +161,18 @@ export async function pictureOf(ratio: Ratio, shown: Shown): Promise<Blob> {
     c.fillText(text, x, y);
   };
 
-  // The sky, with two soft lights and some stars
-  const sky = c.createLinearGradient(0, 0, w * 0.35, h);
-  sky.addColorStop(0, "#e4d9fd");
-  sky.addColorStop(0.5, "#d9e9ff");
-  sky.addColorStop(1, "#d8f4ea");
-  c.fillStyle = sky;
+  c.fillStyle = color("surface");
   c.fillRect(0, 0, w, h);
-  const light = (x: number, y: number, r: number) => {
-    const glow = c.createRadialGradient(x, y, 0, x, y, r);
-    glow.addColorStop(0, "rgb(255 255 255 / 0.95)");
-    glow.addColorStop(1, "rgb(255 255 255 / 0)");
-    c.fillStyle = glow;
-    c.fillRect(0, 0, w, h);
-  };
-  light(at.brain.x, at.brain.y + at.brain.width * 0.42, at.brain.width);
-  light(at.text.x, at.text.score, at.text.width * 0.6);
-  for (const [x, y, r, name] of SKY) spark(x * w, y * h, r, color(name));
+  for (const { x, y, size, turn, color: name } of CORNERS) {
+    c.save();
+    c.translate(x * w, y * h);
+    c.rotate((turn * Math.PI) / 180);
+    c.scale(size / 100, size / 100);
+    c.translate(-50, -50);
+    c.fillStyle = color(name);
+    c.fill(new Path2D(PIECE));
+    c.restore();
+  }
 
   // The brain, as in Brain.tsx
   c.save();
@@ -185,23 +181,19 @@ export async function pictureOf(ratio: Ratio, shown: Shown): Promise<Blob> {
   c.scale(unit, unit);
   c.lineJoin = "round";
   c.lineCap = "round";
-  const both = (draw: () => void) => {
-    draw();
+  const both = (draw: (side: number) => void) => {
+    draw(0);
     c.save();
     c.transform(-1, 0, 0, 1, 200, 0);
-    draw();
+    draw(1);
     c.restore();
   };
   const half = new Path2D(HALF);
   const folds = new Path2D(FOLDS);
-  for (const s of SPARKS) {
-    const isLit = shown.score >= s.at;
-    spark(
-      s.x,
-      s.y,
-      s.r * (isLit ? 1 : 0.7),
-      color(isLit ? s.color : "navy-200"),
-    );
+  c.lineWidth = 5;
+  for (const { at, d, color: name } of RAYS) {
+    c.strokeStyle = color(shown.score >= at ? name : "navy-100");
+    c.stroke(new Path2D(d));
   }
   both(() => {
     c.fillStyle = color("surface");
@@ -212,36 +204,38 @@ export async function pictureOf(ratio: Ratio, shown: Shown): Promise<Blob> {
     c.lineWidth = 4;
     c.stroke(folds);
   });
-  const filling = c.createLinearGradient(0, 160, 0, 8);
-  for (const s of FILL) filling.addColorStop(s.at, color(s.color));
-  const y = waveAt(shown.score);
-  const pour = (dx: number, dy: number, alpha: number, withFolds: boolean) => {
+  c.translate(0, waveAt(shown.score));
+  c.clip(new Path2D(WAVES));
+  c.translate(0, -waveAt(shown.score));
+  both((side) => {
+    const { top, bottom, seam } = PIECES[side];
     c.save();
-    c.translate(dx, dy);
-    c.clip(new Path2D(WAVES));
-    c.translate(-dx, -dy);
-    c.globalAlpha = alpha;
-    both(() => {
-      c.fillStyle = filling;
-      c.fill(half);
-      if (!withFolds) return;
-      c.strokeStyle = "rgb(255 255 255 / 0.75)";
-      c.stroke(folds);
-    });
+    c.clip(half);
+    c.fillStyle = color(bottom);
+    c.fill(half);
+    c.fillStyle = color(top);
+    c.fill(new Path2D(above(seam)));
+    c.strokeStyle = color("surface");
+    c.stroke(new Path2D(seam));
     c.restore();
-  };
-  pour(0, y - 3, 0.35, false);
-  pour(-50, y, 1, true);
+    c.strokeStyle = "rgb(255 255 255 / 0.75)";
+    c.stroke(folds);
+  });
   c.restore();
 
   const { text } = at;
-  // The colors of the filling, from the left; it is as wide as the number.
   const score = `${shown.score}%`;
   c.font = font(700, at.scoreSize);
-  const reach = c.measureText(score).width / 2;
-  const colors = c.createLinearGradient(text.x - reach, 0, text.x + reach, 0);
-  for (const s of FILL) colors.addColorStop(s.at, color(s.color));
-  line(score, text.x, text.score, 700, at.scoreSize, colors);
+  c.textAlign = "left";
+  const from = text.x - c.measureText(score).width / 2;
+  [...score].forEach((character, i) => {
+    c.fillStyle = color(INKS[i]);
+    c.fillText(
+      character,
+      from + c.measureText(score.slice(0, i)).width,
+      text.score,
+    );
+  });
   line(shown.of, text.x, text.of, 600, 50, color("ink"));
 
   // One dot per puzzle, in the colors of the test's own (iq.css)
@@ -257,7 +251,7 @@ export async function pictureOf(ratio: Ratio, shown: Shown): Promise<Blob> {
 
   const { size } = at.logo;
   c.drawImage(logo, at.logo.x - size / 2, at.logo.y - size / 2, size, size);
-  line(shown.link, at.link.x, at.link.y, 600, at.link.size, color("sky-600"));
+  line(shown.link, at.link.x, at.link.y, 600, at.link.size, color("ink"));
   line(shown.note, at.note.x, at.note.y, 500, 32, color("navy"), w * 0.85);
 
   return new Promise((resolve, reject) =>

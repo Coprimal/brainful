@@ -16,23 +16,33 @@ export const WAVES =
 /** How high the waves are: empty at 0, full at 100, crests and troughs too. */
 export const waveAt = (level: number): number => 164 - 1.61 * level;
 
-/** From the bottom to the top of the filling. */
-export const FILL = [
-  { at: 0, color: "sky" },
-  { at: 0.55, color: "violet" },
-  { at: 1, color: "plum" },
+/**
+ * The filling is four pieces of a puzzle in the colors of the logo, two in each
+ * half. `seam`: the line between them, in the left half (the right one is
+ * mirrored); all that is above it is the top piece.
+ */
+export const PIECES = [
+  {
+    top: "coral",
+    bottom: "sun",
+    seam: "M-9 88H46C50 88 49 91 47 93A10 10 0 1 0 61 93C59 91 58 88 62 88H109",
+  },
+  {
+    top: "sky",
+    bottom: "mint",
+    seam: "M-9 88H46C50 88 49 85 47 83A10 10 0 1 1 61 83C59 85 58 88 62 88H109",
+  },
 ] as const;
+
+/** The top piece, down to its seam. */
+export const above = (seam: string): string => `${seam}V-9H-9Z`;
 
 /** What lights up beside the brain once the level is at its height. */
-export const SPARKS = [
-  { at: 12, x: 6, y: 138, r: 8, color: "sky" },
-  { at: 28, x: 193, y: 124, r: 12, color: "mint" },
-  { at: 45, x: -4, y: 92, r: 13, color: "sun" },
-  { at: 60, x: 202, y: 72, r: 8, color: "sky" },
-  { at: 75, x: 8, y: 38, r: 9, color: "plum" },
-  { at: 90, x: 183, y: 22, r: 14, color: "sun" },
+export const RAYS = [
+  { at: 12, d: "M9 139L-3 147", color: "sun" },
+  { at: 25, d: "M191 139L203 147", color: "mint" },
+  { at: 40, d: "M-3 94H-17", color: "sun" },
+  { at: 55, d: "M203 94H217", color: "mint" },
+  { at: 70, d: "M14 38L2 30", color: "coral" },
+  { at: 85, d: "M186 38L198 30", color: "sky" },
 ] as const;
-
-/** A star with four points. */
-export const star = (r: number): string =>
-  `M0 ${-r}Q0 0 ${r} 0 0 0 0 ${r} 0 0 ${-r} 0 0 0 0 ${-r}Z`;
