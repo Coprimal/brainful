@@ -7,6 +7,7 @@ import {
   weekStart,
 } from "../../src/core/day.ts";
 import {
+  lookOfDay,
   puzzleOfDay,
   puzzleOfMonth,
   puzzleOfWeek,
@@ -75,6 +76,16 @@ test("the Puzzle of the Day varies", () => {
   const levels = batch("2026-01-01");
   const ids = days("2026-03-01", 60).map((d) => puzzleOfDay(levels, d)?.id);
   expect(new Set(ids).size).toBeGreaterThan(20);
+});
+
+test("the day's look: all seven in a week, never the same two days in a row", () => {
+  const looks = days("2026-03-02", 7 * 200).map(lookOfDay); // from a Monday
+  for (let i = 0; i < looks.length; i += 7) {
+    expect(looks.slice(i, i + 7).sort()).toEqual([1, 2, 3, 4, 5, 6, 7]);
+  }
+  expect(looks.some((look, i) => look === looks[i - 1])).toBe(false);
+  // Random: a weekday does not keep its look.
+  expect(new Set(looks.filter((_, i) => i % 7 === 0)).size).toBe(7);
 });
 
 test("one hard level per week and per month, whatever is added meanwhile", () => {

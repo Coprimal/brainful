@@ -16,6 +16,8 @@ const PATHS = {
   back: "M15 5l-7 7 7 7",
   "sign-out": "M13 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h7M10 12h11M17 8l4 4-4 4",
   next: "M9 5l7 7-7 7",
+  up: "M12 19V5M6 11l6-6 6 6",
+  down: "M12 5v14M6 13l6 6 6-6",
   minus: "M5 12h14",
   plus: "M12 5v14M5 12h14",
   close: "M6 6l12 12M18 6L6 18",

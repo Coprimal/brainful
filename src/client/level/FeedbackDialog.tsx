@@ -1,8 +1,11 @@
-import { useRef } from "preact/hooks";
+import { useRef, useState } from "preact/hooks";
 import type { Level } from "../../core/level.ts";
+import { VOTES, type Vote } from "../../core/vote.ts";
+import { api } from "../api.ts";
 import { useT } from "../i18n";
 import { useModal } from "../modal";
 import { Icon } from "../ui/Icon";
+import { toast } from "../ui/Toast";
 import { problemUrl } from "./feedback.ts";
 import "./strings";
 
@@ -20,6 +23,20 @@ export function FeedbackDialog({
   const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   const close = useModal(ref, onClose);
+  const [busy, setBusy] = useState(false);
+
+  const send = async (vote: Vote) => {
+    setBusy(true);
+    try {
+      await api("POST", "/api/votes", { levelId: level.id, vote });
+      toast(t("feedback.thanks"));
+      close();
+    } catch {
+      toast(t("common.failed"));
+      setBusy(false);
+    }
+  };
+
   return (
     <div class="backdrop">
       <button
@@ -51,6 +68,22 @@ export function FeedbackDialog({
           </button>
         </div>
         <div class="dialog__body">
+          {VOTES[level.difficulty].map((vote) => (
+            <button
+              key={vote}
+              type="button"
+              class="feedback__option"
+              disabled={busy}
+              onClick={() => send(vote)}
+            >
+              <Icon name={vote === "too-hard" ? "up" : "down"} size={20} />
+              <span class="feedback__name">
+                {t(`feedback.${vote}`, {
+                  difficulty: t(`difficulty.${level.difficulty}`),
+                })}
+              </span>
+            </button>
+          ))}
           <a
             class="feedback__option"
             href={problemUrl(level, typeName, location.origin)}

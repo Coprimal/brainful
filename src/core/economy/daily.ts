@@ -1,4 +1,4 @@
-import { monthStart, weekStart } from "../day.ts";
+import { addDays, monthStart, weekStart } from "../day.ts";
 import type { Difficulty, LevelEntry } from "../level.ts";
 
 // The daily, weekly and monthly picks: the same for everyone, worked out from
@@ -65,6 +65,31 @@ export const puzzleOfDay = <T extends Pickable>(
   levels: readonly T[],
   day: string,
 ): T | null => pick(poolFor(levels, day, day), random(`day:${day}`));
+
+/** How many looks (`--today-1` and on) the Puzzle of the Day's card has. */
+const LOOKS = 7;
+
+/** A week's looks, Monday to Sunday: all of them, in a random order. */
+function weekLooks(start: string): number[] {
+  const next = random(`look:${start}`);
+  const left = Array.from({ length: LOOKS }, (_, i) => i + 1);
+  const mixed: number[] = [];
+  while (left.length > 0) {
+    mixed.push(...left.splice(Math.floor(next() * left.length), 1));
+  }
+  return mixed;
+}
+
+/** The look of the day's card, 1 to 7: never the same two days in a row. */
+export function lookOfDay(day: string): number {
+  const start = weekStart(day);
+  const looks = weekLooks(start);
+  // Monday would repeat Sunday: it trades with Tuesday (Sunday never moves).
+  if (looks[0] === weekLooks(addDays(start, -7)).at(-1)) {
+    [looks[0], looks[1]] = [looks[1], looks[0]];
+  }
+  return looks[(new Date(day).getUTCDay() + 6) % 7];
+}
 
 /** A hard level for the week (UTC, from Monday) that `day` is in. */
 export function puzzleOfWeek<T extends Pickable>(

@@ -17,12 +17,12 @@
       "vi": "Có tháp thấp nấp sau tháp cao. Hãy xoay công trình trước khi đếm."
     },
     {
-      "en": "Painted cubes: a corner has three painted sides, and the middle of a side has one. Where are the cubes with two?",
-      "vi": "Khối bị sơn: khối ở góc có ba mặt sơn, khối giữa mặt có một. Vậy khối có hai mặt sơn nằm ở đâu?"
+      "en": "Painted cubes: a corner has three painted sides, and the middle of the top has only one. Where are the cubes with two?",
+      "vi": "Khối bị sơn: khối ở góc có ba mặt sơn, khối giữa mặt trên chỉ có một. Vậy khối có hai mặt sơn nằm ở đâu?"
     },
     {
-      "en": "Two holes that cross share a cube. Do not take it away twice.",
-      "vi": "Hai lỗ cắt nhau có chung một khối. Đừng trừ khối đó hai lần."
+      "en": "The hole goes straight through. How many cubes does it take away on its way?",
+      "vi": "Lỗ khoan đi thẳng xuyên qua khối. Trên đường đi, nó lấy mất bao nhiêu khối?"
     }
   ],
   "data": {
@@ -30,25 +30,24 @@
       {
         "kind": "stack",
         "heights": [
-          "322",
+          "211",
           "130",
-          "211"
+          "111"
         ]
       },
       {
         "kind": "missing",
         "heights": [
-          "332",
-          "211",
-          "130"
+          "321",
+          "210"
         ]
       },
       {
         "kind": "painted",
         "heights": [
-          "333",
-          "333",
-          "333"
+          "222",
+          "222",
+          "222"
         ],
         "sides": 2
       },
@@ -58,11 +57,6 @@
         "holes": [
           {
             "axis": "x",
-            "a": 1,
-            "b": 1
-          },
-          {
-            "axis": "z",
             "a": 1,
             "b": 1
           }

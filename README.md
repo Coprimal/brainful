@@ -122,6 +122,11 @@ The statistics stop for the day after about 40,000 written rows: on D1's free
 plan the whole site may write 100,000 a day, and after that nothing can be saved
 at all. On a paid plan, raise the constant in `src/worker/visits.ts`.
 
+On an official level, "Feedback" also lets anyone say that it is too hard or too
+easy for its difficulty (`src/worker/votes.ts`). The table `level_votes` keeps a
+total per level, with nothing about who voted. The votes use the same daily
+limit; an admin's votes count.
+
 An admin's own visits do not count, so nothing done on the local site does. To
 try it, open a second one as a player and look at `/admin` on the first:
 

@@ -3,6 +3,7 @@ import { useEffect, useState } from "preact/hooks";
 import { monthStart, utcDay, weekStart } from "../../core/day.ts";
 import {
   type DaySolves,
+  lookOfDay,
   puzzleOfDay,
   puzzleOfMonth,
   puzzleOfWeek,
@@ -119,6 +120,7 @@ export function DayCard({ levels }: { levels: Levels }) {
       class="day"
       href={playHref(level.id, done)}
       data-done={done || undefined}
+      style={{ "--today": `var(--today-${lookOfDay(today)})` }}
     >
       <span class="day__art">{Art && <Art size={72} />}</span>
       <span class="day__text">
