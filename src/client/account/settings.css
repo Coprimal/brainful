@@ -1,4 +1,4 @@
-/* The settings dialog and its avatar picker. Tokens only. */
+/* The settings dialog, its avatar picker and its security part. Tokens only. */
 
 .settings .dialog {
   max-width: 448px;
@@ -10,10 +10,22 @@
   overflow-x: hidden;
 }
 
+/* The parts to pick from: above the body, so they stay put when it scrolls */
+.settings__parts {
+  flex: none;
+  margin: var(--space-3) var(--space-4) 0;
+}
+
+.settings__parts .segments__item {
+  flex: 1;
+  justify-content: center;
+}
+
 /* About as high as the profile part, so the dialog keeps its size; shrinks
    where the screen has less room */
-.settings__wait {
-  height: 620px;
+.settings__wait,
+.ways {
+  flex: 0 1 632px;
 }
 
 /* A phone: the whole screen, clear of the notch and the home bar */
@@ -106,4 +118,97 @@
 .picker__color {
   border-radius: var(--radius-full);
   background: var(--avatar-bg);
+}
+
+/* Security: the ways to sign in */
+.ways,
+.ways__part {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ways {
+  gap: var(--space-5);
+}
+
+.ways__part {
+  gap: var(--space-2);
+}
+
+.ways__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.ways__title:focus {
+  outline: none;
+}
+
+.ways__only {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--sun-50);
+  font-size: var(--text-sm);
+}
+
+.ways__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ways__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: var(--space-2) 0;
+}
+
+.ways__row + .ways__row {
+  border-top: 1px solid var(--line);
+}
+
+/* A long name wraps; the buttons keep their place */
+.ways__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Far enough apart for two touch targets of 44px */
+.ways__actions {
+  display: flex;
+  flex: none;
+  gap: var(--space-3);
+}
+
+/* Under the name, or in its place: the whole row */
+.ways__ask,
+.ways__rename {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ways__ask .note,
+.ways__rename .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.ways__add {
+  align-self: flex-start;
+}
+
+.ways__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }

@@ -39,6 +39,11 @@
   cursor: not-allowed;
 }
 
+/* Looks disabled but keeps the focus, for when it is done */
+.btn[aria-busy="true"] {
+  opacity: 0.5;
+}
+
 .btn:active:not(:disabled) {
   transform: scale(0.97);
 }

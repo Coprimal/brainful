@@ -6,6 +6,12 @@ import { isRecord } from "../store/guest.ts";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
 import { toast } from "../ui/Toast";
+import {
+  canUsePasskeys,
+  passkeyError,
+  passkeySignIn,
+  useUntilGone,
+} from "./passkeys.ts";
 
 addMessages({
   en: {
@@ -18,6 +24,9 @@ addMessages({
       "You need an account to create levels: your drafts are saved to it. No account yet? The first sign-in makes one.",
     "signIn.with": "Continue with {name}",
     "signIn.soon": "Coming soon",
+    "signIn.passkey": "Use a passkey",
+    "signIn.unknownPasskey": "This passkey is not known here.",
+    "signIn.tooMany": "Too many tries. Wait a minute, then try again.",
     "signIn.dev": "Dev login (this computer only)",
     "signIn.privacy":
       "We keep only an account number from Google or GitHub: no email, no name.",
@@ -32,6 +41,9 @@ addMessages({
       "Bạn cần có tài khoản để tạo màn: bản nháp được lưu vào đó. Chưa có tài khoản? Lần đăng nhập đầu tiên sẽ tạo luôn cho bạn.",
     "signIn.with": "Tiếp tục với {name}",
     "signIn.soon": "Sắp có",
+    "signIn.passkey": "Dùng passkey",
+    "signIn.unknownPasskey": "Passkey này không có ở đây.",
+    "signIn.tooMany": "Bạn đã thử quá nhiều lần. Hãy đợi một phút rồi thử lại.",
     "signIn.dev": "Đăng nhập thử (chỉ trên máy này)",
     "signIn.privacy":
       "Chúng tôi chỉ lưu một mã số tài khoản từ Google hoặc GitHub: không email, không tên.",
@@ -66,12 +78,13 @@ export function SignIn() {
   return shown && <SignInDialog why={shown} onClose={() => setOpen(null)} />;
 }
 
-const PROVIDERS = { google: "Google", github: "GitHub" } as const;
+export const PROVIDERS = { google: "Google", github: "GitHub" } as const;
 
 function SignInDialog({ why, onClose }: { why: For; onClose(): void }) {
   const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   const close = useModal(ref, onClose);
+  const gone = useUntilGone();
   const [busy, setBusy] = useState(false);
   /** Which ones the server has set up; undefined until it says so. */
   const [on, setOn] = useState<Record<string, unknown>>();
@@ -94,6 +107,17 @@ function SignInDialog({ why, onClose }: { why: For; onClose(): void }) {
       toast(t("common.failed"));
       setBusy(false);
     }
+  };
+
+  const withPasskey = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      if (await passkeySignIn(gone)) return location.assign("/?signedIn=1");
+    } catch (e) {
+      toast(t(passkeyError(e)));
+    }
+    setBusy(false);
   };
 
   return (
@@ -145,6 +169,12 @@ function SignInDialog({ why, onClose }: { why: For; onClose(): void }) {
                 {on && <span class="chip">{t("signIn.soon")}</span>}
               </Button>
             ),
+          )}
+          {canUsePasskeys() && (
+            // Not disabled while busy: a closed prompt gives the focus back
+            <Button variant="secondary" aria-busy={busy} onClick={withPasskey}>
+              {t("signIn.passkey")}
+            </Button>
           )}
           {on?.dev === true && (
             <Button variant="secondary" disabled={busy} onClick={devLogin}>

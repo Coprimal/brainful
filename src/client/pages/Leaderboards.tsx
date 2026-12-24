@@ -145,7 +145,11 @@ export function Leaderboards() {
         }
       />
       {me && (
-        <button type="button" class="note boards__hide" onClick={openSettings}>
+        <button
+          type="button"
+          class="note boards__hide"
+          onClick={() => openSettings()}
+        >
           {t(me.hidden ? "boards.settings" : "boards.hide")}
         </button>
       )}

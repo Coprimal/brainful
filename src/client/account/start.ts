@@ -10,6 +10,7 @@ import {
   writeText,
 } from "../store/storage.ts";
 import { toast } from "../ui/Toast";
+import { openSettings } from "./Settings";
 
 addMessages({
   en: {
@@ -24,6 +25,10 @@ addMessages({
     "session.unfinished":
       "Could not reach the server to finish signing in. The next visit tries again.",
     "session.ended": "You have been signed out.",
+    "link.ok": "Done. Your sign-in is up to date.",
+    "link.taken": "That account already belongs to another player.",
+    "link.again": "Sign in again first, then link it.",
+    "link.failed": "Linking did not work. Please try again.",
   },
   vi: {
     "session.moved": "Tiến độ chơi với tư cách khách đã vào tài khoản của bạn.",
@@ -37,6 +42,10 @@ addMessages({
     "session.unfinished":
       "Chưa kết nối được máy chủ để đăng nhập xong. Lần truy cập sau sẽ thử lại.",
     "session.ended": "Phiên đăng nhập đã kết thúc.",
+    "link.ok": "Xong. Thông tin đăng nhập của bạn đã được cập nhật.",
+    "link.taken": "Tài khoản đó đã thuộc về một người chơi khác.",
+    "link.again": "Hãy đăng nhập lại trước, rồi liên kết sau.",
+    "link.failed": "Liên kết không thành công. Bạn hãy thử lại.",
   },
 });
 
@@ -65,12 +74,26 @@ function notify(notice: Notice) {
 /** Set from the sign-in's answer until the server has said who it is. */
 const SIGNING_IN = storeKey("signingIn");
 
-/** Takes the sign-in's answer out of the address: a reload is not a new one. */
+/** Takes the provider's answer out of the address: a reload is not a new one. */
 function cleanAddress() {
   // Not when the player has moved on meanwhile.
-  if (/[?&]sign(edI|I)n=/.test(location.search)) {
+  if (/[?&](sign(edI|I)n|link)=/.test(location.search)) {
     history.replaceState(null, "", location.pathname);
   }
+}
+
+/**
+ * Back from a provider in the middle of the settings (Security.tsx): says how
+ * it went and opens them again.
+ */
+async function endLink(result: string) {
+  cleanAddress();
+  // Who is signed in now: the session may have ended meanwhile.
+  await account.sync().catch(() => {});
+  const me = account.me();
+  // Without a session only "failed" can be true.
+  if (me || result === "failed") toast(translate(`link.${result}`), 6000);
+  if (me) openSettings("security");
 }
 
 /**
@@ -82,6 +105,10 @@ export async function startSession(): Promise<void> {
   if (query.get("signIn") === "failed") {
     cleanAddress();
     notify({ kind: "failed" });
+  }
+  const link = query.get("link");
+  if (link && ["ok", "taken", "again", "failed"].includes(link)) {
+    await endLink(link);
   }
   const answered = query.get("signedIn") === "1";
   if (answered && writeText(SIGNING_IN, "1")) cleanAddress();

@@ -8,19 +8,31 @@ import { Icon } from "../ui/Icon";
 import "./settings.css";
 
 addMessages({
-  en: { "settings.title": "Settings" },
-  vi: { "settings.title": "Cài đặt" },
+  en: {
+    "settings.title": "Settings",
+    "settings.profile": "Profile",
+    "settings.security": "Security",
+  },
+  vi: {
+    "settings.title": "Cài đặt",
+    "settings.profile": "Hồ sơ",
+    "settings.security": "Bảo mật",
+  },
 });
 
-let open = false;
-const listeners = new Set<(open: boolean) => void>();
-function setOpen(next: boolean) {
+const PARTS = ["profile", "security"] as const;
+type Part = (typeof PARTS)[number];
+
+/** The part that shows, while the dialog is open. */
+let open: Part | null = null;
+const listeners = new Set<(open: Part | null) => void>();
+function setOpen(next: Part | null) {
   open = next;
   for (const listener of listeners) listener(next);
 }
 
 /** Opens the signed-in player's settings, from any page. */
-export const openSettings = () => setOpen(true);
+export const openSettings = (part: Part = "profile") => setOpen(part);
 
 /** Once in the app: the dialog, while it is open. */
 export function Settings() {
@@ -35,28 +47,44 @@ export function Settings() {
   }, []);
   // Signed out, here or in another tab: it stays closed after the next sign-in.
   useEffect(() => {
-    if (shown && !me) setOpen(false);
+    if (shown && !me) setOpen(null);
   }, [shown, me]);
   return (
-    shown && me && <SettingsDialog me={me} onClose={() => setOpen(false)} />
+    shown &&
+    me && <SettingsDialog part={shown} me={me} onClose={() => setOpen(null)} />
+  );
+}
+
+/** In place of a part that loads. */
+export function SettingsWait() {
+  const t = useT();
+  return (
+    <div class="settings__wait" aria-busy="true">
+      <span class="wait" role="status" aria-label={t("common.loading")}>
+        <span class="spinner" />
+      </span>
+    </div>
   );
 }
 
 const SettingsProfile = lazyPage(
   () => import("./SettingsProfile").then((m) => m.SettingsProfile),
-  () => {
-    const t = useT();
-    return (
-      <div class="settings__wait" aria-busy="true">
-        <span class="wait" role="status" aria-label={t("common.loading")}>
-          <span class="spinner" />
-        </span>
-      </div>
-    );
-  },
+  SettingsWait,
+);
+const Security = lazyPage(
+  () => import("./Security").then((m) => m.Security),
+  SettingsWait,
 );
 
-function SettingsDialog({ me, onClose }: { me: Me; onClose(): void }) {
+function SettingsDialog({
+  part,
+  me,
+  onClose,
+}: {
+  part: Part;
+  me: Me;
+  onClose(): void;
+}) {
   const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   const close = useModal(ref, onClose);
@@ -90,8 +118,28 @@ function SettingsDialog({ me, onClose }: { me: Me; onClose(): void }) {
             <Icon name="close" size={16} />
           </button>
         </div>
-        <div class="dialog__body">
-          <SettingsProfile key={me.id} me={me} />
+        {/* biome-ignore lint/a11y/useSemanticElements: a fieldset cannot be this flex row */}
+        <div
+          class="segments settings__parts"
+          role="group"
+          aria-label={t("settings.title")}
+        >
+          {PARTS.map((p) => (
+            <button
+              key={p}
+              type="button"
+              class="segments__item"
+              aria-pressed={p === part}
+              onClick={() => setOpen(p)}
+            >
+              {t(`settings.${p}`)}
+            </button>
+          ))}
+        </div>
+        {/* Its own for each part, so each starts at its top */}
+        <div key={part} class="dialog__body">
+          {part === "profile" && <SettingsProfile key={me.id} me={me} />}
+          {part === "security" && <Security key={me.id} me={me} />}
         </div>
       </div>
     </div>

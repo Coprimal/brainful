@@ -53,7 +53,11 @@ export function Profile() {
         <div class="profile__head">
           <Avatar id={me.avatar} size={48} />
           <h1 class="page-title">{me.nickname}</h1>
-          <Button variant="secondary" icon="settings" onClick={openSettings}>
+          <Button
+            variant="secondary"
+            icon="settings"
+            onClick={() => openSettings()}
+          >
             {t("settings.title")}
           </Button>
         </div>
