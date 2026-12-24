@@ -233,6 +233,28 @@ describe("levels:check", () => {
     },
   );
 
+  it("fails a level that does not need what its type is about", () => {
+    const dir = fixture();
+    const type = join(dir, "src", "core", "types", "climb.ts");
+    // Only the level with this many rows can do without.
+    const rows = (id: string) =>
+      JSON.parse(
+        readFileSync(join(dir, "levels", "climb", `${id}.json`), "utf8"),
+      ).data.ground.length as number;
+    writeFileSync(
+      type,
+      `${readFileSync(type, "utf8")}
+export const idle = (data: unknown) =>
+  (data as { ground: string[] }).ground.length === ${rows("cl-h01")};
+`,
+    );
+    expect(rows("cl-e01")).not.toBe(rows("cl-h01"));
+    const r = check(dir);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("levels/climb/cl-h01.json: [idle]");
+    expect(r.stderr).not.toContain("levels/climb/cl-e01.json");
+  });
+
   it("fails a level its type cannot solve", () => {
     const dir = fixture();
     // The schema refuses a maze with no way out, so break `solution` instead.

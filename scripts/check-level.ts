@@ -96,6 +96,9 @@ export function checkLevel(level: LevelFile, raw: unknown): Problem[] {
   } else if (view === "turned" && level.difficulty === "easy") {
     fail("hidden", "an easy level must show every cell in the first view");
   }
+  if (lt.idle?.(data.data)) {
+    fail("idle", "the level can be solved without what its type is about");
+  }
   if (lt.unique !== undefined) {
     const result = lt.unique(data.data);
     if (result !== "unique") {

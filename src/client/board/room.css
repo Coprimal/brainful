@@ -1,0 +1,24 @@
+/* The board of a walker in a room, and the line under it (RoomBoard.tsx). */
+
+.room {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Says that the game can't be won any more. Its line is always there, so
+   nothing moves when it shows */
+.room__dead {
+  min-height: calc(var(--text-sm) * 1.5);
+  margin: var(--space-2) 0 0;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.room__dead span {
+  display: block;
+  animation: fade-up var(--dur-base) var(--ease-out);
+}

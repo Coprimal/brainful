@@ -63,6 +63,74 @@ describe("a step on a 3D board", () => {
   });
 });
 
+describe("a way with stops on a 3D board", () => {
+  // Four cells at the height of a ledge, then down from it.
+  const via = [at(-4, 0, 1), at(0, 0, 1)];
+  const crate = { ...at(4.05, 0.05, 0), via };
+  const from = { crate: at(0.05, 0.05, 1), rider: at(0.23, 0.23, 2) };
+  const flown = { crate, rider: { ...at(4.23, 0.23, 1), via } };
+  /** Every picture until all is at rest. */
+  const film = (track: Track, ms = 8) => {
+    const all: { crate: Spot; rider: Spot }[] = [];
+    for (let t = track; t.todo.length > 0; t = advance(t, ms))
+      all.push({
+        crate: shown(t, "crate", 0.05) as Spot,
+        rider: shown(t, "rider", 0.23) as Spot,
+      });
+    return all;
+  };
+  const far = (a: Spot, b: Spot) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+
+  it("goes over every stop, always as fast", () => {
+    const all = film(send(rest(from), flown)).map((p) => p.crate);
+    const corner = at(4.05, 0.05, 1);
+    expect(Math.min(...all.map((p) => far(p, corner)))).toBeLessThan(0.1);
+    for (const p of all) if (p.x < 4.05 - 1e-9) expect(p.z).toBe(1);
+    const steps = all.slice(1).map((p, i) => far(p, all[i] as Spot));
+    // The one round the corner is cut a little short.
+    const slow = steps.filter((s) => s < (steps[0] as number) - 1e-6);
+    expect(slow.length).toBeLessThan(2);
+    expect(Math.max(...steps)).toBeCloseTo(steps[0] as number);
+  });
+
+  it("carries a rider along, there and back", () => {
+    const home = [at(4, 0, -1), at(4, 0, 0)];
+    const back = {
+      crate: { ...from.crate, via: home },
+      rider: { ...from.rider, via: home },
+    };
+    const all = film(send(send(rest(from), flown), back));
+    expect(all.length).toBeGreaterThan(50);
+    for (const p of all) {
+      expect(p.rider.x - p.crate.x).toBeCloseTo(0.18);
+      expect(p.rider.z - p.crate.z).toBeCloseTo(1);
+    }
+    expect(all.some((p) => p.crate.x > 4.04)).toBe(true);
+  });
+
+  it("is never left behind by a quick next move", () => {
+    let t = advance(send(rest(from), flown), 24);
+    const mid = shown(t, "crate", 0.05) as Spot;
+    t = send(t, { ...flown, rider: at(3.23, 0.23, 0) });
+    expect(shown(t, "crate", 0.05)).toEqual(mid);
+    const all = film(t);
+    // Still over the ledge's end before it drops, and not slower than alone.
+    for (const p of all) if (p.crate.x < 4.05 - 1e-9) expect(p.crate.z).toBe(1);
+    expect(all.length).toBeLessThan(film(send(rest(from), flown)).length);
+    for (; t.todo.length > 0; t = advance(t, 8));
+    expect(shown(t, "crate", 0.05)).toMatchObject(at(4.05, 0.05, 0));
+    expect(shown(t, "rider", 0.23)).toEqual(at(3.23, 0.23, 0));
+  });
+
+  it("is not taken from anywhere else: an undo is there at once", () => {
+    const t = send(send(rest(from), flown), from);
+    expect(t.todo).toEqual([]);
+    // Back at a place whose own way there set off somewhere else.
+    const other = send(rest({ crate: at(2.05, 0.05, 0) }), { crate });
+    expect(other.todo).toEqual([]);
+  });
+});
+
 describe("a drag that turns a 3D board", () => {
   it("goes on to the next quarter past 30 degrees, else back", () => {
     const by = (d: number) => quartersOf(d, d);

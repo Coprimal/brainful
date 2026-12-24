@@ -67,6 +67,8 @@ export type LevelType = {
    * four, else `turned`.
    */
   seen?(data: unknown): "home" | "turned" | "lost" | "never";
+  /** It can be solved without what its type is about, or that is not certain. */
+  idle?(data: unknown): boolean;
   /** The server accepts drafts of this type, made in the level editor. */
   creatable?: true;
   /** Its name for link previews, as in the client's registry; with `creatable`. */
