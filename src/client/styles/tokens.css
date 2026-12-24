@@ -69,6 +69,7 @@
   --pine: #003c00;
   --purple: #a000fa;
   --pink: #fa1e96;
+  --fig: #64325a;
 
   /* Neutrals */
   --page: #ffffff;
@@ -128,6 +129,7 @@
   --accent-mines: var(--pine);
   --accent-matrix: var(--purple);
   --accent-sequence: var(--pink);
+  --accent-labyrinth: var(--fig);
 
   /* Spacing */
   --space-1: 4px;

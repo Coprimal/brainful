@@ -1,0 +1,28 @@
+/* The maze as drawn on paper. Colors only from --board-* variables; units are
+   cells. */
+
+.lab-paper {
+  fill: var(--board-cell);
+}
+
+.lab-walls {
+  fill: none;
+  stroke: var(--board-wall);
+  stroke-width: var(--bf-wall-w, 0.08);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.lab-arrow {
+  fill: var(--board-path);
+  stroke: var(--board-path);
+  stroke-width: 0.08;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.lab-arrow--out {
+  fill: var(--board-ok);
+  stroke: var(--board-ok);
+}

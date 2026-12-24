@@ -17,6 +17,7 @@ import { gems } from "./gems/entry.ts";
 import { hanoi } from "./hanoi/entry.ts";
 import { jump } from "./jump/entry.ts";
 import { knight } from "./knight/entry.ts";
+import { labyrinth } from "./labyrinth/entry.ts";
 import { latin } from "./latin/entry.ts";
 import { lights } from "./lights/entry.ts";
 import { link } from "./link/entry.ts";
@@ -164,6 +165,7 @@ export const clientTypes = {
   mines,
   matrix,
   sequence,
+  labyrinth,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

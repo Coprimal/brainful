@@ -1,0 +1,46 @@
+{
+  "id": "lb-h01",
+  "type": "labyrinth",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Find the way from the entrance to the exit.",
+    "vi": "Tìm đường từ lối vào tới lối ra."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "Work from both ends: a way in from the exit has to meet the one from the entrance.",
+      "vi": "Hãy tìm từ cả hai đầu: đường đi ngược từ lối ra phải gặp đường đi từ lối vào."
+    },
+    {
+      "en": "The last stretch runs along the bottom edge, from the left to the exit.",
+      "vi": "Đoạn cuối chạy dọc theo cạnh dưới, từ trái sang tới lối ra."
+    }
+  ],
+  "data": {
+    "rows": [
+      "2021022220102220",
+      "0323210213110120",
+      "1022232110303212",
+      "0302032323222120",
+      "2112302102010310",
+      "0322121230312210",
+      "2221203011121210",
+      "2212102331212110",
+      "0121130223011130",
+      "1223223200323210",
+      "0102202111022120",
+      "1230231113023210",
+      "1011022310302230",
+      "1111222212110210",
+      "2312102130323122",
+      "0001001000000000"
+    ],
+    "in": "T0",
+    "out": "B15"
+  }
+}
