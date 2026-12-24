@@ -1,0 +1,73 @@
+{
+  "id": "cb-m01",
+  "type": "cubes",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Answer the question about each building.",
+    "vi": "Hãy trả lời câu hỏi về từng công trình."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "One low tower hides behind a high one. Turn the building before you count.",
+      "vi": "Có tháp thấp nấp sau tháp cao. Hãy xoay công trình trước khi đếm."
+    },
+    {
+      "en": "Painted cubes: a corner has three painted sides, and the middle of a side has one. Where are the cubes with two?",
+      "vi": "Khối bị sơn: khối ở góc có ba mặt sơn, khối giữa mặt có một. Vậy khối có hai mặt sơn nằm ở đâu?"
+    },
+    {
+      "en": "Two holes that cross share a cube. Do not take it away twice.",
+      "vi": "Hai lỗ cắt nhau có chung một khối. Đừng trừ khối đó hai lần."
+    }
+  ],
+  "data": {
+    "rows": [
+      {
+        "kind": "stack",
+        "heights": [
+          "322",
+          "130",
+          "211"
+        ]
+      },
+      {
+        "kind": "missing",
+        "heights": [
+          "332",
+          "211",
+          "130"
+        ]
+      },
+      {
+        "kind": "painted",
+        "heights": [
+          "333",
+          "333",
+          "333"
+        ],
+        "sides": 2
+      },
+      {
+        "kind": "drilled",
+        "size": 3,
+        "holes": [
+          {
+            "axis": "x",
+            "a": 1,
+            "b": 1
+          },
+          {
+            "axis": "z",
+            "a": 1,
+            "b": 1
+          }
+        ]
+      }
+    ]
+  }
+}

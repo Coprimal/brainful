@@ -1,0 +1,59 @@
+/* The buildings of Count the Cubes; units are about 1 px. */
+
+.cubes,
+.cubesg {
+  --cubes-floor: var(--board-clue-bg);
+  --cubes-cell: var(--board-cell);
+  --cubes-cube: color-mix(in oklab, var(--board-key-2) 40%, var(--board-cell));
+  --cubes-paint: color-mix(in oklab, var(--board-key-1) 84%, var(--board-cell));
+  --cubes-gap: color-mix(in oklab, var(--board-accent) 30%, var(--board-cell));
+}
+
+.cubes-layers {
+  animation: cubes-in var(--dur-base) var(--ease-out);
+}
+
+@keyframes cubes-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.cubes-caption {
+  fill: var(--board-clue-ink);
+  font-size: var(--cubes-caption, 14px);
+  font-variant-numeric: tabular-nums;
+}
+
+.cubes-caption[data-counted] {
+  fill: var(--board-ink);
+  font-weight: 500;
+}
+
+/* A cube that counts */
+.cubes-dot {
+  fill: var(--board-cell);
+  stroke: var(--board-ink);
+  stroke-width: 2;
+}
+
+.cubes-box {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.cubes-hole {
+  fill: color-mix(in oklab, var(--board-ink) 46%, var(--cubes-cube));
+  stroke: color-mix(in oklab, var(--board-ink) 60%, var(--cubes-cube));
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.cubes-hole__deep {
+  fill: color-mix(in oklab, var(--board-ink) 74%, var(--cubes-cube));
+}

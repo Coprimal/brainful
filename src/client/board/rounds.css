@@ -1,0 +1,97 @@
+/* The numbers of a round's questions, and how a check went (Rounds.tsx). */
+
+.rounds {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.rounds__marks {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rounds__mark {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rounds__mark > span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--board-line-strong);
+  border-radius: 50%;
+  background: var(--board-cell);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.rounds__mark.is-answered > span {
+  border-color: var(--board-accent);
+  background: color-mix(in oklab, var(--board-accent) 22%, var(--board-cell));
+  color: var(--board-ink);
+}
+
+/* The question shown */
+.rounds__mark[aria-current] > span {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 3.5px var(--board-accent);
+  color: var(--board-ink);
+}
+
+.rounds[data-state="review"] .rounds__mark > span {
+  border-color: var(--board-ok);
+  background: color-mix(in oklab, var(--board-ok) 18%, var(--board-cell));
+}
+
+.rounds[data-state="review"] .rounds__mark[aria-current] > span {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 3.5px var(--board-ok);
+}
+
+@media (pointer: coarse) {
+  .rounds__mark::after {
+    content: "";
+    position: absolute;
+    inset: -9px -3px;
+  }
+}
+
+.rounds__right {
+  color: var(--board-error);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Room on both sides: the numbers stand in the middle, over the board */
+@media (min-width: 640px) {
+  .rounds {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .rounds__marks {
+    grid-column: 2;
+  }
+}
