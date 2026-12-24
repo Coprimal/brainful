@@ -3,6 +3,7 @@ import { cloudflare } from "@cloudflare/vite-plugin";
 import { cloudflareTest, readD1Migrations } from "@cloudflare/vitest-plugin";
 import preact from "@preact/preset-vite";
 import { defineConfig } from "vitest/config";
+import { lessMotionCss } from "./scripts/less-motion.ts";
 import { levelData } from "./scripts/level-data.ts";
 
 const path = (p: string) => fileURLToPath(new URL(p, import.meta.url));
@@ -54,6 +55,7 @@ export default defineConfig(({ command }) => ({
               : undefined,
         }),
       ],
+  css: { postcss: { plugins: [lessMotionCss()] } },
   resolve: { alias: { "~levels": levelsEntry } },
   server: { host: "localhost", port, strictPort: true },
   build: { manifest: true },

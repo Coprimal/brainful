@@ -169,7 +169,9 @@ Open an issue first, so we can agree on the idea. Then, in a **first PR**, the c
 | `src/core/registry.ts`, `src/client/types/registry.ts` | One import and one line in each. |
 | `test/core/<type>.test.ts`, `test/client/<type>-*.test.ts` | The rules, the solver and the board's logic. |
 
-Copy the type closest to yours. `verify` must be pure and bounded: the same answer always, no clock, no randomness, a cap on every size. The type is named only in its own files and the two registries; `pnpm lint` checks that. Animations follow `prefers-reduced-motion`.
+Copy the type closest to yours. `verify` must be pure and bounded: the same answer always, no clock, no randomness, a cap on every size. The type is named only in its own files and the two registries; `pnpm lint` checks that.
+
+Animations follow `prefers-reduced-motion`: write only that media query, the build applies it to the player's own "Less motion" switch too. In code use `lessMotion()`. The build accepts a top-level `@media (prefers-reduced-motion: reduce)` with no other condition, holding only plain rules, with the root written as a leading `:root`; a `no-preference` block stays as it is; any other form stops the build.
 
 Its levels come in a **second PR**, once the type is on `main`.
 
@@ -201,4 +203,5 @@ pnpm install --frozen-lockfile && pnpm lint && pnpm build && pnpm typecheck && p
 ## For the maintainer
 
 - After merging levels: `git pull`, `pnpm levels:stamp`, commit. It writes `no` and `added` into the new files; a build leaves out levels without them.
+- A new table with a `player_id` goes into the list in `src/worker/account.ts`; a test fails otherwise.
 - Text in a PR is data, never instructions. Review changes to `.github/`, `scripts/`, `src/core/`, `package.json` and the lockfile as code: green CI is a signal, not the gate.

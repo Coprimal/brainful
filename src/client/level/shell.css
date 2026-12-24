@@ -179,6 +179,10 @@
   display: inline-block;
 }
 
+.timer--hidden {
+  visibility: hidden;
+}
+
 .timer--low {
   color: var(--warning);
 }

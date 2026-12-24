@@ -1,4 +1,5 @@
 import type { Locale } from "../i18n";
+import { lessMotion } from "../store/prefs.ts";
 
 // The pure part of the guides (no DOM, no i18n runtime): the instruction text
 // and its check, and the reduced-motion query. TraceDemo.tsx draws the demo.
@@ -14,12 +15,9 @@ const MAX_WORDS = 12;
 
 const wordCount = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
-/** True when the player asked the system for less motion. */
+/** True when the player asked for less motion. */
 export function prefersStill(): boolean {
-  return (
-    typeof matchMedia === "function" &&
-    matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+  return lessMotion();
 }
 
 /** The problems of an instruction, none when it is fine: one sentence of

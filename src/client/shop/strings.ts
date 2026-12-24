@@ -1,6 +1,6 @@
 import { addMessages } from "../i18n";
 
-// The board themes' names: in the shop and the profile.
+// The board themes' names: in the shop and the settings.
 addMessages({
   en: {
     "theme.default": "Classic",

@@ -110,10 +110,19 @@ from `pnpm dev`, and refuses a board that is there already.
 
 ## Sign-in
 
-Google and GitHub, in `src/worker/auth.ts`. A provider stays off until its
+Google, GitHub and passkeys. Of a provider only the user id is stored; of a
+passkey its public key and the name the player gave it. No email, no real name.
+A player can link both providers and add passkeys. Adding or removing a way to
+sign in and deleting the account need a sign-in within the last 10 minutes.
+
+Google and GitHub are in `src/worker/auth.ts`. A provider stays off until its
 client id and secret are in `.dev.vars`; `.dev.vars.example` says where to
-create them and which redirect URI to register. Only the provider's user id is
-stored: no email, no name.
+create them and which redirect URI to register.
+
+Passkeys are in `src/worker/passkeys.ts` and belong to the host name. On
+`localhost` they are shared between ports, the databases may not be: a passkey
+made on another port can be unknown here. The production host name must not
+change once there are passkeys, or they all stop working.
 
 ### Test user
 

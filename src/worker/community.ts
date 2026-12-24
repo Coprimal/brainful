@@ -36,8 +36,9 @@ type Entry = {
 
 /**
  * `GET /api/community?type=&difficulty=&player=&sort=new|played&page=` →
- * `{ entries, total }`, 24 a page. Pages are as on the leaderboards. `player`:
- * one author's; somebody without a level looks like nobody.
+ * `{ entries, total }`, 24 a page. Pages are as on the leaderboards.
+ * `difficulty`: one or more, with commas between. `player`: one author's;
+ * somebody without a level looks like nobody.
  */
 export async function listCommunity(
   request: Request,
@@ -45,11 +46,12 @@ export async function listCommunity(
 ): Promise<Response> {
   const { searchParams } = new URL(request.url);
   const type = searchParams.get("type");
-  const difficulty = searchParams.get("difficulty");
+  const wanted = searchParams.get("difficulty")?.split(",");
   if (type !== null && !levelType(type)?.creatable) return notFound();
-  if (difficulty !== null && !Difficulty.safeParse(difficulty).success) {
-    return notFound();
-  }
+  if (wanted?.some((d) => !Difficulty.safeParse(d).success)) return notFound();
+  // In one order and each once, so the same ones share an answer.
+  const some = Difficulty.options.filter((d) => wanted?.includes(d) ?? true);
+  const difficulties = some.length < Difficulty.options.length ? some : null;
   const by = searchParams.get("player");
   if (by !== null && !z.uuid().safeParse(by).success) {
     return json({ entries: [], total: 0 }, 200, NO_STORE);
@@ -73,13 +75,13 @@ export async function listCommunity(
              LEFT JOIN creation_plays s ON s.creation_id = c.id
            WHERE c.status = 'published'
              ${type === null ? "" : "AND c.type = ?1"}
-             ${difficulty === null ? "" : "AND c.difficulty = ?2"}
+             ${difficulties === null ? "" : "AND c.difficulty IN (SELECT value FROM json_each(?2))"}
              ${by === null ? "" : "AND c.player_id = ?3"}
            GROUP BY c.id
          ) WHERE (n - 1) / ${PAGE_SIZE} = min(?4, (total - 1) / ${PAGE_SIZE})
          ORDER BY n`,
       )
-        .bind(type, difficulty, by, page - 1)
+        .bind(type, difficulties && JSON.stringify(difficulties), by, page - 1)
         .all<Entry & { total: number }>();
       return {
         entries: results.map(({ total: _, ...entry }) => entry),
@@ -88,7 +90,7 @@ export async function listCommunity(
     },
     {
       ...(type === null ? {} : { type }),
-      ...(difficulty === null ? {} : { difficulty }),
+      ...(difficulties === null ? {} : { difficulty: difficulties.join() }),
       ...(by === null ? {} : { player: by }),
       sort,
       page: String(page),

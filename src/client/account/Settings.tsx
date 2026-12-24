@@ -12,15 +12,17 @@ addMessages({
     "settings.title": "Settings",
     "settings.profile": "Profile",
     "settings.security": "Security",
+    "settings.preferences": "Preferences",
   },
   vi: {
     "settings.title": "Cài đặt",
     "settings.profile": "Hồ sơ",
     "settings.security": "Bảo mật",
+    "settings.preferences": "Tuỳ chọn",
   },
 });
 
-const PARTS = ["profile", "security"] as const;
+const PARTS = ["profile", "security", "preferences"] as const;
 type Part = (typeof PARTS)[number];
 
 /** The part that shows, while the dialog is open. */
@@ -31,7 +33,7 @@ function setOpen(next: Part | null) {
   for (const listener of listeners) listener(next);
 }
 
-/** Opens the signed-in player's settings, from any page. */
+/** Opens the settings, from any page. A guest has only the preferences. */
 export const openSettings = (part: Part = "profile") => setOpen(part);
 
 /** Once in the app: the dialog, while it is open. */
@@ -45,13 +47,16 @@ export function Settings() {
       listeners.delete(setShown);
     };
   }, []);
+  const locked = !me && shown !== "preferences";
   // Signed out, here or in another tab: it stays closed after the next sign-in.
   useEffect(() => {
-    if (shown && !me) setOpen(null);
-  }, [shown, me]);
+    if (shown && locked) setOpen(null);
+  }, [shown, locked]);
   return (
     shown &&
-    me && <SettingsDialog part={shown} me={me} onClose={() => setOpen(null)} />
+    !locked && (
+      <SettingsDialog part={shown} me={me} onClose={() => setOpen(null)} />
+    )
   );
 }
 
@@ -75,6 +80,10 @@ const Security = lazyPage(
   () => import("./Security").then((m) => m.Security),
   SettingsWait,
 );
+const Preferences = lazyPage(
+  () => import("./Preferences").then((m) => m.Preferences),
+  SettingsWait,
+);
 
 function SettingsDialog({
   part,
@@ -82,7 +91,8 @@ function SettingsDialog({
   onClose,
 }: {
   part: Part;
-  me: Me;
+  /** Null: a guest. */
+  me: Me | null;
   onClose(): void;
 }) {
   const t = useT();
@@ -118,28 +128,31 @@ function SettingsDialog({
             <Icon name="close" size={16} />
           </button>
         </div>
-        {/* biome-ignore lint/a11y/useSemanticElements: a fieldset cannot be this flex row */}
-        <div
-          class="segments settings__parts"
-          role="group"
-          aria-label={t("settings.title")}
-        >
-          {PARTS.map((p) => (
-            <button
-              key={p}
-              type="button"
-              class="segments__item"
-              aria-pressed={p === part}
-              onClick={() => setOpen(p)}
-            >
-              {t(`settings.${p}`)}
-            </button>
-          ))}
-        </div>
+        {me && (
+          // biome-ignore lint/a11y/useSemanticElements: a fieldset cannot be this flex row
+          <div
+            class="segments settings__parts"
+            role="group"
+            aria-label={t("settings.title")}
+          >
+            {PARTS.map((p) => (
+              <button
+                key={p}
+                type="button"
+                class="segments__item"
+                aria-pressed={p === part}
+                onClick={() => setOpen(p)}
+              >
+                {t(`settings.${p}`)}
+              </button>
+            ))}
+          </div>
+        )}
         {/* Its own for each part, so each starts at its top */}
         <div key={part} class="dialog__body">
-          {part === "profile" && <SettingsProfile key={me.id} me={me} />}
-          {part === "security" && <Security key={me.id} me={me} />}
+          {part === "profile" && me && <SettingsProfile key={me.id} me={me} />}
+          {part === "security" && me && <Security key={me.id} me={me} />}
+          {part === "preferences" && <Preferences />}
         </div>
       </div>
     </div>

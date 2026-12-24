@@ -2,7 +2,11 @@ import type { ComponentType } from "preact";
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { useLocation } from "preact-iso";
 import { isCreationId } from "../../core/creation.ts";
-import { type Level as LevelData, LevelId } from "../../core/level.ts";
+import {
+  type Level as LevelData,
+  type LevelEntry,
+  LevelId,
+} from "../../core/level.ts";
 import type { LevelType } from "../../core/registry.ts";
 import { useAdmin } from "../admin.ts";
 import type { CommunityLevel } from "../community/data.ts";
@@ -17,6 +21,7 @@ import { LevelShell } from "../level/LevelShell";
 import { officialRun } from "../level/run-official.ts";
 import "../level/strings";
 import { account, game } from "../store/game.ts";
+import { usePrefs } from "../store/prefs.ts";
 import type { ClientType, ViewProps } from "../types/registry";
 import { LevelSkeleton } from "./LevelSkeleton";
 
@@ -28,8 +33,9 @@ type Parts = {
 
 type Official = Parts & {
   level: LevelData;
-  /** The type's levels: one solved (on any device) means it was played. */
-  siblings: readonly string[];
+  /** The type's levels: one solved (on any device) means it was played. Empty: they did not load. */
+  siblings: readonly LevelEntry[];
+  /** The one that follows in the level's own file, whatever its difficulty. */
   next: string | undefined;
 };
 
@@ -58,11 +64,10 @@ async function load(id: string | undefined): Promise<Loaded> {
   const core = levelType(level.type);
   if (!core) return "missing";
   const client = clientType(level.type);
-  const [view, entries] = await Promise.all([
+  const [view, siblings] = await Promise.all([
     client?.view(),
-    typeLevels(level.type).catch(() => []), // only the guide depends on it
+    typeLevels(level.type).catch(() => []), // the level can be played without
   ]);
-  const siblings = entries.map((e) => e.id);
   return { level, core, client, View: view?.default, siblings, next };
 }
 
@@ -164,6 +169,14 @@ function OfficialLevel({
   dailyDay,
   admin,
 }: Official & { replay: boolean; dailyDay?: string; admin: boolean }) {
+  const { difficulties } = usePrefs();
+  // From the archive, or without the list: the file's own next one.
+  const at = siblings.findIndex((l) => l.id === level.id);
+  const following =
+    at < 0 || dailyDay
+      ? next
+      : siblings.slice(at + 1).find((l) => difficulties.includes(l.difficulty))
+          ?.id;
   // Once: the board and an open dialog depend on it staying the same.
   const run = useMemo(
     () =>
@@ -193,11 +206,11 @@ function OfficialLevel({
           complex: client.complexGuide,
           auto: () =>
             shouldAutoOpen(level.type) &&
-            !siblings.some((id) => Object.hasOwn(game.state().solves, id)),
+            !siblings.some((l) => Object.hasOwn(game.state().solves, l.id)),
         }
       }
       verify={(submission) => core.verify(level, submission)}
-      next={next}
+      next={following}
       replay={replay}
       solution={admin ? () => core.solution(level.data) : undefined}
     >

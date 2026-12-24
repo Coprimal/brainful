@@ -213,7 +213,7 @@ addMessages({
     "publish.final":
       "Đăng rồi thì không sửa được nữa, chỉ có thể tạo bản sao hoặc gỡ xuống.",
     "publish.nickname":
-      'Biệt danh "{name}" của bạn sẽ hiện ra, kể cả khi bạn đang ẩn danh trên bảng xếp hạng.',
+      'Biệt danh "{name}" của bạn sẽ hiện ra, kể cả khi bạn ẩn danh trên bảng xếp hạng.',
     "publish.mainPublic": "Màn được thêm vào levels/ cho mọi người chơi.",
     "publish.mainStars": "Màn tặng sao như mọi màn chính khác.",
     "publish.mainFinal": "Đã commit thì không rút lại được nữa.",

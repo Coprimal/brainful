@@ -27,6 +27,13 @@ it("asks the server only for what is chosen, and for a page it knows", () => {
   expect(listPath({ type: "some" }, { sort: "played", page: Infinity })).toBe(
     "/api/community?sort=played&page=9999&type=some",
   );
+  const some = (difficulties: ("easy" | "medium" | "hard")[]) =>
+    listPath({ type: "some" }, { difficulties });
+  expect(some(["hard"])).toBe("/api/community?difficulty=hard&type=some");
+  expect(some(["easy", "medium"])).toBe(
+    "/api/community?difficulty=easy%2Cmedium&type=some",
+  );
+  expect(some(["easy", "medium", "hard"])).toBe("/api/community?type=some");
   expect(listPath({ player: "p1" }, { page: 2 })).toBe(
     "/api/community?page=2&player=p1",
   );

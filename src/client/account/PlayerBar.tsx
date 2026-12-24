@@ -6,6 +6,7 @@ import { Avatar } from "../avatar/Avatar";
 import { addMessages, useT } from "../i18n";
 import type { Me } from "../store/account.ts";
 import { account, type GameState, useGame, useMe } from "../store/game.ts";
+import { usePrefs } from "../store/prefs.ts";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
 import { Menu, type MenuItem } from "../ui/Menu";
@@ -42,48 +43,51 @@ addMessages({
 export const streakNow = ({ daySolves, ledger }: GameState) =>
   streakOf(Object.keys(daySolves), freezeDays(ledger), utcDay(Date.now()));
 
-/** The top bar's stars, the streak once there is one, and the menu of who is playing: a guest's is the sign-in button, or the admin's menu in admin mode. */
+/** The top bar's stars and the streak once there is one, unless a signed-in player hides them (a guest's only way to the profile), and the menu of who is playing: a guest's is the sign-in button, or the admin's menu in admin mode. */
 export function PlayerBar() {
   const t = useT();
   const me = useMe();
   const admin = useAdmin();
   const game = useGame();
+  const { hideStats } = usePrefs();
   const { current } = streakNow(game);
   const stars = String(game.balance);
   const streak = String(current);
   return (
     <div class="player">
-      <a class="player__link" href="/profile">
-        <span
-          class="player__stat player__stars"
-          data-tip={t("player.stars", { n: stars })}
-        >
-          <Icon
-            name="star"
-            size={18}
-            filled
-            class="stat__star"
-            title={t("player.stars", { n: stars })}
-          />
-          <span aria-hidden="true">{stars}</span>
-        </span>
-        {current > 0 && (
+      {!(me && hideStats) && (
+        <a class="player__link" href="/profile">
           <span
-            class="player__stat"
-            data-tip={t("player.streak", { n: streak })}
+            class="player__stat player__stars"
+            data-tip={t("player.stars", { n: stars })}
           >
             <Icon
-              name="flame"
-              size={22}
+              name="star"
+              size={18}
               filled
-              class="stat__flame"
-              title={t("player.streak", { n: streak })}
+              class="stat__star"
+              title={t("player.stars", { n: stars })}
             />
-            <span aria-hidden="true">{streak}</span>
+            <span aria-hidden="true">{stars}</span>
           </span>
-        )}
-        <span class="sr-only">{t("player.profile")}</span>
-      </a>
+          {current > 0 && (
+            <span
+              class="player__stat"
+              data-tip={t("player.streak", { n: streak })}
+            >
+              <Icon
+                name="flame"
+                size={22}
+                filled
+                class="stat__flame"
+                title={t("player.streak", { n: streak })}
+              />
+              <span aria-hidden="true">{streak}</span>
+            </span>
+          )}
+          <span class="sr-only">{t("player.profile")}</span>
+        </a>
+      )}
       {me && <PlayerMenu me={me} />}
       {!me && admin && <AdminMenu />}
       {!me && !admin && (
