@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
+import { type Exam, mirrors } from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./scales-sim.ts";
 import {
@@ -75,3 +76,18 @@ export function solution(data: unknown): ScalesSubmission | null {
   const place = complete(data as sim.ScalesData, []);
   return Array.isArray(place) ? { place } : null;
 }
+
+export const exam: Exam = {
+  seconds: [60, 180, 300],
+  // As it is, or with the two pans of every scale swapped.
+  turns: () => [0, 2],
+  vary(data, turn, shuffled) {
+    const { scales, pool } = data as ScalesData;
+    return {
+      scales: shuffled(scales).map(({ left, right }) =>
+        mirrors(turn) ? { left: right, right: left } : { left, right },
+      ),
+      pool: shuffled(pool),
+    };
+  },
+};

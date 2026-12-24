@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
+import type { Exam } from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./river-sim.ts";
 import {
@@ -63,3 +64,27 @@ export function solution(data: unknown): RiverSubmission | null {
   const trips = shortest(data as sim.RiverData);
   return trips && trips.length <= MAX_TRIPS ? { trips } : null;
 }
+
+const PEOPLE: readonly sim.Kind[] = ["man", "woman", "child"];
+const OTHERS = KINDS.filter((k) => !PEOPLE.includes(k));
+
+export const exam: Exam = {
+  seconds: [90, 180, 300],
+  // Banks have no sides to turn; the names change, people only with people.
+  turns: () => [0],
+  vary(data, _turn, shuffled) {
+    const { who, rowers, boat, unsafe } = data as RiverData;
+    const people = shuffled(PEOPLE);
+    const others = shuffled(OTHERS);
+    const rename = (k: sim.Kind) =>
+      PEOPLE.includes(k)
+        ? people[PEOPLE.indexOf(k)]
+        : others[OTHERS.indexOf(k)];
+    return {
+      who: shuffled(who).map(rename),
+      rowers: rowers.map(rename),
+      boat,
+      unsafe: unsafe.map((pair) => pair.map(rename)),
+    };
+  },
+};

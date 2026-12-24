@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
 import { MAX_PIECE_SIDE } from "../pieces.ts";
+import { type Exam, turnRows, turnSize } from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./mirror-sim.ts";
 import {
@@ -70,3 +71,13 @@ export function solution(data: unknown): MirrorSubmission | null {
   const place = complete(data as sim.MirrorData, []);
   return Array.isArray(place) ? { place } : null;
 }
+
+export const exam: Exam = {
+  seconds: [90, 180, 300],
+  vary(data, turn, shuffled) {
+    const d = data as MirrorData;
+    const [w, h] = turnSize(d.w, d.h, turn);
+    const pieces = shuffled(d.pieces).map((piece) => turnRows(piece, turn));
+    return { w, h, pieces };
+  },
+};

@@ -2,10 +2,13 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { readLevelFiles, stamp } from "../../scripts/level-files.ts";
 import { random } from "../../src/core/economy/daily.ts";
+import { type PieceSet, type Placed, turned } from "../../src/core/pieces.ts";
 import { type Rect, rectOf } from "../../src/core/rect.ts";
 import { levelType, registry, type TypeName } from "../../src/core/registry.ts";
+import type { ScalesData, Spot } from "../../src/core/types/scales-sim.ts";
 import {
   lookOf,
+  mirrors,
   type Shuffled,
   shuffler,
   TURNS,
@@ -65,6 +68,27 @@ const moves: Carry = (_: unknown, s: { moves: string }, turn) => ({
   })[0],
 });
 
+/** Pieces laid on a w x h board. */
+function placed(
+  { w, h }: Size,
+  pieces: PieceSet["pieces"],
+  { place }: { place: Placed[] },
+  turn: Turn,
+  shuffled: Shuffled,
+) {
+  const laid = place.map(({ rot, x, y }, k) => {
+    const box = turned(pieces[k], rot);
+    const end = { x: x + box[0].length - 1, y: y + box.length - 1 };
+    const to = rectOf(
+      turnCell({ x, y }, w, h, turn),
+      turnCell(end, w, h, turn),
+    );
+    // In a mirror, a quarter turn goes the other way round.
+    return { rot: mirrors(turn) ? (4 - rot) % 4 : rot, x: to.x, y: to.y };
+  });
+  return { place: shuffled(laid) };
+}
+
 /**
  * A solution of the original as one of its variant, by the rules of the game
  * and never by the type's `vary`. `shuffled` deals what `vary` got: a type
@@ -114,6 +138,55 @@ const carry: Partial<Record<TypeName, Carry>> = {
       return open.reduce((t, k) => t | (1 << turnDir(k, turn)), 0).toString(16);
     }),
   }),
+  sudoku6: (_: unknown, s: { grid: string[] }, turn, shuffled) => {
+    const digits = shuffled([..."123456"]);
+    return { grid: each(turnRows(s.grid, turn), (c) => digits[Number(c) - 1]) };
+  },
+  // The dots keep their numbers.
+  stroke: (_: unknown, s: { walk: number[] }) => s,
+  // On its side, the goal counts down the columns of the original.
+  slide: ({ rows }: { rows: number[][] }, s: { moves: number[] }, turn) => {
+    const columns = rows[0].flatMap((_, x) =>
+      rows.map((row, y) => y * row.length + x + 1),
+    );
+    return {
+      moves: turn ? s.moves.map((v) => columns.indexOf(v) + 1) : s.moves,
+    };
+  },
+  patch: ({ rows, pieces }: PieceSet, s: { place: Placed[] }, turn, shuffled) =>
+    placed({ w: rows[0].length, h: rows.length }, pieces, s, turn, shuffled),
+  mirror: (
+    d: Size & { pieces: string[][] },
+    s: { place: Placed[] },
+    turn,
+    shuffled,
+  ) => placed(d, d.pieces, s, turn, shuffled),
+  scales: ({ scales }: ScalesData, s: { place: Spot[] }, turn, shuffled) => {
+    const order = shuffled([...scales.keys()]);
+    const other = { L: "R", R: "L" };
+    return {
+      place: shuffled(s.place).map(({ scale, pan }) => ({
+        scale: order.indexOf(scale),
+        pan: turn ? other[pan] : pan,
+      })),
+    };
+  },
+  river: (_: unknown, s: { trips: string[][] }, _turn, shuffled) => {
+    const people = ["man", "woman", "child"];
+    const others = ["wolf", "dog", "cat", "goat", "cabbage"];
+    const names = [...people, ...others];
+    const now = [...shuffled(people), ...shuffled(others)];
+    return {
+      trips: s.trips.map((trip) => trip.map((k) => now[names.indexOf(k)])),
+    };
+  },
+  // A command is a color or none, then what to do.
+  robot: (_: unknown, s: { program: string[][] }, turn, shuffled) => {
+    const [r, g, b] = shuffled(["r", "g", "b"]);
+    const [L, R] = mirrors(turn) ? ["R", "L"] : ["L", "R"];
+    const now: Record<string, string> = { r, g, b, L, R };
+    return { program: s.program.map((code) => each(code, (c) => now[c] ?? c)) };
+  },
 };
 
 const types = (Object.keys(registry) as TypeName[]).filter(
@@ -137,6 +210,7 @@ describe("variants", () => {
         expect(solution, id).not.toBeNull();
         const unique = core.unique?.(data);
         const direct = core.direct?.(data);
+        const other = varies(exam, level);
 
         for (const turn of exam.turns?.(data) ?? TURNS)
           for (const seed of [1, 2, 3]) {
@@ -159,9 +233,10 @@ describe("variants", () => {
             ).toEqual({ ok: true });
             expect(core.unique?.(variant), `${at}: unique`).toBe(unique);
             expect(core.direct?.(variant), `${at}: direct`).toBe(direct);
+            if (!other) expect(lookOf(exam, variant), `${at}: look`).toBe(own);
           }
 
-        if (!varies(exam, level)) continue;
+        if (!other) continue;
         for (let seed = 1; seed <= 50; seed++) {
           const at = `${id}, variantOf seed ${seed}`;
           const variant = variantOf(exam, level, `${seed}`);

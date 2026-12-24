@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
 import { MAX_PIECE_SIDE } from "../pieces.ts";
+import { type Exam, turnRows } from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./patch-sim.ts";
 import { check, levelProblem, MAX_PIECES, MAX_SIDE } from "./patch-sim.ts";
@@ -61,3 +62,14 @@ export function solution(data: unknown): PatchSubmission | null {
   const place = complete(data as sim.PatchData, []);
   return Array.isArray(place) ? { place } : null;
 }
+
+export const exam: Exam = {
+  seconds: [60, 150, 300],
+  vary(data, turn, shuffled) {
+    const { rows, pieces } = data as PatchData;
+    return {
+      rows: turnRows(rows, turn),
+      pieces: shuffled(pieces).map((piece) => turnRows(piece, turn)),
+    };
+  },
+};

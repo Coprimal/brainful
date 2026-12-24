@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
+import { type Exam, turnCell } from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./stroke-sim.ts";
 import {
@@ -62,3 +63,24 @@ export function solution(data: unknown): StrokeSubmission | null {
   const walk = levelProblem(data) ? null : finish(data as sim.StrokeData, []);
   return walk && { walk };
 }
+
+export const exam: Exam = {
+  seconds: [45, 90, 150],
+  // The view frames the figure and shows neither the order of the dots and
+  // lines nor where on the grid they lie.
+  look(data) {
+    const { dots, lines } = data as StrokeData;
+    const left = Math.min(...dots.map((p) => p.x));
+    const top = Math.min(...dots.map((p) => p.y));
+    const at = dots.map((p) => `${p.x - left},${p.y - top}`);
+    return lines
+      .map(([a, b]) => [at[a], at[b]].sort().join(" "))
+      .sort()
+      .join("; ");
+  },
+  vary(data, turn) {
+    const { dots, lines } = data as StrokeData;
+    const side = MAX_AT + 1;
+    return { dots: dots.map((p) => turnCell(p, side, side, turn)), lines };
+  },
+};

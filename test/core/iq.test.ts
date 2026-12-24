@@ -1,0 +1,200 @@
+import { fileURLToPath } from "node:url";
+import { expect, test } from "vitest";
+import { readLevelFiles, stamp } from "../../scripts/level-files.ts";
+import { random } from "../../src/core/economy/daily.ts";
+import {
+  averageOf,
+  DIFFICULTY,
+  estimate,
+  marginOf,
+  nextStep,
+  type Outcome,
+  pickLevel,
+  rangeOf,
+  SCALE,
+  SIZE,
+  scoreOf,
+  unplayed,
+} from "../../src/core/iq.ts";
+import type { Difficulty, Level } from "../../src/core/level.ts";
+import { levelType } from "../../src/core/registry.ts";
+import { varies } from "../../src/core/vary.ts";
+
+const ROOT = fileURLToPath(new URL("../..", import.meta.url));
+
+/** Sums in another order differ in the last digits. */
+const EPS = 1e-9;
+
+const drawn = (next: () => number, count: number): Outcome[] =>
+  Array.from({ length: count }, () => Math.floor(next() * 4) as Outcome);
+
+const always = (outcome: Outcome, count = SIZE): Outcome[] =>
+  new Array<Outcome>(count).fill(outcome);
+
+/** The labels a test with these outcomes gives, one after the other. */
+function stair(outcomes: readonly Outcome[]): Difficulty[] {
+  const labels: Difficulty[] = [];
+  let label: Difficulty = "medium";
+  for (const outcome of outcomes) {
+    labels.push(label);
+    label = nextStep(label, outcome);
+  }
+  return labels;
+}
+
+const rate = (labels: readonly Difficulty[], outcomes: readonly Outcome[]) =>
+  estimate(
+    labels.map((label, i) => ({
+      difficulty: DIFFICULTY[label],
+      outcome: outcomes[i],
+    })),
+  );
+
+test("a better outcome never lowers the score", () => {
+  for (let seed = 1; seed <= 100; seed++) {
+    const outcomes = drawn(random(`better:${seed}`), SIZE);
+    const labels = stair(outcomes);
+    const { theta } = rate(labels, outcomes);
+    for (const [i, outcome] of outcomes.entries()) {
+      if (outcome === 3) continue;
+      const better = [...outcomes];
+      better[i] = (outcome + 1) as Outcome;
+      expect(
+        rate(labels, better).theta,
+        `${outcomes}, puzzle ${i + 1} better`,
+      ).toBeGreaterThanOrEqual(theta - EPS);
+    }
+  }
+});
+
+test("all unsolved and all fastest stay within 55 to 145", () => {
+  const [worst, best] = ([0, 3] as const).map((outcome) => {
+    const outcomes = always(outcome);
+    const { theta, se } = rate(stair(outcomes), outcomes);
+    const score = scoreOf(theta);
+    for (const shown of [score, ...rangeOf(score, marginOf(se))]) {
+      expect(shown).toBeGreaterThanOrEqual(55);
+      expect(shown).toBeLessThanOrEqual(145);
+    }
+    return score;
+  });
+  expect(worst).toBeLessThan(best);
+});
+
+test("today's levels give 10 puzzles of 10 types, whatever the outcomes", () => {
+  const levels = stamp(
+    readLevelFiles(ROOT).map((l) => l.file),
+    "2026-12-24",
+  );
+  const known = new Map<string, boolean>();
+  const canVary = (level: Level): boolean => {
+    const exam = levelType(level.type)?.exam;
+    const can = known.get(level.id) ?? (!!exam && varies(exam, level));
+    known.set(level.id, can);
+    return can;
+  };
+
+  for (let seed = 1; seed <= 20; seed++) {
+    const next = random(`picks:${seed}`);
+    for (const outcomes of [always(0), always(3), drawn(next, SIZE)]) {
+      const usedTypes = new Set<string>();
+      let wanted: Difficulty = "medium";
+      for (const [i, outcome] of outcomes.entries()) {
+        const at = `seed ${seed}, outcomes ${outcomes}, puzzle ${i + 1}`;
+        const level = pickLevel({
+          levels,
+          wanted,
+          usedTypes,
+          met: new Map(),
+          solved: new Set(),
+          canVary,
+          next,
+        });
+        if (!level) throw new Error(`${at}: no level`);
+        expect(canVary(level), `${at}: ${level.id} can vary`).toBe(true);
+        expect(usedTypes, `${at}: type`).not.toContain(level.type);
+        usedTypes.add(level.type);
+        wanted = nextStep(level.difficulty, outcome);
+      }
+    }
+  }
+});
+
+test("a level never met goes first, then the one met longest ago", () => {
+  const level = (id: string) => ({ id, type: id, difficulty: "hard" as const });
+  const levels = ["lately", "never", "long-ago", "between"].map(level);
+  for (let seed = 1; seed <= 20; seed++) {
+    const next = random(`met:${seed}`);
+    const usedTypes = new Set<string>();
+    const order = levels.map(() => {
+      const picked = pickLevel({
+        levels,
+        wanted: "hard",
+        usedTypes,
+        met: new Map([
+          ["lately", 3000],
+          ["long-ago", 1000],
+          ["between", 2000],
+        ]),
+        // Solved in normal play counts only among equals.
+        solved: new Set(["never", "long-ago"]),
+        canVary: () => true,
+        next,
+      });
+      usedTypes.add(picked?.type ?? "");
+      return picked?.id;
+    });
+    expect(order).toEqual(["never", "long-ago", "between", "lately"]);
+  }
+});
+
+test("quitting never scores better than playing on and failing", () => {
+  for (let seed = 1; seed <= 40; seed++) {
+    const next = random(`quit:${seed}`);
+    for (let k = 0; k < SIZE; k++) {
+      const played = drawn(next, k);
+      const at = `stopped after ${k}: ${played}`;
+      const labels = stair(played);
+      const label = labels.at(-1);
+      const last = label && { label, outcome: played[k - 1] };
+      const failing = [...played, ...always(0, SIZE - k)];
+      const quit = rate([...labels, ...unplayed(last, SIZE - k)], failing);
+
+      expect(quit, at).toEqual(rate(stair(failing), failing));
+      for (let i = 0; i < 10; i++) {
+        const other = [...played, ...drawn(next, SIZE - k)];
+        expect(quit.theta, `${at}, against ${other}`).toBeLessThanOrEqual(
+          rate(stair(other), other).theta + EPS,
+        );
+      }
+    }
+  }
+});
+
+test("an average is of the last 3 tests' thetas, not of their scores", () => {
+  /** A test that ended on that day, `points` from a score of 100. */
+  const finished = (day: string, points: number) => ({
+    week: day,
+    finishedAt: Date.parse(day),
+    theta: SCALE.mean + (SCALE.sd * points) / 15,
+    se: 0.4,
+  });
+  // As scores 101, 101 and 100, whose mean would round to 101.
+  const last = [
+    finished("2026-12-21", 0.6),
+    finished("2026-12-07", 0.6),
+    finished("2026-12-14", 0.1),
+  ];
+  const older = finished("2026-11-30", 40);
+  const from = "2026-11-30";
+  expect(averageOf([...last, older], from)).toMatchObject({
+    score: 100,
+    tests: 3,
+  });
+  // Before the window a test does not count, even when there are fewer than 3.
+  const before = finished("2026-11-23", 40);
+  expect(averageOf([before, last[2]], from)).toMatchObject({
+    score: 100,
+    tests: 1,
+  });
+});
