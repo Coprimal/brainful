@@ -1034,9 +1034,10 @@ code {
   inset: 0;
   z-index: 50;
   display: flex;
-  align-items: center;
+  /* Near the top, as the guide (help.css): it stays put when its content grows */
+  align-items: flex-start;
   justify-content: center;
-  padding: var(--space-4);
+  padding: 8dvh var(--space-4) var(--space-4);
 }
 
 .backdrop__bg {
@@ -1057,7 +1058,7 @@ code {
   flex-direction: column;
   width: 100%;
   max-width: 380px;
-  max-height: calc(100dvh - 2 * var(--space-4));
+  max-height: calc(92dvh - var(--space-4));
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
