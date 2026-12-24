@@ -1,0 +1,46 @@
+{
+  "id": "wh-e01",
+  "type": "wheel",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Turn the turntable to make a way. Reach the flag.",
+    "vi": "Xoay bàn xoay để mở đường. Hãy tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "The flag is two steps higher than you. Go round to an arm that is one step high.",
+      "vi": "Lá cờ cao hơn bạn hai bậc. Hãy đi vòng tới một tay đỡ cao một bậc."
+    },
+    {
+      "en": "Stand on that arm and turn: it carries you to the flag's side.",
+      "vi": "Đứng lên tay đỡ đó rồi xoay: nó chở bạn sang cạnh lá cờ."
+    }
+  ],
+  "data": {
+    "ground": [
+      "2...",
+      "2...",
+      "0...",
+      "0000"
+    ],
+    "items": [
+      "....",
+      "F...",
+      "S...",
+      "...."
+    ],
+    "wheels": [
+      {
+        "x": 2,
+        "y": 1,
+        "middle": 2,
+        "arms": "211-"
+      }
+    ]
+  }
+}

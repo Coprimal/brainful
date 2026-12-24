@@ -1,0 +1,60 @@
+{
+  "id": "wh-h01",
+  "type": "wheel",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Turn the turntables to make a way. Take both gems, then reach the flag.",
+    "vi": "Xoay hai bàn xoay để mở đường. Lấy cả hai viên ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "Take the gem on the lowest floor first: the arms of height 0 on both turntables carry you there.",
+      "vi": "Lấy viên ngọc ở nền thấp nhất trước: các tay đỡ cao 0 của hai bàn xoay chở bạn tới đó."
+    },
+    {
+      "en": "The other gem and the flag are at height 3. Climb by steps: a block of height 1, then the arm of height 2, then the arm of height 3.",
+      "vi": "Viên ngọc kia và lá cờ ở độ cao 3. Hãy leo từng bậc: khối cao 1, rồi tay đỡ cao 2, rồi tay đỡ cao 3."
+    },
+    {
+      "en": "Ride the arm of height 2 until it points at the other turntable. Then turn that one until its highest arm is next to you.",
+      "vi": "Đứng trên tay đỡ cao 2 và xoay cho tới khi nó hướng về bàn xoay kia. Rồi xoay bàn xoay kia cho tới khi tay cao nhất của nó nằm cạnh bạn."
+    }
+  ],
+  "data": {
+    "ground": [
+      "111333",
+      "111333",
+      "......",
+      "......",
+      "......",
+      "003111"
+    ],
+    "items": [
+      ".....F",
+      ".....G",
+      "......",
+      "......",
+      "......",
+      "G....S"
+    ],
+    "wheels": [
+      {
+        "x": 1,
+        "y": 3,
+        "middle": 2,
+        "arms": "-0-2"
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "middle": 0,
+        "arms": "30-0"
+      }
+    ]
+  }
+}

@@ -48,6 +48,7 @@ import * as swap from "./types/swap.ts";
 import * as trail from "./types/trail.ts";
 import * as twist from "./types/twist.ts";
 import * as water from "./types/water.ts";
+import * as wheel from "./types/wheel.ts";
 
 export type LevelType = {
   schema: z.ZodType;
@@ -131,6 +132,7 @@ export const registry = {
   slice,
   beam,
   water,
+  wheel,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

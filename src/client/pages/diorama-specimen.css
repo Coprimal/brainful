@@ -1,30 +1,5 @@
-/* Look gate of four planned types (DioramaSpecimen.tsx); colors from --board-*. */
+/* Look gate of three planned types (DioramaSpecimen.tsx); colors from --board-*. */
 
-.diorama-well {
-  fill: color-mix(in oklab, var(--board-ink) 62%, var(--board-cell));
-}
-
-.diorama-disc {
-  fill: color-mix(
-    in oklab,
-    color-mix(in oklab, var(--board-ink) 40%, var(--board-key-4)) 70%,
-    var(--board-cell)
-  );
-}
-
-.diorama-socket {
-  fill: color-mix(in oklab, var(--board-ink) 72%, var(--board-key-4));
-}
-
-.diorama-pin {
-  fill: color-mix(in oklab, var(--board-ink) 58%, var(--board-key-4));
-}
-
-.diorama-pin.is-top {
-  fill: color-mix(in oklab, var(--board-ink) 34%, var(--board-key-4));
-}
-
-.diorama-turn,
 .diorama-go {
   fill: var(--board-cell);
   stroke: color-mix(in oklab, var(--board-ink) 42%, transparent);

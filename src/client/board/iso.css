@@ -30,6 +30,17 @@
   .iso__drag {
     display: flex;
   }
+
+  /* From the right edge, or it is wider than a narrow window */
+  .iso__drag[data-tip]::before {
+    left: auto;
+    right: 0;
+    transform: translateY(-2px);
+  }
+
+  .iso__drag[data-tip]:hover::before {
+    transform: none;
+  }
 }
 
 .iso__board {
