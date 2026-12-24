@@ -27,20 +27,26 @@
   stroke-linejoin: round;
 }
 
-.iso__cursor {
-  display: none;
-  fill: none;
-  stroke: var(--board-accent);
-  stroke-width: 3;
+.iso__mark {
+  pointer-events: none;
+}
+
+.iso__tint {
+  fill: color-mix(in oklab, var(--board-path) 26%, var(--board-cell));
+  stroke: color-mix(in oklab, var(--board-path) 45%, var(--board-cell));
+  stroke-width: 1;
   stroke-linejoin: round;
 }
 
-.iso__board[data-kbd] .iso__cursor {
-  display: inline;
+.iso__bracket {
+  fill: none;
+  stroke: var(--board-path);
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 
-/* The cursor shows where the keys are, better than a ring round it all */
-.iso__board[data-kbd]:has(.iso__cursor):focus-visible {
+/* The mark shows where the keys are, better than a ring round it all */
+.iso__board[data-kbd]:has(.iso__mark):focus-visible {
   outline: none;
 }
 

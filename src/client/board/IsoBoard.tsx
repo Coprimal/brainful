@@ -63,8 +63,6 @@ type Props = {
   h: number;
   /** The highest point ever drawn, in steps. */
   top: number;
-  camera?: number;
-  step?: number;
   items: readonly IsoItem[];
   /** The board's label for screen readers, with its keys (not Q and E). */
   name: string;
@@ -72,8 +70,8 @@ type Props = {
   say?: string;
   /** Only turning is left. */
   review?: boolean;
-  /** The item the keys are on. */
-  cursor?: string;
+  /** The item whose top is marked: where a walker stands or the keys are. */
+  mark?: string;
   onTap?: (id: string) => void;
   /** An arrow, W, A, S, D (`isRepeat`: held down) or a swipe, on the grid. */
   onStep?: (dir: Dir, isRepeat: boolean) => void;
@@ -86,6 +84,44 @@ const ink = (color: string, share: number) =>
 
 const line = (points: readonly Point[]) =>
   points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+
+/** The marked top: a soft tint, and a bracket round each of its corners. */
+function Mark({ view, box }: { view: View; box: Box }) {
+  /** A point `u`, `v` of the way over the top. */
+  const on = (u: number, v: number) =>
+    line([
+      project(
+        view,
+        box.x0 + (box.x1 - box.x0) * u,
+        box.y0 + (box.y1 - box.y0) * v,
+        box.z1,
+      ),
+    ]);
+  const IN = 0.13;
+  const bend = 0.13;
+  const arm = 0.23;
+  const corners = [
+    [IN, IN, 1, 1],
+    [1 - IN, IN, -1, 1],
+    [1 - IN, 1 - IN, -1, -1],
+    [IN, 1 - IN, 1, -1],
+  ] as const;
+  return (
+    <g class="iso__mark">
+      <path
+        class="iso__tint"
+        d={`M${on(0, 0)}L${on(1, 0)}L${on(1, 1)}L${on(0, 1)}z`}
+      />
+      {corners.map(([u, v, du, dv]) => (
+        <path
+          key={`${du}${dv}`}
+          class="iso__bracket"
+          d={`M${on(u + du * arm, v)}L${on(u + du * bend, v)}Q${on(u, v)} ${on(u, v + dv * bend)}L${on(u, v + dv * arm)}`}
+        />
+      ))}
+    </g>
+  );
+}
 
 /** The two buttons that turn a 3D board, under it. */
 export function TurnButtons({ turn }: Pick<Clock, "turn">) {
@@ -113,7 +149,7 @@ export function TurnButtons({ turn }: Pick<Clock, "turn">) {
 }
 
 export function IsoBoard(props: Props) {
-  const { w, h, top, camera, step, items, review, cursor } = props;
+  const { w, h, top, items, review, mark } = props;
   const t = useT();
   const rootRef = useRef<SVGSVGElement>(null) as RefObject<SVGSVGElement>;
 
@@ -123,7 +159,7 @@ export function IsoBoard(props: Props) {
       moving[id] = { x: box.x0, y: box.y0, z: box.z0, room };
   const clock = useIsoClock(moving);
 
-  const view: View = { w, h, top, camera, step, angle: clock.angle };
+  const view: View = { w, h, top, angle: clock.angle };
   const size = viewSize(view, BOARD_MAX);
   const boxes = items.map(({ id, box: b }) => {
     const s = clock.spot(id);
@@ -227,14 +263,9 @@ export function IsoBoard(props: Props) {
                     }}
                   />
                 ))}
+              {item.id === mark && <Mark view={view} box={box} />}
               {item.deco?.((x, y, z) =>
                 project(view, box.x0 + x, box.y0 + y, box.z0 + z),
-              )}
-              {item.id === cursor && (
-                <polygon
-                  class="iso__cursor"
-                  points={line(faces[faces.length - 1]?.points ?? [])}
-                />
               )}
             </g>
           );

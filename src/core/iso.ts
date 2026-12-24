@@ -23,14 +23,14 @@ export type View = {
   top: number;
   /** How far the board is turned, in degrees (HOME_ANGLE at the start). */
   angle: number;
-  /** How high the camera stands, in degrees, and a step's height in cells. */
-  camera?: number;
+  /** A step's height in cells, when not STEP. */
   step?: number;
 };
 
 /** Board units to a cell's edge. */
 export const UNIT = 56;
 export const HOME_ANGLE = 30;
+/** How high the camera stands, in degrees. */
 export const CAMERA = 45;
 export const STEP = 0.8;
 /** How far the floor's slabs reach below 0, in steps. */
@@ -62,7 +62,7 @@ export function cellBox(
 export function project(view: View, x: number, y: number, z: number): Point {
   const sin = Math.sin(rad(view.angle));
   const cos = Math.cos(rad(view.angle));
-  const camera = rad(view.camera ?? CAMERA);
+  const camera = rad(CAMERA);
   const dx = x - view.w / 2;
   const dy = y - view.h / 2;
   const up = z * (view.step ?? STEP) * Math.cos(camera);
@@ -238,7 +238,7 @@ export type ViewSize = {
 
 /** The room a board needs; the same at every angle, so a turn moves nothing. */
 export function viewSize(view: View, maxWidth: number): ViewSize {
-  const camera = rad(view.camera ?? CAMERA);
+  const camera = rad(CAMERA);
   const rise = (view.step ?? STEP) * Math.cos(camera) * UNIT;
   const across = (Math.hypot(view.w, view.h) / 2) * UNIT;
   const deep = across * Math.sin(camera);

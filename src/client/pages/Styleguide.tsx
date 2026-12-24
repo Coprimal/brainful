@@ -49,7 +49,6 @@ addMessages({
     "styleguide.badges": "Badges",
     "styleguide.party": "Unlock {n}",
     "styleguide.iso": "3D board",
-    "styleguide.isoOther": "The same, seen from higher up",
   },
   vi: {
     "styleguide.title": "Hướng dẫn kiểu dáng",
@@ -77,7 +76,6 @@ addMessages({
     "styleguide.badges": "Huy hiệu",
     "styleguide.party": "Mở khóa {n}",
     "styleguide.iso": "Bàn chơi 3D",
-    "styleguide.isoOther": "Cùng bàn đó, nhìn từ cao hơn",
   },
 });
 
@@ -746,23 +744,17 @@ function IsoSection() {
       y: Math.min(5, Math.max(0, p.y + dy)),
     }));
   };
-  const board = { w: 6, h: 6, top: 4, items };
   return (
     <Section title={t("styleguide.iso")}>
       <IsoBoard
-        {...board}
+        w={6}
+        h={6}
+        top={4}
+        items={items}
         name={t("styleguide.sampleTitle")}
-        cursor={`${x},${y}`}
+        mark={`${x},${y}`}
         onStep={go}
         onTap={(id) => setLifted((was) => (was === id ? "" : id))}
-      />
-      <h3 class="sg-sub">{t("styleguide.isoOther")}</h3>
-      <IsoBoard
-        {...board}
-        camera={55}
-        step={0.6}
-        name={t("styleguide.isoOther")}
-        onStep={go}
       />
     </Section>
   );
@@ -785,6 +777,7 @@ function BoardThemes() {
               h={6}
               top={4}
               items={isoItems(4, 5)}
+              mark="4,5"
               name={name}
               review
             />
