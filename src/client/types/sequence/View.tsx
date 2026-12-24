@@ -40,13 +40,15 @@ type Play = {
   typed: Typed;
   /** The row chosen. */
   at: number;
+  /** The row was just chosen or checked: the next digit writes over its number. */
+  over: boolean;
   /** Rows whose clue a hint has shown. */
   told: readonly number[];
   /** How many were right at the last check, until a number changes. */
   right: number | null;
   solved: boolean;
 };
-type Step = Pick<Play, "typed" | "at">;
+type Step = Pick<Play, "typed" | "at" | "over">;
 
 export default function SequenceView(props: ViewProps) {
   const { level, locale, mode, onSubmit, resetKey, undoKey, onCanUndo } = props;
@@ -57,6 +59,7 @@ export default function SequenceView(props: ViewProps) {
   const fresh = (): Play => ({
     typed: review ? reviewTyped(d, submission) : startOf(d),
     at: 0,
+    over: false,
     told: [],
     right: null,
     solved: false,
@@ -70,7 +73,7 @@ export default function SequenceView(props: ViewProps) {
   const [shake, setShake] = useState(false);
   const boardRef = useRef<HTMLDivElement>(null);
 
-  const { typed, at, told, right, solved } = play;
+  const { typed, at, over, told, right, solved } = play;
   const all = d.rows.length;
 
   const show = (next: Partial<Play>) => {
@@ -81,13 +84,20 @@ export default function SequenceView(props: ViewProps) {
   /** One step that Undo takes back. */
   const write = (digits: string, to = playRef.current.at) => {
     const now = playRef.current;
-    if (review || now.solved || now.typed[to] === digits) return;
-    past.current.push({ typed: now.typed, at: to });
-    show({ typed: put(now.typed, to, digits), at: to, right: null });
+    if (review || now.solved) return;
+    if (now.typed[to] === digits) return show({ over: false });
+    past.current.push({ typed: now.typed, at: to, over: now.over });
+    show({
+      typed: put(now.typed, to, digits),
+      at: to,
+      over: false,
+      right: null,
+    });
   };
   const enter = (key: number | "erase") => {
-    const digits = playRef.current.typed[playRef.current.at] ?? "";
-    write(key === "erase" ? digits.slice(0, -1) : type(digits, key));
+    const now = playRef.current;
+    const digits = now.typed[now.at] ?? "";
+    write(key === "erase" ? digits.slice(0, -1) : type(digits, key, now.over));
   };
   /** Goes to an empty box while there is one; then hands the round in. */
   const check = () => {
@@ -98,7 +108,7 @@ export default function SequenceView(props: ViewProps) {
     const round = submissionOf(now.typed);
     if (!round) return;
     if (onSubmit(round).ok) return show({ solved: true, right: null });
-    show({ right: rightOf(d, now.typed) });
+    show({ right: rightOf(d, now.typed), over: true });
     setFails((f) => f + 1);
     setShake(true);
   };
@@ -133,7 +143,11 @@ export default function SequenceView(props: ViewProps) {
     const now = playRef.current;
     const hint = nextHint(d, now.typed, now.at, now.told);
     if (hint?.kind === "tell")
-      return show({ at: hint.at, told: [...now.told, hint.at] });
+      return show({
+        at: hint.at,
+        over: true,
+        told: [...now.told, hint.at],
+      });
     if (hint) write(hint.digits, hint.at);
     if (rightOf(d, playRef.current.typed) === all) check();
   }, [hintKey]);
@@ -155,7 +169,10 @@ export default function SequenceView(props: ViewProps) {
     // Enter belongs to whatever has the focus, so the board takes it.
     boardRef.current?.focus({ preventScroll: true });
     if (turn)
-      show({ at: Math.min(all - 1, Math.max(0, playRef.current.at + turn)) });
+      show({
+        at: Math.min(all - 1, Math.max(0, playRef.current.at + turn)),
+        over: true,
+      });
     else if (key !== null) enter(key);
     else if (!e.repeat) check();
   };
@@ -190,7 +207,11 @@ export default function SequenceView(props: ViewProps) {
             <button
               key={i}
               type="button"
-              class="sequence__row"
+              class={
+                over && i === at && typed[i] && !review && !solved
+                  ? "sequence__row is-over"
+                  : "sequence__row"
+              }
               style={{ "--row": `${i}` }}
               tabIndex={-1}
               disabled={review}
@@ -201,7 +222,7 @@ export default function SequenceView(props: ViewProps) {
                 list: row.shown.join(", "),
                 typed: typed[i] || t("sequence.none"),
               })}${review && rule ? `. ${ruleText(rule, locale)}` : ""}`}
-              onClick={() => press(() => show({ at: i }))}
+              onClick={() => press(() => show({ at: i, over: true }))}
             >
               <RowLine
                 shown={row.shown}

@@ -47,6 +47,13 @@
   box-shadow: inset 0 0 0 0.5px var(--board-accent);
 }
 
+/* Its number is selected: the next digit writes over it */
+.sequence__row.is-over .seq-line__box > span {
+  padding: 3px 2px;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--board-accent) 24%, transparent);
+}
+
 .sequence__board.is-solved .sequence__row {
   background: none;
 }

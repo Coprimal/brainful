@@ -67,6 +67,11 @@ describe("sequence round", () => {
     ]);
   });
 
+  it("starts a new number over a wrong one, also with three digits", () => {
+    expect(type(type(type("253", 2, true), 4), 3)).toBe("243");
+    expect(type("151", 1, true)).toBe("1");
+  });
+
   it("finds the next empty box, counts the right ones, reads a review", () => {
     const { d } = LEVELS[0] as { d: SequenceData };
     const right = d.rows.map((row) => String(row.next));

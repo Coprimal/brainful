@@ -21,9 +21,10 @@ export const startOf = (d: SequenceData): Typed => d.rows.map(() => "");
 
 const DIGITS = String(MAX_NUMBER).length;
 
-/** The number with one more digit; the same text when it takes no more. */
-export function type(digits: string, n: number): string {
-  if (digits === "0") return String(n);
+/** The number with one more digit, or with `over` a new number that starts
+ * with it; the same text when it takes no more. */
+export function type(digits: string, n: number, over = false): string {
+  if (over || digits === "0") return String(n);
   return digits.length >= DIGITS ? digits : digits + n;
 }
 
