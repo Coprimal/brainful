@@ -2,7 +2,8 @@ import { Cut, Hole, type MedalShape } from "../../badges/Medal";
 import type { ArtProps } from "../registry.ts";
 
 // The recall type's signature tile (Home cards, styleguide): three squares of
-// a grid lit one after the other, the last one brightest. Not a real level.
+// a dark grid lit one after the other, the last one brightest: the accent is too
+// light to show on white squares. Not a real level.
 // Eager (entry.ts), so it imports nothing heavy.
 
 const RECALL = "var(--accent-recall)";
@@ -11,7 +12,7 @@ const S = 12;
 const STEP = 14.1;
 const X = 3.9;
 /** How bright each square is, in percent, row by row. */
-const LIT = [36, 0, 0, 0, 68, 0, 0, 0, 100];
+const LIT = [50, 0, 0, 0, 75, 0, 0, 0, 100];
 
 export function RecallArt({ size = 48 }: ArtProps) {
   return (
@@ -37,7 +38,7 @@ export function RecallArt({ size = 48 }: ArtProps) {
           height={S}
           rx="3.4"
           style={{
-            fill: `color-mix(in oklab, ${RECALL} ${pct}%, var(--surface))`,
+            fill: `color-mix(in oklab, ${RECALL} ${pct}%, var(--navy-600))`,
           }}
         />
       ))}
