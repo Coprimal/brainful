@@ -92,8 +92,14 @@
   /* Status: done, solved (the guide's success check) */
   --success: var(--mint-600);
 
-  /* Behind the Puzzle of the Day: light sky, turquoise and mint; ink text on it */
-  --today: linear-gradient(100deg in oklab, #afd6ff, #b4f0e7 55%, #c4f8d4);
+  /* Behind the Puzzle of the Day, one per day (lookOfDay): pale, ink text on it */
+  --today-1: linear-gradient(100deg in oklab, #afd6ff, #b4f0e7 55%, #c4f8d4);
+  --today-2: linear-gradient(100deg in oklab, #c3c8ff, #b3d6ff 55%, #aeeafb);
+  --today-3: linear-gradient(100deg in oklab, #a9efdc, #c6f4c0 55%, #ebf7b2);
+  --today-4: linear-gradient(100deg in oklab, #fccdea, #e4cdfb 55%, #c5cfff);
+  --today-5: linear-gradient(100deg in oklab, #d9ccff, #f8d0ec 55%, #ffe2cc);
+  --today-6: linear-gradient(100deg in oklab, #a8eef2, #cddcfb 55%, #f6cff0);
+  --today-7: linear-gradient(100deg in oklab, #dac8ff, #c4e0f8 55%, #b6f5d3);
 
   /* One accent per puzzle type */
   --accent-trail: var(--sky);

@@ -37,8 +37,9 @@
   margin-top: calc(-1 * var(--space-2));
 }
 
-/* Today's puzzle: one large link, always on the same fresh gradient. Not
-   the type's accent: a red or yellow one would look like an error or a warning. */
+/* Today's puzzle: one large link, on a fresh gradient that changes daily.
+   Not the type's accent: a red or yellow one would look like an error or a
+   warning. */
 .day {
   display: flex;
   flex-wrap: wrap;
