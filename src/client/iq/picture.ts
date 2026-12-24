@@ -28,8 +28,10 @@ export type Shown = {
 
 /** Where the parts go. `x`: the middle of the brain, and of the texts. */
 type Layout = {
-  /** The logo and the name, in the first row: middle, and height of the logo. */
-  brand: { x: number; y: number; size: number };
+  /** The logo, in the first row: middle and height. */
+  logo: { x: number; y: number; size: number };
+  /** The address, under it: middle and baseline. */
+  link: { x: number; y: number; size: number };
   /** Of the brain: middle, top, and width of its 200 units. */
   brain: { x: number; y: number; width: number };
   /** Baselines; `width`: the most a line of text may take. */
@@ -42,55 +44,54 @@ type Layout = {
     solved: number;
   };
   scoreSize: number;
-  link: { x: number; y: number };
   note: { x: number; y: number };
 };
 
 const LAYOUTS: Record<Ratio, Layout> = {
   "1:1": {
-    brand: { x: 540, y: 98, size: 100 },
-    brain: { x: 540, y: 186, width: 410 },
+    logo: { x: 540, y: 98, size: 128 },
+    link: { x: 540, y: 210, size: 38 },
+    brain: { x: 540, y: 244, width: 424 },
     text: {
       x: 540,
       width: 920,
-      score: 708,
-      of: 776,
-      dots: 832,
-      solved: 894,
+      score: 780,
+      of: 850,
+      dots: 908,
+      solved: 970,
     },
-    scoreSize: 196,
-    link: { x: 540, y: 964 },
-    note: { x: 540, y: 1040 },
+    scoreSize: 200,
+    note: { x: 540, y: 1036 },
   },
   "3:4": {
-    brand: { x: 540, y: 146, size: 128 },
-    brain: { x: 540, y: 270, width: 600 },
+    logo: { x: 540, y: 142, size: 176 },
+    link: { x: 540, y: 290, size: 46 },
+    brain: { x: 540, y: 340, width: 610 },
     text: {
       x: 540,
       width: 920,
-      score: 1012,
-      of: 1092,
-      dots: 1164,
-      solved: 1236,
+      score: 1080,
+      of: 1162,
+      dots: 1234,
+      solved: 1306,
     },
     scoreSize: 240,
-    link: { x: 540, y: 1314 },
-    note: { x: 540, y: 1396 },
+    note: { x: 540, y: 1386 },
   },
   "4:3": {
-    brand: { x: 720, y: 136, size: 124 },
-    brain: { x: 410, y: 286, width: 560 },
+    logo: { x: 720, y: 130, size: 164 },
+    link: { x: 720, y: 270, size: 44 },
+    brain: { x: 410, y: 364, width: 560 },
     text: {
       x: 1035,
       width: 640,
-      score: 500,
-      of: 576,
-      dots: 654,
-      solved: 728,
+      score: 580,
+      of: 656,
+      dots: 734,
+      solved: 808,
     },
     scoreSize: 240,
-    link: { x: 720, y: 890 },
-    note: { x: 720, y: 980 },
+    note: { x: 720, y: 992 },
   },
 };
 
@@ -103,10 +104,6 @@ const SKY = [
   [0.09, 0.88, 18, "violet"],
   [0.92, 0.86, 24, "sun"],
 ] as const;
-
-const NAME = "Brainful";
-/** Those of the name, letter by letter, as in ui/Wordmark. */
-const LETTERS = ["#d9435d", "#2b7fd9", "#e2a228", "#1f9a72", "#263d58"];
 
 /** Draws it at full size; the promise fails when the browser cannot. */
 export async function pictureOf(ratio: Ratio, shown: Shown): Promise<Blob> {
@@ -258,37 +255,9 @@ export async function pictureOf(ratio: Ratio, shown: Shown): Promise<Blob> {
   });
   line(shown.solved, text.x, text.solved, 500, 34, color("navy-600"));
 
-  // The logo and the name
-  c.textAlign = "left";
-  c.textBaseline = "middle";
-  const { brand } = at;
-  c.font = font(700, brand.size * 0.8);
-  const space = brand.size * 0.2;
-  let x = brand.x - (brand.size + space + c.measureText(NAME).width) / 2;
-  c.drawImage(logo, x, brand.y - brand.size / 2, brand.size, brand.size);
-  x += brand.size + space;
-  [...NAME].forEach((letter, i) => {
-    c.fillStyle = LETTERS[i % LETTERS.length];
-    // By what is before it, so the letters stay as close as in the word.
-    c.fillText(letter, x + c.measureText(NAME.slice(0, i)).width, brand.y);
-  });
-
-  // The address in a pill
-  c.font = font(600, 36);
-  const pillW = c.measureText(shown.link).width + 72;
-  const pillH = 76;
-  c.fillStyle = color("surface");
-  c.beginPath();
-  c.roundRect(
-    at.link.x - pillW / 2,
-    at.link.y - pillH / 2,
-    pillW,
-    pillH,
-    pillH / 2,
-  );
-  c.fill();
-  line(shown.link, at.link.x, at.link.y, 600, 36, color("sky-600"));
-  c.textBaseline = "alphabetic";
+  const { size } = at.logo;
+  c.drawImage(logo, at.logo.x - size / 2, at.logo.y - size / 2, size, size);
+  line(shown.link, at.link.x, at.link.y, 600, at.link.size, color("sky-600"));
   line(shown.note, at.note.x, at.note.y, 500, 32, color("navy"), w * 0.85);
 
   return new Promise((resolve, reject) =>

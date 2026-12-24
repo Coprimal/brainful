@@ -61,7 +61,7 @@ export function ShareResult({
         size: String(size),
       }),
       note: t("iq.shareNote"),
-      link: `${location.host}/iq`,
+      link: location.host,
     }).then(
       (blob) => {
         if (!live) return;
