@@ -1,4 +1,12 @@
 import { utcDay, weekStart } from "../core/day.ts";
+import {
+  BOARD_TESTS,
+  boardFrom,
+  HIGH,
+  LOW,
+  POINTS,
+  SCALE,
+} from "../core/iq.ts";
 import { levelType } from "../core/registry.ts";
 import { json, NO_STORE, notFound } from "./api.ts";
 import { allLevels } from "./levels.ts";
@@ -6,9 +14,10 @@ import type { Call } from "./play.ts";
 
 // Leaderboards: rank, nickname, avatar and value, never an id. Anonymous
 // players (`hidden`) keep their rank, with an empty nickname and avatar: nothing
-// tells who they are, nor two of them apart. Equal stars go to who got there
-// first. The boards of stars are also there for one puzzle type (`?type=`): the
-// stars of its levels only, so not those of a streak or of the daily three.
+// tells who they are, nor two of them apart. Equal stars, or equal IQ scores, go
+// to who got there first. The boards of stars are also there for one puzzle type
+// (`?type=`): the stars of its levels only, so not those of a streak or of the
+// daily three. The boards of the day's puzzle and of the IQ test are not.
 
 const PAGE_SIZE = 50; // the same in src/client/boards/Board.tsx
 const CACHE_SECONDS = 30;
@@ -22,8 +31,9 @@ type Row = {
 };
 
 /**
- * Each board's `player_id, value, reached`; ?1 is its first day. `typed`: it can
- * be of one type, whose level ids are then ?3.
+ * Each board's `player_id, value, reached`; ?1 is its first day (for `iq` the
+ * Monday of its first week). `typed`: it can be of one type, whose level ids are
+ * then ?3.
  */
 const BOARDS: Record<
   string,
@@ -57,6 +67,21 @@ const BOARDS: Record<
     order: "ASC",
     typed: false,
     from: (today) => today,
+  },
+  // `averageOf` of src/core/iq.ts in SQL: the mean theta of the last tests, and
+  // only then `scoreOf`. round() and Math.round agree on all that is above 0.
+  iq: {
+    sql: () => `SELECT player_id, min(${HIGH}, max(${LOW}, round(
+        100 + ${POINTS} * (avg(theta) - (${SCALE.mean})) / ${SCALE.sd}
+      ))) AS value, max(finished_at) AS reached
+      FROM (SELECT player_id, theta, finished_at, row_number() OVER
+          (PARTITION BY player_id ORDER BY finished_at DESC, created_at DESC)
+          AS nth
+        FROM iq_tests WHERE finished_at IS NOT NULL AND week >= ?1)
+      WHERE nth <= ${BOARD_TESTS} GROUP BY player_id`,
+    order: "DESC",
+    typed: false,
+    from: boardFrom,
   },
 };
 

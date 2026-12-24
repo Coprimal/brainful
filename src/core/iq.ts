@@ -59,9 +59,10 @@ const SLOPE = 1.7;
 /** The values of theta that are weighed: -4 to 4 by 0.1. */
 const GRID = Array.from({ length: 81 }, (_, i) => (i - 40) / 10);
 
-const LOW = 55;
-const HIGH = 145;
-const POINTS = 15;
+/** The limits of a score, and the points one sd of theta is worth. */
+export const LOW = 55;
+export const HIGH = 145;
+export const POINTS = 15;
 /** Standard errors on each side of a 90 % range. */
 const Z90 = 1.645;
 
@@ -83,7 +84,7 @@ export function outcomeOf(ms: number, limitMs: number): 1 | 2 | 3 {
 }
 
 /** The chance of getting at least to outcome k; everyone gets to 0. */
-function reach(theta: number, difficulty: number, k: number): number {
+export function reach(theta: number, difficulty: number, k: number): number {
   if (k === 0) return 1;
   if (k > STEPS.length) return 0;
   return 1 / (1 + Math.exp(-SLOPE * (theta - difficulty - STEPS[k - 1])));

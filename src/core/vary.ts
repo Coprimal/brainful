@@ -17,6 +17,11 @@ export type Shuffled = <T>(list: readonly T[]) => T[];
 export type Exam = {
   /** The test's time limit in seconds. */
   seconds: readonly [easy: number, medium: number, hard: number];
+  /**
+   * The first answer handed in is final, also a wrong one: for rounds of
+   * questions, whose board says how many are right and so could be guessed.
+   */
+  once?: true;
   /** The turns this level allows; all 8 without it. */
   turns?(data: unknown): readonly Turn[];
   /** What the player sees, as text; only where the data does not say it. */

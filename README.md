@@ -24,7 +24,7 @@ and D1. New levels are welcome: see [CONTRIBUTING.md](./CONTRIBUTING.md).
 ```sh
 pnpm install
 pnpm db:local       # local database: once, and after a new migration
-pnpm db:seed        # optional: 20 fake players on the local leaderboards
+pnpm db:seed        # optional: fake players on the local leaderboards
 pnpm dev            # local dev server
 pnpm test           # vitest
 pnpm levels:check   # validates every level file
@@ -177,3 +177,8 @@ leaderboards, the home page's top 5 and the player count filled in. Their stars
 of this week and times of today are dated when it runs: run it again on another
 day. `pnpm db:seed 130` makes more, to see the leaderboards' next pages. It
 replaces only its own players; `pnpm db:seed --clear` removes them.
+
+They also have finished IQ tests. Four more players are there to sign in as, by
+the dev names `iq-0`, `iq-1`, `iq-2` and `iq-26` (see [Test user](#test-user)),
+with that many tests: these names belong to the seed, which replaces whoever
+signed in by them.

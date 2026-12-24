@@ -60,7 +60,7 @@ const adminCookie = (env: AdminEnv, value: string, maxAge: number) =>
   setCookie(env, COOKIE, value, maxAge, "Strict");
 
 /** The local development site: always in admin mode, without a password. */
-const localAdmin = (request: Request, env: AdminEnv): boolean =>
+export const localAdmin = (request: Request, env: AdminEnv): boolean =>
   env.DEV_ADMIN === "1" &&
   isLocalSite(env.APP_ORIGIN) &&
   isLocalSite(request.url);

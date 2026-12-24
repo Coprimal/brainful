@@ -187,7 +187,20 @@ const carry: Partial<Record<TypeName, Carry>> = {
     const now: Record<string, string> = { r, g, b, L, R };
     return { program: s.program.map((code) => each(code, (c) => now[c] ?? c)) };
   },
+  // A turned building has as many cubes as before.
+  cubes: (_: unknown, s: { numbers: number[] }, _turn, shuffled) => ({
+    numbers: shuffled(s.numbers),
+  }),
+  // The questions change places first, then the six options of each.
+  matrix: (_: unknown, s: { picks: number[] }, _turn, shuffled) => ({
+    picks: shuffled(s.picks).map((pick) =>
+      shuffled([0, 1, 2, 3, 4, 5]).indexOf(pick),
+    ),
+  }),
 };
+
+/** How well a 3D board can be seen, from the best to the worst. */
+const VIEWS = ["home", "turned", "lost", "never"] as const;
 
 const types = (Object.keys(registry) as TypeName[]).filter(
   (type) => levelType(type)?.exam,
@@ -210,6 +223,7 @@ describe("variants", () => {
         expect(solution, id).not.toBeNull();
         const unique = core.unique?.(data);
         const direct = core.direct?.(data);
+        const view = core.seen?.(data);
         const other = varies(exam, level);
 
         for (const turn of exam.turns?.(data) ?? TURNS)
@@ -233,6 +247,11 @@ describe("variants", () => {
             ).toEqual({ ok: true });
             expect(core.unique?.(variant), `${at}: unique`).toBe(unique);
             expect(core.direct?.(variant), `${at}: direct`).toBe(direct);
+            if (view)
+              expect(
+                VIEWS.slice(0, VIEWS.indexOf(view) + 1),
+                `${at}: as easy to see`,
+              ).toContain(core.seen?.(variant));
             if (!other) expect(lookOf(exam, variant), `${at}: look`).toBe(own);
           }
 
