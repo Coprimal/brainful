@@ -15,9 +15,11 @@ type Props = {
   steps?: readonly number[] | undefined;
   /** Instead of the steps. */
   children?: ComponentChildren;
+  /** With nothing under the numbers yet: a pale bar where the text will be. */
+  bar?: boolean;
 };
 
-export function RowLine({ shown, text, places, steps, children }: Props) {
+export function RowLine({ shown, text, places, steps, children, bar }: Props) {
   const from = places - shown.length + 1;
   return (
     <span class="seq-line" style={{ "--places": `${places}` }}>
@@ -39,6 +41,7 @@ export function RowLine({ shown, text, places, steps, children }: Props) {
         </span>
       ))}
       {children && <span class="seq-line__note">{children}</span>}
+      {bar && !children && !steps && <span class="seq-line__bar" />}
     </span>
   );
 }

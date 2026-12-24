@@ -63,12 +63,25 @@
 .seq-line__note {
   grid-row: 2;
   grid-column: 1 / -1;
-  padding: 3px 2px 2px;
+  padding: 2px 2px 1px;
   color: var(--board-ink);
   font-size: 13px;
+  font-weight: var(--weight-regular);
   line-height: 1.25;
   text-align: right;
   animation: fade-in var(--dur-base) var(--ease-out);
+}
+
+/* As long for every row: it must not tell how long the rule is */
+.seq-line__bar {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  place-self: center end;
+  width: 112px;
+  height: 8px;
+  margin-right: 2px;
+  border-radius: var(--radius-full);
+  background: color-mix(in oklab, var(--board-ink) 7%, transparent);
 }
 
 @keyframes seq-step {

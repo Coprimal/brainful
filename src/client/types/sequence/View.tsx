@@ -207,6 +207,7 @@ export default function SequenceView(props: ViewProps) {
                 shown={row.shown}
                 text={typed[i] ?? ""}
                 places={places}
+                bar
                 steps={
                   !review && clue && "steps" in clue ? clue.steps : undefined
                 }
