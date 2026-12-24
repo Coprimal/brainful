@@ -83,9 +83,10 @@ export function direct(data: unknown): boolean {
 /**
  * How well the board can be seen at the start; a cell counts from half of its
  * top on, a crate stands for the cell under it. `home`: every cell in the
- * first view. `never`: a cell the solution needs is hidden in all four views.
+ * first view. `lost`: the walker, the flag or a crate is hidden in the first
+ * view. `never`: a cell the solution needs is hidden in all four views.
  */
-export function seen(data: unknown): "home" | "turned" | "never" {
+export function seen(data: unknown): "home" | "turned" | "lost" | "never" {
   const board = parseBoard(data);
   if (!board) return "never";
   const { w, h, ground } = board;
@@ -109,7 +110,9 @@ export function seen(data: unknown): "home" | "turned" | "never" {
     board.flag,
     ...states.flatMap((s) => [s.at, ...s.crates.map((c) => c.cell)]),
   ]);
-  return [...needed].every((i) => [0, 1, 2, 3].some((q) => isSeen(i, q)))
-    ? "turned"
-    : "never";
+  if (![...needed].every((i) => [0, 1, 2, 3].some((q) => isSeen(i, q)))) {
+    return "never";
+  }
+  const pieces = [board.start, board.flag, ...board.crates];
+  return pieces.every((i) => isSeen(i, 0)) ? "turned" : "lost";
 }

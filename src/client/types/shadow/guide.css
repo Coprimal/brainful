@@ -1,0 +1,12 @@
+/* The Shadows guide; its rows are iso-demo.css. */
+
+.shadowg {
+  display: contents;
+}
+
+.shadowg-count {
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}

@@ -31,6 +31,8 @@ export type IsoItem = {
   ghost?: boolean;
   /** It glides to a new place; `room`: how far before it meets the next cell. */
   room?: number;
+  /** Called once, with its group, when it comes: hand in a fixed function. */
+  onCome?: (el: SVGGElement | null) => void;
   /** Drawn over the faces, in board units. */
   deco?: (at: At) => ComponentChildren;
 };
@@ -125,7 +127,7 @@ export function Drawing({
         const box = boxes[i] as Box;
         const { color } = item;
         return (
-          <g key={item.id} opacity={item.opacity}>
+          <g key={item.id} ref={item.onCome} opacity={item.opacity}>
             {color &&
               facesOf(view, box).map((f) => (
                 <polygon
@@ -161,12 +163,15 @@ const PAD = 2;
  */
 export function IsoPicture({
   scale,
+  back,
   over,
   ...scene
 }: Scene & {
   scale: number;
+  /** Drawn behind everything. */
+  back?: (view: View) => ComponentChildren;
   /** Drawn in front of everything, at grid points. */
-  over?: (at: At) => ComponentChildren;
+  over?: (at: At, view: View) => ComponentChildren;
 }) {
   const [, boxes] = useBoxes(scene.items);
   const view: View = { ...scene, angle: HOME_ANGLE };
@@ -184,13 +189,14 @@ export function IsoPicture({
       aria-hidden="true"
       focusable="false"
     >
+      {back?.(view)}
       <Drawing
         view={view}
         items={scene.items}
         boxes={boxes}
         mark={scene.mark}
       />
-      {over?.((x, y, z) => project(view, x, y, z))}
+      {over?.((x, y, z) => project(view, x, y, z), view)}
     </svg>
   );
 }

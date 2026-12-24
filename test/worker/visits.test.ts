@@ -1,0 +1,200 @@
+import { env as testEnv } from "cloudflare:workers";
+import { beforeEach, expect, it } from "vitest";
+import { addDays, utcDay } from "../../src/core/day.ts";
+import {
+  board,
+  call,
+  cookieOf,
+  get,
+  JSON_HEADERS,
+  post,
+  signIn,
+  withEnv,
+} from "./helpers.ts";
+
+const ADMIN_PASSWORD = "test-only-password";
+const site = withEnv({
+  DEV_LOGIN: "1",
+  ADMIN_PASSWORD,
+  ADMIN_LOGINS: { limit: async () => ({ success: true }) },
+});
+const IP = "203.0.113.77";
+const IPHONE =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
+const EDGE =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 Edg/130.0.0.0";
+const TODAY = utcDay(Date.now());
+let admin = "";
+
+beforeEach(async () => {
+  await testEnv.DB.batch([
+    testEnv.DB.prepare("DELETE FROM visit_counts"),
+    testEnv.DB.prepare("DELETE FROM play_counts"),
+  ]);
+  const login = { password: ADMIN_PASSWORD };
+  const res = await post("/api/admin/login", login, "", site);
+  admin = cookieOf(res, "bf_admin") ?? "";
+});
+
+/** Posts a report as a browser would; its status. */
+const report = async (
+  path: string,
+  body: object,
+  { agent = IPHONE, cookie = "", country = "VN" } = {},
+) => {
+  const headers = {
+    ...JSON_HEADERS,
+    Cookie: cookie,
+    "User-Agent": agent,
+    "CF-Connecting-IP": IP,
+  };
+  const init = { method: "POST", headers, body: JSON.stringify(body) };
+  return (await call(path, { ...init, cf: { country } } as RequestInit, site))
+    .status;
+};
+const visit = (referrer = "", signedIn = false, by = {}) =>
+  report("/api/visits", { referrer, signedIn }, by);
+const played = (more: object = {}, by = {}) =>
+  report(
+    "/api/plays",
+    { type: board.type, seconds: 10, started: true, solved: false, ...more },
+    by,
+  );
+
+const setCount = (day: string, name: string, value: string, n: number) =>
+  testEnv.DB.prepare("INSERT INTO visit_counts VALUES (?, ?, ?, ?)").bind(
+    day,
+    name,
+    value,
+    n,
+  );
+
+type Totals = {
+  counts: { name: string; value: string; n: number }[];
+  [key: string]: unknown;
+};
+const totals = async () => {
+  const res = await get("/api/admin/visits", admin, site);
+  expect(res.status).toBe(200);
+  expect(res.headers.get("Cache-Control")).toBe("private, no-store");
+  return (await res.json()) as Totals;
+};
+const referrers = async () =>
+  Object.fromEntries(
+    (await totals()).counts
+      .filter(({ name }) => name === "referrer")
+      .map(({ value, n }) => [value, n]),
+  );
+/** Every row of both tables. */
+const stored = async () =>
+  (
+    await testEnv.DB.batch<Record<string, unknown>>([
+      testEnv.DB.prepare("SELECT * FROM visit_counts"),
+      testEnv.DB.prepare("SELECT * FROM play_counts"),
+    ])
+  ).flatMap((r) => r.results);
+
+it("adds visits and plays to the totals, and stores nobody", async () => {
+  expect(await visit("www.Example.com")).toBe(200);
+  expect(await visit("example.com", true, { agent: EDGE })).toBe(200);
+  expect(await visit("", false, { country: "T1" })).toBe(200);
+  expect(await played()).toBe(200);
+  expect(await played({ started: false, solved: true, seconds: 5 })).toBe(200);
+  expect(await totals()).toEqual({
+    today: TODAY,
+    days: [{ day: TODAY, n: 3 }],
+    counts: [
+      { name: "browser", value: "safari", n: 2 },
+      { name: "country", value: "VN", n: 2 },
+      { name: "device", value: "phone", n: 2 },
+      { name: "player", value: "guest", n: 2 },
+      { name: "referrer", value: "example.com", n: 2 },
+      { name: "browser", value: "edge", n: 1 },
+      { name: "country", value: "other", n: 1 },
+      { name: "device", value: "computer", n: 1 },
+      { name: "player", value: "member", n: 1 },
+      { name: "referrer", value: "direct", n: 1 },
+    ],
+    plays: [{ type: board.type, starts: 1, solves: 1, seconds: 15 }],
+    full: [],
+  });
+  const rows = JSON.stringify(await stored());
+  for (const text of [IP, "Mozilla", "18_0", "130.0"]) {
+    expect(rows).not.toContain(text);
+  }
+});
+
+it("keeps junk out of the totals", async () => {
+  expect(await played({ type: "toString" })).toBe(400);
+  expect(await played({ seconds: -1 })).toBe(400);
+  expect(await visit(null as unknown as string)).toBe(400);
+  expect(await visit("", false, { agent: "Googlebot/2.1" })).toBe(200);
+  expect(await stored()).toEqual([]);
+
+  expect(await played({ seconds: 1e9 })).toBe(200);
+  expect((await totals()).plays).toMatchObject([{ seconds: 1800 }]);
+
+  const hosts = ["10.0.0.1", "[::1]", "intranet", "nas.local", "<b>.com"];
+  for (const host of [...hosts, `${"a".repeat(100)}.com`]) await visit(host);
+  expect(await referrers()).toEqual({ other: 6 });
+});
+
+it("names at most 50 domains a day", async () => {
+  await testEnv.DB.batch(
+    Array.from({ length: 49 }, (_, i) =>
+      setCount(TODAY, "referrer", `site${i}.com`, 1),
+    ),
+  );
+  for (const host of ["last.com", "late.com", "last.com", ""]) {
+    await visit(host);
+  }
+  const named = await referrers();
+  expect(named).toMatchObject({ "last.com": 2, other: 1, direct: 1 });
+  expect(Object.keys(named)).toHaveLength(52);
+});
+
+it("counts nothing once the day's writes are spent", async () => {
+  await setCount(TODAY, "writes", "", 39_999).run();
+  // The first one pays, but is over the budget already.
+  for (let i = 0; i < 2; i++) {
+    expect(await visit("example.com")).toBe(200);
+    expect(await played()).toBe(200);
+  }
+  expect(await stored()).toEqual([
+    { day: TODAY, name: "writes", value: "", n: 40_005 },
+  ]);
+  expect(await totals()).toMatchObject({ days: [], full: [TODAY] });
+});
+
+it("shows 30 days and deletes what is older than 13 months", async () => {
+  const at = (days: number) => addDays(TODAY, -days);
+  await testEnv.DB.batch([
+    ...[29, 30, 396, 397].map((n) => setCount(at(n), "player", "guest", 1)),
+    testEnv.DB.prepare("INSERT INTO play_counts VALUES (?, 'x', 1, 1, 1)").bind(
+      at(397),
+    ),
+  ]);
+  await visit();
+  const { days, plays } = await totals();
+  expect(days).toEqual([
+    { day: at(29), n: 1 },
+    { day: TODAY, n: 1 },
+  ]);
+  expect(plays).toEqual([]);
+  const left = (await stored()).map((row) => row.day);
+  expect(left).toContain(at(396));
+  expect(left).not.toContain(at(397));
+});
+
+it("leaves the admin out, who alone reads the totals", async () => {
+  expect(await visit("example.com", true, { cookie: admin })).toBe(200);
+  expect(await played({}, { cookie: admin })).toBe(200);
+  expect(await stored()).toEqual([]);
+  for (const cookie of ["", await signIn("Player"), "bf_admin=1.a"]) {
+    const res = await get("/api/admin/visits", cookie, site);
+    expect([res.status, await res.json()]).toEqual([
+      403,
+      { error: "forbidden" },
+    ]);
+  }
+});

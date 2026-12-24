@@ -12,6 +12,7 @@ import { Reports } from "../community/Reports";
 import { addMessages, useT } from "../i18n";
 import { useMe } from "../store/game.ts";
 import { Button } from "../ui/Button";
+import { AdminVisits } from "./AdminVisits";
 
 addMessages({
   en: {
@@ -46,7 +47,7 @@ addMessages({
 
 /**
  * /admin: the password form, or the way out, the players' sign-in, what
- * players reported and their own pictures.
+ * players reported, their own pictures and the visit statistics.
  */
 export function Admin() {
   const t = useT();
@@ -134,6 +135,7 @@ export function Admin() {
       {error && <p role="alert">{t(`admin.${error}`)}</p>}
       {admin && <Reports />}
       {admin && <Pictures />}
+      {admin && <AdminVisits />}
     </section>
   );
 }

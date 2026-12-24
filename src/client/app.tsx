@@ -82,6 +82,16 @@ const PlayerPage = lazyPage(
   PageWait,
 );
 
+const AboutPage = lazyPage(
+  () => import("./pages/About").then((m) => m.About),
+  PageWait,
+);
+
+const PrivacyPage = lazyPage(
+  () => import("./pages/Privacy").then((m) => m.Privacy),
+  PageWait,
+);
+
 const PlayPage = lazyPage(
   () => import("./pages/Level").then((m) => m.Level),
   LevelSkeleton,
@@ -156,6 +166,8 @@ export function App() {
           <Route path="/create/:id" component={EditPage} />
           <Route path="/play/:id" component={PlayPage} />
           <Route path="/player/:id" component={PlayerPage} />
+          <Route path="/about" component={AboutPage} />
+          <Route path="/privacy" component={PrivacyPage} />
           <Route default component={NotFound} />
         </Router>
       </main>

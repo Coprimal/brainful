@@ -184,7 +184,7 @@ describe("climb solve", () => {
 });
 
 describe("climb seen", () => {
-  it("home, turned, never", () => {
+  it("home, turned, lost, never", () => {
     const back = {
       ground: ["2000", "0000", "0000"],
       items: ["F...", "..B.", "...S"],
@@ -196,6 +196,9 @@ describe("climb seen", () => {
       items: ["...S", "..B.", ".F.."],
     };
     expect(seen(front)).toBe("turned");
+    // Here the walker starts behind that block.
+    const behind = { ...front, items: ["....", ".SB.", ".F.."] };
+    expect(seen(behind)).toBe("lost");
     // A pit the crate has to fill, and one the way only leads through.
     expect(seen(HOLE)).toBe("never");
     const pit = {

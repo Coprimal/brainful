@@ -16,6 +16,7 @@ import type { LevelFile, LocaleText } from "../../core/level.ts";
 import type { VerifyResult } from "../../core/types/common.ts";
 import { useBoardTheme } from "../admin.ts";
 import { setBoardDone } from "../badges/unlock.ts";
+import { usePlayCount } from "../count.ts";
 import { HelpDialog } from "../help/HelpDialog";
 import { type Locale, useLocale, useT } from "../i18n";
 import { usePrefs } from "../store/prefs.ts";
@@ -287,6 +288,8 @@ type ShellProps = {
   next?: string;
   /** Straight to play, even when it was solved before. */
   replay?: boolean;
+  /** Its plays go into the statistics; an author's test plays do not. */
+  counted?: boolean;
   /** One more button for the top bar. */
   tool?: ComponentChildren;
   /** What the feedback button says, a message; else "Feedback". */
@@ -312,6 +315,7 @@ export function LevelShell({
   verify,
   next,
   replay,
+  counted,
   tool,
   feedbackLabel,
   solution,
@@ -374,6 +378,11 @@ export function LevelShell({
 
   // The play starts when its clock does; the solve and extra time name it.
   const playing = started && !done && !showing;
+  usePlayCount(level.type, runKey, {
+    playing: !!counted && playing,
+    timeUp,
+    done,
+  });
   const boardRef = useRef<HTMLDivElement>(null);
   usePageKeys(boardRef, playing && !timeUp);
   const play = useRef<Promise<string>>(undefined);

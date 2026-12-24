@@ -13,28 +13,32 @@
   "added": "2026-12-24",
   "hints": [
     {
-      "en": "One crate gets you up, the other one closes the gap.",
-      "vi": "Một thùng giúp bạn leo lên, thùng kia lấp khoảng trống."
+      "en": "One crate fills the gap, and the other one goes over it.",
+      "vi": "Một thùng lấp chỗ trống, thùng kia đi ngang qua trên nó."
     },
     {
-      "en": "Push the first crate up to the back edge before you climb it.",
-      "vi": "Hãy đẩy thùng đầu tiên tới sát mép sau rồi mới leo lên nó."
+      "en": "Start with the crate that stands at the edge: push it down into the gap.",
+      "vi": "Bắt đầu với thùng sát mép bàn: đẩy nó xuống chỗ trống."
+    },
+    {
+      "en": "Push the other crate to the same edge, then over the first one, up to the flag's block.",
+      "vi": "Đẩy thùng còn lại ra đúng mép đó, qua trên thùng đầu, tới sát khối có cờ."
     }
   ],
   "data": {
     "ground": [
-      "22010",
-      "00010",
-      "00000",
-      "00000",
-      "00000"
+      "11111",
+      "11111",
+      "00111",
+      "00011",
+      "20011"
     ],
     "items": [
-      "F..B.",
       ".....",
-      "....B",
+      "B..B.",
       ".....",
-      ".S..."
+      ".....",
+      "F..S."
     ]
   }
 }

@@ -4,8 +4,16 @@ import { addMessages, useT } from "../i18n";
 import { isBoardPage } from "./SiteNav";
 
 addMessages({
-  en: { "footer.by": "Made by" },
-  vi: { "footer.by": "Sản phẩm của" },
+  en: {
+    "footer.by": "Made by",
+    "footer.about": "About",
+    "footer.privacy": "Privacy",
+  },
+  vi: {
+    "footer.by": "Sản phẩm của",
+    "footer.about": "Giới thiệu",
+    "footer.privacy": "Quyền riêng tư",
+  },
 });
 
 /** Always in view at the bottom; on a phone, where the tabs are, at the page's end. */
@@ -21,6 +29,10 @@ export function SiteFooter() {
             Coprimal
           </a>{" "}
           © {new Date().getFullYear()}
+        </span>
+        <span class="site-footer__links">
+          <a href="/about">{t("footer.about")}</a>
+          <a href="/privacy">{t("footer.privacy")}</a>
         </span>
         <span class="site-footer__version">Brainful v{version}</span>
       </div>

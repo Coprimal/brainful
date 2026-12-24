@@ -34,6 +34,7 @@ import * as robot from "./types/robot.ts";
 import * as roll from "./types/roll.ts";
 import * as scales from "./types/scales.ts";
 import * as sequence from "./types/sequence.ts";
+import * as shadow from "./types/shadow.ts";
 import * as shift from "./types/shift.ts";
 import * as sight from "./types/sight.ts";
 import * as slide from "./types/slide.ts";
@@ -58,10 +59,11 @@ export type LevelType = {
   /** Solvable one plain step at a time, never by trying: every easy level is. */
   direct?(data: unknown): boolean;
   /**
-   * On a 3D board: `home` when every cell shows in the first view, `never` when
-   * one the player needs is hidden in all four, else `turned`.
+   * On a 3D board: `home` when every cell shows in the first view, `lost` when
+   * a piece doesn't, `never` when a cell the player needs is hidden in all
+   * four, else `turned`.
    */
-  seen?(data: unknown): "home" | "turned" | "never";
+  seen?(data: unknown): "home" | "turned" | "lost" | "never";
   /** The server accepts drafts of this type, made in the level editor. */
   creatable?: true;
   /** Its name for link previews, as in the client's registry; with `creatable`. */
@@ -118,6 +120,7 @@ export const registry = {
   sequence,
   labyrinth,
   climb,
+  shadow,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

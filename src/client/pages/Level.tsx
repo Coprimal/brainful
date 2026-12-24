@@ -213,6 +213,7 @@ function OfficialLevel({
       verify={(submission) => core.verify(level, submission)}
       next={following}
       replay={replay}
+      counted
       solution={admin ? () => core.solution(level.data) : undefined}
     >
       {(api) => View && <View level={level} {...api} />}
@@ -272,6 +273,7 @@ function MadeLevel({
       }
       verify={(submission) => core.verify(level, submission)}
       replay={replay}
+      counted
       tool={Edit && <Edit id={level.id} title={title} />}
       feedbackLabel="report.button"
       solution={admin ? () => core.solution(level.data) : undefined}

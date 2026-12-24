@@ -1,0 +1,33 @@
+/* The Shadows board, its counter and the line under it. */
+
+.shadow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.shadow__count {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.shadow__count[data-over] {
+  color: var(--board-error);
+}
+
+.shadow__over {
+  min-height: calc(var(--text-sm) * 1.5);
+  margin: var(--space-2) 0 0;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.shadow__over span {
+  display: block;
+  animation: fade-up var(--dur-base) var(--ease-out);
+}

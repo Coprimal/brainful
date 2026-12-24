@@ -108,6 +108,27 @@ to the admin; a signed-in player sees their own there. The admin publishes to
 the main levels instead: that writes a file into `levels/`, so it works only
 from `pnpm dev`, and refuses a board that is there already.
 
+## Visit statistics
+
+`/admin` shows how many visits there were in the last 30 days, where they came
+from (the site's domain only), with what browser, device and country, as a guest
+or signed in, and how often and how long each puzzle type was played. The
+browser reports it (`src/client/count.ts`), the worker adds it to totals per day
+(`src/worker/visits.ts`): no cookie, no ID, no IP address, nothing about one
+visitor. What is counted is on `/privacy` too: change both together. Days older
+than 13 months are deleted.
+
+The statistics stop for the day after about 40,000 written rows: on D1's free
+plan the whole site may write 100,000 a day, and after that nothing can be saved
+at all. On a paid plan, raise the constant in `src/worker/visits.ts`.
+
+An admin's own visits do not count, so nothing done on the local site does. To
+try it, open a second one as a player and look at `/admin` on the first:
+
+```sh
+BRAINFUL_ADMIN=0 BRAINFUL_PORT=5174 pnpm dev
+```
+
 ## Sign-in
 
 Google, GitHub and passkeys. Of a provider only the user id is stored; of a

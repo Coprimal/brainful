@@ -1,4 +1,4 @@
-import type { RefObject } from "preact";
+import type { ComponentChildren, RefObject } from "preact";
 import { useRef } from "preact/hooks";
 import {
   type Box,
@@ -43,14 +43,31 @@ type Props = Scene & {
   /** Only turning is left. */
   review?: boolean;
   onTap?: (id: string) => void;
+  /** Shift and a click, the right button, or a finger held still. */
+  onBack?: (id: string) => void;
   /** An arrow, W, A, S, D (`isRepeat`: held down) or a swipe, on the grid. */
   onStep?: (dir: Dir, isRepeat: boolean) => void;
+  /**
+   * The steps move a mark that Enter acts on. A finger has no use for it: it
+   * only taps, and scrolls the page.
+   */
+  hasCursor?: boolean;
   /** Any other key. */
   onKey?: (e: KeyboardEvent) => void;
+  /** A quarter turn begins: see `Clock.turn`. */
+  onTurn?: (by: 1 | -1) => void;
+  /** Drawn behind and in front of the boxes, at every angle of a turn. */
+  back?: (view: View) => ComponentChildren;
+  over?: (view: View) => ComponentChildren;
+  /** Between the two turn buttons; beside the board on a wide screen. */
+  children?: ComponentChildren;
 };
 
 /** The two buttons that turn a 3D board, under it. */
-export function TurnButtons({ turn }: Pick<Clock, "turn">) {
+export function TurnButtons({
+  turn,
+  children,
+}: Pick<Clock, "turn"> & { children?: ComponentChildren }) {
   const t = useT();
   return (
     <div class="iso__turn">
@@ -62,6 +79,7 @@ export function TurnButtons({ turn }: Pick<Clock, "turn">) {
         data-tip={t("iso.left")}
         onClick={() => turn(1)}
       />
+      {children}
       <Button
         variant="icon"
         class="btn--secondary"
@@ -83,6 +101,10 @@ export function IsoBoard(props: Props) {
   const size = viewSize(view, BOARD_MAX);
 
   const goal = { ...view, angle: clock.goal };
+  const turn = (by: 1 | -1) => {
+    clock.turn(by);
+    props.onTurn?.(by);
+  };
   const pick = (x: number, y: number) => {
     const r = rootRef.current?.getBoundingClientRect();
     if (!r || r.width <= 0) return null;
@@ -95,7 +117,7 @@ export function IsoBoard(props: Props) {
     );
     return (hit && items[solid[hit.box] ?? -1]?.id) ?? null;
   };
-  const { onTap, onStep } = props;
+  const { onTap, onBack, onStep, hasCursor } = props;
   useIsoPointer(rootRef, {
     enabled: !review,
     view: goal,
@@ -106,12 +128,19 @@ export function IsoBoard(props: Props) {
         tick(kind);
         onTap(id);
       }),
-    onSwipe:
-      onStep &&
-      ((dir, kind) => {
+    onBack:
+      onBack &&
+      ((id, kind) => {
         tick(kind);
-        onStep(dir, false);
+        onBack(id);
       }),
+    onSwipe:
+      onStep && !hasCursor
+        ? (dir, kind) => {
+            tick(kind);
+            onStep(dir, false);
+          }
+        : undefined,
   });
 
   const onKeyDown = (e: KeyboardEvent) => {
@@ -120,7 +149,7 @@ export function IsoBoard(props: Props) {
     const key = e.key.toLowerCase();
     if (key === "q" || key === "e") {
       e.preventDefault();
-      if (!e.repeat) clock.turn(key === "q" ? 1 : -1);
+      if (!e.repeat) turn(key === "q" ? 1 : -1);
       return;
     }
     if (review) return;
@@ -130,12 +159,18 @@ export function IsoBoard(props: Props) {
       return;
     }
     e.preventDefault();
+    // So that Enter and Space go to the board as well from now on.
+    if (hasCursor) rootRef.current?.focus({ preventScroll: true });
     const dir = screenDir(goal, ...DELTA[arrow]);
     if (dir) onStep(dir, e.repeat);
   };
 
   return (
-    <div class="iso">
+    <div
+      class="iso"
+      data-side={props.children ? "" : undefined}
+      style={{ "--iso-w": `${Math.round(size.px)}px` }}
+    >
       <svg
         ref={rootRef}
         class="bf-grid iso__board"
@@ -146,12 +181,15 @@ export function IsoBoard(props: Props) {
         tabindex={0}
         data-state={review ? "review" : "play"}
         data-taps={props.onTap ? "" : undefined}
+        data-cursor={hasCursor ? "" : undefined}
         onKeyDown={onKeyDown}
         onPointerDown={(e) => e.currentTarget.removeAttribute("data-kbd")}
       >
+        {props.back?.(view)}
         <Drawing view={view} items={items} boxes={boxes} mark={mark} />
+        {props.over?.(view)}
       </svg>
-      <TurnButtons turn={clock.turn} />
+      <TurnButtons turn={turn}>{props.children}</TurnButtons>
       <p class="sr-only" aria-live="polite">
         {props.say}
       </p>

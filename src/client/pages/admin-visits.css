@@ -1,0 +1,98 @@
+/* The visit statistics on /admin. Tokens only. */
+
+.visits {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--space-3);
+  min-width: 0;
+  margin-top: var(--space-2);
+}
+
+/* Three tiles in one row, on a phone too */
+.visits .stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 560px) {
+  .visits .stats__item {
+    padding: var(--space-2);
+  }
+
+  .visits .stats__item dd {
+    font-size: var(--text-xl);
+  }
+}
+
+.visits__lists {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-4) var(--space-5);
+}
+
+@media (min-width: 560px) {
+  .visits__lists {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.visits__wait {
+  height: 120px;
+  border-radius: var(--radius-lg);
+}
+
+.visits__name {
+  padding-bottom: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-align: start;
+}
+
+.visits__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.visits__rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-1) 0;
+  border-top: 1px solid var(--line);
+}
+
+/* A long domain breaks anywhere */
+.visits__rows li > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.visits__n,
+.visits__plays td {
+  font-variant-numeric: tabular-nums;
+}
+
+.visits__plays {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.visits__plays :is(th, td) {
+  padding: var(--space-1) 0 var(--space-1) var(--space-2);
+  border-top: 1px solid var(--line);
+  font-weight: var(--weight-regular);
+  text-align: end;
+  vertical-align: baseline;
+}
+
+.visits__plays thead th {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.visits__plays tr > :first-child {
+  padding-inline-start: 0;
+  text-align: start;
+}

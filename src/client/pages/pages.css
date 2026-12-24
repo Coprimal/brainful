@@ -199,6 +199,11 @@
   font-weight: var(--weight-medium);
 }
 
+.site-footer__links {
+  display: flex;
+  gap: var(--space-3);
+}
+
 .site-footer__version {
   margin-inline-start: auto;
   font-variant-numeric: tabular-nums;
@@ -219,6 +224,19 @@
 
   .site-footer[data-level] {
     display: none;
+  }
+
+  /* No room for one row in every language */
+  .site-footer__in {
+    flex-wrap: wrap;
+    row-gap: 0;
+    height: auto;
+    padding-block: var(--space-1);
+  }
+
+  .site-footer__in > :not(.site-footer__links),
+  .site-footer__links a {
+    padding-block: var(--space-2);
   }
 }
 
