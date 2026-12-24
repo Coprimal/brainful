@@ -37,8 +37,10 @@
   margin-top: calc(-1 * var(--space-2));
 }
 
-/* Today's puzzle: one large link in the type's soft accent */
+/* Today's puzzle: one large link, always in soft sky. Not the type's accent: a
+   red or yellow one would look like an error or a warning. */
 .day {
+  --card-accent: var(--sky);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -46,13 +48,9 @@
   min-height: 112px;
   padding: var(--space-4);
   border: 1px solid
-    color-mix(in oklab, var(--card-accent, var(--ink)) 32%, var(--line-strong));
+    color-mix(in oklab, var(--card-accent) 32%, var(--line-strong));
   border-radius: var(--radius-lg);
-  background: color-mix(
-    in oklab,
-    var(--card-accent, var(--line-strong)) 12%,
-    var(--surface)
-  );
+  background: color-mix(in oklab, var(--card-accent) 12%, var(--surface));
   color: var(--ink);
   box-shadow: var(--shadow-sm);
   transition: transform var(--dur-base) var(--ease-out);
