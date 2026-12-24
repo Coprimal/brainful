@@ -1,0 +1,50 @@
+/* A 3D board (IsoBoard.tsx): colors only from --board-*; units are about 1 px. */
+
+.iso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.iso__board {
+  border-radius: var(--radius-md);
+  -webkit-touch-callout: none;
+}
+
+/* Nothing on it moves by a drag: a finger may scroll the page there */
+.iso__board[data-state="review"] {
+  touch-action: pan-y;
+}
+
+.iso__board[data-taps][data-state="play"] {
+  cursor: pointer;
+}
+
+.iso__face {
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.iso__cursor {
+  display: none;
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.iso__board[data-kbd] .iso__cursor {
+  display: inline;
+}
+
+/* The cursor shows where the keys are, better than a ring round it all */
+.iso__board[data-kbd]:has(.iso__cursor):focus-visible {
+  outline: none;
+}
+
+.iso__turn {
+  display: flex;
+  gap: var(--space-3);
+}
