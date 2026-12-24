@@ -9,11 +9,12 @@
 }
 
 .iso__board {
+  cursor: grab;
   border-radius: var(--radius-md);
   -webkit-touch-callout: none;
 }
 
-/* Nothing on it moves by a drag: a finger may scroll the page there */
+/* No swipe there: a finger may scroll the page, and sideways it turns the board */
 .iso__board[data-state="review"],
 .iso__board[data-cursor] {
   touch-action: pan-y;
@@ -21,6 +22,10 @@
 
 .iso__board[data-taps][data-state="play"] {
   cursor: pointer;
+}
+
+.iso__board[data-drag][data-state] {
+  cursor: grabbing;
 }
 
 .iso__picture {
