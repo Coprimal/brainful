@@ -31,7 +31,7 @@ export function StrokeArt({ size = 48 }: ArtProps) {
         height="48"
         rx="10.5"
         style={{
-          fill: "color-mix(in oklab, var(--accent-stroke) 15%, var(--surface))",
+          fill: "color-mix(in oklab, var(--accent-stroke) 9%, var(--surface))",
         }}
       />
       <rect

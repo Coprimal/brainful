@@ -138,7 +138,7 @@ export function MazeArt({ size = 48 }: ArtProps) {
           fill="none"
           stroke-width="0.94"
           style={{
-            stroke: "color-mix(in oklab, var(--navy-600) 35%, var(--surface))",
+            stroke: "color-mix(in oklab, var(--navy-600) 16%, var(--surface))",
           }}
         />
       </g>

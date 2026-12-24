@@ -1,0 +1,124 @@
+/* The Next Number board: the rows below each other with their boxes in one
+   column, then the number pad. RowLine.tsx draws a row. */
+
+.sequence {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* The focusable board (role application) */
+.sequence__board {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  max-width: 400px;
+  border-radius: var(--radius-md);
+}
+
+.sequence__row {
+  display: block;
+  width: 100%;
+  padding: 6px 6px 2px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.sequence__row:disabled {
+  cursor: default;
+}
+
+/* The row chosen */
+.sequence__row[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--board-accent) 9%, transparent);
+}
+
+.sequence__row[aria-pressed="true"] .seq-line__box {
+  border-color: var(--board-accent);
+  box-shadow: inset 0 0 0 0.5px var(--board-accent);
+}
+
+/* Its number is selected: the next digit writes over it */
+.sequence__row.is-over .seq-line__box > span {
+  padding: 3px 2px;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--board-accent) 24%, transparent);
+}
+
+.sequence__board.is-solved .sequence__row {
+  background: none;
+}
+
+.sequence__board:is(.is-solved, [data-state="review"]) .seq-line__box {
+  border-color: var(--board-ok);
+  background: color-mix(in oklab, var(--board-ok) 14%, var(--board-cell));
+  box-shadow: none;
+}
+
+/* Solved: the boxes hop one after the other */
+.sequence__board.is-solved .seq-line__box {
+  animation: sequence-hop var(--dur-slow) var(--ease-out)
+    calc(var(--row, 0) * 2 * var(--stagger));
+}
+
+/* Room for the count, also before a check */
+.sequence__right {
+  min-height: 1.4em;
+  margin: var(--space-2) 0;
+  color: var(--board-error);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+@keyframes sequence-hop {
+  45% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sequence__row:not(:disabled, [aria-pressed="true"]):hover {
+    background: color-mix(in oklab, var(--board-accent) 4%, transparent);
+  }
+}
+
+/* Narrow phones: seven numbers of three digits still fit */
+@media (max-width: 380px) {
+  .sequence__board {
+    --n: 16px;
+    --box: 46px;
+  }
+
+  .sequence__row {
+    padding-inline: 2px;
+  }
+}
+
+/* Low phones: five rows and the pad stay above the toolbar */
+@media (max-height: 700px) and (max-width: 639px) {
+  .sequence__board {
+    --h: 32px;
+    --under: 18px;
+  }
+
+  .sequence__row {
+    padding-top: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sequence__board.is-solved .seq-line__box {
+    animation: none;
+  }
+}

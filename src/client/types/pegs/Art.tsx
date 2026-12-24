@@ -32,7 +32,7 @@ export function PegsArt({ size = 48 }: ArtProps) {
         height="43.6"
         rx="8.3"
         stroke-width="1.2"
-        style={{ fill: mix(9, "--surface"), stroke: mix(38, "--surface") }}
+        style={{ fill: mix(9, "--surface"), stroke: mix(18, "--surface") }}
       />
       {LINE.flatMap((cy) =>
         LINE.map((cx) => (

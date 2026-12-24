@@ -33,7 +33,7 @@ export function MinesArt({ size = 48 }: ArtProps) {
         stroke-width="1.2"
         style={{
           fill: "var(--surface)",
-          stroke: "color-mix(in oklab, var(--navy-600) 35%, var(--surface))",
+          stroke: "color-mix(in oklab, var(--navy-600) 16%, var(--surface))",
         }}
       />
       <path

@@ -131,6 +131,7 @@ const ACCENT_HUES = [
   "bronze",
   "pine",
   "purple",
+  "pink",
 ];
 const NEUTRALS = [
   "page",
