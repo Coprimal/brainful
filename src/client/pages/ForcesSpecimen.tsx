@@ -1,7 +1,6 @@
 import type { ComponentChildren } from "preact";
 import { useState } from "preact/hooks";
 import {
-  BASE,
   cellBox,
   type Point,
   project,
@@ -22,6 +21,13 @@ import { IsoBoard } from "../board/IsoBoard";
 import { type At, type IsoItem, ink, roundness } from "../board/IsoPicture";
 import type { Spot } from "../board/isoTurn";
 import { RoomBoard } from "../board/RoomBoard";
+import {
+  blockOn,
+  crateOn,
+  flagOn,
+  Planks,
+  walkerOn,
+} from "../board/RoomPieces";
 import type { ViewProps } from "../types/registry";
 import { Icon } from "../ui/Icon";
 import "./forces-specimen.css";
@@ -34,8 +40,6 @@ type Vec = readonly [x: number, y: number, z: number];
 const xy = (p: Point) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
 const line = (points: readonly Point[]) =>
   points.map((p, i) => `${i ? "L" : "M"}${xy(p)}`).join("");
-
-const WOOD = "color-mix(in oklab, var(--board-sym-a) 62%, var(--board-cell))";
 
 // ---- faces and signs ----------------------------------------------------
 
@@ -87,118 +91,39 @@ function poleSign(on: OnFace, isIn: boolean, isTop: boolean) {
 
 const ground = (rows: readonly string[]): IsoItem[] =>
   rows.flatMap((row, y) =>
-    [...row].map((h, x) => ({
-      id: `cell ${x} ${y}`,
-      box: cellBox(x, y, -BASE, Number(h)),
-      color: h === "0" ? "var(--board-fill-2)" : "var(--board-clue-bg)",
-    })),
+    [...row].map((h, x) => blockOn(`cell ${x} ${y}`, [x, y, Number(h)])),
   );
 
-const flag = (x: number, y: number, z: number): IsoItem => ({
-  id: "flag",
-  box: {
-    x0: x + 0.06,
-    x1: x + 0.18,
-    y0: y + 0.06,
-    y1: y + 0.18,
-    z0: z,
-    z1: z + 1.45,
-  },
-  deco: (at) => {
-    const foot = at(0.06, 0.06, 0);
-    const tip = at(0.06, 0.06, 1.45);
-    return (
-      <g transform={`translate(${xy(tip)})`}>
-        <path class="forces-pole" d={`M0 ${(foot.y - tip.y).toFixed(1)}V0`} />
-        <path
-          class="forces-cloth"
-          d="M0 0C6 -3 11 -2 15 0S23 3 28 0V16C23 19 19 18 15 16S6 13 0 16Z"
-        />
+const wings = [-1, 1].map((side) => (
+  <path
+    key={side}
+    class="forces-wing"
+    transform={`scale(${side} 1)`}
+    d="M12 -11C15 -24 25 -31 37 -29C39 -28 39 -26 37 -24C39 -22 37 -19 33 -18.5C34 -15.5 30 -13 26 -13.5C24 -10 17 -8 12 -11Z"
+  />
+));
+
+const magnet = (
+  <g transform="translate(20.1 -14.1) rotate(12)">
+    <path class="forces-shoe is-edge" d="M-6 -8V0A6 6 0 0 0 6 0V-8" />
+    <path class="forces-shoe" d="M-6 -8V0A6 6 0 0 0 6 0V-8" />
+    <path class="forces-shoe is-tip" d="M-6 -8V-5M6 -8V-5" />
+  </g>
+);
+
+const inBubble = (item: IsoItem): IsoItem => ({
+  ...item,
+  deco: (at) => (
+    <>
+      {item.deco?.(at)}
+      <g transform={`translate(${xy(at(0.45, 0.45, 0.5))})`}>
+        <circle class="forces-bubble" r={45} />
+        <path class="forces-gleam" d="M-35 -13A37 37 0 0 1 -13 -35" />
+        <path class="forces-gleam" d="M-5 -37.5A37 37 0 0 1 0 -38" />
+        <path class="forces-gleam is-low" d="M36 12A38 38 0 0 1 17 34" />
       </g>
-    );
-  },
-});
-
-type Extra = "magnet" | "wings";
-
-const walker = (x: number, y: number, z: number, extra?: Extra): IsoItem => ({
-  id: "walker",
-  box: cellBox(x, y, z, z + 0.9, 0.23),
-  deco: (at) => {
-    const r = UNIT * 0.27;
-    const flat = roundness(at);
-    const low = r * 0.78 * flat;
-    return (
-      <g transform={`translate(${xy(at(0.27, 0.27, 0))})`}>
-        {extra !== "wings" && (
-          <ellipse rx={r * 1.1} ry={r * 0.88 * flat} class="forces-shade" />
-        )}
-        {extra === "wings" &&
-          [-1, 1].map((side) => (
-            <path
-              key={side}
-              class="forces-wing"
-              transform={`scale(${side} 1)`}
-              d="M12 -11C15 -24 25 -31 37 -29C39 -28 39 -26 37 -24C39 -22 37 -19 33 -18.5C34 -15.5 30 -13 26 -13.5C24 -10 17 -8 12 -11Z"
-            />
-          ))}
-        <path
-          class="forces-walker"
-          d={`M${-r} -2v${-r}a${r} ${r} 0 0 1 ${2 * r} 0v${r}a${r} ${low} 0 0 1 ${-2 * r} 0z`}
-        />
-        <path
-          class="forces-scarf"
-          d={`M${-r} -9.5a${r} ${low} 0 0 0 ${2 * r} 0v4.5a${r} ${low} 0 0 1 ${-2 * r} 0z`}
-        />
-        {[-4.2, 4.2].map((ex) => (
-          <g key={ex} transform={`translate(${ex} ${-r * 1.1})`}>
-            <ellipse class="forces-eye" rx={3.2} ry={3.7} />
-            <circle class="forces-pupil" cy={0.4} r={2} />
-          </g>
-        ))}
-        {extra === "magnet" && (
-          <g transform={`translate(${r + 5} ${-r + 1}) rotate(12)`}>
-            <path class="forces-shoe is-edge" d="M-6 -8V0A6 6 0 0 0 6 0V-8" />
-            <path class="forces-shoe" d="M-6 -8V0A6 6 0 0 0 6 0V-8" />
-            <path class="forces-shoe is-tip" d="M-6 -8V-5M6 -8V-5" />
-          </g>
-        )}
-      </g>
-    );
-  },
-});
-
-const planks = (top: OnFace) => {
-  const [a, b] = [0.15, 0.85];
-  return `${line([top(a, a), top(b, a), top(b, b), top(a, b)])}Z${line([top(a, b), top(b, a)])}`;
-};
-
-const crate = (
-  x: number,
-  y: number,
-  z: number,
-  { bubble = false } = {},
-): IsoItem => ({
-  id: "crate",
-  box: cellBox(x, y, z, z + 1, 0.05),
-  color: WOOD,
-  deco: (at) => {
-    const top = facesOf(at, 0.9, 1)[2] as OnFace;
-    const c = at(0.45, 0.45, 0.5);
-    return (
-      <>
-        <path class="forces-planks" d={planks(top)} />
-        {bubble && (
-          <g transform={`translate(${xy(c)})`}>
-            <circle class="forces-bubble" r={45} />
-            <path class="forces-gleam" d="M-35 -13A37 37 0 0 1 -13 -35" />
-            <path class="forces-gleam" d="M-5 -37.5A37 37 0 0 1 0 -38" />
-            <path class="forces-gleam is-low" d="M36 12A38 38 0 0 1 17 34" />
-          </g>
-        )}
-      </>
-    );
-  },
+    </>
+  ),
 });
 
 /** Where something hangs over the floor. */
@@ -479,7 +404,9 @@ const memory = (x: number, y: number, z: number): IsoItem => ({
             d={`${line([on(0, 0), on(1, 0), on(1, 1), on(0, 1)])}Z`}
           />
         ))}
-        <path class="forces-planks is-memory" d={planks(faces[2] as OnFace)} />
+        <g class="forces-planks">
+          <Planks at={at} />
+        </g>
       </>
     );
   },
@@ -626,8 +553,8 @@ const SCENES: Scene[] = [
       {
         items: [
           ...PULL,
-          flag(2, 2, 2),
-          walker(3, 3, 0, "magnet"),
+          flagOn([2, 2, 2]),
+          walkerOn([3, 3, 0], { dir: "L", beside: magnet }),
           metal(0, 3, 0, "in"),
           way(1, 3, 0, [1, 0], "in"),
           way(2, 3, 0, [1, 0], "in"),
@@ -639,8 +566,8 @@ const SCENES: Scene[] = [
       {
         items: [
           ...PULL,
-          flag(2, 2, 2),
-          walker(3, 3, 0, "magnet"),
+          flagOn([2, 2, 2]),
+          walkerOn([3, 3, 0], { dir: "L", beside: magnet }),
           metal(2, 3, 0, "in"),
           metal(3, 2, 0, "out"),
           way(3, 1, 0, [0, -1], "out"),
@@ -650,8 +577,8 @@ const SCENES: Scene[] = [
       {
         items: [
           ...PULL,
-          flag(2, 2, 2),
-          walker(3, 3, 0, "magnet"),
+          flagOn([2, 2, 2]),
+          walkerOn([3, 3, 0], { dir: "U", beside: magnet }),
           metal(2, 3, 0, "in"),
           metal(3, 0, 0, "out"),
         ],
@@ -663,14 +590,21 @@ const SCENES: Scene[] = [
     h: 3,
     top: 3.5,
     frames: [
-      { items: [...RIDE, flag(2, 0, 2), crate(2, 1, 0), walker(2, 1, 1)] },
       {
         items: [
           ...RIDE,
-          flag(2, 0, 2),
+          flagOn([2, 0, 2]),
+          crateOn("crate", [2, 1, 0]),
+          walkerOn([2, 1, 1], { dir: "U" }),
+        ],
+      },
+      {
+        items: [
+          ...RIDE,
+          flagOn([2, 0, 2]),
           spot(2, 1, 0),
-          crate(2, 1, 1, { bubble: true }),
-          walker(2, 1, 2),
+          inBubble(crateOn("crate", [2, 1, 1])),
+          walkerOn([2, 1, 2], { dir: "U" }),
         ],
       },
     ],
@@ -710,8 +644,8 @@ const SCENES: Scene[] = [
           ...FLY,
           fan(0, 1, 1),
           air(0, 1, 1, 4),
-          walker(0, 2, 1),
-          flag(3, 1, 1),
+          walkerOn([0, 2, 1], { dir: "U" }),
+          flagOn([3, 1, 1]),
         ],
       },
       {
@@ -719,8 +653,8 @@ const SCENES: Scene[] = [
           ...FLY,
           fan(0, 1, 1),
           air(0, 1, 1, 4),
-          walker(0, 1, 4, "wings"),
-          flag(3, 1, 1),
+          walkerOn([0, 1, 4], { dir: "R", behind: wings, isAloft: true }),
+          flagOn([3, 1, 1]),
         ],
         over: (view) => {
           const points = GLIDE.map((p) => on(view, p));
@@ -738,8 +672,8 @@ const SCENES: Scene[] = [
           ...FLY,
           fan(0, 1, 1),
           air(0, 1, 1, 4),
-          walker(3, 1, 1),
-          flag(3, 1, 1),
+          walkerOn([3, 1, 1], { dir: "R" }),
+          flagOn([3, 1, 1]),
         ],
       },
     ],
@@ -750,24 +684,29 @@ const SCENES: Scene[] = [
     top: 3.5,
     frames: [
       {
-        items: [...BACK, flag(1, 0, 2), crate(1, 1, 1), walker(0, 1, 1)],
-      },
-      {
         items: [
           ...BACK,
-          flag(1, 0, 2),
-          memory(1, 1, 1),
-          crate(2, 1, 0),
-          walker(1, 1, 1),
+          flagOn([1, 0, 2]),
+          crateOn("crate", [1, 1, 1]),
+          walkerOn([0, 1, 1], { dir: "R" }),
         ],
       },
       {
         items: [
           ...BACK,
-          flag(1, 0, 2),
+          flagOn([1, 0, 2]),
           memory(1, 1, 1),
-          crate(2, 1, 0),
-          walker(2, 1, 1),
+          crateOn("crate", [2, 1, 0]),
+          walkerOn([1, 1, 1], { dir: "R" }),
+        ],
+      },
+      {
+        items: [
+          ...BACK,
+          flagOn([1, 0, 2]),
+          memory(1, 1, 1),
+          crateOn("crate", [2, 1, 0]),
+          walkerOn([2, 1, 1], { dir: "R" }),
         ],
         over: (view) => (
           <WayBack
@@ -777,7 +716,12 @@ const SCENES: Scene[] = [
         ),
       },
       {
-        items: [...BACK, flag(1, 0, 2), crate(1, 1, 1), walker(1, 1, 2)],
+        items: [
+          ...BACK,
+          flagOn([1, 0, 2]),
+          crateOn("crate", [1, 1, 1]),
+          walkerOn([1, 1, 2], { dir: "U" }),
+        ],
       },
     ],
   },
@@ -789,21 +733,21 @@ const SCENES: Scene[] = [
       {
         items: [
           ...RISE,
-          flag(0, 1, 2),
+          flagOn([0, 1, 2]),
           plate(3, 0, 0, false),
           ...lift(1, 1, 0, 0),
-          crate(3, 1, 0),
-          walker(3, 2, 0),
+          crateOn("crate", [3, 1, 0]),
+          walkerOn([3, 2, 0], { dir: "U" }),
         ],
       },
       {
         items: [
           ...RISE,
-          flag(0, 1, 2),
+          flagOn([0, 1, 2]),
           plate(3, 0, 0, true),
           ...lift(1, 1, 0, 1),
-          crate(3, 0, 0.05),
-          walker(3, 1, 0),
+          crateOn("crate", [3, 0, 0.05]),
+          walkerOn([3, 1, 0], { dir: "U" }),
         ],
       },
     ],
@@ -938,21 +882,27 @@ function Try() {
             : undefined
         }
         letterOfKey={(_, e) => (e.key === "1" ? "1" : undefined)}
-        items={({ state, moves }) => {
+        items={({ state, moves, bump }) => {
           const via = moves.endsWith("1") ? flight(state.crate) : undefined;
           const isRider = state.at === state.crate;
+          const dirOf = (letter = "") => DIRS.find((d) => d === letter);
+          const lean = dirOf(bump?.letter);
+          const last = [...moves].reverse().find(dirOf);
           return [
             ...ground(HALL_GROUND),
-            flag(...at(HALL.flag), 3),
+            flagOn([...at(HALL.flag), 3]),
             {
-              ...crate(...at(state.crate), HALL.ground[state.crate] ?? 0),
-              room: 0.05,
+              ...crateOn("crate", [
+                ...at(state.crate),
+                HALL.ground[state.crate] ?? 0,
+              ]),
               via,
             },
             {
-              ...walker(...at(state.at), heightIn(state, state.at)),
-              room: 0.23,
-              ghost: true,
+              ...walkerOn([...at(state.at), heightIn(state, state.at)], {
+                dir: lean ?? dirOf(last) ?? "R",
+                bump: bump && lean ? { dir: lean, n: bump.n } : null,
+              }),
               via: isRider ? via : undefined,
             },
           ];

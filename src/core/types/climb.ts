@@ -8,9 +8,9 @@ import {
   type View,
 } from "../iso.ts";
 import type { Level } from "../level.ts";
+import { BOX_INSET } from "../room.ts";
 import type * as sim from "./climb-sim.ts";
 import {
-  CRATE_INSET,
   check,
   levelProblem,
   MAX_CRATES,
@@ -96,7 +96,7 @@ export function seen(data: unknown): "home" | "turned" | "lost" | "never" {
   const boxes: Box[] = ground.map((z, i) => cell(i, -BASE, z));
   // Where the box to look at for cell i stands in `boxes`.
   const tops = ground.map((z, i) =>
-    isCrate(i) ? boxes.push(cell(i, z, z + 1, CRATE_INSET)) - 1 : i,
+    isCrate(i) ? boxes.push(cell(i, z, z + 1, BOX_INSET)) - 1 : i,
   );
   const isSeen = (i: number, quarter: number) => {
     const angle = HOME_ANGLE + 90 * quarter;

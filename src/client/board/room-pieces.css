@@ -1,6 +1,6 @@
-/* The pieces of a Step Up board; units are about 1 px. */
+/* The pieces of a room of blocks; units are about 1 px. */
 
-.climb-planks {
+.room-planks {
   fill: none;
   stroke: color-mix(in oklab, var(--board-ink) 34%, var(--board-sym-a));
   stroke-width: 1.6;
@@ -9,18 +9,18 @@
   pointer-events: none;
 }
 
-.climb-flag {
+.room-flag {
   pointer-events: none;
 }
 
-.climb-flag__pole {
+.room-flag__pole {
   fill: none;
   stroke: color-mix(in oklab, var(--board-ink) 70%, var(--board-cell));
   stroke-width: 2.6;
   stroke-linecap: round;
 }
 
-.climb-flag__cloth {
+.room-flag__cloth {
   fill: var(--board-key-1);
   stroke: color-mix(in oklab, var(--board-ink) 25%, var(--board-key-1));
   stroke-width: 1;
@@ -28,43 +28,43 @@
 }
 
 /* Two of them, one over the other: darkest right under the walker */
-.climb-shade {
+.room-shade {
   fill: var(--board-ink);
   opacity: 0.13;
 }
 
-.climb-walker {
+.room-walker {
   stroke: color-mix(in oklab, var(--board-ink) 34%, var(--board-path));
 }
 
 /* A round thing's gradient, from its lit side to its dark one */
-.climb-skin {
+.room-skin {
   --tone: var(--board-path);
 }
 
-.climb-wool {
+.room-wool {
   --tone: var(--board-key-2);
 }
 
-.climb-lit {
+.room-lit {
   stop-color: color-mix(in oklab, var(--board-cell) 42%, var(--tone));
 }
 
-.climb-tone {
+.room-tone {
   stop-color: var(--tone);
 }
 
-.climb-dark {
+.room-dark {
   stop-color: color-mix(in oklab, var(--board-ink) 28%, var(--tone));
 }
 
-.climb-scarf {
+.room-scarf {
   stroke: color-mix(in oklab, var(--board-ink) 38%, var(--board-key-2));
   stroke-width: 0.8;
   stroke-linejoin: round;
 }
 
-.climb-shine {
+.room-shine {
   fill: none;
   stroke: var(--board-cell);
   stroke-width: 2.4;
@@ -72,32 +72,32 @@
   opacity: 0.85;
 }
 
-.climb-eye {
+.room-eye {
   fill: var(--board-cell);
 }
 
-.climb-pupil {
+.room-pupil {
   fill: var(--board-ink);
 }
 
-.climb-cheek {
+.room-cheek {
   fill: var(--board-mark-red);
   opacity: 0.45;
 }
 
 /* A step that can't be made: the walker leans that way and springs back */
-.climb-nudge.is-on {
-  animation: climb-nudge var(--dur-fast) var(--ease-out);
+.room-nudge.is-on {
+  animation: room-nudge var(--dur-fast) var(--ease-out);
 }
 
-@keyframes climb-nudge {
+@keyframes room-nudge {
   40% {
     transform: translate(var(--nx, 0), var(--ny, 0));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .climb-nudge.is-on {
+  .room-nudge.is-on {
     animation: none;
   }
 }

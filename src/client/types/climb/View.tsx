@@ -9,6 +9,7 @@ import {
   step,
 } from "../../../core/types/climb-sim.ts";
 import { IsoBoard } from "../../board/IsoBoard";
+import type { Bump } from "../../board/RoomPieces";
 import { useReplay } from "../../board/replay";
 import { adjacentDir } from "../../board/steps";
 import { addMessages, useT } from "../../i18n";
@@ -22,7 +23,7 @@ import {
   reviewMoves,
   stateOf,
 } from "./logic.ts";
-import { type Bump, cellOf, itemsOf, topOf, under } from "./Shapes.tsx";
+import { cellOf, itemsOf, topOf, under } from "./Shapes.tsx";
 import "./view.css";
 
 addMessages({
