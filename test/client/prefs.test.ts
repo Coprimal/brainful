@@ -7,6 +7,7 @@ const OFF = {
   noVibration: false,
   hideStats: false,
   quickHint: false,
+  only3d: false,
   difficulties: ["easy", "medium", "hard"],
 };
 

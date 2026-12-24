@@ -41,6 +41,16 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* At the end of the title, which it makes no taller */
+.home__only3d {
+  flex: none;
+  align-self: center;
+  margin-block: calc(var(--space-2) * -1);
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-weight: var(--weight-medium);
+}
+
 .home__random {
   display: flex;
   flex-wrap: wrap;

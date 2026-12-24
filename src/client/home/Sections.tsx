@@ -8,6 +8,7 @@ import { Pick } from "../daily/Picks";
 import { addMessages, useLocale, useT } from "../i18n";
 import { useGame, useMe } from "../store/game.ts";
 import { isRecord } from "../store/guest.ts";
+import { setPrefs, usePrefs } from "../store/prefs.ts";
 import { clientTypes } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { ThreeDChip } from "../ui/Chip";
@@ -22,6 +23,7 @@ addMessages({
     "home.stars": "stars",
     "home.solved": "solved",
     "home.types": "Puzzle types",
+    "home.only3d": "3D only",
     "home.new": "{n} new",
     "home.progress": "Your progress",
     "home.favorites": "Favorites",
@@ -41,6 +43,7 @@ addMessages({
     "home.stars": "sao",
     "home.solved": "màn đã giải",
     "home.types": "Các loại trò chơi",
+    "home.only3d": "Chỉ 3D",
     "home.new": "{n} mới",
     "home.progress": "Tiến độ của bạn",
     "home.favorites": "Yêu thích",
@@ -114,20 +117,35 @@ export function Greeting() {
 /** Newest type first: the registry lists types in the order they were added. */
 const TYPES = Object.entries(clientTypes).reverse();
 
-/** One card per puzzle type: how far the player is and what is new. */
+/**
+ * One card per puzzle type: how far the player is and what is new. The switch
+ * leaves only the 3D ones.
+ */
 export function TypeCards({ levels }: { levels: Levels }) {
   const t = useT();
   const locale = useLocale();
   const { solves } = useGame();
+  const { only3d } = usePrefs();
+  const shown = only3d ? TYPES.filter(([, type]) => type.is3d) : TYPES;
   return (
     <section class="home__part">
       <h2 class="section-title">
         <span>
-          {t("home.types")} <span class="home__count">{TYPES.length}</span>
+          {t("home.types")} <span class="home__count">{shown.length}</span>
         </span>
+        <label class="switch home__only3d">
+          <input
+            type="checkbox"
+            role="switch"
+            aria-checked={only3d}
+            checked={only3d}
+            onChange={(e) => setPrefs({ only3d: e.currentTarget.checked })}
+          />
+          {t("home.only3d")}
+        </label>
       </h2>
       <ul class="tcards">
-        {TYPES.map(([id, type], i) => {
+        {shown.map(([id, type], i) => {
           const all = levels?.filter((l) => l.type === id) ?? [];
           const done = all.filter((l) => Object.hasOwn(solves, l.id)).length;
           const fresh = all.filter(isNew).length;
