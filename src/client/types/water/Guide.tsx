@@ -45,7 +45,7 @@ function Demo() {
           turns,
         })}
         mark={under(BOARD, state)}
-        scale={0.95}
+        scale={0.7}
         over={(at) => (
           <>
             {lean && <SignMark sign={{ kind: "no", at: x, z }} at={at} />}
