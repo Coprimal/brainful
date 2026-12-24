@@ -1,0 +1,58 @@
+{
+  "id": "sq-e01",
+  "type": "sequence",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Which number comes next in each row?",
+    "vi": "Số tiếp theo của mỗi dãy là số nào?"
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "Write down the step from each number to the one after it. Is it always the same?",
+      "vi": "Ghi ra bước từ mỗi số sang số kế sau. Các bước có bằng nhau không?"
+    },
+    {
+      "en": "Not always the same? Then check whether each number is twice the one before it.",
+      "vi": "Không bằng nhau? Hãy xem mỗi số có gấp đôi số đứng trước không."
+    }
+  ],
+  "data": {
+    "rows": [
+      {
+        "shown": [
+          4,
+          7,
+          10,
+          13,
+          16
+        ],
+        "next": 19
+      },
+      {
+        "shown": [
+          50,
+          45,
+          40,
+          35,
+          30
+        ],
+        "next": 25
+      },
+      {
+        "shown": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "next": 32
+      }
+    ]
+  }
+}

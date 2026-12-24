@@ -1,0 +1,158 @@
+/* The Next Number guide: the round as it plays, and the rules' pictures. */
+
+.sqg {
+  --k: 34px;
+  --w: calc(var(--k) * 6 + 25px);
+
+  position: relative;
+  width: var(--w);
+}
+
+/* Narrow phones */
+@media (max-width: 380px) {
+  .sqg {
+    --k: 31px;
+  }
+}
+
+.sqg-row {
+  --h: 30px;
+  --n: 16px;
+  --box: 46px;
+  --under: 18px;
+
+  height: 54px;
+  padding-top: 3px;
+  border-radius: 9px;
+}
+
+.sqg-row.is-at {
+  background: color-mix(in oklab, var(--board-accent) 9%, transparent);
+}
+
+.sqg-strip .seq-line__box {
+  border-radius: 6px;
+}
+
+.sqg-row.is-at .seq-line__box {
+  border-color: var(--board-accent);
+}
+
+.sqg-row.is-ok .seq-line__box {
+  border-color: var(--board-ok);
+  background: color-mix(in oklab, var(--board-ok) 14%, var(--board-cell));
+}
+
+.sqg-right {
+  height: 22px;
+  margin: 0;
+  color: var(--board-error);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 22px;
+  text-align: center;
+}
+
+.sqg-pad {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, var(--k));
+  gap: 5px;
+}
+
+.sqg-pad > span {
+  display: grid;
+  place-items: center;
+  height: var(--k);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: var(--weight-medium);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.sqg-pad > span.is-check {
+  border-color: transparent;
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.sqg-pad > span.is-down {
+  transform: scale(0.94);
+}
+
+.sqg-hand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.75rem;
+  height: 2.1rem;
+  margin: -0.1rem 0 0 -0.79rem; /* the fingertip sits on the point */
+  transition: transform 480ms var(--ease-in-out);
+}
+
+.sqg-hand > div {
+  transform-origin: 45% 5%;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.sqg-hand > div.is-down {
+  transform: scale(0.88);
+}
+
+.sqg-hand svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* An outline: a white glove would be lost on white keys */
+  filter: drop-shadow(0 0 0.6px var(--navy-600))
+    drop-shadow(0 0 0.6px var(--navy-600)) drop-shadow(var(--shadow-md));
+}
+
+.sqg .demo-check.is-on {
+  opacity: 1;
+}
+
+.sqg-strip {
+  --n: 14px;
+  --h: 22px;
+  --box: 26px;
+  --under: 16px;
+
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 116px;
+}
+
+.sqg-sum,
+.sqg-mixed {
+  color: var(--board-ink);
+  font-size: 15px;
+  font-weight: var(--weight-medium);
+}
+
+.sqg-mixed {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sqg-mixed b {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 22px;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--board-accent) 22%, var(--board-cell));
+  font-weight: inherit;
+}
+
+.sqg-count {
+  color: var(--board-error);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}

@@ -1,0 +1,79 @@
+/* A row of numbers with its box (RowLine.tsx). `--box` is the box's width and
+   `--h` the height of the numbers. */
+
+.seq-line {
+  display: grid;
+  grid-template-columns: repeat(var(--places), minmax(0, 1fr)) var(--box, 52px);
+  grid-template-rows: var(--h, 38px) minmax(var(--under, 20px), auto);
+  width: 100%;
+  color: var(--board-ink);
+  font-size: var(--n, 18px);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.seq-line__n,
+.seq-line__box {
+  display: grid;
+  place-items: center;
+  grid-row: 1;
+}
+
+.seq-line__box {
+  grid-column: -2 / -1;
+  margin-left: 4px;
+  border: 1.5px solid var(--board-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--board-cell);
+  color: var(--board-user);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.seq-line__box.is-empty {
+  color: var(--board-line-strong);
+}
+
+/* A step, under the gap between its two numbers */
+.seq-line__step {
+  position: relative;
+  grid-row: 2;
+  justify-self: center;
+  padding-top: 5px;
+  color: var(--board-user);
+  font-size: max(12px, calc(var(--n, 18px) * 0.72));
+  animation: seq-step var(--dur-base) var(--ease-out)
+    calc(var(--i, 0) * var(--stagger)) backwards;
+}
+
+.seq-line__step::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: calc(var(--n, 18px) * 1.2);
+  height: 5px;
+  border: 1.5px solid
+    color-mix(in oklab, var(--board-accent) 55%, var(--surface));
+  border-top: 0;
+  border-radius: 0 0 7px 7px;
+  transform: translateX(-50%);
+}
+
+.seq-line__note {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  padding: 3px 2px 2px;
+  color: var(--board-ink);
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: right;
+  animation: fade-in var(--dur-base) var(--ease-out);
+}
+
+@keyframes seq-step {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}

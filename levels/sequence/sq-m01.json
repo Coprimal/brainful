@@ -1,0 +1,68 @@
+{
+  "id": "sq-m01",
+  "type": "sequence",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Which number comes next in each row?",
+    "vi": "Số tiếp theo của mỗi dãy là số nào?"
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "Write down the steps between the numbers. They may grow, or take turns.",
+      "vi": "Ghi ra các bước giữa các số. Chúng có thể lớn dần, hoặc luân phiên nhau."
+    },
+    {
+      "en": "When the steps say nothing, add two neighbors, or divide a number by the one before it.",
+      "vi": "Khi các bước không cho thấy gì, hãy cộng hai số cạnh nhau, hoặc chia một số cho số đứng trước."
+    }
+  ],
+  "data": {
+    "rows": [
+      {
+        "shown": [
+          1,
+          3,
+          9,
+          27,
+          81
+        ],
+        "next": 243
+      },
+      {
+        "shown": [
+          2,
+          5,
+          7,
+          10,
+          12
+        ],
+        "next": 15
+      },
+      {
+        "shown": [
+          1,
+          3,
+          6,
+          10,
+          15
+        ],
+        "next": 21
+      },
+      {
+        "shown": [
+          1,
+          4,
+          5,
+          9,
+          14
+        ],
+        "next": 23
+      }
+    ]
+  }
+}

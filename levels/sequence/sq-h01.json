@@ -1,0 +1,87 @@
+{
+  "id": "sq-h01",
+  "type": "sequence",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Which number comes next in each row?",
+    "vi": "Số tiếp theo của mỗi dãy là số nào?"
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "Write down the steps between the numbers. They may be multiplied, or repeat in groups of three.",
+      "vi": "Ghi ra các bước giữa các số. Chúng có thể nhân lên, hoặc lặp lại theo nhóm ba."
+    },
+    {
+      "en": "When the numbers go up and down, look at every second number.",
+      "vi": "Khi các số lúc tăng lúc giảm, hãy nhìn cách một số một."
+    },
+    {
+      "en": "Two things can happen in turn, or in one step: multiply, then add.",
+      "vi": "Hai phép có thể luân phiên, hoặc gộp trong một bước: nhân, rồi cộng."
+    }
+  ],
+  "data": {
+    "rows": [
+      {
+        "shown": [
+          2,
+          7,
+          22,
+          67,
+          202
+        ],
+        "next": 607
+      },
+      {
+        "shown": [
+          3,
+          6,
+          10,
+          20,
+          24,
+          48
+        ],
+        "next": 52
+      },
+      {
+        "shown": [
+          50,
+          53,
+          59,
+          71,
+          95
+        ],
+        "next": 143
+      },
+      {
+        "shown": [
+          3,
+          20,
+          5,
+          17,
+          7,
+          14,
+          9
+        ],
+        "next": 11
+      },
+      {
+        "shown": [
+          2,
+          3,
+          6,
+          8,
+          9,
+          12,
+          14
+        ],
+        "next": 15
+      }
+    ]
+  }
+}
