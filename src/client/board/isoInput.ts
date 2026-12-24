@@ -108,8 +108,9 @@ export function attachIsoPointer(
     if (!isDrag) {
       if (!o.onDrag || isBack || Math.abs(dx) < TAP_SLOP_PX) return;
       isDrag = true;
-      // From here on, so that the board does not jump.
-      start = { x: e.clientX, y: e.clientY };
+      // Less the slop, so that the board does not jump; a fast drag may come
+      // as one long move, which counts.
+      start = { ...start, x: start.x + Math.sign(dx) * TAP_SLOP_PX };
       el.setAttribute("data-drag", "");
     }
     o.onDrag?.(e.clientX - start.x);
