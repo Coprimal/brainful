@@ -46,3 +46,7 @@ export const RAYS = [
   { at: 70, d: "M14 38L2 30", color: "coral" },
   { at: 85, d: "M186 38L198 30", color: "sky" },
 ] as const;
+
+/** A piece of a puzzle, 100 by 100 without its knob. */
+export const PIECE =
+  "M10 0H36C41 0 42-4 40-8A12 12 0 1 1 60-8C58-4 59 0 64 0H90A10 10 0 0 1 100 10V36C100 41 96 42 92 40A12 12 0 1 0 92 60C96 58 100 59 100 64V90A10 10 0 0 1 90 100H10A10 10 0 0 1 0 90V10A10 10 0 0 1 10 0Z";

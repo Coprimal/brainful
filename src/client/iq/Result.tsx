@@ -13,16 +13,16 @@ import "./strings";
 
 /**
  * The empty brain is seen first; then it fills, as the number counts up. The
- * delays under `[data-fresh]` in iq.css go by both.
+ * delays of `.iq-mark` and `.iq-result__range` in iq.css go by both.
  */
 const WAIT_MS = 350;
 const FILL_MS = 1600;
 
-/** The brain and the score; `fills`: both go up from 0 once, together. */
-function Score({ value, fills }: { value: number; fills: boolean }) {
+/** The brain and the score: both go up from 0 once, together. */
+function Score({ value }: { value: number }) {
   const t = useT();
   /** How far it is, 0 to 1. */
-  const [done, setDone] = useState(() => (fills && !lessMotion() ? 0 : 1));
+  const [done, setDone] = useState(() => (lessMotion() ? 1 : 0));
   useEffect(() => {
     if (done === 1) return;
     const start = performance.now() + WAIT_MS;
@@ -66,12 +66,14 @@ const Pips = ({ outcome }: { outcome: Outcome }) => (
   </span>
 );
 
-/** Puzzle `n`; without `done` the test ended before it was started. */
-function Mark({ n, done }: { n: number; done: Done | undefined }) {
+/**
+ * The tile of puzzle `n`, and how it went in words; without `done` the test
+ * ended before it was started.
+ */
+export function useMark(n: number, done: Done | undefined) {
   const t = useT();
   const locale = useLocale();
   const client = done && clientType(done.type);
-  const Art = client?.art;
   const text = done
     ? t("iq.mark", {
         n: String(n),
@@ -79,6 +81,11 @@ function Mark({ n, done }: { n: number; done: Done | undefined }) {
         outcome: t(`iq.outcome.${done.outcome}`),
       })
     : t("iq.markLeft", { n: String(n) });
+  return { art: client?.art, text };
+}
+
+function Mark({ n, done }: { n: number; done: Done | undefined }) {
+  const { art: Art, text } = useMark(n, done);
   return (
     <li class="iq-mark" data-tip={text} style={{ "--i": n - 1 }}>
       <span class="iq-mark__art" data-missed={!done?.outcome || undefined}>
@@ -91,7 +98,7 @@ function Mark({ n, done }: { n: number; done: Done | undefined }) {
 }
 
 /** Whose score it is, by no standard, and what its two ends stand for. */
-export function ScoreNotes() {
+function ScoreNotes() {
   const t = useT();
   return (
     <div class="iq-notes">
@@ -101,42 +108,25 @@ export function ScoreNotes() {
   );
 }
 
-/**
- * The result of a test. `fresh`: it was just reached, so it is the page's own
- * heading and the brain fills; else the page around it has the notes on the score.
- */
-export function ResultCard({
-  result,
-  news,
-  fresh = false,
-}: {
-  result: Result;
-  /** What became of an answer of its that was kept over a reload. */
-  news?: string;
-  fresh?: boolean;
-}) {
+/** The result a test just reached: the page's own heading, and the brain fills. */
+export function ResultCard({ result }: { result: Result }) {
   const t = useT();
   const [sharing, setSharing] = useState(false);
   const { score, margin, size, done, trend } = result;
   const [low, high] = rangeOf(score, margin);
-  const Title = fresh ? "h1" : "h2";
   const isLeft = done.length < size;
   const outcomes = ([3, 2, 1, 0] as const).filter(
     (o) => (o === 0 && isLeft) || done.some((d) => d.outcome === o),
   );
   return (
-    <section class="card iq-result" data-fresh={fresh || undefined}>
+    <section class="card iq-result">
       <div class="iq-result__top">
-        <Title class="section-title">
-          {t(fresh ? "iq.result" : "iq.lastResult")}
-        </Title>
-        {/* Keyed: a load may bring a newer result to a page that shows an old one */}
-        <Score key={score} value={score} fills={fresh} />
+        <h1 class="section-title">{t("iq.result")}</h1>
+        <Score value={score} />
         <p class="iq-result__range">
           {t("iq.range", { low: String(low), high: String(high) })}
         </p>
         <Button
-          variant={fresh ? "primary" : "secondary"}
           icon="share"
           class="iq-result__share"
           onClick={() => setSharing(true)}
@@ -144,7 +134,6 @@ export function ResultCard({
           {t("iq.share")}
         </Button>
       </div>
-      {news && <p class="iq-result__note">{news}</p>}
       {trend?.clear && (
         <p>
           {t(trend.change > 0 ? "iq.trendUp" : "iq.trendDown", {
@@ -173,7 +162,7 @@ export function ResultCard({
           </li>
         ))}
       </ul>
-      {fresh && <ScoreNotes />}
+      <ScoreNotes />
       {sharing && (
         <ShareResult result={result} onClose={() => setSharing(false)} />
       )}

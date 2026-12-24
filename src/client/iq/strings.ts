@@ -9,13 +9,17 @@ import "./next.ts";
 addMessages({
   en: {
     // The page of the test
-    "iq.intro":
-      "{size} puzzles, each of a different type. Solve one and the next is harder; miss one and it is easier.",
-    "iq.length": "About 25 minutes, at one go or within 24 hours.",
-    "iq.weekly": "You can take it once a week.",
-    "iq.faster": "A faster solve scores higher.",
+    "iq.intro": "{size} puzzles. How much of your brain do you use?",
+    "iq.way": "Solve one and it gets harder, miss one and it gets easier",
+    "iq.time": "25 minutes",
+    "iq.timeNote": "within 24 hours",
+    "iq.week": "Once",
+    "iq.weekNote": "a week",
+    "iq.fast": "Faster",
+    "iq.fastNote": "scores higher",
+    "iq.more": "About the clock and the score",
     "iq.clock":
-      "The clock of a started puzzle never stops, not even when you close the page.",
+      "The clock of a started puzzle runs on, even when you close the page.",
     "iq.leftOver":
       "Puzzles left 24 hours after your first Start count as not solved.",
     "iq.known": "Puzzles you know can come back in another form.",
@@ -25,7 +29,7 @@ addMessages({
       "0% means no puzzle solved, 100% all {size} solved in under a quarter of their time.",
     "iq.guest": "You need an account: your results are saved to it.",
     "iq.begin": "Start the test",
-    "iq.beginNote": "Nothing is timed until you start the first puzzle.",
+    "iq.beginNote": "Nothing is timed yet.",
     "iq.goOn": "Go on",
     "iq.openUntil": "Your test is open until {time}.",
     "iq.about": "About the test",
@@ -63,12 +67,15 @@ addMessages({
     // The result
     "iq.result": "Your result",
     "iq.lastResult": "Your last result",
+    "iq.lastTest": "Your last test",
+    "iq.history": "History",
     "iq.brainPower": "of your brain power used",
     "iq.range": "Most likely between {low}% and {high}%",
     "iq.solvedOf": "{n} of {size} puzzles solved",
 
     // Sharing it
     "iq.share": "Share your result",
+    "iq.shareShort": "Share",
     "iq.shareRatio": "Shape of the picture",
     "iq.shareText":
       "I used {n}% of my brain power in Brainful's IQ test. How about you?",
@@ -83,21 +90,41 @@ addMessages({
     "iq.marks": "Your {size} puzzles",
     "iq.mark": "Puzzle {n}, {type}: {outcome}",
     "iq.markLeft": "Puzzle {n}: not started, counts as not solved",
-    "iq.trendUp":
-      "Your latest tests are {n} percentage points higher than the ones before.",
-    "iq.trendDown":
-      "Your latest tests are {n} percentage points lower than the ones before.",
+    "iq.trendUp": "Up {n} percentage points on your earlier tests.",
+    "iq.trendDown": "Down {n} percentage points on your earlier tests.",
     "iq.wasLeft":
-      "This test was not finished within 24 hours, so it was scored as it was. The puzzles left count as not solved.",
+      "The 24 hours ran out, so the puzzles left count as not solved.",
+
+    // On the player's own profile; the trend is above
+    "iq.noHistory": "Your results will be here after your first test.",
+    "iq.averageOf": "Average of the last {n} tests",
+    "iq.averageOne": "Average of the last test",
+    "iq.averageNone": "Average, last {n} weeks",
+    "iq.best": "Best score",
+    "iq.tests": "Tests taken",
+    "iq.trendNone": "No clear change yet.",
+    "iq.legendScore": "Score, with its margin",
+    "iq.legendAverage": "Average of the last {n}",
+    "iq.point": "{date}: {score}% ({range}), average {average}%",
+    "iq.pointAlone": "{date}: {score}% ({range})",
+    "iq.numbers": "Show the numbers",
+    "iq.date": "Date",
+    "iq.score": "Score",
+    "iq.scoreRange": "Range",
+    "iq.average": "Average",
+    "iq.take": "Take the IQ test",
   },
   vi: {
-    "iq.intro":
-      "{size} câu đố, mỗi câu một thể loại. Giải được thì câu sau khó hơn, không giải được thì câu sau dễ hơn.",
-    "iq.length": "Khoảng 25 phút, làm một mạch hoặc trong vòng 24 giờ.",
-    "iq.weekly": "Mỗi tuần bạn làm được một bài.",
-    "iq.faster": "Giải càng nhanh, điểm càng cao.",
-    "iq.clock":
-      "Khi một câu đã bắt đầu, đồng hồ không bao giờ dừng, kể cả khi bạn đóng trang.",
+    "iq.intro": "{size} câu đố. Bạn dùng được bao nhiêu phần não bộ?",
+    "iq.way": "Giải được thì lên mức khó hơn, không thì xuống",
+    "iq.time": "25 phút",
+    "iq.timeNote": "trong vòng 24 giờ",
+    "iq.week": "1 lần",
+    "iq.weekNote": "mỗi tuần",
+    "iq.fast": "Càng nhanh",
+    "iq.fastNote": "điểm càng cao",
+    "iq.more": "Về đồng hồ và cách tính điểm",
+    "iq.clock": "Đồng hồ của câu đã bắt đầu vẫn chạy khi bạn đóng trang.",
     "iq.leftOver":
       "Sau 24 giờ kể từ lần bấm Bắt đầu đầu tiên, các câu còn lại tính là không giải được.",
     "iq.known": "Câu đố bạn từng gặp có thể trở lại dưới dạng khác.",
@@ -107,7 +134,7 @@ addMessages({
       "0% là không giải được câu nào, 100% là giải cả {size} câu khi chưa hết một phần tư thời gian.",
     "iq.guest": "Bạn cần có tài khoản: kết quả được lưu vào đó.",
     "iq.begin": "Bắt đầu làm bài",
-    "iq.beginNote": "Chưa tính giờ cho đến khi bạn bắt đầu câu đầu tiên.",
+    "iq.beginNote": "Chưa tính giờ ngay.",
     "iq.goOn": "Làm tiếp",
     "iq.openUntil": "Bài của bạn còn mở đến {time}.",
     "iq.about": "Về bài kiểm tra",
@@ -140,11 +167,14 @@ addMessages({
 
     "iq.result": "Kết quả của bạn",
     "iq.lastResult": "Kết quả gần nhất của bạn",
+    "iq.lastTest": "Bài gần nhất",
+    "iq.history": "Lịch sử",
     "iq.brainPower": "công suất não bộ bạn đã dùng",
     "iq.range": "Nhiều khả năng từ {low}% đến {high}%",
     "iq.solvedOf": "Giải được {n} trên {size} câu",
 
     "iq.share": "Chia sẻ kết quả",
+    "iq.shareShort": "Chia sẻ",
     "iq.shareRatio": "Tỷ lệ ảnh",
     "iq.shareText":
       "Mình đã dùng {n}% công suất não bộ trong bài kiểm tra IQ của Brainful. Còn bạn?",
@@ -158,11 +188,26 @@ addMessages({
     "iq.marks": "{size} câu đố của bạn",
     "iq.mark": "Câu {n}, {type}: {outcome}",
     "iq.markLeft": "Câu {n}: chưa bắt đầu, tính là không giải được",
-    "iq.trendUp":
-      "Các bài gần đây của bạn cao hơn các bài trước đó {n} điểm phần trăm.",
-    "iq.trendDown":
-      "Các bài gần đây của bạn thấp hơn các bài trước đó {n} điểm phần trăm.",
-    "iq.wasLeft":
-      "Bài này chưa làm xong trong 24 giờ nên được chấm theo những gì đã có. Các câu còn lại tính là không giải được.",
+    "iq.trendUp": "Tăng {n} điểm phần trăm so với các bài trước đó.",
+    "iq.trendDown": "Giảm {n} điểm phần trăm so với các bài trước đó.",
+    "iq.wasLeft": "Đã hết 24 giờ nên các câu còn lại tính là không giải được.",
+
+    "iq.noHistory": "Kết quả của bạn sẽ hiện ở đây sau bài đầu tiên.",
+    "iq.averageOf": "Trung bình {n} bài gần nhất",
+    "iq.averageOne": "Trung bình bài gần nhất",
+    "iq.averageNone": "Trung bình, {n} tuần gần nhất",
+    "iq.best": "Điểm cao nhất",
+    "iq.tests": "Số bài đã làm",
+    "iq.trendNone": "Chưa thấy thay đổi rõ rệt.",
+    "iq.legendScore": "Điểm, kèm sai số",
+    "iq.legendAverage": "Trung bình {n} bài gần nhất",
+    "iq.point": "{date}: {score}% ({range}), trung bình {average}%",
+    "iq.pointAlone": "{date}: {score}% ({range})",
+    "iq.numbers": "Xem số liệu",
+    "iq.date": "Ngày",
+    "iq.score": "Điểm",
+    "iq.scoreRange": "Khoảng điểm",
+    "iq.average": "Trung bình",
+    "iq.take": "Làm bài kiểm tra IQ",
   },
 });

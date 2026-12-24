@@ -3,28 +3,38 @@ import { useLocation } from "preact-iso";
 import { SIZE } from "../../core/iq.ts";
 import { openSignIn } from "../account/SignIn";
 import { useLocale, useT } from "../i18n";
-import { IqArt } from "../iq/Art";
+import { Brain } from "../iq/Brain";
+import { ClockArt, FastArt, WeekArt } from "../iq/facts";
 import { useNews } from "../iq/news.ts";
 import { useNextOn } from "../iq/next.ts";
-import { ResultCard, ScoreNotes } from "../iq/Result";
-import { type IqState, loadIq, openTest, useIq } from "../iq/state.ts";
+import { DonePath, SamplePath } from "../iq/Path";
+import { ShareResult } from "../iq/ShareResult";
+import { PIECE } from "../iq/shape.ts";
+import {
+  type IqState,
+  loadIq,
+  openTest,
+  type Result,
+  useIq,
+} from "../iq/state.ts";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
 import { TabTitle } from "../ui/TabTitle";
 import "../iq/iq.css";
+import "../iq/page.css";
 import "../iq/strings";
 
-/** What a player must know before the first Start. */
-const RULES = [
-  ["clock", "iq.length"],
-  ["calendar", "iq.weekly"],
-  ["up", "iq.faster"],
-  ["play", "iq.clock"],
-  ["flag", "iq.leftOver"],
-  ["shuffle", "iq.known"],
+/** What a test is like, each with its picture. */
+const FACTS = [
+  ["time", ClockArt],
+  ["week", WeekArt],
+  ["fast", FastArt],
 ] as const;
 
-/** /iq: what the test is, the one thing to do now, and the last result. */
+/** Behind the brain, as in the picture to share. */
+const CORNERS = ["coral", "sky", "sun", "mint"] as const;
+
+/** /iq: what the test is and how the last one went, mostly in pictures. */
 export function Iq() {
   const t = useT();
   const { route } = useLocation();
@@ -32,31 +42,118 @@ export function Iq() {
   const state = useIq((goesOn) => {
     if (goesOn) route("/play/iq");
   });
+  const last = state.kind === "ready" ? state.last : null;
+  const news =
+    state.kind === "ready" && last && !state.test
+      ? newsOf(state.resent, last.done)
+      : undefined;
+  const size = String(last?.size ?? SIZE);
   return (
-    <section class="page-body iq-page">
+    <section class="page-body iq-page iq-home">
       <TabTitle text={t("iq.name")} />
-      <header class="iq-page__head">
-        <IqArt size={48} />
-        <h1 class="page-title">{t("iq.name")}</h1>
+      <header class="iq-hero">
+        {CORNERS.map((color) => (
+          <svg
+            key={color}
+            class="iq-hero__piece"
+            viewBox="0 -28 100 128"
+            fill={`var(--${color}-100)`}
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d={PIECE} />
+          </svg>
+        ))}
+        <Brain level={state.kind === "loading" ? 0 : (last?.score ?? 100)} />
+        <div class="iq-hero__text">
+          <h1 class="page-title">{t("iq.name")}</h1>
+          <div class="iq-hero__say">
+            {last ? (
+              <>
+                <p class="iq-hero__score">
+                  <span class="sr-only">{t("iq.lastResult")}: </span>
+                  {last.score}%
+                </p>
+                <p>{t("iq.brainPower")}</p>
+              </>
+            ) : (
+              state.kind !== "loading" && <p>{t("iq.intro", { size })}</p>
+            )}
+          </div>
+          <Action state={state} />
+        </div>
       </header>
-      <p>{t("iq.intro", { size: String(SIZE) })}</p>
-      <ul class="iq-rules">
-        {RULES.map(([icon, text]) => (
-          <li key={text}>
-            <Icon name={icon} size={16} />
-            {t(text)}
+      {news && <p class="iq-result__note">{news}</p>}
+      <section class="iq-way" aria-busy={state.kind === "loading"}>
+        {last ? (
+          <LastTest result={last} />
+        ) : state.kind === "loading" ? (
+          <div class="skel iq-way__wait" />
+        ) : (
+          <>
+            <h2 class="section-title">{t("iq.way")}</h2>
+            <SamplePath />
+          </>
+        )}
+      </section>
+      <ul class="iq-facts">
+        {FACTS.map(([fact, Art]) => (
+          <li key={fact}>
+            <Art />
+            <strong>{t(`iq.${fact}`)}</strong>
+            <span class="note">{t(`iq.${fact}Note`)}</span>
           </li>
         ))}
       </ul>
-      <ScoreNotes />
-      <Action state={state} />
-      {state.kind === "ready" && state.last && (
-        <ResultCard
-          result={state.last}
-          news={state.test ? undefined : newsOf(state.resent, state.last.done)}
-        />
-      )}
+      <details class="iq-more">
+        <summary>
+          <Icon name="next" size={16} />
+          {t("iq.more")}
+        </summary>
+        <ul>
+          {["clock", "leftOver", "known", "ownScore", "ends"].map((text) => (
+            <li key={text}>{t(`iq.${text}`, { size })}</li>
+          ))}
+        </ul>
+      </details>
     </section>
+  );
+}
+
+/** The way the last test went, and what to do with its result. */
+function LastTest({ result }: { result: Result }) {
+  const t = useT();
+  const [sharing, setSharing] = useState(false);
+  const { done, size } = result;
+  return (
+    <>
+      <div class="iq-way__head">
+        <div>
+          <h2 class="section-title">{t("iq.lastTest")}</h2>
+          <p class="note">
+            {t("iq.solvedOf", {
+              n: String(done.filter((d) => d.outcome > 0).length),
+              size: String(size),
+            })}
+            {" · "}
+            <a href="/profile">{t("iq.history")}</a>
+          </p>
+        </div>
+        <Button
+          variant="secondary"
+          size="sm"
+          icon="share"
+          onClick={() => setSharing(true)}
+        >
+          {t("iq.shareShort")}
+        </Button>
+      </div>
+      {done.length < size && <p class="iq-result__note">{t("iq.wasLeft")}</p>}
+      <DonePath done={done} size={size} />
+      {sharing && (
+        <ShareResult result={result} onClose={() => setSharing(false)} />
+      )}
+    </>
   );
 }
 

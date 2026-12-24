@@ -94,7 +94,7 @@ function Over({ result, next }: { result: Result; next: string | null }) {
   }, []);
   return (
     <section ref={ref} class="page-body iq-page" tabIndex={-1}>
-      <ResultCard result={result} fresh />
+      <ResultCard result={result} />
       {/* The date may come a moment later; never an offer to start again */}
       <div class="iq-page__go">
         <p class="iq-page__next" role="status">

@@ -58,7 +58,7 @@ addMessages({
       "None of your ways to sign in works in this browser. Try another browser or device.",
     "erase.title": "Delete account",
     "erase.all":
-      "Your account is deleted at once and for good: progress, stars, times, favorites, drafts, levels you took down and your ways to sign in.",
+      "Your account is deleted at once and for good: progress, stars, times, IQ tests, favorites, drafts, levels you took down and your ways to sign in.",
     "erase.levels":
       'Your published levels stay, by "Deleted player". You cannot take them down afterwards.',
     "erase.passkeys":
@@ -100,7 +100,7 @@ addMessages({
       "Không có cách đăng nhập nào của bạn dùng được trong trình duyệt này. Hãy thử trình duyệt hoặc thiết bị khác.",
     "erase.title": "Xoá tài khoản",
     "erase.all":
-      "Tài khoản bị xoá ngay và không thể khôi phục: tiến độ, sao, thời gian, màn yêu thích, bản nháp, màn đã gỡ xuống và các cách đăng nhập của bạn.",
+      "Tài khoản bị xoá ngay và không thể khôi phục: tiến độ, sao, thời gian, các bài kiểm tra IQ, màn yêu thích, bản nháp, màn đã gỡ xuống và các cách đăng nhập của bạn.",
     "erase.levels":
       'Các màn bạn đã đăng vẫn còn, ghi là của "Người chơi đã xoá". Sau đó bạn không gỡ chúng xuống được nữa.',
     "erase.passkeys":

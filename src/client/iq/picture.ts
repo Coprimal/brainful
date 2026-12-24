@@ -1,5 +1,14 @@
 import type { Outcome } from "../../core/iq.ts";
-import { above, FOLDS, HALF, PIECES, RAYS, WAVES, waveAt } from "./shape.ts";
+import {
+  above,
+  FOLDS,
+  HALF,
+  PIECE,
+  PIECES,
+  RAYS,
+  WAVES,
+  waveAt,
+} from "./shape.ts";
 
 // The result as a picture to share, drawn in the browser: nothing is sent
 // anywhere. Each ratio has a layout of its own. Colors and the font are those
@@ -94,10 +103,6 @@ const LAYOUTS: Record<Ratio, Layout> = {
     note: { x: 720, y: 992 },
   },
 };
-
-/** A piece of a puzzle, 100 by 100 without its knob. */
-const PIECE =
-  "M10 0H36C41 0 42-4 40-8A12 12 0 1 1 60-8C58-4 59 0 64 0H90A10 10 0 0 1 100 10V36C100 41 96 42 92 40A12 12 0 1 0 92 60C96 58 100 59 100 64V90A10 10 0 0 1 90 100H10A10 10 0 0 1 0 90V10A10 10 0 0 1 10 0Z";
 
 /**
  * The pieces in the corners: middle as parts of the width and the height, size

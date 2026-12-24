@@ -4,6 +4,7 @@ import { openSignIn } from "../account/SignIn";
 import { Avatar } from "../avatar/Avatar";
 import { Badges } from "../badges/Badges";
 import { addMessages, useT } from "../i18n";
+import { IqHistory } from "../iq/History";
 import { useGame, useMe } from "../store/game.ts";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
@@ -73,6 +74,7 @@ export function Profile() {
           </div>
         ))}
       </dl>
+      <IqHistory />
       <Badges />
     </section>
   );

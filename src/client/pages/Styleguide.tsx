@@ -885,7 +885,6 @@ function IqResult() {
       </div>
       <ResultCard
         key={run.n}
-        fresh
         result={{
           score: run.score,
           margin: 11,

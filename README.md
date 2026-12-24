@@ -6,6 +6,8 @@ in English and Vietnamese.
 - Eight puzzle types, three difficulties, timed levels, hints on the board.
 - A Puzzle of the Day (double stars), a daily trio, a puzzle for the week and
   one for the month, and an archive of past days.
+- A weekly IQ test: ten puzzles that get harder or easier as you go, a score of
+  its own from 0 to 100 %, its history and a leaderboard.
 - Stars, streaks with freezes, badges, board themes, favorites, sharing.
 - Play as a guest, or sign in to keep your progress and join the leaderboards.
 - Make your own Pixel, Trail and Maze levels, publish them, and play what other
@@ -30,6 +32,7 @@ pnpm test           # vitest
 pnpm levels:check   # validates every level file
 pnpm levels:stamp   # publishes new levels: writes their number and date
 pnpm levels:verdicts  # levels that felt easier or harder than their label
+pnpm iq:report      # IQ tests in the local database: scores and time limits
 pnpm lint           # biome + type-name check
 pnpm typecheck
 pnpm build

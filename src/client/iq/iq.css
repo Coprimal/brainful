@@ -7,47 +7,15 @@
   outline: none;
 }
 
-.iq-page__head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.iq-rules {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.iq-rules > li {
-  display: flex;
-  gap: var(--space-2);
-}
-
-/* In the middle of the first line */
-.iq-rules .icon {
-  height: calc(1em * var(--leading-normal));
-  color: var(--muted);
-}
-
+/* Under a new result, where it is read */
 .iq-notes {
-  color: var(--muted);
-  font-size: var(--text-xs);
-  text-wrap: pretty;
-}
-
-/* Under a new result, where it is read: larger, and set apart */
-.iq-result .iq-notes {
   display: grid;
   gap: var(--space-1);
   margin-top: var(--space-2);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
   background: var(--subtle);
-  color: var(--ink);
-  font-size: var(--text-sm);
+  text-wrap: pretty;
 }
 
 /* What to do now: room for a line and a button in every state */
@@ -346,7 +314,7 @@
   text-wrap: pretty;
 }
 
-/* The brain and the score, on a pale sky up to the card's edges */
+/* The brain and the score */
 .iq-result__top {
   display: flex;
   flex-direction: column;
@@ -399,11 +367,6 @@
   stroke: var(--ray);
 }
 
-/* On /iq: as far from what to do now as the parts of other pages are apart */
-.iq-page__go + .iq-result {
-  margin-top: calc(var(--space-5) - var(--space-4));
-}
-
 .iq-result__score {
   display: grid;
   font-size: calc(var(--text-3xl) * 2);
@@ -433,12 +396,9 @@
   font-weight: var(--weight-semibold);
 }
 
+/* Not before the number is there: it would tell */
 .iq-result__range {
   color: var(--muted);
-}
-
-/* Not before the number is there: it would tell */
-.iq-result[data-fresh] .iq-result__range {
   animation: fade-in var(--dur-slow) var(--ease-out) 1950ms backwards;
 }
 
@@ -463,22 +423,19 @@
   list-style: none;
 }
 
+/* They come one after the other while the brain fills */
 .iq-mark {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-2);
+  animation: pop var(--dur-base) var(--ease-out) backwards;
+  animation-delay: calc(350ms + var(--i) * 2 * var(--stagger));
 }
 
 .iq-mark__art {
   width: 40px;
   height: 40px;
-}
-
-/* A new result: they come one after the other while the brain fills */
-.iq-result[data-fresh] .iq-mark {
-  animation: pop var(--dur-base) var(--ease-out) backwards;
-  animation-delay: calc(350ms + var(--i) * 2 * var(--stagger));
 }
 
 /* Not solved: it steps back, without a red */
@@ -588,8 +545,8 @@
 
 /* The result is all there at once, without the waits */
 @media (prefers-reduced-motion: reduce) {
-  .iq-result[data-fresh] .iq-mark,
-  .iq-result[data-fresh] .iq-result__range {
+  .iq-mark,
+  .iq-result__range {
     animation: none;
   }
 }

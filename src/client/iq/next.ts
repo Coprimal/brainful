@@ -6,15 +6,15 @@ import { addMessages, useLocale, useT } from "../i18n";
 addMessages({
   en: {
     "iq.name": "IQ test",
-    "iq.nextOn": "Next test possible on {date}",
+    "iq.nextOn": "Next test from {date}",
   },
   vi: {
     "iq.name": "Kiểm tra IQ",
-    "iq.nextOn": "Bạn có thể làm bài tiếp theo từ ngày {date}",
+    "iq.nextOn": "Bài tiếp theo từ ngày {date}",
   },
 });
 
-/** "Next test possible on January 4"; the weeks of the test are UTC weeks. */
+/** "Next test from January 4"; the weeks of the test are UTC weeks. */
 export function useNextOn() {
   const t = useT();
   const locale = useLocale();

@@ -281,6 +281,23 @@ Optional, and best in its own PR. It lets players make levels of the type on `/c
 
 The page around the editor owns undo, saving, the check, the title, test play and publishing: a type never does any of these. `rate` and `another` need a budget and answer `"unrated"` or `"unknown"` when it is spent; they run in a web worker, never in the click.
 
+### Let a type into the IQ test
+
+Optional. The weekly IQ test shows official levels in another form, so that a known level does not look like itself. A type takes part by exporting `exam` (`Exam` in `src/core/vary.ts`) from `src/core/types/<type>.ts`; `trail` and `sudoku6` are good ones to copy.
+
+| Field | What it says |
+| --- | --- |
+| `seconds` | The time limit for easy, medium and hard, in seconds. The test always has a clock, also for a type without `timeLimit`. |
+| `vary(data, turn, shuffled)` | The same puzzle turned or mirrored by `turn`, and relabelled through `shuffled` where digits, colors or shapes are only names. |
+| `turns(data)` | Only when not all 8 turns are allowed: the ones that are. |
+| `once` | For rounds of questions: the first answer handed in is final. |
+| `look(data)` | Only when `data` does not say what the player sees: that, as text. |
+
+- A variant is as hard as its level: the same rules, the same number of solutions, and `solution(vary(data, …))` passes `verify`. `vary` is pure: chance comes only through `shuffled`.
+- The `prompt` of a level of such a type never names a direction, a side, or a digit or color that `vary` relabels: it is shown as it is.
+- A type that cannot vary stays out: leave `exam` away. So does one that asks for knowledge or memory.
+- Add a function to `carry` in `test/core/vary.test.ts`: how a solution moves along with its variant. The test fails without one, and checks every level of the type.
+
 ## Checks
 
 CI runs these on every PR; run them before you open it:
