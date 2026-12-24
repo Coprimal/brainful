@@ -10,6 +10,29 @@
   width: 66px;
 }
 
+.fenceg-strip svg {
+  display: block;
+  width: 100%;
+}
+
+/* Larger than on the board, to be seen at this size */
+.fenceg-strip .fence-cross {
+  stroke: var(--board-ink);
+  opacity: 0.6;
+  transform: scale(1.5);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* From one tap to the next */
+.fenceg-arrow {
+  fill: none;
+  stroke: var(--board-line-strong);
+  stroke-width: 0.05;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* A tapped side fades in where it is, without a move */
 .demo .fenceg-line[data-after] {
   transform: none;
