@@ -18,9 +18,31 @@ export const withEnv = (over: Record<string, unknown> = {}) =>
     ...testEnv,
     // Never trips over the number of calls a test file makes.
     API_CALLS: { limit: async () => ({ success: true }) },
+    SIGN_INS: { limit: async () => ({ success: true }) },
     ...over,
   }) as unknown as Env;
 export const dev = withEnv({ DEV_LOGIN: "1" });
+
+/** Does `meanwhile` after a way in was looked up, before its session starts. */
+export const beforeSession = (meanwhile: () => Promise<unknown>) =>
+  withEnv({
+    DEV_LOGIN: "1",
+    DB: {
+      batch: (all: D1PreparedStatement[]) => testEnv.DB.batch(all),
+      prepare(sql: string) {
+        const statement = testEnv.DB.prepare(sql);
+        if (!sql.includes("INSERT INTO sessions")) return statement;
+        return {
+          bind: (...values: unknown[]) => ({
+            async run() {
+              await meanwhile();
+              return statement.bind(...values).run();
+            },
+          }),
+        };
+      },
+    },
+  });
 
 export const call = (path: string, init?: RequestInit, env = dev) =>
   worker.fetch(new Request(`${ORIGIN}${path}`, init), env);

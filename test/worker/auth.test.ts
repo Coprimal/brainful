@@ -18,6 +18,7 @@ import {
   signIn,
   withEnv,
 } from "./helpers.ts";
+import { begin, GOOGLE_TOKEN, idToken, provider, reply } from "./oauth.ts";
 
 const HTTPS = "https://brainful.example";
 
@@ -26,48 +27,13 @@ const count = async (table: string) =>
     "n",
   )) ?? 0;
 
-/** An id token as Google sends it; its signature is never read. */
-const idToken = (claims: Record<string, unknown>) =>
-  `e30.${btoa(
-    JSON.stringify({
-      iss: "https://accounts.google.com",
-      aud: "test-google-id",
-      exp: Date.now() / 1000 + 600,
-      ...claims,
-    }),
-  )}.x`;
-
-const reply = (body: unknown, status = 200) => Response.json(body, { status });
-
-type Answers = Partial<Record<string, () => Response>>;
-
-/** Stands in for the providers; answers by URL. */
-function provider(answers: Answers) {
-  const mock = vi.fn(async (url: string | URL, _init?: RequestInit) => {
-    const answer = answers[String(url)];
-    if (!answer) throw new Error(`unexpected call: ${url}`);
-    return answer();
-  });
-  vi.stubGlobal("fetch", mock);
-  return mock;
-}
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
 
-const GOOGLE_TOKEN = "https://oauth2.googleapis.com/token";
 const GITHUB_TOKEN = "https://github.com/login/oauth/access_token";
 const GITHUB_USER = "https://api.github.com/user";
-
-/** Starts a sign-in: its cookie, and where the provider was opened. */
-async function begin(name: string) {
-  const res = await get(`/api/auth/${name}/start`);
-  expect(res.status).toBe(302);
-  const to = new URL(res.headers.get("Location") ?? "");
-  const state = to.searchParams.get("state") ?? "";
-  return { res, to, state, cookie: cookieOf(res, "bf_oauth") ?? "" };
-}
 
 describe("OAuth sign-in", () => {
   it("opens the provider with state, PKCE and the app's own address", async () => {

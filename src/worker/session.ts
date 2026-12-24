@@ -18,6 +18,7 @@ const SESSION_SECONDS = 30 * 24 * 60 * 60;
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Expired rows deleted per renewal, so each purge stays small.
 const PURGE_MAX = 100;
+export const RECENT_MS = 10 * 60 * 1000;
 
 export type Player = {
   id: string;
@@ -25,7 +26,16 @@ export type Player = {
   avatar: string;
   hidden: number;
   theme: string | null;
+  /** When this session began; renewing it changes nothing here. */
+  signed_in_at: number;
 };
+
+/**
+ * Whether the player has just signed in. Asked before a way to sign in is
+ * added or removed: a stolen session cookie alone is not enough for that.
+ */
+export const isRecent = (player: Player) =>
+  Date.now() - player.signed_in_at < RECENT_MS;
 
 const readToken = (request: Request, env: Env): string | undefined => {
   const value = readCookie(request, cookieName(env, COOKIE));
@@ -53,7 +63,8 @@ export async function sessionPlayer(
   const hash = await sha256(token);
   const now = Date.now();
   const row = await env.DB.prepare(
-    `SELECT p.id, p.nickname, p.avatar, p.hidden, p.theme, s.expires_at
+    `SELECT p.id, p.nickname, p.avatar, p.hidden, p.theme,
+       s.signed_in_at, s.expires_at
      FROM sessions s JOIN players p ON p.id = s.player_id
      WHERE s.id_hash = ? AND s.expires_at > ?`,
   )
@@ -80,27 +91,59 @@ export async function sessionPlayer(
   return player;
 }
 
-const endSession = async (request: Request, env: Env) => {
+/** The `id_hash` of this browser's session; undefined without a cookie. */
+export async function sessionHash(request: Request, env: Env) {
   const token = readToken(request, env);
-  if (!token) return;
+  return token && sha256(token);
+}
+
+const endSession = async (request: Request, env: Env) => {
+  const hash = await sessionHash(request, env);
+  if (!hash) return;
   await env.DB.prepare("DELETE FROM sessions WHERE id_hash = ?")
-    .bind(await sha256(token))
+    .bind(hash)
     .run();
 };
 
-/** A new session in place of this browser's old one; its `Set-Cookie` value. */
+/** What a player has just signed in with. */
+type Way = { passkey: string } | { provider: string; userId: string };
+
+/**
+ * A new session in place of this browser's old one; its `Set-Cookie` value, or
+ * null when the way in is not the player's any more.
+ */
 export async function startSession(
   request: Request,
   env: Env,
   playerId: string,
-): Promise<string> {
-  await endSession(request, env);
+  way: Way,
+): Promise<string | null> {
+  const [row, keys] =
+    "passkey" in way
+      ? ["passkeys WHERE id = ?5", [way.passkey]]
+      : [
+          "oauth_identities WHERE provider = ?5 AND provider_user_id = ?6",
+          [way.provider, way.userId],
+        ];
   const token = randomToken();
-  await env.DB.prepare(
-    "INSERT INTO sessions (id_hash, player_id, expires_at) VALUES (?, ?, ?)",
+  const now = Date.now();
+  // The way is part of the insert: removing it ends the sessions there are, so
+  // none may start from it after that.
+  const { meta } = await env.DB.prepare(
+    `INSERT INTO sessions (id_hash, player_id, expires_at, signed_in_at)
+     SELECT ?1, ?2, ?3, ?4
+     WHERE EXISTS (SELECT 1 FROM ${row} AND player_id = ?2)`,
   )
-    .bind(await sha256(token), playerId, Date.now() + SESSION_SECONDS * 1000)
+    .bind(
+      await sha256(token),
+      playerId,
+      now + SESSION_SECONDS * 1000,
+      now,
+      ...keys,
+    )
     .run();
+  if (meta.changes !== 1) return null;
+  await endSession(request, env);
   return sessionCookie(env, token);
 }
 

@@ -4,6 +4,7 @@ import {
   crossSite,
   json,
   logError,
+  NO_STORE,
   notFound,
   wrongMethod,
 } from "./api.ts";
@@ -11,6 +12,7 @@ import { callback, devLogin, providers, start } from "./auth.ts";
 import { getCommunity, listCommunity } from "./community.ts";
 import { board, stats, typeStats } from "./leaderboard.ts";
 import { listReports, moderate } from "./moderation.ts";
+import { passkeySignIn, signInOptions } from "./passkeys.ts";
 import { playRoute } from "./play.ts";
 import { playerPage } from "./players.ts";
 import { logout, renewalCookie } from "./session.ts";
@@ -77,6 +79,17 @@ const route = async (request: Request, env: Env): Promise<Response> => {
   }
   if (pathname === "/api/auth/dev") {
     return method === "POST" ? devLogin(request, env) : notFound();
+  }
+  const passkey = /^\/api\/auth\/passkey(\/options)?$/.exec(pathname);
+  if (passkey) {
+    if (method !== "POST") return wrongMethod("POST");
+    // Anybody can ask, and each call writes: a tighter limit of its own.
+    if (!(await env.SIGN_INS.limit({ key: clientKey(request) })).success) {
+      return json({ error: "too-many" }, 429, NO_STORE);
+    }
+    return passkey[1]
+      ? signInOptions(request, env)
+      : passkeySignIn(request, env);
   }
   const oauth = /^\/api\/auth\/([a-z]+)\/(start|callback)$/.exec(pathname);
   if (oauth) {

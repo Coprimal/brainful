@@ -40,6 +40,12 @@ export default defineConfig(({ mode }) => ({
         namespace: "1001",
         simple: { limit: 5, period: 60 },
       }),
+      // Passkey sign-ins per address: asking for a challenge and answering it
+      // each count as one.
+      SIGN_INS: bindings.rateLimit({
+        namespace: "1003",
+        simple: { limit: 20, period: 60 },
+      }),
     },
   },
 }));

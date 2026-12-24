@@ -2,6 +2,7 @@ import { ADMIN_OWNER } from "../core/creation.ts";
 import { isAdmin } from "./admin.ts";
 import { json, NO_STORE, wrongMethod } from "./api.ts";
 import { extendAttempt, startAttempt, submitAttempt } from "./attempts.ts";
+import { startLink } from "./auth.ts";
 import {
   reportCommunity,
   solveCommunity,
@@ -20,6 +21,12 @@ import {
 import { importProgress } from "./import.ts";
 import { myRank } from "./leaderboard.ts";
 import {
+  addPasskey,
+  passkeyOptions,
+  removePasskey,
+  renamePasskey,
+} from "./passkeys.ts";
+import {
   addFavorite,
   editMe,
   progress,
@@ -28,6 +35,7 @@ import {
 } from "./progress.ts";
 import { me, type Player, sessionPlayer } from "./session.ts";
 import { buy, takeHint } from "./shop.ts";
+import { listWays, unlink } from "./ways.ts";
 
 /**
  * One request of a signed-in player, or of ADMIN on the ADMIN_ROUTES when it
@@ -60,6 +68,7 @@ const ADMIN: Player = {
   avatar: "fox-1",
   hidden: 0,
   theme: null,
+  signed_in_at: 0,
 };
 
 const ROUTES: Routes = {
@@ -74,6 +83,11 @@ const ROUTES: Routes = {
   "/api/favorites/*": { PUT: addFavorite, DELETE: removeFavorite },
   "/api/share": { POST: share },
   "/api/boards/*/me": { GET: myRank },
+  "/api/passkeys/options": { POST: passkeyOptions },
+  "/api/passkeys": { POST: addPasskey },
+  "/api/passkeys/*": { PATCH: renamePasskey, DELETE: removePasskey },
+  "/api/ways": { GET: listWays },
+  "/api/links/*": { POST: startLink, DELETE: unlink },
   "/api/creations/*/publish": { POST: publishCreation },
   "/api/creations/*/withdraw": { POST: withdrawCreation },
   "/api/community/*/start": { POST: startCommunity },
