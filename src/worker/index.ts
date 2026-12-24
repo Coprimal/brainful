@@ -19,6 +19,7 @@ import { playerPage } from "./players.ts";
 import { logout, renewalCookie } from "./session.ts";
 import { isPlayPage, sharePage } from "./share-page.ts";
 import { countPlay, countVisit, listVisits } from "./visits.ts";
+import { voteLevel } from "./votes.ts";
 
 const route = async (request: Request, env: Env): Promise<Response> => {
   const { pathname } = new URL(request.url);
@@ -77,6 +78,9 @@ const route = async (request: Request, env: Env): Promise<Response> => {
   }
   if (pathname === "/api/plays") {
     return method === "POST" ? countPlay(request, env) : wrongMethod("POST");
+  }
+  if (pathname === "/api/votes") {
+    return method === "POST" ? voteLevel(request, env) : wrongMethod("POST");
   }
   if (pathname === "/api/admin/visits") {
     return method === "GET" ? listVisits(request, env) : wrongMethod("GET");

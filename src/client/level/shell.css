@@ -494,9 +494,17 @@
   padding: var(--space-3);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
+  background: none;
   color: var(--ink);
   font-size: var(--text-sm);
+  text-align: start;
   text-decoration: none;
+  cursor: pointer;
+}
+
+.feedback__option:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .feedback__name {
@@ -509,7 +517,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .feedback__option:hover {
+  .feedback__option:not(:disabled):hover {
     background: var(--subtle);
     text-decoration: none;
   }

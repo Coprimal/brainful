@@ -65,14 +65,14 @@ const counted = async (request: Request, env: Env) =>
   !(await isAdmin(request, env));
 
 /** First in each batch: `rows` more written today, unless none are left. */
-const spend = (env: Env, day: string, rows: number) =>
+export const spend = (env: Env, day: string, rows: number) =>
   env.DB.prepare(
     `INSERT INTO visit_counts VALUES (?1, 'writes', '', ?2)
      ON CONFLICT DO UPDATE SET n = n + excluded.n WHERE n < ${MAX_WRITES}`,
   ).bind(day, rows);
 
 /** Whether the budget of day ?1 still has rows. */
-const LEFT = `(SELECT n FROM visit_counts
+export const LEFT = `(SELECT n FROM visit_counts
   WHERE day = ?1 AND name = 'writes' AND value = '') < ${MAX_WRITES}`;
 
 const Visit = z.object({ referrer: z.string(), signedIn: z.boolean() });

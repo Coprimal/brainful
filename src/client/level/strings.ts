@@ -34,6 +34,9 @@ addMessages({
     "reset.title": "Reset the board?",
     "reset.text": "All your moves are cleared. The clock keeps running.",
     "feedback.title": "Feedback",
+    "feedback.too-hard": "Too hard for {difficulty}",
+    "feedback.too-easy": "Too easy for {difficulty}",
+    "feedback.thanks": "Thank you for your feedback!",
     "feedback.problem": "Report a problem",
     "feedback.problemText":
       "Opens a GitHub issue with this level filled in. You need a GitHub account.",
@@ -96,6 +99,9 @@ addMessages({
     "reset.title": "Làm lại từ đầu?",
     "reset.text": "Mọi nước đi của bạn sẽ bị xóa. Đồng hồ vẫn chạy tiếp.",
     "feedback.title": "Góp ý",
+    "feedback.too-hard": "Câu này khó so với mức {difficulty}",
+    "feedback.too-easy": "Câu này dễ so với mức {difficulty}",
+    "feedback.thanks": "Cảm ơn bạn đã góp ý!",
     "feedback.problem": "Báo lỗi",
     "feedback.problemText":
       "Mở một issue trên GitHub, đã điền sẵn thông tin màn này. Bạn cần có tài khoản GitHub.",
