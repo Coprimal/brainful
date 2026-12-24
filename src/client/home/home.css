@@ -46,7 +46,6 @@
   flex: none;
   align-self: center;
   margin-block: calc(var(--space-2) * -1);
-  margin-inline-start: auto;
   color: var(--muted);
   font-weight: var(--weight-medium);
 }
@@ -55,19 +54,22 @@
    title; wider, it slides out of its button, in the title's row */
 .home__types {
   flex-wrap: wrap;
+  justify-content: flex-end;
   row-gap: 0;
 }
 
-/* Room for two digits: fewer types found do not move the field */
-.home__types .home__count {
-  display: inline-block;
-  min-width: 1.5em;
+.home__types > :first-child {
+  margin-inline-end: auto;
 }
 
 .home__search-button {
   margin-block: calc(var(--space-2) * -1);
-  margin-inline-start: calc(var(--space-1) * -1);
   color: var(--muted);
+}
+
+.home__search-button .icon {
+  width: 20px;
+  height: 20px;
 }
 
 .home__search {
@@ -111,7 +113,7 @@
     grid-template-rows: 1fr;
     /* Makes the title's row no taller */
     margin-block: calc(var(--space-2) * -1);
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(0 0 0 100%);
     transition:
       clip-path var(--dur-base) var(--ease-out),
       opacity var(--dur-base) var(--ease-out);

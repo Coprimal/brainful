@@ -160,16 +160,6 @@ export function TypeCards({ levels }: { levels: Levels }) {
         <span>
           {t("home.types")} <span class="home__count">{shown.length}</span>
         </span>
-        <Button
-          ref={button}
-          variant="icon"
-          size="sm"
-          icon={searching ? "close" : "search"}
-          label={t(searching ? "home.searchClose" : "home.search")}
-          class="home__search-button"
-          aria-expanded={searching}
-          onClick={toggleSearch}
-        />
         <span class="home__search" data-open={searching}>
           <span class="home__search-clip">
             <input
@@ -192,6 +182,16 @@ export function TypeCards({ levels }: { levels: Levels }) {
             />
           </span>
         </span>
+        <Button
+          ref={button}
+          variant="icon"
+          size="sm"
+          icon={searching ? "close" : "search"}
+          label={t(searching ? "home.searchClose" : "home.search")}
+          class="home__search-button"
+          aria-expanded={searching}
+          onClick={toggleSearch}
+        />
         <label class="switch home__only3d">
           <input
             type="checkbox"
