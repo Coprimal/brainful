@@ -97,7 +97,10 @@ function world() {
       p.ledger = [solveEarn(level.id, 2, T)];
       answer = { ok: true, earned: EARNED, durationMs: 1 };
     } else if (path === "/api/me") p.me = { ...p.me, ...(body as object) };
-    else if (method === "PUT") p.hearts = [...p.hearts, "maze-001"];
+    else if (path === "/api/me/picture") {
+      answer = { avatar: `pic-${(body as { data: string }).data}` };
+      p.me = { ...p.me, ...(answer as object) };
+    } else if (method === "PUT") p.hearts = [...p.hearts, "maze-001"];
     else if (method === "DELETE") p.hearts = [];
     await w.after(path);
     return answer;
@@ -527,6 +530,21 @@ describe("playing on an account", () => {
       const ends = await Promise.allSettled([first, second]);
       expect(ends.map((end) => end.status)).toEqual(["rejected", "rejected"]);
       expect(account.me()?.avatar).toBe("fox-1");
+    });
+
+    it("shows an own picture once it is saved, but not over a newer animal", async () => {
+      const account = await signedIn();
+      watch();
+      noSync();
+      await account.setPicture("1");
+      expect(account.me()?.avatar).toBe("pic-1");
+      const late = account.setPicture("2");
+      const animal = account.editMe({ avatar: "dog-1" });
+      await late;
+      expect(account.me()?.avatar).toBe("dog-1");
+      await animal;
+      await settle();
+      expect(account.me()?.avatar).toBe("dog-1");
     });
 
     it("sends nothing that waited to the next player", async () => {

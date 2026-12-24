@@ -1,12 +1,28 @@
-import { readAvatar } from "../../core/avatar.ts";
+import { useState } from "preact/hooks";
+import { pictureId, readAvatar } from "../../core/avatar.ts";
 import { ANIMAL_HEADS, Mask } from "./animals";
 import "./avatar.css";
 
-// A player's avatar: an animal's head on a round background. An empty or
-// unknown id (anonymous, or not known here) shows a mask. Decorative: the
-// player's name always stands next to it.
+// A player's avatar: an animal's head on a round background, or their own
+// picture. An empty or unknown id (anonymous, or not known here) and a picture
+// that is gone show a mask. Decorative: the player's name always stands next
+// to it.
 
 export function Avatar({ id, size = 28 }: { id: string; size?: number }) {
+  const [gone, setGone] = useState("");
+  const picture = pictureId(id);
+  if (picture && gone !== id) {
+    return (
+      <img
+        class="avatar avatar--picture"
+        src={`/api/pictures/${picture}`}
+        width={size}
+        height={size}
+        alt=""
+        onError={() => setGone(id)}
+      />
+    );
+  }
   const avatar = readAvatar(id);
   const Head = avatar ? ANIMAL_HEADS[avatar.animal] : Mask;
   return (

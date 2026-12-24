@@ -4,7 +4,10 @@
   max-width: 448px;
 }
 
+/* As high for every part, so the dialog keeps its size; shrinks where the
+   screen has less room */
 .settings .dialog__body {
+  flex: 0 1 460px;
   gap: var(--space-5);
   /* A long tooltip in the last column is wider than the body */
   overflow-x: hidden;
@@ -19,13 +22,6 @@
 .settings__parts .segments__item {
   flex: 1;
   justify-content: center;
-}
-
-/* About as high as the profile part, so the dialog keeps its size; shrinks
-   where the screen has less room */
-.settings__wait,
-.ways {
-  flex: 0 1 632px;
 }
 
 /* A phone: the whole screen, clear of the notch and the home bar */
@@ -44,36 +40,91 @@
     border: 0;
     border-radius: 0;
   }
+
+  .settings .dialog__body {
+    flex-grow: 1;
+  }
 }
 
-/* Avatar picker */
+/* The avatar, its edit button and the panel under it */
 .picker {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  justify-content: center;
 }
 
-.picker > .avatar {
-  align-self: center;
+.picker__face {
+  position: relative;
+  display: flex;
 }
 
-.picker__group {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
+/* On the avatar's edge, lower right */
+.btn.picker__edit {
+  position: absolute;
+  right: calc(-1 * var(--space-2));
+  bottom: calc(-1 * var(--space-1));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--surface);
 }
 
-.picker__group legend {
-  padding: 0 0 var(--space-1);
+.picker__busy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: color-mix(in oklab, var(--surface) 70%, transparent);
+  animation: fade-in var(--dur-base) var(--ease-out) 150ms both;
 }
 
-/* Both groups in the same columns */
+.picker__panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  z-index: 1;
+  width: 208px;
+  max-width: 100%;
+  padding: var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  transform-origin: top center;
+  animation: menu-in var(--dur-fast) var(--ease-out) both;
+}
+
+.picker__panel--animals,
+.picker__panel--colors {
+  width: 320px;
+}
+
+.picker__panel .menu__item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.picker__icon {
+  display: grid;
+  flex: none;
+  width: 16px;
+}
+
+.picker__text {
+  flex: 1;
+}
+
+.picker__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
 .picker__grid {
   --cell: 40px;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(var(--cell), 1fr));
-  gap: var(--space-1);
 }
 
 @media (pointer: coarse) {
@@ -89,8 +140,7 @@
 }
 
 /* The radio lies over its picture and draws only the rings: its border when
-   picked, the usual outline around that on keyboard focus. As large as the
-   cell, so the arrow keys scroll all of it into view. */
+   picked, the usual outline around that on keyboard focus. */
 .picker__item input {
   position: absolute;
   inset: 0;

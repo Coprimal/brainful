@@ -56,6 +56,13 @@
   --avatar-bg: var(--line);
 }
 
+/* The player's own picture */
+.avatar--picture {
+  border-radius: var(--radius-full);
+  background: var(--line);
+  object-fit: cover;
+}
+
 /* The fills */
 .avatar-bg {
   fill: var(--avatar-bg);

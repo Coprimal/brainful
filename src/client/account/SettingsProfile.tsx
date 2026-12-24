@@ -50,6 +50,7 @@ export function SettingsProfile({ me }: { me: Me }) {
       <AvatarPicker
         id={me.avatar}
         onPick={(avatar) => account.editMe({ avatar }).catch(failed)}
+        onPicture={(data) => account.setPicture(data).catch(failed)}
       />
       <div class="profile__settings">
         <form class="profile__name" onSubmit={save}>
@@ -91,7 +92,7 @@ export function SettingsProfile({ me }: { me: Me }) {
           />
           {t("profile.anonymous")}
         </label>
-        <p id="anonymous-note" class="note">
+        <p id="anonymous-note" class="note note--small">
           {t("profile.anonymousNote")}
         </p>
       </div>

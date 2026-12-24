@@ -90,19 +90,27 @@ export async function editMe(call: Call) {
   if (theme && !(await chooseTheme(call, theme))) {
     return json({ error: "not-owned" }, 403);
   }
-  await env.DB.prepare(
-    `UPDATE players SET nickname = coalesce(?, nickname),
-     avatar = coalesce(?, avatar), hidden = coalesce(?, hidden),
-     theme = iif(?, NULL, theme) WHERE id = ?`,
-  )
-    .bind(
+  await env.DB.batch([
+    env.DB.prepare(
+      `UPDATE players SET nickname = coalesce(?, nickname),
+       avatar = coalesce(?, avatar), hidden = coalesce(?, hidden),
+       theme = iif(?, NULL, theme) WHERE id = ?`,
+    ).bind(
       nickname ?? null,
       avatar ?? null,
       hidden === undefined ? null : Number(hidden),
       theme === null ? 1 : 0,
       player.id,
-    )
-    .run();
+    ),
+    // An animal in place of an own picture: that one is not kept.
+    ...(avatar
+      ? [
+          env.DB.prepare("DELETE FROM pictures WHERE player_id = ?").bind(
+            player.id,
+          ),
+        ]
+      : []),
+  ]);
   return json({ ok: true });
 }
 

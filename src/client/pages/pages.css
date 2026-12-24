@@ -1510,6 +1510,10 @@ code {
   max-width: 320px;
 }
 
+.note--small {
+  font-size: var(--text-xs);
+}
+
 .note--error {
   color: var(--coral-600);
 }

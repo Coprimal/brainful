@@ -26,6 +26,7 @@ import {
   removePasskey,
   renamePasskey,
 } from "./passkeys.ts";
+import { savePicture } from "./pictures.ts";
 import {
   addFavorite,
   editMe,
@@ -73,6 +74,7 @@ const ADMIN: Player = {
 
 const ROUTES: Routes = {
   "/api/me": { GET: me, PATCH: editMe },
+  "/api/me/picture": { POST: savePicture },
   "/api/progress": { GET: progress },
   "/api/progress/import": { POST: importProgress },
   "/api/attempts": { POST: startAttempt },

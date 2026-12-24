@@ -26,7 +26,7 @@ export const ACCOUNT_KEY = storeKey("account.v1");
 export type Me = {
   id: string;
   nickname: string;
-  /** An id of core/avatar.ts; empty in a copy from before there were any. */
+  /** As core/avatar.ts says; empty in a copy from before there were any. */
   avatar: string;
   /** Anonymous on the leaderboards. */
   hidden: boolean;
@@ -40,6 +40,8 @@ export type Account = GameBackend & {
   /** Reads the copy again (another tab wrote it, or signed out). */
   reload(): void;
   editMe(change: Partial<Omit<Me, "id">>): Promise<void>;
+  /** The player's own picture as their avatar: a JPEG in base64. */
+  setPicture(data: string): Promise<void>;
   signOut(): Promise<void>;
 };
 
@@ -357,6 +359,25 @@ export function createAccount(deps: {
       ).finally(() => {
         edits = edits.filter((edit) => edit !== change);
       });
+    },
+
+    async setPicture(data) {
+      const at = player;
+      // In line with the edits: an animal picked after it stays.
+      const sent = profile.then(async () => {
+        if (at !== player) throw new Error("another player");
+        const answer = await send("POST", "/api/me/picture", { data });
+        if (!isRecord(answer) || typeof answer.avatar !== "string") {
+          throw new Error("/api/me/picture: no avatar");
+        }
+        const { avatar } = answer;
+        if (!session || at !== player) return;
+        saved = { ...saved, avatar };
+        if (edits.some((edit) => "avatar" in edit)) return;
+        save({ ...session, me: { ...session.me, avatar } });
+      });
+      profile = sent.catch(() => {});
+      await sent;
     },
 
     async signOut() {
