@@ -1,4 +1,5 @@
 import { ADMIN_OWNER } from "../core/creation.ts";
+import { deleteAccount } from "./account.ts";
 import { isAdmin } from "./admin.ts";
 import { json, NO_STORE, wrongMethod } from "./api.ts";
 import { extendAttempt, startAttempt, submitAttempt } from "./attempts.ts";
@@ -73,7 +74,7 @@ const ADMIN: Player = {
 };
 
 const ROUTES: Routes = {
-  "/api/me": { GET: me, PATCH: editMe },
+  "/api/me": { GET: me, PATCH: editMe, DELETE: deleteAccount },
   "/api/me/picture": { POST: savePicture },
   "/api/progress": { GET: progress },
   "/api/progress/import": { POST: importProgress },

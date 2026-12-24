@@ -111,6 +111,12 @@ export async function picture(
   return res;
 }
 
+/** Its kept copy goes too: a deleted picture would be served from it. */
+export const dropCached = (request: Request, id: string) =>
+  caches.default.delete(
+    new Request(`${new URL(request.url).origin}/api/pictures/${id}`),
+  );
+
 const forbidden = () => json({ error: "forbidden" }, 403, NO_STORE);
 const MAX_LISTED = 100;
 
@@ -145,7 +151,6 @@ export async function removePicture(
     env.DB.prepare("DELETE FROM pictures WHERE id = ?").bind(id),
   ]);
   if (!removed?.meta.changes) return notFound();
-  const { origin } = new URL(request.url);
-  await caches.default.delete(new Request(`${origin}/api/pictures/${id}`));
+  await dropCached(request, id);
   return json({ ok: true }, 200, NO_STORE);
 }

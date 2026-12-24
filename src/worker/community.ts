@@ -12,7 +12,8 @@ import { sessionPlayer } from "./session.ts";
 // Published levels of players, for everybody. Columns are always named: the
 // author's `solution` and `doc` are never in an answer. Nothing here pays
 // stars, so this file never imports economy.ts nor writes to the tables of the
-// game. An author anonymous on the leaderboards is still named.
+// game. An author anonymous on the leaderboards is still named; the author of a
+// level whose account is gone has an empty name and id.
 
 const PAGE_SIZE = 24;
 
@@ -63,11 +64,12 @@ export async function listCommunity(
         `SELECT id, type, title, difficulty, author, publishedAt, plays, solves,
            total
          FROM (
-           SELECT c.id, c.type, c.title, c.difficulty, p.nickname AS author,
+           SELECT c.id, c.type, c.title, c.difficulty,
+             coalesce(p.nickname, '') AS author,
              c.published_at AS publishedAt, count(s.player_id) AS plays,
              count(s.solved_at) AS solves, count(*) OVER () AS total,
              row_number() OVER (ORDER BY ${ORDER[sort]}) AS n
-           FROM creations c JOIN players p ON p.id = c.player_id
+           FROM creations c LEFT JOIN players p ON p.id = c.player_id
              LEFT JOIN creation_plays s ON s.creation_id = c.id
            WHERE c.status = 'published'
              ${type === null ? "" : "AND c.type = ?1"}
@@ -108,13 +110,14 @@ export async function getCommunity(
   const player = await sessionPlayer(request, env);
   // For a guest ?2 is null, which equals no player.
   const row = await env.DB.prepare(
-    `SELECT c.type, c.title, c.difficulty, c.data, p.nickname AS author,
-       p.id AS authorId, c.player_id = ?2 AS mine,
+    `SELECT c.type, c.title, c.difficulty, c.data,
+       coalesce(p.nickname, '') AS author, coalesce(p.id, '') AS authorId,
+       c.player_id = ?2 AS mine,
        (SELECT count(*) FROM creation_plays WHERE creation_id = c.id) AS plays,
        (SELECT count(solved_at) FROM creation_plays WHERE creation_id = c.id)
          AS solves,
        own.solved_at AS at, own.duration_ms AS ms, own.submission
-     FROM creations c JOIN players p ON p.id = c.player_id
+     FROM creations c LEFT JOIN players p ON p.id = c.player_id
        LEFT JOIN creation_plays own
          ON own.creation_id = c.id AND own.player_id = ?2
      WHERE c.id = ?1 AND c.status = 'published'`,
@@ -137,7 +140,7 @@ export async function getCommunity(
     id,
     type,
     difficulty,
-    credit: { name: author },
+    credit: { name: author || "?" }, // no name may be empty
     data: JSON.parse(row.data),
   };
   const mine = row.mine === 1;

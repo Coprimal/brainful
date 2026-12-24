@@ -23,7 +23,8 @@ export async function listReports(
   if (!(await isAdmin(request, env))) return refuse("forbidden", 403);
   const [open, removed] = await env.DB.batch<Record<string, unknown>>([
     env.DB.prepare(
-      `SELECT c.id, c.type, c.title, c.difficulty, p.nickname AS author,
+      `SELECT c.id, c.type, c.title, c.difficulty,
+         coalesce(p.nickname, '') AS author,
          c.published_at AS publishedAt,
          (SELECT count(*) FROM creation_plays WHERE creation_id = c.id)
            AS plays,
@@ -35,14 +36,14 @@ export async function listReports(
          FROM creation_reports WHERE resolved_at IS NULL
          GROUP BY creation_id, reason
        ) r JOIN creations c ON c.id = r.creation_id
-         JOIN players p ON p.id = c.player_id
+         LEFT JOIN players p ON p.id = c.player_id
        WHERE c.status = 'published'
        GROUP BY c.id ORDER BY reports DESC, min(r.first), c.id LIMIT ?`,
     ).bind(MAX_LISTED),
     env.DB.prepare(
-      `SELECT c.id, c.type, c.title, p.nickname AS author,
+      `SELECT c.id, c.type, c.title, coalesce(p.nickname, '') AS author,
          c.removed_reason AS reason
-       FROM creations c JOIN players p ON p.id = c.player_id
+       FROM creations c LEFT JOIN players p ON p.id = c.player_id
        WHERE c.status = 'removed'
        ORDER BY c.published_at DESC, c.id LIMIT ?`,
     ).bind(MAX_LISTED),

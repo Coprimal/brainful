@@ -43,6 +43,8 @@ export type Account = GameBackend & {
   /** The player's own picture as their avatar: a JPEG in base64. */
   setPicture(data: string): Promise<void>;
   signOut(): Promise<void>;
+  /** Deletes the account for good; then this is a guest's browser again. */
+  deleteAccount(): Promise<void>;
 };
 
 type Session = { me: Me; data: GameData };
@@ -382,6 +384,10 @@ export function createAccount(deps: {
 
     async signOut() {
       await deps.api("POST", "/api/auth/logout");
+      drop();
+    },
+    async deleteAccount() {
+      await call("DELETE", "/api/me");
       drop();
     },
   };

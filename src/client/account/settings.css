@@ -7,7 +7,7 @@
 /* As high for every part, so the dialog keeps its size; shrinks where the
    screen has less room */
 .settings .dialog__body {
-  flex: 0 1 460px;
+  flex: 0 1 500px;
   gap: var(--space-5);
   /* A long tooltip in the last column is wider than the body */
   overflow-x: hidden;
@@ -255,6 +255,13 @@
 
 .ways__add {
   align-self: flex-start;
+}
+
+.ways__confirm {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
 }
 
 .ways__head {

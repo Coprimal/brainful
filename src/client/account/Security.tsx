@@ -56,6 +56,15 @@ addMessages({
     "again.note": "Your last sign-in was more than 10 minutes ago.",
     "again.none":
       "None of your ways to sign in works in this browser. Try another browser or device.",
+    "erase.title": "Delete account",
+    "erase.all":
+      "Your account is deleted at once and for good: progress, stars, times, favorites, drafts, levels you took down and your ways to sign in.",
+    "erase.levels":
+      'Your published levels stay, by "Deleted player". You cannot take them down afterwards.',
+    "erase.passkeys":
+      "Your passkeys will stop working. Remove them from your devices too.",
+    "erase.boards": "The leaderboards can take up to a minute to follow.",
+    "erase.done": "Your account is deleted.",
   },
   vi: {
     "ways.accounts": "Tài khoản",
@@ -89,6 +98,15 @@ addMessages({
     "again.note": "Lần đăng nhập gần nhất của bạn đã quá 10 phút.",
     "again.none":
       "Không có cách đăng nhập nào của bạn dùng được trong trình duyệt này. Hãy thử trình duyệt hoặc thiết bị khác.",
+    "erase.title": "Xoá tài khoản",
+    "erase.all":
+      "Tài khoản bị xoá ngay và không thể khôi phục: tiến độ, sao, thời gian, màn yêu thích, bản nháp, màn đã gỡ xuống và các cách đăng nhập của bạn.",
+    "erase.levels":
+      'Các màn bạn đã đăng vẫn còn, ghi là của "Người chơi đã xoá". Sau đó bạn không gỡ chúng xuống được nữa.',
+    "erase.passkeys":
+      "Passkey của bạn sẽ không dùng được nữa. Hãy xoá cả trên thiết bị của bạn.",
+    "erase.boards": "Bảng xếp hạng có thể mất đến một phút để cập nhật.",
+    "erase.done": "Tài khoản của bạn đã được xoá.",
   },
 });
 
@@ -136,9 +154,14 @@ const checkSession = () => account.sync().catch(() => {});
 
 /** What is open in place of the list, or in one of its rows. */
 type View =
-  { kind: "remove" | "rename"; id: string } | { kind: "again"; then(): void };
+  | { kind: "remove" | "rename"; id: string }
+  | { kind: "again"; then(): void }
+  | { kind: "erase" };
 
-/** The ways to sign in to this account: linked accounts and passkeys. */
+/**
+ * The ways to sign in to this account, linked accounts and passkeys, and its
+ * end.
+ */
 export function Security({ me }: { me: Me }) {
   const t = useT();
   const locale = useLocale();
@@ -246,6 +269,21 @@ export function Security({ me }: { me: Me }) {
       await load();
       setView(null);
     });
+  const erase = (keys: Passkey[]) =>
+    run("erase", async () => {
+      try {
+        await account.deleteAccount();
+      } catch (e) {
+        if (isStatus(e, 401) || isStatus(e, 403)) throw e;
+        // Without an answer only the server knows whether the account is gone.
+        // If so, this signs out and says it.
+        await checkSession();
+        if (account.me()) throw e;
+        return;
+      }
+      toast(t("erase.done"));
+      for (const { id } of keys) forgetPasskey(id);
+    });
 
   if (failed) {
     return (
@@ -285,6 +323,18 @@ export function Security({ me }: { me: Me }) {
   }
 
   const { identities, passkeys, on } = ways;
+  if (view?.kind === "erase") {
+    return (
+      <div class="ways" ref={root}>
+        <Erase
+          hasPasskeys={passkeys.length > 0}
+          busy={busy !== null}
+          onConfirm={() => erase(passkeys)}
+          onCancel={() => setView(null)}
+        />
+      </div>
+    );
+  }
   const only = identities.length + passkeys.length < 2;
   const full = passkeys.length >= MAX_PASSKEYS;
   const able = canUsePasskeys();
@@ -433,6 +483,16 @@ export function Security({ me }: { me: Me }) {
           </Button>
         )}
       </section>
+      <Button
+        variant="secondary"
+        size="sm"
+        icon="trash"
+        class="ways__add"
+        {...wayButton("erase")}
+        onClick={() => start("erase", () => setView({ kind: "erase" }))}
+      >
+        {t("erase.title")}
+      </Button>
     </div>
   );
 }
@@ -517,6 +577,60 @@ function Rename({
         {t("common.cancel")}
       </Button>
     </form>
+  );
+}
+
+/** What goes with the account and what stays, then the button that ends it. */
+function Erase({
+  hasPasskeys,
+  busy,
+  onConfirm,
+  onCancel,
+}: {
+  hasPasskeys: boolean;
+  busy: boolean;
+  onConfirm(): void;
+  onCancel(): void;
+}) {
+  const t = useT();
+  const buttons = useRef<HTMLDivElement>(null);
+  // Said until it is known that there are none, also when that cannot be asked.
+  const [published, setPublished] = useState(true);
+  useEffect(() => {
+    api("GET", "/api/creations").then(
+      (answer) => {
+        if (!isRecord(answer) || !Array.isArray(answer.entries)) return;
+        setPublished(answer.entries.some((e) => e?.status === "published"));
+      },
+      () => {},
+    );
+  }, []);
+  // On "Cancel", the first one: a second Enter deletes nothing.
+  useLayoutEffect(() => buttons.current?.querySelector("button")?.focus(), []);
+  return (
+    <section
+      class="ways__part"
+      aria-labelledby="erase-title"
+      aria-describedby="erase-text"
+    >
+      <h3 id="erase-title" class="ways__title">
+        {t("erase.title")}
+      </h3>
+      <div id="erase-text" class="ways__part">
+        <p>{t("erase.all")}</p>
+        {published && <p>{t("erase.levels")}</p>}
+        {hasPasskeys && <p>{t("erase.passkeys")}</p>}
+        <p class="note">{t("erase.boards")}</p>
+      </div>
+      <div ref={buttons} class="ways__confirm">
+        <Button variant="secondary" disabled={busy} onClick={onCancel}>
+          {t("common.cancel")}
+        </Button>
+        <Button variant="danger" aria-busy={busy} onClick={onConfirm}>
+          {t("erase.title")}
+        </Button>
+      </div>
+    </section>
   );
 }
 

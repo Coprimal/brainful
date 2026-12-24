@@ -20,6 +20,8 @@ export type ReportReason = (typeof REPORT_REASONS)[number];
  * Not a player: it has no row in `players`, whose ids are UUIDs.
  */
 export const ADMIN_OWNER = "admin";
+/** Owns the levels that stay when their author's account goes. No player either. */
+export const DELETED_OWNER = "deleted";
 
 const ID = /^made-[a-z0-9]{12}$/;
 const ID_CHARS = "abcdefghijklmnopqrstuvwxyz0123456789";

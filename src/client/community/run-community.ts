@@ -71,8 +71,9 @@ export function communityRun(
     get by() {
       return {
         before: translate("made.byLink"),
-        name: author,
-        href: playerHref(authorId),
+        // Both are empty once the author's account is deleted.
+        name: author || translate("made.deleted"),
+        href: authorId ? playerHref(authorId) : undefined,
       };
     },
     get card() {

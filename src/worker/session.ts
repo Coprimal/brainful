@@ -97,6 +97,9 @@ export async function sessionHash(request: Request, env: Env) {
   return token && sha256(token);
 }
 
+/** The `Set-Cookie` value that takes the session out of the browser. */
+export const endedCookie = (env: Env) => setCookie(env, COOKIE, "", 0);
+
 const endSession = async (request: Request, env: Env) => {
   const hash = await sessionHash(request, env);
   if (!hash) return;
@@ -152,7 +155,7 @@ export async function logout(request: Request, env: Env): Promise<Response> {
   await endSession(request, env);
   return json({ ok: true }, 200, {
     ...NO_STORE,
-    "Set-Cookie": setCookie(env, COOKIE, "", 0),
+    "Set-Cookie": endedCookie(env),
   });
 }
 

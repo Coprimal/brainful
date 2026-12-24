@@ -18,6 +18,7 @@ import {
   readListing,
   solvedPercent,
 } from "./listing.ts";
+import "./strings.ts";
 
 addMessages({
   en: {
@@ -158,7 +159,9 @@ function Card({ entry, named }: { entry: Entry; named: boolean }) {
               {title || t("create.untitled")}
             </span>
             <span class="note clist__line">
-              {named ? t("clist.by", { name: author }) : client.name[locale]}
+              {named
+                ? t("clist.by", { name: author || t("made.deleted") })
+                : client.name[locale]}
             </span>
           </span>
         </span>

@@ -364,7 +364,10 @@ describe("router guards", () => {
 
   it("answers a wrong method with 405 and an unknown path with 404", async () => {
     const res = await post("/api/me");
-    expect([res.status, res.headers.get("Allow")]).toEqual([405, "GET, PATCH"]);
+    expect([res.status, res.headers.get("Allow")]).toEqual([
+      405,
+      "GET, PATCH, DELETE",
+    ]);
     expect((await get("/api/auth/logout")).status).toBe(405);
     expect((await get("/api/nope")).status).toBe(404);
   });

@@ -8,6 +8,7 @@ addMessages({
     "made.untitled": "Untitled",
     "made.by": "by {name}",
     "made.byLink": "by", // the name follows, as a link
+    "made.deleted": "Deleted player", // in place of the name, without a link
     "made.noStars": "Community levels give no stars.",
     "made.guest":
       "Community levels give no stars, and a guest's solve is not kept.",
@@ -19,6 +20,7 @@ addMessages({
     "made.untitled": "Chưa đặt tên",
     "made.by": "của {name}",
     "made.byLink": "của",
+    "made.deleted": "Người chơi đã xoá",
     "made.noStars": "Màn của cộng đồng không tặng sao.",
     "made.guest":
       "Màn của cộng đồng không tặng sao, và lần giải của khách không được lưu.",

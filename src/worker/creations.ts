@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { canonical } from "../core/canonical.ts";
 import {
+  ADMIN_OWNER,
   cleanTitle,
   isCreationId,
   MAX_DOC_BYTES,
@@ -98,13 +99,16 @@ export async function createCreation({ request, env, player }: Call) {
   const body = await parseBody(request, Create);
   if (!body) return badRequest();
   const id = newCreationId();
-  // The limit is part of the insert, so two requests cannot both pass it.
+  // The limit is part of the insert, so two requests cannot both pass it. So
+  // is the player: the account may have been deleted while the body came in.
   const { meta } = await env.DB.prepare(
     `INSERT INTO creations
      (id, player_id, type, title, doc, created_at, updated_at)
      SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?6
      WHERE (SELECT count(*) FROM creations
-            WHERE player_id = ?2 AND status = 'draft') < ?7`,
+            WHERE player_id = ?2 AND status = 'draft') < ?7
+       AND (?2 = '${ADMIN_OWNER}'
+         OR EXISTS (SELECT 1 FROM players WHERE id = ?2))`,
   )
     .bind(
       id,

@@ -205,7 +205,7 @@ function TypeScale() {
 
 function Buttons() {
   const t = useT();
-  const variants = ["primary", "secondary", "ghost"] as const;
+  const variants = ["primary", "secondary", "ghost", "danger"] as const;
   return (
     <Section title={t("styleguide.buttons")}>
       {(["md", "sm"] as const).map((size) => (

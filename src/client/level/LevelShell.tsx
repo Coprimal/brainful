@@ -122,9 +122,13 @@ export function ShellTopBar(props: TopBarProps) {
             <span class="shell__made-by">
               {chip}
               <span>{props.by.before}</span>
-              <a class="shell__author" href={props.by.href}>
-                {props.by.name}
-              </a>
+              {props.by.href ? (
+                <a class="shell__author" href={props.by.href}>
+                  {props.by.name}
+                </a>
+              ) : (
+                <span>{props.by.name}</span>
+              )}
             </span>
           </span>
         ) : (

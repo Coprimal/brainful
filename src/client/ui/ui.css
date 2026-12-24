@@ -58,6 +58,13 @@
   color: var(--surface);
 }
 
+/* What cannot be taken back. A little darker than the token, so that its text
+   can be read well */
+.btn--danger {
+  background: color-mix(in oklab, var(--coral-600) 90%, var(--ink));
+  color: var(--surface);
+}
+
 .btn--secondary {
   background: var(--surface);
   border-color: var(--line-strong);
@@ -96,6 +103,10 @@
 @media (hover: hover) and (pointer: fine) {
   .btn--primary:hover:not(:disabled) {
     background: color-mix(in oklab, var(--ink) 85%, var(--surface));
+  }
+
+  .btn--danger:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--coral-600) 80%, var(--ink));
   }
 
   .btn--secondary:hover:not(:disabled),

@@ -17,8 +17,9 @@ async function tagsOf(request: Request, env: Env): Promise<Tags | null> {
   const id = new URL(request.url).pathname.slice("/play/".length);
   if (!isCreationId(id)) return null;
   const row = await env.DB.prepare(
-    `SELECT c.type, c.title, c.difficulty, p.nickname AS author
-     FROM creations c JOIN players p ON p.id = c.player_id
+    `SELECT c.type, c.title, c.difficulty,
+       coalesce(p.nickname, '') AS author
+     FROM creations c LEFT JOIN players p ON p.id = c.player_id
      WHERE c.id = ? AND c.status = 'published'`,
   )
     .bind(id)
@@ -26,9 +27,10 @@ async function tagsOf(request: Request, env: Env): Promise<Tags | null> {
   if (!row) return null;
   const name = levelType(row.type)?.englishName ?? "Puzzle";
   const difficulty = row.difficulty.replace(/^./, (c) => c.toUpperCase());
+  const by = row.author && ` · by ${row.author}`; // empty: account deleted
   return {
     "og:title": `${row.title || "Untitled"} · Brainful`,
-    "og:description": `${name} · ${difficulty} · by ${row.author}. Can you solve this one?`,
+    "og:description": `${name} · ${difficulty}${by}. Can you solve this one?`,
     // Many sites take no relative address; index.html cannot know the origin.
     "og:image": new URL("/logo.png", env.APP_ORIGIN).href,
   };
