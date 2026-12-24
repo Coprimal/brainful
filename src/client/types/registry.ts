@@ -51,6 +51,7 @@ import { sums } from "./sums/entry.ts";
 import { swap } from "./swap/entry.ts";
 import { trail } from "./trail/entry.ts";
 import { twist } from "./twist/entry.ts";
+import { water } from "./water/entry.ts";
 
 // Client side of the puzzle types: one folder per type (`<type>/`), its view
 // and guide loaded lazily so the entry bundle never carries them.
@@ -178,6 +179,7 @@ export const clientTypes = {
   cubes,
   slice,
   beam,
+  water,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

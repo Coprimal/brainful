@@ -1,8 +1,9 @@
 import type { ComponentChildren } from "preact";
 import { useContext, useEffect, useState } from "preact/hooks";
 import type { Point } from "../../core/iso.ts";
+import type { At } from "../board/IsoPicture";
 import { Icon } from "../ui/Icon";
-import { prefersStill } from "./script";
+import { prefersStill, type Sign } from "./script";
 import { StepsContext } from "./steps";
 import { Glove } from "./TraceDemo";
 import "./iso-demo.css";
@@ -140,6 +141,36 @@ export function Arrow({
       <path
         d="M-9 -8L0 0L-9 8"
         transform={`translate(${b.x} ${b.y}) rotate(${turn}) scale(${size})`}
+      />
+    </g>
+  );
+}
+
+/** A sign or an arrow on a row of cells. `size`: larger on the small pictures of the rules, to stay readable. */
+export function SignMark(props: { sign: Sign; at: At; size?: number }) {
+  const { sign, at, size = 1 } = props;
+  if (sign.kind === "go") {
+    return (
+      <Arrow
+        a={at(sign.from[0], 0.5, sign.from[1])}
+        b={at(sign.to[0], 0.5, sign.to[1])}
+        size={size}
+      />
+    );
+  }
+  const p = at(sign.at + 0.5, 0.5, sign.z);
+  return (
+    <g
+      class={`isog-${sign.kind}`}
+      transform={`translate(${p.x} ${p.y}) scale(${size})`}
+    >
+      <circle r={12} />
+      <path
+        d={
+          sign.kind === "yes"
+            ? "M-5 .5L-1.500 4L5.500 -4"
+            : "M-4 -4L4 4M4 -4L-4 4"
+        }
       />
     </g>
   );

@@ -36,17 +36,6 @@
   stroke-linejoin: round;
 }
 
-.forces-pole {
-  fill: none;
-  stroke: color-mix(in oklab, var(--board-ink) 70%, var(--board-cell));
-  stroke-width: 2.6;
-}
-
-.forces-cloth {
-  fill: var(--board-key-1);
-  stroke: color-mix(in oklab, var(--board-ink) 25%, var(--board-key-1));
-}
-
 .forces-shade {
   fill: var(--board-ink);
   opacity: 0.18;
@@ -55,23 +44,6 @@
 .forces-spot {
   fill: var(--board-ink);
   opacity: 0.2;
-}
-
-.forces-walker {
-  fill: var(--board-path);
-  stroke: color-mix(in oklab, var(--board-ink) 34%, var(--board-path));
-}
-
-.forces-scarf {
-  fill: var(--board-key-2);
-}
-
-.forces-eye {
-  fill: var(--board-cell);
-}
-
-.forces-pupil {
-  fill: var(--board-ink);
 }
 
 .forces-wing {
@@ -97,14 +69,7 @@
 }
 
 .forces-planks {
-  fill: none;
-  stroke: color-mix(in oklab, var(--board-ink) 34%, var(--board-sym-a));
-  stroke-width: 1.6;
-  opacity: 0.75;
-}
-
-.forces-planks.is-memory {
-  opacity: 0.4;
+  opacity: 0.55;
 }
 
 .forces-bubble {

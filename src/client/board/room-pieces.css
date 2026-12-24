@@ -1,0 +1,172 @@
+/* The pieces of a room of blocks; units are about 1 px. */
+
+.room-planks {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 34%, var(--board-sym-a));
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.room-flag {
+  pointer-events: none;
+}
+
+.room-flag__pole {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 70%, var(--board-cell));
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.room-flag__cloth {
+  fill: var(--board-key-1);
+  stroke: color-mix(in oklab, var(--board-ink) 25%, var(--board-key-1));
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+/* Two of them, one over the other: darkest right under the walker */
+.room-shade {
+  fill: var(--board-ink);
+  opacity: 0.13;
+}
+
+.room-walker {
+  stroke: color-mix(in oklab, var(--board-ink) 34%, var(--board-path));
+}
+
+/* A round thing's gradient, from its lit side to its dark one */
+.room-skin {
+  --tone: var(--board-path);
+}
+
+.room-wool {
+  --tone: var(--board-key-2);
+}
+
+.room-lit {
+  stop-color: color-mix(in oklab, var(--board-cell) 42%, var(--tone));
+}
+
+.room-tone {
+  stop-color: var(--tone);
+}
+
+.room-dark {
+  stop-color: color-mix(in oklab, var(--board-ink) 28%, var(--tone));
+}
+
+.room-scarf {
+  stroke: color-mix(in oklab, var(--board-ink) 38%, var(--board-key-2));
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+.room-shine {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.room-eye {
+  fill: var(--board-cell);
+}
+
+.room-pupil {
+  fill: var(--board-ink);
+}
+
+.room-cheek {
+  fill: var(--board-mark-red);
+  opacity: 0.45;
+}
+
+.room-cross {
+  display: none;
+  stroke: var(--board-ink);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+/* In water: how deep it lies, and the ring on the surface round it */
+.room-body {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.room-body.is-low {
+  transform: translateY(7px);
+}
+
+.room-ring {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+/* No way to win from here (`data-lost` on the board's wrapper): the walker is
+   pale, with crosses for eyes, and shakes its head once */
+[data-lost] .room-skin {
+  --tone: color-mix(in oklab, var(--board-path) 22%, var(--board-line-strong));
+}
+
+[data-lost] .room-cross {
+  display: block;
+}
+
+[data-lost] .room-pupil,
+[data-lost] .room-cheek {
+  display: none;
+}
+
+[data-lost] .room-body {
+  animation: room-lost var(--dur-slow) var(--ease-in-out);
+}
+
+[data-lost] .iso__tint {
+  fill: var(--board-error-bg);
+  stroke: color-mix(in oklab, var(--board-error) 45%, var(--board-cell));
+}
+
+[data-lost] .iso__bracket {
+  stroke: var(--board-error);
+}
+
+@keyframes room-lost {
+  25%,
+  75% {
+    rotate: -7deg;
+  }
+
+  50% {
+    rotate: 7deg;
+  }
+}
+
+/* A step that can't be made: the walker leans that way and springs back */
+.room-nudge.is-on {
+  animation: room-nudge var(--dur-fast) var(--ease-out);
+}
+
+@keyframes room-nudge {
+  40% {
+    transform: translate(var(--nx, 0), var(--ny, 0));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-nudge.is-on {
+    animation: none;
+  }
+
+  .room-body,
+  [data-lost] .room-body {
+    transition: none;
+    animation: none;
+  }
+}

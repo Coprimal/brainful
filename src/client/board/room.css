@@ -12,13 +12,17 @@
 .room__dead {
   min-height: calc(var(--text-sm) * 1.5);
   margin: var(--space-2) 0 0;
-  color: var(--ink);
+  color: var(--board-error);
   font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
   line-height: 1.5;
   text-align: center;
 }
 
 .room__dead span {
-  display: block;
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  justify-content: center;
   animation: fade-up var(--dur-base) var(--ease-out);
 }

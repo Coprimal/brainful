@@ -47,6 +47,7 @@ import * as sums from "./types/sums.ts";
 import * as swap from "./types/swap.ts";
 import * as trail from "./types/trail.ts";
 import * as twist from "./types/twist.ts";
+import * as water from "./types/water.ts";
 import type { Exam } from "./vary.ts";
 
 export type LevelType = {
@@ -132,6 +133,7 @@ export const registry = {
   cubes,
   slice,
   beam,
+  water,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

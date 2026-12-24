@@ -31,6 +31,8 @@ const lerp = (a: number, b: number, f: number) => a + (b - a) * f;
  * far it may go sideways before it touches the next cell.
  */
 export function between(a: Spot, b: Spot, f: number, room: number): Spot {
+  // Straight up or down: no edge to go over.
+  if (a.x === b.x && a.y === b.y) return { ...b, z: lerp(a.z, b.z, f) };
   if (b.z > a.z) return between(b, a, 1 - f, room);
   const fall = (a.z - b.z) * 0.8;
   const free = 1 - room;
@@ -47,9 +49,13 @@ export function between(a: Spot, b: Spot, f: number, room: number): Spot {
 /**
  * Where a piece belongs. `via`: the stops on its way there, the first of them
  * where it sets off, each as how far it is from the end. So pieces that go
- * together, one on top of the other, hand in the same.
+ * together, one on top of the other, hand in the same. `on`: the piece that
+ * lifts it: when only its height changes, it lies on that piece on the way.
  */
-export type Place = Spot & { via?: readonly Spot[] | undefined };
+export type Place = Spot & {
+  via?: readonly Spot[] | undefined;
+  on?: string | undefined;
+};
 
 /** Where every moving piece is, by its id. */
 export type Places = Readonly<Record<string, Place>>;
@@ -152,6 +158,13 @@ export function shown(t: Track, id: string, room: number): Spot | undefined {
   const to = t.todo[0]?.[id];
   if (!at || !to || same(at, to)) return at;
   const f = Math.min(1, t.ms / longOf(at, to));
+  const lift = to.on !== undefined && at.x === to.x && at.y === to.y;
+  const under = lift ? shown(t, to.on as string, 0) : undefined;
+  if (under) {
+    // It waits on the lower of its two places until the other piece comes.
+    const [low, high] = [Math.min(at.z, to.z), Math.max(at.z, to.z)];
+    return { ...to, z: Math.min(high, Math.max(low, under.z)) };
+  }
   const way = wayOf(at, to);
   return way ? along(way, f) : between(at, to, easeStep(f), room);
 }

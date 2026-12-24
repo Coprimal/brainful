@@ -1,24 +1,15 @@
-import { type At, IsoPicture } from "../../board/IsoPicture";
+import { IsoPicture } from "../../board/IsoPicture";
 import {
-  Arrow,
   Hand,
   RuleRow,
+  SignMark,
   Stage,
   TurnSigns,
   useFrame,
 } from "../../help/IsoDemo";
 import type { GuideProps } from "../registry";
-import {
-  BOARD,
-  FRAMES,
-  RULES,
-  type Rule,
-  type Sign,
-  TEXT,
-  TURN,
-} from "./guide-data";
+import { BOARD, FRAMES, RULES, type Rule, TEXT, TURN } from "./guide-data";
 import { itemsOf, topOf, under } from "./Shapes.tsx";
-import "./guide.css";
 
 export { KEYS as keys } from "./guide-data";
 
@@ -64,36 +55,6 @@ function Demo() {
 const zOf = (cell: number, state: { crates: readonly { cell: number }[] }) =>
   (BOARD.ground[cell] ?? 0) +
   state.crates.filter((c) => c.cell === cell).length;
-
-/** `size`: larger on the small pictures of the rules, to stay readable. */
-function SignMark(props: { sign: Sign; at: At; size?: number }) {
-  const { sign, at, size = 1 } = props;
-  if (sign.kind === "go") {
-    return (
-      <Arrow
-        a={at(sign.from[0], 0.5, sign.from[1])}
-        b={at(sign.to[0], 0.5, sign.to[1])}
-        size={size}
-      />
-    );
-  }
-  const p = at(sign.at + 0.5, 0.5, sign.z);
-  return (
-    <g
-      class={`climbg-${sign.kind}`}
-      transform={`translate(${p.x} ${p.y}) scale(${size})`}
-    >
-      <circle r={12} />
-      <path
-        d={
-          sign.kind === "yes"
-            ? "M-5 .5L-1.500 4L5.500 -4"
-            : "M-4 -4L4 4M4 -4L-4 4"
-        }
-      />
-    </g>
-  );
-}
 
 function Strip({ rule }: { rule: Rule }) {
   const ground = [...rule.ground].map(Number);

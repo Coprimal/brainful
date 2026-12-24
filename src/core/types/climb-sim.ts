@@ -16,8 +16,6 @@ export const MAX_SIDE = 6;
 export const MAX_HEIGHT = 3;
 export const MAX_CRATES = 3;
 export const MAX_MOVES = 2_000;
-/** How much smaller than its cell a crate is on each side, as drawn. */
-export const CRATE_INSET = 0.05;
 
 export const DIRS = ["U", "D", "L", "R"] as const;
 export type { Dir };

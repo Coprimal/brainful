@@ -2,6 +2,7 @@ import type { ComponentChildren } from "preact";
 import {
   type Box,
   extent,
+  type Face,
   facesOf,
   HOME_ANGLE,
   orderBoxes,
@@ -34,6 +35,15 @@ export type IsoItem = {
   room?: number;
   /** The stops on its way there, for more than one cell: see `Place`. */
   via?: readonly Spot[] | undefined;
+  /** The gliding item that lifts it: see `Place`. */
+  on?: string | undefined;
+  /**
+   * Its top is as high as that gliding item is now, never under its own foot:
+   * water that rises, a floor that goes up. Its sides show only at the edge of
+   * the board, `opacity` is that of its faces, and its decoration counts from
+   * its top.
+   */
+  upTo?: string;
   /** Called once, with its group, when it comes: hand in a fixed function. */
   onCome?: (el: SVGGElement | null) => void;
   /** Drawn over the faces, in board units. */
@@ -98,11 +108,15 @@ function Mark({ view, box }: { view: View; box: Box }) {
 /** The clock of a scene, and where its boxes are now. */
 export function useBoxes(items: readonly IsoItem[]): [Clock, Box[]] {
   const moving: Record<string, Moving> = {};
-  for (const { id, box, room, via } of items)
+  for (const { id, box, room, via, on } of items)
     if (room !== undefined)
-      moving[id] = { x: box.x0, y: box.y0, z: box.z0, room, via };
+      moving[id] = { x: box.x0, y: box.y0, z: box.z0, room, via, on };
   const clock = useIsoClock(moving);
-  const boxes = items.map(({ id, box: b }) => {
+  const boxes = items.map(({ id, box: b, upTo }) => {
+    if (upTo !== undefined) {
+      const top = clock.spot(upTo)?.z ?? b.z1;
+      return { ...b, z1: Math.max(b.z0, top) };
+    }
     const s = clock.spot(id);
     if (!s) return b;
     return {
@@ -117,6 +131,27 @@ export function useBoxes(items: readonly IsoItem[]): [Clock, Box[]] {
   return [clock, boxes];
 }
 
+/** The faces to draw; of an item with `upTo` see there. */
+function facesOn(view: View, item: IsoItem, box: Box): Face[] {
+  const faces = facesOf(view, box);
+  if (item.upTo === undefined) return faces;
+  if (box.z1 <= box.z0) return [];
+  // The sides that look at the viewer: `facesOf` takes the same ones.
+  const isRight = Math.sin((view.angle * Math.PI) / 180) > 0;
+  const isFront = Math.cos((view.angle * Math.PI) / 180) > 0;
+  return faces.filter(
+    ({ side }) =>
+      side === "top" ||
+      (side === "x"
+        ? isRight
+          ? box.x1 === view.w
+          : box.x0 === 0
+        : isFront
+          ? box.y1 === view.h
+          : box.y0 === 0),
+  );
+}
+
 /** The items from back to front, each with its faces and its decoration. */
 export function Drawing({
   view,
@@ -129,15 +164,22 @@ export function Drawing({
       {orderBoxes(view, boxes).map((i) => {
         const item = items[i] as IsoItem;
         const box = boxes[i] as Box;
-        const { color } = item;
+        const { color, upTo, opacity } = item;
+        const isUp = upTo !== undefined;
+        const foot = isUp ? box.z1 : box.z0;
         return (
-          <g key={item.id} ref={item.onCome} opacity={item.opacity}>
+          <g
+            key={item.id}
+            ref={item.onCome}
+            opacity={isUp ? undefined : opacity}
+          >
             {color &&
-              facesOf(view, box).map((f) => (
+              facesOn(view, item, box).map((f) => (
                 <polygon
                   key={f.side}
                   class="iso__face"
                   points={line(f.points)}
+                  opacity={isUp ? opacity : undefined}
                   style={{
                     fill:
                       f.side === "top"
@@ -148,9 +190,10 @@ export function Drawing({
                 />
               ))}
             {item.id === mark && <Mark view={view} box={box} />}
-            {item.deco?.((x, y, z) =>
-              project(view, box.x0 + x, box.y0 + y, box.z0 + z),
-            )}
+            {(!isUp || box.z1 > box.z0) &&
+              item.deco?.((x, y, z) =>
+                project(view, box.x0 + x, box.y0 + y, foot + z),
+              )}
           </g>
         );
       })}

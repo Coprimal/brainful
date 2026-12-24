@@ -58,9 +58,9 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth`, `climb`, `shadow`, `cubes`, `slice` and `beam` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth`, `climb`, `shadow`, `cubes`, `slice`, `beam` and `water` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
-On a 3D board the check also refuses what a player can't see (`[hidden]`). In `cubes` every tower and every empty cell of the floor must show about a third of its top in one of the four views, and on an easy level in the first one. In `climb` a cell that is needed must show at least half of its top in one of the four views, the walker, the flag and the crates must show in the first view, and on an easy level every cell must show that much in the first view. High blocks belong at the back and on the left. A block hides a cell right behind it, or one that is two steps lower on its left; a crate does not. A pit one step deep in the middle of the floor can't be seen from anywhere: put a hole that is needed at an edge, or into a trench. In `slice` a plane must not be seen nearly edge-on, in the first view on an easy level. In `beam` every piece and every crystal must show at least half of itself in one of the four views, and on an easy level all of them in the first one; pillars that stand side by side soon hide each other, so leave a cell between them.
+On a 3D board the check also refuses what a player can't see (`[hidden]`). In `cubes` every tower and every empty cell of the floor must show about a third of its top in one of the four views, and on an easy level in the first one. In `climb` a cell that is needed must show at least half of its top in one of the four views, the walker, the flag and the crates must show in the first view, and on an easy level every cell must show that much in the first view. High blocks belong at the back and on the left. A block hides a cell right behind it, or one that is two steps lower on its left; a crate does not. A pit one step deep in the middle of the floor can't be seen from anywhere: put a hole that is needed at an edge, or into a trench. In `slice` a plane must not be seen nearly edge-on, in the first view on an easy level. In `beam` every piece and every crystal must show at least half of itself in one of the four views, and on an easy level all of them in the first one; pillars that stand side by side soon hide each other, so leave a cell between them. In `water` the cells of the start, the flag, the gems and the valves must show at least half of their tops in the first view, every cell that the shortest way crosses in one of the four, and on an easy level every cell in the first one; how high the water stands does not count.
 
 As a guide to sizes:
 
@@ -108,6 +108,7 @@ As a guide to sizes:
 | `cubes` | 3 questions, only `stack` and `missing`, floors up to 3×2, answers up to 10, everything in sight in the first view | 4 questions, one of each kind: floors up to 3×3 with about 10 cubes, a tower that shows only after a turn, a painted box two cubes high, a single hole | 5 questions, floors up to 4×4: a painted building that is no box, and three holes that cross |
 | `slice` | 3 questions; every plane lies level or stands upright, and the options differ in their number of corners, or else by far | 4 questions: one or two slanted planes, and the shape as it only looks from the side among the options | 5 questions, nearly all slanted: shapes with 5 to 8 edges, or a round one with a straight edge |
 | `beam` | 3×3, 2 pillars and 1 crystal; the light meets at most 2 pillars | 4×4, 4 pillars that are all needed, 1 crystal; the light changes levels and comes back to a pillar that bent it before | 5×5, 5 or 6 pillars, 2 crystals; the light uses all three levels and comes back to two or more pillars that bent it before, and a pillar may be there for nothing |
+| `water` | 4×4, 1 valve and 1 gem, one turn; no way to get stuck | 5×5, 3 valves and 2 gems, about 3 turns; some steps down can't be taken back, so the order matters | 6×6, 4 valves, 3 or 4 gems, 6 turns and more, 35 moves and more |
 
 ### The puzzle data
 
@@ -236,6 +237,12 @@ Positions are `x` (from the left) and `y` (from the top), both from 0. Every puz
   ],
   "crystals": [{ "x": 3, "y": 1, "z": 2 }]
 }
+```
+
+**`water`** (Water Level): take every gem, then reach the flag. Up to 6 rows and columns. `ground` holds the height of each cell, 0 to 3; `items` puts one `S` (the start), one `F` (the flag), 1 to 4 gems (`G`) and 1 to 4 valves on it, `.` for nothing. A valve is the number of the level it sets the water to: `0`, `1` or `2`. `water` is the level at the start, and the start must not lie under it. A player stands on the floor, or swims where the floor is lower than the water, and moves level or down, never up: only rising water lifts. Valves, gems and the flag work only when they are dry. Any way wins, but there must be none without a turn of a valve.
+
+```json
+{ "ground": ["3120", "0000"], "items": [".SF.", "2G.."], "water": 0 }
 ```
 
 ## Add a puzzle type

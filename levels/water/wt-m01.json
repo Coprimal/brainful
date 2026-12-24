@@ -1,0 +1,41 @@
+{
+  "id": "wt-m01",
+  "type": "water",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Turn the valves to set the water. Take every gem, then reach the flag.",
+    "vi": "Xoay van để đặt mực nước. Lấy hết ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "One gem is on a floor of height 1. With the water at 1 you can swim to it.",
+      "vi": "Có một viên ngọc ở nền cao 1. Khi nước ở mức 1, bạn bơi tới đó được."
+    },
+    {
+      "en": "The other gem and the flag are on the lowest floor, so the water has to go out. Without water there is no way up: do that last.",
+      "vi": "Viên ngọc còn lại và lá cờ ở nền thấp nhất, nên phải cho nước rút hết. Hết nước thì không lên lại được: hãy làm việc đó sau cùng."
+    }
+  ],
+  "data": {
+    "ground": [
+      "22233",
+      "22233",
+      "22011",
+      "20011",
+      "10001"
+    ],
+    "items": [
+      ".1...",
+      ".S...",
+      "...G.",
+      "0.G..",
+      "2..F."
+    ],
+    "water": 0
+  }
+}
