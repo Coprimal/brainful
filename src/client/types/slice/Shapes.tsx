@@ -184,13 +184,15 @@ export function Solid(props: {
 
   if (gone.current !== null) {
     const isOpenToUs = gone.current === sideOf();
-    if (!isOpenToUs)
+    if (!isOpenToUs) {
+      isAway.current = true;
       return (
         <>
           {plane}
           {before}
         </>
       );
+    }
     const go = on(view, times(front, AWAY));
     return (
       <>
