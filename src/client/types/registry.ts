@@ -38,6 +38,7 @@ import { robot } from "./robot/entry.ts";
 import { roll } from "./roll/entry.ts";
 import { scales } from "./scales/entry.ts";
 import { sequence } from "./sequence/entry.ts";
+import { shadow } from "./shadow/entry.ts";
 import { shift } from "./shift/entry.ts";
 import { sight } from "./sight/entry.ts";
 import { slide } from "./slide/entry.ts";
@@ -170,6 +171,7 @@ export const clientTypes = {
   sequence,
   labyrinth,
   climb,
+  shadow,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

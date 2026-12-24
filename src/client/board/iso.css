@@ -14,7 +14,8 @@
 }
 
 /* Nothing on it moves by a drag: a finger may scroll the page there */
-.iso__board[data-state="review"] {
+.iso__board[data-state="review"],
+.iso__board[data-cursor] {
   touch-action: pan-y;
 }
 
@@ -62,4 +63,5 @@
 .iso__turn {
   display: flex;
   gap: var(--space-3);
+  align-items: center;
 }

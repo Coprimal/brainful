@@ -1,0 +1,106 @@
+import type { ComponentChildren } from "preact";
+import { useContext, useEffect, useState } from "preact/hooks";
+import type { Point } from "../../core/iso.ts";
+import { Icon } from "../ui/Icon";
+import { prefersStill } from "./script";
+import { StepsContext } from "./steps";
+import { Glove } from "./TraceDemo";
+import "./iso-demo.css";
+
+// What the guides of the 3D types share: the frames of a demo, the hand on it,
+// and the rows of rules with a small picture each.
+
+/** The number of the frame to show; loops, and starts over on Replay. */
+export function useFrame(frames: readonly { ms: number }[]): number {
+  const last = frames.length - 1;
+  const [calm] = useState(prefersStill);
+  const { replay } = useContext(StepsContext);
+  const [i, setI] = useState(calm ? last : 0);
+  useEffect(() => {
+    if (!calm) setI(0);
+  }, [replay, calm]);
+  useEffect(() => {
+    if (calm) return;
+    const next = i === last ? 0 : i + 1;
+    const timer = setTimeout(() => setI(next), frames[i]?.ms ?? 0);
+    return () => clearTimeout(timer);
+  }, [i, replay, calm, frames, last]);
+  return i;
+}
+
+/** The hand, its finger at `p`; `isBack`: it jumps there for a new round. */
+export const Hand = ({ p, isBack }: { p: Point; isBack: boolean }) => (
+  <g
+    class={isBack ? "isog-hand is-back" : "isog-hand"}
+    style={{ transform: `translate(${p.x}px, ${p.y}px)` }}
+  >
+    <foreignObject x={-11} y={-2} width={24} height={30}>
+      <Glove />
+    </foreignObject>
+  </g>
+);
+
+/** The stage of a demo, with the check that ends it. */
+export const Stage = (props: {
+  solved?: boolean;
+  children: ComponentChildren;
+}) => (
+  <div class="demo-stage" aria-hidden="true" inert>
+    <div class="isog">
+      {props.children}
+      <span class={props.solved ? "demo-check is-on" : "demo-check"}>
+        <span class="demo-check__badge">
+          <Icon name="check" size={22} />
+        </span>
+      </span>
+    </div>
+  </div>
+);
+
+/** A rule and its picture; `isWide`: it has the row for itself. */
+export const RuleRow = (props: {
+  text: string;
+  isWide?: boolean;
+  children: ComponentChildren;
+}) => (
+  <li class={props.isWide ? "isog-wide" : undefined}>
+    <span class="isog-strip" aria-hidden="true">
+      {props.children}
+    </span>
+    <span>{props.text}</span>
+  </li>
+);
+
+/** The two turn buttons, as a rule's picture. */
+export const TurnSigns = () => (
+  <>
+    <span class="isog-turn">
+      <Icon name="turnLeft" size={18} />
+    </span>
+    <span class="isog-turn">
+      <Icon name="turnRight" size={18} />
+    </span>
+  </>
+);
+
+/** An arrow between two points of a picture; `size`: of its head. */
+export function Arrow({
+  a,
+  b,
+  size = 1,
+}: {
+  a: Point;
+  b: Point;
+  size?: number;
+}) {
+  const turn = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+  return (
+    <g class="isog-go">
+      <path d={`M${a.x} ${a.y}L${b.x} ${b.y}`} />
+      <path
+        d="M-9 -8L0 0L-9 8"
+        transform={`translate(${b.x} ${b.y}) rotate(${turn}) scale(${size})`}
+      />
+    </g>
+  );
+}

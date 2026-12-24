@@ -58,7 +58,7 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth` and `climb` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth`, `climb` and `shadow` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
 On a 3D board (`climb`) the check also refuses what a player can't see (`[hidden]`): a cell that is needed must show at least half of its top in one of the four views, the walker, the flag and the crates must show in the first view, and on an easy level every cell must show that much in the first view. High blocks belong at the back and on the left. A block hides a cell right behind it, or one that is two steps lower on its left; a crate does not. A pit one step deep in the middle of the floor can't be seen from anywhere: put a hole that is needed at an edge, or into a trench.
 
@@ -104,6 +104,7 @@ As a guide to sizes:
 | `sequence` | 3 rows of numbers up to 100; each adds, takes away, multiplies or divides by the same all the way | 4 rows; also steps that grow, two steps in turn, and the sum of the two before | 5 rows; multiply and add together or in turn, steps that are multiplied, three steps in turn, two rows mixed |
 | `labyrinth` | 6×6; no wrong way goes deeper than 3 cells, so each dead end is seen at a glance | 9×9; two or three wrong ways of 4 cells and more, the deepest 6 to 12 | 16×16, 60 steps and more; four or more such wrong ways, the deepest 30 cells and more |
 | `climb` | 4×4, 1 crate, up to 8 moves with one push | 5×5, 2 crates that are both needed, 5 to 7 pushes, about 20 moves; nearly half of the pushes lose, and the order of the crates matters | 6×6, 3 crates, 10 pushes and more, 30 moves and more; a crate has two jobs one after the other, or crates have to be put on top of each other |
+| `shadow` | 3×3, every height is wanted by as many columns as rows, and any way to pair them works | 4×4; the pairs of one or two heights can be chosen wrongly, which costs a cube or more | 5×5, heights up to 4; two heights are wanted on one wall only, and about 1 choice of pairs in 8 works |
 
 ### The puzzle data
 
@@ -161,6 +162,12 @@ Positions are `x` (from the left) and `y` (from the top), both from 0. Every puz
 
 ```json
 { "ground": ["0020", "0000", "0000"], "items": ["..F.", ".B..", "S..."] }
+```
+
+**`shadow`** (Shadows): towers of cubes that throw the wanted shadow on two walls, with as few cubes as possible. A square of 3 to 5 cells. `plan` marks the cells that carry a tower (`#`; at least one in every row and column), `.` for bare floor. `front` is the tallest tower of each column from the left, `side` that of each row from the top, at most the board's size and never more than 4. The number of cubes is not in the file: the solver finds the fewest. Any building with both shadows and that number wins.
+
+```json
+{ "plan": ["##.", "###", ".##"], "front": [2, 1, 3], "side": [2, 3, 1] }
 ```
 
 ## Add a puzzle type

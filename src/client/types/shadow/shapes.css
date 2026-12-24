@@ -1,0 +1,81 @@
+/* The floor, cubes and walls of a Shadows board; units are about 1 px. */
+
+.shadow,
+.shadowg {
+  --shadow-floor: var(--board-clue-bg);
+  --shadow-cell: var(--board-cell);
+  --shadow-cube: color-mix(in oklab, var(--board-key-3) 46%, var(--board-cell));
+}
+
+.shadow-wall__face {
+  fill: color-mix(in oklab, var(--board-clue-bg) 55%, var(--board-cell));
+  stroke: var(--board-line-strong);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.shadow-wall__lines {
+  fill: none;
+  stroke: var(--board-line);
+  stroke-width: 1;
+}
+
+/* One step of a shadow; past the outline it is wrong */
+.shadow-spot {
+  fill: color-mix(in oklab, var(--board-ink) 30%, var(--board-cell));
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.shadow-spot[data-on] {
+  opacity: 1;
+}
+
+.shadow-spot.is-over {
+  fill: color-mix(in oklab, var(--board-error) 62%, var(--board-cell));
+}
+
+.shadow-line {
+  fill: none;
+  stroke: var(--board-path);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transition: stroke var(--dur-base) ease;
+}
+
+.shadow-line.is-right {
+  stroke: var(--board-ok);
+}
+
+/* The building from above: its cells have the color of the cubes */
+.shadow-plan {
+  flex: none;
+}
+
+/* Only tapped: a finger may scroll the page there */
+.shadow-plan .bf-grid {
+  touch-action: pan-y;
+}
+
+.shadow-plan .bf-cell[data-tower] {
+  cursor: pointer;
+}
+
+.shadow-plan .bf-cell .bf-hit {
+  fill: var(--shadow-cell);
+}
+
+.shadow-plan .bf-cell[data-tower] .bf-hit {
+  fill: var(--shadow-cube);
+}
+
+.shadow-plan .bf-cell[data-hl="sel"] .bf-hit {
+  fill: var(--board-select);
+}
+
+.shadow-plan__h {
+  fill: var(--board-ink);
+  font-weight: 500;
+  pointer-events: none;
+}

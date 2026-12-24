@@ -71,6 +71,7 @@
   --pink: #c4527e;
   --fig: #64325a;
   --spring: #46dc8c;
+  --violetred: #8c00a0;
 
   /* Neutrals */
   --page: #ffffff;
@@ -132,6 +133,7 @@
   --accent-sequence: var(--pink);
   --accent-labyrinth: var(--fig);
   --accent-climb: var(--spring);
+  --accent-shadow: var(--violetred);
 
   /* Spacing */
   --space-1: 4px;

@@ -1,0 +1,44 @@
+{
+  "id": "sd-m01",
+  "type": "shadow",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Stack cubes until both shadows fill their outlines, with as few cubes as possible.",
+    "vi": "Xếp khối để hai cái bóng lấp đầy đường viền, dùng ít khối nhất có thể."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "A tower throws its shadow on both walls. Where do a column and a row want the same height?",
+      "vi": "Mỗi tháp đổ bóng lên cả hai tường. Cột nào và hàng nào cần cùng một độ cao?"
+    },
+    {
+      "en": "Some columns can meet only one row that wants the same height. Start there.",
+      "vi": "Có cột chỉ gặp được đúng một hàng cần cùng độ cao. Hãy bắt đầu từ đó."
+    }
+  ],
+  "data": {
+    "plan": [
+      "####",
+      ".#.#",
+      "###.",
+      "###."
+    ],
+    "front": [
+      2,
+      2,
+      4,
+      4
+    ],
+    "side": [
+      4,
+      2,
+      2,
+      4
+    ]
+  }
+}
