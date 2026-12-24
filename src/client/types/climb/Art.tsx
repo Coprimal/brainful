@@ -78,11 +78,11 @@ export function ClimbArt({ size = 48 }: ArtProps) {
 export const climbMedal: MedalShape = {
   body: (
     <>
-      <path d="M28 26V20A16 16 0 0 1 44 4H52A16 16 0 0 1 68 20V26Z" />
+      <path d="M26 26V18A14 14 0 0 1 40 4H56A14 14 0 0 1 70 18V26Z" />
       <rect x="15" y="23" width="66" height="49" rx="8" />
     </>
   ),
   mark: (
-    <Hole d="M37.500 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0ZM52.500 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" />
+    <Hole d="M33.900 12.500a2.600 2.600 0 1 0 5.200 0a2.600 2.600 0 1 0-5.200 0ZM56.900 12.500a2.600 2.600 0 1 0 5.200 0a2.600 2.600 0 1 0-5.200 0Z" />
   ),
 };
