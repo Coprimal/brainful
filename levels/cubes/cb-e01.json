@@ -1,0 +1,45 @@
+{
+  "id": "cb-e01",
+  "type": "cubes",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Answer the question about each building.",
+    "vi": "Hãy trả lời câu hỏi về từng công trình."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "Count the towers one by one: how many cubes high is each of them?",
+      "vi": "Đếm từng tháp một: mỗi tháp cao mấy khối?"
+    }
+  ],
+  "data": {
+    "rows": [
+      {
+        "kind": "stack",
+        "heights": [
+          "21",
+          "11"
+        ]
+      },
+      {
+        "kind": "stack",
+        "heights": [
+          "221",
+          "211"
+        ]
+      },
+      {
+        "kind": "missing",
+        "heights": [
+          "221",
+          "111"
+        ]
+      }
+    ]
+  }
+}

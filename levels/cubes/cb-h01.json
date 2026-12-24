@@ -1,0 +1,101 @@
+{
+  "id": "cb-h01",
+  "type": "cubes",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Answer the question about each building.",
+    "vi": "Hãy trả lời câu hỏi về từng công trình."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "For the full box, look for the highest tower: every place of the floor has to grow as high as that.",
+      "vi": "Với hộp đầy, hãy tìm tháp cao nhất: mọi ô của sàn đều phải cao bằng tháp đó."
+    },
+    {
+      "en": "Go layer by layer. In each layer ask which cubes the holes take, and which of them you have counted already.",
+      "vi": "Hãy đi từng tầng. Ở mỗi tầng, xem các lỗ lấy mất khối nào và khối nào đã được tính rồi."
+    },
+    {
+      "en": "The bottom is painted too, so a cube on the floor has one more painted side than it seems.",
+      "vi": "Mặt đáy cũng được sơn, nên khối nằm sát sàn có thêm một mặt sơn mà bạn không thấy."
+    }
+  ],
+  "data": {
+    "rows": [
+      {
+        "kind": "missing",
+        "heights": [
+          "432",
+          "341",
+          "211",
+          "132"
+        ]
+      },
+      {
+        "kind": "painted",
+        "heights": [
+          "3333",
+          "3333",
+          "3333"
+        ],
+        "sides": 1
+      },
+      {
+        "kind": "drilled",
+        "size": 3,
+        "holes": [
+          {
+            "axis": "x",
+            "a": 1,
+            "b": 1
+          },
+          {
+            "axis": "y",
+            "a": 1,
+            "b": 1
+          },
+          {
+            "axis": "z",
+            "a": 1,
+            "b": 1
+          }
+        ]
+      },
+      {
+        "kind": "painted",
+        "heights": [
+          "333",
+          "322",
+          "311"
+        ],
+        "sides": 3
+      },
+      {
+        "kind": "drilled",
+        "size": 4,
+        "holes": [
+          {
+            "axis": "x",
+            "a": 1,
+            "b": 2
+          },
+          {
+            "axis": "y",
+            "a": 1,
+            "b": 2
+          },
+          {
+            "axis": "z",
+            "a": 2,
+            "b": 1
+          }
+        ]
+      }
+    ]
+  }
+}

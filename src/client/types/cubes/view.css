@@ -1,0 +1,110 @@
+/* The Count the Cubes board: the question, its building, the box for the
+   number and the pad. The picture has the same size in every question of a
+   round, so nothing moves from one to the next. */
+
+.cubes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.cubes .rounds {
+  max-width: 380px;
+}
+
+/* Two lines, also for a short question */
+.cubes__question {
+  display: grid;
+  align-content: center;
+  max-width: 380px;
+  min-height: 2.8em;
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  white-space: pre-line;
+}
+
+/* Nothing on it is dragged: a finger scrolls the page there */
+.cubes .iso__board {
+  touch-action: pan-y;
+}
+
+/* With the keys on the board, its number box shows it */
+.cubes[data-state="play"] .iso__board:focus-visible {
+  outline: none;
+}
+
+.cubes__box {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 40px;
+  border: 1.5px solid var(--board-accent);
+  border-radius: var(--radius-md);
+  background: var(--board-cell);
+  color: var(--board-user);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* The number is selected: the next digit writes over it */
+.cubes__box > .is-over {
+  padding: 3px 4px;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--board-accent) 24%, transparent);
+}
+
+.cubes[data-state="review"] .cubes__box {
+  border-color: var(--board-ok);
+  background: color-mix(in oklab, var(--board-ok) 14%, var(--board-cell));
+}
+
+.cubes[data-state="play"]:has(.iso__board:focus-visible) .cubes__box {
+  box-shadow: 0 0 0 3px
+    color-mix(in oklab, var(--board-accent) 30%, transparent);
+}
+
+/* Phones: the box between the turn buttons, the pad below all three */
+@media (max-width: 639px) {
+  /* On a low one the picture gets smaller: the pad stays above the toolbar */
+  .cubes .iso__board {
+    max-height: max(180px, calc(100svh - 456px));
+  }
+
+  .cubes .iso__turn {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .cubes__side {
+    display: contents;
+  }
+
+  .cubes .bf-pad {
+    order: 1;
+  }
+}
+
+@media (min-width: 640px) {
+  .cubes__side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    align-items: center;
+    align-self: center;
+    width: 132px;
+  }
+
+  .cubes .bf-pad {
+    grid-template-columns: repeat(3, 40px);
+  }
+}

@@ -141,6 +141,7 @@ const ACCENT_HUES = [
   "fig",
   "spring",
   "violetred",
+  "rose",
 ];
 const NEUTRALS = [
   "page",

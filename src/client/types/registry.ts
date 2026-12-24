@@ -11,6 +11,7 @@ import { balance } from "./balance/entry.ts";
 import { blocks } from "./blocks/entry.ts";
 import { cards } from "./cards/entry.ts";
 import { climb } from "./climb/entry.ts";
+import { cubes } from "./cubes/entry.ts";
 import { fence } from "./fence/entry.ts";
 import { flags } from "./flags/entry.ts";
 import { fleet } from "./fleet/entry.ts";
@@ -172,6 +173,7 @@ export const clientTypes = {
   labyrinth,
   climb,
   shadow,
+  cubes,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */
