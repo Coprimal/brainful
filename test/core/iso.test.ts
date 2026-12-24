@@ -13,6 +13,7 @@ import {
   STEP,
   screenDir,
   seenShare,
+  TILTS,
   UNIT,
   type View,
 } from "../../src/core/iso.ts";
@@ -49,7 +50,10 @@ const blocks = (ground: number[], w = N): Box[] =>
  */
 function nearest(v: View, boxes: Box[], p: Point) {
   const [s, c] = [Math.sin(rad(v.angle)), Math.cos(rad(v.angle))];
-  const [ce, se] = [Math.cos(rad(CAMERA)), Math.sin(rad(CAMERA))];
+  const [ce, se] = [
+    Math.cos(rad(v.tilt ?? CAMERA)),
+    Math.sin(rad(v.tilt ?? CAMERA)),
+  ];
   // The point on the floor drawn at p, and the way from there to the viewer.
   const [a, d] = [p.x / UNIT, p.y / UNIT / se];
   const from = [a * c + d * s + v.w / 2, -a * s + d * c + v.h / 2, 0];
@@ -93,15 +97,16 @@ function wrongPicks(v: View, boxes: Box[], gap: number) {
 }
 
 describe("iso", () => {
-  it("hits the block in front, in every view and during a turn", () => {
+  it("hits the block in front, in every view, from every height and during a turn", () => {
     const r = random(7);
     let all = 0;
-    for (let n = 0; n < 3; n++) {
+    for (const tilt of [...TILTS, 57]) {
       const boxes = blocks(heights(r));
       for (const home of VIEWS)
         for (const turned of [0, 15, 45, 60, 75]) {
-          const got = wrongPicks(view(home + turned), boxes, 31);
-          expect(got.wrong, `${home}+${turned}`).toBe(0);
+          const v = { ...view(home + turned), tilt };
+          const got = wrongPicks(v, boxes, 31);
+          expect(got.wrong, `${home}+${turned}, ${tilt}`).toBe(0);
           all += got.all;
         }
     }

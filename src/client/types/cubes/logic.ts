@@ -113,11 +113,13 @@ export type Spot = {
  * first: below each other, or in two columns where that leaves them much larger.
  * They keep their places when they turn.
  */
-export function spread(room: Room, row: Row): Spot[] {
+export function spread(room: Room, row: Row, tilt?: number): Spot[] {
   const { w, d, top } = solidOf(row);
-  const full = viewSize({ ...room, angle: 0 }, 0);
-  const slab = viewSize({ w, h: d, top: 1, angle: 0 }, 0);
-  const plan = (cols: number) => {
+  const sizes = (tilt?: number) => ({
+    full: viewSize({ ...room, angle: 0, tilt }, 0),
+    slab: viewSize({ w, h: d, top: 1, angle: 0, tilt }, 0),
+  });
+  const plan = (cols: number, { full, slab }: ReturnType<typeof sizes>) => {
     const wide = full.width / cols;
     const high = full.height / Math.ceil(top / cols);
     const scale = Math.min(
@@ -127,8 +129,12 @@ export function spread(room: Room, row: Row): Spot[] {
     );
     return { cols, wide, high, scale };
   };
-  const [one, two] = [plan(1), plan(2)];
-  const { cols, wide, high, scale } = two.scale > MUCH * one.scale ? two : one;
+  // The columns are chosen for the home view, and stay when the board leans.
+  const home = sizes();
+  const isTwo = plan(2, home).scale > MUCH * plan(1, home).scale;
+  const now = sizes(tilt);
+  const { full, slab } = now;
+  const { cols, wide, high, scale } = plan(isTwo ? 2 : 1, now);
   return Array.from({ length: top }, (_, i) => {
     const line = Math.floor(i / cols);
     // The last line may have a single layer: it stands in the middle.

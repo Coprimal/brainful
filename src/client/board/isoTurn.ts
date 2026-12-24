@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
-import { HOME_ANGLE } from "../../core/iso.ts";
+import { CAMERA, HOME_ANGLE, TILTS } from "../../core/iso.ts";
 import { prefersStill } from "../help/script.ts";
 
 // The clock of a 3D board: how far it is turned and where its moving pieces
@@ -118,14 +118,25 @@ export const quartersOf = (off: number, by: number) =>
     ? Math.ceil((off - 90 + NEXT) / 90) + 0
     : Math.floor((off + 90 - NEXT) / 90) + 0;
 
+/** The height nearest to `tilt` that a board comes to rest at. */
+const restOf = (tilt: number) =>
+  TILTS.reduce((a, b) => (Math.abs(b - tilt) < Math.abs(a - tilt) ? b : a));
+
+const [LOWEST, HIGHEST] = [Math.min(...TILTS), Math.max(...TILTS)];
+
 export type Clock = {
   /** The angle drawn now, and the one the board turns to. */
   angle: number;
   goal: number;
+  /** The same for how high the camera stands. */
+  tilt: number;
+  tiltGoal: number;
   /** A quarter turn: 1 moves the front of the board to the left, -1 right. */
   turn: (by: 1 | -1) => void;
-  /** The board follows a drag: `by` degrees from where it was grabbed. */
-  drag: (by: number) => void;
+  /** 1 moves the front of the board down, so that more of its top is seen. */
+  lean: (by: 1 | -1) => void;
+  /** Follows a drag: degrees from where it was grabbed; `down`: see `lean`. */
+  drag: (by: number, down: number) => void;
   /** Let go: it comes to rest at a quarter; how many it went on (`turn`). */
   drop: () => number;
   isHeld: () => boolean;
@@ -139,15 +150,22 @@ export type Moving = Spot & { room: number };
 type State = {
   goal: number;
   from: number;
+  tilt: number;
+  tiltFrom: number;
   /** Of the turn, 0 to 1. */
   f: number;
   track: Track;
-  /** While dragged: the angle it was grabbed at, and how far since. */
-  held?: { at: number; by: number };
+  /** While dragged: where it was grabbed, and how far since. */
+  held?: { at: number; by: number; tilt: number; down: number };
 };
 
 const angleOf = (s: State) =>
   s.held ? s.held.at + s.held.by : lerp(s.from, s.goal, easeOut(s.f));
+
+const tiltOf = (s: State) =>
+  s.held
+    ? Math.min(HIGHEST, Math.max(LOWEST, s.held.tilt + s.held.down))
+    : lerp(s.tiltFrom, s.tilt, easeOut(s.f));
 
 const isBusy = (s: State) => s.f < 1 || s.track.todo.length > 0;
 
@@ -166,11 +184,14 @@ export function useIsoClock(pieces: Record<string, Moving> = {}): Clock {
   ref.current ??= {
     goal: HOME_ANGLE,
     from: HOME_ANGLE,
+    tilt: CAMERA,
+    tiltFrom: CAMERA,
     f: 1,
     track: { at: {}, todo: [], ms: 0 },
   };
   const state = ref.current;
   const angle = angleOf(state);
+  const tilt = tiltOf(state);
 
   const still = prefersStill();
   const wasBusy = isBusy(state);
@@ -194,29 +215,40 @@ export function useIsoClock(pieces: Record<string, Moving> = {}): Clock {
     return () => cancelAnimationFrame(id);
   }, [busy, state]);
 
-  const turn = (by: number) => {
+  const go = (by: number, tilt: number) => {
     state.from = angleOf(state);
+    state.tiltFrom = tiltOf(state);
+    state.tilt = tilt;
     state.held = undefined;
     state.goal += 90 * by;
     state.f = prefersStill() ? 1 : FRAME_MS / TURN_MS;
     draw((n) => n + 1);
   };
-  const drag = (by: number) => {
-    state.held = { at: state.held?.at ?? angleOf(state), by };
+  const lean = (by: number) =>
+    go(0, TILTS[TILTS.indexOf(state.tilt) + by] ?? state.tilt);
+  const drag = (by: number, down: number) => {
+    const { at, tilt } = state.held ?? {
+      at: angleOf(state),
+      tilt: tiltOf(state),
+    };
+    state.held = { at, by, tilt, down };
     state.f = 1;
     draw((n) => n + 1);
   };
   const drop = () => {
     if (!state.held) return 0;
     const by = quartersOf(angleOf(state) - state.goal, state.held.by);
-    turn(by);
+    go(by, restOf(tiltOf(state)));
     return by;
   };
 
   return {
     angle,
     goal: state.goal,
-    turn,
+    tilt,
+    tiltGoal: state.tilt,
+    turn: (by) => go(by, state.tilt),
+    lean,
     drag,
     drop,
     isHeld: () => state.held !== undefined,

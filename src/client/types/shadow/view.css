@@ -31,3 +31,14 @@
   display: block;
   animation: fade-up var(--dur-base) var(--ease-out);
 }
+
+/* Phones: the buttons stand in two columns, so that the plan fits between them */
+@media (max-width: 639px) {
+  .shadow .iso__pair {
+    flex-direction: column;
+  }
+
+  .shadow .iso__pair:last-child {
+    flex-direction: column-reverse;
+  }
+}

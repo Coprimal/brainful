@@ -113,6 +113,13 @@ export const KEYS: readonly KeyRow[] = [
   },
   {
     keys: ["Q", "E"],
-    text: { en: "Turn the board", vi: "Xoay bàn" },
+    text: {
+      en: "Turn the board left or right",
+      vi: "Xoay bàn sang trái, phải",
+    },
+  },
+  {
+    keys: ["R", "F"],
+    text: { en: "Turn the board up or down", vi: "Xoay bàn lên, xuống" },
   },
 ];

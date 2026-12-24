@@ -7,6 +7,7 @@ import {
   orderBoxes,
   type Point,
   project,
+  UNIT,
   type View,
 } from "../../core/iso.ts";
 import { type Clock, type Moving, useIsoClock } from "./isoTurn";
@@ -153,6 +154,12 @@ export function Drawing({
       })}
     </>
   );
+}
+
+/** How high a flat circle is drawn, as a share of its width. */
+export function roundness(at: At): number {
+  const [o, x, y] = [at(0, 0, 0), at(1, 0, 0), at(0, 1, 0)];
+  return Math.hypot(x.y - o.y, y.y - o.y) / UNIT;
 }
 
 /** Room for the lines round a picture, in board units. */

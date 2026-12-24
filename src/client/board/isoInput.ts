@@ -28,10 +28,11 @@ export type IsoPointerOptions = {
    */
   onSwipe?: (dir: Dir, pointerType: string) => void;
   /**
-   * Dragged sideways, `dx` px in all: turns the board, also when not enabled.
-   * With the mouse, and with a finger that has no swipe.
+   * Dragged so many px in all: turns the board, also when not enabled. With the
+   * mouse any way; with a finger that has no swipe only sideways (`dy` is 0),
+   * up and down it scrolls the page.
    */
-  onDrag?: (dx: number) => void;
+  onDrag?: (dx: number, dy: number) => void;
   onDrop?: () => void;
 };
 
@@ -104,16 +105,22 @@ export function attachIsoPointer(
       swipe(e, SWIPE_PX);
       return;
     }
-    const dx = e.clientX - start.x;
+    const isMouse = e.pointerType === "mouse";
     if (!isDrag) {
-      if (!o.onDrag || isBack || Math.abs(dx) < TAP_SLOP_PX) return;
+      const dx = e.clientX - start.x;
+      const dy = isMouse ? e.clientY - start.y : 0;
+      const far = Math.hypot(dx, dy);
+      if (!o.onDrag || isBack || far < TAP_SLOP_PX) return;
       isDrag = true;
       // Less the slop, so that the board does not jump; a fast drag may come
       // as one long move, which counts.
-      start = { ...start, x: start.x + Math.sign(dx) * TAP_SLOP_PX };
+      start = {
+        x: start.x + (dx / far) * TAP_SLOP_PX,
+        y: start.y + (dy / far) * TAP_SLOP_PX,
+      };
       el.setAttribute("data-drag", "");
     }
-    o.onDrag?.(e.clientX - start.x);
+    o.onDrag?.(e.clientX - start.x, isMouse ? e.clientY - start.y : 0);
   };
 
   const drop = () => {

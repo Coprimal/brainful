@@ -18,7 +18,7 @@ import {
   trace,
   WAY,
 } from "../../../core/types/beam-sim.ts";
-import type { At, IsoItem } from "../../board/IsoPicture";
+import { type At, type IsoItem, roundness } from "../../board/IsoPicture";
 import { Beam, Crystal, Light, lineOf, Part, wayAt } from "./Pieces.tsx";
 import "./shapes.css";
 
@@ -179,7 +179,7 @@ function Spot({ at }: { at: At }) {
       cx={c.x.toFixed(1)}
       cy={c.y.toFixed(1)}
       rx={13}
-      ry={9.2}
+      ry={13 * roundness(at)}
     />
   );
 }
