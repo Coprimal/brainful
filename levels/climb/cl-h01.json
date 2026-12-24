@@ -1,0 +1,42 @@
+{
+  "id": "cl-h01",
+  "type": "climb",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Reach the flag. Push crates and use them as steps.",
+    "vi": "Hãy tới lá cờ. Đẩy thùng để làm bậc mà leo."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "Turn the board: the high blocks hide part of the floor.",
+      "vi": "Hãy xoay bàn: các khối cao che mất một phần sàn."
+    },
+    {
+      "en": "A crate pushed off an edge can land on another crate.",
+      "vi": "Thùng bị đẩy khỏi mép có thể rơi lên trên một thùng khác."
+    }
+  ],
+  "data": {
+    "ground": [
+      "003311",
+      "003311",
+      "000011",
+      "000333",
+      "000333",
+      "000333"
+    ],
+    "items": [
+      "..F...",
+      "......",
+      "....B.",
+      "..BS..",
+      "....B.",
+      "......"
+    ]
+  }
+}

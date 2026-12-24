@@ -4,7 +4,7 @@ import { addMessages, useLocale, useT } from "../i18n";
 import { useGame } from "../store/game.ts";
 import { clientType } from "../types/registry.ts";
 import { Button } from "../ui/Button";
-import { DifficultyChip } from "../ui/Chip";
+import { DifficultyChip, ThreeDChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
 import { levelCode } from "./code.ts";
 import "./strings";
@@ -107,6 +107,7 @@ export function LevelCards({ levels }: { levels: readonly LevelEntry[] }) {
                   </span>
                   <span class="lcard__chips">
                     <DifficultyChip difficulty={level.difficulty} />
+                    {type?.is3d && <ThreeDChip />}
                     {level.timeLimit !== undefined && (
                       <Mark label={t("list.timed")}>
                         <Icon name="clock" size={16} title={t("list.timed")} />

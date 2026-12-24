@@ -42,49 +42,67 @@ export function between(a: Spot, b: Spot, f: number, room: number): Spot {
   };
 }
 
-/** A piece on its way: the steps it still has to go, and `f` of the first. */
-export type Track = { at: Spot; todo: readonly Spot[]; f: number };
-
-const same = (a: Spot, b: Spot) => a.x === b.x && a.y === b.y && a.z === b.z;
-const last = (t: Track) => t.todo[t.todo.length - 1] ?? t.at;
+/** Where every moving piece is, by its id. */
+export type Places = Readonly<Record<string, Spot>>;
 
 /**
- * Sends a piece on to a new spot. One cell away it goes there, after the steps
- * it has not finished; further (a reset) it is there at once.
+ * The pieces on their way, all in one line: a step takes every piece from one
+ * picture of the board to the next, so a pushed crate never sets off before
+ * its walker is there. `ms`: how long the first step has run.
  */
-export function send(t: Track, to: Spot): Track {
-  const from = last(t);
-  if (same(from, to)) return t;
-  if (Math.abs(to.x - from.x) + Math.abs(to.y - from.y) > 1.001)
-    return { at: to, todo: [], f: 0 };
+export type Track = { at: Places; todo: readonly Places[]; ms: number };
+
+const same = (a: Spot, b: Spot) => a.x === b.x && a.y === b.y && a.z === b.z;
+
+/** How long one piece takes: more for each step up or down. */
+const longOf = (a: Spot, b: Spot) =>
+  same(a, b) ? 0 : STEP_MS + RISE_MS * Math.abs(b.z - a.z);
+
+/**
+ * Sends the pieces on to new places. One cell away they go there, after the
+ * steps not finished yet; further (a reset), or with other pieces than before,
+ * they are there at once.
+ */
+export function send(t: Track, to: Places): Track {
+  const from = t.todo[t.todo.length - 1] ?? t.at;
+  const pairs = Object.entries(to).map(([id, b]) => [from[id], b] as const);
+  const isNear = ([a, b]: readonly [Spot | undefined, Spot]) =>
+    a !== undefined && Math.abs(b.x - a.x) + Math.abs(b.y - a.y) < 1.001;
+  if (pairs.length !== Object.keys(from).length || !pairs.every(isNear))
+    return { at: to, todo: [], ms: 0 };
+  if (pairs.every(([a, b]) => a !== undefined && same(a, b))) return t;
   return { ...t, todo: [...t.todo, to] };
 }
 
-/** `ms` later; with more steps waiting it goes that much faster. */
+/** `ms` later; with more steps waiting they go that much faster. */
 export function advance(t: Track, ms: number): Track {
-  let { at, f } = t;
+  let { at, ms: run } = t;
   const todo = [...t.todo];
   let rest = ms;
-  while (todo.length > 0 && rest > 0) {
-    const to = todo[0] as Spot;
-    const long = (STEP_MS + RISE_MS * Math.abs(to.z - at.z)) / todo.length;
-    const left = (1 - f) * long;
+  for (let to = todo[0]; to && rest > 0; to = todo[0]) {
+    const from = at;
+    const long = Math.max(
+      ...Object.entries(to).map(([id, b]) => longOf(from[id] ?? b, b)),
+    );
+    const left = (long - run) / todo.length;
     if (rest < left) {
-      f += rest / long;
+      run += rest * todo.length;
       break;
     }
     rest -= left;
     at = to;
-    f = 0;
+    run = 0;
     todo.shift();
   }
-  return { at, todo, f };
+  return { at, todo, ms: run };
 }
 
-/** Where the piece is drawn now. */
-export function shown(t: Track, room: number): Spot {
-  const to = t.todo[0];
-  return to ? between(t.at, to, easeStep(t.f), room) : t.at;
+/** Where piece `id` is drawn now. */
+export function shown(t: Track, id: string, room: number): Spot | undefined {
+  const at = t.at[id];
+  const to = t.todo[0]?.[id];
+  if (!at || !to || same(at, to)) return at;
+  return between(at, to, easeStep(Math.min(1, t.ms / longOf(at, to))), room);
 }
 
 export type Clock = {
@@ -105,16 +123,14 @@ type State = {
   from: number;
   /** Of the turn, 0 to 1. */
   f: number;
-  tracks: Map<string, Track>;
+  track: Track;
 };
 
-const isBusy = (s: State) =>
-  s.f < 1 || [...s.tracks.values()].some((t) => t.todo.length > 0);
+const isBusy = (s: State) => s.f < 1 || s.track.todo.length > 0;
 
 const pass = (s: State, ms: number) => {
   s.f = Math.min(1, s.f + ms / TURN_MS);
-  for (const [id, t] of s.tracks)
-    if (t.todo.length > 0) s.tracks.set(id, advance(t, ms));
+  s.track = advance(s.track, ms);
 };
 
 /**
@@ -128,21 +144,16 @@ export function useIsoClock(pieces: Record<string, Moving> = {}): Clock {
     goal: HOME_ANGLE,
     from: HOME_ANGLE,
     f: 1,
-    tracks: new Map(),
+    track: { at: {}, todo: [], ms: 0 },
   };
   const state = ref.current;
   const angle = lerp(state.from, state.goal, easeOut(state.f));
 
   const still = prefersStill();
   const wasBusy = isBusy(state);
-  for (const id of state.tracks.keys())
-    if (!Object.hasOwn(pieces, id)) state.tracks.delete(id);
-  for (const [id, { x, y, z }] of Object.entries(pieces)) {
-    const t = state.tracks.get(id);
-    const to = { x, y, z };
-    if (!t || still) state.tracks.set(id, { at: to, todo: [], f: 0 });
-    else state.tracks.set(id, send(t, to));
-  }
+  state.track = still
+    ? { at: pieces, todo: [], ms: 0 }
+    : send(state.track, pieces);
   const busy = isBusy(state);
   // The first picture after a press has moved already.
   if (busy && !wasBusy) pass(state, FRAME_MS);
@@ -171,9 +182,6 @@ export function useIsoClock(pieces: Record<string, Moving> = {}): Clock {
     angle,
     goal: state.goal,
     turn,
-    spot: (id) => {
-      const t = state.tracks.get(id);
-      return t && shown(t, pieces[id]?.room ?? 0);
-    },
+    spot: (id) => shown(state.track, id, pieces[id]?.room ?? 0),
   };
 }

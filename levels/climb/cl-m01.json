@@ -1,0 +1,40 @@
+{
+  "id": "cl-m01",
+  "type": "climb",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Reach the flag. Push crates and use them as steps.",
+    "vi": "Hãy tới lá cờ. Đẩy thùng để làm bậc mà leo."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "One crate gets you up, the other one closes the gap.",
+      "vi": "Một thùng giúp bạn leo lên, thùng kia lấp khoảng trống."
+    },
+    {
+      "en": "Push the first crate up to the back edge before you climb it.",
+      "vi": "Hãy đẩy thùng đầu tiên tới sát mép sau rồi mới leo lên nó."
+    }
+  ],
+  "data": {
+    "ground": [
+      "22010",
+      "00010",
+      "00000",
+      "00000",
+      "00000"
+    ],
+    "items": [
+      "F..B.",
+      ".....",
+      "....B",
+      ".....",
+      ".S..."
+    ]
+  }
+}

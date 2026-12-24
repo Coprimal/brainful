@@ -88,6 +88,12 @@ export function checkLevel(level: LevelFile, raw: unknown): Problem[] {
       "an easy level must be solvable step by step, without trying anything out",
     );
   }
+  const view = lt.seen?.(data.data);
+  if (view === "never") {
+    fail("hidden", "a cell the player needs is hidden from all four sides");
+  } else if (view === "turned" && level.difficulty === "easy") {
+    fail("hidden", "an easy level must show every cell in the first view");
+  }
   if (lt.unique !== undefined) {
     const result = lt.unique(data.data);
     if (result !== "unique") {

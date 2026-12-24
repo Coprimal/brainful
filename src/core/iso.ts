@@ -133,7 +133,7 @@ export function facesOf(view: View, b: Box): Face[] {
 const EPS = 1e-6;
 
 /** The part of the drawing a box takes up. */
-function extent(view: View, b: Box) {
+export function extent(view: View, b: Box) {
   const all = [b.x0, b.x1].flatMap((x) =>
     [b.y0, b.y1].flatMap((y) =>
       [b.z0, b.z1].map((z) => project(view, x, y, z)),

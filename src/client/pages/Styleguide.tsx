@@ -6,7 +6,8 @@ import { Medal, MedalColors } from "../badges/Medal";
 import { SHAPES } from "../badges/shapes";
 import { celebrate } from "../badges/unlock.ts";
 import { Grid } from "../board/Grid";
-import { IsoBoard, type IsoItem } from "../board/IsoBoard";
+import { IsoBoard } from "../board/IsoBoard";
+import type { IsoItem } from "../board/IsoPicture";
 import { type PathCell, PathLayer } from "../board/PathLayer";
 import type { RegionMap } from "../board/Regions";
 import { DELTA } from "../board/steps";
@@ -17,7 +18,7 @@ import { Timer } from "../level/Timer";
 import { useModal } from "../modal";
 import { clientTypes } from "../types/registry";
 import { Button } from "../ui/Button";
-import { DifficultyChip, LevelNo, TimedChip } from "../ui/Chip";
+import { DifficultyChip, LevelNo, ThreeDChip, TimedChip } from "../ui/Chip";
 import { ICON_NAMES, Icon } from "../ui/Icon";
 import { toast } from "../ui/Toast";
 import "./pages.css";
@@ -130,6 +131,7 @@ const ACCENT_HUES = [
   "purple",
   "pink",
   "fig",
+  "spring",
 ];
 const NEUTRALS = [
   "page",
@@ -311,6 +313,7 @@ function Chips() {
         <DifficultyChip difficulty="easy" />
         <DifficultyChip difficulty="medium" />
         <DifficultyChip difficulty="hard" />
+        <ThreeDChip />
         <TimedChip />
         <TimedChip seconds={90} />
       </div>

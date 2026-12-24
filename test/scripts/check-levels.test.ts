@@ -196,6 +196,43 @@ describe("levels:check", () => {
     expect(r.stderr).toContain("levels/fence/f-h01.json: [too-hard]");
   });
 
+  // The check stands before the one for a single solution, which ends early.
+  it.each(["", 'export const unique = () => "unique" as const;\n'])(
+    "fails a 3D level that hides what the player needs %#",
+    (more) => {
+      const dir = fixture();
+      const type = join(dir, "src", "core", "types", "climb.ts");
+      writeFileSync(type, readFileSync(type, "utf8") + more);
+      const put = (id: string, data: unknown) => {
+        const path = join(dir, "levels", "climb", `${id}.json`);
+        const raw = JSON.parse(readFileSync(path, "utf8"));
+        writeFileSync(path, JSON.stringify({ ...raw, data }));
+      };
+      // The way leads through a pit, which no side shows.
+      put("cl-h01", {
+        ground: ["1111", "3011", "1111"],
+        items: ["....", "F...", "SB.."],
+      });
+      // Good for a harder level: only the first view hides something.
+      const front = {
+        ground: ["0000", "0000", "0200"],
+        items: ["...S", "..B.", ".F.."],
+      };
+      put("cl-e01", front);
+      put("cl-m01", {
+        ground: [...front.ground, "0000"],
+        items: [...front.items, "...."],
+      });
+      const r = check(dir);
+      expect(r.status).toBe(1);
+      const hidden = r.stderr.split("\n").filter((l) => l.includes("[hidden]"));
+      expect(hidden).toEqual([
+        expect.stringContaining("levels/climb/cl-e01.json: [hidden] an easy"),
+        expect.stringContaining("levels/climb/cl-h01.json: [hidden] a cell"),
+      ]);
+    },
+  );
+
   it("fails a level its type cannot solve", () => {
     const dir = fixture();
     // The schema refuses a maze with no way out, so break `solution` instead.

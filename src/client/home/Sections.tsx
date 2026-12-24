@@ -10,6 +10,7 @@ import { useGame, useMe } from "../store/game.ts";
 import { isRecord } from "../store/guest.ts";
 import { clientTypes } from "../types/registry.ts";
 import { Button } from "../ui/Button";
+import { ThreeDChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
 import "./home.css";
 
@@ -143,6 +144,7 @@ export function TypeCards({ levels }: { levels: Levels }) {
               >
                 <span class="tcard__art">
                   <Art size={48} />
+                  {type.is3d && <ThreeDChip corner />}
                 </span>
                 <span class="tcard__name">{type.name[locale]}</span>
                 <span class="tcard__count">
