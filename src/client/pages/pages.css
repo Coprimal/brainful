@@ -1193,6 +1193,21 @@ code {
   align-items: center;
 }
 
+/* The walker of the 3D board specimen */
+.sg-iso__shade {
+  fill: var(--board-ink);
+  opacity: 0.14;
+}
+
+.sg-iso__walker {
+  fill: var(--board-path);
+  stroke: color-mix(in oklab, var(--board-ink) 30%, var(--board-path));
+}
+
+.sg-iso__eye {
+  fill: var(--board-cell);
+}
+
 /* Board and shell specimens */
 .sg-board {
   width: min(100%, 320px);

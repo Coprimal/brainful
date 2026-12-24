@@ -2,13 +2,16 @@ import type { ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { ANIMALS, COLORS } from "../../core/avatar.ts";
 import { badges } from "../../core/economy/badges.ts";
+import { BASE, cellBox, type Dir, UNIT } from "../../core/iso.ts";
 import { Avatar } from "../avatar/Avatar";
 import { Medal, MedalColors } from "../badges/Medal";
 import { SHAPES } from "../badges/shapes";
 import { celebrate } from "../badges/unlock.ts";
 import { Grid } from "../board/Grid";
+import { IsoBoard, type IsoItem } from "../board/IsoBoard";
 import { type PathCell, PathLayer } from "../board/PathLayer";
 import type { RegionMap } from "../board/Regions";
+import { DELTA } from "../board/steps";
 import { addMessages, useLocale, useT } from "../i18n";
 import { Celebrate } from "../level/Celebrate";
 import { ReviewBadge, ShellTopBar, TimeUpCard } from "../level/LevelShell";
@@ -50,6 +53,7 @@ addMessages({
     "styleguide.avatars": "Avatars",
     "styleguide.avatarColors": "The six colors",
     "styleguide.avatarMask": "Anonymous mask",
+    "styleguide.iso": "3D board",
   },
   vi: {
     "styleguide.title": "Hướng dẫn kiểu dáng",
@@ -79,6 +83,7 @@ addMessages({
     "styleguide.avatars": "Ảnh đại diện",
     "styleguide.avatarColors": "Sáu màu nền",
     "styleguide.avatarMask": "Mặt nạ ẩn danh",
+    "styleguide.iso": "Bàn chơi 3D",
   },
 });
 
@@ -717,6 +722,93 @@ function CardsSection() {
   );
 }
 
+const GROUND = ["333210", "322210", "210000", "100000", "000020", "000000"];
+const CRATE = "color-mix(in oklab, var(--board-sym-a) 62%, var(--board-cell))";
+
+const heightAt = (x: number, y: number) => Number(GROUND[y]?.[x]);
+
+/** Blocks, two crates, a see-through block and a walker that steps. */
+function isoItems(x: number, y: number): IsoItem[] {
+  const crates = [
+    [3, 3],
+    [1, 4],
+  ];
+  const isCrate = crates.some(([cx, cy]) => cx === x && cy === y);
+  const z = heightAt(x, y) + (isCrate ? 1 : 0);
+  const r = UNIT * 0.27;
+  return [
+    ...GROUND.flatMap((row, gy) =>
+      [...row].map((height, gx) => ({
+        id: `${gx},${gy}`,
+        box: cellBox(gx, gy, -BASE, Number(height)),
+        color: height === "0" ? "var(--board-fill-2)" : "var(--board-clue-bg)",
+      })),
+    ),
+    ...crates.map(([cx = 0, cy = 0]) => ({
+      id: `crate ${cx}`,
+      box: cellBox(cx, cy, 0, 1, 0.05),
+      color: CRATE,
+    })),
+    {
+      id: "water",
+      box: cellBox(4, 2, 0, 1),
+      color: "var(--board-same)",
+      opacity: 0.6,
+      ghost: true,
+    },
+    {
+      id: "walker",
+      box: cellBox(x, y, z, z + 0.9, 0.23),
+      room: 0.2,
+      ghost: true,
+      deco: (at) => {
+        const p = at(0.27, 0.27, 0);
+        return (
+          <g transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`}>
+            <ellipse rx={r} ry={r * 0.6} class="sg-iso__shade" />
+            <path
+              class="sg-iso__walker"
+              d={`M${-r} -2v${-r}a${r} ${r} 0 0 1 ${2 * r} 0v${r}a${r} ${r * 0.55} 0 0 1 ${-2 * r} 0z`}
+            />
+            <circle class="sg-iso__eye" cx={-4} cy={-r * 1.1} r={2.2} />
+            <circle class="sg-iso__eye" cx={5} cy={-r * 1.1} r={2.2} />
+          </g>
+        );
+      },
+    },
+  ];
+}
+
+function IsoSection() {
+  const t = useT();
+  const [{ x, y }, setAt] = useState({ x: 4, y: 5 });
+  const [lifted, setLifted] = useState("");
+  const items = isoItems(x, y).map((item) =>
+    item.id === lifted ? { ...item, top: "var(--board-select)" } : item,
+  );
+  const go = (dir: Dir) => {
+    const [dx, dy] = DELTA[dir];
+    setAt((p) => ({
+      x: Math.min(5, Math.max(0, p.x + dx)),
+      y: Math.min(5, Math.max(0, p.y + dy)),
+    }));
+  };
+  return (
+    <Section title={t("styleguide.iso")}>
+      <IsoBoard
+        w={6}
+        h={6}
+        top={4}
+        items={items}
+        name={t("styleguide.sampleTitle")}
+        mark={`${x},${y}`}
+        onStep={go}
+        onTap={(id) => setLifted((was) => (was === id ? "" : id))}
+      />
+    </Section>
+  );
+}
+
 function BoardThemes() {
   const t = useT();
   return (
@@ -729,6 +821,15 @@ function BoardThemes() {
             data-board-theme={name === "default" ? undefined : name}
           >
             <TrailBoard />
+            <IsoBoard
+              w={6}
+              h={6}
+              top={4}
+              items={isoItems(4, 5)}
+              mark="4,5"
+              name={name}
+              review
+            />
             <code>{name}</code>
           </div>
         ))}
@@ -754,6 +855,7 @@ export function Styleguide() {
       <Motion />
       <RegionsSection />
       <PathSection />
+      <IsoSection />
       <ShellBarSection />
       <HintsDemo />
       <CardsSection />
