@@ -59,8 +59,11 @@ export type IsoItem = {
   turn?: (Pivot & { id: string; quarters: number }) | undefined;
   /** Called once, with its group, when it comes: hand in a fixed function. */
   onCome?: (el: SVGGElement | null) => void;
-  /** Drawn over the faces, in board units. */
-  deco?: (at: At) => ComponentChildren;
+  /**
+   * Drawn over the faces, in board units. `by`: how far a part that turns is
+   * from where it belongs now (degrees), under 0 on its way there.
+   */
+  deco?: (at: At, by: number) => ComponentChildren;
 };
 
 export type Scene = {
@@ -254,8 +257,9 @@ export function Drawing({
               ))}
             {marks?.includes(item.id) && <Mark view={own} box={box} />}
             {(!isUp || box.z1 > box.z0) &&
-              item.deco?.((x, y, z) =>
-                project(own, box.x0 + x, box.y0 + y, foot + z),
+              item.deco?.(
+                (x, y, z) => project(own, box.x0 + x, box.y0 + y, foot + z),
+                turns[i]?.by ?? 0,
               )}
           </g>
         );

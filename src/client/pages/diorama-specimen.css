@@ -12,6 +12,10 @@
   );
 }
 
+.diorama-socket {
+  fill: color-mix(in oklab, var(--board-ink) 72%, var(--board-key-4));
+}
+
 .diorama-pin {
   fill: color-mix(in oklab, var(--board-ink) 58%, var(--board-key-4));
 }

@@ -131,7 +131,7 @@ function sunk(floor: IsoItem, thing: IsoItem): IsoItem {
   ];
   return {
     ...floor,
-    deco: (at) => thing.deco?.((x, y, z) => at(x + dx, y + dy, z + dz)),
+    deco: (at, by) => thing.deco?.((x, y, z) => at(x + dx, y + dy, z + dz), by),
   };
 }
 

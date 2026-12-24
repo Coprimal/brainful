@@ -99,23 +99,46 @@ const plate = (quarters: number): IsoItem => ({
   },
 });
 
+/**
+ * How deep the button on the middle is pushed in (0 to 1): down as a quarter
+ * turn starts, up again as it ends. An undo turns back without it.
+ */
+function pressed(by: number) {
+  if (by >= 0) return 0;
+  const gone = 1 - (-by % 90 || 90) / 90;
+  return Math.min(1, gone / 0.25, (1 - gone) / 0.4);
+}
+
 const hub = (quarters: number): IsoItem => ({
   id: "hub",
   box: cellBox(1, 2, -BASE, 0, GAP),
   turn: turn(quarters),
   color: TABLE,
-  deco: (at) => {
-    const p = at(0.5 - GAP, 0.5 - GAP, BASE);
+  deco: (at, by) => {
+    const mid = 0.5 - GAP;
+    const foot = at(mid, mid, BASE);
+    const top = at(mid, mid, BASE + 0.2 * (1 - 0.85 * pressed(by)));
     const flat = roundness(at);
+    const [r, ry] = [9, 9 * flat];
     return (
       <>
-        <ellipse class="diorama-pin" cx={p.x} cy={p.y} rx={8} ry={8 * flat} />
+        <ellipse
+          class="diorama-socket"
+          cx={foot.x}
+          cy={foot.y}
+          rx={r + 3}
+          ry={ry + 3 * flat}
+        />
+        <path
+          class="diorama-pin"
+          d={`M${foot.x - r} ${top.y}V${foot.y}a${r} ${ry} 0 0 0 ${2 * r} 0V${top.y}z`}
+        />
         <ellipse
           class="diorama-pin is-top"
-          cx={p.x}
-          cy={p.y - 3}
-          rx={8}
-          ry={8 * flat}
+          cx={top.x}
+          cy={top.y}
+          rx={r}
+          ry={ry}
         />
       </>
     );

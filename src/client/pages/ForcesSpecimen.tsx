@@ -113,9 +113,9 @@ const magnet = (
 
 const inBubble = (item: IsoItem): IsoItem => ({
   ...item,
-  deco: (at) => (
+  deco: (at, by) => (
     <>
-      {item.deco?.(at)}
+      {item.deco?.(at, by)}
       <g transform={`translate(${xy(at(0.45, 0.45, 0.5))})`}>
         <circle class="forces-bubble" r={45} />
         <path class="forces-gleam" d="M-35 -13A37 37 0 0 1 -13 -35" />
