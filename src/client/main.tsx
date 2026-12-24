@@ -2,6 +2,7 @@ import { render } from "preact";
 import { startSession } from "./account/start.ts";
 import { App } from "./app";
 import { celebrate, watchBadges } from "./badges/unlock.ts";
+import { countVisit } from "./count.ts";
 import { allLevels } from "./level/data.ts";
 import { account, game } from "./store/game.ts";
 import { clientTypes } from "./types/registry.ts";
@@ -11,6 +12,7 @@ import "./styles/themes.css";
 
 const root = document.getElementById("app");
 if (root) render(<App />, root);
+countVisit();
 // After the account's own news: what it brings in was unlocked before.
 startSession().finally(() =>
   watchBadges({

@@ -32,6 +32,15 @@ addMessages({
       "Your nickname, stars and daily time on the leaderboards, and your stats, streak and badges on your player page. You can turn this off on your profile; it can take about a minute to disappear.",
     "privacy.public.levels":
       "The levels you publish, with your nickname, even when you are hidden from the leaderboards.",
+    "privacy.visits": "Visit statistics",
+    "privacy.visits.what":
+      "When you come to Brainful from outside, we add one to that day's totals for: the site that sent you (only its address name, such as blog.example.com, never which page), the kind of browser, the kind of device, the country, and whether you are signed in. This includes guests.",
+    "privacy.visits.plays":
+      "For each kind of puzzle we add up how often it was started and solved, and how long it was played.",
+    "privacy.visits.how":
+      "The kind of browser and device come from what your browser sends with every request, and Cloudflare works out the country from your IP address. We store neither the IP address nor the browser's full description.",
+    "privacy.visits.keep":
+      "These totals hold no account and no ID, and we set no cookie for them. Only we see them, and we delete them after 13 months.",
     "privacy.cookies": "Cookies",
     "privacy.cookies.text":
       "Only signing in uses cookies: one keeps you signed in for up to 30 days after your last visit, and one lasts at most 10 minutes while you sign in. Guests get none.",
@@ -73,6 +82,15 @@ addMessages({
       "Biệt danh, số sao và thời gian giải câu đố trong ngày trên bảng xếp hạng; thống kê, chuỗi ngày và huy hiệu trên trang người chơi của bạn. Bạn có thể tắt phần này trong hồ sơ; có thể mất khoảng một phút để chúng biến mất.",
     "privacy.public.levels":
       "Các màn bạn đăng, kèm biệt danh của bạn, kể cả khi bạn đang ẩn khỏi bảng xếp hạng.",
+    "privacy.visits": "Thống kê truy cập",
+    "privacy.visits.what":
+      "Khi bạn vào Brainful từ bên ngoài, chúng tôi cộng thêm một vào tổng của ngày hôm đó cho: trang đã dẫn bạn tới (chỉ tên miền, kể cả tên miền phụ, ví dụ blog.example.com, không lưu trang cụ thể), loại trình duyệt, loại thiết bị, quốc gia, và bạn có đang đăng nhập hay không. Khách cũng được tính.",
+    "privacy.visits.plays":
+      "Với mỗi loại câu đố, chúng tôi cộng dồn số lần bắt đầu, số lần giải xong và thời gian chơi.",
+    "privacy.visits.how":
+      "Loại trình duyệt và thiết bị được suy ra từ thông tin trình duyệt gửi kèm mọi yêu cầu, còn Cloudflare suy ra quốc gia từ địa chỉ IP. Chúng tôi không lưu địa chỉ IP, cũng không lưu nguyên văn thông tin trình duyệt.",
+    "privacy.visits.keep":
+      "Các con số này không gắn với tài khoản hay mã định danh nào, và chúng tôi không đặt cookie để đếm. Chỉ chúng tôi xem được, và chúng bị xóa sau 13 tháng.",
     "privacy.cookies": "Cookie",
     "privacy.cookies.text":
       "Chỉ việc đăng nhập mới dùng cookie: một cookie giữ bạn đăng nhập tối đa 30 ngày kể từ lần ghé gần nhất, và một cookie tồn tại tối đa 10 phút trong lúc bạn đăng nhập. Khách thì không có cookie nào.",
@@ -92,6 +110,7 @@ const PARTS: [part: string, points: string[]][] = [
   ["guest", ["local", "clear", "move"]],
   ["account", ["id", "game", "levels", "stats", "copy"]],
   ["public", ["boards", "levels"]],
+  ["visits", ["what", "plays", "how", "keep"]],
   ["cookies", ["text"]],
   ["others", ["host", "share"]],
   ["delete", ["text"]],
