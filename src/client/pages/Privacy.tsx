@@ -19,6 +19,10 @@ addMessages({
     "privacy.account": "When you sign in",
     "privacy.account.id":
       "You sign in with Google or GitHub. Of that account we keep only its number: no email, no name, no picture. Google or GitHub knows that you signed in to Brainful.",
+    "privacy.account.passkey":
+      "If you add a passkey, we keep its public key, its ID, the name you give it, when you added it, and technical details such as how a browser reaches it. Your fingerprint, face or PIN never leaves your device.",
+    "privacy.account.picture":
+      "Your avatar is one of our animals or a picture you upload. Your browser shrinks the picture first, and we store only that small copy.",
     "privacy.account.game":
       "We store your nickname and settings, and your game: the levels you solved or failed, your solutions, times, stars, purchases, favorites, and how many times you shared.",
     "privacy.account.levels":
@@ -26,12 +30,14 @@ addMessages({
     "privacy.account.stats":
       "From this we work out statistics, such as how many players there are and which levels are played or failed the most. The ones we show name nobody.",
     "privacy.account.copy":
-      "Your browser keeps a copy of your progress, which signing out removes. A draft that was not fully saved can stay in the browser until your next visit.",
+      "Your browser keeps a copy of your progress, which signing out removes. Your preferences, such as the language and the hidden timer, are kept only in the browser. A draft that was not fully saved can stay there too.",
     "privacy.public": "What others can see",
     "privacy.public.boards":
-      "Your nickname, stars and daily time on the leaderboards, and your stats, streak and badges on your player page. You can turn this off on your profile; it can take about a minute to disappear.",
+      "Your nickname, avatar, stars and daily time on the leaderboards, and your stats, streak and badges on your player page.",
+    "privacy.public.anonymous":
+      "You can be anonymous: turn it on in Settings. You keep your rank, but without your nickname and avatar, and your player page shows no stats. It can take about a minute.",
     "privacy.public.levels":
-      "The levels you publish, with your nickname, even when you are hidden from the leaderboards.",
+      "The levels you publish, with your nickname, even when you are anonymous on the leaderboards.",
     "privacy.visits": "Visit statistics",
     "privacy.visits.what":
       "When you come to Brainful from outside, we add one to that day's totals for: the site that sent you (only its address name, such as blog.example.com, never which page), the kind of browser, the kind of device, the country, and whether you are signed in. This includes guests.",
@@ -43,7 +49,7 @@ addMessages({
       "These totals hold no account and no ID, and we set no cookie for them. Only we see them, and we delete them after 13 months.",
     "privacy.cookies": "Cookies",
     "privacy.cookies.text":
-      "Only signing in uses cookies: one keeps you signed in for up to 30 days after your last visit, and one lasts at most 10 minutes while you sign in. Guests get none.",
+      "Only signing in uses cookies: one keeps you signed in for up to 30 days after your last visit, and one lasts at most 10 minutes while you sign in with Google or GitHub or link one of them. Guests get none.",
     "privacy.others": "Other services",
     "privacy.others.host":
       "Brainful runs on Cloudflare, which handles every request to the site, including your IP address. We use that address to limit too many requests at once and do not save it in our database.",
@@ -51,7 +57,11 @@ addMessages({
       "The share buttons are plain links: WhatsApp, Telegram, X, Facebook or LinkedIn learns nothing until you click one.",
     "privacy.delete": "Deleting your data",
     "privacy.delete.text":
-      "You can delete your drafts and take down your published levels yourself. To have your account and its data deleted, write to us. We do not have your email, so we will first ask you to show that the account is yours.",
+      "You can delete your account yourself, in Settings under Security. Your account and its data are deleted at once and cannot be restored. A copy of your picture can stay in caches for up to an hour.",
+    "privacy.delete.levels":
+      "Levels you published stay playable without your name, and you can no longer take them down. Do that first if you do not want them to stay. Levels we removed are kept too, also without your name.",
+    "privacy.delete.write":
+      "If you can no longer sign in, write to us. We do not have your email, so we will first ask you to show that the account is yours.",
     "privacy.contact": "Questions or requests:",
   },
   vi: {
@@ -69,6 +79,10 @@ addMessages({
     "privacy.account": "Khi bạn đăng nhập",
     "privacy.account.id":
       "Bạn đăng nhập bằng Google hoặc GitHub. Chúng tôi chỉ lưu mã số của tài khoản đó: không email, không tên, không ảnh. Google hoặc GitHub sẽ biết bạn đã đăng nhập vào Brainful.",
+    "privacy.account.passkey":
+      "Nếu bạn thêm passkey, chúng tôi lưu khóa công khai, mã số, tên bạn đặt cho nó, lúc bạn thêm nó và vài chi tiết kỹ thuật như cách trình duyệt kết nối với nó. Vân tay, khuôn mặt hay mã PIN của bạn không bao giờ rời khỏi thiết bị.",
+    "privacy.account.picture":
+      "Ảnh đại diện là một con vật có sẵn hoặc ảnh bạn tải lên. Trình duyệt thu nhỏ ảnh trước, và chúng tôi chỉ lưu bản nhỏ đó.",
     "privacy.account.game":
       "Chúng tôi lưu biệt danh, cài đặt và quá trình chơi của bạn: các màn đã giải hoặc đã thua, lời giải, thời gian, sao, những thứ đã đổi, màn yêu thích và số lần chia sẻ.",
     "privacy.account.levels":
@@ -76,12 +90,14 @@ addMessages({
     "privacy.account.stats":
       "Từ đó chúng tôi tính các số liệu thống kê, như có bao nhiêu người chơi, màn nào được chơi hay bị thua nhiều nhất. Số liệu được hiển thị không nêu tên ai.",
     "privacy.account.copy":
-      "Trình duyệt giữ một bản sao tiến độ của bạn, bản này bị xóa khi bạn đăng xuất. Bản nháp chưa lưu xong có thể còn trong trình duyệt đến lần bạn ghé lại.",
+      "Trình duyệt giữ một bản sao tiến độ của bạn, bản này bị xóa khi bạn đăng xuất. Các tùy chọn như ngôn ngữ hay ẩn đồng hồ chỉ nằm trong trình duyệt. Bản nháp chưa lưu xong cũng có thể còn ở đó.",
     "privacy.public": "Những gì người khác thấy",
     "privacy.public.boards":
-      "Biệt danh, số sao và thời gian giải câu đố trong ngày trên bảng xếp hạng; thống kê, chuỗi ngày và huy hiệu trên trang người chơi của bạn. Bạn có thể tắt phần này trong hồ sơ; có thể mất khoảng một phút để chúng biến mất.",
+      "Biệt danh, ảnh đại diện, số sao và thời gian giải câu đố trong ngày trên bảng xếp hạng; thống kê, chuỗi ngày và huy hiệu trên trang người chơi của bạn.",
+    "privacy.public.anonymous":
+      "Bạn có thể ẩn danh trong Cài đặt. Bạn vẫn giữ thứ hạng nhưng không hiện biệt danh và ảnh đại diện, và trang người chơi của bạn không hiện thống kê. Có thể mất khoảng một phút.",
     "privacy.public.levels":
-      "Các màn bạn đăng, kèm biệt danh của bạn, kể cả khi bạn đang ẩn khỏi bảng xếp hạng.",
+      "Các màn bạn đăng, kèm biệt danh của bạn, kể cả khi bạn ẩn danh trên bảng xếp hạng.",
     "privacy.visits": "Thống kê truy cập",
     "privacy.visits.what":
       "Khi bạn vào Brainful từ bên ngoài, chúng tôi cộng thêm một vào tổng của ngày hôm đó cho: trang đã dẫn bạn tới (chỉ tên miền, kể cả tên miền phụ, ví dụ blog.example.com, không lưu trang cụ thể), loại trình duyệt, loại thiết bị, quốc gia, và bạn có đang đăng nhập hay không. Khách cũng được tính.",
@@ -93,7 +109,7 @@ addMessages({
       "Các con số này không gắn với tài khoản hay mã định danh nào, và chúng tôi không đặt cookie để đếm. Chỉ chúng tôi xem được, và chúng bị xóa sau 13 tháng.",
     "privacy.cookies": "Cookie",
     "privacy.cookies.text":
-      "Chỉ việc đăng nhập mới dùng cookie: một cookie giữ bạn đăng nhập tối đa 30 ngày kể từ lần ghé gần nhất, và một cookie tồn tại tối đa 10 phút trong lúc bạn đăng nhập. Khách thì không có cookie nào.",
+      "Chỉ việc đăng nhập mới dùng cookie: một cookie giữ bạn đăng nhập tối đa 30 ngày kể từ lần ghé gần nhất, và một cookie tồn tại tối đa 10 phút trong lúc bạn đăng nhập hoặc liên kết bằng Google hay GitHub. Khách thì không có cookie nào.",
     "privacy.others": "Các dịch vụ khác",
     "privacy.others.host":
       "Brainful chạy trên Cloudflare, nơi xử lý mọi yêu cầu gửi tới trang, bao gồm địa chỉ IP của bạn. Chúng tôi dùng địa chỉ này để chặn việc gửi quá nhiều yêu cầu cùng lúc và không lưu nó vào cơ sở dữ liệu.",
@@ -101,19 +117,23 @@ addMessages({
       "Các nút chia sẻ chỉ là đường link: WhatsApp, Telegram, X, Facebook hay LinkedIn không biết gì cho đến khi bạn bấm vào.",
     "privacy.delete": "Xóa dữ liệu của bạn",
     "privacy.delete.text":
-      "Bạn có thể tự xóa bản nháp và gỡ các màn đã đăng. Để xóa tài khoản cùng dữ liệu của nó, hãy viết cho chúng tôi. Vì không có email của bạn, chúng tôi sẽ nhờ bạn chứng minh đó là tài khoản của mình trước.",
+      "Bạn có thể tự xóa tài khoản trong Cài đặt, phần Bảo mật. Tài khoản cùng dữ liệu bị xóa ngay và không thể khôi phục. Bản sao ảnh của bạn có thể còn trong bộ nhớ đệm tối đa một giờ.",
+    "privacy.delete.levels":
+      "Các màn bạn đã đăng vẫn chơi được nhưng không còn tên bạn, và bạn không gỡ chúng được nữa. Nếu không muốn giữ, hãy gỡ chúng trước khi xóa tài khoản. Các màn chúng tôi đã gỡ cũng được giữ lại, không còn tên bạn.",
+    "privacy.delete.write":
+      "Nếu không đăng nhập được nữa, hãy viết cho chúng tôi. Vì không có email của bạn, chúng tôi sẽ nhờ bạn chứng minh đó là tài khoản của mình trước.",
     "privacy.contact": "Câu hỏi hoặc yêu cầu:",
   },
 });
 
 const PARTS: [part: string, points: string[]][] = [
   ["guest", ["local", "clear", "move"]],
-  ["account", ["id", "game", "levels", "stats", "copy"]],
-  ["public", ["boards", "levels"]],
+  ["account", ["id", "passkey", "picture", "game", "levels", "stats", "copy"]],
+  ["public", ["boards", "anonymous", "levels"]],
   ["visits", ["what", "plays", "how", "keep"]],
   ["cookies", ["text"]],
   ["others", ["host", "share"]],
-  ["delete", ["text"]],
+  ["delete", ["text", "levels", "write"]],
 ];
 
 /** /privacy: what is stored, who sees it, and how to have it deleted. */
