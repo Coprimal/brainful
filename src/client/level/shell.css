@@ -465,6 +465,32 @@
   font-size: var(--text-xs);
 }
 
+/* The question after a solve, under the card: quieter than "Next level" */
+.rate {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  animation: fade-in var(--dur-slow) var(--ease-out) var(--dur-sheen) both;
+}
+
+.rate__title {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.rate__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+}
+
+/* The answer given stays readable among the others */
+.rate .btn[aria-pressed="true"] {
+  border-color: var(--ink);
+  opacity: 1;
+}
+
 .hint__balance {
   display: flex;
   align-items: center;

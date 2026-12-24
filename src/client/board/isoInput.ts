@@ -3,9 +3,9 @@ import { useEffect, useRef } from "preact/hooks";
 import { type Dir, type Point, screenDir, type View } from "../../core/iso.ts";
 import { TAP_SLOP_PX } from "./pointer.ts";
 
-// Touch and mouse on a 3D board: a tap on a face, a press that takes back, or a
-// swipe as a direction of the grid. The flat boards' pointer code needs a flat
-// grid.
+// Touch and mouse on a 3D board: a tap on a face, a press that takes back, a
+// swipe as a direction of the grid, or a drag that turns the board. The flat
+// boards' pointer code needs a flat grid.
 
 /** A finger that went this far has shown its direction (px). */
 const SWIPE_PX = 14;
@@ -22,8 +22,17 @@ export type IsoPointerOptions = {
   onTap?: (id: string, pointerType: string) => void;
   /** Shift or Ctrl and a click, the right button, or a finger held still. */
   onBack?: (id: string, pointerType: string) => void;
-  /** One step as soon as the direction is clear, one for each swipe. */
+  /**
+   * A finger: one step as soon as the direction is clear, one for each swipe.
+   * The mouse has no swipe, its drag turns the board.
+   */
   onSwipe?: (dir: Dir, pointerType: string) => void;
+  /**
+   * Dragged sideways, `dx` px in all: turns the board, also when not enabled.
+   * With the mouse, and with a finger that has no swipe.
+   */
+  onDrag?: (dx: number) => void;
+  onDrop?: () => void;
 };
 
 /** Attach pointer handling to the board; opts is read fresh on every event. */
@@ -37,7 +46,11 @@ export function attachIsoPointer(
   let hit: string | null = null;
   let isDone = false;
   let isBack = false;
+  let isDrag = false;
   let timer = 0;
+
+  const isSwiped = (e: PointerEvent, o: IsoPointerOptions) =>
+    o.onSwipe !== undefined && o.enabled !== false && e.pointerType !== "mouse";
 
   const swipe = (e: PointerEvent, min: number) => {
     const { view, onSwipe } = getOpts();
@@ -51,10 +64,11 @@ export function attachIsoPointer(
 
   const down = (e: PointerEvent) => {
     const o = getOpts();
-    if (o.enabled === false || !e.isPrimary) return;
+    if (!e.isPrimary || (o.enabled === false && !o.onDrag)) return;
     const isMouse = e.pointerType === "mouse";
     isBack =
       o.onBack !== undefined &&
+      o.enabled !== false &&
       isMouse &&
       (e.button === 2 || (e.button === 0 && (e.shiftKey || e.ctrlKey)));
     if (isMouse && e.button !== 0 && !isBack) return;
@@ -63,7 +77,8 @@ export function attachIsoPointer(
     start = { x: e.clientX, y: e.clientY };
     hit = o.pick(e.clientX, e.clientY);
     isDone = false;
-    if (o.onBack && !isMouse && hit !== null) {
+    isDrag = false;
+    if (o.onBack && o.enabled !== false && !isMouse && hit !== null) {
       timer = window.setTimeout(() => {
         const { enabled, onBack } = getOpts();
         if (active === null || hit === null || enabled === false) return;
@@ -82,26 +97,51 @@ export function attachIsoPointer(
     Math.hypot(e.clientX - start.x, e.clientY - start.y);
 
   const move = (e: PointerEvent) => {
-    if (e.pointerId !== active || isDone || getOpts().enabled === false) return;
+    if (e.pointerId !== active || isDone) return;
+    const o = getOpts();
     if (away(e) >= TAP_SLOP_PX) clearTimeout(timer);
-    if (getOpts().onSwipe) swipe(e, SWIPE_PX);
+    if (isSwiped(e, o)) {
+      swipe(e, SWIPE_PX);
+      return;
+    }
+    const dx = e.clientX - start.x;
+    if (!isDrag) {
+      if (!o.onDrag || isBack || Math.abs(dx) < TAP_SLOP_PX) return;
+      isDrag = true;
+      // Less the slop, so that the board does not jump; a fast drag may come
+      // as one long move, which counts.
+      start = { ...start, x: start.x + Math.sign(dx) * TAP_SLOP_PX };
+      el.setAttribute("data-drag", "");
+    }
+    o.onDrag?.(e.clientX - start.x);
+  };
+
+  const drop = () => {
+    isDrag = false;
+    el.removeAttribute("data-drag");
+    getOpts().onDrop?.();
   };
 
   const up = (e: PointerEvent) => {
     if (e.pointerId !== active) return;
     active = null;
     clearTimeout(timer);
-    const { enabled, onTap, onBack, onSwipe } = getOpts();
-    if (enabled === false || isDone) return;
+    if (isDrag) {
+      drop();
+      return;
+    }
+    const o = getOpts();
+    if (o.enabled === false || isDone) return;
     if (away(e) < TAP_SLOP_PX) {
-      if (hit !== null) (isBack ? onBack : onTap)?.(hit, e.pointerType);
-    } else if (onSwipe) swipe(e, TAP_SLOP_PX);
+      if (hit !== null) (isBack ? o.onBack : o.onTap)?.(hit, e.pointerType);
+    } else if (isSwiped(e, o)) swipe(e, TAP_SLOP_PX);
   };
 
   const cancel = (e: PointerEvent) => {
     if (e.pointerId !== active) return;
     active = null;
     clearTimeout(timer);
+    if (isDrag) drop();
   };
 
   /** No menu, and no text selected from the last click to here. */

@@ -26,11 +26,15 @@ addMessages({
   en: {
     "iso.left": "Turn left (Q)",
     "iso.right": "Turn right (E)",
+    "iso.leftTip": "Turn left (Q, or drag)",
+    "iso.rightTip": "Turn right (E, or drag)",
     "iso.board": "{name} Q and E turn the board.",
   },
   vi: {
     "iso.left": "Xoay trái (Q)",
     "iso.right": "Xoay phải (E)",
+    "iso.leftTip": "Xoay trái (Q hoặc kéo chuột)",
+    "iso.rightTip": "Xoay phải (E hoặc kéo chuột)",
     "iso.board": "{name} Phím Q và E để xoay bàn.",
   },
 });
@@ -54,8 +58,8 @@ type Props = Scene & {
   hasCursor?: boolean;
   /** Any other key. */
   onKey?: (e: KeyboardEvent) => void;
-  /** A quarter turn begins: see `Clock.turn`. */
-  onTurn?: (by: 1 | -1) => void;
+  /** The board turns on by so many quarters: see `Clock.turn`. */
+  onTurn?: (by: number) => void;
   /** Drawn behind and in front of the boxes, at every angle of a turn. */
   back?: (view: View) => ComponentChildren;
   over?: (view: View) => ComponentChildren;
@@ -76,7 +80,7 @@ export function TurnButtons({
         class="btn--secondary"
         icon="turnLeft"
         label={t("iso.left")}
-        data-tip={t("iso.left")}
+        data-tip={t("iso.leftTip")}
         onClick={() => turn(1)}
       />
       {children}
@@ -85,12 +89,28 @@ export function TurnButtons({
         class="btn--secondary"
         icon="turnRight"
         label={t("iso.right")}
-        data-tip={t("iso.right")}
+        data-tip={t("iso.rightTip")}
         onClick={() => turn(-1)}
       />
     </div>
   );
 }
+
+/** Degrees for each px of a drag: half the board's width is a quarter turn. */
+const pull = (el: Element | null) => 180 / (el?.clientWidth || BOARD_MAX);
+
+/** What the pointer needs to turn a board; to the left moves its front there. */
+export const dragTurn = (
+  rootRef: RefObject<Element>,
+  clock: Clock,
+  onTurn?: (by: number) => void,
+) => ({
+  onDrag: (dx: number) => clock.drag(-dx * pull(rootRef.current)),
+  onDrop: () => {
+    const by = clock.drop();
+    if (by) onTurn?.(by);
+  },
+});
 
 export function IsoBoard(props: Props) {
   const { w, h, top, items, review, mark } = props;
@@ -102,6 +122,7 @@ export function IsoBoard(props: Props) {
 
   const goal = { ...view, angle: clock.goal };
   const turn = (by: 1 | -1) => {
+    if (clock.isHeld()) return;
     clock.turn(by);
     props.onTurn?.(by);
   };
@@ -122,6 +143,7 @@ export function IsoBoard(props: Props) {
     enabled: !review,
     view: goal,
     pick,
+    ...dragTurn(rootRef, clock, props.onTurn),
     onTap:
       onTap &&
       ((id, kind) => {

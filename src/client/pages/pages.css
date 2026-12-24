@@ -705,8 +705,9 @@
   opacity: 1;
 }
 
-.lcard__item.is-solved .lcard__head {
-  padding-inline-end: calc(var(--space-3) + 30px);
+/* Room for the check on the name's line only: the chips below pass under it */
+.lcard__item.is-solved .lcard__type {
+  padding-inline-end: 26px;
 }
 
 .lcard__done {

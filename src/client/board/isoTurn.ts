@@ -105,12 +105,30 @@ export function shown(t: Track, id: string, room: number): Spot | undefined {
   return between(at, to, easeStep(Math.min(1, t.ms / longOf(at, to))), room);
 }
 
+/** A drag past this many degrees goes on to the next quarter. */
+const NEXT = 30;
+
+/**
+ * Where a drag lets the board go: how many quarters from the one it stood at.
+ * `off`: how far it is from there, `by`: how far this drag took it (degrees).
+ */
+export const quartersOf = (off: number, by: number) =>
+  // `+ 0`: never -0.
+  by < 0
+    ? Math.ceil((off - 90 + NEXT) / 90) + 0
+    : Math.floor((off + 90 - NEXT) / 90) + 0;
+
 export type Clock = {
   /** The angle drawn now, and the one the board turns to. */
   angle: number;
   goal: number;
   /** A quarter turn: 1 moves the front of the board to the left, -1 right. */
   turn: (by: 1 | -1) => void;
+  /** The board follows a drag: `by` degrees from where it was grabbed. */
+  drag: (by: number) => void;
+  /** Let go: it comes to rest at a quarter; how many it went on (`turn`). */
+  drop: () => number;
+  isHeld: () => boolean;
   /** Where the piece `id` is drawn now. */
   spot: (id: string) => Spot | undefined;
 };
@@ -124,7 +142,12 @@ type State = {
   /** Of the turn, 0 to 1. */
   f: number;
   track: Track;
+  /** While dragged: the angle it was grabbed at, and how far since. */
+  held?: { at: number; by: number };
 };
+
+const angleOf = (s: State) =>
+  s.held ? s.held.at + s.held.by : lerp(s.from, s.goal, easeOut(s.f));
 
 const isBusy = (s: State) => s.f < 1 || s.track.todo.length > 0;
 
@@ -147,7 +170,7 @@ export function useIsoClock(pieces: Record<string, Moving> = {}): Clock {
     track: { at: {}, todo: [], ms: 0 },
   };
   const state = ref.current;
-  const angle = lerp(state.from, state.goal, easeOut(state.f));
+  const angle = angleOf(state);
 
   const still = prefersStill();
   const wasBusy = isBusy(state);
@@ -171,17 +194,32 @@ export function useIsoClock(pieces: Record<string, Moving> = {}): Clock {
     return () => cancelAnimationFrame(id);
   }, [busy, state]);
 
-  const turn = (by: 1 | -1) => {
-    state.from = lerp(state.from, state.goal, easeOut(state.f));
+  const turn = (by: number) => {
+    state.from = angleOf(state);
+    state.held = undefined;
     state.goal += 90 * by;
     state.f = prefersStill() ? 1 : FRAME_MS / TURN_MS;
     draw((n) => n + 1);
+  };
+  const drag = (by: number) => {
+    state.held = { at: state.held?.at ?? angleOf(state), by };
+    state.f = 1;
+    draw((n) => n + 1);
+  };
+  const drop = () => {
+    if (!state.held) return 0;
+    const by = quartersOf(angleOf(state) - state.goal, state.held.by);
+    turn(by);
+    return by;
   };
 
   return {
     angle,
     goal: state.goal,
     turn,
+    drag,
+    drop,
+    isHeld: () => state.held !== undefined,
     spot: (id) => shown(state.track, id, pieces[id]?.room ?? 0),
   };
 }

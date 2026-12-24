@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { z } from "zod";
 import { addDays, isDay } from "../../core/day.ts";
+import { Difficulty } from "../../core/level.ts";
 import { adminStatus } from "../admin.ts";
 import { api, isStatus } from "../api.ts";
 import { addMessages, type Locale, useLocale, useT } from "../i18n";
@@ -38,6 +39,15 @@ addMessages({
     "visits.time": "Play time",
     "visits.hours": "{h}\u00a0h {m}\u00a0min",
     "visits.minutes": "{m}\u00a0min",
+    "visits.levels": "How hard the levels feel",
+    "visits.levels.note":
+      "All answers since the first day. Starts are plays, not people, and stop counting for a player after the first solve. After the plus: from the Feedback button.",
+    "visits.level": "Level",
+    "visits.too-easy": "Too easy",
+    "visits.about-right": "About right",
+    "visits.too-hard": "Too hard",
+    "visits.easier": "Easier than its label",
+    "visits.harder": "Harder than its label",
   },
   vi: {
     "visits.title": "Lượt truy cập",
@@ -68,6 +78,15 @@ addMessages({
     "visits.time": "Thời gian chơi",
     "visits.hours": "{h}\u00a0giờ {m}\u00a0phút",
     "visits.minutes": "{m}\u00a0phút",
+    "visits.levels": "Người chơi thấy các màn khó đến đâu",
+    "visits.levels.note":
+      "Mọi câu trả lời từ ngày đầu tiên. Số lần bắt đầu là số lượt chơi, không phải số người, và ngừng tính với một người chơi sau khi họ giải xong lần đầu. Sau dấu cộng: từ nút Góp ý.",
+    "visits.level": "Màn",
+    "visits.too-easy": "Quá dễ",
+    "visits.about-right": "Vừa sức",
+    "visits.too-hard": "Quá khó",
+    "visits.easier": "Dễ hơn mức đã ghi",
+    "visits.harder": "Khó hơn mức đã ghi",
   },
 });
 
@@ -90,6 +109,23 @@ const Visits = z.object({
   ),
   /** Days on which the server stopped counting. */
   full: z.array(Day),
+  /** Official levels since the first day, the ones to look at first on top. */
+  levels: z.array(
+    z.object({
+      id: z.string(),
+      type: z.string(),
+      no: z.number(),
+      difficulty: Difficulty,
+      starts: z.number(),
+      solves: z.number(),
+      tooEasy: z.number(),
+      aboutRight: z.number(),
+      tooHard: z.number(),
+      saidEasy: z.number(),
+      saidHard: z.number(),
+      mismatch: z.enum(["too-easy", "too-hard"]).nullable(),
+    }),
+  ),
 });
 type Visits = z.infer<typeof Visits>;
 
@@ -157,7 +193,8 @@ export function AdminVisits() {
         <LoadFailed onRetry={load} />
       ) : !visits ? (
         <Waiting />
-      ) : visits.days.length + visits.plays.length === 0 ? (
+      ) : visits.days.length + visits.plays.length + visits.levels.length ===
+        0 ? (
         <p class="note">{t("visits.none")}</p>
       ) : (
         <>
@@ -173,6 +210,7 @@ export function AdminVisits() {
             ))}
           </div>
           {visits.plays.length > 0 && <Plays plays={visits.plays} />}
+          {visits.levels.length > 0 && <Levels levels={visits.levels} />}
         </>
       )}
     </section>
@@ -310,5 +348,61 @@ function Plays({ plays }: { plays: Visits["plays"] }) {
         ))}
       </tbody>
     </table>
+  );
+}
+
+function Levels({ levels }: { levels: Visits["levels"] }) {
+  const t = useT();
+  const locale = useLocale();
+  const number = new Intl.NumberFormat(locale);
+  const answers = (after: number, said: number) =>
+    number.format(after) + (said > 0 ? ` + ${number.format(said)}` : "");
+  return (
+    <section>
+      <div class="visits__scroll">
+        <table class="visits__plays">
+          <caption class="visits__name">{t("visits.levels")}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{t("visits.level")}</th>
+              <th scope="col">{t("visits.starts")}</th>
+              <th scope="col">{t("visits.solves")}</th>
+              <th scope="col">{t("visits.too-easy")}</th>
+              <th scope="col">{t("visits.about-right")}</th>
+              <th scope="col">{t("visits.too-hard")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {levels.map((l) => (
+              <tr key={l.id}>
+                <th scope="row">
+                  <a href={`/play/${l.id}`}>
+                    {clientType(l.type)?.name[locale] ?? l.type} #{l.no}
+                  </a>
+                  <span class="visits__label">
+                    {t(`difficulty.${l.difficulty}`)}
+                  </span>
+                  {l.mismatch && (
+                    <strong class="visits__unlike">
+                      {t(
+                        l.mismatch === "too-easy"
+                          ? "visits.easier"
+                          : "visits.harder",
+                      )}
+                    </strong>
+                  )}
+                </th>
+                <td>{number.format(l.starts)}</td>
+                <td>{number.format(l.solves)}</td>
+                <td>{answers(l.tooEasy, l.saidEasy)}</td>
+                <td>{number.format(l.aboutRight)}</td>
+                <td>{answers(l.tooHard, l.saidHard)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">{t("visits.levels.note")}</p>
+    </section>
   );
 }

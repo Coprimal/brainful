@@ -42,9 +42,9 @@ addMessages({
     "privacy.visits.what":
       "When you come to Brainful from outside, we add one to that day's totals for: the site that sent you (only its address name, such as blog.example.com, never which page), the kind of browser, the kind of device, the country, and whether you are signed in. This includes guests.",
     "privacy.visits.plays":
-      "For each kind of puzzle we add up how often it was started and solved, and how long it was played.",
+      "For each kind of puzzle we add up how often it was started and solved, and how long it was played. For each of our own levels we add up how often it was started and solved, until your first solve.",
     "privacy.visits.votes":
-      "When you tell us that a level is too hard or too easy, we add one to that level's total. We do not store who said it. These totals are not deleted.",
+      "When you tell us how hard a level is, after solving it or with the Feedback button, we add one to that level's total. We do not store who said it. The totals of a level are not deleted.",
     "privacy.visits.how":
       "The kind of browser and device come from what your browser sends with every request, and Cloudflare works out the country from your IP address. We store neither the IP address nor the browser's full description.",
     "privacy.visits.keep":
@@ -104,9 +104,9 @@ addMessages({
     "privacy.visits.what":
       "Khi bạn vào Brainful từ bên ngoài, chúng tôi cộng thêm một vào tổng của ngày hôm đó cho: trang đã dẫn bạn tới (chỉ tên miền, kể cả tên miền phụ, ví dụ blog.example.com, không lưu trang cụ thể), loại trình duyệt, loại thiết bị, quốc gia, và bạn có đang đăng nhập hay không. Khách cũng được tính.",
     "privacy.visits.plays":
-      "Với mỗi loại câu đố, chúng tôi cộng dồn số lần bắt đầu, số lần giải xong và thời gian chơi.",
+      "Với mỗi loại câu đố, chúng tôi cộng dồn số lần bắt đầu, số lần giải xong và thời gian chơi. Với mỗi màn do chúng tôi làm, chúng tôi cộng dồn số lần bắt đầu và giải xong, cho đến khi bạn giải được màn đó lần đầu.",
     "privacy.visits.votes":
-      "Khi bạn góp ý rằng một màn quá khó hoặc quá dễ, chúng tôi cộng thêm một vào tổng của màn đó, không lưu ai đã góp ý. Các tổng này không bị xóa.",
+      "Khi bạn cho biết một màn khó hay dễ, sau khi giải xong hoặc qua nút Góp ý, chúng tôi cộng thêm một vào tổng của màn đó, không lưu ai đã trả lời. Các tổng của từng màn không bị xóa.",
     "privacy.visits.how":
       "Loại trình duyệt và thiết bị được suy ra từ thông tin trình duyệt gửi kèm mọi yêu cầu, còn Cloudflare suy ra quốc gia từ địa chỉ IP. Chúng tôi không lưu địa chỉ IP, cũng không lưu nguyên văn thông tin trình duyệt.",
     "privacy.visits.keep":

@@ -8,6 +8,7 @@ import type { Locale } from "../i18n";
 import type { IconName } from "../ui/Icon";
 import { answer } from "./answer/entry.ts";
 import { balance } from "./balance/entry.ts";
+import { beam } from "./beam/entry.ts";
 import { blocks } from "./blocks/entry.ts";
 import { cards } from "./cards/entry.ts";
 import { climb } from "./climb/entry.ts";
@@ -176,6 +177,7 @@ export const clientTypes = {
   shadow,
   cubes,
   slice,
+  beam,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

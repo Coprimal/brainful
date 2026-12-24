@@ -1,0 +1,116 @@
+{
+  "id": "bm-h01",
+  "type": "beam",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Turn the pillars until the light reaches both crystals.",
+    "vi": "Xoay các cột để tia sáng tới cả hai viên pha lê."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "One crystal is on the lowest level, the other on the top one. The light reaches the lower one first.",
+      "vi": "Một viên pha lê ở tầng dưới cùng, viên kia ở tầng trên cùng. Tia sáng chạm tới viên ở dưới trước."
+    },
+    {
+      "en": "One pillar sends the light down a level, and another takes it up two levels.",
+      "vi": "Một cột đưa tia sáng xuống một tầng, một cột khác đưa nó lên hai tầng."
+    },
+    {
+      "en": "The first pillar that bends the light bends it once more later, on the lowest level. One pillar is not needed at all.",
+      "vi": "Cột đầu tiên bẻ hướng tia sáng sẽ bẻ nó thêm một lần nữa ở tầng dưới cùng. Có một cột hoàn toàn không cần tới."
+    }
+  ],
+  "data": {
+    "n": 5,
+    "light": {
+      "side": "S",
+      "at": 2,
+      "z": 1
+    },
+    "pillars": [
+      {
+        "x": 2,
+        "y": 0,
+        "pieces": "TTd",
+        "turns": [
+          1,
+          1,
+          2
+        ],
+        "start": 1
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "pieces": "T.t",
+        "turns": [
+          3,
+          0,
+          0
+        ],
+        "start": 3
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "pieces": "Udd",
+        "turns": [
+          2,
+          2,
+          3
+        ],
+        "start": 2
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "pieces": "u.T",
+        "turns": [
+          1,
+          0,
+          1
+        ],
+        "start": 2
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "pieces": "U.d",
+        "turns": [
+          3,
+          0,
+          3
+        ],
+        "start": 2
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "pieces": "Tdt",
+        "turns": [
+          0,
+          2,
+          0
+        ],
+        "start": 3
+      }
+    ],
+    "crystals": [
+      {
+        "x": 3,
+        "y": 4,
+        "z": 2
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "z": 0
+      }
+    ]
+  }
+}

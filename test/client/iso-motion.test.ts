@@ -3,6 +3,7 @@ import {
   advance,
   between,
   type Places,
+  quartersOf,
   type Spot,
   send,
   shown,
@@ -59,5 +60,15 @@ describe("a step on a 3D board", () => {
       if ((w?.x ?? 0) < 3.23 - 1e-9) expect(c).toEqual(crate);
     }
     expect(shown(t, "crate", 0.05)).toEqual(at(5.05, 0.05, 0));
+  });
+});
+
+describe("a drag that turns a 3D board", () => {
+  it("goes on to the next quarter past 30 degrees, else back", () => {
+    const by = (d: number) => quartersOf(d, d);
+    expect([10, 29, 31, 90, 119, 121].map(by)).toEqual([0, 0, 1, 1, 1, 2]);
+    expect([-10, -29, -31, -90, -119, -121].map(by)).toEqual([
+      0, 0, -1, -1, -1, -2,
+    ]);
   });
 });

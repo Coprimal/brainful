@@ -3,6 +3,7 @@ import type { Difficulty, Level } from "./level.ts";
 import type { Rating } from "./rating.ts";
 import * as answer from "./types/answer.ts";
 import * as balance from "./types/balance.ts";
+import * as beam from "./types/beam.ts";
 import * as blocks from "./types/blocks.ts";
 import * as cards from "./types/cards.ts";
 import * as climb from "./types/climb.ts";
@@ -128,6 +129,7 @@ export const registry = {
   shadow,
   cubes,
   slice,
+  beam,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;
