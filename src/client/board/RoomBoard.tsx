@@ -38,7 +38,7 @@ const HINT_MS = 200;
 const SOLUTION_MS = 420;
 /** A dead end is told once the pieces have landed (ms), the longest flight
  * across a room too. */
-const DEAD_MS = 260;
+const DEAD_MS = 300;
 const FLOWN_MS = 750;
 
 /** A refused move, to be shown each time `n` changes. */
@@ -62,8 +62,8 @@ type Props<State> = {
   /** The highest point ever drawn, in steps. */
   top: number;
   items: (look: Look<State>) => readonly IsoItem[];
-  /** The item the walker stands on. */
-  under: (state: State) => string;
+  /** The item the walker stands on, or those of all walkers. */
+  under: (state: State) => string | readonly string[];
   /** The cell of a tapped item, or -1. */
   cellOf: (state: State, id: string) => number;
   /** The board's label for screen readers, and what the last move did. */

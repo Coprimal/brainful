@@ -4,6 +4,7 @@ import {
   between,
   type Places,
   quartersOf,
+  type Shown,
   type Spot,
   send,
   shown,
@@ -175,6 +176,74 @@ describe("a way with stops on a 3D board", () => {
     // Back at a place whose own way there set off somewhere else.
     const other = send(rest({ crate: at(2.05, 0.05, 0) }), { crate });
     expect(other.todo).toEqual([]);
+  });
+});
+
+describe("a part that turns", () => {
+  const HALF = 0.27;
+  /** After `quarters`; the rider stands on (x, y), on a cross round (1, 1). */
+  const when = (quarters: number, x: number, y: number, isOn = true) => ({
+    table: { x: quarters, y: 0, z: 0, isTurn: true },
+    rider: {
+      ...at(x + 0.5 - HALF, y + 0.5 - HALF, 1),
+      turn: isOn ? { id: "table", x: 1.5 - HALF, y: 1.5 - HALF } : undefined,
+    },
+  });
+  const rider = (t: Track) => shown(t, "rider", 0.23);
+
+  it("takes along whoever stands on it, and an undo takes them back", () => {
+    let t = send(rest(when(0, 1, 0)), when(1, 2, 1));
+    expect(t.todo).toHaveLength(1);
+    let last = -91;
+    for (; t.todo.length > 0; t = advance(t, 16)) {
+      const { ride, ...spot } = rider(t) as Shown;
+      const by = ride?.by ?? 0;
+      // Where it ends, turned back by what the table has still to go.
+      expect(spot).toEqual(at(2.23, 1.23, 1));
+      expect(by).toBeGreaterThan(last);
+      expect(by).toBeCloseTo(90 * ((shown(t, "table", 0)?.x ?? 0) - 1));
+      last = by;
+    }
+    expect(rider(t)?.ride).toBeUndefined();
+    t = advance(send(t, when(0, 1, 0)), 16);
+    expect(rider(t)?.ride?.by).toBeGreaterThan(80);
+  });
+
+  it("turns whoever stands on its middle, and nobody beside it", () => {
+    const by = (x: number, y: number, isOn?: boolean) =>
+      rider(advance(send(rest(when(0, x, y, isOn)), when(1, x, y, isOn)), 100));
+    expect(by(1, 1)?.ride?.by).toBeLessThan(0);
+    expect(by(3, 1, false)).toEqual(at(3.23, 1.23, 1));
+  });
+
+  it("adds up taps, and a step waits for the turn", () => {
+    // Round once, one tap after the other, then off to the back.
+    const cells = [
+      [1, 0],
+      [2, 1],
+      [1, 2],
+      [0, 1],
+      [1, 0],
+    ] as const;
+    let t = rest(when(0, 1, 0));
+    cells.forEach(([x, y], n) => {
+      if (n > 0) t = send(t, when(n, x, y));
+    });
+    t = send(t, when(4, 1, -1, false));
+    expect(t.todo).toHaveLength(5);
+    let last = 0;
+    for (; t.todo.length > 0; t = advance(t, 8)) {
+      const now = shown(t, "table", 0)?.x ?? 0;
+      expect(now).toBeGreaterThanOrEqual(last);
+      last = now;
+      if (now === 4) continue;
+      // Sent on already to where nothing turns, but still on its way round.
+      expect(rider(t)?.y).toBeGreaterThanOrEqual(0);
+      if (now % 1 > 0)
+        expect(rider(t)?.ride).toMatchObject({ id: "table", x: 1.5 - HALF });
+    }
+    expect(last).toBe(4);
+    expect(rider(t)?.y).toBeCloseTo(-0.77);
   });
 });
 

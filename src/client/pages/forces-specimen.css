@@ -25,6 +25,12 @@
   cursor: pointer;
 }
 
+@media (max-width: 480px) {
+  .forces__frames button {
+    width: 28px;
+  }
+}
+
 .forces__frames button[aria-pressed="true"] {
   border-color: var(--board-accent);
   background: color-mix(in oklab, var(--board-accent) 14%, var(--surface));

@@ -1,0 +1,65 @@
+/* Look gate of four planned types (DioramaSpecimen.tsx); colors from --board-*. */
+
+.diorama-well {
+  fill: color-mix(in oklab, var(--board-ink) 62%, var(--board-cell));
+}
+
+.diorama-disc {
+  fill: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--board-ink) 40%, var(--board-key-4)) 70%,
+    var(--board-cell)
+  );
+}
+
+.diorama-pin {
+  fill: color-mix(in oklab, var(--board-ink) 58%, var(--board-key-4));
+}
+
+.diorama-pin.is-top {
+  fill: color-mix(in oklab, var(--board-ink) 34%, var(--board-key-4));
+}
+
+.diorama-turn,
+.diorama-go {
+  fill: var(--board-cell);
+  stroke: color-mix(in oklab, var(--board-ink) 42%, transparent);
+  stroke-width: 1;
+}
+
+.diorama-place {
+  fill: color-mix(in oklab, var(--board-key-3) 9%, transparent);
+  stroke: color-mix(in oklab, var(--board-ink) 34%, var(--board-key-3));
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+}
+
+.diorama-groove {
+  fill: color-mix(in oklab, var(--board-ink) 56%, var(--board-cell));
+}
+
+.diorama-stop {
+  fill: color-mix(in oklab, var(--board-ink) 72%, var(--board-cell));
+}
+
+.diorama-fold {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 46%, var(--board-key-2));
+  stroke-width: 1.8;
+}
+
+.diorama-seam {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 44%, var(--board-key-2));
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+
+.diorama-seam.is-worn {
+  stroke-width: 1.2;
+  opacity: 0.45;
+}
+
+.diorama-button {
+  fill: color-mix(in oklab, var(--board-ink) 44%, var(--board-key-2));
+}

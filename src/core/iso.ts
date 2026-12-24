@@ -27,6 +27,8 @@ export type View = {
   tilt?: number;
   /** A step's height in cells, when not STEP. */
   step?: number;
+  /** Moves the whole drawing, in board units: see `turnedView`. */
+  off?: Point;
 };
 
 /** Board units to a cell's edge. */
@@ -71,9 +73,60 @@ export function project(view: View, x: number, y: number, z: number): Point {
   const dy = y - view.h / 2;
   const up = z * (view.step ?? STEP) * Math.cos(camera);
   return {
-    x: (dx * cos - dy * sin) * UNIT,
-    y: ((dx * sin + dy * cos) * Math.sin(camera) - up) * UNIT,
+    x: (dx * cos - dy * sin) * UNIT + (view.off?.x ?? 0),
+    y:
+      ((dx * sin + dy * cos) * Math.sin(camera) - up) * UNIT +
+      (view.off?.y ?? 0),
   };
+}
+
+/** The upright line at (x, y) that parts of a board turn about. */
+export type Pivot = { x: number; y: number };
+
+/**
+ * A box on its way round a pivot: `by` degrees, clockwise as seen from above,
+ * from where its box says. Boxes with the same `id` turn as one.
+ */
+export type Turn = Pivot & { id: string; by: number };
+
+/** For each box its turn, if it has one. */
+export type Turns = readonly (Turn | undefined)[];
+
+/** How far what turns reaches from its pivot: a square of 3x3 cells. */
+const REACH = 1.5;
+
+/** (x, y) after `quarters` clockwise turns about the pivot. */
+export function quarterTurn(p: Point, pivot: Pivot, quarters: number): Point {
+  let [dx, dy] = [p.x - pivot.x, p.y - pivot.y];
+  for (let n = ((quarters % 4) + 4) % 4; n > 0; n--) [dx, dy] = [-dy, dx];
+  return { x: pivot.x + dx, y: pivot.y + dy };
+}
+
+function turnedBox(b: Box, pivot: Pivot, quarters: number): Box {
+  const p = quarterTurn({ x: b.x0, y: b.y0 }, pivot, quarters);
+  const q = quarterTurn({ x: b.x1, y: b.y1 }, pivot, quarters);
+  return {
+    ...b,
+    x0: Math.min(p.x, q.x),
+    x1: Math.max(p.x, q.x),
+    y0: Math.min(p.y, q.y),
+    y1: Math.max(p.y, q.y),
+  };
+}
+
+/**
+ * What a box sees that has turned: to look at it from `view` is to look at the
+ * box as it lay before from a camera that went the other way round the pivot.
+ */
+export function turnedView(view: View, turn: Turn | undefined): View {
+  if (!turn || turn.by === 0) return view;
+  const own = { ...view, angle: view.angle + turn.by };
+  const [to, from] = [view, own].map((v) => project(v, turn.x, turn.y, 0)) as [
+    Point,
+    Point,
+  ];
+  const { x, y } = view.off ?? { x: 0, y: 0 };
+  return { ...own, off: { x: x + to.x - from.x, y: y + to.y - from.y } };
 }
 
 /** `x` and `y` are the sides that look along that grid axis. */
@@ -154,12 +207,8 @@ export function extent(view: View, b: Box) {
   };
 }
 
-/**
- * The indexes of the boxes from back to front. Box a goes before b only when b
- * can cover a and a cannot cover b. Boxes that run through each other have no
- * such order; every box is listed once all the same.
- */
-export function orderBoxes(view: View, boxes: readonly Box[]): number[] {
+/** `orderBoxes` for boxes that all lie along the grid. */
+function orderAligned(view: View, boxes: readonly Box[]): number[] {
   const sin = Math.sin(rad(view.angle));
   const cos = Math.cos(rad(view.angle));
   /** Some plane has a on its far side and b on its near side. */
@@ -194,6 +243,65 @@ export function orderBoxes(view: View, boxes: readonly Box[]): number[] {
   return out;
 }
 
+/**
+ * The indexes of the boxes from back to front. Box a goes before b only when b
+ * can cover a and a cannot cover b. Boxes that run through each other have no
+ * such order; every box is listed once all the same.
+ *
+ * Half way through a turn, boxes do not lie along the grid. Those that turn as
+ * one stay inside their square of 3x3 cells, so they take their place among
+ * the others as one box of that size, and their own order is that of the grid
+ * they turn with. For that each has to end a little inside its cell.
+ */
+export function orderBoxes(
+  view: View,
+  boxes: readonly Box[],
+  turns: Turns = [],
+): number[] {
+  if (!turns.some(Boolean)) return orderAligned(view, boxes);
+  const all: { box: Box; parts: number[] }[] = [];
+  const groups = new Map<string, number[]>();
+  boxes.forEach((box, i) => {
+    const turn = turns[i];
+    const quarters = (turn?.by ?? 0) / 90;
+    if (!turn) all.push({ box, parts: [i] });
+    else if (Math.abs(quarters - Math.round(quarters)) < EPS)
+      all.push({
+        box: turnedBox(box, turn, Math.round(quarters)),
+        parts: [i],
+      });
+    else groups.set(turn.id, [...(groups.get(turn.id) ?? []), i]);
+  });
+  for (const parts of groups.values()) {
+    const first = turns[parts[0] as number] as Turn;
+    // Whole quarters apart: a rider, and an arm that has more turns to go.
+    const own = parts.map((i) =>
+      turnedBox(
+        boxes[i] as Box,
+        first,
+        Math.round(((turns[i] as Turn).by - first.by) / 90),
+      ),
+    );
+    all.push({
+      box: {
+        x0: first.x - REACH,
+        x1: first.x + REACH,
+        y0: first.y - REACH,
+        y1: first.y + REACH,
+        z0: Math.min(...own.map((b) => b.z0)),
+        z1: Math.max(...own.map((b) => b.z1)),
+      },
+      parts: orderAligned(turnedView(view, first), own).map(
+        (i) => parts[i] as number,
+      ),
+    });
+  }
+  return orderAligned(
+    view,
+    all.map((a) => a.box),
+  ).flatMap((i) => all[i]?.parts ?? []);
+}
+
 /** Whether a point lies in a convex polygon, its edges included. */
 function isIn(points: readonly Point[], p: Point): boolean {
   let left = false;
@@ -210,9 +318,13 @@ function isIn(points: readonly Point[], p: Point): boolean {
 export type Hit = { box: number; side: Side };
 
 /** `pickBox` for many points of one picture. */
-function picker(view: View, boxes: readonly Box[]): (p: Point) => Hit | null {
-  const front = orderBoxes(view, boxes).reverse();
-  const faces = boxes.map((b) => facesOf(view, b));
+function picker(
+  view: View,
+  boxes: readonly Box[],
+  turns: Turns = [],
+): (p: Point) => Hit | null {
+  const front = orderBoxes(view, boxes, turns).reverse();
+  const faces = boxes.map((b, i) => facesOf(turnedView(view, turns[i]), b));
   return (p) => {
     for (const box of front) {
       const hit = faces[box]?.find((f) => isIn(f.points, p));
@@ -227,8 +339,9 @@ export function pickBox(
   view: View,
   boxes: readonly Box[],
   point: Point,
+  turns?: Turns,
 ): Hit | null {
-  return picker(view, boxes)(point);
+  return picker(view, boxes, turns)(point);
 }
 
 export type ViewSize = {

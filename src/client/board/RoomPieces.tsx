@@ -69,6 +69,28 @@ function Flag({ at, high: tall }: { at: At; high: number }) {
   );
 }
 
+/** A cut stone over the middle of its cell. */
+function Gem({ at }: { at: At }) {
+  const foot = at(0.25, 0.25, 0);
+  const tip = at(0.25, 0.25, 0.45);
+  return (
+    <g class="room-gem">
+      <ellipse
+        class="room-gem__shade"
+        cx={foot.x}
+        cy={foot.y}
+        rx={9}
+        ry={9 * roundness(at)}
+      />
+      <g transform={`translate(${n(tip.x)} ${n(tip.y)})`}>
+        <path class="room-gem__stone" d="M-11 -4L-6 -10H6L11 -4L0 10Z" />
+        <path class="room-gem__light" d="M-11 -4L-6 -10H0L-4 -4L0 10Z" />
+        <path class="room-gem__edge" d="M-11 -4H11M-4 -4L0 10L4 -4L0 -10Z" />
+      </g>
+    </g>
+  );
+}
+
 /** Lit from the left, as the blocks are: a round body, a scarf, a white shine. */
 function Walker(props: Wear & { at: At }) {
   const { at, dir, bump, behind, beside, isAloft, isAfloat } = props;
@@ -214,6 +236,12 @@ export const flagOn = ([x, y, z]: Spot, high = POLE_HIGH): IsoItem => ({
   },
   ghost: true,
   deco: (at) => <Flag at={at} high={high} />,
+});
+
+export const gemOn = (id: string, [x, y, z]: Spot): IsoItem => ({
+  id,
+  box: cellBox(x, y, z, z + 0.8, 0.25),
+  deco: (at) => <Gem at={at} />,
 });
 
 export const walkerOn = ([x, y, z]: Spot, wear: Wear): IsoItem => ({

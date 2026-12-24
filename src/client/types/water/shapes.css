@@ -9,8 +9,7 @@
   pointer-events: none;
 }
 
-.water-valve,
-.water-gem {
+.water-valve {
   pointer-events: none;
 }
 
@@ -54,29 +53,6 @@
   50% {
     transform: scale(1.16);
   }
-}
-
-.water-shade {
-  fill: var(--board-ink);
-  opacity: 0.16;
-}
-
-.water-gem__stone {
-  fill: var(--board-key-3);
-  stroke: color-mix(in oklab, var(--board-ink) 34%, var(--board-key-3));
-  stroke-width: 1.4;
-  stroke-linejoin: round;
-}
-
-.water-gem__light {
-  fill: color-mix(in oklab, var(--board-cell) 45%, var(--board-key-3));
-}
-
-.water-gem__edge {
-  fill: none;
-  stroke: color-mix(in oklab, var(--board-ink) 28%, var(--board-key-3));
-  stroke-width: 0.8;
-  stroke-linejoin: round;
 }
 
 @media (prefers-reduced-motion: reduce) {

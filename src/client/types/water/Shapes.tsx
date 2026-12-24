@@ -9,7 +9,13 @@ import {
   valveOf,
 } from "../../../core/types/water-sim.ts";
 import { type At, type IsoItem, roundness } from "../../board/IsoPicture";
-import { type Bump, blockOn, flagOn, walkerOn } from "../../board/RoomPieces";
+import {
+  type Bump,
+  blockOn,
+  flagOn,
+  gemOn,
+  walkerOn,
+} from "../../board/RoomPieces";
 import "./shapes.css";
 
 // The boxes of a Water Level board, for the view and the guide: blocks, the
@@ -116,28 +122,6 @@ function Valve(props: {
   );
 }
 
-/** A cut stone over the middle of its cell. */
-function Gem({ at }: { at: At }) {
-  const foot = at(0.25, 0.25, 0);
-  const tip = at(0.25, 0.25, 0.45);
-  return (
-    <g class="water-gem">
-      <ellipse
-        class="water-shade"
-        cx={foot.x}
-        cy={foot.y}
-        rx={9}
-        ry={9 * roundness(at)}
-      />
-      <g transform={`translate(${n(tip.x)} ${n(tip.y)})`}>
-        <path class="water-gem__stone" d="M-11 -4L-6 -10H6L11 -4L0 10Z" />
-        <path class="water-gem__light" d="M-11 -4L-6 -10H0L-4 -4L0 10Z" />
-        <path class="water-gem__edge" d="M-11 -4H11M-4 -4L0 10L4 -4L0 -10Z" />
-      </g>
-    </g>
-  );
-}
-
 /** Under water a thing is drawn with its floor, so that the water covers it. */
 function sunk(floor: IsoItem, thing: IsoItem): IsoItem {
   const [dx, dy, dz] = [
@@ -172,12 +156,7 @@ export function itemsOf(
     const isUp = isDry(pool, cell, water);
     if (cell === pool.flag)
       return flagOn([x, y, z], isUp ? undefined : SUNK_HIGH.flag);
-    if (left.includes(cell))
-      return {
-        id: `gem ${cell}`,
-        box: cellBox(x, y, z, z + 0.8, 0.25),
-        deco: (at) => <Gem at={at} />,
-      };
+    if (left.includes(cell)) return gemOn(`gem ${cell}`, [x, y, z]);
     const level = valveOf(items[cell]);
     if (level === null) return null;
     return {

@@ -37,8 +37,8 @@ import "./forces-specimen.css";
 
 type Vec = readonly [x: number, y: number, z: number];
 
-const xy = (p: Point) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
-const line = (points: readonly Point[]) =>
+export const xy = (p: Point) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+export const line = (points: readonly Point[]) =>
   points.map((p, i) => `${i ? "L" : "M"}${xy(p)}`).join("");
 
 // ---- faces and signs ----------------------------------------------------
@@ -53,7 +53,7 @@ function upright(on: OnFace): OnFace {
 }
 
 /** The three faces of a box that are turned to us; u and v go from 0 to 1. */
-function facesOf(at: At, wide: number, high: number): OnFace[] {
+export function facesOf(at: At, wide: number, high: number): OnFace[] {
   const o = at(0, 0, 0);
   const x = at(1, 0, 0).y > o.y ? wide : 0;
   const y = at(0, 1, 0).y > o.y ? wide : 0;
@@ -522,7 +522,7 @@ type Frame = {
   items: IsoItem[];
   over?: (view: View) => ComponentChildren;
 };
-type Scene = { w: number; h: number; top: number; frames: Frame[] };
+export type Scene = { w: number; h: number; top: number; frames: Frame[] };
 
 const PULL = ground(["0000", "0000", "0020", "0000"]);
 const RIDE = ground(["0020", "0000", "0000"]);
@@ -754,7 +754,7 @@ const SCENES: Scene[] = [
   },
 ];
 
-function One({ scene, n }: { scene: Scene; n: number }) {
+export function One({ scene, n }: { scene: Scene; n: number }) {
   const [at, setAt] = useState(0);
   const { items, over } = scene.frames[at] as Frame;
   return (
@@ -777,7 +777,7 @@ function One({ scene, n }: { scene: Scene; n: number }) {
               aria-pressed={at === i}
               onClick={() => setAt(i)}
             >
-              {"ABCD"[i]}
+              {"ABCDE"[i]}
             </button>
           ))}
         </div>

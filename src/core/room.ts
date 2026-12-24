@@ -32,7 +32,13 @@ const DY: Record<Dir, number> = { U: -1, D: 1, L: 0, R: 0 };
 /** A level's map as written: heights 0 to 3, and one character for each cell. */
 export type RoomData = { ground: string[]; items: string[] };
 
-/** The same, cell by cell: cell i is (i % w, floor(i / w)). */
+/** The height of a cell without a floor: too high to walk onto from anywhere. */
+export const WELL = Number.POSITIVE_INFINITY;
+
+/**
+ * The same, cell by cell: cell i is (i % w, floor(i / w)). `start` and `flag`
+ * are the first of theirs, for the types that allow more.
+ */
 export type Room = {
   w: number;
   h: number;
@@ -46,12 +52,14 @@ export type Room = {
 export type Allowed = Readonly<Record<string, readonly [number, number]>>;
 
 /**
- * Why `data` is no room, or undefined when it is one. `S` and `F` are always
- * there once and `.` is nothing; `allowed` names the others. Never throws.
+ * Why `data` is no room, or undefined when it is one. `.` is nothing; `S` and
+ * `F` are there once unless `allowed` says more, which names the others too.
+ * `hasWells`: `.` in `ground` is a cell without a floor. Never throws.
  */
 export function roomProblem(
   data: unknown,
   allowed: Allowed,
+  hasWells = false,
 ): string | undefined {
   if (typeof data !== "object" || data === null || Array.isArray(data)) {
     return "not-an-object";
@@ -67,8 +75,9 @@ export function roomProblem(
   const w = (g[0] as string).length;
   if (w < 1 || w > MAX_SIDE || t.length !== g.length) return "size";
   if ([...g, ...t].some((r) => r.length !== w)) return "not-rectangular";
-  if (!g.every((r) => /^[0-3]*$/.test(r))) return "bad-height";
-  const all: Allowed = { ...allowed, S: [1, 1], F: [1, 1] };
+  const heights = hasWells ? /^[0-3.]*$/ : /^[0-3]*$/;
+  if (!g.every((r) => heights.test(r))) return "bad-height";
+  const all: Allowed = { S: [1, 1], F: [1, 1], ...allowed };
   const count: Record<string, number> = {};
   for (const c of t.join("")) {
     if (c === ".") continue;
@@ -84,14 +93,18 @@ export function roomProblem(
 }
 
 /** The room of a level, or null (see `roomProblem`). */
-export function parseRoom(data: unknown, allowed: Allowed): Room | null {
-  if (roomProblem(data, allowed) !== undefined) return null;
+export function parseRoom(
+  data: unknown,
+  allowed: Allowed,
+  hasWells = false,
+): Room | null {
+  if (roomProblem(data, allowed, hasWells) !== undefined) return null;
   const { ground, items } = data as RoomData;
   const cells = [...items.join("")];
   return {
     w: (ground[0] as string).length,
     h: ground.length,
-    ground: [...ground.join("")].map(Number),
+    ground: [...ground.join("")].map((c) => (c === "." ? WELL : Number(c))),
     items: cells,
     start: cells.indexOf("S"),
     flag: cells.indexOf("F"),
@@ -243,12 +256,69 @@ export const isIdle = <State>(game: RoomGame<State>): boolean =>
 
 // ---- what can be seen ---------------------------------------------------
 
+/** The room at one moment of a play; cells of `ground` may be a `WELL`. */
+export type Sight = {
+  ground: readonly number[];
+  boxes: readonly Boxed[];
+  /** Cells that must be seen: walkers, flags, whatever lies in the room. */
+  pieces: readonly number[];
+  /** The same for parts the player works with: indexes of `boxes`. */
+  parts?: readonly number[];
+};
+
 /**
- * How well a room can be seen; a cell counts from half of its top on, a box
- * stands for the cell under it. `home`: every cell in the first view. `lost`:
- * one of `pieces` (the start, the flag, whatever lies in the room) is hidden
- * in the first view. `never`: one of them or of `needed`, the cells a solution
- * goes over, is hidden in all four.
+ * How well a play can be followed, from the start (the first of `sights`) to
+ * its end. A cell counts from half of its top on, a box stands for the cell
+ * under it. `never`: at some moment something that must be seen is hidden in
+ * all four views. `lost`: at the start it is hidden in the first view. `home`:
+ * every cell and part shows in the first view all the time.
+ */
+export function playSeen(
+  { w, h }: Pick<Room, "w" | "h">,
+  sights: readonly Sight[],
+): "home" | "turned" | "lost" | "never" {
+  let isHome = true;
+  let isLost = false;
+  for (const [n, { ground, boxes, pieces, parts = [] }] of sights.entries()) {
+    const cell = (i: number, z0: number, z1: number, inset = 0) =>
+      cellBox(i % w, Math.floor(i / w), z0, z1, inset);
+    const floors = ground.flatMap((z, i) => (z === WELL ? [] : [i]));
+    const all: Box[] = [
+      ...floors.map((i) => cell(i, -BASE, ground[i] ?? 0)),
+      ...boxes.map((b) => cell(b.cell, b.z, b.z + 1, BOX_INSET)),
+    ];
+    const top = Math.max(...all.map((b) => b.z1));
+    /** What to look at for cell i: its floor, or the highest box on it. */
+    const topBox = (i: number) =>
+      boxes.reduce(
+        (best, b, k) =>
+          b.cell === i && b.z + 1 > (all[best]?.z1 ?? Number.NEGATIVE_INFINITY)
+            ? floors.length + k
+            : best,
+        floors.indexOf(i),
+      );
+    const isSeen = (box: number, quarter: number) => {
+      const view: View = { w, h, top, angle: HOME_ANGLE + 90 * quarter };
+      return seenShare(view, all, box, "top") >= 0.5;
+    };
+    const must = [
+      ...new Set([
+        ...pieces.map(topBox),
+        ...parts.map((k) => floors.length + k),
+      ]),
+    ].filter((box) => !isSeen(box, 0));
+    if (must.some((box) => ![1, 2, 3].some((q) => isSeen(box, q))))
+      return "never";
+    isHome &&= must.length === 0 && floors.every((i) => isSeen(topBox(i), 0));
+    if (n === 0) isLost = must.length > 0;
+  }
+  if (isHome) return "home";
+  return isLost ? "lost" : "turned";
+}
+
+/**
+ * `playSeen` for a room that stays as it is; `needed`: the cells a solution
+ * goes over, which may be hidden in the first view.
  */
 export function roomSeen(
   { w, h, ground }: Pick<Room, "w" | "h" | "ground">,
@@ -256,31 +326,8 @@ export function roomSeen(
   pieces: readonly number[],
   needed: readonly number[],
 ): "home" | "turned" | "lost" | "never" {
-  const cell = (i: number, z0: number, z1: number, inset = 0) =>
-    cellBox(i % w, Math.floor(i / w), z0, z1, inset);
-  const all: Box[] = [
-    ...ground.map((z, i) => cell(i, -BASE, z)),
-    ...boxes.map((b) => cell(b.cell, b.z, b.z + 1, BOX_INSET)),
-  ];
-  const top = Math.max(...all.map((b) => b.z1));
-  /** What to look at for cell i: its floor, or the highest box on it. */
-  const topBox = ground.map((_, i) =>
-    boxes.reduce(
-      (best, b, n) =>
-        b.cell === i && b.z + 1 > (all[best] as Box).z1
-          ? ground.length + n
-          : best,
-      i,
-    ),
-  );
-  const isSeen = (i: number, quarter: number) => {
-    const view: View = { w, h, top, angle: HOME_ANGLE + 90 * quarter };
-    return seenShare(view, all, topBox[i] ?? i, "top") >= 0.5;
-  };
-  if (ground.every((_, i) => isSeen(i, 0))) return "home";
-  const must = new Set([...pieces, ...needed]);
-  if (![...must].every((i) => [0, 1, 2, 3].some((q) => isSeen(i, q)))) {
-    return "never";
-  }
-  return pieces.every((i) => isSeen(i, 0)) ? "turned" : "lost";
+  return playSeen({ w, h }, [
+    { ground, boxes, pieces },
+    { ground, boxes, pieces: needed },
+  ]);
 }

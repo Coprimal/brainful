@@ -156,7 +156,7 @@ export function IsoBoard(props: Props) {
   const { w, h, top, items, review, mark } = props;
   const t = useT();
   const rootRef = useRef<SVGSVGElement>(null) as RefObject<SVGSVGElement>;
-  const [clock, boxes] = useBoxes(items);
+  const [clock, boxes, turns] = useBoxes(items);
   const view: View = { w, h, top, angle: clock.angle, tilt: clock.tilt };
   const size = viewSize(view, BOARD_MAX);
 
@@ -178,6 +178,7 @@ export function IsoBoard(props: Props) {
       view,
       solid.map((i) => boxes[i] as Box),
       { x: size.x + (x - r.left) * scale, y: size.y + (y - r.top) * scale },
+      solid.map((i) => turns[i]),
     );
     return (hit && items[solid[hit.box] ?? -1]?.id) ?? null;
   };
@@ -256,7 +257,13 @@ export function IsoBoard(props: Props) {
         onPointerDown={(e) => e.currentTarget.removeAttribute("data-kbd")}
       >
         {props.back?.(view)}
-        <Drawing view={view} items={items} boxes={boxes} mark={mark} />
+        <Drawing
+          view={view}
+          items={items}
+          boxes={boxes}
+          turns={turns}
+          mark={mark}
+        />
         {props.over?.(view)}
       </svg>
       <TurnButtons turn={turn} lean={lean} tiltGoal={clock.tiltGoal}>

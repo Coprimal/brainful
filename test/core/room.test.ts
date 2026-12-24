@@ -10,6 +10,7 @@ import {
   type Move,
   moveOf,
   parseRoom,
+  playSeen,
   type Room,
   type RoomGame,
   replayRoom,
@@ -17,6 +18,7 @@ import {
   roomSeen,
   search,
   topOf,
+  WELL,
 } from "../../src/core/room.ts";
 import { seen } from "../../src/core/types/climb.ts";
 
@@ -150,5 +152,58 @@ describe("the map of a room", () => {
     });
     expect(found).toEqual(["turned", "never", "home", "lost"]);
     expect(maps.slice(0, 2).map(seen)).toEqual(["turned", "never"]);
+  });
+
+  it("takes cells without a floor, and more walkers, only where allowed", () => {
+    const data = { ground: ["1.0"], items: ["S.F"] };
+    expect(roomProblem(data, {})).toBe("bad-height");
+    const r = parseRoom(data, {}, true) as Room;
+    expect(r.ground).toEqual([1, WELL, 0]);
+    // Nobody walks there, from no height.
+    expect(canWalk(3, topOf(r, [], 1))).toBe(false);
+
+    const two = { ground: ["0000"], items: ["SSFF"] };
+    expect(roomProblem(two, {})).toBe("too-many-S");
+    const pair: Allowed = { S: [2, 3], F: [2, 3] };
+    expect(roomProblem(two, pair)).toBeUndefined();
+    expect(roomProblem({ ...two, items: ["S.FF"] }, pair)).toBe("too-few-S");
+  });
+
+  it("is followed through every state of a play", () => {
+    const size = { w: 3, h: 3 };
+    const flat = Array<number>(9).fill(0);
+    const pit = [2, 2, 2, 2, 0, 2, 2, 2, 2];
+    const one = (ground: number[], at: number, boxes: Boxed[] = []) => ({
+      ground,
+      boxes,
+      pieces: [at],
+    });
+    expect(playSeen(size, [one(flat, 0), one(flat, 4)])).toBe("home");
+    // Only half way does the floor round the walker rise and hide them.
+    expect(playSeen(size, [one(flat, 0), one(pit, 4), one(flat, 8)])).toBe(
+      "never",
+    );
+    // It rises all the same, but nobody has to be seen down there.
+    expect(playSeen(size, [one(flat, 0), one(pit, 0), one(flat, 8)])).toBe(
+      "turned",
+    );
+    // A box to work with: down in the pit, under one that hangs over it.
+    const box = [
+      { cell: 4, z: 0 },
+      { cell: 4, z: 2 },
+    ];
+    const parts = (k: number) => [
+      one(flat, 0),
+      { ...one(pit, 0, box), parts: [k] },
+    ];
+    expect(playSeen(size, parts(0))).toBe("never");
+    expect(playSeen(size, parts(1))).toBe("home");
+    // Behind a high block at home, seen from the other sides.
+    const hidden = { ...one(flat, 0), boxes: [{ cell: 4, z: 0 }], parts: [0] };
+    const wall = [0, 0, 0, 0, 0, 0, 0, 3, 0];
+    expect(playSeen(size, [{ ...hidden, ground: wall }])).toBe("lost");
+    // A well has no top to be seen.
+    const well = flat.map((z, i) => (i === 4 ? WELL : z));
+    expect(playSeen(size, [one(well, 0)])).toBe("home");
   });
 });

@@ -14,6 +14,9 @@ import {
   screenDir,
   seenShare,
   TILTS,
+  type Turn,
+  type Turns,
+  turnedView,
   UNIT,
   type View,
 } from "../../src/core/iso.ts";
@@ -48,49 +51,55 @@ const blocks = (ground: number[], w = N): Box[] =>
  * What a ray from the viewer meets first, worked out without any drawing
  * order: the box whose near side lies closest, and by how much.
  */
-function nearest(v: View, boxes: Box[], p: Point) {
-  const [s, c] = [Math.sin(rad(v.angle)), Math.cos(rad(v.angle))];
-  const [ce, se] = [
-    Math.cos(rad(v.tilt ?? CAMERA)),
-    Math.sin(rad(v.tilt ?? CAMERA)),
-  ];
-  // The point on the floor drawn at p, and the way from there to the viewer.
-  const [a, d] = [p.x / UNIT, p.y / UNIT / se];
-  const from = [a * c + d * s + v.w / 2, -a * s + d * c + v.h / 2, 0];
-  const way = [s * ce, c * ce, se / STEP];
-  const near = boxes.map((b) => {
-    let into = Number.NEGATIVE_INFINITY;
-    let out = Number.POSITIVE_INFINITY;
-    [
-      [b.x0, b.x1],
-      [b.y0, b.y1],
-      [b.z0, b.z1],
-    ].forEach(([lo = 0, hi = 0], i) => {
-      const [t0, t1] = [
-        (lo - (from[i] as number)) / (way[i] as number),
-        (hi - (from[i] as number)) / (way[i] as number),
-      ];
-      into = Math.max(into, Math.min(t0, t1));
-      out = Math.min(out, Math.max(t0, t1));
-    });
-    return { out: out - into > -0.02 ? out : -99, isGrazed: out - into < 0.02 };
-  });
+function nearest(v: View, boxes: Box[], p: Point, turns: Turns = []) {
+  const near = boxes.map((b, i) => throughBox(turnedView(v, turns[i]), b, p));
   const [best, second] = [...near].sort((x, y) => y.out - x.out);
   // On an edge either of the two boxes is right.
   if (!best || !second || best.out < -90 || best.isGrazed) return null;
   return best.out - second.out > 0.02 ? near.indexOf(best) : null;
 }
 
+/** How near to the viewer the ray leaves the box. */
+function throughBox(v: View, b: Box, p: Point) {
+  const [s, c] = [Math.sin(rad(v.angle)), Math.cos(rad(v.angle))];
+  const [ce, se] = [
+    Math.cos(rad(v.tilt ?? CAMERA)),
+    Math.sin(rad(v.tilt ?? CAMERA)),
+  ];
+  // The point on the floor drawn at p, and the way from there to the viewer.
+  const [a, d] = [
+    (p.x - (v.off?.x ?? 0)) / UNIT,
+    (p.y - (v.off?.y ?? 0)) / UNIT / se,
+  ];
+  const from = [a * c + d * s + v.w / 2, -a * s + d * c + v.h / 2, 0];
+  const way = [s * ce, c * ce, se / STEP];
+  let into = Number.NEGATIVE_INFINITY;
+  let out = Number.POSITIVE_INFINITY;
+  [
+    [b.x0, b.x1],
+    [b.y0, b.y1],
+    [b.z0, b.z1],
+  ].forEach(([lo = 0, hi = 0], i) => {
+    const [t0, t1] = [
+      (lo - (from[i] as number)) / (way[i] as number),
+      (hi - (from[i] as number)) / (way[i] as number),
+    ];
+    into = Math.max(into, Math.min(t0, t1));
+    out = Math.min(out, Math.max(t0, t1));
+  });
+  return { out: out - into > -0.02 ? out : -99, isGrazed: out - into < 0.02 };
+}
+
 /** Wrong picks over a grid of points; also how many points were compared. */
-function wrongPicks(v: View, boxes: Box[], gap: number) {
+function wrongPicks(v: View, boxes: Box[], gap: number, turns?: Turns) {
   let wrong = 0;
   let all = 0;
   for (let x = -210; x <= 210; x += gap) {
     for (let y = -260; y <= 160; y += gap) {
-      const box = nearest(v, boxes, { x, y });
+      const box = nearest(v, boxes, { x, y }, turns);
       if (box === null) continue;
       all++;
-      if (pickBox(v, boxes, { x, y })?.box !== box) wrong++;
+      if (pickBox(v, boxes, { x, y }, turns)?.box !== box) wrong++;
     }
   }
   return { wrong, all };
@@ -208,6 +217,74 @@ describe("iso", () => {
     expect(share(["001", "001", "001"], 1, 1)).toBe(0.6);
     expect(share(["002", "002", "002"], 1, 1)).toBe(0.24);
     expect(share(["111", "101", "111"], 1, 1)).toBe(0.24);
+  });
+
+  it("keeps the order while a cross on the board turns", () => {
+    const r = random(23);
+    const GAP = 0.08;
+    let all = 0;
+    for (let n = 0; n < 12; n++) {
+      const [kx, ky] = [1 + Math.floor(r() * 4), 1 + Math.floor(r() * 4)];
+      const out = blocks(heights(r)).filter(
+        (b) => Math.abs(b.x0 - kx) > 1 || Math.abs(b.y0 - ky) > 1,
+      );
+      const part = (dx: number, dy: number, z0: number, z1: number, by = GAP) =>
+        cellBox(kx + dx, ky + dy, z0, z1, by);
+      const arms = [
+        [0, -1],
+        [1, 0],
+        [0, 1],
+        [-1, 0],
+      ].flatMap(([dx = 0, dy = 0]) => {
+        const z = Math.floor(r() * 5) - 1;
+        return z < 0 ? [] : [part(dx, dy, -0.3, z)];
+      });
+      const mid = Math.floor(r() * 3);
+      const own = [
+        part(0, 0, -0.3, mid),
+        ...arms,
+        // A rider on the middle.
+        part(0, 0, mid, mid + 0.9, 0.23),
+      ];
+      const boxes = [...out, ...own];
+      const pivot = { id: "a", x: kx + 0.5, y: ky + 0.5 };
+      for (const home of VIEWS)
+        for (const by of [-90, -80, -45, -10]) {
+          const turns = boxes.map((_, i): Turn | undefined =>
+            i < out.length ? undefined : { ...pivot, by },
+          );
+          const v = view(home + (n % 3) * 20);
+          const got = wrongPicks(v, boxes, 37, turns);
+          expect(got.wrong, `${n}: ${home}, ${by}`).toBe(0);
+          all += got.all;
+        }
+    }
+    expect(all).toBeGreaterThan(5000);
+  });
+
+  it("orders parts of one cross that are whole quarters apart", () => {
+    // The rider ends on the right arm; that arm has two more turns to go.
+    const pivot = { id: "a", x: 1.5, y: 1.5 };
+    const back = cellBox(1, 0, -0.3, 1, 0.08);
+    const rider = cellBox(2, 1, 1, 1.9, 0.23);
+    for (const by of [-90, -45, 0]) {
+      const turns = [
+        { ...pivot, by },
+        { ...pivot, by: by + 90 },
+      ];
+      const v = view(HOME_ANGLE, 3);
+      expect(orderBoxes(v, [rider, back], turns), `${by}`).toEqual([1, 0]);
+      const middle = [rider, back].map((b, i) =>
+        project(
+          turnedView(v, turns[i]),
+          (b.x0 + b.x1) / 2,
+          (b.y0 + b.y1) / 2,
+          1,
+        ),
+      );
+      expect(middle[0]?.x).toBeCloseTo(middle[1]?.x ?? 0);
+      expect(middle[0]?.y).toBeCloseTo(middle[1]?.y ?? 0);
+    }
   });
 
   it("shades a side evenly through a turn", () => {
