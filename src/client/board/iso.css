@@ -8,6 +8,30 @@
   width: 100%;
 }
 
+.iso__stage {
+  position: relative;
+  width: 100%;
+  max-width: var(--iso-w);
+}
+
+/* That a mouse turns the board: a finger has the buttons */
+.iso__drag {
+  display: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--muted);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .iso__drag {
+    display: flex;
+  }
+}
+
 .iso__board {
   cursor: grab;
   border-radius: var(--radius-md);
@@ -24,7 +48,8 @@
   cursor: pointer;
 }
 
-.iso__board[data-drag][data-state] {
+.iso__stage[data-drag],
+.iso__stage[data-drag] :is(.iso__drag, .iso__board[data-state]) {
   cursor: grabbing;
 }
 
@@ -98,7 +123,7 @@
     display: contents;
   }
 
-  .iso[data-side] .iso__board {
+  .iso[data-side] .iso__stage {
     grid-column: 1 / 3;
   }
 

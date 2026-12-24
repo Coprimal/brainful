@@ -11,6 +11,7 @@ import {
 } from "../../core/iso.ts";
 import { addMessages, useT } from "../i18n";
 import { Button } from "../ui/Button";
+import { Icon } from "../ui/Icon";
 import { tick } from "./haptic";
 import { Drawing, type Scene, useBoxes } from "./IsoPicture";
 import { useIsoPointer } from "./isoInput";
@@ -34,6 +35,7 @@ addMessages({
     "iso.rightTip": "Turn right (E, or drag)",
     "iso.upTip": "Turn up (R, or drag)",
     "iso.downTip": "Turn down (F, or drag)",
+    "iso.drag": "Drag with the mouse to turn the board",
     "iso.board": "{name} Q, E, R and F turn the board.",
   },
   vi: {
@@ -45,6 +47,7 @@ addMessages({
     "iso.rightTip": "Xoay phải (E hoặc kéo chuột)",
     "iso.upTip": "Xoay lên (R hoặc kéo chuột)",
     "iso.downTip": "Xoay xuống (F hoặc kéo chuột)",
+    "iso.drag": "Kéo chuột để xoay bàn",
     "iso.board": "{name} Phím Q, E, R và F để xoay bàn.",
   },
 });
@@ -156,6 +159,8 @@ export function IsoBoard(props: Props) {
   const { w, h, top, items, review, mark } = props;
   const t = useT();
   const rootRef = useRef<SVGSVGElement>(null) as RefObject<SVGSVGElement>;
+  // Takes the pointer for the board, so that a drag may start on the sign too.
+  const stageRef = useRef<HTMLDivElement>(null) as RefObject<HTMLDivElement>;
   const [clock, boxes, turns] = useBoxes(items);
   const view: View = { w, h, top, angle: clock.angle, tilt: clock.tilt };
   const size = viewSize(view, BOARD_MAX);
@@ -183,7 +188,7 @@ export function IsoBoard(props: Props) {
     return (hit && items[solid[hit.box] ?? -1]?.id) ?? null;
   };
   const { onTap, onBack, onStep, hasCursor } = props;
-  useIsoPointer(rootRef, {
+  useIsoPointer(stageRef, {
     enabled: !review,
     view: goal,
     pick,
@@ -242,30 +247,34 @@ export function IsoBoard(props: Props) {
       data-side={props.children ? "" : undefined}
       style={{ "--iso-w": `${Math.round(size.px)}px` }}
     >
-      <svg
-        ref={rootRef}
-        class="bf-grid iso__board"
-        viewBox={`${size.x} ${size.y} ${size.width} ${size.height}`}
-        style={{ maxWidth: `${Math.round(size.px)}px` }}
-        role="application"
-        aria-label={t("iso.board", { name: props.name })}
-        tabindex={0}
-        data-state={review ? "review" : "play"}
-        data-taps={props.onTap ? "" : undefined}
-        data-cursor={hasCursor ? "" : undefined}
-        onKeyDown={onKeyDown}
-        onPointerDown={(e) => e.currentTarget.removeAttribute("data-kbd")}
-      >
-        {props.back?.(view)}
-        <Drawing
-          view={view}
-          items={items}
-          boxes={boxes}
-          turns={turns}
-          mark={mark}
-        />
-        {props.over?.(view)}
-      </svg>
+      <div ref={stageRef} class="iso__stage">
+        <svg
+          ref={rootRef}
+          class="bf-grid iso__board"
+          viewBox={`${size.x} ${size.y} ${size.width} ${size.height}`}
+          role="application"
+          aria-label={t("iso.board", { name: props.name })}
+          tabindex={0}
+          data-state={review ? "review" : "play"}
+          data-taps={props.onTap ? "" : undefined}
+          data-cursor={hasCursor ? "" : undefined}
+          onKeyDown={onKeyDown}
+          onPointerDown={(e) => e.currentTarget.removeAttribute("data-kbd")}
+        >
+          {props.back?.(view)}
+          <Drawing
+            view={view}
+            items={items}
+            boxes={boxes}
+            turns={turns}
+            mark={mark}
+          />
+          {props.over?.(view)}
+        </svg>
+        <span class="iso__drag" data-tip={t("iso.drag")} aria-hidden="true">
+          <Icon name="mouseDrag" size={34} />
+        </span>
+      </div>
       <TurnButtons turn={turn} lean={lean} tiltGoal={clock.tiltGoal}>
         {props.children}
       </TurnButtons>
