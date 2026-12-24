@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
+import { type Exam, turnCell, turnEdge, turnSize } from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./trail-sim.ts";
 import { check, levelProblem, MAX_SIDE } from "./trail-sim.ts";
@@ -78,3 +79,19 @@ export function solution(data: unknown): TrailSubmission | null {
   const path = solve(data);
   return path ? { path } : null;
 }
+
+export const exam: Exam = {
+  seconds: [60, 150, 240],
+  vary(data, turn) {
+    const d = data as sim.TrailData;
+    const [w, h] = turnSize(d.w, d.h, turn);
+    return {
+      w,
+      h,
+      clues: d.clues.map((c) => ({ ...c, ...turnCell(c, d.w, d.h, turn) })),
+      ...(d.walls && {
+        walls: d.walls.map((e) => turnEdge(e, d.w, d.h, turn).edge),
+      }),
+    };
+  },
+};

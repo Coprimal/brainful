@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
+import { type Exam, turnCell, turnSize } from "../vary.ts";
 import type * as sim from "./blocks-sim.ts";
 import {
   check,
@@ -82,3 +83,16 @@ export function solution(data: unknown): BlocksSubmission | null {
   const rects = solve(data);
   return rects ? { rects } : null;
 }
+
+export const exam: Exam = {
+  seconds: [90, 180, 300],
+  vary(data, turn) {
+    const d = data as BlocksData;
+    const [w, h] = turnSize(d.w, d.h, turn);
+    const clues = d.clues.map((c) => ({
+      ...c,
+      ...turnCell(c, d.w, d.h, turn),
+    }));
+    return { w, h, clues };
+  },
+};

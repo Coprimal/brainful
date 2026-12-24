@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
+import { type Exam, relabel, turnRows } from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./gems-sim.ts";
 import { check, levelProblem, MAX_N, MIN_N } from "./gems-sim.ts";
@@ -63,3 +64,13 @@ export function solution(data: unknown): GemsSubmission | null {
   const gems = solve(data);
   return gems ? { gems } : null;
 }
+
+export const exam: Exam = {
+  seconds: [60, 150, 300],
+  vary(data, turn, shuffled) {
+    const { n, regions } = data as GemsData;
+    const letters = [..."ABCDEFGHI"].slice(0, n);
+    const rename = relabel(letters, shuffled(letters));
+    return { n, regions: turnRows(regions, turn).map(rename) };
+  },
+};

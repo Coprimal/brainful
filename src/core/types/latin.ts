@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
+import { type Exam, relabel, turnEdge, turnRows } from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./latin-sim.ts";
 import { check, levelProblem, MAX_SIZE, MIN_SIZE } from "./latin-sim.ts";
@@ -61,3 +62,25 @@ export function solution(data: unknown): LatinSubmission | null {
   const grid = solve(data);
   return grid ? { grid } : null;
 }
+
+export const exam: Exam = {
+  seconds: [90, 240, 420],
+  vary(data, turn, shuffled) {
+    const { n, givens, signs } = data as LatinData;
+    // Half the variants count from the other end: v becomes n + 1 - v.
+    const [reversed] = shuffled([false, true]);
+    const numbers = Array.from({ length: n }, (_, i) => String(i + 1));
+    const recount = relabel(numbers, [...numbers].reverse());
+    const rows = turnRows(givens, turn);
+    return {
+      n,
+      givens: reversed ? rows.map(recount) : rows,
+      signs: signs.map((sign) => {
+        const { edge, swapped } = turnEdge(sign, n, n, turn);
+        // Swapped ends flip the sign, and so does the count: both cancel out.
+        if (swapped === reversed) return edge;
+        return { ...edge, kind: edge.kind === ">" ? "<" : ">" };
+      }),
+    };
+  },
+};

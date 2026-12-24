@@ -11,7 +11,7 @@ type Pickable = Pick<LevelEntry, "id" | "type" | "difficulty" | "added">;
 export type DaySolves = Readonly<Record<string, readonly string[]>>;
 
 /** Random numbers in [0, 1) that depend only on `seed` (FNV-1a, mulberry32). */
-function random(seed: string): () => number {
+export function random(seed: string): () => number {
   let s = 0x811c9dc5;
   for (let i = 0; i < seed.length; i++) {
     s = Math.imul(s ^ seed.charCodeAt(i), 0x01000193);
