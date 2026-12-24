@@ -37,20 +37,18 @@
   margin-top: calc(-1 * var(--space-2));
 }
 
-/* Today's puzzle: one large link, always in soft sky. Not the type's accent: a
-   red or yellow one would look like an error or a warning. */
+/* Today's puzzle: one large link, always on the same fresh gradient. Not
+   the type's accent: a red or yellow one would look like an error or a warning. */
 .day {
-  --card-accent: var(--sky);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4);
   min-height: 112px;
   padding: var(--space-4);
-  border: 1px solid
-    color-mix(in oklab, var(--card-accent) 32%, var(--line-strong));
+  border: 1px solid transparent;
   border-radius: var(--radius-lg);
-  background: color-mix(in oklab, var(--card-accent) 12%, var(--surface));
+  background: var(--today) border-box;
   color: var(--ink);
   box-shadow: var(--shadow-sm);
   transition: transform var(--dur-base) var(--ease-out);
@@ -102,6 +100,10 @@
   font-weight: var(--weight-medium);
 }
 
+.day .day__no {
+  color: color-mix(in oklab, var(--ink) 75%, transparent);
+}
+
 .day__chips {
   display: flex;
   flex-wrap: wrap;
@@ -137,7 +139,7 @@
 }
 
 .day[data-done] .day__play {
-  border-color: var(--line-strong);
+  border-color: transparent;
   background: var(--surface);
   color: var(--ink);
 }
@@ -146,7 +148,6 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  color: var(--success);
   font-weight: var(--weight-medium);
 }
 
@@ -236,7 +237,10 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .day:hover,
+  .day:hover {
+    box-shadow: var(--shadow-md);
+  }
+
   .pick:hover {
     border-color: color-mix(
       in oklab,
