@@ -185,6 +185,7 @@
 .site-footer__in {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-3);
   width: 100%;
   max-width: var(--content-max);
@@ -201,11 +202,11 @@
 
 .site-footer__links {
   display: flex;
-  gap: var(--space-3);
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .site-footer__version {
-  margin-inline-start: auto;
   font-variant-numeric: tabular-nums;
 }
 

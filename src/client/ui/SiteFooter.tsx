@@ -32,9 +32,11 @@ export function SiteFooter() {
         </span>
         <span class="site-footer__links">
           <a href="/about">{t("footer.about")}</a>
+          <span aria-hidden="true">·</span>
           <a href="/privacy">{t("footer.privacy")}</a>
+          <span aria-hidden="true">·</span>
+          <span class="site-footer__version">Brainful v{version}</span>
         </span>
-        <span class="site-footer__version">Brainful v{version}</span>
       </div>
     </footer>
   );
