@@ -139,7 +139,7 @@
 }
 
 .day[data-done] .day__play {
-  border-color: transparent;
+  border-color: var(--line-strong);
   background: var(--surface);
   color: var(--ink);
 }

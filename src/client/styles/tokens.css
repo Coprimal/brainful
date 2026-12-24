@@ -92,8 +92,8 @@
   /* Status: done, solved (the guide's success check) */
   --success: var(--mint-600);
 
-  /* Behind the Puzzle of the Day: sky, turquoise, fresh mint; ink text on it */
-  --today: linear-gradient(100deg in oklab, #5aabff, #4fe0d0 55%, #7ff0a8);
+  /* Behind the Puzzle of the Day: light sky, turquoise and mint; ink text on it */
+  --today: linear-gradient(100deg in oklab, #afd6ff, #b4f0e7 55%, #c4f8d4);
 
   /* One accent per puzzle type */
   --accent-trail: var(--sky);
