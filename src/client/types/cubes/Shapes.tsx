@@ -13,7 +13,12 @@ import {
   type Solid,
   solidOf,
 } from "../../../core/types/cubes-sim.ts";
-import { type At, Drawing, type IsoItem } from "../../board/IsoPicture";
+import {
+  type At,
+  Drawing,
+  type IsoItem,
+  roundness,
+} from "../../board/IsoPicture";
 import { COUNTED, type Room, spread, WHOLE } from "./logic.ts";
 import "./shapes.css";
 
@@ -76,7 +81,15 @@ export function wholeItems(row: Row, room: Room): IsoItem[] {
 /** On a cube that counts: a dot, flat on its top. */
 const dot = (at: At) => {
   const p = at(0.5, 0.5, 1);
-  return <ellipse class="cubes-dot" cx={p.x} cy={p.y} rx={11} ry={7.8} />;
+  return (
+    <ellipse
+      class="cubes-dot"
+      cx={p.x}
+      cy={p.y}
+      rx={11}
+      ry={11 * roundness(at)}
+    />
+  );
 };
 
 /** One layer of the building; sides that were inside have no paint. */
@@ -122,13 +135,13 @@ function Layers(props: {
   const { w, d } = solidOf(row);
   return (
     <g class="cubes-layers">
-      {spread(room, row).map(({ z, x, y, scale, caption }) => {
+      {spread(room, row, view.tilt).map(({ z, x, y, scale, caption }) => {
         const items = layerItems(row, z, isCounted);
         return (
           <g key={z}>
             <g transform={`translate(${x} ${y}) scale(${scale})`}>
               <Drawing
-                view={{ w, h: d, top: 1, angle: view.angle }}
+                view={{ ...view, w, h: d, top: 1 }}
                 items={items}
                 boxes={items.map((item) => item.box)}
               />

@@ -7,6 +7,7 @@ import { addMessages, useT } from "../i18n";
 import { useGame, useMe } from "../store/game.ts";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
+import { TabTitle } from "../ui/TabTitle";
 
 addMessages({
   en: {
@@ -43,6 +44,7 @@ export function Profile() {
   ] as const;
   return (
     <section class="page-body profile">
+      <TabTitle text={t("player.profile")} />
       <div class="profile__head">
         {me && <Avatar id={me.avatar} size={48} />}
         <h1 class="page-title">{me ? me.nickname : t("profile.guest")}</h1>

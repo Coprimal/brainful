@@ -7,9 +7,10 @@ import {
   orderBoxes,
   type Point,
   project,
+  UNIT,
   type View,
 } from "../../core/iso.ts";
-import { type Clock, type Moving, useIsoClock } from "./isoTurn";
+import { type Clock, type Moving, type Spot, useIsoClock } from "./isoTurn";
 import "./iso.css";
 
 // How boxes are drawn: ordered, shaded and gliding to their places. IsoBoard
@@ -31,6 +32,8 @@ export type IsoItem = {
   ghost?: boolean;
   /** It glides to a new place; `room`: how far before it meets the next cell. */
   room?: number;
+  /** The stops on its way there, for more than one cell: see `Place`. */
+  via?: readonly Spot[] | undefined;
   /** Called once, with its group, when it comes: hand in a fixed function. */
   onCome?: (el: SVGGElement | null) => void;
   /** Drawn over the faces, in board units. */
@@ -95,9 +98,9 @@ function Mark({ view, box }: { view: View; box: Box }) {
 /** The clock of a scene, and where its boxes are now. */
 export function useBoxes(items: readonly IsoItem[]): [Clock, Box[]] {
   const moving: Record<string, Moving> = {};
-  for (const { id, box, room } of items)
+  for (const { id, box, room, via } of items)
     if (room !== undefined)
-      moving[id] = { x: box.x0, y: box.y0, z: box.z0, room };
+      moving[id] = { x: box.x0, y: box.y0, z: box.z0, room, via };
   const clock = useIsoClock(moving);
   const boxes = items.map(({ id, box: b }) => {
     const s = clock.spot(id);
@@ -153,6 +156,12 @@ export function Drawing({
       })}
     </>
   );
+}
+
+/** How high a flat circle is drawn, as a share of its width. */
+export function roundness(at: At): number {
+  const [o, x, y] = [at(0, 0, 0), at(1, 0, 0), at(0, 1, 0)];
+  return Math.hypot(x.y - o.y, y.y - o.y) / UNIT;
 }
 
 /** Room for the lines round a picture, in board units. */

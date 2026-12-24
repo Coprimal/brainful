@@ -23,6 +23,8 @@ export type View = {
   top: number;
   /** How far the board is turned, in degrees (HOME_ANGLE at the start). */
   angle: number;
+  /** How high the camera stands, in degrees, when not CAMERA. */
+  tilt?: number;
   /** A step's height in cells, when not STEP. */
   step?: number;
 };
@@ -30,8 +32,10 @@ export type View = {
 /** Board units to a cell's edge. */
 export const UNIT = 56;
 export const HOME_ANGLE = 30;
-/** How high the camera stands, in degrees. */
+/** How high the camera stands at the start, in degrees. */
 export const CAMERA = 45;
+/** Where a board turned up or down comes to rest: from low, home, from high. */
+export const TILTS: readonly number[] = [25, CAMERA, 70];
 export const STEP = 0.8;
 /** How far the floor's slabs reach below 0, in steps. */
 export const BASE = 0.3;
@@ -62,7 +66,7 @@ export function cellBox(
 export function project(view: View, x: number, y: number, z: number): Point {
   const sin = Math.sin(rad(view.angle));
   const cos = Math.cos(rad(view.angle));
-  const camera = rad(CAMERA);
+  const camera = rad(view.tilt ?? CAMERA);
   const dx = x - view.w / 2;
   const dy = y - view.h / 2;
   const up = z * (view.step ?? STEP) * Math.cos(camera);
@@ -237,19 +241,36 @@ export type ViewSize = {
   px: number;
 };
 
-/** The room a board needs; the same at every angle, so a turn moves nothing. */
-export function viewSize(view: View, maxWidth: number): ViewSize {
-  const camera = rad(CAMERA);
+/** The room a board needs from one height of the camera, at every angle. */
+function roomAt(view: View, tilt: number) {
+  const camera = rad(tilt);
   const rise = (view.step ?? STEP) * Math.cos(camera) * UNIT;
   const across = (Math.hypot(view.w, view.h) / 2) * UNIT;
   const deep = across * Math.sin(camera);
-  const width = 2 * (across + MARGIN);
+  return {
+    y: -deep - view.top * rise - MARGIN,
+    width: 2 * (across + MARGIN),
+    height: 2 * (deep + MARGIN) + (view.top + BASE) * rise,
+  };
+}
+
+/**
+ * The part of the drawing to show. On the page it has the same size at every
+ * angle and tilt, so a turn moves nothing: from high above, where a board needs
+ * more room, it is drawn a little smaller.
+ */
+export function viewSize(view: View, maxWidth: number): ViewSize {
+  const home = roomAt(view, CAMERA);
+  const now = roomAt(view, view.tilt ?? CAMERA);
+  const more = Math.max(1, now.height / home.height);
+  const width = home.width * more;
+  const height = home.height * more;
   return {
     x: -width / 2,
-    y: -deep - view.top * rise - MARGIN,
+    y: now.y - (height - now.height) / 2,
     width,
-    height: 2 * (deep + MARGIN) + (view.top + BASE) * rise,
-    px: Math.min(maxWidth, width),
+    height,
+    px: Math.min(maxWidth, home.width),
   };
 }
 

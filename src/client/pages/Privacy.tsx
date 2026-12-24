@@ -1,4 +1,5 @@
 import { addMessages, useT } from "../i18n";
+import { TabTitle } from "../ui/TabTitle";
 import "./prose.css";
 
 // Says what the code does: a change to what is stored, shown or sent (the
@@ -145,6 +146,7 @@ export function Privacy() {
   const t = useT();
   return (
     <article class="page-body prose">
+      <TabTitle text={t("privacy.title")} />
       <h1 class="page-title">{t("privacy.title")}</h1>
       <p>{t("privacy.lead")}</p>
       {PARTS.map(([part, points]) => (

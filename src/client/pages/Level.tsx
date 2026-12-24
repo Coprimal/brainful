@@ -20,6 +20,7 @@ import { FeedbackDialog } from "../level/FeedbackDialog";
 import { LevelShell } from "../level/LevelShell";
 import { RateRow } from "../level/RateRow";
 import { officialRun } from "../level/run-official.ts";
+import { TabTitle } from "../ui/TabTitle";
 import "../level/strings";
 import { account, game } from "../store/game.ts";
 import { usePrefs } from "../store/prefs.ts";
@@ -124,11 +125,11 @@ export function Level({ id }: { id?: string }) {
   }, [id]);
 
   if (state === "missing" || state === "gone" || state === "failed") {
+    const why = t(state === "gone" ? "made.gone" : "level.notFound");
     return (
       <section class="page-body">
-        <h1 class="page-title">
-          {t(state === "gone" ? "made.gone" : "level.notFound")}
-        </h1>
+        <TabTitle text={why} />
+        <h1 class="page-title">{why}</h1>
         <a class="back" href="/">
           {t("nav.home")}
         </a>

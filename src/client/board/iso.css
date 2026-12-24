@@ -71,6 +71,18 @@
   align-items: center;
 }
 
+.iso__pair {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+}
+
+/* As high or as low as it goes; not `disabled`, so that it keeps the focus */
+.iso__pair .btn[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
 /* Room for the children beside the board: the buttons stay under it */
 @media (min-width: 640px) {
   .iso[data-side] {

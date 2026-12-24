@@ -22,7 +22,9 @@ import { clientTypes } from "../types/registry";
 import { Button } from "../ui/Button";
 import { DifficultyChip, LevelNo, ThreeDChip, TimedChip } from "../ui/Chip";
 import { ICON_NAMES, Icon } from "../ui/Icon";
+import { TabTitle } from "../ui/TabTitle";
 import { toast } from "../ui/Toast";
+import { ForcesSpecimen } from "./ForcesSpecimen";
 import "./pages.css";
 
 addMessages({
@@ -55,6 +57,7 @@ addMessages({
     "styleguide.avatarColors": "The six colors",
     "styleguide.avatarMask": "Anonymous mask",
     "styleguide.iso": "3D board",
+    "styleguide.forces": "Forces",
   },
   vi: {
     "styleguide.title": "Hướng dẫn kiểu dáng",
@@ -85,6 +88,7 @@ addMessages({
     "styleguide.avatarColors": "Sáu màu nền",
     "styleguide.avatarMask": "Mặt nạ ẩn danh",
     "styleguide.iso": "Bàn chơi 3D",
+    "styleguide.forces": "Các lực",
   },
 });
 
@@ -849,6 +853,7 @@ export function Styleguide() {
   const t = useT();
   return (
     <div class="page-body styleguide">
+      <TabTitle text={t("styleguide.title")} />
       <h1 class="page-title">{t("styleguide.title")}</h1>
       <Palette />
       <TypeScale />
@@ -862,6 +867,9 @@ export function Styleguide() {
       <Motion />
       <RegionsSection />
       <PathSection />
+      <Section title={t("styleguide.forces")}>
+        <ForcesSpecimen />
+      </Section>
       <IsoSection />
       <ShellBarSection />
       <HintsDemo />

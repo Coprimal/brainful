@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
-import { HOME_ANGLE } from "../../core/iso.ts";
+import { CAMERA, HOME_ANGLE, TILTS } from "../../core/iso.ts";
 import { prefersStill } from "../help/script.ts";
 
 // The clock of a 3D board: how far it is turned and where its moving pieces
@@ -11,6 +11,8 @@ const TURN_MS = 320;
 const STEP_MS = 160;
 /** More for each step a piece climbs or falls. */
 const RISE_MS = 60;
+/** For each cell or step of a way with stops: a flight, a glide, a ride. */
+const WAY_MS = 90;
 /** What a press shows at once, before the first frame. */
 const FRAME_MS = 16;
 
@@ -42,8 +44,15 @@ export function between(a: Spot, b: Spot, f: number, room: number): Spot {
   };
 }
 
+/**
+ * Where a piece belongs. `via`: the stops on its way there, the first of them
+ * where it sets off, each as how far it is from the end. So pieces that go
+ * together, one on top of the other, hand in the same.
+ */
+export type Place = Spot & { via?: readonly Spot[] | undefined };
+
 /** Where every moving piece is, by its id. */
-export type Places = Readonly<Record<string, Spot>>;
+export type Places = Readonly<Record<string, Place>>;
 
 /**
  * The pieces on their way, all in one line: a step takes every piece from one
@@ -54,20 +63,60 @@ export type Track = { at: Places; todo: readonly Places[]; ms: number };
 
 const same = (a: Spot, b: Spot) => a.x === b.x && a.y === b.y && a.z === b.z;
 
+/** The way from a to b with all its stops, if `via` sets off from a. */
+function wayOf(a: Spot, b: Place): Spot[] | null {
+  if (!b.via) return null;
+  const way = b.via.map((v) => ({ x: b.x + v.x, y: b.y + v.y, z: b.z + v.z }));
+  const first = way[0];
+  const isHere =
+    first && Math.hypot(first.x - a.x, first.y - a.y, first.z - a.z) < 0.001;
+  return isHere ? [...way, { x: b.x, y: b.y, z: b.z }] : null;
+}
+
+const legsOf = (way: readonly Spot[]) =>
+  way.slice(1).map((b, i) => {
+    const a = way[i] as Spot;
+    return { a, b, long: Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z) };
+  });
+
+/** Where it is after `f` (0 to 1) of its way: straight on, always as fast. */
+function along(way: readonly Spot[], f: number): Spot {
+  const legs = legsOf(way);
+  let rest = f * legs.reduce((sum, l) => sum + l.long, 0);
+  for (const { a, b, long } of legs) {
+    if (rest < long) {
+      const g = rest / long;
+      return {
+        x: lerp(a.x, b.x, g),
+        y: lerp(a.y, b.y, g),
+        z: lerp(a.z, b.z, g),
+      };
+    }
+    rest -= long;
+  }
+  return way[way.length - 1] as Spot;
+}
+
 /** How long one piece takes: more for each step up or down. */
-const longOf = (a: Spot, b: Spot) =>
-  same(a, b) ? 0 : STEP_MS + RISE_MS * Math.abs(b.z - a.z);
+function longOf(a: Spot, b: Place): number {
+  if (same(a, b)) return 0;
+  const way = wayOf(a, b);
+  return way
+    ? WAY_MS * legsOf(way).reduce((sum, l) => sum + l.long, 0)
+    : STEP_MS + RISE_MS * Math.abs(b.z - a.z);
+}
 
 /**
- * Sends the pieces on to new places. One cell away they go there, after the
- * steps not finished yet; further (a reset), or with other pieces than before,
- * they are there at once.
+ * Sends the pieces on to new places. One cell away, or by a way with stops,
+ * they go there after the steps not finished yet; further (a reset), or with
+ * other pieces than before, they are there at once.
  */
 export function send(t: Track, to: Places): Track {
   const from = t.todo[t.todo.length - 1] ?? t.at;
   const pairs = Object.entries(to).map(([id, b]) => [from[id], b] as const);
-  const isNear = ([a, b]: readonly [Spot | undefined, Spot]) =>
-    a !== undefined && Math.abs(b.x - a.x) + Math.abs(b.y - a.y) < 1.001;
+  const isNear = ([a, b]: readonly [Spot | undefined, Place]) =>
+    a !== undefined &&
+    (Math.abs(b.x - a.x) + Math.abs(b.y - a.y) < 1.001 || wayOf(a, b) !== null);
   if (pairs.length !== Object.keys(from).length || !pairs.every(isNear))
     return { at: to, todo: [], ms: 0 };
   if (pairs.every(([a, b]) => a !== undefined && same(a, b))) return t;
@@ -102,7 +151,9 @@ export function shown(t: Track, id: string, room: number): Spot | undefined {
   const at = t.at[id];
   const to = t.todo[0]?.[id];
   if (!at || !to || same(at, to)) return at;
-  return between(at, to, easeStep(Math.min(1, t.ms / longOf(at, to))), room);
+  const f = Math.min(1, t.ms / longOf(at, to));
+  const way = wayOf(at, to);
+  return way ? along(way, f) : between(at, to, easeStep(f), room);
 }
 
 /** A drag past this many degrees goes on to the next quarter. */
@@ -118,14 +169,25 @@ export const quartersOf = (off: number, by: number) =>
     ? Math.ceil((off - 90 + NEXT) / 90) + 0
     : Math.floor((off + 90 - NEXT) / 90) + 0;
 
+/** The height nearest to `tilt` that a board comes to rest at. */
+const restOf = (tilt: number) =>
+  TILTS.reduce((a, b) => (Math.abs(b - tilt) < Math.abs(a - tilt) ? b : a));
+
+const [LOWEST, HIGHEST] = [Math.min(...TILTS), Math.max(...TILTS)];
+
 export type Clock = {
   /** The angle drawn now, and the one the board turns to. */
   angle: number;
   goal: number;
+  /** The same for how high the camera stands. */
+  tilt: number;
+  tiltGoal: number;
   /** A quarter turn: 1 moves the front of the board to the left, -1 right. */
   turn: (by: 1 | -1) => void;
-  /** The board follows a drag: `by` degrees from where it was grabbed. */
-  drag: (by: number) => void;
+  /** 1 moves the front of the board down, so that more of its top is seen. */
+  lean: (by: 1 | -1) => void;
+  /** Follows a drag: degrees from where it was grabbed; `down`: see `lean`. */
+  drag: (by: number, down: number) => void;
   /** Let go: it comes to rest at a quarter; how many it went on (`turn`). */
   drop: () => number;
   isHeld: () => boolean;
@@ -134,20 +196,27 @@ export type Clock = {
 };
 
 /** The places a piece may take; `room`: see `between`. */
-export type Moving = Spot & { room: number };
+export type Moving = Place & { room: number };
 
 type State = {
   goal: number;
   from: number;
+  tilt: number;
+  tiltFrom: number;
   /** Of the turn, 0 to 1. */
   f: number;
   track: Track;
-  /** While dragged: the angle it was grabbed at, and how far since. */
-  held?: { at: number; by: number };
+  /** While dragged: where it was grabbed, and how far since. */
+  held?: { at: number; by: number; tilt: number; down: number };
 };
 
 const angleOf = (s: State) =>
   s.held ? s.held.at + s.held.by : lerp(s.from, s.goal, easeOut(s.f));
+
+const tiltOf = (s: State) =>
+  s.held
+    ? Math.min(HIGHEST, Math.max(LOWEST, s.held.tilt + s.held.down))
+    : lerp(s.tiltFrom, s.tilt, easeOut(s.f));
 
 const isBusy = (s: State) => s.f < 1 || s.track.todo.length > 0;
 
@@ -166,11 +235,14 @@ export function useIsoClock(pieces: Record<string, Moving> = {}): Clock {
   ref.current ??= {
     goal: HOME_ANGLE,
     from: HOME_ANGLE,
+    tilt: CAMERA,
+    tiltFrom: CAMERA,
     f: 1,
     track: { at: {}, todo: [], ms: 0 },
   };
   const state = ref.current;
   const angle = angleOf(state);
+  const tilt = tiltOf(state);
 
   const still = prefersStill();
   const wasBusy = isBusy(state);
@@ -194,29 +266,40 @@ export function useIsoClock(pieces: Record<string, Moving> = {}): Clock {
     return () => cancelAnimationFrame(id);
   }, [busy, state]);
 
-  const turn = (by: number) => {
+  const go = (by: number, tilt: number) => {
     state.from = angleOf(state);
+    state.tiltFrom = tiltOf(state);
+    state.tilt = tilt;
     state.held = undefined;
     state.goal += 90 * by;
     state.f = prefersStill() ? 1 : FRAME_MS / TURN_MS;
     draw((n) => n + 1);
   };
-  const drag = (by: number) => {
-    state.held = { at: state.held?.at ?? angleOf(state), by };
+  const lean = (by: number) =>
+    go(0, TILTS[TILTS.indexOf(state.tilt) + by] ?? state.tilt);
+  const drag = (by: number, down: number) => {
+    const { at, tilt } = state.held ?? {
+      at: angleOf(state),
+      tilt: tiltOf(state),
+    };
+    state.held = { at, by, tilt, down };
     state.f = 1;
     draw((n) => n + 1);
   };
   const drop = () => {
     if (!state.held) return 0;
     const by = quartersOf(angleOf(state) - state.goal, state.held.by);
-    turn(by);
+    go(by, restOf(tiltOf(state)));
     return by;
   };
 
   return {
     angle,
     goal: state.goal,
-    turn,
+    tilt,
+    tiltGoal: state.tilt,
+    turn: (by) => go(by, state.tilt),
+    lean,
     drag,
     drop,
     isHeld: () => state.held !== undefined,

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import { HOME_ANGLE, viewSize } from "../../../core/iso.ts";
+import { type View, viewSize } from "../../../core/iso.ts";
 import {
   optionsOf,
   type Row,
@@ -45,8 +45,10 @@ const REST_MS = 450;
 
 /** A board as large as a picture of a solid with its plane. */
 const BOARD = { w: 3.5, h: 3.5, top: 2.2 };
-const SIZE = viewSize({ ...BOARD, angle: HOME_ANGLE }, 0);
-const MIDDLE = SIZE.y + SIZE.height / 2;
+const middleOf = (view: View) => {
+  const { y, height } = viewSize(view, 0);
+  return (y + height / 2).toFixed(1);
+};
 
 type Play = {
   picks: Picks;
@@ -211,13 +213,8 @@ export default function SliceView(props: ViewProps) {
         review={review}
         onKey={onKey}
         over={(view) => (
-          <g key={at} transform={`translate(0 ${MIDDLE.toFixed(1)})`}>
-            <Solid
-              solid={row.solid}
-              cut={row.cut}
-              angle={view.angle}
-              stage={stage}
-            />
+          <g key={at} transform={`translate(0 ${middleOf(view)})`}>
+            <Solid solid={row.solid} cut={row.cut} look={view} stage={stage} />
           </g>
         )}
       >

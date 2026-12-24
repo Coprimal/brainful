@@ -5,6 +5,7 @@ import {
   type Dir,
   pickBox,
   screenDir,
+  TILTS,
   type View,
   viewSize,
 } from "../../core/iso.ts";
@@ -20,27 +21,36 @@ import "./board.css";
 import "./iso.css";
 
 // A board of boxes seen from a corner: it orders and shades them, turns by
-// quarters, and tells taps, steps and keys to the type that shows it.
+// quarters, leans to be seen from higher or lower, and tells taps, steps and
+// keys to the type that shows it.
 
 addMessages({
   en: {
     "iso.left": "Turn left (Q)",
     "iso.right": "Turn right (E)",
+    "iso.up": "Turn up (R)",
+    "iso.down": "Turn down (F)",
     "iso.leftTip": "Turn left (Q, or drag)",
     "iso.rightTip": "Turn right (E, or drag)",
-    "iso.board": "{name} Q and E turn the board.",
+    "iso.upTip": "Turn up (R, or drag)",
+    "iso.downTip": "Turn down (F, or drag)",
+    "iso.board": "{name} Q, E, R and F turn the board.",
   },
   vi: {
     "iso.left": "Xoay trái (Q)",
     "iso.right": "Xoay phải (E)",
+    "iso.up": "Xoay lên (R)",
+    "iso.down": "Xoay xuống (F)",
     "iso.leftTip": "Xoay trái (Q hoặc kéo chuột)",
     "iso.rightTip": "Xoay phải (E hoặc kéo chuột)",
-    "iso.board": "{name} Phím Q và E để xoay bàn.",
+    "iso.upTip": "Xoay lên (R hoặc kéo chuột)",
+    "iso.downTip": "Xoay xuống (F hoặc kéo chuột)",
+    "iso.board": "{name} Phím Q, E, R và F để xoay bàn.",
   },
 });
 
 type Props = Scene & {
-  /** The board's label for screen readers, with its keys (not Q and E). */
+  /** The board's label for screen readers, with its own keys (not Q, E, R, F). */
   name: string;
   /** What changed, for screen readers. */
   say?: string;
@@ -63,35 +73,61 @@ type Props = Scene & {
   /** Drawn behind and in front of the boxes, at every angle of a turn. */
   back?: (view: View) => ComponentChildren;
   over?: (view: View) => ComponentChildren;
-  /** Between the two turn buttons; beside the board on a wide screen. */
+  /** Between the turn buttons; beside the board on a wide screen. */
   children?: ComponentChildren;
 };
 
-/** The two buttons that turn a 3D board, under it. */
-export function TurnButtons({
+/** The buttons that turn a 3D board, under it: a pair on each side. */
+function TurnButtons({
   turn,
+  lean,
+  tiltGoal,
   children,
-}: Pick<Clock, "turn"> & { children?: ComponentChildren }) {
+}: Pick<Clock, "turn" | "lean" | "tiltGoal"> & {
+  children?: ComponentChildren;
+}) {
   const t = useT();
   return (
     <div class="iso__turn">
-      <Button
-        variant="icon"
-        class="btn--secondary"
-        icon="turnLeft"
-        label={t("iso.left")}
-        data-tip={t("iso.leftTip")}
-        onClick={() => turn(1)}
-      />
+      <div class="iso__pair">
+        <Button
+          variant="icon"
+          class="btn--secondary"
+          icon="turnLeft"
+          label={t("iso.left")}
+          data-tip={t("iso.leftTip")}
+          onClick={() => turn(1)}
+        />
+        <Button
+          variant="icon"
+          class="btn--secondary"
+          icon="turnUp"
+          label={t("iso.up")}
+          data-tip={t("iso.upTip")}
+          aria-disabled={tiltGoal === TILTS[0]}
+          onClick={() => lean(-1)}
+        />
+      </div>
       {children}
-      <Button
-        variant="icon"
-        class="btn--secondary"
-        icon="turnRight"
-        label={t("iso.right")}
-        data-tip={t("iso.rightTip")}
-        onClick={() => turn(-1)}
-      />
+      <div class="iso__pair">
+        <Button
+          variant="icon"
+          class="btn--secondary"
+          icon="turnDown"
+          label={t("iso.down")}
+          data-tip={t("iso.downTip")}
+          aria-disabled={tiltGoal === TILTS[TILTS.length - 1]}
+          onClick={() => lean(1)}
+        />
+        <Button
+          variant="icon"
+          class="btn--secondary"
+          icon="turnRight"
+          label={t("iso.right")}
+          data-tip={t("iso.rightTip")}
+          onClick={() => turn(-1)}
+        />
+      </div>
     </div>
   );
 }
@@ -100,12 +136,16 @@ export function TurnButtons({
 const pull = (el: Element | null) => 180 / (el?.clientWidth || BOARD_MAX);
 
 /** What the pointer needs to turn a board; to the left moves its front there. */
-export const dragTurn = (
+const dragTurn = (
   rootRef: RefObject<Element>,
   clock: Clock,
   onTurn?: (by: number) => void,
 ) => ({
-  onDrag: (dx: number) => clock.drag(-dx * pull(rootRef.current)),
+  onDrag: (dx: number, dy: number) => {
+    const by = pull(rootRef.current);
+    // Half as fast: a drag sideways is never quite level.
+    clock.drag(-dx * by, (dy * by) / 2);
+  },
   onDrop: () => {
     const by = clock.drop();
     if (by) onTurn?.(by);
@@ -117,14 +157,17 @@ export function IsoBoard(props: Props) {
   const t = useT();
   const rootRef = useRef<SVGSVGElement>(null) as RefObject<SVGSVGElement>;
   const [clock, boxes] = useBoxes(items);
-  const view: View = { w, h, top, angle: clock.angle };
+  const view: View = { w, h, top, angle: clock.angle, tilt: clock.tilt };
   const size = viewSize(view, BOARD_MAX);
 
-  const goal = { ...view, angle: clock.goal };
+  const goal = { ...view, angle: clock.goal, tilt: clock.tiltGoal };
   const turn = (by: 1 | -1) => {
     if (clock.isHeld()) return;
     clock.turn(by);
     props.onTurn?.(by);
+  };
+  const lean = (by: 1 | -1) => {
+    if (!clock.isHeld()) clock.lean(by);
   };
   const pick = (x: number, y: number) => {
     const r = rootRef.current?.getBoundingClientRect();
@@ -174,6 +217,11 @@ export function IsoBoard(props: Props) {
       if (!e.repeat) turn(key === "q" ? 1 : -1);
       return;
     }
+    if (key === "r" || key === "f") {
+      e.preventDefault();
+      if (!e.repeat) lean(key === "f" ? 1 : -1);
+      return;
+    }
     if (review) return;
     const arrow = onStep && dirOfKey(e.key);
     if (!arrow) {
@@ -211,7 +259,9 @@ export function IsoBoard(props: Props) {
         <Drawing view={view} items={items} boxes={boxes} mark={mark} />
         {props.over?.(view)}
       </svg>
-      <TurnButtons turn={turn}>{props.children}</TurnButtons>
+      <TurnButtons turn={turn} lean={lean} tiltGoal={clock.tiltGoal}>
+        {props.children}
+      </TurnButtons>
       <p class="sr-only" aria-live="polite">
         {props.say}
       </p>

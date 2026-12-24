@@ -127,6 +127,20 @@ export function Greeting() {
 const TYPES = Object.entries(clientTypes).reverse();
 
 /**
+ * Keeps the page tall enough for where it is scrolled to: with fewer cards the
+ * browser would move the view up. Call before the cards change.
+ */
+function holdView() {
+  const app = document.getElementById("app");
+  if (app) app.style.minHeight = `${scrollY + innerHeight}px`;
+}
+
+/** The next page has its own height. */
+function releaseView() {
+  document.getElementById("app")?.style.removeProperty("min-height");
+}
+
+/**
  * One card per puzzle type: how far the player is and what is new. The switch
  * leaves only the 3D ones, the search those with a name like it.
  */
@@ -139,6 +153,7 @@ export function TypeCards({ levels }: { levels: Levels }) {
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => releaseView, []);
   const offered = only3d ? TYPES.filter(([, type]) => type.is3d) : TYPES;
   const named = searchNames(offered, query, ([, type]) => type.name[locale]);
   // Nothing in the player's language: maybe a name in another one
@@ -175,7 +190,10 @@ export function TypeCards({ levels }: { levels: Levels }) {
               tabIndex={searching ? 0 : -1}
               aria-hidden={!searching}
               value={query}
-              onInput={(e) => setQuery(e.currentTarget.value)}
+              onInput={(e) => {
+                holdView();
+                setQuery(e.currentTarget.value);
+              }}
               onKeyDown={(e) => {
                 if (e.key === "Escape" && !e.isComposing) toggleSearch();
               }}
@@ -198,7 +216,10 @@ export function TypeCards({ levels }: { levels: Levels }) {
             role="switch"
             aria-checked={only3d}
             checked={only3d}
-            onChange={(e) => setPrefs({ only3d: e.currentTarget.checked })}
+            onChange={(e) => {
+              holdView();
+              setPrefs({ only3d: e.currentTarget.checked });
+            }}
           />
           {t("home.only3d")}
         </label>

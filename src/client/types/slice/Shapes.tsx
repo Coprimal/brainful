@@ -73,12 +73,15 @@ function clip(points: readonly Vec[], n: Vec, d: number): Vec[] {
 const path = (points: readonly Point[]) =>
   `${points.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join("")}Z`;
 
-const at = (angle: number) => ({ ...HOME, angle });
+/** Where the solid is seen from. */
+export type Look = Pick<View, "angle" | "tilt">;
+
+const at = ({ angle, tilt }: Look): View => ({ ...HOME, angle, tilt });
 const on = (view: View, p: Vec) => project(view, p[0], p[1], p[2]);
 
 /** The way from the solid to the viewer. */
-function towardOf(angle: number): Vec {
-  const [a, up] = [(angle * Math.PI) / 180, (CAMERA * Math.PI) / 180];
+function towardOf({ angle, tilt = CAMERA }: Look): Vec {
+  const [a, up] = [(angle * Math.PI) / 180, (tilt * Math.PI) / 180];
   return [Math.sin(a) * Math.cos(up), Math.cos(a) * Math.cos(up), Math.sin(up)];
 }
 
@@ -97,11 +100,11 @@ function Half(props: {
   d: number;
   /** The corners of the cut. */
   rim: readonly Vec[];
-  angle: number;
+  look: Look;
 }) {
-  const { solid, n, d, angle } = props;
-  const view = at(angle);
-  const toward = towardOf(angle);
+  const { solid, n, d, look } = props;
+  const view = at(look);
+  const toward = towardOf(look);
   const body = path(
     hull(
       [...cornersOf(solid).filter((p) => dot(p, n) >= d), ...props.rim].map(
@@ -124,7 +127,7 @@ function Half(props: {
             key={i}
             class="slice-side"
             d={path(points.map((p) => on(view, p)))}
-            style={{ fill: ink(SOLID, 20 * shadeOfSide(s, angle)) }}
+            style={{ fill: ink(SOLID, 20 * shadeOfSide(s, look.angle)) }}
           />
         );
       })}
@@ -143,12 +146,12 @@ const AWAY = 1.1;
 export function Solid(props: {
   solid: SolidName;
   cut: Cut;
-  angle: number;
+  look: Look;
   stage: number;
 }) {
-  const { solid, cut, angle, stage } = props;
-  const view = at(angle);
-  const toward = towardOf(angle);
+  const { solid, cut, look, stage } = props;
+  const view = at(look);
+  const toward = towardOf(look);
   const dir = unit(cut.n);
   const sideOf = (): 1 | -1 => (dot(dir, toward) < 0 ? -1 : 1);
   const gone = useRef<1 | -1 | null>(null);
@@ -171,7 +174,7 @@ export function Solid(props: {
       dir[1] * cut.d + PLANE * (u[1] * i + v[1] * j),
       dir[2] * cut.d + PLANE * (u[2] * i + v[2] * j),
     ]);
-  const half = { solid, rim, angle };
+  const half = { solid, rim, look };
   const behind = <Half {...half} n={times(front, -1)} d={-d} />;
   const before = <Half {...half} n={front} d={d} />;
   const plane = (
@@ -252,7 +255,7 @@ export const SolidPicture = (props: {
     <Solid
       solid={props.solid}
       cut={props.cut}
-      angle={HOME.angle}
+      look={HOME}
       stage={props.stage ?? WHOLE}
     />
   </svg>

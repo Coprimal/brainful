@@ -12,6 +12,7 @@ import { Reports } from "../community/Reports";
 import { addMessages, useT } from "../i18n";
 import { useMe } from "../store/game.ts";
 import { Button } from "../ui/Button";
+import { TabTitle } from "../ui/TabTitle";
 import { AdminVisits } from "./AdminVisits";
 
 addMessages({
@@ -89,6 +90,7 @@ export function Admin() {
 
   return (
     <section class="page-body admin">
+      <TabTitle text={t("admin.title")} />
       <h1 class="page-title">{t("admin.title")}</h1>
       {setUp === undefined && !admin && (
         <span class="wait" role="status" aria-label={t("common.loading")}>

@@ -9,7 +9,7 @@ import {
   type Piece,
   WAY,
 } from "../../../core/types/beam-sim.ts";
-import { type At, ink } from "../../board/IsoPicture";
+import { type At, ink, roundness } from "../../board/IsoPicture";
 
 // What stands in one cell of the Light Beam board: tubes, mirrors, crystals and
 // the light between them. `at` counts from the cell's corner nearest to 0.
@@ -190,10 +190,22 @@ function Mirror(props: PieceProps & { ways: readonly Way[]; spin: number }) {
     const [[x, y], [u, v]] = [WAY[BACK[from]], to ? WAY[to] : [0, 0]];
     return at(0.5 + x + u, 0.5 + y + v, 0).y > o;
   };
-  // The slope of a rising one always looks up to us: light that it bends is in
-  // front of it, and so is light that lands on the top of an upright one.
+  // The glass of a rising one is a slope: light that it bends is in front of it
+  // when the slope is turned to us.
+  const isToUs = ({ from, to }: Way) => {
+    const [x, y] = WAY[to === "A" ? BACK[from] : (to ?? "A")];
+    const [o, a, b] = [
+      at(0, 0, 0),
+      at(-y * R, x * R, 0),
+      at(-x * R, -y * R, H / 0.8),
+    ];
+    return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x) > 0;
+  };
+  // Light that lands on the top of an upright one is in front as well.
   const isFront = (w: Way) =>
-    (bendOf(piece) === "u" && w.to !== null) || w.from === "B" || isNear(w);
+    bendOf(piece) === "u" && w.to !== null
+      ? isToUs(w)
+      : w.from === "B" || isNear(w);
   return (
     <>
       <Light piece={piece} ways={ways.filter((w) => !isFront(w))} at={at} />
@@ -369,7 +381,11 @@ export function Crystal({ at, isLit }: { at: At; isLit: boolean }) {
   const wide = GEM * UNIT;
   const left = { x: c.x - wide, y: c.y };
   const right = { x: c.x + wide, y: c.y };
-  const mid = { x: c.x - wide * 0.25, y: c.y + wide * 0.35 };
+  // The corners in front and behind: from high above it is as deep as wide.
+  const deep =
+    wide * Math.max(0.1, 0.35 + 2.4 * (roundness(at) - Math.SQRT1_2));
+  const mid = { x: c.x - wide * 0.25, y: c.y + deep };
+  const back = { x: c.x + wide * 0.25, y: c.y - deep };
   return (
     <g class={isLit ? "beam__crystal is-lit" : "beam__crystal"}>
       {isLit && (
@@ -385,10 +401,12 @@ export function Crystal({ at, isLit }: { at: At; isLit: boolean }) {
           })}
         </g>
       )}
-      <path class="is-1" d={shapeOf([top, left, mid])} />
-      <path class="is-2" d={shapeOf([top, mid, right])} />
       <path class="is-2" d={shapeOf([low, left, mid])} />
       <path class="is-3" d={shapeOf([low, mid, right])} />
+      <path class="is-1" d={shapeOf([top, left, back])} />
+      <path class="is-2" d={shapeOf([top, back, right])} />
+      <path class="is-1" d={shapeOf([top, left, mid])} />
+      <path class="is-2" d={shapeOf([top, mid, right])} />
     </g>
   );
 }

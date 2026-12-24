@@ -6,7 +6,7 @@ import {
   heightOf,
   type State,
 } from "../../../core/types/climb-sim.ts";
-import type { At, IsoItem } from "../../board/IsoPicture";
+import { type At, type IsoItem, roundness } from "../../board/IsoPicture";
 import { DELTA } from "../../board/steps";
 import "./shapes.css";
 
@@ -91,7 +91,8 @@ function Walker({ at, dir, bump }: { at: At; dir: Dir; bump?: Bump | null }) {
   const lean = bump ? toward(bump.dir, 0.14) : { x: 0, y: 0 };
   const r = R * UNIT;
   /** How far its round foot and the scarf bend down. */
-  const low = r * 0.55;
+  const flat = roundness(at);
+  const low = r * 0.78 * flat;
   return (
     <g transform={`translate(${n(p.x)} ${n(p.y)})`}>
       <g
@@ -115,10 +116,15 @@ function Walker({ at, dir, bump }: { at: At; dir: Dir; bump?: Bump | null }) {
           cx={6}
           cy={1}
           rx={r * 1.15}
-          ry={r * 0.62}
+          ry={r * 0.88 * flat}
           class="climb-shade"
         />
-        <ellipse cx={1.5} rx={r * 1.06} ry={r * 0.62} class="climb-shade" />
+        <ellipse
+          cx={1.5}
+          rx={r * 1.06}
+          ry={r * 0.88 * flat}
+          class="climb-shade"
+        />
         <path
           class="climb-walker"
           style={{ fill: `url(#${skin})` }}

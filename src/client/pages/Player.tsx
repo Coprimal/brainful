@@ -12,6 +12,7 @@ import { clientType, clientTypes } from "../types/registry.ts";
 import { DifficultyChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
 import { pageOf } from "../ui/Pager";
+import { TabTitle } from "../ui/TabTitle";
 
 addMessages({
   en: {
@@ -58,6 +59,7 @@ function PublicPage({ id }: { id: string }) {
   if (player === "gone") {
     return (
       <section class="page-body">
+        <TabTitle text={t("public.gone")} />
         <h1 class="page-title">{t("public.gone")}</h1>
         <a class="back" href="/">
           {t("nav.home")}
@@ -75,6 +77,7 @@ function PublicPage({ id }: { id: string }) {
   const stats = player?.stats;
   return (
     <section class="page-body profile">
+      {player && <TabTitle text={player.nickname} />}
       <h1 class="page-title public__name">{player?.nickname ?? "\u00a0"}</h1>
       <Totals stats={stats} />
       <section class="profile__part">

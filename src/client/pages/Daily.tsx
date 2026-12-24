@@ -8,6 +8,7 @@ import { useLevels } from "../level/useLevels.ts";
 import { useGame } from "../store/game.ts";
 import { usePrefs } from "../store/prefs.ts";
 import { Icon } from "../ui/Icon";
+import { TabTitle } from "../ui/TabTitle";
 
 addMessages({
   en: {
@@ -36,6 +37,7 @@ export function Daily() {
   const { levels, failed, retry } = useLevels();
   return (
     <section class="page-body daily">
+      <TabTitle text={t("daily.title")} />
       <header class="daily__head">
         <h1 class="page-title">{t("daily.title")}</h1>
         <NextDay />

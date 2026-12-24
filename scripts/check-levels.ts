@@ -27,9 +27,10 @@ with a \`unique\` hook needs exactly one solution, any other type a
 \`solution\` that its \`verify\` accepts; an easy level of a type with a
 \`direct\` hook never needs a guess; where a type has a \`seen\` hook (3D
 boards), no cell the player needs is hidden from all four sides, and an easy
-level shows every cell in the first view; hints (optional) are 1-3
-{en, vi} of at most 200 characters each; against the base, no level is
-removed and a stamped level keeps its type, \`no\` and \`added\`.
+level shows every cell in the first view; no level can be solved without
+what its type is about (an \`idle\` hook); hints (optional) are 1-3 {en, vi}
+of at most 200 characters each; against the base, no level is removed and a
+stamped level keeps its type, \`no\` and \`added\`.
 
 Base: the level files of git \${BASE_REF:-HEAD}. When $CI is set, BASE_REF is
 required (HEAD would compare a PR against itself). No git, an all-zeros ref,
