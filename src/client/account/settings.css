@@ -6,6 +6,8 @@
 
 .settings .dialog__body {
   gap: var(--space-5);
+  /* A long tooltip in the last column is wider than the body */
+  overflow-x: hidden;
 }
 
 /* About as high as the profile part, so the dialog keeps its size; shrinks
