@@ -1,0 +1,77 @@
+/* The Slices guide: a question as it is played, and the rules' pictures. */
+
+.sliceg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sliceg-play {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.sliceg-options {
+  position: relative;
+  display: flex;
+  gap: 4px;
+}
+
+.sliceg-option {
+  width: 56px;
+  border: 1px solid var(--board-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--board-cell);
+}
+
+.sliceg-option.is-on {
+  --mark: var(--board-accent);
+
+  border-color: var(--mark);
+  background: color-mix(in oklab, var(--mark) 12%, var(--board-cell));
+  box-shadow: inset 0 0 0 1.5px var(--mark);
+}
+
+.sliceg-option.is-wrong {
+  --mark: var(--board-error);
+}
+
+.sliceg-option.is-right {
+  --mark: var(--board-ok);
+}
+
+/* The picture has room for a plane turned any way: these leave some empty */
+.sliceg .guide-rules .slice-picture {
+  margin: -7px 0;
+}
+
+/* As wide as the strip of a rule, the shape on the corner of the solid */
+.sliceg-pair {
+  position: relative;
+  display: block;
+  width: 84px;
+}
+
+.sliceg-small {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  width: 30px;
+}
+
+.sliceg-same {
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+}
+
+.sliceg-same .slice-shape {
+  width: 26px;
+}
+
+.sliceg-same .slice-shape:last-child {
+  width: 42px;
+  transform: rotate(75deg);
+}

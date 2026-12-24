@@ -42,6 +42,7 @@ import { sequence } from "./sequence/entry.ts";
 import { shadow } from "./shadow/entry.ts";
 import { shift } from "./shift/entry.ts";
 import { sight } from "./sight/entry.ts";
+import { slice } from "./slice/entry.ts";
 import { slide } from "./slide/entry.ts";
 import { stroke } from "./stroke/entry.ts";
 import { sudoku6 } from "./sudoku6/entry.ts";
@@ -174,6 +175,7 @@ export const clientTypes = {
   climb,
   shadow,
   cubes,
+  slice,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

@@ -1,0 +1,83 @@
+/* The solids, planes and flat shapes of Slices (Shapes.tsx): on the board and
+   in the guide. */
+
+.slice,
+.sliceg {
+  --slice-solid: color-mix(in oklab, var(--board-key-2) 45%, var(--board-cell));
+  --slice-line: color-mix(in oklab, var(--board-ink) 22%, var(--board-path));
+}
+
+.slice-picture {
+  display: block;
+  flex: none;
+  max-width: 100%;
+}
+
+.slice-side {
+  stroke: color-mix(in oklab, var(--board-ink) 34%, var(--slice-solid));
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.slice-side.is-outline {
+  fill: none;
+}
+
+.slice-plane {
+  fill: color-mix(in oklab, var(--board-path) 24%, transparent);
+  stroke: var(--board-path);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+
+/* The cut itself, once the front half is away: colored as the shapes are */
+.slice-cut,
+.slice-shape path {
+  fill: color-mix(in oklab, var(--board-path) 34%, var(--board-cell));
+  stroke: var(--slice-line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.slice-line {
+  animation: fade-in var(--dur-base) var(--ease-out);
+}
+
+.slice-line path {
+  fill: none;
+  stroke: var(--slice-line);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.slice-line .is-hidden {
+  stroke-width: 1.75;
+  stroke-dasharray: 2 5;
+}
+
+.slice-gone {
+  opacity: 0;
+  pointer-events: none;
+  animation: slice-away 700ms var(--ease-in-out);
+}
+
+@keyframes slice-away {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  60% {
+    opacity: 0.9;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(var(--go));
+  }
+}
+
+.slice-shape {
+  display: block;
+  width: 100%;
+}

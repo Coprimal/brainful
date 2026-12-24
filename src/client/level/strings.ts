@@ -37,6 +37,8 @@ addMessages({
     "feedback.too-hard": "Too hard for {difficulty}",
     "feedback.too-easy": "Too easy for {difficulty}",
     "feedback.thanks": "Thank you for your feedback!",
+    "feedback.judge": "How hard is it for you?",
+    "feedback.note": "Why? (optional, saved in the repository)",
     "feedback.problem": "Report a problem",
     "feedback.problemText":
       "Opens a GitHub issue with this level filled in. You need a GitHub account.",
@@ -102,6 +104,8 @@ addMessages({
     "feedback.too-hard": "Câu này khó so với mức {difficulty}",
     "feedback.too-easy": "Câu này dễ so với mức {difficulty}",
     "feedback.thanks": "Cảm ơn bạn đã góp ý!",
+    "feedback.judge": "Bạn thấy màn này khó đến đâu?",
+    "feedback.note": "Vì sao? (không bắt buộc, lưu trong repo)",
     "feedback.problem": "Báo lỗi",
     "feedback.problemText":
       "Mở một issue trên GitHub, đã điền sẵn thông tin màn này. Bạn cần có tài khoản GitHub.",

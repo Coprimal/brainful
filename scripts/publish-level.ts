@@ -107,21 +107,24 @@ async function readBytes(req: IncomingMessage): Promise<Buffer | null> {
   return size > MAX_BODY_BYTES ? null : Buffer.concat(chunks);
 }
 
-function parseBody(bytes: Buffer): z.infer<typeof Publish> | undefined {
+function parseBody<T>(bytes: Buffer, schema: z.ZodType<T>): T | undefined {
   try {
     const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-    return Publish.safeParse(JSON.parse(text)).data;
+    return schema.safeParse(JSON.parse(text)).data;
   } catch {
     return;
   }
 }
 
-/** Answers a request to /dev/levels; never rejects. `wrote`: a file is new. */
-export async function publishRoute(
-  root: string,
+/**
+ * Answers a POST that writes to the repository with what `act` returns; never
+ * rejects. Only a page of this very dev server gets through.
+ */
+export async function devPost<T>(
   req: IncomingMessage,
   res: ServerResponse,
-  wrote: () => void,
+  schema: z.ZodType<T>,
+  act: (body: T) => unknown,
 ): Promise<void> {
   const send = (status: number, body: unknown) => {
     res.statusCode = status;
@@ -144,13 +147,24 @@ export async function publishRoute(
     }
     const bytes = await readBytes(req);
     if (bytes === null) return send(413, { error: "too-large" });
-    const body = parseBody(bytes);
+    const body = parseBody(bytes, schema);
     if (!body) return send(400, { error: "bad-request" });
-    const result = publishLevel(root, body);
-    if (result.ok) wrote();
-    send(200, result);
+    send(200, act(body));
   } catch (e) {
     console.error(e); // here only: the message may hold a path
     send(500, { error: "internal-error" });
   }
 }
+
+/** Answers a request to /dev/levels; never rejects. `wrote`: a file is new. */
+export const publishRoute = (
+  root: string,
+  req: IncomingMessage,
+  res: ServerResponse,
+  wrote: () => void,
+): Promise<void> =>
+  devPost(req, res, Publish, (body) => {
+    const result = publishLevel(root, body);
+    if (result.ok) wrote();
+    return result;
+  });

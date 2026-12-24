@@ -1,0 +1,175 @@
+{
+  "id": "sl-m01",
+  "type": "slice",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "What shape does each cut have? Size and turn do not matter.",
+    "vi": "Mỗi vết cắt có hình gì? Không cần để ý kích thước và hướng xoay."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "Each flat side of the solid that the plane meets gives the cut one straight edge.",
+      "vi": "Mỗi mặt phẳng của khối mà nhát cắt đi qua cho vết cắt một cạnh thẳng."
+    },
+    {
+      "en": "From the side a cut looks squeezed. Imagine that you stand right in front of it.",
+      "vi": "Nhìn chéo thì vết cắt trông bị bóp méo. Hãy tưởng tượng bạn đứng ngay trước nó."
+    }
+  ],
+  "data": {
+    "rows": [
+      {
+        "solid": "cylinder",
+        "cut": {
+          "n": [
+            1,
+            0,
+            1
+          ],
+          "d": 0
+        },
+        "wrong": [
+          {
+            "n": [
+              0,
+              0,
+              1
+            ],
+            "d": 0
+          },
+          {
+            "n": [
+              1,
+              0,
+              1
+            ],
+            "d": 0.7
+          },
+          {
+            "n": [
+              0,
+              1,
+              0
+            ],
+            "d": 0.7
+          }
+        ],
+        "at": 1
+      },
+      {
+        "solid": "pyramid",
+        "cut": {
+          "n": [
+            0,
+            0,
+            1
+          ],
+          "d": -0.2
+        },
+        "wrong": [
+          {
+            "seen": true
+          },
+          {
+            "n": [
+              0,
+              1,
+              0
+            ],
+            "d": 0
+          },
+          {
+            "n": [
+              0,
+              1,
+              0
+            ],
+            "d": 0.6
+          }
+        ],
+        "at": 3
+      },
+      {
+        "solid": "cube",
+        "cut": {
+          "n": [
+            1,
+            1,
+            1
+          ],
+          "d": 1.1
+        },
+        "wrong": [
+          {
+            "n": [
+              0,
+              0,
+              1
+            ],
+            "d": 0
+          },
+          {
+            "n": [
+              1,
+              1,
+              1
+            ],
+            "d": 0
+          },
+          {
+            "n": [
+              1,
+              0,
+              1
+            ],
+            "d": 0
+          }
+        ],
+        "at": 2
+      },
+      {
+        "solid": "pyramid",
+        "cut": {
+          "n": [
+            0,
+            1,
+            0
+          ],
+          "d": 0.5
+        },
+        "wrong": [
+          {
+            "n": [
+              0,
+              1,
+              0
+            ],
+            "d": 0
+          },
+          {
+            "n": [
+              0,
+              0,
+              1
+            ],
+            "d": 0
+          },
+          {
+            "n": [
+              1,
+              1,
+              1
+            ],
+            "d": 0
+          }
+        ],
+        "at": 0
+      }
+    ]
+  }
+}

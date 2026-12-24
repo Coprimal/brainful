@@ -57,6 +57,29 @@ export const Hand = ({
   </g>
 );
 
+/** The hand on something that is no picture; `x`, `y`: its fingertip (px). */
+export const Finger = (props: { x: number; y: number; isDown?: boolean }) => (
+  <span
+    class="isog-finger"
+    style={{ transform: `translate(${props.x}px, ${props.y}px)` }}
+  >
+    <span class={props.isDown ? "is-down" : ""}>
+      <Glove />
+    </span>
+  </span>
+);
+
+/** The numbers of the questions, as above a board of several. */
+export const Marks = () => (
+  <span class="isog-marks">
+    {[1, 2, 3].map((n) => (
+      <i key={n} class={n === 2 ? "is-at" : undefined}>
+        {n}
+      </i>
+    ))}
+  </span>
+);
+
 /** The stage of a demo, with the check that ends it. */
 export const Stage = (props: {
   solved?: boolean;

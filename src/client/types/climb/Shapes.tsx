@@ -1,3 +1,4 @@
+import { useId } from "preact/hooks";
 import { BASE, cellBox, type Dir, UNIT } from "../../../core/iso.ts";
 import {
   type Board,
@@ -77,15 +78,20 @@ function Flag({ at }: { at: At }) {
   );
 }
 
+/** Lit from the left, as the blocks are: a round body, a scarf, a white shine. */
 function Walker({ at, dir, bump }: { at: At; dir: Dir; bump?: Bump | null }) {
+  const skin = useId();
+  const wool = useId();
   const p = at(R, R, 0);
   const toward = (d: Dir, by: number) => {
     const q = at(R + DELTA[d][0] * by, R + DELTA[d][1] * by, 0);
     return { x: q.x - p.x, y: q.y - p.y };
   };
-  const look = toward(dir, 0.13);
+  const look = toward(dir, 0.11);
   const lean = bump ? toward(bump.dir, 0.14) : { x: 0, y: 0 };
   const r = R * UNIT;
+  /** How far its round foot and the scarf bend down. */
+  const low = r * 0.55;
   return (
     <g transform={`translate(${n(p.x)} ${n(p.y)})`}>
       <g
@@ -93,14 +99,59 @@ function Walker({ at, dir, bump }: { at: At; dir: Dir; bump?: Bump | null }) {
         class={bump ? "climb-nudge is-on" : "climb-nudge"}
         style={{ "--nx": `${n(lean.x)}px`, "--ny": `${n(lean.y)}px` }}
       >
-        <ellipse rx={r} ry={r * 0.6} class="climb-shade" />
+        <defs>
+          <linearGradient id={skin} class="climb-skin">
+            <stop offset="0" class="climb-lit" />
+            <stop offset="0.45" class="climb-tone" />
+            <stop offset="1" class="climb-dark" />
+          </linearGradient>
+          <linearGradient id={wool} class="climb-wool">
+            <stop offset="0" class="climb-lit" />
+            <stop offset="0.45" class="climb-tone" />
+            <stop offset="1" class="climb-dark" />
+          </linearGradient>
+        </defs>
+        <ellipse
+          cx={6}
+          cy={1}
+          rx={r * 1.15}
+          ry={r * 0.62}
+          class="climb-shade"
+        />
+        <ellipse cx={1.5} rx={r * 1.06} ry={r * 0.62} class="climb-shade" />
         <path
           class="climb-walker"
-          d={`M${-r} -2v${-r}a${r} ${r} 0 0 1 ${2 * r} 0v${r}a${r} ${r * 0.55} 0 0 1 ${-2 * r} 0z`}
+          style={{ fill: `url(#${skin})` }}
+          d={`M${-r} -2v${-r}a${r} ${r} 0 0 1 ${2 * r} 0v${r}a${r} ${low} 0 0 1 ${-2 * r} 0z`}
+        />
+        <path
+          class="climb-scarf"
+          style={{ fill: `url(#${wool})` }}
+          d={`M${-r} -9.5a${r} ${low} 0 0 0 ${2 * r} 0v4.5a${r} ${low} 0 0 1 ${-2 * r} 0z`}
+        />
+        <path
+          class="climb-shine"
+          d={`M${-r + 2.8} ${-r - 4.5}A${r - 2.8} ${r - 2.8} 0 0 1 -3.5 ${-2 * r + 1.3}`}
         />
         <g transform={`translate(${n(look.x)} ${n(look.y - r * 1.1)})`}>
-          <circle class="climb-eye" cx={-4.5} r={2.3} />
-          <circle class="climb-eye" cx={4.5} r={2.3} />
+          {[-1, 1].map((side) => (
+            <g key={side} transform={`translate(${side * 4.2} 0)`}>
+              <ellipse
+                class="climb-cheek"
+                cx={side * 1.2}
+                cy={5}
+                rx={1.9}
+                ry={1.2}
+              />
+              <ellipse class="climb-eye" rx={3.2} ry={3.7} />
+              <circle
+                class="climb-pupil"
+                cx={look.x * 0.18}
+                cy={look.y * 0.25}
+                r={2}
+              />
+            </g>
+          ))}
         </g>
       </g>
     </g>

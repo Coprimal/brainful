@@ -1,4 +1,4 @@
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { addDays, utcDay } from "../../core/day.ts";
 import type { LevelEntry } from "../../core/level.ts";
 import { streakNow } from "../account/PlayerBar";
@@ -13,6 +13,7 @@ import { clientTypes } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { ThreeDChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
+import { searchNames } from "./search.ts";
 import "./home.css";
 
 addMessages({
@@ -24,6 +25,10 @@ addMessages({
     "home.solved": "solved",
     "home.types": "Puzzle types",
     "home.only3d": "3D only",
+    "home.search": "Search puzzle types",
+    "home.searchClose": "Close search",
+    "home.searchHint": "Type a name",
+    "home.searchNone": "No puzzle type with that name.",
     "home.new": "{n} new",
     "home.progress": "Your progress",
     "home.favorites": "Favorites",
@@ -44,6 +49,10 @@ addMessages({
     "home.solved": "màn đã giải",
     "home.types": "Các loại trò chơi",
     "home.only3d": "Chỉ 3D",
+    "home.search": "Tìm loại trò chơi",
+    "home.searchClose": "Đóng tìm kiếm",
+    "home.searchHint": "Gõ tên trò chơi",
+    "home.searchNone": "Không có loại nào tên như vậy.",
     "home.new": "{n} mới",
     "home.progress": "Tiến độ của bạn",
     "home.favorites": "Yêu thích",
@@ -119,20 +128,70 @@ const TYPES = Object.entries(clientTypes).reverse();
 
 /**
  * One card per puzzle type: how far the player is and what is new. The switch
- * leaves only the 3D ones.
+ * leaves only the 3D ones, the search those with a name like it.
  */
 export function TypeCards({ levels }: { levels: Levels }) {
   const t = useT();
   const locale = useLocale();
   const { solves } = useGame();
   const { only3d } = usePrefs();
-  const shown = only3d ? TYPES.filter(([, type]) => type.is3d) : TYPES;
+  const [searching, setSearching] = useState(false);
+  const [query, setQuery] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const offered = only3d ? TYPES.filter(([, type]) => type.is3d) : TYPES;
+  const named = searchNames(offered, query, ([, type]) => type.name[locale]);
+  // Nothing in the player's language: maybe a name in another one
+  const shown =
+    named.length > 0
+      ? named
+      : searchNames(offered, query, ([, type]) =>
+          Object.values(type.name).join(" "),
+        );
+  const toggleSearch = () => {
+    // At once, not after the render: else a phone shows no keyboard
+    (searching ? button : input).current?.focus({ preventScroll: true });
+    setSearching(!searching);
+    setQuery("");
+  };
   return (
     <section class="home__part">
-      <h2 class="section-title">
+      <h2 class="section-title home__types">
         <span>
           {t("home.types")} <span class="home__count">{shown.length}</span>
         </span>
+        <span class="home__search" data-open={searching}>
+          <span class="home__search-clip">
+            <input
+              ref={input}
+              class="input"
+              type="text"
+              enterkeyhint="search"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck={false}
+              aria-label={t("home.search")}
+              placeholder={t("home.searchHint")}
+              tabIndex={searching ? 0 : -1}
+              aria-hidden={!searching}
+              value={query}
+              onInput={(e) => setQuery(e.currentTarget.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape" && !e.isComposing) toggleSearch();
+              }}
+            />
+          </span>
+        </span>
+        <Button
+          ref={button}
+          variant="icon"
+          size="sm"
+          icon={searching ? "close" : "search"}
+          label={t(searching ? "home.searchClose" : "home.search")}
+          class="home__search-button"
+          aria-expanded={searching}
+          onClick={toggleSearch}
+        />
         <label class="switch home__only3d">
           <input
             type="checkbox"
@@ -151,7 +210,12 @@ export function TypeCards({ levels }: { levels: Levels }) {
           const fresh = all.filter(isNew).length;
           const Art = type.art;
           return (
-            <li key={id} class="tcards__item" style={{ "--i": String(i) }}>
+            <li
+              key={id}
+              class="tcards__item"
+              // No waiting in turn while typing
+              style={{ "--i": query ? "0" : String(i) }}
+            >
               <a
                 class="tcard"
                 href={`/type/${id}`}
@@ -179,6 +243,7 @@ export function TypeCards({ levels }: { levels: Levels }) {
           );
         })}
       </ul>
+      {shown.length === 0 && <p class="note">{t("home.searchNone")}</p>}
     </section>
   );
 }

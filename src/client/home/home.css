@@ -46,9 +46,87 @@
   flex: none;
   align-self: center;
   margin-block: calc(var(--space-2) * -1);
-  margin-inline-start: auto;
   color: var(--muted);
   font-weight: var(--weight-medium);
+}
+
+/* The search: on a phone its field slides down to a row of its own under the
+   title; wider, it slides out of its button, in the title's row */
+.home__types {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  row-gap: 0;
+}
+
+.home__types > :first-child {
+  margin-inline-end: auto;
+}
+
+.home__search-button {
+  margin-block: calc(var(--space-2) * -1);
+  color: var(--muted);
+}
+
+.home__search-button .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.home__search {
+  display: grid;
+  flex: 1 0 100%;
+  order: 1;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+
+.home__search[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.home__search-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.home__search .input {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-3);
+  font-weight: var(--weight-regular);
+  /* Inside the field: what slides it clips a ring around it */
+  outline-offset: calc(var(--ring-width) * -1);
+}
+
+@media (min-width: 560px) {
+  .home__types {
+    flex-wrap: nowrap;
+  }
+
+  .home__search {
+    flex: 0 1 200px;
+    order: 0;
+    grid-template-rows: 1fr;
+    /* Makes the title's row no taller */
+    margin-block: calc(var(--space-2) * -1);
+    clip-path: inset(0 0 0 100%);
+    transition:
+      clip-path var(--dur-base) var(--ease-out),
+      opacity var(--dur-base) var(--ease-out);
+  }
+
+  .home__search[data-open="true"] {
+    clip-path: inset(0);
+  }
+
+  .home__search .input {
+    height: var(--control-h-sm);
+    margin-top: 0;
+  }
 }
 
 .home__random {

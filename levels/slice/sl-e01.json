@@ -1,0 +1,145 @@
+{
+  "id": "sl-e01",
+  "type": "slice",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "What shape does each cut have? Size and turn do not matter.",
+    "vi": "Mỗi vết cắt có hình gì? Không cần để ý kích thước và hướng xoay."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "Follow the edge of the cut round the solid: is it straight or curved?",
+      "vi": "Lần theo mép vết cắt quanh khối: mép thẳng hay cong?"
+    }
+  ],
+  "data": {
+    "rows": [
+      {
+        "solid": "cylinder",
+        "cut": {
+          "n": [
+            0,
+            0,
+            1
+          ],
+          "d": 0
+        },
+        "wrong": [
+          {
+            "n": [
+              0,
+              0,
+              1
+            ],
+            "d": 0,
+            "solid": "cube"
+          },
+          {
+            "n": [
+              0,
+              1,
+              0
+            ],
+            "d": 0,
+            "solid": "cone"
+          },
+          {
+            "n": [
+              0,
+              1,
+              0
+            ],
+            "d": 0,
+            "solid": "box"
+          }
+        ],
+        "at": 2
+      },
+      {
+        "solid": "cone",
+        "cut": {
+          "n": [
+            0,
+            1,
+            0
+          ],
+          "d": 0
+        },
+        "wrong": [
+          {
+            "n": [
+              0,
+              0,
+              1
+            ],
+            "d": 0,
+            "solid": "cube"
+          },
+          {
+            "n": [
+              0,
+              0,
+              1
+            ],
+            "d": 0
+          },
+          {
+            "n": [
+              0,
+              1,
+              0
+            ],
+            "d": 0,
+            "solid": "box"
+          }
+        ],
+        "at": 0
+      },
+      {
+        "solid": "box",
+        "cut": {
+          "n": [
+            0,
+            1,
+            0
+          ],
+          "d": 0
+        },
+        "wrong": [
+          {
+            "n": [
+              0,
+              0,
+              1
+            ],
+            "d": 0,
+            "solid": "cylinder"
+          },
+          {
+            "n": [
+              0,
+              1,
+              0
+            ],
+            "d": 0,
+            "solid": "cone"
+          },
+          {
+            "n": [
+              0,
+              0,
+              1
+            ],
+            "d": 0
+          }
+        ],
+        "at": 3
+      }
+    ]
+  }
+}

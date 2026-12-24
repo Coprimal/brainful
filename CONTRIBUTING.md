@@ -58,9 +58,9 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth`, `climb`, `shadow` and `cubes` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth`, `climb`, `shadow`, `cubes` and `slice` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
-On a 3D board the check also refuses what a player can't see (`[hidden]`). In `cubes` every tower and every empty cell of the floor must show about a third of its top in one of the four views, and on an easy level in the first one. In `climb` a cell that is needed must show at least half of its top in one of the four views, the walker, the flag and the crates must show in the first view, and on an easy level every cell must show that much in the first view. High blocks belong at the back and on the left. A block hides a cell right behind it, or one that is two steps lower on its left; a crate does not. A pit one step deep in the middle of the floor can't be seen from anywhere: put a hole that is needed at an edge, or into a trench.
+On a 3D board the check also refuses what a player can't see (`[hidden]`). In `cubes` every tower and every empty cell of the floor must show about a third of its top in one of the four views, and on an easy level in the first one. In `climb` a cell that is needed must show at least half of its top in one of the four views, the walker, the flag and the crates must show in the first view, and on an easy level every cell must show that much in the first view. High blocks belong at the back and on the left. A block hides a cell right behind it, or one that is two steps lower on its left; a crate does not. A pit one step deep in the middle of the floor can't be seen from anywhere: put a hole that is needed at an edge, or into a trench. In `slice` a plane must not be seen nearly edge-on, in the first view on an easy level.
 
 As a guide to sizes:
 
@@ -106,6 +106,7 @@ As a guide to sizes:
 | `climb` | 4×4, 1 crate, up to 8 moves with one push | 5×5, 2 crates that are both needed, 5 to 7 pushes, about 20 moves; nearly half of the pushes lose, and the order of the crates matters | 6×6, 3 crates, 10 pushes and more, 30 moves and more; a crate has two jobs one after the other, or crates have to be put on top of each other |
 | `shadow` | 3×3 or 4×4, up to 6 cubes to add; every height above 1 is wanted by one column and one row only, and a tower stands where they cross | 3×3 or 4×4; two columns and two rows want the same height, so the player has to pair them, and on 4×4 a wrong pair costs a cube or more | 5×5, heights up to 4; two heights are wanted on one wall only, and about 1 choice of pairs in 8 works |
 | `cubes` | 3 questions, only `stack` and `missing`, floors up to 3×2, answers up to 10, everything in sight in the first view | 4 questions, one of each kind: floors up to 3×3 with about 10 cubes, a tower that shows only after a turn, a painted box two cubes high, a single hole | 5 questions, floors up to 4×4: a painted building that is no box, and three holes that cross |
+| `slice` | 3 questions; every plane lies level or stands upright, and the options differ in their number of corners, or else by far | 4 questions: one or two slanted planes, and the shape as it only looks from the side among the options | 5 questions, nearly all slanted: shapes with 5 to 8 edges, or a round one with a straight edge |
 
 ### The puzzle data
 
@@ -180,6 +181,45 @@ Positions are `x` (from the left) and `y` (from the top), both from 0. Every puz
     { "kind": "missing", "heights": ["31", "20"] },
     { "kind": "painted", "heights": ["333", "333", "333"], "sides": 2 },
     { "kind": "drilled", "size": 3, "holes": [{ "axis": "x", "a": 1, "b": 2 }] }
+  ]
+}
+```
+
+**`slice`** (Slices): a round of 3 to 5 questions; in each a plane cuts through a solid, and one of four flat shapes is the shape of the cut. They are checked together. `rows` holds the questions, no two with the same solid and cut. `solid` is one of `cube`, `box`, `cylinder`, `cone`, `sphere`, `pyramid`, `prism3`, `prism6`, `tetrahedron` and `octahedron`, with its middle at 0. `cut` is the plane: `n` is the direction it faces, three whole numbers from -3 to 3 in the order x, y, z (`z` is up, so `[0, 0, 1]` cuts level), and `d` how far it is from the middle that way; the solids reach about 1 to 1.6 from the middle. `wrong` holds the three other options, each a real cut: `n` and `d`, of the same solid unless it names another `solid`. One of them may be `{ "seen": true }` instead: the right shape, squeezed as it looks in the first view. `at` is the place of the right option, from 0. All options are drawn equally large, so size and turn never tell them apart; two that look alike are refused.
+
+```json
+{
+  "rows": [
+    {
+      "solid": "cylinder",
+      "cut": { "n": [0, 0, 1], "d": 0 },
+      "wrong": [
+        { "n": [1, 0, 0], "d": 0 },
+        { "seen": true },
+        { "solid": "cone", "n": [1, 0, 0], "d": 0 }
+      ],
+      "at": 2
+    },
+    {
+      "solid": "cube",
+      "cut": { "n": [1, 1, 1], "d": 0 },
+      "wrong": [
+        { "n": [0, 0, 1], "d": 0 },
+        { "n": [1, 1, 1], "d": 1.1 },
+        { "n": [1, 0, 1], "d": 0 }
+      ],
+      "at": 0
+    },
+    {
+      "solid": "pyramid",
+      "cut": { "n": [0, 1, 0], "d": 0.5 },
+      "wrong": [
+        { "n": [0, 1, 0], "d": 0 },
+        { "n": [0, 0, 1], "d": 0 },
+        { "n": [1, 1, 1], "d": 0 }
+      ],
+      "at": 1
+    }
   ]
 }
 ```
