@@ -13,7 +13,7 @@ export type ShareData = { text: string; url: string };
  * "closed": the player closed it without sharing.
  */
 export async function systemShare(
-  data: ShareData,
+  data: Partial<ShareData> & { files?: File[] },
 ): Promise<"shared" | "closed" | "none"> {
   if (!navigator.share) return "none";
   try {

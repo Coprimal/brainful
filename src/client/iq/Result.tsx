@@ -3,7 +3,9 @@ import { type Outcome, rangeOf, SIZE } from "../../core/iq.ts";
 import { useLocale, useT } from "../i18n";
 import { lessMotion } from "../store/prefs.ts";
 import { clientType } from "../types/registry";
+import { Button } from "../ui/Button";
 import { Brain } from "./Brain";
+import { ShareResult } from "./ShareResult";
 import type { Done, Result } from "./state.ts";
 import "../level/shell.css";
 import "./iq.css";
@@ -114,6 +116,7 @@ export function ResultCard({
   fresh?: boolean;
 }) {
   const t = useT();
+  const [sharing, setSharing] = useState(false);
   const { score, margin, size, done, trend } = result;
   const [low, high] = rangeOf(score, margin);
   const Title = fresh ? "h1" : "h2";
@@ -132,6 +135,14 @@ export function ResultCard({
         <p class="iq-result__range">
           {t("iq.range", { low: String(low), high: String(high) })}
         </p>
+        <Button
+          variant={fresh ? "primary" : "secondary"}
+          icon="share"
+          class="iq-result__share"
+          onClick={() => setSharing(true)}
+        >
+          {t("iq.share")}
+        </Button>
       </div>
       {news && <p class="iq-result__note">{news}</p>}
       {trend?.clear && (
@@ -163,6 +174,9 @@ export function ResultCard({
         ))}
       </ul>
       {fresh && <ScoreNotes />}
+      {sharing && (
+        <ShareResult result={result} onClose={() => setSharing(false)} />
+      )}
     </section>
   );
 }

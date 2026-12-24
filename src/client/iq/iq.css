@@ -597,3 +597,113 @@
     animation: none;
   }
 }
+
+.iq-result__share {
+  margin-top: var(--space-2);
+}
+
+/* The dialog to share it */
+.dialog.iq-share {
+  max-width: 440px;
+  text-align: start;
+}
+
+.iq-share .modes {
+  align-self: center;
+}
+
+.iq-share__ratio {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Its shape, small */
+.iq-share__shape {
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+
+/* As high for every ratio, so nothing below it moves */
+.iq-share__stage {
+  --stage: min(300px, 40dvh);
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: var(--stage);
+}
+
+.iq-share__picture {
+  display: grid;
+  place-items: center;
+  /* The width leads: a wide one gets lower on a phone, not narrower alone */
+  width: min(100%, calc(var(--stage) * var(--ratio)));
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--subtle);
+  box-shadow: var(--shadow-md);
+}
+
+.iq-share__picture > img {
+  width: 100%;
+  height: 100%;
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+.iq-share__failed {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  text-align: center;
+}
+
+.iq-share__do {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.iq-share__sites {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.iq-share__do .btn {
+  flex: 1 1 auto;
+}
+
+.iq-share__do [aria-disabled="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.iq-share__text {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--subtle);
+}
+
+.iq-share__text > p {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.iq-share__text .btn {
+  flex: none;
+}
+
+.iq-share__link {
+  color: var(--sky-600);
+}
+
+.iq-share__hint {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}

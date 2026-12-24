@@ -66,6 +66,20 @@ addMessages({
     "iq.brainPower": "of your brain power used",
     "iq.range": "Most likely between {low}% and {high}%",
     "iq.solvedOf": "{n} of {size} puzzles solved",
+
+    // Sharing it
+    "iq.share": "Share your result",
+    "iq.shareRatio": "Shape of the picture",
+    "iq.shareText":
+      "I used {n}% of my brain power in Brainful's IQ test. How about you?",
+    // In the picture, for others to read
+    "iq.shareOf": "of my brain power used",
+    "iq.shareNote": "Just for fun, not a real IQ",
+    "iq.shareSave": "Save image",
+    "iq.shareCopyImage": "Copy image",
+    "iq.shareCopyText": "Copy text",
+    "iq.shareSites":
+      "These sites do not take the image, and some take only the link. Save or copy the image and the text, then add them to your post.",
     "iq.marks": "Your {size} puzzles",
     "iq.mark": "Puzzle {n}, {type}: {outcome}",
     "iq.markLeft": "Puzzle {n}: not started, counts as not solved",
@@ -129,6 +143,18 @@ addMessages({
     "iq.brainPower": "công suất não bộ bạn đã dùng",
     "iq.range": "Nhiều khả năng từ {low}% đến {high}%",
     "iq.solvedOf": "Giải được {n} trên {size} câu",
+
+    "iq.share": "Chia sẻ kết quả",
+    "iq.shareRatio": "Tỷ lệ ảnh",
+    "iq.shareText":
+      "Mình đã dùng {n}% công suất não bộ trong bài kiểm tra IQ của Brainful. Còn bạn?",
+    "iq.shareOf": "công suất não bộ mình đã dùng",
+    "iq.shareNote": "Cho vui thôi, không phải IQ thật",
+    "iq.shareSave": "Lưu ảnh",
+    "iq.shareCopyImage": "Sao chép ảnh",
+    "iq.shareCopyText": "Sao chép chữ",
+    "iq.shareSites":
+      "Các trang này không nhận ảnh, có trang chỉ nhận liên kết. Bạn hãy lưu hoặc sao chép ảnh và chữ rồi thêm vào bài đăng.",
     "iq.marks": "{size} câu đố của bạn",
     "iq.mark": "Câu {n}, {type}: {outcome}",
     "iq.markLeft": "Câu {n}: chưa bắt đầu, tính là không giải được",
