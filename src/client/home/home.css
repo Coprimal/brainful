@@ -157,14 +157,16 @@
   gap: var(--space-1);
   height: 100%;
   padding: var(--space-4) var(--space-2) var(--space-3);
-  border: 1px solid
-    color-mix(in oklab, var(--card-accent) 28%, var(--line-strong));
+  /* Neutral card: the type's color stays in its art and its progress */
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
-  background: color-mix(in oklab, var(--card-accent) 7%, var(--surface));
+  background: var(--surface);
   color: var(--ink);
   text-align: center;
   box-shadow: var(--shadow-sm);
-  transition: transform var(--dur-base) var(--ease-out);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
 }
 
 .tcard:active {
@@ -174,7 +176,6 @@
 .tcard__art {
   border-radius: 22%;
   background: var(--surface);
-  box-shadow: var(--shadow-sm);
 }
 
 .tcard__name {
@@ -194,7 +195,7 @@
   height: 4px;
   overflow: hidden;
   border-radius: var(--radius-full);
-  background: color-mix(in oklab, var(--card-accent) 18%, var(--surface));
+  background: var(--line);
 }
 
 .tcard__bar::after {

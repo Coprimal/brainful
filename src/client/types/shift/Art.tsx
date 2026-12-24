@@ -48,7 +48,7 @@ export function ShiftArt({ size = 48 }: ArtProps) {
         stroke-width="1.2"
         style={{
           fill: "var(--surface)",
-          stroke: mix(35, "--surface"),
+          stroke: mix(16, "--surface"),
         }}
       />
       <g clip-path={`url(#${clip})`}>

@@ -31,7 +31,7 @@ export function FleetArt({ size = 48 }: ArtProps) {
         height="43.6"
         rx="8.3"
         stroke-width="1.2"
-        style={{ fill: mix(9, "--surface"), stroke: mix(38, "--surface") }}
+        style={{ fill: mix(9, "--surface"), stroke: mix(18, "--surface") }}
       />
       <path
         d="M16.700 2.800V45.200M31.300 2.800V45.200M2.800 16.700H45.200M2.800 31.300H45.200"
