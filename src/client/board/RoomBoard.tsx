@@ -76,7 +76,7 @@ type Props<State> = {
   /** Drawn in front of the boxes, at every angle of a turn. */
   over?: (view: View, look: Look<State>) => ComponentChildren;
   /** Between the turn buttons; beside the board on a wide screen. */
-  children?: ComponentChildren;
+  children?: ComponentChildren | ((look: Look<State>) => ComponentChildren);
 };
 
 export function RoomBoard<State extends { at: number }>(props: Props<State>) {
@@ -236,7 +236,9 @@ export function RoomBoard<State extends { at: number }>(props: Props<State>) {
           else if (!e.repeat) go(letter);
         }}
       >
-        {props.children}
+        {typeof props.children === "function"
+          ? props.children(look)
+          : props.children}
       </IsoBoard>
       <p class="room__dead" role="status">
         {dead && <span>{t("room.dead")}</span>}

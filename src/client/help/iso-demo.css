@@ -58,6 +58,24 @@
   filter: drop-shadow(var(--shadow-md));
 }
 
+/* What can be done and what can't, on a picture */
+.isog-yes circle {
+  fill: var(--success);
+}
+
+.isog-no circle {
+  fill: var(--board-error);
+}
+
+.isog-yes path,
+.isog-no path {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .isog-hold {
   fill: none;
   stroke: var(--board-cell);

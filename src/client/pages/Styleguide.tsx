@@ -148,6 +148,7 @@ const ACCENT_HUES = [
   "rose",
   "iris",
   "orchid",
+  "cyan",
 ];
 const NEUTRALS = [
   "page",

@@ -1,0 +1,43 @@
+{
+  "id": "wt-h01",
+  "type": "water",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Turn the valves to set the water. Take every gem, then reach the flag.",
+    "vi": "Xoay van để đặt mực nước. Lấy hết ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "The valve with the 2 is on the lowest floor: it only turns when the water is out.",
+      "vi": "Van số 2 nằm ở nền thấp nhất: chỉ xoay được khi nước đã rút hết."
+    },
+    {
+      "en": "With no water, the strip on the right with the flag is a place you can't leave. Take the other gems first.",
+      "vi": "Khi hết nước, đã xuống dải bên phải có lá cờ thì không ra được nữa. Hãy lấy các viên ngọc khác trước."
+    }
+  ],
+  "data": {
+    "ground": [
+      "000022",
+      "000022",
+      "210022",
+      "100020",
+      "100010",
+      "100010"
+    ],
+    "items": [
+      ".12..S",
+      "....0.",
+      "0G....",
+      "G....F",
+      "G.....",
+      ".....G"
+    ],
+    "water": 1
+  }
+}

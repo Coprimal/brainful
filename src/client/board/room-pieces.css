@@ -85,6 +85,23 @@
   opacity: 0.45;
 }
 
+/* In water: how deep it lies, and the ring on the surface round it */
+.room-body {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.room-body.is-low {
+  transform: translateY(7px);
+}
+
+.room-ring {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
 /* A step that can't be made: the walker leans that way and springs back */
 .room-nudge.is-on {
   animation: room-nudge var(--dur-fast) var(--ease-out);
@@ -99,5 +116,9 @@
 @media (prefers-reduced-motion: reduce) {
   .room-nudge.is-on {
     animation: none;
+  }
+
+  .room-body {
+    transition: none;
   }
 }

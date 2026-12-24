@@ -33,6 +33,8 @@ type Wear = {
   beside?: ComponentChildren;
   /** In the air: no shade under its foot. */
   isAloft?: boolean;
+  /** In water: it lies lower, and what is under the surface is not seen. */
+  isAfloat?: boolean;
 };
 
 /** The frame and the plank of a crate, on its top. */
@@ -51,10 +53,10 @@ export function Planks({ at }: { at: At }) {
   );
 }
 
-function Flag({ at }: { at: At }) {
+function Flag({ at, high: tall }: { at: At; high: number }) {
   const mid = (POLE.to - POLE.from) / 2;
   const foot = at(mid, mid, 0);
-  const tip = at(mid, mid, POLE_HIGH);
+  const tip = at(mid, mid, tall);
   const high = foot.y - tip.y;
   return (
     <g class="room-flag" transform={`translate(${n(tip.x)} ${n(tip.y)})`}>
@@ -68,9 +70,11 @@ function Flag({ at }: { at: At }) {
 }
 
 /** Lit from the left, as the blocks are: a round body, a scarf, a white shine. */
-function Walker({ at, dir, bump, behind, beside, isAloft }: Wear & { at: At }) {
+function Walker(props: Wear & { at: At }) {
+  const { at, dir, bump, behind, beside, isAloft, isAfloat } = props;
   const skin = useId();
   const wool = useId();
+  const line = useId();
   const p = at(R, R, 0);
   const toward = (d: Dir, by: number) => {
     const q = at(R + DELTA[d][0] * by, R + DELTA[d][1] * by, 0);
@@ -101,7 +105,7 @@ function Walker({ at, dir, bump, behind, beside, isAloft }: Wear & { at: At }) {
             <stop offset="1" class="room-dark" />
           </linearGradient>
         </defs>
-        {!isAloft && (
+        {!isAloft && !isAfloat && (
           <>
             <ellipse
               cx={6}
@@ -119,40 +123,60 @@ function Walker({ at, dir, bump, behind, beside, isAloft }: Wear & { at: At }) {
           </>
         )}
         {behind}
-        <path
-          class="room-walker"
-          style={{ fill: `url(#${skin})` }}
-          d={`M${-r} -2v${-r}a${r} ${r} 0 0 1 ${2 * r} 0v${r}a${r} ${low} 0 0 1 ${-2 * r} 0z`}
-        />
-        <path
-          class="room-scarf"
-          style={{ fill: `url(#${wool})` }}
-          d={`M${-r} -9.5a${r} ${low} 0 0 0 ${2 * r} 0v4.5a${r} ${low} 0 0 1 ${-2 * r} 0z`}
-        />
-        <path
-          class="room-shine"
-          d={`M${-r + 2.8} ${-r - 4.5}A${r - 2.8} ${r - 2.8} 0 0 1 -3.5 ${-2 * r + 1.3}`}
-        />
-        <g transform={`translate(${n(look.x)} ${n(look.y - r * 1.1)})`}>
-          {[-1, 1].map((side) => (
-            <g key={side} transform={`translate(${side * 4.2} 0)`}>
-              <ellipse
-                class="room-cheek"
-                cx={side * 1.2}
-                cy={5}
-                rx={1.9}
-                ry={1.2}
+        {isAfloat && (
+          <>
+            <clipPath id={line}>
+              <path
+                d={`M-40 -90H40V-2H${r}a${r} ${low} 0 0 1 ${-2 * r} 0H-40z`}
               />
-              <ellipse class="room-eye" rx={3.2} ry={3.7} />
-              <circle
-                class="room-pupil"
-                cx={look.x * 0.18}
-                cy={look.y * 0.25}
-                r={2}
-              />
+            </clipPath>
+            <ellipse class="room-ring" cy={-2} rx={r * 1.35} ry={low * 1.35} />
+          </>
+        )}
+        <g clip-path={isAfloat ? `url(#${line})` : undefined}>
+          <g class={isAfloat ? "room-body is-low" : "room-body"}>
+            <path
+              class="room-walker"
+              style={{ fill: `url(#${skin})` }}
+              d={`M${-r} -2v${-r}a${r} ${r} 0 0 1 ${2 * r} 0v${r}a${r} ${low} 0 0 1 ${-2 * r} 0z`}
+            />
+            <path
+              class="room-scarf"
+              style={{ fill: `url(#${wool})` }}
+              d={`M${-r} -9.5a${r} ${low} 0 0 0 ${2 * r} 0v4.5a${r} ${low} 0 0 1 ${-2 * r} 0z`}
+            />
+            <path
+              class="room-shine"
+              d={`M${-r + 2.8} ${-r - 4.5}A${r - 2.8} ${r - 2.8} 0 0 1 -3.5 ${-2 * r + 1.3}`}
+            />
+            <g transform={`translate(${n(look.x)} ${n(look.y - r * 1.1)})`}>
+              {[-1, 1].map((side) => (
+                <g key={side} transform={`translate(${side * 4.2} 0)`}>
+                  <ellipse
+                    class="room-cheek"
+                    cx={side * 1.2}
+                    cy={5}
+                    rx={1.9}
+                    ry={1.2}
+                  />
+                  <ellipse class="room-eye" rx={3.2} ry={3.7} />
+                  <circle
+                    class="room-pupil"
+                    cx={look.x * 0.18}
+                    cy={look.y * 0.25}
+                    r={2}
+                  />
+                </g>
+              ))}
             </g>
-          ))}
+          </g>
         </g>
+        {isAfloat && (
+          <path
+            class="room-ring"
+            d={`M${-r * 1.35} -2a${r * 1.35} ${low * 1.35} 0 0 0 ${2.7 * r} 0`}
+          />
+        )}
         {beside}
       </g>
     </g>
@@ -176,7 +200,8 @@ export const crateOn = (id: string, [x, y, z]: Spot): IsoItem => ({
   deco: (at) => <Planks at={at} />,
 });
 
-export const flagOn = ([x, y, z]: Spot): IsoItem => ({
+/** `high`: of its pole, in steps. */
+export const flagOn = ([x, y, z]: Spot, high = POLE_HIGH): IsoItem => ({
   id: "flag",
   box: {
     x0: x + POLE.from,
@@ -184,10 +209,10 @@ export const flagOn = ([x, y, z]: Spot): IsoItem => ({
     y0: y + POLE.from,
     y1: y + POLE.to,
     z0: z,
-    z1: z + POLE_HIGH,
+    z1: z + high,
   },
   ghost: true,
-  deco: (at) => <Flag at={at} />,
+  deco: (at) => <Flag at={at} high={high} />,
 });
 
 export const walkerOn = ([x, y, z]: Spot, wear: Wear): IsoItem => ({

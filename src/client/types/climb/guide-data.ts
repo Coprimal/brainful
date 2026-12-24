@@ -5,7 +5,7 @@ import {
   parseBoard,
   type State,
 } from "../../../core/types/climb-sim.ts";
-import type { DemoText, KeyRow } from "../../help/script.ts";
+import type { DemoText, KeyRow, Sign } from "../../help/script.ts";
 import { statesOf } from "./logic.ts";
 
 // The pure part of the Step Up guide: a made-up board (not a level) with the
@@ -54,11 +54,6 @@ export const TEXT: DemoText = {
   en: "Reach the flag. Push crates and use them as steps.",
   vi: "Hãy tới lá cờ. Đẩy thùng để làm bậc mà leo.",
 };
-
-/** A sign over cell `at`, `z` steps up, or an arrow from one to another. */
-export type Sign =
-  | { kind: "yes" | "no"; at: number; z: number }
-  | { kind: "go"; from: [number, number]; to: [number, number] };
 
 /** A rule and its picture: three cells in a row, the walker looks right. */
 export type Rule = {

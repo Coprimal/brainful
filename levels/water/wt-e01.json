@@ -1,0 +1,35 @@
+{
+  "id": "wt-e01",
+  "type": "water",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Turn the valves to set the water. Take every gem, then reach the flag.",
+    "vi": "Xoay van để đặt mực nước. Lấy hết ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "The gem and the flag are one step above you. What could lift you up there?",
+      "vi": "Ngọc và cờ cao hơn bạn một bậc. Cái gì có thể nâng bạn lên đó?"
+    }
+  ],
+  "data": {
+    "ground": [
+      "2211",
+      "2211",
+      "2111",
+      "2100"
+    ],
+    "items": [
+      "F..S",
+      "G...",
+      "....",
+      ".2.."
+    ],
+    "water": 1
+  }
+}

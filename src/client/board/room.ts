@@ -29,7 +29,7 @@ export function reviewMoves<State>(
   return typeof moves === "string" && checkRoom(game, moves).ok ? moves : "";
 }
 
-/** The play after a hint: `on` went on to the next use of the force (or won),
+/** The play after a hint: `on` went on to the next use or goal (or won),
  * `back` went back to an earlier position with a way on. */
 export type Hint = { kind: "on" | "back"; moves: string };
 
@@ -118,7 +118,7 @@ export function createHints<State>(game: RoomGame<State>) {
       if (!m) break;
       on += letter;
       state = m.state;
-      if (m.isUse) break;
+      if (m.isUse || m.isGoal) break;
     }
     return { kind: "on", moves: on };
   };

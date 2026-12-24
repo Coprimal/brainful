@@ -1,0 +1,59 @@
+/* The gauge beside a Water Level board. */
+
+.water-gauge {
+  flex: none;
+  width: 2.2rem;
+  height: 3.1rem;
+}
+
+.water-gauge__glass {
+  fill: var(--board-cell);
+  stroke: var(--board-line-strong);
+  stroke-width: 1.4;
+}
+
+.water-gauge__fill {
+  fill: var(--board-water);
+  opacity: 0.6;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.water-gauge__level path {
+  fill: none;
+  stroke: var(--board-line-strong);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.water-gauge__level text {
+  fill: var(--board-clue-ink);
+  font-size: 11px;
+  font-weight: 500;
+  text-anchor: middle;
+  opacity: 0.65;
+}
+
+.water-gauge__level.is-on path {
+  stroke: var(--board-ink);
+  stroke-width: 2.2;
+}
+
+.water-gauge__level.is-on text {
+  fill: var(--board-ink);
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 1;
+}
+
+@media (min-width: 640px) {
+  .iso .water-gauge {
+    width: 3.7rem;
+    height: 5.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .water-gauge__fill {
+    transition: none;
+  }
+}

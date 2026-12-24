@@ -63,6 +63,53 @@ describe("a step on a 3D board", () => {
   });
 });
 
+describe("a piece that another one lifts", () => {
+  const water = (z: number) => at(0, 0, z);
+  const all = (t: Track) => {
+    const seen: { top: number; swimmer: number; box: number }[] = [];
+    for (; t.todo.length > 0; t = advance(t, 8))
+      seen.push({
+        top: shown(t, "water", 0)?.z ?? 9,
+        swimmer: shown(t, "swimmer", 0.23)?.z ?? 9,
+        box: shown(t, "box", 0.05)?.z ?? 9,
+      });
+    return seen;
+  };
+
+  it("lies on it all the way, and waits where it does not reach it", () => {
+    // The swimmer stands at 1, one step above the water, and ends on its top.
+    const swimmer = at(1.23, 1.23, 1);
+    const box = at(2.05, 2.05, 0);
+    const from = { water: water(0), swimmer, box };
+    const to = {
+      water: water(2),
+      swimmer: { ...swimmer, z: 2, on: "water" },
+      box: { ...box, on: "water" },
+    };
+    const seen = all(send(rest(from), to));
+    expect(seen.length).toBeGreaterThan(20);
+    for (const p of seen) {
+      expect(p.swimmer).toBeCloseTo(Math.max(1, p.top));
+      expect(p.box).toBe(0);
+    }
+    const tops = seen.map((p) => p.top);
+    expect(tops).toEqual([...tops].sort((a, b) => a - b));
+  });
+
+  it("goes down with it and stops on its floor", () => {
+    const box = at(2.05, 2.05, 0);
+    const swimmer = at(1.23, 1.23, 2);
+    const from = { water: water(2), swimmer, box };
+    const to = {
+      water: water(0),
+      swimmer: { ...swimmer, z: 1, on: "water" },
+      box,
+    };
+    for (const p of all(send(rest(from), to)))
+      expect(p.swimmer).toBeCloseTo(Math.max(1, p.top));
+  });
+});
+
 describe("a way with stops on a 3D board", () => {
   // Four cells at the height of a ledge, then down from it.
   const via = [at(-4, 0, 1), at(0, 0, 1)];

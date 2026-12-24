@@ -134,6 +134,8 @@ export type Move<State> = {
   state: State;
   /** It uses what the type is about, not only the feet. */
   isUse: boolean;
+  /** It gets something done on the way: a hint stops here as well. */
+  isGoal?: boolean;
 };
 
 /** What a type makes of a room. `State` is never changed in place. */
