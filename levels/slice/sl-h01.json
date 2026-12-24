@@ -1,0 +1,218 @@
+{
+  "id": "sl-h01",
+  "type": "slice",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "What shape does each cut have? Size and turn do not matter.",
+    "vi": "Mỗi vết cắt có hình gì? Không cần để ý kích thước và hướng xoay."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "Count the flat sides that the plane meets: the cut has as many straight edges.",
+      "vi": "Đếm số mặt phẳng của khối mà nhát cắt đi qua: vết cắt có bấy nhiêu cạnh thẳng."
+    },
+    {
+      "en": "Turn the solid and follow the plane all the way round.",
+      "vi": "Hãy xoay khối và lần theo nhát cắt đi hết một vòng."
+    }
+  ],
+  "data": {
+    "rows": [
+      {
+        "solid": "cube",
+        "cut": {
+          "n": [
+            1,
+            1,
+            1
+          ],
+          "d": 0
+        },
+        "wrong": [
+          {
+            "n": [
+              1,
+              1,
+              1
+            ],
+            "d": 0.4
+          },
+          {
+            "n": [
+              1,
+              1,
+              2
+            ],
+            "d": 0.4
+          },
+          {
+            "n": [
+              1,
+              0,
+              1
+            ],
+            "d": 0
+          }
+        ],
+        "at": 2
+      },
+      {
+        "solid": "octahedron",
+        "cut": {
+          "n": [
+            1,
+            1,
+            1
+          ],
+          "d": 0.4
+        },
+        "wrong": [
+          {
+            "n": [
+              1,
+              1,
+              1
+            ],
+            "d": 0
+          },
+          {
+            "n": [
+              1,
+              1,
+              0
+            ],
+            "d": 0.6
+          },
+          {
+            "n": [
+              1,
+              1,
+              0
+            ],
+            "d": 0
+          }
+        ],
+        "at": 1
+      },
+      {
+        "solid": "prism6",
+        "cut": {
+          "n": [
+            1,
+            0,
+            1
+          ],
+          "d": 0
+        },
+        "wrong": [
+          {
+            "n": [
+              0,
+              0,
+              1
+            ],
+            "d": 0
+          },
+          {
+            "n": [
+              1,
+              0,
+              0
+            ],
+            "d": 0.9
+          },
+          {
+            "n": [
+              1,
+              0,
+              1
+            ],
+            "d": 0.6
+          }
+        ],
+        "at": 3
+      },
+      {
+        "solid": "cylinder",
+        "cut": {
+          "n": [
+            1,
+            0,
+            1
+          ],
+          "d": 0.6
+        },
+        "wrong": [
+          {
+            "n": [
+              1,
+              0,
+              1
+            ],
+            "d": 0
+          },
+          {
+            "n": [
+              1,
+              0,
+              0
+            ],
+            "d": 0.5
+          },
+          {
+            "n": [
+              1,
+              0,
+              1
+            ],
+            "d": 1
+          }
+        ],
+        "at": 0
+      },
+      {
+        "solid": "pyramid",
+        "cut": {
+          "n": [
+            1,
+            1,
+            1
+          ],
+          "d": 0
+        },
+        "wrong": [
+          {
+            "n": [
+              0,
+              0,
+              1
+            ],
+            "d": 0
+          },
+          {
+            "n": [
+              0,
+              1,
+              0
+            ],
+            "d": 0
+          },
+          {
+            "n": [
+              1,
+              0,
+              1
+            ],
+            "d": -0.7
+          }
+        ],
+        "at": 2
+      }
+    ]
+  }
+}

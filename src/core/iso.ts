@@ -86,7 +86,8 @@ export type Face = {
 const EDGE_ON = 0.01;
 /** The two shades of the home view, from how far a side looks to the right. */
 const LIGHT = 0.55;
-const shadeOf = (right: number) => {
+/** The shade of an upright side; `right`: -1 looks left, 1 right. */
+export const shadeOf = (right: number) => {
   const from = -Math.sin(rad(HOME_ANGLE));
   const to = Math.cos(rad(HOME_ANGLE));
   const share = Math.min(1, Math.max(0, (right - from) / (to - from)));

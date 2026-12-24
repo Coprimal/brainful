@@ -47,7 +47,8 @@ export type Scene = {
   mark?: string;
 };
 
-const ink = (color: string, share: number) =>
+/** A color with some ink in it: a darker side, a line. */
+export const ink = (color: string, share: number) =>
   `color-mix(in oklab, var(--board-ink) ${Math.round(share)}%, ${color})`;
 
 const line = (points: readonly Point[]) =>

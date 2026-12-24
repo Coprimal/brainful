@@ -2,8 +2,14 @@ import { HOME_ANGLE, viewSize } from "../../../core/iso.ts";
 import { type Row, solidOf } from "../../../core/types/cubes-sim.ts";
 import { Drawing, IsoPicture } from "../../board/IsoPicture";
 import { GuideTabs } from "../../help/GuideTabs";
-import { RuleRow, Stage, TurnSigns, useFrame } from "../../help/IsoDemo";
-import { Glove } from "../../help/TraceDemo";
+import {
+  Finger,
+  Marks,
+  RuleRow,
+  Stage,
+  TurnSigns,
+  useFrame,
+} from "../../help/IsoDemo";
 import type { Locale } from "../../i18n";
 import { Icon } from "../../ui/Icon";
 import type { GuideProps } from "../registry";
@@ -90,16 +96,7 @@ function Demo({ index, locale }: { index: number; locale: Locale }) {
                 {typeof key === "number" ? key : <Icon name={key} size={13} />}
               </span>
             ))}
-            <span
-              class="cubesg-hand"
-              style={{
-                transform: `translate(${col * 30 + 13}px, ${line * 30 + 15}px)`,
-              }}
-            >
-              <span class={f.isDown ? "is-down" : ""}>
-                <Glove />
-              </span>
-            </span>
+            <Finger x={col * 30 + 13} y={line * 30 + 15} isDown={f.isDown} />
           </div>
         </div>
       </div>
@@ -150,17 +147,6 @@ const HOLE: Row = {
   holes: [{ axis: "x", a: 1, b: 1 }],
 };
 
-/** The numbers of the questions, as above the board. */
-const Marks = () => (
-  <span class="cubesg-marks">
-    {[1, 2, 3].map((n) => (
-      <i key={n} class={n === 2 ? "is-at" : undefined}>
-        {n}
-      </i>
-    ))}
-  </span>
-);
-
 function Rules({ lesson, locale }: { lesson: Lesson; locale: Locale }) {
   switch (lesson.row.kind) {
     case "stack":
@@ -173,7 +159,7 @@ function Rules({ lesson, locale }: { lesson: Lesson; locale: Locale }) {
             <TurnSigns />
           </RuleRow>
           <RuleRow text={RULES.check[locale]}>
-            <span class="cubesg-right">
+            <span class="isog-right">
               {locale === "vi" ? "Đúng 2/3 câu" : "2 of 3 right"}
             </span>
           </RuleRow>

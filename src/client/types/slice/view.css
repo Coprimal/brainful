@@ -1,0 +1,104 @@
+/* The Slices board: a solid with its plane, and the four shapes to choose from.
+   Everything has the same size in every question, so nothing moves. */
+
+.slice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.slice .rounds {
+  max-width: 380px;
+}
+
+/* Nothing on it is dragged: a finger scrolls the page there */
+.slice .iso__board {
+  touch-action: pan-y;
+}
+
+.slice__options {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.slice__option {
+  padding: 0;
+  border: 1px solid var(--board-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--board-cell);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.slice__option:disabled {
+  cursor: default;
+}
+
+.slice__option:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.slice__option[aria-pressed="true"] {
+  --mark: var(--board-accent);
+
+  border-color: var(--mark);
+  background: color-mix(in oklab, var(--mark) 12%, var(--board-cell));
+  box-shadow: inset 0 0 0 1.5px var(--mark);
+}
+
+.slice[data-state="review"] .slice__option[aria-pressed="true"] {
+  --mark: var(--board-ok);
+}
+
+.slice[data-state="review"] .slice__option[aria-pressed="false"] {
+  opacity: 0.55;
+}
+
+/* The shapes of the next question: a short fade, nothing moves */
+.slice__in {
+  display: block;
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .slice__option:not(:disabled):hover {
+    border-color: var(--board-accent);
+  }
+}
+
+/* Phones: the shapes in one row under the turn buttons */
+@media (max-width: 639px) {
+  /* On a low one the picture gets smaller: the shapes stay above the toolbar */
+  .slice .iso__board {
+    max-height: max(160px, calc(100svh - 412px));
+  }
+
+  .slice .iso__turn {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .slice__options {
+    order: 1;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+    max-width: 380px;
+  }
+}
+
+@media (min-width: 640px) {
+  .slice__options {
+    grid-template-columns: repeat(2, 96px);
+    align-self: center;
+  }
+}

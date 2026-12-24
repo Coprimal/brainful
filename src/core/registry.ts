@@ -38,6 +38,7 @@ import * as sequence from "./types/sequence.ts";
 import * as shadow from "./types/shadow.ts";
 import * as shift from "./types/shift.ts";
 import * as sight from "./types/sight.ts";
+import * as slice from "./types/slice.ts";
 import * as slide from "./types/slide.ts";
 import * as stroke from "./types/stroke.ts";
 import * as sudoku6 from "./types/sudoku6.ts";
@@ -123,6 +124,7 @@ export const registry = {
   climb,
   shadow,
   cubes,
+  slice,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;
