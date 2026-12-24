@@ -1,3 +1,5 @@
+import type { RefObject } from "preact";
+import { useRef } from "preact/hooks";
 import { BASE, cellBox, project, type View } from "../../../core/iso.ts";
 import {
   type Board,
@@ -5,7 +7,10 @@ import {
   shadowsOf,
 } from "../../../core/types/shadow-sim.ts";
 import { Grid } from "../../board/Grid";
+import { tick } from "../../board/haptic";
 import type { IsoItem } from "../../board/IsoPicture";
+import { useIsoPointer } from "../../board/isoInput";
+import { cellAt } from "../../board/pointer";
 import { prefersStill } from "../../help/script.ts";
 import { GAP, type Wall, wallsAt } from "./logic.ts";
 import "./shapes.css";
@@ -100,21 +105,39 @@ type PlanProps = {
   cellMax: number;
   isMarked?: (x: number, y: number) => boolean;
   onTap?: (x: number, y: number) => void;
+  onBack?: (x: number, y: number) => void;
 };
 
 /** The building from above, with how high each tower is. */
 export function Plan(props: PlanProps) {
-  const { w, h, cubes, cellMax, isMarked, onTap } = props;
+  const { w, h, cubes, cellMax, isMarked, onTap, onBack } = props;
+  const rootRef = useRef<SVGSVGElement>(null) as RefObject<SVGSVGElement>;
+  const at = (press: PlanProps["onTap"]) =>
+    press &&
+    ((id: string, kind: string) => {
+      tick(kind);
+      press(Number(id) % w, Math.floor(Number(id) / w));
+    });
+  useIsoPointer(rootRef, {
+    enabled: onTap !== undefined,
+    pick: (x, y) => {
+      const r = rootRef.current?.getBoundingClientRect();
+      const c = r && cellAt(r, { x, y }, w, h);
+      return c ? String(c.y * w + c.x) : null;
+    },
+    onTap: at(onTap),
+    onBack: at(onBack),
+  });
   return (
     <div class="shadow-plan" aria-hidden="true">
       <Grid
+        rootRef={rootRef}
         w={w}
         h={h}
         cellMax={cellMax}
         cellProps={(x, y) => ({
           "data-tower": cubes(x, y) > 0 ? "" : undefined,
           "data-hl": isMarked?.(x, y) ? "sel" : undefined,
-          onClick: onTap && (() => onTap(x, y)),
         })}
         renderCell={(x, y) =>
           cubes(x, y) > 0 && (

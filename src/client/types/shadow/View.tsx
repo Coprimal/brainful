@@ -104,6 +104,9 @@ function ShadowBoard(props: ViewProps & { board: Board }) {
   const tap = (cell: number) => {
     if (cell >= 0) build(addTo(board, now.current, cell), cell, false);
   };
+  const takeBack = (cell: number) => {
+    if (cell >= 0) build(takeFrom(now.current, cell), cell, false);
+  };
 
   useEffect(() => {
     if (review) show(reviewed());
@@ -200,6 +203,7 @@ function ShadowBoard(props: ViewProps & { board: Board }) {
         )}
         hasCursor
         onTap={(id) => tap(cellOf(id))}
+        onBack={(id) => takeBack(cellOf(id))}
         onStep={(dir) =>
           setCursor((c) => ({
             cell: c.isShown ? stepFrom(n, c.cell, dir) : c.cell,
@@ -216,6 +220,7 @@ function ShadowBoard(props: ViewProps & { board: Board }) {
           cubes={(x, y) => heights[fromPlan(n, quarter, { x, y })] ?? 0}
           isMarked={(x, y) => isMarked && at.x === x && at.y === y}
           onTap={(x, y) => tap(fromPlan(n, quarter, { x, y }))}
+          onBack={(x, y) => takeBack(fromPlan(n, quarter, { x, y }))}
         />
       </IsoBoard>
       <p class="shadow__over" role="status">

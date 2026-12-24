@@ -63,33 +63,15 @@ export const fewest = (board: Board): number =>
   count(nearest(board, startOf(board)));
 
 /**
- * An easy board: every height is wanted by as many columns as rows, and
- * whatever crossings of the two one takes first, there is one for each. So a
- * player who puts a tower where a column and a row want the same is done
- * without ever taking one back.
+ * An easy board: every height above 1 is wanted by one column and one row, and
+ * a tower stands where they cross. So there is nothing to choose.
  */
-export function isPlain(board: Board): boolean {
-  const { n, top, marked, front, side } = board;
-  const all = Array.from({ length: n }, (_, i) => i);
-  /** Whether every way to pair up these columns and rows uses all of them. */
-  const pairs = (cols: number[], rows: number[]): boolean => {
-    let isStuck = true;
-    for (const x of cols) {
-      for (const y of rows) {
-        if (!marked[y * n + x]) continue;
-        isStuck = false;
-        const isFine = pairs(
-          cols.filter((c) => c !== x),
-          rows.filter((r) => r !== y),
-        );
-        if (!isFine) return false;
-      }
-    }
-    return !isStuck || (cols.length === 0 && rows.length === 0);
-  };
+export function isPlain({ n, top, marked, front, side }: Board): boolean {
   for (let v = 2; v <= top; v++) {
-    const wants = (line: number[]) => all.filter((i) => line[i] === v);
-    if (!pairs(wants(front), wants(side))) return false;
+    const wants = (line: number[]) => line.filter((h) => h === v).length;
+    if (wants(front) === 0 && wants(side) === 0) continue;
+    if (wants(front) !== 1 || wants(side) !== 1) return false;
+    if (!marked[side.indexOf(v) * n + front.indexOf(v)]) return false;
   }
   return true;
 }

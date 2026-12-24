@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import easy from "../../levels/shadow/sd-e01.json" with { type: "json" };
 import hard from "../../levels/shadow/sd-h01.json" with { type: "json" };
 import medium from "../../levels/shadow/sd-m01.json" with { type: "json" };
+import pairs from "../../levels/shadow/sd-m02.json" with { type: "json" };
 import { checkText } from "../../src/client/help/script.ts";
 import {
   BOARD,
@@ -33,7 +34,7 @@ import {
 } from "../../src/core/types/shadow-sim.ts";
 import { fewest } from "../../src/core/types/shadow-solve.ts";
 
-const LEVELS = [easy, medium, hard].map((l) => [l.id, l] as const);
+const LEVELS = [easy, pairs, medium, hard].map((l) => [l.id, l] as const);
 
 describe("shadow hints", () => {
   it.each(LEVELS)("%s: end in a building verify accepts", (_id, level) => {

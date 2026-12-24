@@ -28,12 +28,29 @@ export function useFrame(frames: readonly { ms: number }[]): number {
   return i;
 }
 
-/** The hand, its finger at `p`; `isBack`: it jumps there for a new round. */
-export const Hand = ({ p, isBack }: { p: Point; isBack: boolean }) => (
+/**
+ * The hand, its finger at `p`; `isBack`: it jumps there for a new round;
+ * `isHeld`: it stays down, and a ring closes round the finger.
+ */
+export const Hand = ({
+  p,
+  isBack,
+  isHeld,
+}: {
+  p: Point;
+  isBack: boolean;
+  isHeld?: boolean;
+}) => (
   <g
     class={isBack ? "isog-hand is-back" : "isog-hand"}
     style={{ transform: `translate(${p.x}px, ${p.y}px)` }}
   >
+    {isHeld && (
+      <g class="isog-hold">
+        <circle r={15} />
+        <circle r={15} pathLength={1} />
+      </g>
+    )}
     <foreignObject x={-11} y={-2} width={24} height={30}>
       <Glove />
     </foreignObject>

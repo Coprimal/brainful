@@ -43,6 +43,8 @@ type Props = Scene & {
   /** Only turning is left. */
   review?: boolean;
   onTap?: (id: string) => void;
+  /** Shift and a click, the right button, or a finger held still. */
+  onBack?: (id: string) => void;
   /** An arrow, W, A, S, D (`isRepeat`: held down) or a swipe, on the grid. */
   onStep?: (dir: Dir, isRepeat: boolean) => void;
   /**
@@ -57,7 +59,7 @@ type Props = Scene & {
   /** Drawn behind and in front of the boxes, at every angle of a turn. */
   back?: (view: View) => ComponentChildren;
   over?: (view: View) => ComponentChildren;
-  /** Between the two turn buttons. */
+  /** Between the two turn buttons; beside the board on a wide screen. */
   children?: ComponentChildren;
 };
 
@@ -115,7 +117,7 @@ export function IsoBoard(props: Props) {
     );
     return (hit && items[solid[hit.box] ?? -1]?.id) ?? null;
   };
-  const { onTap, onStep, hasCursor } = props;
+  const { onTap, onBack, onStep, hasCursor } = props;
   useIsoPointer(rootRef, {
     enabled: !review,
     view: goal,
@@ -125,6 +127,12 @@ export function IsoBoard(props: Props) {
       ((id, kind) => {
         tick(kind);
         onTap(id);
+      }),
+    onBack:
+      onBack &&
+      ((id, kind) => {
+        tick(kind);
+        onBack(id);
       }),
     onSwipe:
       onStep && !hasCursor
@@ -158,7 +166,11 @@ export function IsoBoard(props: Props) {
   };
 
   return (
-    <div class="iso">
+    <div
+      class="iso"
+      data-side={props.children ? "" : undefined}
+      style={{ "--iso-w": `${Math.round(size.px)}px` }}
+    >
       <svg
         ref={rootRef}
         class="bf-grid iso__board"

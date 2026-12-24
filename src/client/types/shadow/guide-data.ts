@@ -6,7 +6,7 @@ import {
   startOf,
 } from "../../../core/types/shadow-sim.ts";
 import type { DemoText, KeyRow } from "../../help/script.ts";
-import { addTo } from "./logic.ts";
+import { addTo, takeFrom } from "./logic.ts";
 
 // The pure part of the Shadows guide: a made-up board (not a level) with the
 // taps of the hand, and the rules. No DOM.
@@ -21,14 +21,13 @@ export const BOARD = parseBoard(DATA) as Board;
 
 /**
  * The tapped cells: the tower both walls want 3 of; then one in the wrong
- * column, tapped on until it is back at one cube; then the right one.
+ * column, held until its cube goes again; then the right one.
  */
-const TAPS: readonly { cell: number; ms: number }[] = [
+const TAPS: readonly { cell: number; ms: number; isBack?: boolean }[] = [
   { cell: 5, ms: 700 },
   { cell: 5, ms: 1100 },
   { cell: 1, ms: 1500 },
-  { cell: 1, ms: 700 },
-  { cell: 1, ms: 900 },
+  { cell: 1, ms: 900, isBack: true },
   { cell: 0, ms: 2400 },
 ];
 
@@ -36,6 +35,8 @@ const TAPS: readonly { cell: number; ms: number }[] = [
 export type Frame = {
   heights: Heights;
   at: number;
+  /** The finger is held down there. */
+  isHeld?: boolean;
   solved?: boolean;
   ms: number;
 };
@@ -43,8 +44,9 @@ export type Frame = {
 const framesOf = (): Frame[] => {
   let heights: Heights = startOf(BOARD);
   const out: Frame[] = [{ heights, at: 5, ms: 1100 }];
-  for (const { cell, ms } of TAPS) {
-    heights = addTo(BOARD, heights, cell);
+  for (const { cell, ms, isBack } of TAPS) {
+    if (isBack) out.push({ heights, at: cell, isHeld: true, ms: 900 });
+    heights = isBack ? takeFrom(heights, cell) : addTo(BOARD, heights, cell);
     out.push({ heights, at: cell, ms });
   }
   Object.assign(out[out.length - 1] as Frame, { solved: true });
@@ -68,6 +70,10 @@ export const RULES = {
   tap: {
     en: "Tap a tower for one more cube; a full one starts over.",
     vi: "Chạm tháp để thêm một khối; đầy rồi thì về một.",
+  },
+  take: {
+    en: "Hold a tower, or Shift-click it, to take a cube away.",
+    vi: "Nhấn giữ tháp, hoặc Shift + nhấp chuột, để bớt một khối.",
   },
   floor: {
     en: "Each tower keeps one cube or more; bare floor stays bare.",

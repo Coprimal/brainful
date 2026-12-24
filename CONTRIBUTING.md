@@ -104,7 +104,7 @@ As a guide to sizes:
 | `sequence` | 3 rows of numbers up to 100; each adds, takes away, multiplies or divides by the same all the way | 4 rows; also steps that grow, two steps in turn, and the sum of the two before | 5 rows; multiply and add together or in turn, steps that are multiplied, three steps in turn, two rows mixed |
 | `labyrinth` | 6×6; no wrong way goes deeper than 3 cells, so each dead end is seen at a glance | 9×9; two or three wrong ways of 4 cells and more, the deepest 6 to 12 | 16×16, 60 steps and more; four or more such wrong ways, the deepest 30 cells and more |
 | `climb` | 4×4, 1 crate, up to 8 moves with one push | 5×5, 2 crates that are both needed, 5 to 7 pushes, about 20 moves; nearly half of the pushes lose, and the order of the crates matters | 6×6, 3 crates, 10 pushes and more, 30 moves and more; a crate has two jobs one after the other, or crates have to be put on top of each other |
-| `shadow` | 3×3, every height is wanted by as many columns as rows, and any way to pair them works | 4×4; the pairs of one or two heights can be chosen wrongly, which costs a cube or more | 5×5, heights up to 4; two heights are wanted on one wall only, and about 1 choice of pairs in 8 works |
+| `shadow` | 3×3 or 4×4, up to 6 cubes to add; every height above 1 is wanted by one column and one row only, and a tower stands where they cross | 3×3 or 4×4; two columns and two rows want the same height, so the player has to pair them, and on 4×4 a wrong pair costs a cube or more | 5×5, heights up to 4; two heights are wanted on one wall only, and about 1 choice of pairs in 8 works |
 
 ### The puzzle data
 

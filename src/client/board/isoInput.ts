@@ -3,20 +3,25 @@ import { useEffect, useRef } from "preact/hooks";
 import { type Dir, type Point, screenDir, type View } from "../../core/iso.ts";
 import { TAP_SLOP_PX } from "./pointer.ts";
 
-// Touch and mouse on a 3D board: a tap on a face, or a swipe as a direction of
-// the grid. The flat boards' pointer code needs a flat grid.
+// Touch and mouse on a 3D board: a tap on a face, a press that takes back, or a
+// swipe as a direction of the grid. The flat boards' pointer code needs a flat
+// grid.
 
 /** A finger that went this far has shown its direction (px). */
 const SWIPE_PX = 14;
+/** A finger held still this long takes back (ms); the same as on Balance. */
+const HOLD_MS = 450;
 
 export type IsoPointerOptions = {
   /** When false every event is ignored. */
   enabled?: boolean;
   /** At the angle the board turns to, for a swipe. */
-  view: View;
+  view?: View;
   /** What is drawn under a client point now. */
   pick: (x: number, y: number) => string | null;
   onTap?: (id: string, pointerType: string) => void;
+  /** Shift or Ctrl and a click, the right button, or a finger held still. */
+  onBack?: (id: string, pointerType: string) => void;
   /** One step as soon as the direction is clear, one for each swipe. */
   onSwipe?: (dir: Dir, pointerType: string) => void;
 };
@@ -31,9 +36,12 @@ export function attachIsoPointer(
   // What was under the finger when it came down: the board may turn meanwhile.
   let hit: string | null = null;
   let isDone = false;
+  let isBack = false;
+  let timer = 0;
 
   const swipe = (e: PointerEvent, min: number) => {
     const { view, onSwipe } = getOpts();
+    if (!view) return;
     const [dx, dy] = [e.clientX - start.x, e.clientY - start.y];
     const dir = screenDir(view, dx, dy, min);
     if (!dir) return;
@@ -44,11 +52,25 @@ export function attachIsoPointer(
   const down = (e: PointerEvent) => {
     const o = getOpts();
     if (o.enabled === false || !e.isPrimary) return;
-    if (e.pointerType === "mouse" && e.button !== 0) return;
+    const isMouse = e.pointerType === "mouse";
+    isBack =
+      o.onBack !== undefined &&
+      isMouse &&
+      (e.button === 2 || (e.button === 0 && (e.shiftKey || e.ctrlKey)));
+    if (isMouse && e.button !== 0 && !isBack) return;
+    clearTimeout(timer);
     active = e.pointerId;
     start = { x: e.clientX, y: e.clientY };
     hit = o.pick(e.clientX, e.clientY);
     isDone = false;
+    if (o.onBack && !isMouse && hit !== null) {
+      timer = window.setTimeout(() => {
+        const { enabled, onBack } = getOpts();
+        if (active === null || hit === null || enabled === false) return;
+        isDone = true;
+        onBack?.(hit, e.pointerType);
+      }, HOLD_MS);
+    }
     try {
       el.setPointerCapture(e.pointerId);
     } catch {
@@ -56,24 +78,38 @@ export function attachIsoPointer(
     }
   };
 
+  const away = (e: PointerEvent) =>
+    Math.hypot(e.clientX - start.x, e.clientY - start.y);
+
   const move = (e: PointerEvent) => {
     if (e.pointerId !== active || isDone || getOpts().enabled === false) return;
+    if (away(e) >= TAP_SLOP_PX) clearTimeout(timer);
     if (getOpts().onSwipe) swipe(e, SWIPE_PX);
   };
 
   const up = (e: PointerEvent) => {
     if (e.pointerId !== active) return;
     active = null;
-    const { enabled, onTap, onSwipe } = getOpts();
+    clearTimeout(timer);
+    const { enabled, onTap, onBack, onSwipe } = getOpts();
     if (enabled === false || isDone) return;
-    const far = Math.hypot(e.clientX - start.x, e.clientY - start.y);
-    if (far < TAP_SLOP_PX) {
-      if (hit !== null) onTap?.(hit, e.pointerType);
+    if (away(e) < TAP_SLOP_PX) {
+      if (hit !== null) (isBack ? onBack : onTap)?.(hit, e.pointerType);
     } else if (onSwipe) swipe(e, TAP_SLOP_PX);
   };
 
   const cancel = (e: PointerEvent) => {
-    if (e.pointerId === active) active = null;
+    if (e.pointerId !== active) return;
+    active = null;
+    clearTimeout(timer);
+  };
+
+  /** No menu, and no text selected from the last click to here. */
+  const quiet = (e: Event) => {
+    const { enabled, onBack } = getOpts();
+    if (!onBack || enabled === false) return;
+    if (e.type === "contextmenu" || (e as MouseEvent).shiftKey)
+      e.preventDefault();
   };
 
   el.addEventListener("pointerdown", down as EventListener);
@@ -81,7 +117,12 @@ export function attachIsoPointer(
   el.addEventListener("pointerup", up as EventListener);
   el.addEventListener("pointercancel", cancel as EventListener);
   el.addEventListener("lostpointercapture", cancel as EventListener);
+  el.addEventListener("contextmenu", quiet);
+  el.addEventListener("mousedown", quiet);
   return () => {
+    clearTimeout(timer);
+    el.removeEventListener("contextmenu", quiet);
+    el.removeEventListener("mousedown", quiet);
     el.removeEventListener("pointerdown", down as EventListener);
     el.removeEventListener("pointermove", move as EventListener);
     el.removeEventListener("pointerup", up as EventListener);

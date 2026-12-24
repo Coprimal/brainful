@@ -30,6 +30,26 @@
   overflow: visible;
 }
 
+.isog-hold {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 6;
+}
+
+.isog-hold circle + circle {
+  stroke: var(--board-accent);
+  stroke-width: 4;
+  stroke-dasharray: 1;
+  transform: rotate(-90deg);
+  animation: isog-hold 700ms linear both;
+}
+
+@keyframes isog-hold {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
 .isog-strip {
   display: flex;
   flex: none;

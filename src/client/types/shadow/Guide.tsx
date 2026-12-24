@@ -34,7 +34,7 @@ function Room(props: {
   board: Board;
   heights: Heights;
   scale: number;
-  hand?: { cell: number; isBack: boolean };
+  hand?: { cell: number; isBack: boolean; isHeld?: boolean };
 }) {
   const { board, heights, hand } = props;
   const { n } = board;
@@ -57,6 +57,7 @@ function Room(props: {
                 heights[hand.cell] ?? 0,
               )}
               isBack={hand.isBack}
+              isHeld={hand.isHeld}
             />
           )}
         </>
@@ -75,7 +76,7 @@ function Demo() {
         board={BOARD}
         heights={f.heights}
         scale={0.76}
-        hand={{ cell: f.at, isBack: i === 0 }}
+        hand={{ cell: f.at, isBack: i === 0, isHeld: f.isHeld }}
       />
     </Stage>
   );
@@ -89,7 +90,7 @@ const Towers = (props: { row: readonly number[]; isStep?: boolean }) => (
   <IsoPicture
     w={3}
     h={1}
-    top={2}
+    top={Math.max(...props.row)}
     items={props.row.flatMap((h, i) =>
       props.isStep && h === 0 ? [] : towerAt(i, i, 0, h),
     )}
@@ -116,6 +117,9 @@ export default function ShadowGuide({ locale }: GuideProps) {
         <RuleRow text={RULES.tap[locale]}>
           <Towers row={[1, 0, 2]} isStep />
         </RuleRow>
+        <RuleRow text={RULES.take[locale]}>
+          <Towers row={[2, 0, 1]} isStep />
+        </RuleRow>
         <RuleRow text={RULES.floor[locale]}>
           <Towers row={[2, 0, 1]} />
         </RuleRow>
@@ -125,7 +129,7 @@ export default function ShadowGuide({ locale }: GuideProps) {
         <RuleRow text={RULES.plan[locale]}>
           <Plan w={3} h={2} cellMax={22} cubes={(x, y) => PLAN[y]?.[x] ?? 0} />
         </RuleRow>
-        <RuleRow text={RULES.turn[locale]}>
+        <RuleRow isWide text={RULES.turn[locale]}>
           <TurnSigns />
         </RuleRow>
       </ul>

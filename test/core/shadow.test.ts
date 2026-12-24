@@ -139,11 +139,11 @@ describe("shadow solve", () => {
 });
 
 describe("shadow direct", () => {
-  it("takes boards where every crossing is right", () => {
+  it("takes boards where no height leaves a choice", () => {
     expect(direct(PAIRS)).toBe(true);
-    // Two of each want 3, and the corner taken first leaves the others apart.
-    const trap = { plan: ["##.", "#..", "..#"], front: [3, 3, 1] };
-    expect(direct({ ...trap, side: [3, 3, 1] })).toBe(false);
+    // Two columns and two rows want 3: which goes with which?
+    const two = { plan: ["###", "###", "..#"], front: [3, 3, 1] };
+    expect(direct({ ...two, side: [3, 3, 1] })).toBe(false);
     // A row wants 2 and no column does.
     const plan = ["###", "###", "###"];
     expect(direct({ plan, front: [3, 1, 1], side: [3, 2, 1] })).toBe(false);
