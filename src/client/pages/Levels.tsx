@@ -270,6 +270,7 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
       {helpOpen && (
         <HelpDialog
           guide={client.guide}
+          typeName={client.name.en}
           complex={client.complexGuide}
           onClose={() => setHelpOpen(false)}
         />

@@ -29,3 +29,27 @@ export function problemUrl(
 `;
   return `${NEW_ISSUE}?${new URLSearchParams({ title: `[${name}] `, body })}`;
 }
+
+/** The same for the guide of a type, "How to play", read on `level` if any. */
+export function guideUrl(
+  typeName: string,
+  origin: string,
+  level?: { id: string; label: string },
+): string {
+  const name = level ? `${typeName} ${level.label}` : typeName;
+  // The label only in the title: a player's own title is no Markdown of ours.
+  const body = `**Reason** (what is unclear?)
+
+
+
+**Suggestion** (how could it be better?)
+
+
+
+---
+- Game: ${typeName}
+${level ? `- Level: ${origin}/play/${level.id}\n` : ""}- Version: ${version}
+`;
+  const title = `[${name}] How to play: `;
+  return `${NEW_ISSUE}?${new URLSearchParams({ title, body })}`;
+}

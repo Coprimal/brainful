@@ -1,10 +1,12 @@
 import type { ComponentType } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { useLocale, useT } from "../i18n";
+import { guideUrl } from "../level/feedback.ts";
 import { useModal } from "../modal";
 import type { ClientType, GuideProps } from "../types/registry";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
+import { GuideFeedback } from "./GuideFeedback";
 import { KeysPopover } from "./KeysPopover";
 import { type KeyRow, prefersStill } from "./script";
 import { StepsContext } from "./steps";
@@ -18,6 +20,10 @@ import "../level/strings";
 
 type Props = {
   guide: ClientType["guide"];
+  /** In English, as the feedback's issue is. */
+  typeName: string;
+  /** The level the feedback names; none for one that is not public. */
+  level?: { id: string; label: string };
   /** The level it is opened on; none on the pages of a whole type. */
   data?: unknown;
   /** The guide has steps: Back and Next show. */
@@ -29,6 +35,8 @@ type Props = {
 
 export function HelpDialog({
   guide,
+  typeName,
+  level,
   data,
   complex,
   clockRuns,
@@ -128,6 +136,7 @@ export function HelpDialog({
                 {t("help.replay")}
               </Button>
             )}
+            <GuideFeedback href={guideUrl(typeName, location.origin, level)} />
           </div>
           {complex && Guide && (
             <Button
