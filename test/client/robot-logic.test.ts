@@ -15,6 +15,7 @@ import {
   emptyOf,
   filmOf,
   nextHint,
+  PLAIN,
   type Program,
   panelOf,
   type RobotData,
@@ -63,6 +64,8 @@ describe("robot: writing a program", () => {
     expect(use(p, at(0, 1), "L")[0]?.[1]).toBe("rL");
     expect(use(p, at(0, 1), "b")[0]?.[1]).toBe("bF");
     expect(use(p, at(0, 1), "r")[0]?.[1]).toBe("F");
+    expect(use(p, at(0, 1), PLAIN)[0]?.[1]).toBe("F");
+    expect(use(emptyOf(E), at(0, 1), PLAIN)[0]?.[1]).toBe("");
     expect(use(p, at(0, 1), "")[0]?.[1]).toBe("");
     const q = swap(use(p, at(0, 4), "L"), at(0, 1), at(0, 4));
     expect(q[0]).toEqual(["", "L", "", "", "rF"]);
@@ -85,9 +88,20 @@ describe("robot: writing a program", () => {
     });
   });
 
+  it("offers white beside the colors, and only there", () => {
+    const tools = (d: RobotData) => panelOf(d).tools.map((t) => t.tool);
+    expect(tools(M)).not.toContain(PLAIN);
+    expect(tools(hard.data as RobotData).slice(-4)).toEqual([
+      "r",
+      "g",
+      "b",
+      PLAIN,
+    ]);
+  });
+
   it("finds each slot and each tool where it is drawn", () => {
     const wide: RobotData = { ...M, slots: [8, 1, 8] };
-    for (const d of [E, M, wide]) {
+    for (const d of [E, M, wide, hard.data as RobotData]) {
       const panel = panelOf(d);
       for (const t of panel.tools) {
         expect(toolAt(panel, t)).toBe(t.tool);

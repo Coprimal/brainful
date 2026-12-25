@@ -113,6 +113,13 @@ export const LESSONS: readonly Lesson[] = [
           vi: "Chọn màu cho ô trước, rồi chọn lệnh.",
         },
       },
+      {
+        codes: [""],
+        text: {
+          en: "Tap white to take the color off the slot.",
+          vi: "Chọn màu trắng để bỏ màu của ô.",
+        },
+      },
     ],
   },
 ];
