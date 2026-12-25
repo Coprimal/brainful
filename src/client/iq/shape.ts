@@ -9,9 +9,12 @@ export const HALF =
 export const FOLDS =
   "M97 50C87 50 80 44 80 34M37 42C46 39 55 44 56 53M20 76C29 67 43 69 47 79 50 88 44 96 35 95M97 84C83 86 70 80 69 69 69 61 75 57 81 60M50 143C45 132 52 121 63 123M97 116C85 111 73 117 73 129M60 103C67 95 79 96 84 104";
 
-/** One wave after the other, 100 wide each, over all that is below them. */
+/**
+ * One wave after the other, 100 wide each, over all that is below them: as
+ * many as cover the brain while they run two waves to the left.
+ */
 export const WAVES =
-  "M-100 0q25-8 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0V200H-100Z";
+  "M-100 0q25-8 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0V200H-100Z";
 
 /** How high the waves are: empty at 0, full at 100, crests and troughs too. */
 export const waveAt = (level: number): number => 164 - 1.61 * level;

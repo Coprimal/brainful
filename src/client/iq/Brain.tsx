@@ -13,7 +13,7 @@ const Both = ({ d, class: name }: { d: string; class?: string }) => (
 
 /**
  * A brain filled up to `level` (0 to 100) like a glass. `flow`: how far the
- * waves have run, in wavelengths.
+ * waves have run, in wavelengths; they also run on by themselves (iq.css).
  */
 export function Brain({ level, flow = 0 }: { level: number; flow?: number }) {
   const id = useId();
@@ -27,7 +27,11 @@ export function Brain({ level, flow = 0 }: { level: number; flow?: number }) {
     >
       <defs>
         <clipPath id={`${id}w`}>
-          <path d={WAVES} transform={`translate(${-100 * (flow % 1)} ${y})`} />
+          <path
+            class="iq-brain__wave"
+            d={WAVES}
+            transform={`translate(${-100 * (flow % 1)} ${y})`}
+          />
         </clipPath>
         <clipPath id={`${id}h`}>
           <path d={HALF} />

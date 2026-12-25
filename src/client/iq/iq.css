@@ -330,6 +330,20 @@
   overflow: visible;
 }
 
+/* The waves run on, one further each time: `translate` adds to the place the
+   picture gives them (its `transform`) */
+@media (prefers-reduced-motion: no-preference) {
+  .iq-brain__wave {
+    animation: iq-brain-wave 7s linear infinite;
+  }
+}
+
+@keyframes iq-brain-wave {
+  to {
+    translate: -100px 0;
+  }
+}
+
 .iq-brain__empty {
   fill: var(--surface);
   stroke: var(--navy-200);
