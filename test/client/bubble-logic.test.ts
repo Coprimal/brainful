@@ -11,9 +11,10 @@ import {
   TURN_BOARD,
 } from "../../src/client/types/bubble/guide-data.ts";
 import {
-  blowable,
+  besideOf,
   heldBy,
   letterOn,
+  liftable,
 } from "../../src/client/types/bubble/logic.ts";
 import {
   cellOf,
@@ -122,18 +123,19 @@ describe("the bubble board", () => {
     items: ["SB.B", "...F"],
   }) as Loft;
 
-  it("pushes the crate beside the walker, and lifts it by its small bubble", () => {
+  it("pushes the crate beside the walker, and lifts it by its sign", () => {
     const { start } = gameOf(ROW);
     expect(letterOn(ROW, start, "crate 0")).toBe("R");
-    expect(letterOn(ROW, start, "blow 0")).toBe("1");
+    expect(letterOn(ROW, start, "blow 0 1")).toBe("1");
     expect(letterOn(ROW, start, "crate 1")).toBe("2");
-    expect(blowable(ROW, start)).toEqual([0]);
+    expect(besideOf(ROW, start)).toEqual([0]);
+    expect(liftable(ROW, start)).toEqual([0, 1]);
   });
 
   it("blows the bubble of a crate too high to step on", () => {
     const state = stateOf(gameOf(ROW), "1");
     expect(letterOn(ROW, state, "crate 0")).toBe("1");
-    expect(blowable(ROW, state)).toEqual([]);
+    expect(besideOf(ROW, state)).toEqual([]);
   });
 
   it("names the crate that is held down", () => {
@@ -143,6 +145,7 @@ describe("the bubble board", () => {
       { cell: 3, z: 0 },
     ];
     expect(heldBy(ROW, { at: 0, crates, up: -1 }, 0)).toBe(0);
+    expect(liftable(ROW, { at: 0, crates, up: -1 })).toEqual([1, 2]);
     const lifted = [{ cell: 1, z: 1 }, { cell: 1, z: 2 }, crates[2]];
     const state = { at: 0, crates: lifted as State["crates"], up: 0 };
     // The bubble below can't pop, whichever crate asks for a new one.

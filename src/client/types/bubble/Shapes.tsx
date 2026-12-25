@@ -5,7 +5,7 @@ import {
   type Loft,
   type State,
 } from "../../../core/types/bubble-sim.ts";
-import { line, xy } from "../../board/faces.ts";
+import { facesOf, line, type OnFace, xy } from "../../board/faces.ts";
 import type { At, IsoItem } from "../../board/IsoPicture";
 import type { Bump as Refused } from "../../board/RoomBoard";
 import {
@@ -15,19 +15,27 @@ import {
   Planks,
   walkerOn,
 } from "../../board/RoomPieces";
-import { blowable, crateOfLetter, facingOf, heldBy } from "./logic.ts";
+import {
+  besideOf,
+  crateOfLetter,
+  facingOf,
+  heldBy,
+  liftable,
+} from "./logic.ts";
 import "./shapes.css";
 
 // The boxes of a Bubbles board, for the view and the guide: the floor, the
-// crates, the bubble round one of them with its shade below, the small bubbles
-// over the crates beside the walker, the flag and the walker.
+// crates with a sign on those that a bubble can lift, the bubble round one of
+// them with its shade below, the flag and the walker.
+
+type Spot = readonly [x: number, y: number, z: number];
 
 const WIDE = 1 - 2 * BOX_INSET;
 /** The bubble goes clear round a crate. */
 const ROUND = 0.75 * UNIT;
-/** How high a small bubble hangs over its crate, and its half width there. */
-const HANG = 0.3;
-const SMALL = 0.22;
+/** The half width of the sign on a crate, and how far its box stands out. */
+const SIGN = 0.29;
+const THIN = 0.03;
 /** How far a crate that is held down leans up, in steps. */
 const LEAN = 0.12;
 
@@ -58,28 +66,82 @@ const Bubble = ({ r }: { r: number }) => (
   </>
 );
 
-/** The small bubble that a tap blows, or bursts. */
-const Small = ({ at, isUp }: { at: At; isUp: boolean }) => (
-  <g transform={`translate(${xy(at(SMALL, SMALL, SMALL))})`}>
-    {isUp ? (
-      <>
-        <circle class="bubble-dot is-up" r={13} />
-        <path
-          class="bubble-burst"
-          d="M0 -4V-9M0 4V9M-4 0H-9M4 0H9M-3 -3L-6.200 -6.200M3 3L6.200 6.200M-3 3L-6.200 6.200M3 -3L6.200 -6.200"
-        />
-      </>
-    ) : (
-      <>
-        <circle class="bubble-dot" r={12} />
-        <path
-          class="bubble-dot__gleam"
-          d="M-8 -2.500A8.400 8.400 0 0 1 -2.500 -8"
-        />
-      </>
-    )}
-  </g>
-);
+/** The top turned by quarters until what is written on it can be read. */
+function readable(on: OnFace): OnFace {
+  const ways: OnFace[] = [
+    on,
+    (u, v) => on(1 - v, u),
+    (u, v) => on(1 - u, 1 - v),
+    (u, v) => on(v, 1 - u),
+  ];
+  // How far its lines run to the right, and how far its height goes up.
+  const ease = (way: OnFace) => {
+    const o = way(0, 0);
+    return way(1, 0).x - o.x + (o.y - way(0, 1).y);
+  };
+  return ways.reduce((a, b) => (ease(b) > ease(a) + 0.01 ? b : a));
+}
+
+/**
+ * Printed on every side of a crate that a bubble can lift, and on its top while
+ * nobody stands there: a bubble, or a burst on the crate that is in one.
+ */
+function Signs(props: { at: At; n: number; isUp: boolean; hasTop: boolean }) {
+  const [left, right, top] = facesOf(props.at, WIDE, 1) as [
+    OnFace,
+    OnFace,
+    OnFace,
+  ];
+  const faces = props.hasTop ? [left, right, readable(top)] : [left, right];
+  return (
+    <>
+      {faces.map((on, i) => {
+        const [o, u, v] = [on(0, 1), on(1, 1), on(0, 0)];
+        const flat = [u.x - o.x, u.y - o.y, v.x - o.x, v.y - o.y]
+          .map((d) => (d / 100).toFixed(4))
+          .join(" ");
+        return (
+          <g key={i} transform={`matrix(${flat} ${xy(o)})`}>
+            <circle
+              class={props.isUp ? "bubble-sign is-up" : "bubble-sign"}
+              cx={50}
+              cy={50}
+              r={100 * SIGN}
+            />
+            <path
+              class="bubble-sign__mark"
+              d={
+                props.isUp
+                  ? "M50 41V31M50 59V69M41 50H31M59 50H69M43.600 43.600L36.600 36.600M56.400 56.400L63.400 63.400M43.600 56.400L36.600 63.400M56.400 43.600L63.400 36.600"
+                  : "M32 46A18.500 18.500 0 0 1 46 32"
+              }
+            />
+            <text class="bubble-sign__key" x={50} y={64}>
+              {props.n + 1}
+            </text>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+/** Where a tap finds the signs of a crate: thin boxes on its faces. */
+function signsOf(n: number, [x, y, z]: Spot): IsoItem[] {
+  const [a, b] = [0.5 - SIGN, 0.5 + SIGN];
+  const [low, high] = [BOX_INSET - THIN, 1 - BOX_INSET + THIN];
+  const side = { z0: z + a, z1: z + b };
+  const wide = { x0: x + a, x1: x + b };
+  const deep = { y0: y + a, y1: y + b };
+  const boxes = [
+    { ...side, ...deep, x0: x + low, x1: x + BOX_INSET },
+    { ...side, ...deep, x0: x + 1 - BOX_INSET, x1: x + high },
+    { ...side, ...wide, y0: y + low, y1: y + BOX_INSET },
+    { ...side, ...wide, y0: y + 1 - BOX_INSET, y1: y + high },
+    { ...wide, ...deep, z0: z + 1, z1: z + 1 + THIN },
+  ];
+  return boxes.map((box, i) => ({ id: `blow ${n} ${i}`, box }));
+}
 
 /** Everything on the board; one of a guide may do without a flag (-1). */
 export function itemsOf(
@@ -95,34 +157,30 @@ export function itemsOf(
   const asked = crateOfLetter(bump?.letter ?? "");
   const held = asked < 0 ? -1 : heldBy(loft, state, asked);
 
+  const on = crateUnder(loft, crates, at);
+  const canLift = liftable(loft, state);
+
   const boxes = crates.map(({ cell, z }, n): IsoItem => {
     const item = crateOn(`crate ${n}`, spot(cell, z));
     return {
       ...item,
       nudge:
         bump && n === held ? { x: 0, y: 0, z: LEAN, n: bump.n } : undefined,
-      deco: (p) => {
-        const mid = p(WIDE / 2, WIDE / 2, 1);
-        return (
-          <>
-            <Planks at={p} />
-            {n === up && (
-              <g transform={`translate(${xy(p(WIDE / 2, WIDE / 2, 0.5))})`}>
-                <g class="bubble-ball">
-                  <Bubble r={ROUND} />
-                </g>
+      deco: (p) => (
+        <>
+          <Planks at={p} />
+          {canLift.includes(n) && (
+            <Signs at={p} n={n} isUp={n === up} hasTop={n !== on} />
+          )}
+          {n === up && (
+            <g transform={`translate(${xy(p(WIDE / 2, WIDE / 2, 0.5))})`}>
+              <g class="bubble-ball">
+                <Bubble r={ROUND} />
               </g>
-            )}
-            {/* On the front edge, clear of the small bubble. */}
-            <g class="bubble-key">
-              <circle cx={mid.x} cy={mid.y + 11} r={9} />
-              <text x={mid.x} y={mid.y + 15}>
-                {n + 1}
-              </text>
             </g>
-          </>
-        );
-      },
+          )}
+        </>
+      ),
     };
   });
 
@@ -148,27 +206,21 @@ export function itemsOf(
       });
   }
 
-  const small = blowable(loft, state).flatMap((n): IsoItem[] => {
+  // Beside the walker a tap on the crate is a step, and one on its sign is not.
+  const signs = besideOf(loft, state).flatMap((n) => {
     const crate = crates[n];
-    if (!crate) return [];
-    const [x, y, z] = spot(crate.cell, crate.z + 1 + HANG);
-    return [
-      {
-        id: `blow ${n}`,
-        box: cellBox(x, y, z, z + 2 * SMALL, 0.5 - SMALL),
-        deco: (p) => <Small at={p} isUp={n === up} />,
-      },
-    ];
+    return crate && canLift.includes(n)
+      ? signsOf(n, spot(crate.cell, crate.z))
+      : [];
   });
 
-  const on = crateUnder(loft, crates, at);
   const isStep = bump !== null && asked < 0;
   const look = facingOf(isStep ? bump.letter : moves);
   return [
     ...ground.map((z, cell) => blockOn(`cell ${cell}`, spot(cell, z))),
     ...shades,
     ...boxes,
-    ...small,
+    ...signs,
     ...(flag < 0 ? [] : [flagOn(spot(flag, ground[flag] ?? 0))]),
     {
       ...walkerOn(spot(at, heightOf(loft, crates, at)), {

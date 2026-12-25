@@ -27,8 +27,8 @@ function stepTo(loft: Loft, { at, crates }: State, n: number): Dir | null {
 
 /**
  * The move of a tapped item: a crate gets its bubble or loses it, but one
- * beside the walker is a cell to step to, like any other. The small bubble over
- * that one ("blow n") does it there.
+ * beside the walker is a cell to step to, like any other. The sign on that one
+ * ("blow n") does it there.
  */
 export function letterOn(
   loft: Loft,
@@ -42,14 +42,13 @@ export function letterOn(
   return stepTo(loft, state, n) ?? String(n + 1);
 }
 
-/** The crates that show a small bubble: their own tap is a step. */
-export const blowable = (loft: Loft, state: State): number[] =>
-  [...state.crates.keys()].filter(
-    (n) =>
-      stepTo(loft, state, n) !== null &&
-      crateUnder(loft, state.crates, state.crates[n]?.cell ?? -1) === n &&
-      toggle(loft, state, n) !== null,
-  );
+/** The crates whose bubble can come, or pop. */
+export const liftable = (loft: Loft, state: State): number[] =>
+  [...state.crates.keys()].filter((n) => toggle(loft, state, n) !== null);
+
+/** The crates whose own tap is a step. */
+export const besideOf = (loft: Loft, state: State): number[] =>
+  [...state.crates.keys()].filter((n) => stepTo(loft, state, n) !== null);
 
 /** The crate that has another one on it, so that the bubble of n can't come. */
 export function heldBy(loft: Loft, { crates, up }: State, n: number): number {

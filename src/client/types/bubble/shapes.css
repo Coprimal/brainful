@@ -32,27 +32,27 @@
   }
 }
 
-/* Over a crate beside the walker: a tap blows its bubble or bursts it */
-.bubble-dot {
-  fill: color-mix(in oklab, var(--board-path) 22%, var(--board-cell));
+/* Printed on a crate, 100 units to a side: a bubble can lift it */
+.bubble-sign {
+  fill: color-mix(in oklab, var(--board-path) 42%, var(--board-cell));
   stroke: color-mix(in oklab, var(--board-ink) 18%, var(--board-path));
-  stroke-width: 2;
+  stroke-width: 5;
 }
 
-.bubble-dot.is-up {
+.bubble-sign.is-up {
   fill: var(--board-cell);
 }
 
-.bubble-dot__gleam,
-.bubble-burst {
+.bubble-sign__mark {
   fill: none;
   stroke: var(--board-cell);
-  stroke-width: 2.6;
+  stroke-width: 7;
   stroke-linecap: round;
 }
 
-.bubble-burst {
+.is-up + .bubble-sign__mark {
   stroke: color-mix(in oklab, var(--board-ink) 30%, var(--board-path));
+  stroke-width: 6;
 }
 
 /* Under the crate in the air */
@@ -61,24 +61,21 @@
   opacity: 0.2;
 }
 
-/* The key of a crate, once the keys are in use */
-.bubble-key {
+/* The key of a crate stands in its sign, once the keys are in use */
+.bubble-sign__key {
   display: none;
-}
-
-.bubble-key circle {
-  fill: color-mix(in oklab, var(--board-ink) 62%, var(--board-sym-a));
-}
-
-.bubble-key text {
-  fill: var(--board-cell);
-  font-size: 12px;
+  fill: color-mix(in oklab, var(--board-ink) 80%, var(--board-path));
+  font-size: 40px;
   font-weight: 700;
   text-anchor: middle;
 }
 
-[data-kbd] .bubble-key {
+[data-kbd] .bubble-sign__key {
   display: block;
+}
+
+[data-kbd] .bubble-sign__mark {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
