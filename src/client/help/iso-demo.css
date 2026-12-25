@@ -105,6 +105,11 @@
   width: 80px;
 }
 
+/* A bent arrow may rise a little over its picture */
+.isog-strip svg {
+  overflow: visible;
+}
+
 .isog-turn {
   display: grid;
   place-items: center;
@@ -149,10 +154,15 @@
 
 .isog-go path {
   fill: none;
-  stroke: var(--board-ink);
-  stroke-width: 4.5;
+  stroke: color-mix(in oklab, var(--board-ink) 18%, var(--board-path));
+  stroke-width: 5;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.isog-go .is-edge path {
+  stroke: var(--board-cell);
+  stroke-width: 10;
 }
 
 /* Two rules side by side where the dialog has room for them */

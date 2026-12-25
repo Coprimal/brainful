@@ -142,7 +142,7 @@ const DRIVEN: readonly Rule[] = [
     items: ".-.",
     at: 0,
     dir: "R",
-    signs: [{ kind: "go", from: [0.7, 0.9], to: [1.4, 1.5] }],
+    signs: [{ kind: "go", from: [0.55, 1.15], to: [1.5, 1.1] }],
   },
 ];
 
@@ -196,7 +196,7 @@ const common = (isPulled: boolean): Rule[] => {
           items: "+...",
           at: 3,
           dir: "L",
-          signs: [{ kind: "go", from: [2.5, 1.4], to: [2.5, 0.4] }],
+          signs: [{ kind: "move", from: [2.5, 1.4], to: [2.5, 0.4] }],
         }
       : {
           text: PIT,
@@ -204,7 +204,7 @@ const common = (isPulled: boolean): Rule[] => {
           items: ".-...",
           at: 0,
           dir: "R",
-          signs: [{ kind: "go", from: [3.5, 1.4], to: [3.5, 0.4] }],
+          signs: [{ kind: "move", from: [3.5, 1.4], to: [3.5, 0.4] }],
         },
     {
       text: {
@@ -215,7 +215,7 @@ const common = (isPulled: boolean): Rule[] => {
       items: `.${kind}.`,
       at: 0,
       dir: "R",
-      signs: [{ kind: "go", from: [0.7, 0.9], to: [1.4, 1.5] }],
+      signs: [{ kind: "go", from: [0.55, 1.15], to: [1.5, 1.1] }],
     },
     {
       text: {

@@ -102,7 +102,7 @@ const BASICS: readonly Rule[] = [
       { cell: 0, z: 0 },
       { cell: 1, z: 0 },
     ],
-    signs: [{ kind: "go", from: [0.7, 0.9], to: [1.4, 1.5] }],
+    signs: [{ kind: "go", from: [0.55, 1.15], to: [1.5, 1.1] }],
   },
   {
     text: {
@@ -114,7 +114,7 @@ const BASICS: readonly Rule[] = [
       { cell: 1, z: 0 },
       { cell: 1, z: 1 },
     ],
-    signs: [{ kind: "go", from: [1.7, 1.9], to: [2.4, 2.25] }],
+    signs: [{ kind: "go", from: [1.55, 2.1], to: [2.5, 2.1] }],
   },
   {
     text: {
@@ -138,7 +138,7 @@ const BASICS: readonly Rule[] = [
     },
     ground: "200",
     walkers: [{ cell: 0, z: 2 }],
-    signs: [{ kind: "go", from: [0.95, 2.3], to: [1.5, 0.5] }],
+    signs: [{ kind: "go", from: [0.95, 2.4], to: [1.5, 0.15] }],
   },
   {
     text: {
@@ -184,7 +184,7 @@ const TOWER: readonly Rule[] = [
       { cell: 0, z: 1 },
       { cell: 1, z: 0 },
     ],
-    signs: [{ kind: "go", from: [0.7, 0.9], to: [1.4, 1.5] }],
+    signs: [{ kind: "go", from: [0.55, 2.1], to: [1.5, 1.1] }],
   },
 ];
 

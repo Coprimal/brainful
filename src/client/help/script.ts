@@ -34,7 +34,11 @@ export function checkText(text: DemoText | undefined): string[] {
   return out;
 }
 
-/** On a row of cells of a 3D board: a sign over cell `at`, `z` steps up, or an arrow from one to another. */
+/**
+ * On a row of cells of a 3D board: a sign over cell `at`, `z` steps up, or an
+ * arrow from one to another: where a walker goes (`go`, a leap) or a thing
+ * slides or falls (`move`, straight).
+ */
 export type Sign =
   | { kind: "yes" | "no"; at: number; z: number }
-  | { kind: "go"; from: [number, number]; to: [number, number] };
+  | { kind: "go" | "move"; from: [number, number]; to: [number, number] };

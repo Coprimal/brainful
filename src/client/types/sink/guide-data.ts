@@ -85,7 +85,7 @@ export const RULES: readonly Rule[] = [
     ground: "212",
     soft: ".#.",
     at: 2,
-    signs: [{ kind: "go", from: [1.5, 2.6], to: [1.5, 1.5] }],
+    signs: [{ kind: "move", from: [1.5, 2.6], to: [1.5, 1.5] }],
   },
   {
     text: {
@@ -128,7 +128,7 @@ export const RULES: readonly Rule[] = [
     ground: "200",
     soft: "...",
     at: 0,
-    signs: [{ kind: "go", from: [0.95, 2.3], to: [1.5, 0.5] }],
+    signs: [{ kind: "go", from: [0.95, 2.4], to: [1.5, 0.15] }],
   },
   {
     text: {

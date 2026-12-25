@@ -86,7 +86,7 @@ export const RULES: readonly Rule[] = [
     },
     ground: "200",
     at: 0,
-    signs: [{ kind: "go", from: [0.95, 2.3], to: [1.5, 0.5] }],
+    signs: [{ kind: "go", from: [0.95, 2.4], to: [1.5, 0.15] }],
   },
   {
     text: {
@@ -96,7 +96,7 @@ export const RULES: readonly Rule[] = [
     ground: "000",
     at: 0,
     crate: 1,
-    signs: [{ kind: "go", from: [2.05, 0.5], to: [2.75, 0.5] }],
+    signs: [{ kind: "move", from: [2.05, 0.5], to: [2.75, 0.5] }],
   },
   {
     text: {
@@ -106,7 +106,7 @@ export const RULES: readonly Rule[] = [
     ground: "001",
     at: 0,
     crate: 1,
-    signs: [{ kind: "go", from: [0.75, 1.1], to: [1.3, 1.75] }],
+    signs: [{ kind: "go", from: [0.55, 1.15], to: [1.5, 1.1] }],
   },
   {
     text: {
@@ -117,7 +117,7 @@ export const RULES: readonly Rule[] = [
     at: 0,
     crate: 1,
     flag: 2,
-    signs: [{ kind: "go", from: [0.75, 1.1], to: [1.3, 1.75] }],
+    signs: [{ kind: "go", from: [0.55, 1.15], to: [1.5, 1.1] }],
   },
   {
     text: {
@@ -127,7 +127,7 @@ export const RULES: readonly Rule[] = [
     ground: "110",
     at: 0,
     crate: 1,
-    signs: [{ kind: "go", from: [2.1, 1.7], to: [2.55, 0.5] }],
+    signs: [{ kind: "move", from: [2.1, 1.7], to: [2.55, 0.5] }],
   },
 ];
 
