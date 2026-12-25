@@ -221,6 +221,7 @@ export function TypeCards({ levels }: { levels: Levels }) {
           <input
             type="checkbox"
             role="switch"
+            aria-label={t("home.only3d")}
             aria-checked={only3d}
             checked={only3d}
             onChange={(e) => {
@@ -228,7 +229,8 @@ export function TypeCards({ levels }: { levels: Levels }) {
               setPrefs({ only3d: e.currentTarget.checked });
             }}
           />
-          {t("home.only3d")}
+          <span class="home__only3d-full">{t("home.only3d")}</span>
+          <span class="home__only3d-short">3D</span>
         </label>
       </h2>
       <ul class="tcards">

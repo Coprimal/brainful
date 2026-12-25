@@ -50,6 +50,10 @@
   font-weight: var(--weight-medium);
 }
 
+.home__only3d-short {
+  display: none;
+}
+
 /* The search: on a phone its field slides down to a row of its own under the
    title; wider, it slides out of its button, in the title's row */
 .home__types {
@@ -100,6 +104,21 @@
   font-weight: var(--weight-regular);
   /* Inside the field: what slides it clips a ring around it */
   outline-offset: calc(var(--ring-width) * -1);
+}
+
+/* The narrowest phones: a shorter switch, so the title's row stays one row */
+@media (max-width: 360px) {
+  .home__types {
+    column-gap: 0;
+  }
+
+  .home__only3d-full {
+    display: none;
+  }
+
+  .home__only3d-short {
+    display: inline;
+  }
 }
 
 @media (min-width: 560px) {
