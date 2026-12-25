@@ -6,7 +6,10 @@ import type { Difficulty, Level } from "./level.ts";
 // (zod) and never imports the registry (every type's rules and solvers).
 
 /** How many puzzles a test has, each of another type. */
-export const SIZE = 10;
+export const SIZE = 7;
+
+/** A puzzle with a time limit from here on (seconds) is a long one. */
+export const LONG_S = 500;
 
 /** How long a test stays open after its first Start. */
 export const OPEN_MS = 24 * 60 * 60 * 1000;
@@ -23,7 +26,7 @@ export const MODEL = 1;
  * solved is 0 %, that of one with every puzzle in under a quarter of its limit
  * is 100 %. They follow from DIFFICULTY, STEPS, SLOPE and the prior.
  */
-export const SCALE = { zero: -2.42, full: 3.28 };
+export const SCALE = { zero: -2.2, full: 3.05 };
 
 /** A player's average: this many of the last tests, of this many weeks. */
 export const BOARD_TESTS = 3;
@@ -72,6 +75,9 @@ const whole = (x: number): number => Math.round(x) + 0;
 export const difficultyOf = (level: Pick<Level, "difficulty">): number =>
   DIFFICULTY[level.difficulty];
 
+/** Whether a puzzle with this time limit is a long one. */
+export const isLong = (limitS: number): boolean => limitS >= LONG_S;
+
 /** The outcome of a puzzle that was solved in time. */
 export function outcomeOf(ms: number, limitMs: number): 1 | 2 | 3 {
   if (ms * 4 < limitMs) return 3;
@@ -114,6 +120,37 @@ export function estimate(
 /** The score shown for a theta: a whole percentage, 0 to 100. */
 export const scoreOf = (theta: number): number =>
   within(Math.round(POINTS * (theta - SCALE.zero)));
+
+/**
+ * The bands of a score, lowest first, each from a theta on: the cuts of the
+ * usual IQ classes (90, 110, 120, 130), with theta as a standard score. No
+ * players' results stand behind them yet: once there are enough, fit them
+ * here. A band is worked out when it is read, like the score, never stored.
+ */
+export const BANDS = [
+  { id: "below", from: -Infinity },
+  { id: "average", from: -2 / 3 },
+  { id: "bright", from: 2 / 3 },
+  { id: "smart", from: 4 / 3 },
+  { id: "genius", from: 2 },
+] as const;
+export type Band = (typeof BANDS)[number]["id"];
+
+/** The first score of each band. */
+const BAND_SCORES = BANDS.map(({ from }) => scoreOf(from));
+
+/** The scores of band `i`, both ends in it. */
+export const bandRange = (i: number): [low: number, high: number] => [
+  BAND_SCORES[i],
+  (BAND_SCORES[i + 1] ?? 101) - 1,
+];
+
+/** The band a score is in. */
+export function bandOf(score: number): Band {
+  let i = BANDS.length - 1;
+  while (i > 0 && score < BAND_SCORES[i]) i--;
+  return BANDS[i].id;
+}
 
 /** The 90 % margin in points, not rounded: only for working on with it. */
 const exactMargin = (se: number): number => Z90 * POINTS * se;
@@ -164,7 +201,8 @@ function nearest(wanted: Difficulty): Difficulty[] {
  * The next puzzle's level: of the wanted label, or else the nearest one, and
  * of a type not used yet. First those never met, then the one met longest ago;
  * among equals those not solved in normal play, then at random. Null when no
- * level is left.
+ * level is left. A `barred` level comes only when no other is left: a test
+ * has at most one long puzzle.
  */
 export function pickLevel<
   T extends Pick<Level, "id" | "type" | "difficulty">,
@@ -179,28 +217,38 @@ export function pickLevel<
   solved: ReadonlySet<string>;
   /** Whether the level can be in a test; slow, so asked of one at a time. */
   canVary: (level: T) => boolean;
+  /** A long level, in a test that has had one. */
+  barred: (level: T) => boolean;
   /** Random numbers in [0, 1). */
   next: () => number;
 }): T | null {
   const { levels, wanted, usedTypes, met, solved, canVary, next } = options;
-  for (const label of nearest(wanted)) {
-    const found = levels
-      .filter((l) => l.difficulty === label && !usedTypes.has(l.type))
-      .map((level) => ({
-        level,
-        met: met.get(level.id) ?? Number.NEGATIVE_INFINITY,
-        solved: solved.has(level.id) ? 1 : 0,
-        draw: next(),
-      }))
-      .sort((a, b) =>
-        a.met === b.met
-          ? a.solved - b.solved || a.draw - b.draw
-          : a.met - b.met,
-      )
-      .find(({ level }) => canVary(level));
-    if (found) return found.level;
+  const { barred } = options;
+  const open = levels.filter((l) => !barred(l));
+  return (
+    pickFrom(open) ?? (open.length < levels.length ? pickFrom(levels) : null)
+  );
+
+  function pickFrom(pool: readonly T[]): T | null {
+    for (const label of nearest(wanted)) {
+      const found = pool
+        .filter((l) => l.difficulty === label && !usedTypes.has(l.type))
+        .map((level) => ({
+          level,
+          met: met.get(level.id) ?? Number.NEGATIVE_INFINITY,
+          solved: solved.has(level.id) ? 1 : 0,
+          draw: next(),
+        }))
+        .sort((a, b) =>
+          a.met === b.met
+            ? a.solved - b.solved || a.draw - b.draw
+            : a.met - b.met,
+        )
+        .find(({ level }) => canVary(level));
+      if (found) return found.level;
+    }
+    return null;
   }
-  return null;
 }
 
 /** The first week that counts for averages: 12 weeks before today's Monday. */

@@ -863,9 +863,9 @@ function BoardThemes() {
   );
 }
 
-/** Any ten types; only the score is the one that was asked for. */
+/** Any seven types; only the score is the one that was asked for. */
 const IQ_DONE: Done[] = Object.keys(clientTypes)
-  .slice(0, 10)
+  .slice(0, 7)
   .map((type, i) => ({
     type,
     outcome: ([3, 2, 0, 1, 2] as const)[i % 5],
@@ -894,7 +894,7 @@ function IqResult() {
         result={{
           score: run.score,
           margin: 11,
-          size: 10,
+          size: 7,
           done: IQ_DONE,
           average: null,
           trend: null,

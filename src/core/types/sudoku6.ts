@@ -49,7 +49,7 @@ export function solution(data: unknown): Sudoku6Submission | null {
 }
 
 export const exam: Exam = {
-  seconds: [120, 240, 360],
+  seconds: [190, 380, 570],
   // Never on its side: the boxes are 3 wide and 2 high.
   turns: () => [0, 2, 4, 6],
   vary(data, turn, shuffled) {

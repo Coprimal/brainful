@@ -75,7 +75,7 @@ export function solution(data: unknown): BalanceSubmission | null {
 }
 
 export const exam: Exam = {
-  seconds: [60, 180, 300],
+  seconds: [100, 310, 510],
   vary(data, turn, shuffled) {
     const { n, givens, marks } = data as BalanceData;
     const swap = relabel(["0", "1"], shuffled(["0", "1"]));

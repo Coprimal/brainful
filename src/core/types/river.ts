@@ -69,7 +69,7 @@ const PEOPLE: readonly sim.Kind[] = ["man", "woman", "child"];
 const OTHERS = KINDS.filter((k) => !PEOPLE.includes(k));
 
 export const exam: Exam = {
-  seconds: [90, 180, 300],
+  seconds: [150, 310, 510],
   // Banks have no sides to turn; the names change, people only with people.
   turns: () => [0],
   vary(data, _turn, shuffled) {

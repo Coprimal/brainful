@@ -3,6 +3,8 @@ import { useLocation } from "preact-iso";
 import { SIZE } from "../../core/iq.ts";
 import { openSignIn } from "../account/SignIn";
 import { useLocale, useT } from "../i18n";
+import { About } from "../iq/About";
+import { Bands } from "../iq/Bands";
 import { Brain } from "../iq/Brain";
 import { ClockArt, FastArt, WeekArt } from "../iq/facts";
 import { useNews } from "../iq/news.ts";
@@ -48,6 +50,16 @@ export function Iq() {
       ? newsOf(state.resent, last.done)
       : undefined;
   const size = String(last?.size ?? SIZE);
+  const [about, setAbout] = useState(false);
+  const help = (
+    <Button
+      variant="icon"
+      size="sm"
+      icon="help"
+      label={t("iq.more")}
+      onClick={() => setAbout(true)}
+    />
+  );
   return (
     <section class="page-body iq-page iq-home">
       <TabTitle text={t("iq.name")} />
@@ -65,6 +77,7 @@ export function Iq() {
           </svg>
         ))}
         <Brain level={state.kind === "loading" ? 0 : (last?.score ?? 100)} />
+        <div class="iq-hero__help">{help}</div>
         <div class="iq-hero__text">
           <h1 class="page-title">{t("iq.name")}</h1>
           <div class="iq-hero__say">
@@ -96,6 +109,13 @@ export function Iq() {
           </>
         )}
       </section>
+      <section class="iq-levels">
+        <div class="iq-levels__head">
+          <h2 class="section-title">{t("iq.bands")}</h2>
+          {help}
+        </div>
+        <Bands score={last?.score} />
+      </section>
       <ul class="iq-facts">
         {FACTS.map(([fact, Art]) => (
           <li key={fact}>
@@ -105,17 +125,7 @@ export function Iq() {
           </li>
         ))}
       </ul>
-      <details class="iq-more">
-        <summary>
-          <Icon name="next" size={16} />
-          {t("iq.more")}
-        </summary>
-        <ul>
-          {["clock", "leftOver", "known", "ownScore", "ends"].map((text) => (
-            <li key={text}>{t(`iq.${text}`, { size })}</li>
-          ))}
-        </ul>
-      </details>
+      {about && <About size={size} onClose={() => setAbout(false)} />}
     </section>
   );
 }

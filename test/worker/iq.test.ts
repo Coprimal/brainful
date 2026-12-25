@@ -1,7 +1,17 @@
 import { env as testEnv } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { OPEN_MS, type Outcome, SIZE } from "../../src/core/iq.ts";
-import type { Level } from "../../src/core/level.ts";
+import {
+  difficultyOf,
+  estimate,
+  isLong,
+  MODEL,
+  OPEN_MS,
+  type Outcome,
+  outcomeOf,
+  SIZE,
+  unplayed,
+} from "../../src/core/iq.ts";
+import type { Difficulty, Level } from "../../src/core/level.ts";
 import { levelType } from "../../src/core/registry.ts";
 import worker from "../../src/worker/index.ts";
 import { allLevels } from "../../src/worker/levels.ts";
@@ -242,7 +252,7 @@ describe("the end of a test", () => {
       { outcome: 3 },
       { outcome: 0, ms: 10_000 },
     ]);
-    // The eight puzzles never seen count as not solved: well under half.
+    // The puzzles never seen count as not solved: well under half.
     expect(last?.score).toBeLessThan(40);
     expect(history).toMatchObject([{ played: 2, size: SIZE }]);
     expect(await testsOf(cookie)).toMatchObject([{ finished_at: closesAt }]);
@@ -278,6 +288,81 @@ describe("the end of a test", () => {
     expect(await answer(cookie, next.id, SIZE, SKIP)).toEqual(d);
   });
 
+  it("keeps in its rows all that its result came from", async () => {
+    const cookie = await signIn("Iq kept");
+    const whole = await open(cookie);
+    // Solved at a quarter of the limit, at half of it, and at once: 2, 1, 3.
+    const solved: [outcome: number, ms: number, limit: number][] = [];
+    let at = NOW;
+    for (const [outcome, part] of [
+      [2, 0.25],
+      [1, 0.5],
+      [3, 0],
+    ]) {
+      const n = solved.length + 1;
+      const { limit, right } = await begin(cookie, whole.id, n);
+      at += limit * part;
+      setNow(at);
+      await answer(cookie, whole.id, n, right);
+      solved.push([outcome, limit * part, limit]);
+    }
+    await playOn(cookie, whole.id, "skip", 4, SIZE);
+    // And one that its 24 hours cut short, after two puzzles.
+    setNow(NOW + WEEK);
+    const cut = await open(cookie);
+    await playOn(cookie, cut.id, "solve", 1, 2);
+    setNow(NOW + WEEK + OPEN_MS + GRACE + 1);
+    await view(cookie);
+
+    type Kept = {
+      label: Difficulty;
+      difficulty: number;
+      outcome: Outcome;
+      limit_s: number;
+      duration_ms: number;
+    };
+    const tests = await testsOf(cookie);
+    expect(tests).toHaveLength(2);
+    for (const { id, size, theta, se, model } of tests) {
+      const all = (await puzzlesOf(id as string)) as Kept[];
+      const closed = all.filter((p) => p.outcome !== null);
+      expect(closed).toHaveLength(id === cut.id ? 2 : SIZE);
+      if (id === whole.id) {
+        const kept = closed.slice(0, solved.length);
+        expect(
+          kept.map((p) => [p.outcome, p.duration_ms, p.limit_s * 1000]),
+        ).toEqual(solved);
+      }
+      // Worked out again from the rows alone, as a new way of scoring would.
+      // The puzzles a test never got to count as not solved: it ends short
+      // only by its 24 hours, as long as there are more types than puzzles.
+      const left = unplayed(closed.at(-1), (size as number) - closed.length);
+      const again = estimate([
+        ...closed,
+        ...left.map((label) => ({
+          difficulty: difficultyOf({ difficulty: label }),
+          outcome: 0 as const,
+        })),
+      ]);
+      expect([theta, se, model]).toEqual([again.theta, again.se, MODEL]);
+      for (const { outcome, duration_ms, limit_s } of closed) {
+        if (outcome > 0) {
+          expect(outcomeOf(duration_ms, limit_s * 1000)).toBe(outcome);
+        }
+      }
+    }
+  });
+
+  it("goes by the size stored with the test, also one above today's", async () => {
+    const cookie = await signIn("Iq longer");
+    const { id } = await open(cookie);
+    await rows("UPDATE iq_tests SET size = ? WHERE id = ?", SIZE + 1, id);
+    const reply = await playOn(cookie, id, "skip", 1, SIZE + 1);
+    expect(reply?.test).toBeNull();
+    expect(reply?.result).toMatchObject({ size: SIZE + 1 });
+    expect(reply?.result?.done).toHaveLength(SIZE + 1);
+  });
+
   it("gives a trend, names no level and leaves normal play alone", async () => {
     said = [];
     const cookie = await signIn("Iq whole");
@@ -296,6 +381,11 @@ describe("the end of a test", () => {
     const all = [first, second].map(({ id }) => puzzlesOf(id));
     const puzzles = (await Promise.all(all)).flat();
     expect(puzzles).toHaveLength(2 * SIZE);
+    // At most one long puzzle, also when every answer asks for a hard one.
+    const long = (await puzzlesOf(second.id)).filter((p) =>
+      isLong(Number(p.limit_s)),
+    );
+    expect(long.length).toBeLessThanOrEqual(1);
     const texts = said.join("\n");
     for (const { level_id, seed } of puzzles) {
       expect(texts).not.toContain(`"${level_id}"`);

@@ -13,6 +13,7 @@ import { earnFor } from "../src/core/economy/stars.ts";
 import {
   difficultyOf,
   estimate,
+  isLong,
   MODEL,
   nextStep,
   type Outcome,
@@ -212,6 +213,14 @@ function playTest(
       met,
       solved: new Set(),
       canVary: () => true, // all of `examLevels` do
+      barred: (l) => {
+        const exam = levelType(l.type)?.exam;
+        return (
+          puzzles.some((p) => isLong(p.limitS)) &&
+          exam !== undefined &&
+          isLong(limitOf(exam, l))
+        );
+      },
       next,
     });
     const exam = level && levelType(level.type)?.exam;
@@ -307,7 +316,7 @@ await withLocalDb(async (db) => {
           se,
           MODEL,
         ),
-      // One statement for all ten: 130 players have some 9000 puzzles.
+      // One statement for all of a test's: 130 players have some 9000 puzzles.
       db
         .prepare(
           `INSERT INTO iq_puzzles (test_id, n, level_id, type, label,

@@ -83,7 +83,7 @@ function turnDir(dir: sim.Dir, turn: Turn): sim.Dir {
 }
 
 export const exam: Exam = {
-  seconds: [90, 240, 360],
+  seconds: [180, 470, 700],
   // The player never sees the stored program.
   look(data) {
     const { solution: _, ...seen } = data as RobotData;

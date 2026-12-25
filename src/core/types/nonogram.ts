@@ -76,7 +76,7 @@ const backwards = (clues: readonly number[][]): number[][] =>
   clues.map((runs) => [...runs].reverse());
 
 export const exam: Exam = {
-  seconds: [90, 240, 420],
+  seconds: [170, 460, 800],
   vary(data, turn) {
     const d = data as NonogramData;
     const [w, h] = turnSize(d.w, d.h, turn);

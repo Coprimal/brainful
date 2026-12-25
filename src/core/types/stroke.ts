@@ -65,7 +65,7 @@ export function solution(data: unknown): StrokeSubmission | null {
 }
 
 export const exam: Exam = {
-  seconds: [45, 90, 150],
+  seconds: [45, 45, 45],
   // The view frames the figure and shows neither the order of the dots and
   // lines nor where on the grid they lie.
   look(data) {

@@ -62,7 +62,7 @@ export function solution(data: unknown): SlideSubmission | null {
 }
 
 export const exam: Exam = {
-  seconds: [60, 150, 360],
+  seconds: [60, 60, 60],
   // Only these two keep the gap's place in the goal, the last cell.
   turns: () => [0, 1],
   vary(data, turn) {

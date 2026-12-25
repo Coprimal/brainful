@@ -52,6 +52,6 @@ export function solution(data: unknown): FenceSubmission | null {
 }
 
 export const exam: Exam = {
-  seconds: [90, 240, 360],
+  seconds: [150, 400, 600],
   vary: (data, turn) => ({ rows: turnRows((data as FenceData).rows, turn) }),
 };

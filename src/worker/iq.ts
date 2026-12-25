@@ -6,6 +6,7 @@ import {
   difficultyOf,
   estimate,
   type Finished,
+  isLong,
   MODEL,
   marginOf,
   nextStep,
@@ -154,6 +155,7 @@ async function draw(
   const met = (started?.results ?? []) as { id: string; at: number }[];
   const solved = (solves?.results ?? []) as { id: string }[];
   const last = closed.at(-1);
+  const hadLong = closed.some((p) => isLong(p.limitS));
   const level = pickLevel({
     levels: examLevels,
     wanted: last ? nextStep(last.label, last.outcome) : "medium",
@@ -163,6 +165,10 @@ async function draw(
     canVary: (l) => {
       const exam = levelType(l.type)?.exam;
       return exam !== undefined && varies(exam, l);
+    },
+    barred: (l) => {
+      const exam = levelType(l.type)?.exam;
+      return hadLong && exam !== undefined && isLong(limitOf(exam, l));
     },
     next: Math.random,
   });
@@ -457,7 +463,8 @@ export async function openTest(call: Call) {
   return refuse("week", 409);
 }
 
-const N = z.int().min(1).max(SIZE);
+// No upper bound here: a test goes by its own stored size, not by SIZE.
+const N = z.int().min(1);
 const Start = z.object({ n: N });
 
 /**

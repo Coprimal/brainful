@@ -72,6 +72,17 @@ addMessages({
     "iq.brainPower": "of your brain power used",
     "iq.range": "Most likely between {low}% and {high}%",
     "iq.solvedOf": "{n} of {size} puzzles solved",
+    "iq.bands": "Score levels",
+    "iq.bandIs": "Level: {band}",
+    "iq.band.below": "Below average",
+    "iq.band.average": "Average",
+    "iq.band.bright": "Above average",
+    "iq.band.smart": "Smart",
+    "iq.band.genius": "Genius",
+    "iq.bandRange": "{low}–{high}%",
+    "iq.bandYou": "You",
+    "iq.bandsNote":
+      "The levels are Brainful's own as well: no group of players stands behind them yet.",
 
     // Sharing it
     "iq.share": "Share your result",
@@ -172,6 +183,17 @@ addMessages({
     "iq.brainPower": "công suất não bộ bạn đã dùng",
     "iq.range": "Nhiều khả năng từ {low}% đến {high}%",
     "iq.solvedOf": "Giải được {n} trên {size} câu",
+    "iq.bands": "Các mức điểm",
+    "iq.bandIs": "Mức: {band}",
+    "iq.band.below": "Dưới trung bình",
+    "iq.band.average": "Trung bình",
+    "iq.band.bright": "Khá",
+    "iq.band.smart": "Thông minh",
+    "iq.band.genius": "Thiên tài",
+    "iq.bandRange": "{low}–{high}%",
+    "iq.bandYou": "Bạn",
+    "iq.bandsNote":
+      "Các mức cũng do Brainful tự đặt: chưa dựa trên kết quả của một nhóm người chơi nào.",
 
     "iq.share": "Chia sẻ kết quả",
     "iq.shareShort": "Chia sẻ",

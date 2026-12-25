@@ -72,6 +72,6 @@ export function solution(data: unknown): PushSubmission | null {
 }
 
 export const exam: Exam = {
-  seconds: [60, 150, 300],
+  seconds: [210, 530, 1060],
   vary: (data, turn) => ({ rows: turnRows((data as PushData).rows, turn) }),
 };

@@ -70,7 +70,7 @@ function turnTile(tile: string, turn: Turn): string {
 }
 
 export const exam: Exam = {
-  seconds: [60, 150, 360],
+  seconds: [80, 200, 490],
   vary(data, turn) {
     const { rows, source } = data as PipesData;
     const tiles = rows.map((row) => [...row].map((t) => turnTile(t, turn)));

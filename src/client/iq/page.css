@@ -127,7 +127,7 @@
   text-underline-offset: 3px;
 }
 
-/* The way of a test: ten tiles on three heights, hard on top */
+/* The way of a test: a tile per puzzle on three heights, hard on top */
 .iq-path {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -278,6 +278,11 @@
   }
 }
 
+.iq-levels {
+  display: grid;
+  gap: var(--space-3);
+}
+
 .iq-facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -303,29 +308,28 @@
   font-weight: var(--weight-semibold);
 }
 
-.iq-more > summary {
+/* The "?" that opens what there is to know: in the first card's corner, and
+   beside a heading */
+.iq-hero > .iq-hero__help {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  /* Above the text beside it, whose box reaches under this corner */
+  z-index: 1;
+}
+
+.iq-levels__head {
   display: flex;
   align-items: center;
-  gap: var(--space-1);
-  width: fit-content;
-  font-weight: var(--weight-semibold);
-  cursor: pointer;
+  justify-content: space-between;
+  gap: var(--space-2);
 }
 
-.iq-more > summary::-webkit-details-marker {
-  display: none;
-}
-
-.iq-more[open] > summary > .icon {
-  rotate: 90deg;
-}
-
-.iq-more > ul {
+.iq-about {
   display: grid;
   gap: var(--space-2);
-  margin: var(--space-3) 0 0;
-  /* Further in than the label, which starts after its arrow */
-  padding-inline-start: calc(16px + var(--space-1) + var(--space-5));
+  margin: 0;
+  padding-inline-start: var(--space-5);
   text-wrap: pretty;
 }
 

@@ -78,7 +78,7 @@ export function solution(data: unknown): LightsSubmission | null {
 }
 
 export const exam: Exam = {
-  seconds: [60, 150, 240],
+  seconds: [100, 240, 390],
   vary(data, turn) {
     const d = data as LightsData;
     const [w, h] = turnSize(d.w, d.h, turn);

@@ -402,6 +402,24 @@
   animation: fade-in var(--dur-slow) var(--ease-out) 1950ms backwards;
 }
 
+/* The band, and the brains that show it: with the range, for the same reason */
+.iq-result__band,
+.iq-result__bands {
+  animation: fade-in var(--dur-slow) var(--ease-out) 1950ms backwards;
+}
+
+/* As wide as the card, as on /iq */
+.iq-result__bands {
+  align-self: stretch;
+}
+
+.iq-result__band {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--subtle);
+  font-weight: var(--weight-semibold);
+}
+
 .iq-result__solved {
   font-weight: var(--weight-semibold);
 }
@@ -415,7 +433,7 @@
 /* Its puzzles: one row, two on a phone */
 .iq-marks {
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: var(--space-3) var(--space-2);
   width: 100%;
   margin: var(--space-2) 0 0;
@@ -472,15 +490,15 @@
 
 @media (max-width: 560px) {
   .iq-marks {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .iq-mark:nth-child(5n + 1)::before {
+  .iq-mark:nth-child(4n + 1)::before {
     left: 0;
     translate: 50% 0;
   }
 
-  .iq-mark:nth-child(5n)::before {
+  .iq-mark:nth-child(4n)::before {
     right: 0;
     left: auto;
     translate: 50% 0;
@@ -546,6 +564,8 @@
 /* The result is all there at once, without the waits */
 @media (prefers-reduced-motion: reduce) {
   .iq-mark,
+  .iq-result__band,
+  .iq-result__bands,
   .iq-result__range {
     animation: none;
   }
@@ -553,6 +573,100 @@
 
 .iq-result__share {
   margin-top: var(--space-2);
+}
+
+/* The bands of a score: five brains, fuller and fuller, the player's own one
+   marked. Room on top for its mark, which sits on the border. */
+.iq-bands {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 10px 0 0;
+  list-style: none;
+}
+
+.iq-band {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  padding: var(--space-4) var(--space-1) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.iq-band > .iq-brain {
+  width: min(76px, 80%);
+  margin-block: 0 var(--space-2);
+}
+
+/* Beside the player's own band, the others are in black and white, until the
+   pointer is on one */
+.iq-band[data-other] > .iq-brain {
+  filter: grayscale(1);
+  transition: filter var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .iq-band[data-other]:hover > .iq-brain {
+    filter: none;
+  }
+}
+
+.iq-band[aria-current] {
+  border-color: var(--sky);
+  background: var(--sky-50);
+}
+
+.iq-band__you {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--surface);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  transform: translate(-50%, -50%);
+}
+
+/* One under the other, the highest on top */
+@media (max-width: 560px) {
+  .iq-bands {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-1);
+    padding-top: 0;
+  }
+
+  .iq-band {
+    grid-template-columns: 52px minmax(0, 1fr) auto auto;
+    align-items: center;
+    justify-items: start;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    text-align: start;
+  }
+
+  .iq-band > .iq-brain {
+    width: 100%;
+    margin: 0;
+  }
+
+  .iq-band__you {
+    position: static;
+    grid-area: 1 / 3;
+    transform: none;
+  }
+
+  .iq-band > .note {
+    grid-area: 1 / 4;
+  }
 }
 
 /* The dialog to share it */

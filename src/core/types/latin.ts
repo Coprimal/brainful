@@ -64,7 +64,7 @@ export function solution(data: unknown): LatinSubmission | null {
 }
 
 export const exam: Exam = {
-  seconds: [90, 240, 420],
+  seconds: [120, 330, 570],
   vary(data, turn, shuffled) {
     const { n, givens, signs } = data as LatinData;
     // Half the variants count from the other end: v becomes n + 1 - v.

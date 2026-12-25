@@ -316,7 +316,7 @@ Optional. The weekly IQ test shows official levels in another form, so that a kn
 
 | Field | What it says |
 | --- | --- |
-| `seconds` | The time limit for easy, medium and hard, in seconds. The test always has a clock, also for a type without `timeLimit`. |
+| `seconds` | The time limit for easy, medium and hard, in seconds: about twice the time a practiced player needs for a level of that label. The test always has a clock, also for a type without `timeLimit`. A limit of 500 seconds or more makes the level a long one: a test has at most one. |
 | `vary(data, turn, shuffled)` | The same puzzle turned or mirrored by `turn`, and relabelled through `shuffled` where digits, colors or shapes are only names. |
 | `turns(data)` | Only when not all 8 turns are allowed: the ones that are. |
 | `once` | For rounds of questions: the first answer handed in is final. |

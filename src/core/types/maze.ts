@@ -73,7 +73,7 @@ export function solution(data: unknown): MazeSubmission | null {
 }
 
 export const exam: Exam = {
-  seconds: [45, 90, 150],
+  seconds: [45, 45, 50],
   // A map may be wider than high, so not each one still fits on its side.
   turns(data) {
     const { rows } = data as MazeData;

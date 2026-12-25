@@ -64,7 +64,7 @@ export function solution(data: unknown): PatchSubmission | null {
 }
 
 export const exam: Exam = {
-  seconds: [60, 150, 300],
+  seconds: [70, 70, 600],
   vary(data, turn, shuffled) {
     const { rows, pieces } = data as PatchData;
     return {

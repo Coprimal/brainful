@@ -85,7 +85,7 @@ export function solution(data: unknown): BlocksSubmission | null {
 }
 
 export const exam: Exam = {
-  seconds: [90, 180, 300],
+  seconds: [90, 90, 120],
   vary(data, turn) {
     const d = data as BlocksData;
     const [w, h] = turnSize(d.w, d.h, turn);

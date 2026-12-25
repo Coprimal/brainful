@@ -81,7 +81,7 @@ export function solution(data: unknown): TrailSubmission | null {
 }
 
 export const exam: Exam = {
-  seconds: [60, 150, 240],
+  seconds: [60, 80, 120],
   vary(data, turn) {
     const d = data as sim.TrailData;
     const [w, h] = turnSize(d.w, d.h, turn);

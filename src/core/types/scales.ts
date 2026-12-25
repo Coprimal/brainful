@@ -78,7 +78,7 @@ export function solution(data: unknown): ScalesSubmission | null {
 }
 
 export const exam: Exam = {
-  seconds: [60, 180, 300],
+  seconds: [60, 80, 130],
   // As it is, or with the two pans of every scale swapped.
   turns: () => [0, 2],
   vary(data, turn, shuffled) {

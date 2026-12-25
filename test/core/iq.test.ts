@@ -4,8 +4,12 @@ import { readLevelFiles, stamp } from "../../scripts/level-files.ts";
 import { random } from "../../src/core/economy/daily.ts";
 import {
   averageOf,
+  BANDS,
+  bandOf,
+  bandRange,
   DIFFICULTY,
   estimate,
+  isLong,
   marginOf,
   nextStep,
   type Outcome,
@@ -18,7 +22,7 @@ import {
 } from "../../src/core/iq.ts";
 import type { Difficulty, Level } from "../../src/core/level.ts";
 import { levelType } from "../../src/core/registry.ts";
-import { varies } from "../../src/core/vary.ts";
+import { limitOf, varies } from "../../src/core/vary.ts";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 
@@ -80,7 +84,7 @@ test("nothing solved is 0 %, everything solved fastest is 100 %", () => {
   expect(best).toEqual([100, expect.any(Number), 100]);
 });
 
-test("today's levels give 10 puzzles of 10 types, whatever the outcomes", () => {
+test("today's levels give a test of as many types, at most one of them long", () => {
   const levels = stamp(
     readLevelFiles(ROOT).map((l) => l.file),
     "2026-12-24",
@@ -93,11 +97,19 @@ test("today's levels give 10 puzzles of 10 types, whatever the outcomes", () => 
     return can;
   };
 
+  const longOne = (level: Level): boolean => {
+    const exam = levelType(level.type)?.exam;
+    return !!exam && isLong(limitOf(exam, level));
+  };
+  // Else the rule is not tried out.
+  expect(levels.filter(longOne).length).toBeGreaterThan(1);
+
   for (let seed = 1; seed <= 20; seed++) {
     const next = random(`picks:${seed}`);
     for (const outcomes of [always(0), always(3), drawn(next, SIZE)]) {
       const usedTypes = new Set<string>();
       let wanted: Difficulty = "medium";
+      let long = 0;
       for (const [i, outcome] of outcomes.entries()) {
         const at = `seed ${seed}, outcomes ${outcomes}, puzzle ${i + 1}`;
         const level = pickLevel({
@@ -107,12 +119,17 @@ test("today's levels give 10 puzzles of 10 types, whatever the outcomes", () => 
           met: new Map(),
           solved: new Set(),
           canVary,
+          barred: (l) => long > 0 && longOne(l),
           next,
         });
         if (!level) throw new Error(`${at}: no level`);
         expect(canVary(level), `${at}: ${level.id} can vary`).toBe(true);
         expect(usedTypes, `${at}: type`).not.toContain(level.type);
         usedTypes.add(level.type);
+        // The label that was asked for, too: enough short levels have it.
+        expect(level.difficulty, `${at}: label`).toBe(wanted);
+        if (longOne(level)) long++;
+        expect(long, `${at}: long puzzles`).toBeLessThanOrEqual(1);
         wanted = nextStep(level.difficulty, outcome);
       }
     }
@@ -138,6 +155,7 @@ test("a level never met goes first, then the one met longest ago", () => {
         // Solved in normal play counts only among equals.
         solved: new Set(["never", "long-ago"]),
         canVary: () => true,
+        barred: () => false,
         next,
       });
       usedTypes.add(picked?.type ?? "");
@@ -195,5 +213,46 @@ test("an average is of the last 3 tests' thetas, not of their scores", () => {
   expect(averageOf([before, last[2]], from)).toMatchObject({
     score: 60,
     tests: 1,
+  });
+});
+
+test("a barred level comes only when no other level is left", () => {
+  const level = (id: string, difficulty: Difficulty) => ({
+    id,
+    type: id,
+    difficulty,
+  });
+  const levels = [level("long", "hard"), level("short", "easy")];
+  const pick = (usedTypes: string[]) =>
+    pickLevel({
+      levels,
+      wanted: "hard",
+      usedTypes: new Set(usedTypes),
+      met: new Map(),
+      solved: new Set(),
+      canVary: () => true,
+      barred: (l) => l.id === "long",
+      next: () => 0,
+    })?.id;
+  // Another label before a second long puzzle, a long one before none.
+  expect(pick([])).toBe("short");
+  expect(pick(["short"])).toBe("long");
+  expect(pick(["short", "long"])).toBeUndefined();
+});
+
+test("the bands share out every score, each from its theta on", () => {
+  const ranges = BANDS.map((_, i) => bandRange(i));
+  // Held here: the page shows them, and a new SCALE moves them.
+  expect(ranges).toEqual([
+    [0, 28],
+    [29, 54],
+    [55, 66],
+    [67, 79],
+    [80, 100],
+  ]);
+  BANDS.forEach(({ id, from }, i) => {
+    const [low, high] = ranges[i];
+    expect(scoreOf(from)).toBe(low);
+    expect([bandOf(low), bandOf(high)]).toEqual([id, id]);
   });
 });

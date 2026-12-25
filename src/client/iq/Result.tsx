@@ -1,9 +1,10 @@
 import { useEffect, useState } from "preact/hooks";
-import { type Outcome, rangeOf, SIZE } from "../../core/iq.ts";
+import { bandOf, type Outcome, rangeOf, SIZE } from "../../core/iq.ts";
 import { useLocale, useT } from "../i18n";
 import { lessMotion } from "../store/prefs.ts";
 import { clientType } from "../types/registry";
 import { Button } from "../ui/Button";
+import { Bands } from "./Bands";
 import { Brain } from "./Brain";
 import { ShareResult } from "./ShareResult";
 import type { Done, Result } from "./state.ts";
@@ -104,6 +105,7 @@ function ScoreNotes() {
     <div class="iq-notes">
       <p>{t("iq.ownScore")}</p>
       <p>{t("iq.ends", { size: String(SIZE) })}</p>
+      <p>{t("iq.bandsNote")}</p>
     </div>
   );
 }
@@ -123,6 +125,9 @@ export function ResultCard({ result }: { result: Result }) {
       <div class="iq-result__top">
         <h1 class="section-title">{t("iq.result")}</h1>
         <Score value={score} />
+        <p class="iq-result__band">
+          {t("iq.bandIs", { band: t(`iq.band.${bandOf(score)}`) })}
+        </p>
         <p class="iq-result__range">
           {t("iq.range", { low: String(low), high: String(high) })}
         </p>
@@ -162,6 +167,9 @@ export function ResultCard({ result }: { result: Result }) {
           </li>
         ))}
       </ul>
+      <div class="iq-result__bands">
+        <Bands score={score} />
+      </div>
       <ScoreNotes />
       {sharing && (
         <ShareResult result={result} onClose={() => setSharing(false)} />

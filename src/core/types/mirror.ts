@@ -73,7 +73,7 @@ export function solution(data: unknown): MirrorSubmission | null {
 }
 
 export const exam: Exam = {
-  seconds: [90, 180, 300],
+  seconds: [90, 120, 210],
   vary(data, turn, shuffled) {
     const d = data as MirrorData;
     const [w, h] = turnSize(d.w, d.h, turn);

@@ -11,7 +11,7 @@ import "./page.css";
 const ROWS: readonly Difficulty[] = ["hard", "medium", "easy"];
 
 /** A test with some of everything, for those who have not taken one. */
-const SAMPLE: readonly Outcome[] = [2, 3, 0, 1, 1, 0, 0, 2, 3, 1];
+const SAMPLE: readonly Outcome[] = [2, 0, 0, 1, 3, 1, 0];
 const SAMPLE_TYPES: ClientType[] = Object.values(clientTypes).slice(0, SIZE);
 
 /** The row of each puzzle, by the rule that chose it (nextStep of core/iq.ts). */

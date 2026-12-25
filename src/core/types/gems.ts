@@ -66,7 +66,7 @@ export function solution(data: unknown): GemsSubmission | null {
 }
 
 export const exam: Exam = {
-  seconds: [60, 150, 300],
+  seconds: [290, 720, 1440],
   vary(data, turn, shuffled) {
     const { n, regions } = data as GemsData;
     const letters = [..."ABCDEFGHI"].slice(0, n);

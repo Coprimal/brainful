@@ -6,7 +6,7 @@ in English and Vietnamese.
 - Eight puzzle types, three difficulties, timed levels, hints on the board.
 - A Puzzle of the Day (double stars), a daily trio, a puzzle for the week and
   one for the month, and an archive of past days.
-- A weekly IQ test: ten puzzles that get harder or easier as you go, a score of
+- A weekly IQ test: seven puzzles that get harder or easier as you go, a score of
   its own from 0 to 100 %, its history and a leaderboard.
 - Stars, streaks with freezes, badges, board themes, favorites, sharing.
 - Play as a guest, or sign in to keep your progress and join the leaderboards.

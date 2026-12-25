@@ -201,7 +201,7 @@ function turnsOf(row: Row): readonly Turn[] {
 }
 
 export const exam: Exam = {
-  seconds: [60, 150, 300],
+  seconds: [80, 200, 410],
   once: true,
   turns(data) {
     const allowed = (data as CubesData).rows.map(turnsOf);
