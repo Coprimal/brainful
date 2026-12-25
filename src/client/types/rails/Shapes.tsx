@@ -400,6 +400,33 @@ export function itemsOf(
     };
   });
 
+  // The shade of each block on the floor: nobody walks there, however high the
+  // block is. Under one that stands on the floor it is not seen.
+  const shades = blocks.map(({ cell }, n): IsoItem => {
+    const z = ground[cell] ?? 0;
+    const [x, y] = spot(cell, z);
+    const { x: dx, y: dy } = wayOf(yard, n, gone[n] === true);
+    const from = ground[cell + dx + dy * w] ?? z;
+    return {
+      id: `shade ${n}`,
+      box: cellBox(x, y, z, z, IN),
+      room: IN,
+      ghost: true,
+      via: [{ x: dx, y: dy, z: from - z }],
+      deco: (at) => (
+        <path
+          class="rails-shade"
+          d={shape([
+            at(0, 0, 0),
+            at(WIDE, 0, 0),
+            at(WIDE, WIDE, 0),
+            at(0, WIDE, 0),
+          ])}
+        />
+      ),
+    };
+  });
+
   /**
    * A tap on a block beside the walker is a step onto it, so the rail takes the
    * tap that sends it, once nothing is in its way.
@@ -422,6 +449,7 @@ export function itemsOf(
     bump && stuck < 0 ? { dir: bump.letter as Dir, n: bump.n } : null;
   return [
     ...floors,
+    ...shades,
     ...rails.flatMap((rail, n) => railOn(yard, rail, n, isSent[n] === true)),
     ...cubes,
     ...sends,

@@ -168,6 +168,19 @@ export const RULES: readonly Rule[] = [
   },
   {
     text: {
+      en: "Posts and rails never stop you; a block does, even high up.",
+      vi: "Cột, ray không cản đường; khối thì có, dù ở trên cao.",
+    },
+    data: row("000", { z: 1 }),
+    at: 1,
+    dir: "R",
+    signs: [
+      { kind: "no", at: 0, z: 2 },
+      { kind: "yes", at: 2, z: 0 },
+    ],
+  },
+  {
+    text: {
       en: "Climb one step up at most, or drop from any height.",
       vi: "Chỉ leo được một bậc, nhảy xuống thì cao mấy cũng được.",
     },

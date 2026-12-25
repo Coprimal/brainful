@@ -15,6 +15,12 @@
   fill: var(--board-key-3);
 }
 
+/* Under a block, on the floor */
+.rails-shade {
+  fill: var(--board-ink);
+  opacity: 0.2;
+}
+
 .rails-go {
   fill: var(--board-cell);
   stroke: color-mix(in oklab, var(--board-ink) 42%, transparent);
