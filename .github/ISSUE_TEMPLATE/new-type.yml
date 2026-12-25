@@ -1,5 +1,5 @@
-# Opened filled in by the dashed card of Home's puzzle types: newTypeUrl() in
-# src/client/level/feedback.ts names this file and the id `version`.
+# Linked from "Add a puzzle type" in CONTRIBUTING.md, by this file's name. The
+# dashed card of Home's puzzle types leads there.
 name: New puzzle type
 description: An idea for a kind of puzzle that Brainful does not have yet.
 title: "[New puzzle type] "
@@ -31,7 +31,3 @@ body:
     attributes:
       label: Seen elsewhere?
       placeholder: A link to a game or a page like it
-  - type: input
-    id: version
-    attributes:
-      label: Version

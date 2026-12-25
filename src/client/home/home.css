@@ -326,8 +326,8 @@
   background: var(--sun-100);
 }
 
-/* An empty place among the types: suggest a new one */
-.tcard--suggest {
+/* An empty place among the types: add a new one */
+.tcard--add {
   justify-content: center;
   border-style: dashed;
   background: none;
@@ -337,7 +337,7 @@
 
 /* Its tooltip is long: lines of its own, from the card's left edge as the card
    is the first of its row */
-.tcard--suggest[data-tip]::before {
+.tcard--add[data-tip]::before {
   left: 0;
   width: 240px;
   text-align: start;
@@ -347,7 +347,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   /* Over the next row, for its tooltip */
-  .tcard--suggest:hover {
+  .tcard--add:hover {
     --card-accent: var(--ink);
     z-index: 2;
     color: var(--ink);

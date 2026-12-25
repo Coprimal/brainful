@@ -307,7 +307,9 @@ Positions are `x` (from the left) and `y` (from the top), both from 0. Every puz
 
 ## Add a puzzle type
 
-Open an issue first, so we can agree on the idea. Then, in a **first PR**, the code; for a type named `<type>`:
+[Open an issue](https://github.com/Coprimal/brainful/issues/new?template=new-type.yml) first, so we can agree on the idea. If an idea is all you have, that is enough: stop there.
+
+To build it yourself, send the code in a **first PR**; for a type named `<type>`:
 
 | File | What it holds |
 | --- | --- |
@@ -324,7 +326,7 @@ Copy the type closest to yours. `verify` must be pure and bounded: the same answ
 
 Animations follow `prefers-reduced-motion`: write only that media query, the build applies it to the player's own "Less motion" switch too. In code use `lessMotion()`. The build accepts a top-level `@media (prefers-reduced-motion: reduce)` with no other condition, holding only plain rules, with the root written as a leading `:root`; a `no-preference` block stays as it is; any other form stops the build.
 
-Its levels come in a **second PR**, once the type is on `main`.
+Its levels come in a **second PR**, once the type is on `main`: see [Add a level](#add-a-level) and [how hard each difficulty is](#difficulty).
 
 ### Give a type an editor
 
