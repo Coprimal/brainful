@@ -1,6 +1,7 @@
 import { streakNow } from "../account/PlayerBar";
 import { openSettings } from "../account/Settings";
 import { openSignIn } from "../account/SignIn";
+import { useAdminAnswer } from "../admin.ts";
 import { Avatar } from "../avatar/Avatar";
 import { Badges } from "../badges/Badges";
 import { addMessages, useT } from "../i18n";
@@ -14,6 +15,8 @@ addMessages({
     "profile.guest": "Guest",
     "profile.guestText":
       "Your progress is kept in this browser only. Sign in to keep it for good and to be on the leaderboards.",
+    "profile.adminText":
+      "Admin mode is not a player account. Your progress is kept in this browser only.",
     "profile.stars": "Stars",
     "profile.streak": "Day streak",
     "profile.best": "Best streak",
@@ -23,6 +26,8 @@ addMessages({
     "profile.guest": "Khách",
     "profile.guestText":
       "Tiến độ chỉ được lưu trong trình duyệt này. Đăng nhập để giữ lâu dài và có tên trên bảng xếp hạng.",
+    "profile.adminText":
+      "Chế độ admin không phải tài khoản người chơi. Tiến độ chỉ được lưu trong trình duyệt này.",
     "profile.stars": "Sao",
     "profile.streak": "Chuỗi ngày",
     "profile.best": "Chuỗi dài nhất",
@@ -34,6 +39,8 @@ addMessages({
 export function Profile() {
   const t = useT();
   const me = useMe();
+  // Also while the worker is being asked: only a browser that was in admin mode asks, so "Guest" must not flash there.
+  const admin = useAdminAnswer() !== false;
   const state = useGame();
   const { current, best } = streakNow(state);
   const stats = [
@@ -47,7 +54,9 @@ export function Profile() {
       <TabTitle text={t("player.profile")} />
       <div class="profile__head">
         {me && <Avatar id={me.avatar} size={48} />}
-        <h1 class="page-title">{me ? me.nickname : t("profile.guest")}</h1>
+        <h1 class="page-title">
+          {me?.nickname ?? (admin ? "Admin" : t("profile.guest"))}
+        </h1>
         <Button
           variant="secondary"
           icon="settings"
@@ -58,8 +67,10 @@ export function Profile() {
       </div>
       {!me && (
         <div class="profile__guest">
-          <p>{t("profile.guestText")}</p>
-          <Button onClick={openSignIn}>{t("signIn.button")}</Button>
+          <p>{t(admin ? "profile.adminText" : "profile.guestText")}</p>
+          <Button onClick={openSignIn}>
+            {t(admin ? "player.signIn" : "signIn.button")}
+          </Button>
         </div>
       )}
       <dl class="stats">
