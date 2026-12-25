@@ -24,10 +24,18 @@ export function dirTo(w: number, from: number, to: number): Dir | null {
   return dy < 0 ? "U" : "D";
 }
 
+/** The move of the arrows over a cell; one beside the walker is a step. */
+function letterOver(hall: Hall, state: State, cell: number) {
+  if (adjacentDir(hall.w, hall.h, state.at, cell)) return undefined;
+  const dir = DIRS.find((d) => reachOf(hall, state, d).lane.includes(cell));
+  return dir && FORCE[dir];
+}
+
 /**
  * The move of a tapped item: the magnet on a block, but one beside the walker
  * is a cell to step to, like any other, unless it is too high to climb. The
- * arrows of a block that flies away ("fly d 0") send it, also from beside it.
+ * arrows of a block ("fly d 0") send it, also from beside it, and so do the
+ * cells below them: on a phone an arrow alone is too small for a finger.
  * null: the magnet would take a nearer block, or none is in line.
  */
 export function letterOn(
@@ -37,6 +45,7 @@ export function letterOn(
 ): string | null | undefined {
   const [kind, i] = id.split(" ");
   if (kind === "fly") return i;
+  if (kind === "cell") return letterOver(hall, state, Number(i));
   if (kind !== "block") return undefined;
   const n = Number(i);
   const { at, blocks } = state;
@@ -48,7 +57,8 @@ export function letterOn(
   const dir = step ?? dirTo(hall.w, at, cell);
   if (!dir) return null;
   const hit = reachOf(hall, state, dir).n;
-  return hit === n || hit < 0 ? FORCE[dir] : null;
+  if (hit === n || hit < 0) return FORCE[dir];
+  return letterOver(hall, state, cell) ?? null;
 }
 
 /** The way the walker looks: that of its last move. */

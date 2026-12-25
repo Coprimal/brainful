@@ -112,6 +112,22 @@ describe("the magnet board", () => {
     expect(under(hall, stateOf(gameOf(hall), "R"))).toBe("block 0");
   });
 
+  it("sends a block by the cells below its arrows, never for a step", () => {
+    const hall = parseHall({
+      ground: ["00000", "00002"],
+      items: ["+..S-", "....F"],
+    }) as Hall;
+    const { start } = gameOf(hall);
+    expect(letterOn(hall, start, "cell 1")).toBe("l");
+    expect(letterOn(hall, start, "cell 2")).toBeUndefined();
+    expect(letterOn(hall, start, "cell 6")).toBeUndefined();
+    const push = parseHall({
+      ground: ["0000", "0002"],
+      items: ["S-..", "...F"],
+    }) as Hall;
+    expect(letterOn(push, gameOf(push).start, "cell 3")).toBe("r");
+  });
+
   it("takes the nearest block of two in a row, not the one behind", () => {
     const hall = parseHall({
       ground: ["00000", "00002"],
