@@ -49,3 +49,15 @@ export function guideUrl(
     version,
   })}`;
 }
+
+/**
+ * An idea for a new puzzle type. The outline of the text is in the form,
+ * .github/ISSUE_TEMPLATE/new-type.yml.
+ */
+export function newTypeUrl(): string {
+  return `${NEW_ISSUE}?${new URLSearchParams({
+    template: "new-type.yml",
+    title: "[New puzzle type] ",
+    version,
+  })}`;
+}

@@ -6,6 +6,7 @@ import { api } from "../api.ts";
 import { BoardRows, boardHref, TABS, useBoard } from "../boards/Board";
 import { Pick } from "../daily/Picks";
 import { addMessages, useLocale, useT } from "../i18n";
+import { newTypeUrl } from "../level/feedback.ts";
 import { useGame, useMe } from "../store/game.ts";
 import { isRecord } from "../store/guest.ts";
 import { setPrefs, usePrefs } from "../store/prefs.ts";
@@ -30,6 +31,9 @@ addMessages({
     "home.searchHint": "Type a name",
     "home.searchNone": "No puzzle type with that name.",
     "home.new": "{n} new",
+    "home.suggest": "Suggest a type",
+    "home.suggestTip":
+      "Know a puzzle we don't have yet? Describe it in a GitHub issue, already filled in for you to complete.",
     "home.progress": "Your progress",
     "home.favorites": "Favorites",
     "home.showAll": "Show all {n}",
@@ -54,6 +58,9 @@ addMessages({
     "home.searchHint": "Gõ tên trò chơi",
     "home.searchNone": "Không có loại nào tên như vậy.",
     "home.new": "{n} mới",
+    "home.suggest": "Đề xuất loại mới",
+    "home.suggestTip":
+      "Bạn biết trò nào ở đây chưa có? Hãy mô tả nó trong một issue trên GitHub, đã điền sẵn khung để bạn viết tiếp.",
     "home.progress": "Tiến độ của bạn",
     "home.favorites": "Yêu thích",
     "home.showAll": "Xem cả {n} màn",
@@ -225,6 +232,20 @@ export function TypeCards({ levels }: { levels: Levels }) {
         </label>
       </h2>
       <ul class="tcards">
+        {!query && (
+          <li key="suggest" class="tcards__item">
+            <a
+              class="tcard tcard--suggest"
+              href={newTypeUrl()}
+              target="_blank"
+              rel="noreferrer"
+              data-tip={t("home.suggestTip")}
+            >
+              <Icon name="plus" size={28} />
+              <span class="tcard__name">{t("home.suggest")}</span>
+            </a>
+          </li>
+        )}
         {shown.map(([id, type], i) => {
           const all = levels?.filter((l) => l.type === id) ?? [];
           const done = all.filter((l) => Object.hasOwn(solves, l.id)).length;
