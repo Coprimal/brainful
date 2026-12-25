@@ -1,6 +1,7 @@
 import type { RefObject } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { tick } from "../../board/haptic";
+import { markKeys } from "../../board/keys";
 import { type Point, useBoardPointer } from "../../board/pointer";
 import { useReplay } from "../../board/replay";
 import { GRID_PAD } from "../../board/size";
@@ -276,6 +277,7 @@ export default function PyramidView(props: ViewProps) {
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (review || e.altKey || e.ctrlKey || e.metaKey) return;
+    markKeys(boardRef.current, e.key);
     const used = () => {
       e.preventDefault();
       // Enter belongs to whatever has the focus, so the board takes it.

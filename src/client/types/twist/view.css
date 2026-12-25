@@ -112,8 +112,7 @@
   stroke-width: 0.06;
 }
 
-.twist-board[data-kbd=""] .twist-key,
-.twist-board:focus-visible:not([data-kbd="off"]) .twist-key {
+.twist-board[data-kbd=""] .twist-key {
   opacity: 1;
 }
 

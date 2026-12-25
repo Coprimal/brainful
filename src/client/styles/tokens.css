@@ -94,7 +94,6 @@
   --line-strong: #d4d4d4;
   --muted: #737373;
   --ink: #0a0a0a;
-  --ring: #737373;
   /* Behind every modal */
   --scrim: rgb(0 0 0 / 0.4);
   /* Status: a countdown's last seconds */
@@ -204,11 +203,6 @@
   --weight-semibold: 600;
   --weight-bold: 700;
 
-  /* Focus: one ring everywhere (2px outline, 2px off the element) */
-  --focus-color: var(--ring);
-  --ring-width: 2px;
-  --ring-offset: 2px;
-
   /* Page content column; header and level bars use it too */
   --content-max: 720px;
   --control-h: 36px;
@@ -249,7 +243,7 @@ body {
   color: var(--ink);
 }
 
-/* Links never underline (also styled as buttons); focus shows a ring */
+/* Links never underline (also styled as buttons) */
 a,
 a:hover,
 a:focus,
@@ -279,7 +273,8 @@ svg {
   max-width: 100%;
 }
 
+/* No ring as Tab goes through the page, the browser's own neither. A board
+   shows the keyboard's cell itself, once it is played by keys (markKeys). */
 :focus-visible {
-  outline: var(--ring-width) solid var(--focus-color);
-  outline-offset: var(--ring-offset);
+  outline: none;
 }

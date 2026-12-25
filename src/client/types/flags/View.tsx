@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { answersOf, type FlagsData } from "../../../core/types/flags-sim.ts";
+import { markKeys } from "../../board/keys";
 import { addMessages, useT } from "../../i18n";
 import { Icon } from "../../ui/Icon";
 import type { ViewProps } from "../registry";
@@ -167,6 +168,7 @@ export default function FlagsView(props: ViewProps) {
   };
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
+    markKeys(answersRef.current, e.key);
     // A held Enter would answer one country after the other.
     if (e.key === "Enter" && e.repeat) return e.preventDefault();
     const n = Number(e.key);

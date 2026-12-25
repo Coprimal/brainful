@@ -102,10 +102,8 @@
   stroke-linecap: round;
 }
 
-/* No ring after a click (Chrome rings a focused svg); with keys, the mark shows
-   where they are, better than a ring round it all */
-.iso__board:focus:not(:focus-visible),
-.iso__board[data-kbd]:has(.iso__mark):focus-visible {
+/* No ring after a click (Chrome rings a focused svg) */
+.iso__board:focus {
   outline: none;
 }
 

@@ -139,8 +139,8 @@
   cursor: pointer;
 }
 
-/* The radio lies over its picture and draws only the rings: its border when
-   picked, the usual outline around that on keyboard focus. */
+/* The radio lies over its picture and draws only the ring: its border when
+   picked. */
 .picker__item input {
   position: absolute;
   inset: 0;

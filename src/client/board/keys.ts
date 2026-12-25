@@ -8,6 +8,14 @@ const ARROWS: Record<string, Cell> = {
   ArrowDown: { x: 0, y: 1 },
 };
 
+/**
+ * Marks a board as played by keys (`data-kbd`), so it shows the cell they are
+ * on. Tab only passes by: it shows nothing.
+ */
+export function markKeys(board: Element | null, key: string) {
+  if (key !== "Shift") board?.toggleAttribute("data-kbd", key !== "Tab");
+}
+
 /** Next focused cell for an arrow key, clamped to the grid; null for other keys. */
 export function moveFocus(
   from: Cell,

@@ -165,7 +165,6 @@ const NEUTRALS = [
   "line-strong",
   "muted",
   "ink",
-  "ring",
 ];
 const ACCENTS = Object.keys(clientTypes).map((n) => `accent-${n}`);
 
