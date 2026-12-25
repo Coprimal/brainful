@@ -260,6 +260,7 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
         top={props.top}
         items={items}
         name={props.name}
+        resetKey={resetKey}
         say={
           (bump && props.refused?.(bump.letter)) ??
           (shown === "" ? "" : props.say(look))

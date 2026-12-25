@@ -128,6 +128,7 @@ function BeamBoard(props: ViewProps & { board: Board }) {
         top={topOf()}
         items={itemsOf(board, setting, { spins })}
         name={t("beam.board")}
+        resetKey={resetKey}
         say={[
           t("beam.at", {
             row: String((at?.y ?? 0) + 1),

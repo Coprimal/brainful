@@ -1,5 +1,5 @@
 import type { ComponentChildren, RefObject } from "preact";
-import { useRef } from "preact/hooks";
+import { useEffect, useRef } from "preact/hooks";
 import {
   type Box,
   type Dir,
@@ -64,6 +64,8 @@ type Props = Scene & {
   say?: string;
   /** The heights the camera may rest at, from the lowest, when not TILTS. */
   tilts?: readonly number[];
+  /** Changes on a reset: the board turns back to how it stood at the start. */
+  resetKey?: number;
   /** Only turning is left. */
   review?: boolean;
   onTap?: (id: string) => void;
@@ -224,6 +226,14 @@ export function IsoBoard(props: Props) {
   const lean = (by: 1 | -1) => {
     if (!clock.isHeld()) clock.lean(by);
   };
+  const { resetKey } = props;
+  const lastReset = useRef(resetKey);
+  useEffect(() => {
+    if (resetKey === lastReset.current) return;
+    lastReset.current = resetKey;
+    const by = clock.home();
+    if (by) props.onTurn?.(by);
+  }, [resetKey]); // eslint-disable-line
   const pick = (x: number, y: number) => {
     const r = rootRef.current?.getBoundingClientRect();
     if (!r || r.width <= 0) return null;

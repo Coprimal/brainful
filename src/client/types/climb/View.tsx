@@ -194,6 +194,7 @@ function ClimbBoard(props: ViewProps & { board: Board }) {
         top={topOf(board)}
         items={itemsOf(board, state, facing, bump)}
         name={t("climb.board")}
+        resetKey={resetKey}
         say={
           kind
             ? t(`climb.${kind}`, {

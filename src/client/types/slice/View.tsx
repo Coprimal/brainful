@@ -209,6 +209,7 @@ export default function SliceView(props: ViewProps) {
         {...BOARD}
         items={NOTHING}
         name={t("slice.board")}
+        resetKey={resetKey}
         say={`${at + 1}. ${solidText(row.solid, row.cut, stage, locale)}`}
         review={review}
         onKey={onKey}
