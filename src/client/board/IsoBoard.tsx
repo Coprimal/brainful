@@ -78,6 +78,8 @@ type Props = Scene & {
   /** Drawn behind and in front of the boxes, at every angle of a turn. */
   back?: (view: View) => ComponentChildren;
   over?: (view: View) => ComponentChildren;
+  /** In the top left corner, over the board. */
+  corner?: ComponentChildren;
   /** Between the turn buttons; beside the board on a wide screen. */
   children?: ComponentChildren;
 };
@@ -275,6 +277,7 @@ export function IsoBoard(props: Props) {
           />
           {props.over?.(view)}
         </svg>
+        {props.corner && <div class="iso__corner">{props.corner}</div>}
         <span class="iso__drag" data-tip={t("iso.drag")} aria-hidden="true">
           <Icon name="mouseDrag" size={34} />
         </span>

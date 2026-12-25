@@ -14,6 +14,14 @@
   max-width: var(--iso-w);
 }
 
+/* A tap or a drag there goes to the board behind it */
+.iso__corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
 /* That a mouse turns the board: a finger has the buttons */
 .iso__drag {
   display: none;

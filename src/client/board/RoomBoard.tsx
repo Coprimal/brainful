@@ -13,6 +13,7 @@ import { toast } from "../ui/Toast";
 import { DeadLine } from "./DeadLine";
 import { IsoBoard } from "./IsoBoard";
 import type { IsoItem } from "./IsoPicture";
+import { GemPlaces } from "./RoomPieces";
 import { useReplay } from "./replay";
 import { createHints, reviewMoves, stateOf } from "./room.ts";
 import { adjacentDir } from "./steps";
@@ -26,10 +27,12 @@ addMessages({
   en: {
     "room.back": "No way on from there, so the hint went back a little.",
     "room.dead": "No way to finish from here. Undo or reset.",
+    "room.gems": "Gems taken: {n} of {all}",
   },
   vi: {
     "room.back": "Từ chỗ đó hết đường đi, nên gợi ý đã lùi lại một chút.",
     "room.dead": "Hết đường giải rồi. Hãy hoàn tác hoặc làm lại.",
+    "room.gems": "Đã lấy {n} trên {all} viên ngọc",
   },
 });
 
@@ -86,7 +89,10 @@ type Props<State> = {
   children?: ComponentChildren | ((look: Look<State>) => ComponentChildren);
 };
 
-export function RoomBoard<State extends { at: number }>(props: Props<State>) {
+/** `left`: the gems not taken yet; the board then shows a place for each. */
+type Walk = { at: number; left?: readonly unknown[] };
+
+export function RoomBoard<State extends Walk>(props: Props<State>) {
   const { game, w, h } = props;
   const { mode, submission, revealed, onSubmit, onCanUndo } = props.play;
   const { resetKey, undoKey, hintKey } = props.play;
@@ -191,6 +197,9 @@ export function RoomBoard<State extends { at: number }>(props: Props<State>) {
   }, [game, shown]);
   const look: Look<State> = { ...past, moves: shown, bump };
 
+  const total = game.start.left?.length ?? 0;
+  const taken = total - (look.state.left?.length ?? 0);
+
   /** The letter of a tap; one on the walker means what it stands on. */
   const letterAt = (state: State, id: string) => {
     if (id !== "walker") return props.letterOfTap?.(state, id);
@@ -243,6 +252,15 @@ export function RoomBoard<State extends { at: number }>(props: Props<State>) {
         }
         review={review}
         mark={props.under(look.state)}
+        corner={
+          total > 0 && (
+            <GemPlaces
+              taken={taken}
+              total={total}
+              label={t("room.gems", { n: String(taken), all: String(total) })}
+            />
+          )
+        }
         over={props.over && ((view) => props.over?.(view, look))}
         onStep={go}
         onTap={(id) => {

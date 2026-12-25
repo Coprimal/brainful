@@ -69,6 +69,33 @@ function Flag({ at, high: tall }: { at: At; high: number }) {
   );
 }
 
+/** A cut stone, 22 wide and 20 high, round 0,0. */
+const Stone = () => (
+  <>
+    <path class="room-gem__stone" d="M-11 -4L-6 -10H6L11 -4L0 10Z" />
+    <path class="room-gem__light" d="M-11 -4L-6 -10H0L-4 -4L0 10Z" />
+    <path class="room-gem__edge" d="M-11 -4H11M-4 -4L0 10L4 -4L0 -10Z" />
+  </>
+);
+
+/** A place for each gem of the board, filled from the left as they are taken. */
+export const GemPlaces = (props: {
+  taken: number;
+  total: number;
+  label: string;
+}) => (
+  <div class="room-gems" role="img" aria-label={props.label}>
+    {Array.from({ length: props.total }, (_, i) => (
+      <svg key={i} viewBox="-12.5 -11.5 25 23" aria-hidden="true">
+        <path class="room-gems__place" d="M-11 -4L-6 -10H6L11 -4L0 10Z" />
+        <g class={i < props.taken ? "room-gems__gem is-on" : "room-gems__gem"}>
+          <Stone />
+        </g>
+      </svg>
+    ))}
+  </div>
+);
+
 /** A cut stone over the middle of its cell. */
 function Gem({ at }: { at: At }) {
   const foot = at(0.25, 0.25, 0);
@@ -83,9 +110,7 @@ function Gem({ at }: { at: At }) {
         ry={9 * roundness(at)}
       />
       <g transform={`translate(${n(tip.x)} ${n(tip.y)})`}>
-        <path class="room-gem__stone" d="M-11 -4L-6 -10H6L11 -4L0 10Z" />
-        <path class="room-gem__light" d="M-11 -4L-6 -10H0L-4 -4L0 10Z" />
-        <path class="room-gem__edge" d="M-11 -4H11M-4 -4L0 10L4 -4L0 -10Z" />
+        <Stone />
       </g>
     </g>
   );
