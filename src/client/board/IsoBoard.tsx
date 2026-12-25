@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef } from "preact/hooks";
 import {
   type Box,
   type Dir,
+  type Point,
   pickBox,
   project,
   screenDir,
@@ -59,6 +60,14 @@ addMessages({
   },
 });
 
+/** What a type does with a press it took: `by` in board units. */
+export type Grab = {
+  onMove: (by: Point) => void;
+  onDrop: () => void;
+  onCancel: () => void;
+  onTap: () => void;
+};
+
 type Props = Scene & {
   /** The board's label for screen readers, with its own keys (not Q, E, R, F). */
   name: string;
@@ -73,6 +82,11 @@ type Props = Scene & {
   onTap?: (id: string) => void;
   /** Shift and a click, the right button, or a finger held still. */
   onBack?: (id: string) => void;
+  /**
+   * For a type that draws its own things with `over`: takes a press on one of
+   * them, at a point of the drawing, or leaves it to turn the board.
+   */
+  onGrab?: (at: Point, view: View) => Grab | null;
   /** An arrow, W, A, S, D (`isRepeat`: held down) or a swipe, on the grid. */
   onStep?: (dir: Dir, isRepeat: boolean, isShift?: boolean) => void;
   /**
@@ -240,24 +254,52 @@ export function IsoBoard(props: Props) {
     const by = clock.home();
     if (by) props.onTurn?.(by);
   }, [resetKey]); // eslint-disable-line
-  const pick = (x: number, y: number) => {
+  /** A client point in the drawing, and how many of its units a px is. */
+  const place = (x: number, y: number) => {
     const r = rootRef.current?.getBoundingClientRect();
     if (!r || r.width <= 0) return null;
     const scale = size.width / r.width;
+    return {
+      p: { x: size.x + (x - r.left) * scale, y: size.y + (y - r.top) * scale },
+      scale,
+    };
+  };
+  const pick = (x: number, y: number) => {
+    const at = place(x, y);
+    if (!at) return null;
     const solid = items.flatMap((item, i) => (item.ghost ? [] : [i]));
     const hit = pickBox(
       view,
       solid.map((i) => boxes[i] as Box),
-      { x: size.x + (x - r.left) * scale, y: size.y + (y - r.top) * scale },
+      at.p,
       solid.map((i) => turns[i]),
     );
     return (hit && items[solid[hit.box] ?? -1]?.id) ?? null;
   };
-  const { onTap, onBack, onStep, hasCursor } = props;
+  const { onTap, onBack, onStep, onGrab, hasCursor } = props;
   useIsoPointer(stageRef, {
     enabled: !review,
     view: goal,
     pick,
+    grab:
+      onGrab &&
+      ((x, y, kind) => {
+        const at = place(x, y);
+        const held = at && onGrab(at.p, view);
+        if (!held) return null;
+        const by = (dx: number, dy: number) => ({
+          x: dx * at.scale,
+          y: dy * at.scale,
+        });
+        return {
+          ...held,
+          onMove: (dx, dy) => held.onMove(by(dx, dy)),
+          onTap: () => {
+            tick(kind);
+            held.onTap();
+          },
+        };
+      }),
     ...dragTurn(rootRef, clock, props.onTurn),
     onTap:
       onTap &&

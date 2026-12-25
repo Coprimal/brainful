@@ -1,0 +1,37 @@
+{
+  "id": "fc-h01",
+  "type": "faces",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Turn the layers until every side of the cube has one color.",
+    "vi": "Xoay các lớp cho tới khi mỗi mặt của khối chỉ còn một màu."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Four turns are enough. A good turn brings equal signs together in many places at once.",
+      "vi": "Chỉ cần xoay bốn lần. Một lượt xoay đúng sẽ làm nhiều dấu giống nhau về cạnh nhau cùng lúc."
+    },
+    {
+      "en": "Begin with the left layer. Turned the right way, the left and the right edge of the top show one sign only.",
+      "vi": "Bắt đầu từ lớp bên trái. Xoay đúng chiều thì hai mép trái và phải của mặt trên chỉ còn một loại dấu."
+    },
+    {
+      "en": "Then comes the top layer, after it the middle layer between front and back, and the bottom layer last.",
+      "vi": "Tiếp theo là lớp trên cùng, rồi lớp giữa nằm giữa mặt trước và mặt sau, cuối cùng là lớp dưới cùng."
+    }
+  ],
+  "data": {
+    "size": 3,
+    "mix": [
+      "z0-",
+      "y1+",
+      "z2-",
+      "x0-"
+    ]
+  }
+}

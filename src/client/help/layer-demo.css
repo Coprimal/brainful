@@ -1,0 +1,16 @@
+/* The guides of the solids with turning layers (LayerDemo.tsx). */
+
+/* Only the part round one sticker (`near`) */
+.guide-rules .layerg-picture[data-near] {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* A drag on a small picture: heavier, to stay readable */
+.layerg-pull .isog-go path {
+  stroke-width: 11;
+}
+
+.layerg-pull .isog-go .is-edge path {
+  stroke-width: 20;
+}

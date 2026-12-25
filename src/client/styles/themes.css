@@ -54,6 +54,8 @@
   --board-mark-red: #ee4b57;
   --board-mark-yellow: #f2c230;
   --board-mark-blue: #3c97e3;
+  --board-mark-green: #3aa564;
+  --board-mark-violet: #5a4a8c;
 }
 
 [data-board-theme="mint"] {
@@ -103,6 +105,8 @@
   --board-mark-red: #ee4b57;
   --board-mark-yellow: #f2c230;
   --board-mark-blue: #3c97e3;
+  --board-mark-green: #3aa564;
+  --board-mark-violet: #5a4a8c;
 }
 
 [data-board-theme="peach"] {
@@ -152,6 +156,8 @@
   --board-mark-red: #ee4b57;
   --board-mark-yellow: #f2c230;
   --board-mark-blue: #3c97e3;
+  --board-mark-green: #3aa564;
+  --board-mark-violet: #5a4a8c;
 }
 
 [data-board-theme="lilac"] {
@@ -201,4 +207,6 @@
   --board-mark-red: #ee4b57;
   --board-mark-yellow: #f2c230;
   --board-mark-blue: #3c97e3;
+  --board-mark-green: #3aa564;
+  --board-mark-violet: #5a4a8c;
 }

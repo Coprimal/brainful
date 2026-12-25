@@ -16,6 +16,7 @@ import { cards } from "./cards/entry.ts";
 import { chess } from "./chess/entry.ts";
 import { climb } from "./climb/entry.ts";
 import { cubes } from "./cubes/entry.ts";
+import { faces } from "./faces/entry.ts";
 import { fence } from "./fence/entry.ts";
 import { flags } from "./flags/entry.ts";
 import { fleet } from "./fleet/entry.ts";
@@ -207,6 +208,7 @@ export const clientTypes = {
   wind,
   rewind,
   lift,
+  faces,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

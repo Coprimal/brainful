@@ -1,0 +1,31 @@
+{
+  "id": "fc-m01",
+  "type": "faces",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Turn the layers until every side of the cube has one color.",
+    "vi": "Xoay các lớp cho tới khi mỗi mặt của khối chỉ còn một màu."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Two turns are enough. On the front, the left and the right half are already in order: they come last.",
+      "vi": "Chỉ cần xoay hai lần. Ở mặt trước, nửa trái và nửa phải đã đúng dấu: để hai nửa đó xoay sau cùng."
+    },
+    {
+      "en": "First turn the back half, until the top has the same signs behind as in front.",
+      "vi": "Trước hết hãy xoay nửa sau, cho tới khi hàng sau của mặt trên có dấu giống hàng trước."
+    }
+  ],
+  "data": {
+    "size": 2,
+    "mix": [
+      "z1-",
+      "y1+"
+    ]
+  }
+}

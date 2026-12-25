@@ -12,6 +12,17 @@ const SWIPE_PX = 14;
 /** A finger held still this long takes back (ms); the same as on Balance. */
 const HOLD_MS = 450;
 
+/** A press that the type took: what comes of it (px from where it began). */
+export type Held = {
+  onMove: (dx: number, dy: number) => void;
+  /** Let go after a move. */
+  onDrop: () => void;
+  /** It ended in another way: as if it never was. */
+  onCancel: () => void;
+  /** It never moved. */
+  onTap: () => void;
+};
+
 export type IsoPointerOptions = {
   /** When false every event is ignored. */
   enabled?: boolean;
@@ -19,6 +30,11 @@ export type IsoPointerOptions = {
   view?: View;
   /** What is drawn under a client point now. */
   pick: (x: number, y: number) => string | null;
+  /**
+   * For a type that draws its own things: takes a press on one of them, or
+   * leaves it (null) to turn the board, with a finger up and down too.
+   */
+  grab?: (x: number, y: number, pointerType: string) => Held | null;
   onTap?: (id: string, pointerType: string) => void;
   /** Shift or Ctrl and a click, the right button, or a finger held still. */
   onBack?: (id: string, pointerType: string) => void;
@@ -30,7 +46,7 @@ export type IsoPointerOptions = {
   /**
    * Dragged so many px in all: turns the board, also when not enabled. With the
    * mouse any way; with a finger that has no swipe only sideways (`dy` is 0),
-   * up and down it scrolls the page.
+   * up and down it scrolls the page. With `grab` a finger does as the mouse.
    */
   onDrag?: (dx: number, dy: number) => void;
   onDrop?: () => void;
@@ -48,6 +64,7 @@ export function attachIsoPointer(
   let isDone = false;
   let isBack = false;
   let isDrag = false;
+  let held: Held | null = null;
   let timer = 0;
 
   const isSwiped = (e: PointerEvent, o: IsoPointerOptions) =>
@@ -79,6 +96,10 @@ export function attachIsoPointer(
     hit = o.pick(e.clientX, e.clientY);
     isDone = false;
     isDrag = false;
+    held =
+      o.enabled === false
+        ? null
+        : (o.grab?.(e.clientX, e.clientY, e.pointerType) ?? null);
     if (o.onBack && o.enabled !== false && !isMouse && hit !== null) {
       timer = window.setTimeout(() => {
         const { enabled, onBack } = getOpts();
@@ -101,14 +122,22 @@ export function attachIsoPointer(
     if (e.pointerId !== active || isDone) return;
     const o = getOpts();
     if (away(e) >= TAP_SLOP_PX) clearTimeout(timer);
+    if (held) {
+      if (!isDrag && away(e) < TAP_SLOP_PX) return;
+      isDrag = true;
+      held.onMove(e.clientX - start.x, e.clientY - start.y);
+      return;
+    }
     if (isSwiped(e, o)) {
       swipe(e, SWIPE_PX);
       return;
     }
-    const isMouse = e.pointerType === "mouse";
+    const isFree =
+      e.pointerType === "mouse" ||
+      (o.grab !== undefined && o.enabled !== false);
     if (!isDrag) {
       const dx = e.clientX - start.x;
-      const dy = isMouse ? e.clientY - start.y : 0;
+      const dy = isFree ? e.clientY - start.y : 0;
       const far = Math.hypot(dx, dy);
       if (!o.onDrag || isBack || far < TAP_SLOP_PX) return;
       isDrag = true;
@@ -120,7 +149,7 @@ export function attachIsoPointer(
       };
       el.setAttribute("data-drag", "");
     }
-    o.onDrag?.(e.clientX - start.x, isMouse ? e.clientY - start.y : 0);
+    o.onDrag?.(e.clientX - start.x, isFree ? e.clientY - start.y : 0);
   };
 
   const drop = () => {
@@ -133,6 +162,17 @@ export function attachIsoPointer(
     if (e.pointerId !== active) return;
     active = null;
     clearTimeout(timer);
+    if (held) {
+      const { onMove, onDrop, onTap } = held;
+      held = null;
+      // A fast drag may end before any move came.
+      if (!isDrag && away(e) >= TAP_SLOP_PX) {
+        isDrag = true;
+        onMove(e.clientX - start.x, e.clientY - start.y);
+      }
+      (isDrag ? onDrop : onTap)();
+      return;
+    }
     if (isDrag) {
       drop();
       return;
@@ -148,7 +188,11 @@ export function attachIsoPointer(
     if (e.pointerId !== active) return;
     active = null;
     clearTimeout(timer);
-    if (isDrag) drop();
+    if (held) {
+      const { onCancel } = held;
+      held = null;
+      onCancel();
+    } else if (isDrag) drop();
   };
 
   /** No menu, and no text selected from the last click to here. */

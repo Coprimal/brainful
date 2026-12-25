@@ -87,6 +87,7 @@
   --jade: #468c6e;
   --mauve: #825a82;
   --fern: #3c9614;
+  --khaki: #8c9664;
 
   /* Neutrals */
   --page: #ffffff;
@@ -171,6 +172,7 @@
   --accent-wind: var(--jade);
   --accent-rewind: var(--mauve);
   --accent-lift: var(--fern);
+  --accent-faces: var(--khaki);
   --accent-chess: var(--royal);
 
   /* Spacing */
