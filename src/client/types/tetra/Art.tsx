@@ -1,4 +1,4 @@
-import type { MedalShape } from "../../badges/Medal";
+import { Hole, type MedalShape } from "../../badges/Medal";
 import type { ArtProps } from "../registry.ts";
 
 // The tetra type's signature tile (Home cards, styleguide): the pyramid with
@@ -61,12 +61,10 @@ export function TetraArt({ size = 48 }: ArtProps) {
   );
 }
 
-/** The shape of the type's badges: the pyramid, its upper part on its way round. */
+/** The shape of the type's badges: a disc with the pyramid's two sides in it. */
 export const tetraMedal: MedalShape = {
-  body: (
-    <>
-      <path d="M50.5 6.8Q55.5 1.9 57.6 8.6L68.9 44.5Q71.1 51.1 64.3 49.5L25.4 39.8Q18.7 38.1 23.7 33.2Z" />
-      <path d="M17.4 57.3Q20.0 53.0 25.0 53.0L71.0 53.0Q76.0 53.0 78.6 57.3L85.4 68.7Q88.0 73.0 83.0 73.0L13.0 73.0Q8.0 73.0 10.6 68.7Z" />
-    </>
+  body: <circle cx={48} cy={38} r={36} />,
+  mark: (
+    <Hole d="M44.5 16.9L52.3 58.3L24.2 47.4ZM49.2 16.9L72.2 44.2L57.4 56.7Z" />
   ),
 };
