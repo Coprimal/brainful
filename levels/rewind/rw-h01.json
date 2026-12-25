@@ -1,0 +1,46 @@
+{
+  "id": "rw-h01",
+  "type": "rewind",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Send a crate back to where its last push took it from, and ride along. Reach the flag.",
+    "vi": "Đưa thùng quay về chỗ trước cú đẩy cuối, và đi nhờ trên nó. Tới được lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The crate down on the floor can lift you onto the high ground: climb it where it can't be pushed on, then ride it back.",
+      "vi": "Thùng ở dưới sàn đưa được bạn lên vùng cao: leo lên nó ở chỗ không đẩy thêm được, rồi đi nhờ nó quay về."
+    },
+    {
+      "en": "In the flag's column one deep cell breaks the stairs. The crate from the high ground has to end up in it.",
+      "vi": "Ở cột có lá cờ, một ô trũng làm đứt bậc thang. Chiếc thùng trên vùng cao phải nằm vào đó sau cùng."
+    },
+    {
+      "en": "Pushed off the high ground, that crate can still come back up. Use it to change the side you push from.",
+      "vi": "Dù bị đẩy rơi khỏi vùng cao, thùng ấy vẫn quay lên lại được. Nhờ vậy bạn đổi được phía để đẩy."
+    }
+  ],
+  "data": {
+    "ground": [
+      "330000",
+      "310003",
+      "202000",
+      "002220",
+      "222200",
+      "221200"
+    ],
+    "items": [
+      "...S..",
+      "F.....",
+      "......",
+      "......",
+      "...B.B",
+      "......"
+    ]
+  }
+}

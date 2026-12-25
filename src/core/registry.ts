@@ -36,6 +36,7 @@ import * as push from "./types/push.ts";
 import * as pyramid from "./types/pyramid.ts";
 import * as rails from "./types/rails.ts";
 import * as recall from "./types/recall.ts";
+import * as rewind from "./types/rewind.ts";
 import * as river from "./types/river.ts";
 import * as robot from "./types/robot.ts";
 import * as roll from "./types/roll.ts";
@@ -152,6 +153,7 @@ export const registry = {
   bubble,
   bounce,
   wind,
+  rewind,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

@@ -9,6 +9,16 @@
   pointer-events: none;
 }
 
+/* On the top of a crate that the next step pushes */
+.room-push {
+  fill: color-mix(in oklab, var(--board-ink) 12%, var(--board-path));
+  stroke: var(--board-cell);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  pointer-events: none;
+}
+
 .room-flag {
   pointer-events: none;
 }

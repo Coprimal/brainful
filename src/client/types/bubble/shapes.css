@@ -61,15 +61,6 @@
   opacity: 0.2;
 }
 
-/* On the top of a crate that the next step pushes */
-.bubble-push {
-  fill: color-mix(in oklab, var(--board-ink) 12%, var(--board-path));
-  stroke: var(--board-cell);
-  stroke-width: 2.4;
-  stroke-linejoin: round;
-  paint-order: stroke;
-}
-
 /* The key of a crate stands in its sign, once the keys are in use */
 .bubble-sign__key {
   display: none;

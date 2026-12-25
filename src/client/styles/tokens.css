@@ -85,6 +85,7 @@
   --azure: #0078b4;
   --citrus: #b4d232;
   --jade: #468c6e;
+  --mauve: #825a82;
 
   /* Neutrals */
   --page: #ffffff;
@@ -167,6 +168,7 @@
   --accent-bubble: var(--azure);
   --accent-bounce: var(--citrus);
   --accent-wind: var(--jade);
+  --accent-rewind: var(--mauve);
   --accent-chess: var(--royal);
 
   /* Spacing */

@@ -40,6 +40,7 @@ import { push } from "./push/entry.ts";
 import { pyramid } from "./pyramid/entry.ts";
 import { rails } from "./rails/entry.ts";
 import { recall } from "./recall/entry.ts";
+import { rewind } from "./rewind/entry.ts";
 import { river } from "./river/entry.ts";
 import { robot } from "./robot/entry.ts";
 import { roll } from "./roll/entry.ts";
@@ -203,6 +204,7 @@ export const clientTypes = {
   bubble,
   bounce,
   wind,
+  rewind,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

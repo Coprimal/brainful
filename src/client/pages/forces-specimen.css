@@ -1,4 +1,4 @@
-/* Look gate of two planned types (ForcesSpecimen.tsx); colors from --board-*. */
+/* Look gate of a planned type (ForcesSpecimen.tsx); colors from --board-*. */
 
 .forces {
   display: grid;
@@ -40,36 +40,6 @@
   pointer-events: none;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.forces-planks {
-  opacity: 0.55;
-}
-
-.forces-memory {
-  fill: color-mix(in oklab, var(--board-sym-a) 34%, transparent);
-  stroke: color-mix(in oklab, var(--board-ink) 34%, var(--board-sym-a));
-  stroke-opacity: 0.55;
-}
-
-.forces-memory.is-2 {
-  fill: color-mix(in oklab, var(--board-sym-a) 22%, transparent);
-}
-
-.forces-return {
-  fill: none;
-  stroke: color-mix(in oklab, var(--board-ink) 58%, var(--board-sym-a));
-  stroke-width: 3;
-}
-
-.forces-return.is-head {
-  fill: color-mix(in oklab, var(--board-ink) 58%, var(--board-sym-a));
-  stroke-width: 1;
-}
-
-.forces-return.is-edge {
-  stroke: var(--board-cell);
-  stroke-width: 7;
 }
 
 .forces-button {

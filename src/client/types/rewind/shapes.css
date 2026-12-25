@@ -1,0 +1,92 @@
+/* What a Rewind board and its guide draw (Shapes.tsx): colors only from
+   --board-*; units are about 1 px. */
+
+.rewind-copy,
+.rewind-back,
+.rewind-key {
+  pointer-events: none;
+}
+
+.rewind-copy .room-planks {
+  opacity: 0.45;
+}
+
+.rewind-copy__face {
+  fill: color-mix(in oklab, var(--board-sym-a) 34%, transparent);
+  stroke: color-mix(in oklab, var(--board-ink) 34%, var(--board-sym-a));
+  stroke-opacity: 0.55;
+  stroke-linejoin: round;
+}
+
+.rewind-copy__face.is-2 {
+  fill: color-mix(in oklab, var(--board-sym-a) 22%, transparent);
+}
+
+/* It can't go back now */
+.rewind-copy.is-off {
+  opacity: 0.55;
+}
+
+.rewind-back {
+  transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  animation: fade-in 160ms linear 160ms backwards;
+}
+
+.rewind-back.is-off {
+  opacity: 0.45;
+}
+
+.rewind-way {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 58%, var(--board-sym-a));
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rewind-way.is-head {
+  fill: color-mix(in oklab, var(--board-ink) 58%, var(--board-sym-a));
+  stroke-width: 1;
+}
+
+.rewind-way.is-edge {
+  stroke: var(--board-cell);
+  stroke-width: 7;
+}
+
+/* In the small pictures of How to play the arrows stay easy to see */
+.isog-strip .rewind-way {
+  stroke-width: 5;
+}
+
+.isog-strip .rewind-way.is-edge {
+  stroke-width: 9;
+}
+
+/* The key of a crate, once the keys are in use */
+.rewind-key {
+  display: none;
+}
+
+[data-kbd] .rewind-key {
+  display: block;
+}
+
+.rewind-key circle {
+  fill: var(--board-cell);
+  stroke: color-mix(in oklab, var(--board-ink) 58%, var(--board-sym-a));
+  stroke-width: 1.6;
+}
+
+.rewind-key text {
+  fill: var(--board-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rewind-back {
+    animation-delay: 0s;
+  }
+}

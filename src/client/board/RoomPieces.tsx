@@ -2,6 +2,7 @@ import type { ComponentChildren } from "preact";
 import { useId } from "preact/hooks";
 import { BASE, cellBox, type Dir, UNIT } from "../../core/iso.ts";
 import { BOX_INSET } from "../../core/room.ts";
+import { line } from "./faces.ts";
 import { type At, type IsoItem, roundness } from "./IsoPicture";
 import { DELTA } from "./steps";
 import "./room-pieces.css";
@@ -51,6 +52,26 @@ export function Planks({ at }: { at: At }) {
       d={`M${p(a, a)}L${p(b, a)}L${p(b, b)}L${p(a, b)}ZM${p(a, b)}L${p(b, a)}`}
     />
   );
+}
+
+/** Flat on the top of a crate: a tap there pushes it this way. */
+export function PushArrow({ at, dir }: { at: At; dir: Dir }) {
+  const [dx, dy] = DELTA[dir];
+  const mid = 0.5 - BOX_INSET;
+  // Along the way, and across it.
+  const points = [
+    [-0.3, -0.08],
+    [0.02, -0.08],
+    [0.02, -0.24],
+    [0.33, 0],
+    [0.02, 0.24],
+    [0.02, 0.08],
+    [-0.3, 0.08],
+  ] as const;
+  const d = line(
+    points.map(([a, b]) => at(mid + dx * a - dy * b, mid + dy * a + dx * b, 1)),
+  );
+  return <path class="room-push" d={`${d}Z`} />;
 }
 
 function Flag({ at, high: tall }: { at: At; high: number }) {
@@ -284,3 +305,18 @@ export const walkerOn = ([x, y, z]: Spot, wear: Wear): IsoItem => ({
   isKept: true,
   deco: (at) => <Walker at={at} {...wear} />,
 });
+
+/** How thick the boxes on the sides of a crate are. */
+const THIN = 0.03;
+
+/** Where a tap finds the sides of a crate, and not its top: a thin box on each. */
+export function sidesOf(id: string, [x, y, z]: Spot): IsoItem[] {
+  const all = cellBox(x, y, z, z + 1, BOX_INSET);
+  const boxes = [
+    { ...all, x0: all.x0 - THIN, x1: all.x0 },
+    { ...all, x0: all.x1, x1: all.x1 + THIN },
+    { ...all, y0: all.y0 - THIN, y1: all.y0 },
+    { ...all, y0: all.y1, y1: all.y1 + THIN },
+  ];
+  return boxes.map((box, i) => ({ id: `${id} ${i}`, box }));
+}

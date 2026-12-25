@@ -1,12 +1,5 @@
-import type { ComponentChildren } from "preact";
 import { useState } from "preact/hooks";
-import {
-  cellBox,
-  type Point,
-  project,
-  UNIT,
-  type View,
-} from "../../core/iso.ts";
+import { cellBox, UNIT } from "../../core/iso.ts";
 import {
   beside,
   canWalk,
@@ -17,26 +10,18 @@ import {
   type RoomGame,
   topOf,
 } from "../../core/room.ts";
-import { facesOf, line, type OnFace, upright, xy } from "../board/faces.ts";
+import { line, type OnFace, upright } from "../board/faces.ts";
 import { IsoBoard } from "../board/IsoBoard";
 import { type IsoItem, roundness } from "../board/IsoPicture";
 import type { Spot } from "../board/isoTurn";
 import { RoomBoard } from "../board/RoomBoard";
-import {
-  blockOn,
-  crateOn,
-  flagOn,
-  Planks,
-  walkerOn,
-} from "../board/RoomPieces";
+import { blockOn, crateOn, flagOn, walkerOn } from "../board/RoomPieces";
 import type { ViewProps } from "../types/registry";
 import { Icon } from "../ui/Icon";
 import "./forces-specimen.css";
 
-// Look gate of two planned types, for now on the styleguide only: each shows
-// one force just before and just after it acts. Nothing here is a game.
-
-type Vec = readonly [x: number, y: number, z: number];
+// Look gate of a planned type, for now on the styleguide only: it shows
+// the force just before and just after it acts. Nothing here is a game.
 
 // ---- pieces -------------------------------------------------------------
 
@@ -44,51 +29,6 @@ const ground = (rows: readonly string[]): IsoItem[] =>
   rows.flatMap((row, y) =>
     [...row].map((h, x) => blockOn(`cell ${x} ${y}`, [x, y, Number(h)])),
   );
-
-/** The crate as it stood before its last push: it goes back there. */
-const memory = (x: number, y: number, z: number): IsoItem => ({
-  id: "memory",
-  // Flat, so that somebody can stand in it.
-  box: cellBox(x, y, z, z + 0.01, 0.05),
-  deco: (at) => {
-    const faces = facesOf(at, 0.9, 1);
-    return (
-      <>
-        {faces.map((on, i) => (
-          <path
-            key={i}
-            class={`forces-memory is-${i}`}
-            d={`${line([on(0, 0), on(1, 0), on(1, 1), on(0, 1)])}Z`}
-          />
-        ))}
-        <g class="forces-planks">
-          <Planks at={at} />
-        </g>
-      </>
-    );
-  },
-});
-
-/** From the middle of the crate to the middle of its old place. */
-function WayBack({ from, to }: { from: Point; to: Point }) {
-  const bend = { x: (from.x + to.x) / 2, y: Math.min(from.y, to.y) + 4 };
-  const [dx, dy] = [to.x - bend.x, to.y - bend.y];
-  const far = Math.hypot(dx, dy) || 1;
-  const [ux, uy] = [dx / far, dy / far];
-  const p = (along: number, side: number): Point => ({
-    x: to.x + ux * along - uy * side,
-    y: to.y + uy * along + ux * side,
-  });
-  const way = `M${xy(from)}Q${xy(bend)} ${xy(p(-8, 0))}`;
-  const head = `${line([p(-9, -7), p(4, 0), p(-9, 7)])}Z`;
-  return (
-    <>
-      <path class="forces-return is-edge" d={way + head} />
-      <path class="forces-return" d={way} />
-      <path class="forces-return is-head" d={head} />
-    </>
-  );
-}
 
 const LIFT = "var(--board-key-4)";
 const diamond = (on: OnFace, r: number) =>
@@ -141,69 +81,14 @@ const lift = (x: number, y: number, z: number, up: number): IsoItem[] => {
   ];
 };
 
-// ---- ways through the air -----------------------------------------------
-
-const on = (view: View, [x, y, z]: Vec) => project(view, x, y, z);
-
 // ---- the scenes -----------------------------------------------------
 
-type Frame = {
-  items: IsoItem[];
-  over?: (view: View) => ComponentChildren;
-};
+type Frame = { items: IsoItem[] };
 type Scene = { w: number; h: number; top: number; frames: Frame[] };
 
-const BACK = ground(["0200", "1100", "0000"]);
 const RISE = ground(["3200", "2000", "0000", "0000"]);
 
 const SCENES: Scene[] = [
-  {
-    w: 4,
-    h: 3,
-    top: 3.5,
-    frames: [
-      {
-        items: [
-          ...BACK,
-          flagOn([1, 0, 2]),
-          crateOn("crate", [1, 1, 1]),
-          walkerOn([0, 1, 1], { dir: "R" }),
-        ],
-      },
-      {
-        items: [
-          ...BACK,
-          flagOn([1, 0, 2]),
-          memory(1, 1, 1),
-          crateOn("crate", [2, 1, 0]),
-          walkerOn([1, 1, 1], { dir: "R" }),
-        ],
-      },
-      {
-        items: [
-          ...BACK,
-          flagOn([1, 0, 2]),
-          memory(1, 1, 1),
-          crateOn("crate", [2, 1, 0]),
-          walkerOn([2, 1, 1], { dir: "R" }),
-        ],
-        over: (view) => (
-          <WayBack
-            from={on(view, [2.5, 1.5, 0.5])}
-            to={on(view, [1.5, 1.5, 1.5])}
-          />
-        ),
-      },
-      {
-        items: [
-          ...BACK,
-          flagOn([1, 0, 2]),
-          crateOn("crate", [1, 1, 1]),
-          walkerOn([1, 1, 2], { dir: "U" }),
-        ],
-      },
-    ],
-  },
   {
     w: 4,
     h: 4,
@@ -235,7 +120,7 @@ const SCENES: Scene[] = [
 
 function One({ scene, n }: { scene: Scene; n: number }) {
   const [at, setAt] = useState(0);
-  const { items, over } = scene.frames[at] as Frame;
+  const { items } = scene.frames[at] as Frame;
   return (
     <div class="forces__one">
       <h4>{n}</h4>
@@ -244,7 +129,6 @@ function One({ scene, n }: { scene: Scene; n: number }) {
         h={scene.h}
         top={scene.top}
         items={items}
-        over={over}
         name={`${n}`}
         review
       >
@@ -327,7 +211,7 @@ function Try() {
     [cell % HALL.w, Math.floor(cell / HALL.w)] as const;
   return (
     <div class="forces__one">
-      <h4>6</h4>
+      <h4>2</h4>
       <RoomBoard
         play={
           {
@@ -345,7 +229,7 @@ function Try() {
         w={HALL.w}
         h={HALL.h}
         top={4.5}
-        name="6"
+        name="2"
         say={(look) => look.moves.slice(-1)}
         cellOf={(s, id) =>
           id === "crate"

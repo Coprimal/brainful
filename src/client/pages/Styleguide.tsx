@@ -165,6 +165,7 @@ const ACCENT_HUES = [
   "azure",
   "citrus",
   "jade",
+  "mauve",
 ];
 const NEUTRALS = [
   "page",
