@@ -123,10 +123,10 @@ describe("the bubble board", () => {
     items: ["SB.B", "...F"],
   }) as Loft;
 
-  it("pushes the crate beside the walker, and lifts it by its sign", () => {
+  it("pushes the crate beside the walker, and lifts it by its side", () => {
     const { start } = gameOf(ROW);
     expect(letterOn(ROW, start, "crate 0")).toBe("R");
-    expect(letterOn(ROW, start, "blow 0 1")).toBe("1");
+    expect(letterOn(ROW, start, "side 0 1")).toBe("1");
     expect(letterOn(ROW, start, "crate 1")).toBe("2");
     expect(besideOf(ROW, start)).toEqual([0]);
     expect(liftable(ROW, start)).toEqual([0, 1]);

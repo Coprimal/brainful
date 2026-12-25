@@ -113,8 +113,8 @@ const BUBBLE: readonly Rule[] = [
   },
   {
     text: {
-      en: "Crate beside you: tap it to push, its bubble sign to lift.",
-      vi: "Thùng ngay cạnh: nhấn gỗ để đẩy, nhấn hình bóng để nâng.",
+      en: "Crate beside you: tap its top to walk, its side to lift.",
+      vi: "Thùng kế bên: nhấn mặt trên để đi, mặt bên để nâng.",
     },
     ground: "000",
     items: ".B.",
@@ -124,8 +124,8 @@ const BUBBLE: readonly Rule[] = [
   },
   {
     text: {
-      en: "A burst sign on a crate: tap it to pop the bubble.",
-      vi: "Thùng có in dấu vỡ: nhấn dấu đó thì thùng rơi.",
+      en: "A burst sign on its side: tap there to pop the bubble.",
+      vi: "Mặt bên in dấu vỡ: nhấn vào đó thì thùng rơi.",
     },
     ground: "100",
     items: ".B.",

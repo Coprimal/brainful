@@ -33,7 +33,7 @@ type Spot = readonly [x: number, y: number, z: number];
 const WIDE = 1 - 2 * BOX_INSET;
 /** The bubble goes clear round a crate. */
 const ROUND = 0.75 * UNIT;
-/** The half width of the sign on a crate, and how far its box stands out. */
+/** The half width of the sign on a crate; how thick the boxes on its sides are. */
 const SIGN = 0.29;
 const THIN = 0.03;
 /** How far a crate that is held down leans up, in steps. */
@@ -83,8 +83,8 @@ function readable(on: OnFace): OnFace {
 }
 
 /**
- * Printed on every side of a crate that a bubble can lift, and on its top while
- * nobody stands there: a bubble, or a burst on the crate that is in one.
+ * Printed on every side of a crate that a bubble can lift, and on its top while a
+ * tap there does it too: a bubble, or a burst on the crate that is in one.
  */
 function Signs(props: { at: At; n: number; isUp: boolean; hasTop: boolean }) {
   const [left, right, top] = facesOf(props.at, WIDE, 1) as [
@@ -126,21 +126,16 @@ function Signs(props: { at: At; n: number; isUp: boolean; hasTop: boolean }) {
   );
 }
 
-/** Where a tap finds the signs of a crate: thin boxes on its faces. */
-function signsOf(n: number, [x, y, z]: Spot): IsoItem[] {
-  const [a, b] = [0.5 - SIGN, 0.5 + SIGN];
-  const [low, high] = [BOX_INSET - THIN, 1 - BOX_INSET + THIN];
-  const side = { z0: z + a, z1: z + b };
-  const wide = { x0: x + a, x1: x + b };
-  const deep = { y0: y + a, y1: y + b };
+/** Where a tap finds the sides of a crate: a thin box on each. */
+function sidesOf(n: number, [x, y, z]: Spot): IsoItem[] {
+  const all = cellBox(x, y, z, z + 1, BOX_INSET);
   const boxes = [
-    { ...side, ...deep, x0: x + low, x1: x + BOX_INSET },
-    { ...side, ...deep, x0: x + 1 - BOX_INSET, x1: x + high },
-    { ...side, ...wide, y0: y + low, y1: y + BOX_INSET },
-    { ...side, ...wide, y0: y + 1 - BOX_INSET, y1: y + high },
-    { ...wide, ...deep, z0: z + 1, z1: z + 1 + THIN },
+    { ...all, x0: all.x0 - THIN, x1: all.x0 },
+    { ...all, x0: all.x1, x1: all.x1 + THIN },
+    { ...all, y0: all.y0 - THIN, y1: all.y0 },
+    { ...all, y0: all.y1, y1: all.y1 + THIN },
   ];
-  return boxes.map((box, i) => ({ id: `blow ${n} ${i}`, box }));
+  return boxes.map((box, i) => ({ id: `side ${n} ${i}`, box }));
 }
 
 /** Everything on the board; one of a guide may do without a flag (-1). */
@@ -159,6 +154,7 @@ export function itemsOf(
 
   const on = crateUnder(loft, crates, at);
   const canLift = liftable(loft, state);
+  const besides = besideOf(loft, state);
 
   const boxes = crates.map(({ cell, z }, n): IsoItem => {
     const item = crateOn(`crate ${n}`, spot(cell, z));
@@ -170,7 +166,12 @@ export function itemsOf(
         <>
           <Planks at={p} />
           {canLift.includes(n) && (
-            <Signs at={p} n={n} isUp={n === up} hasTop={n !== on} />
+            <Signs
+              at={p}
+              n={n}
+              isUp={n === up}
+              hasTop={n !== on && !besides.includes(n)}
+            />
           )}
           {n === up && (
             <g transform={`translate(${xy(p(WIDE / 2, WIDE / 2, 0.5))})`}>
@@ -206,12 +207,10 @@ export function itemsOf(
       });
   }
 
-  // Beside the walker a tap on the crate is a step, and one on its sign is not.
-  const signs = besideOf(loft, state).flatMap((n) => {
+  // Beside the walker a tap on the top is a step, and one on a side is not.
+  const sides = besides.flatMap((n) => {
     const crate = crates[n];
-    return crate && canLift.includes(n)
-      ? signsOf(n, spot(crate.cell, crate.z))
-      : [];
+    return crate ? sidesOf(n, spot(crate.cell, crate.z)) : [];
   });
 
   const isStep = bump !== null && asked < 0;
@@ -220,7 +219,7 @@ export function itemsOf(
     ...ground.map((z, cell) => blockOn(`cell ${cell}`, spot(cell, z))),
     ...shades,
     ...boxes,
-    ...signs,
+    ...sides,
     ...(flag < 0 ? [] : [flagOn(spot(flag, ground[flag] ?? 0))]),
     {
       ...walkerOn(spot(at, heightOf(loft, crates, at)), {

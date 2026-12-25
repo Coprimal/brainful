@@ -27,8 +27,8 @@ function stepTo(loft: Loft, { at, crates }: State, n: number): Dir | null {
 
 /**
  * The move of a tapped item: a crate gets its bubble or loses it, but one
- * beside the walker is a cell to step to, like any other. The sign on that one
- * ("blow n") does it there.
+ * beside the walker is a cell to step to, like any other. A side of that one
+ * ("side n") does it there.
  */
 export function letterOn(
   loft: Loft,
@@ -37,7 +37,7 @@ export function letterOn(
 ): string | undefined {
   const [kind, i] = id.split(" ");
   const n = Number(i);
-  if (kind === "blow") return String(n + 1);
+  if (kind === "side") return String(n + 1);
   if (kind !== "crate") return undefined;
   return stepTo(loft, state, n) ?? String(n + 1);
 }
@@ -46,7 +46,7 @@ export function letterOn(
 export const liftable = (loft: Loft, state: State): number[] =>
   [...state.crates.keys()].filter((n) => toggle(loft, state, n) !== null);
 
-/** The crates whose own tap is a step. */
+/** The crates whose top is a step. */
 export const besideOf = (loft: Loft, state: State): number[] =>
   [...state.crates.keys()].filter((n) => stepTo(loft, state, n) !== null);
 
