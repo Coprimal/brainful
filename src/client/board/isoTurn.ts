@@ -226,11 +226,9 @@ export const quartersOf = (off: number, by: number) =>
     ? Math.ceil((off - 90 + NEXT) / 90) + 0
     : Math.floor((off + 90 - NEXT) / 90) + 0;
 
-/** The height nearest to `tilt` that a board comes to rest at. */
-const restOf = (tilt: number) =>
-  TILTS.reduce((a, b) => (Math.abs(b - tilt) < Math.abs(a - tilt) ? b : a));
-
-const [LOWEST, HIGHEST] = [Math.min(...TILTS), Math.max(...TILTS)];
+/** The one of `tilts` nearest to `tilt`: there a board comes to rest. */
+const restOf = (tilt: number, tilts: readonly number[]) =>
+  tilts.reduce((a, b) => (Math.abs(b - tilt) < Math.abs(a - tilt) ? b : a));
 
 export type Clock = {
   /** The angle drawn now, and the one the board turns to. */
@@ -270,9 +268,12 @@ type State = {
 const angleOf = (s: State) =>
   s.held ? s.held.at + s.held.by : lerp(s.from, s.goal, easeOut(s.f));
 
-const tiltOf = (s: State) =>
+const tiltOf = (s: State, tilts: readonly number[]) =>
   s.held
-    ? Math.min(HIGHEST, Math.max(LOWEST, s.held.tilt + s.held.down))
+    ? Math.min(
+        Math.max(...tilts),
+        Math.max(Math.min(...tilts), s.held.tilt + s.held.down),
+      )
     : lerp(s.tiltFrom, s.tilt, easeOut(s.f));
 
 const isBusy = (s: State) => s.f < 1 || s.track.todo.length > 0;
@@ -284,9 +285,13 @@ const pass = (s: State, ms: number) => {
 
 /**
  * Hand in where every moving piece belongs now; the clock takes it there from
- * where the picture is. With reduced motion it is there at once.
+ * where the picture is. With reduced motion it is there at once. `tilts`: the
+ * heights the camera may rest at, from the lowest.
  */
-export function useIsoClock(pieces: Record<string, Moving> = {}): Clock {
+export function useIsoClock(
+  pieces: Record<string, Moving> = {},
+  tilts = TILTS,
+): Clock {
   const [, draw] = useState(0);
   const ref = useRef<State>(undefined);
   ref.current ??= {
@@ -299,7 +304,7 @@ export function useIsoClock(pieces: Record<string, Moving> = {}): Clock {
   };
   const state = ref.current;
   const angle = angleOf(state);
-  const tilt = tiltOf(state);
+  const tilt = tiltOf(state, tilts);
 
   const still = prefersStill();
   const wasBusy = isBusy(state);
@@ -325,7 +330,7 @@ export function useIsoClock(pieces: Record<string, Moving> = {}): Clock {
 
   const go = (by: number, tilt: number) => {
     state.from = angleOf(state);
-    state.tiltFrom = tiltOf(state);
+    state.tiltFrom = tiltOf(state, tilts);
     state.tilt = tilt;
     state.held = undefined;
     state.goal += 90 * by;
@@ -333,11 +338,11 @@ export function useIsoClock(pieces: Record<string, Moving> = {}): Clock {
     draw((n) => n + 1);
   };
   const lean = (by: number) =>
-    go(0, TILTS[TILTS.indexOf(state.tilt) + by] ?? state.tilt);
+    go(0, tilts[tilts.indexOf(state.tilt) + by] ?? state.tilt);
   const drag = (by: number, down: number) => {
     const { at, tilt } = state.held ?? {
       at: angleOf(state),
-      tilt: tiltOf(state),
+      tilt: tiltOf(state, tilts),
     };
     state.held = { at, by, tilt, down };
     state.f = 1;
@@ -346,7 +351,7 @@ export function useIsoClock(pieces: Record<string, Moving> = {}): Clock {
   const drop = () => {
     if (!state.held) return 0;
     const by = quartersOf(angleOf(state) - state.goal, state.held.by);
-    go(by, restOf(tiltOf(state)));
+    go(by, restOf(tiltOf(state, tilts), tilts));
     return by;
   };
 

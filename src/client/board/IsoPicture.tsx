@@ -31,6 +31,8 @@ export type IsoItem = {
   color?: string;
   /** The top's own color. */
   top?: string;
+  /** The bottom's own color, for a camera that goes below. */
+  bottom?: string;
   /** Under 1: see-through. */
   opacity?: number;
   /** Taps go through it. */
@@ -125,7 +127,10 @@ function Mark({ view, box }: { view: View; box: Box }) {
 const turnId = (id: string) => `turn ${id}`;
 
 /** The clock of a scene, and where its boxes are now. */
-export function useBoxes(items: readonly IsoItem[]): [Clock, Box[], Turns] {
+export function useBoxes(
+  items: readonly IsoItem[],
+  tilts?: readonly number[],
+): [Clock, Box[], Turns] {
   const moving: Record<string, Moving> = {};
   for (const { id, box, room, via, on, grows, turn } of items) {
     if (turn)
@@ -152,7 +157,7 @@ export function useBoxes(items: readonly IsoItem[]): [Clock, Box[], Turns] {
         },
       };
   }
-  const clock = useIsoClock(moving);
+  const clock = useIsoClock(moving, tilts);
   const turns = items.map(({ id, box, room, turn }): Turn | undefined => {
     if (room !== undefined) {
       const ride = clock.spot(id)?.ride;
@@ -248,9 +253,9 @@ export function Drawing({
                   opacity={isUp ? opacity : undefined}
                   style={{
                     fill:
-                      f.side === "top"
-                        ? (item.top ?? color)
-                        : ink(color, 20 * f.shade),
+                      (f.side === "top" && item.top) ||
+                      (f.side === "bottom" && item.bottom) ||
+                      ink(color, 20 * f.shade),
                     stroke: ink(color, 30),
                   }}
                 />

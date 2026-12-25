@@ -1,5 +1,5 @@
 // The geometry of the 3D boards: boxes on a grid, seen from a camera that
-// looks down on them and can walk round. No DOM. Grid units: a cell is 1
+// looks down on them (or up, from below the floor) and can walk round. No DOM. Grid units: a cell is 1
 // wide (x to the right, y toward the viewer at angle 0), z is counted in
 // steps. Board units: about 1 px (UNIT to a cell's edge).
 
@@ -23,7 +23,7 @@ export type View = {
   top: number;
   /** How far the board is turned, in degrees (HOME_ANGLE at the start). */
   angle: number;
-  /** How high the camera stands, in degrees, when not CAMERA. */
+  /** How high the camera stands, in degrees, when not CAMERA; under 0: below the floor. */
   tilt?: number;
   /** A step's height in cells, when not STEP. */
   step?: number;
@@ -38,6 +38,8 @@ export const HOME_ANGLE = 30;
 export const CAMERA = 45;
 /** Where a board turned up or down comes to rest: from low, home, from high. */
 export const TILTS: readonly number[] = [25, CAMERA, 70];
+/** The same for a building without a floor: also from below. */
+export const TILTS_ALL_ROUND: readonly number[] = [-CAMERA, ...TILTS];
 export const STEP = 0.8;
 /** How far the floor's slabs reach below 0, in steps. */
 export const BASE = 0.3;
@@ -130,12 +132,12 @@ export function turnedView(view: View, turn: Turn | undefined): View {
 }
 
 /** `x` and `y` are the sides that look along that grid axis. */
-export type Side = "top" | "x" | "y";
+export type Side = "top" | "bottom" | "x" | "y";
 
 export type Face = {
   side: Side;
   points: Point[];
-  /** 0 for the top, up to 1 for the darkest side; changes evenly in a turn. */
+  /** 0 for the top, up to 1 for the darkest side; changes evenly in a turn round. */
   shade: number;
 };
 
@@ -143,6 +145,10 @@ export type Face = {
 const EDGE_ON = 0.01;
 /** The two shades of the home view, from how far a side looks to the right. */
 const LIGHT = 0.55;
+/** Lighter than every side, so that the edges show. */
+const BOTTOM_SHADE = 0.25;
+/** Whether the camera looks up at the boxes. */
+export const isFromBelow = (view: View) => (view.tilt ?? CAMERA) < 0;
 /** The shade of an upright side; `right`: -1 looks left, 1 right. */
 export const shadeOf = (right: number) => {
   const from = -Math.sin(rad(HOME_ANGLE));
@@ -151,7 +157,7 @@ export const shadeOf = (right: number) => {
   return LIGHT + (1 - LIGHT) * share;
 };
 
-/** The faces turned to the viewer: one or two sides, then the top. */
+/** The faces turned to the viewer: one or two sides, then the top or the bottom. */
 export function facesOf(view: View, b: Box): Face[] {
   const sin = Math.sin(rad(view.angle));
   const cos = Math.cos(rad(view.angle));
@@ -177,13 +183,19 @@ export function facesOf(view: View, b: Box): Face[] {
     ];
     out.push({ side: "y", points, shade: shadeOf(-Math.sign(cos) * sin) });
   }
+  const isBelow = isFromBelow(view);
+  const z = isBelow ? b.z0 : b.z1;
   const points = [
-    at(b.x0, b.y0, b.z1),
-    at(b.x1, b.y0, b.z1),
-    at(b.x1, b.y1, b.z1),
-    at(b.x0, b.y1, b.z1),
+    at(b.x0, b.y0, z),
+    at(b.x1, b.y0, z),
+    at(b.x1, b.y1, z),
+    at(b.x0, b.y1, z),
   ];
-  out.push({ side: "top", points, shade: 0 });
+  out.push(
+    isBelow
+      ? { side: "bottom", points, shade: BOTTOM_SHADE }
+      : { side: "top", points, shade: 0 },
+  );
   return out;
 }
 
@@ -211,9 +223,10 @@ export function extent(view: View, b: Box) {
 function orderAligned(view: View, boxes: readonly Box[]): number[] {
   const sin = Math.sin(rad(view.angle));
   const cos = Math.cos(rad(view.angle));
+  const isBelow = isFromBelow(view);
   /** Some plane has a on its far side and b on its near side. */
   const isBehind = (a: Box, b: Box) =>
-    a.z1 <= b.z0 + EPS ||
+    (isBelow ? b.z1 <= a.z0 + EPS : a.z1 <= b.z0 + EPS) ||
     (sin >= 0 ? a.x1 <= b.x0 + EPS : b.x1 <= a.x0 + EPS) ||
     (cos >= 0 ? a.y1 <= b.y0 + EPS : b.y1 <= a.y0 + EPS);
   const seen = boxes.map((b) => extent(view, b));
@@ -359,7 +372,7 @@ function roomAt(view: View, tilt: number) {
   const camera = rad(tilt);
   const rise = (view.step ?? STEP) * Math.cos(camera) * UNIT;
   const across = (Math.hypot(view.w, view.h) / 2) * UNIT;
-  const deep = across * Math.sin(camera);
+  const deep = across * Math.abs(Math.sin(camera));
   return {
     y: -deep - view.top * rise - MARGIN,
     width: 2 * (across + MARGIN),

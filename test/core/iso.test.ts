@@ -13,7 +13,7 @@ import {
   STEP,
   screenDir,
   seenShare,
-  TILTS,
+  TILTS_ALL_ROUND,
   type Turn,
   type Turns,
   turnedView,
@@ -109,7 +109,7 @@ describe("iso", () => {
   it("hits the block in front, in every view, from every height and during a turn", () => {
     const r = random(7);
     let all = 0;
-    for (const tilt of [...TILTS, 57]) {
+    for (const tilt of [...TILTS_ALL_ROUND, 57, -10]) {
       const boxes = blocks(heights(r));
       for (const home of VIEWS)
         for (const turned of [0, 15, 45, 60, 75]) {

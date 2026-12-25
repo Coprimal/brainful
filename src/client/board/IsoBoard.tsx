@@ -57,6 +57,8 @@ type Props = Scene & {
   name: string;
   /** What changed, for screen readers. */
   say?: string;
+  /** The heights the camera may rest at, from the lowest, when not TILTS. */
+  tilts?: readonly number[];
   /** Only turning is left. */
   review?: boolean;
   onTap?: (id: string) => void;
@@ -85,8 +87,10 @@ function TurnButtons({
   turn,
   lean,
   tiltGoal,
+  tilts,
   children,
 }: Pick<Clock, "turn" | "lean" | "tiltGoal"> & {
+  tilts: readonly number[];
   children?: ComponentChildren;
 }) {
   const t = useT();
@@ -107,7 +111,7 @@ function TurnButtons({
           icon="turnUp"
           label={t("iso.up")}
           data-tip={t("iso.upTip")}
-          aria-disabled={tiltGoal === TILTS[0]}
+          aria-disabled={tiltGoal === tilts[0]}
           onClick={() => lean(-1)}
         />
       </div>
@@ -119,7 +123,7 @@ function TurnButtons({
           icon="turnDown"
           label={t("iso.down")}
           data-tip={t("iso.downTip")}
-          aria-disabled={tiltGoal === TILTS[TILTS.length - 1]}
+          aria-disabled={tiltGoal === tilts[tilts.length - 1]}
           onClick={() => lean(1)}
         />
         <Button
@@ -156,12 +160,12 @@ const dragTurn = (
 });
 
 export function IsoBoard(props: Props) {
-  const { w, h, top, items, review, mark } = props;
+  const { w, h, top, items, review, mark, tilts = TILTS } = props;
   const t = useT();
   const rootRef = useRef<SVGSVGElement>(null) as RefObject<SVGSVGElement>;
   // Takes the pointer for the board, so that a drag may start on the sign too.
   const stageRef = useRef<HTMLDivElement>(null) as RefObject<HTMLDivElement>;
-  const [clock, boxes, turns] = useBoxes(items);
+  const [clock, boxes, turns] = useBoxes(items, tilts);
   const view: View = { w, h, top, angle: clock.angle, tilt: clock.tilt };
   const size = viewSize(view, BOARD_MAX);
 
@@ -275,7 +279,12 @@ export function IsoBoard(props: Props) {
           <Icon name="mouseDrag" size={34} />
         </span>
       </div>
-      <TurnButtons turn={turn} lean={lean} tiltGoal={clock.tiltGoal}>
+      <TurnButtons
+        turn={turn}
+        lean={lean}
+        tiltGoal={clock.tiltGoal}
+        tilts={tilts}
+      >
         {props.children}
       </TurnButtons>
       <p class="sr-only" aria-live="polite">
