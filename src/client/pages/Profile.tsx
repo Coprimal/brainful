@@ -5,6 +5,7 @@ import { useAdminAnswer } from "../admin.ts";
 import { Avatar } from "../avatar/Avatar";
 import { Badges } from "../badges/Badges";
 import { addMessages, useT } from "../i18n";
+import { IqHistory } from "../iq/History";
 import { Cover } from "../profile/Cover";
 import { StreakPart } from "../profile/StreakPart";
 import { useGame, useMe } from "../store/game.ts";
@@ -93,6 +94,7 @@ export function Profile() {
         ))}
       </dl>
       <StreakPart streak={streak} days={state.daySolves} />
+      <IqHistory />
       <Badges />
     </section>
   );

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
+import { type Exam, turnCell, turnGrid, turnSize } from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./slide-sim.ts";
 import {
@@ -59,3 +60,23 @@ export function solution(data: unknown): SlideSubmission | null {
   const moves = solve(boardOf(d), d.rows[0]?.length ?? 0);
   return moves && { moves };
 }
+
+export const exam: Exam = {
+  seconds: [60, 60, 60],
+  // Only these two keep the gap's place in the goal, the last cell.
+  turns: () => [0, 1],
+  vary(data, turn) {
+    const { rows } = data as SlideData;
+    const w = rows[0].length;
+    const h = rows.length;
+    const [across] = turnSize(w, h, turn);
+    // A tile gets the number of the cell its own one in the goal goes to.
+    const renumber = (tile: number) => {
+      if (tile === 0) return 0;
+      const own = { x: (tile - 1) % w, y: Math.floor((tile - 1) / w) };
+      const { x, y } = turnCell(own, w, h, turn);
+      return y * across + x + 1;
+    };
+    return { rows: turnGrid(rows, turn).map((row) => row.map(renumber)) };
+  },
+};

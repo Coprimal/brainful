@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
+import { type Exam, turnRows, turnSize } from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./lights-sim.ts";
 import {
@@ -75,3 +76,13 @@ export function solution(data: unknown): LightsSubmission | null {
   const taps = solve(data);
   return taps ? { taps } : null;
 }
+
+export const exam: Exam = {
+  seconds: [100, 240, 390],
+  vary(data, turn) {
+    const d = data as LightsData;
+    const [w, h] = turnSize(d.w, d.h, turn);
+    const start = turnRows(d.start, turn);
+    return { ...d, w, h, start, target: turnRows(d.target, turn) };
+  },
+};

@@ -10,6 +10,7 @@ import {
   TypeCards,
 } from "../home/Sections";
 import { addMessages, useT } from "../i18n";
+import { HomeCard } from "../iq/HomeCard";
 import { LoadFailed } from "../level/LevelList";
 import { useLevels } from "../level/useLevels.ts";
 import { Icon } from "../ui/Icon";
@@ -60,6 +61,7 @@ export function Home() {
               </a>
             </h2>
             <LongPicks levels={levels} />
+            <HomeCard />
             <div class="home__random">
               {t("home.random")}
               <RandomButton levels={levels} />

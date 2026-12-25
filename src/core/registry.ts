@@ -56,6 +56,7 @@ import * as twins from "./types/twins.ts";
 import * as twist from "./types/twist.ts";
 import * as water from "./types/water.ts";
 import * as wheel from "./types/wheel.ts";
+import type { Exam } from "./vary.ts";
 
 export type LevelType = {
   schema: z.ZodType;
@@ -89,6 +90,8 @@ export type LevelType = {
     data: unknown,
     known: unknown,
   ): "unique" | "unknown" | { submission: unknown };
+  /** Its variants and time limits in the test; a type without it stays out. */
+  exam?: Exam;
 };
 
 /** A new mechanic is one line here (plus its view in src/client). */

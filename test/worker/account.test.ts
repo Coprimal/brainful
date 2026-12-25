@@ -103,6 +103,23 @@ it("leaves the player's id in no table, and other players' rows alone", async ()
   expect(await rowsWith(other)).toEqual(others);
 });
 
+it("takes the puzzles of the player's IQ tests along, and only those", async () => {
+  const cookie = await signIn("Tested");
+  const other = await signIn("Tested too");
+  const ids = [];
+  for (const who of [cookie, other]) {
+    const { test } = (await (await post("/api/iq", {}, who)).json()) as {
+      test: { id: string };
+    };
+    ids.push(test.id);
+  }
+  const [mine = "", theirs = ""] = ids;
+  expect(await rowsWith(mine)).toHaveLength(2); // the test and its puzzle
+  expect(await said(await erase(cookie))).toEqual(OK);
+  expect(await rowsWith(mine)).toEqual([]);
+  expect(await rowsWith(theirs)).toHaveLength(2);
+});
+
 it("ends every session, and the same identity comes back as a new player", async () => {
   const cookie = await signIn("Back");
   const elsewhere = await signIn("Back");

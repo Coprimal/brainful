@@ -146,6 +146,96 @@
   }
 }
 
+/* The IQ test, and before it the player's last score in a square as high */
+.home__iq-row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.home__iq {
+  flex: 1;
+  min-width: 0;
+}
+
+/* A square as high as the card is at least (.pick, and below for a phone); it
+   stays that size, in the middle, when the card's text makes the card higher */
+.home__iq-score {
+  position: relative;
+  flex: none;
+  align-self: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  padding: 0;
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-bold);
+}
+
+/* The waves stay in the square; the tooltip, the link's own, does not */
+.home__iq-fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) - 1px);
+}
+
+.home__iq-fill > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.home__iq-wave--back {
+  fill: var(--sky-100);
+}
+
+.home__iq-num {
+  position: relative;
+}
+
+/* From the square's left edge: it is the first thing of its row */
+.home__iq-score[data-tip]::before {
+  left: 0;
+  translate: 50% 0; /* cancels the centring */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home__iq-wave {
+    animation: home-iq-wave 6s linear infinite;
+  }
+
+  .home__iq-wave--back {
+    animation-duration: 9s;
+    animation-direction: reverse;
+  }
+}
+
+/* One wave further */
+@keyframes home-iq-wave {
+  to {
+    transform: translateX(-100px);
+  }
+}
+
+.home__iq-wait {
+  width: min(100%, 180px);
+  height: 10px;
+  margin-block: 4px;
+}
+
+@media (max-width: 560px) {
+  /* The room of its longest text, two lines, from the start */
+  .home__iq {
+    min-height: 84px;
+  }
+
+  .home__iq-score {
+    width: 84px;
+    height: 84px;
+  }
+}
+
 .home__random {
   display: flex;
   flex-wrap: wrap;

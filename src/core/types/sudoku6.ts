@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
+import { type Exam, relabel, turnRows } from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./sudoku6-sim.ts";
 import { check, levelProblem, SIZE } from "./sudoku6-sim.ts";
@@ -46,3 +47,16 @@ export function solution(data: unknown): Sudoku6Submission | null {
   const grid = solve(data);
   return grid ? { grid } : null;
 }
+
+export const exam: Exam = {
+  seconds: [190, 380, 570],
+  // Never on its side: the boxes are 3 wide and 2 high.
+  turns: () => [0, 2, 4, 6],
+  vary(data, turn, shuffled) {
+    const digits = [..."123456"];
+    const renumber = relabel(digits, shuffled(digits));
+    return {
+      givens: turnRows((data as Sudoku6Data).givens, turn).map(renumber),
+    };
+  },
+};

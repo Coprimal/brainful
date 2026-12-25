@@ -26,6 +26,7 @@ const TABLES = [
   "oauth_identities",
   "passkeys",
   "passkey_challenges",
+  "iq_tests",
 ];
 
 /** Drafts and what the author took down: nobody else can see those. */
@@ -60,6 +61,9 @@ export async function deleteAccount({ request, env, player }: Call) {
     run(
       `UPDATE creations SET player_id = '${DELETED_OWNER}' WHERE player_id = ?1`,
     ),
+    // Names no player, only the test: gone before the tests are.
+    run(`DELETE FROM iq_puzzles WHERE test_id IN
+      (SELECT id FROM iq_tests WHERE player_id = ?1)`),
     ...TABLES.map((table) => run(`DELETE FROM ${table} WHERE player_id = ?1`)),
     // Last: the others look at this session.
     env.DB.prepare(

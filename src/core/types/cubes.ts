@@ -1,18 +1,20 @@
 import { z } from "zod";
-import {
-  BASE,
-  type Box,
-  cellBox,
-  HOME_ANGLE,
-  seenShare,
-  type View,
-} from "../iso.ts";
+import { CAMERA, HOME_ANGLE, STEP } from "../iso.ts";
 import type { Level } from "../level.ts";
+import {
+  type Exam,
+  mirrors,
+  TURNS,
+  type Turn,
+  turnCell,
+  turnRows,
+} from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./cubes-sim.ts";
 import {
   answersOf,
   check,
+  type Hole,
   levelProblem,
   MAX_HOLES,
   MAX_NUMBER,
@@ -20,7 +22,6 @@ import {
   MAX_ROWS,
   MAX_SIDE,
   type Row,
-  solidOf,
 } from "./cubes-sim.ts";
 
 // The schema side of Count the Cubes. The rules live in cubes-sim.ts without
@@ -107,6 +108,51 @@ export function direct(data: unknown): boolean {
 
 /** A tower counts as seen from this much of its top on. */
 const SEEN = 0.3;
+/** Where a top is looked at: a 5x5 grid of points on it, as in `seenShare`. */
+const SAMPLES = [0.1, 0.3, 0.5, 0.7, 0.9];
+const RAD = Math.PI / 180;
+
+/**
+ * Whether enough of the top at (x, y) shows from `angle`. The same as asking
+ * `seenShare`, but fast enough to ask for every turn of a building during a
+ * request: from each point it goes toward the viewer until a tower is in the
+ * way.
+ */
+function topSeen(high: number[][], x: number, y: number, angle: number) {
+  const h = high[y][x];
+  const right = Math.sin(angle * RAD);
+  const near = Math.cos(angle * RAD);
+  /** The higher towers, and how far off each can still cover this top. */
+  const towers = high.flatMap((line, j) =>
+    line.flatMap((other, i) => {
+      const reach = ((other - h) * STEP) / Math.tan(CAMERA * RAD);
+      return reach > 0 ? [{ dx: i - x, dy: j - y, reach }] : [];
+    }),
+  );
+  const isCovered = (u: number, v: number) =>
+    towers.some(({ dx, dy, reach }) => {
+      const [x0, x1] = [(dx - u) / right, (dx + 1 - u) / right];
+      const [y0, y1] = [(dy - v) / near, (dy + 1 - v) / near];
+      const from = Math.max(Math.min(x0, x1), Math.min(y0, y1));
+      const to = Math.min(Math.max(x0, x1), Math.max(y0, y1));
+      return from < to && to > 0 && from < reach;
+    });
+  let seen = 0;
+  for (const u of SAMPLES)
+    for (const v of SAMPLES) if (!isCovered(u, v)) seen++;
+  return seen >= SEEN * SAMPLES.length ** 2;
+}
+
+/** Whether each top shows in one of the views, in quarters from the first. */
+function allSeen(row: Row, quarters: readonly number[]): boolean {
+  if (row.kind === "drilled") return true;
+  const high = row.heights.map((line) => Array.from(line, Number));
+  return high.every((line, y) =>
+    line.every((_, x) =>
+      quarters.some((q) => topSeen(high, x, y, HOME_ANGLE + 90 * q)),
+    ),
+  );
+}
 
 /**
  * Every tower and every empty cell of the floor must show its top: an empty
@@ -114,20 +160,8 @@ const SEEN = 0.3;
  * show: one end of each hole is on a side the first view shows.
  */
 function rowSeen(row: Row): "home" | "turned" | "never" {
-  if (row.kind === "drilled") return "home";
-  const { w, d, top } = solidOf(row);
-  const boxes: Box[] = row.heights.flatMap((line, y) =>
-    Array.from(line, (h, x) => cellBox(x, y, -BASE, Number(h))),
-  );
-  const isSeen = (i: number, quarter: number) => {
-    const angle = HOME_ANGLE + 90 * quarter;
-    const view: View = { w, h: d, top, angle };
-    return seenShare(view, boxes, i, "top") >= SEEN;
-  };
-  if (boxes.every((_, i) => isSeen(i, 0))) return "home";
-  return boxes.every((_, i) => [0, 1, 2, 3].some((q) => isSeen(i, q)))
-    ? "turned"
-    : "never";
+  if (allSeen(row, [0])) return "home";
+  return allSeen(row, [0, 1, 2, 3]) ? "turned" : "never";
 }
 
 /** How well the buildings can be seen: as the worst of them. */
@@ -137,3 +171,44 @@ export function seen(data: unknown): "home" | "turned" | "never" {
   if (all.includes("never")) return "never";
   return all.includes("turned") ? "turned" : "home";
 }
+
+/** A hole along x or y keeps its height `b`; one along z has none. */
+function turnHole({ axis, a, b }: Hole, size: number, turn: Turn): Hole {
+  if (axis === "z") {
+    const to = turnCell({ x: a, y: b }, size, size, turn);
+    return { axis, a: to.x, b: to.y };
+  }
+  const start = axis === "x" ? { x: 0, y: a } : { x: a, y: 0 };
+  const to = turnCell(start, size, size, turn);
+  const alongX = (axis === "x") !== ((turn & 1) === 1);
+  return alongX ? { axis: "x", a: to.y, b } : { axis: "y", a: to.x, b };
+}
+
+const turnRow = (row: Row, turn: Turn): Row =>
+  row.kind === "drilled"
+    ? { ...row, holes: row.holes.map((h) => turnHole(h, row.size, turn)) }
+    : { ...row, heights: turnRows(row.heights, turn) };
+
+/** The turns that make a building no harder to see. */
+function turnsOf(row: Row): readonly Turn[] {
+  const own = rowSeen(row);
+  if (own === "home")
+    return TURNS.filter((turn) => allSeen(turnRow(row, turn), [0]));
+  // A turn without a mirror shows the same four views in another order, and
+  // all mirrored ones share their four, so turn 1 speaks for them.
+  const canMirror = own === "never" || rowSeen(turnRow(row, 1)) !== "never";
+  return TURNS.filter((turn) => canMirror || !mirrors(turn));
+}
+
+export const exam: Exam = {
+  seconds: [80, 200, 410],
+  once: true,
+  turns(data) {
+    const allowed = (data as CubesData).rows.map(turnsOf);
+    return TURNS.filter((turn) => allowed.every((list) => list.includes(turn)));
+  },
+  vary(data, turn, shuffled) {
+    const { rows } = data as CubesData;
+    return { rows: shuffled(rows).map((row) => turnRow(row, turn)) };
+  },
+};

@@ -22,8 +22,8 @@ addMessages({
   },
 });
 
-/** The boards of the API: stars, or milliseconds for "daily". */
-export type BoardName = "stars-week" | "stars-all" | "daily";
+/** The boards of the API: stars, milliseconds for "daily", a percentage for "iq". */
+export type BoardName = "stars-week" | "stars-all" | "daily" | "iq";
 /** `nickname` and `avatar` are empty for an anonymous player. */
 export type BoardRow = {
   rank: number;
@@ -57,6 +57,7 @@ export const TABS: Record<string, BoardName> = {
   week: "stars-week",
   all: "stars-all",
   daily: "daily",
+  iq: "iq",
 };
 
 /** A page of /leaderboards; `type`: only the stars of that puzzle type. */
@@ -116,7 +117,7 @@ export function useBoard(name: BoardName, type?: string, page = 1) {
   };
 }
 
-/** Stars, or a time on the daily board. */
+/** Stars, a time on the daily board, or a percentage on the one of the IQ test. */
 export function BoardValue({
   name,
   value,
@@ -124,6 +125,7 @@ export function BoardValue({
   name: BoardName;
   value: number;
 }) {
+  if (name === "iq") return <span class="board__time">{value}%</span>;
   return name === "daily" ? (
     <span class="board__time">{formatClock(value / 1000)}</span>
   ) : (
