@@ -1,23 +1,29 @@
-/* Look gate of two planned types (DioramaSpecimen.tsx); colors from --board-*. */
+/* The soft cells of a Soft Ground board; units are about 1 px. */
 
-.diorama-fold {
+.sink-fold,
+.sink-seam,
+.sink-dot {
+  pointer-events: none;
+}
+
+.sink-fold {
   fill: none;
   stroke: color-mix(in oklab, var(--board-ink) 46%, var(--board-key-2));
   stroke-width: 1.8;
 }
 
-.diorama-seam {
+.sink-seam {
   fill: none;
   stroke: color-mix(in oklab, var(--board-ink) 44%, var(--board-key-2));
   stroke-width: 2;
   stroke-dasharray: 5 5;
 }
 
-.diorama-seam.is-worn {
+.sink-seam.is-worn {
   stroke-width: 1.2;
   opacity: 0.45;
 }
 
-.diorama-button {
+.sink-dot {
   fill: color-mix(in oklab, var(--board-ink) 44%, var(--board-key-2));
 }

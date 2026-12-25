@@ -233,6 +233,7 @@ export default function CubesView(props: ViewProps) {
         items={isWhole ? wholeItems(row, room) : NOTHING}
         tilts={TILTS_ALL_ROUND}
         name={t("cubes.board")}
+        resetKey={resetKey}
         say={`${at + 1}. ${question} ${buildingText(row, locale)} ${layers}`}
         review={review}
         onKey={onKey}

@@ -175,6 +175,39 @@
   stroke-linejoin: round;
 }
 
+/* The gems of the board in its corner: empty places, filled one by one */
+.room-gems {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.room-gems svg {
+  width: 25px;
+  height: 23px;
+}
+
+.room-gems__place {
+  fill: color-mix(in oklab, var(--board-ink) 7%, var(--board-cell));
+  stroke: color-mix(in oklab, var(--board-ink) 52%, var(--board-cell));
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  /* 12 dashes, all the way round */
+  stroke-dasharray: 3.2 2.07;
+}
+
+.room-gems__gem {
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.room-gems__gem.is-on {
+  opacity: 1;
+  transform: none;
+}
+
 /* A step that can't be made: the walker leans that way and springs back */
 .room-nudge.is-on {
   animation: room-nudge var(--dur-fast) var(--ease-out);
@@ -187,6 +220,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .room-gems__gem {
+    transform: none;
+  }
+
   .room-nudge.is-on {
     animation: none;
   }

@@ -114,7 +114,7 @@ export const RULES: readonly Rule[] = [
     items: "...",
     water: 2,
     at: 1,
-    signs: [{ kind: "go", from: [1.95, 2.4], to: [2.6, 2.4] }],
+    signs: [{ kind: "go", from: [1.6, 2.95], to: [2.55, 2.1] }],
   },
   {
     text: {

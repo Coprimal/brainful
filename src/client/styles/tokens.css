@@ -78,7 +78,11 @@
   --cyan: #3cc8f0;
   --ochre: #be9600;
   --periwinkle: #a08cdc;
+  --amethyst: #a046aa;
+  --sage: #96d2b4;
+  --indigo: #4646b4;
   --royal: #1450aa;
+  --azure: #0078b4;
 
   /* Neutrals */
   --page: #ffffff;
@@ -156,6 +160,10 @@
   --accent-water: var(--cyan);
   --accent-wheel: var(--ochre);
   --accent-rails: var(--periwinkle);
+  --accent-twins: var(--amethyst);
+  --accent-sink: var(--sage);
+  --accent-magnet: var(--indigo);
+  --accent-bubble: var(--azure);
   --accent-chess: var(--royal);
 
   /* Spacing */

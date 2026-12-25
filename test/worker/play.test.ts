@@ -165,7 +165,7 @@ describe("daily, trio and streak", () => {
     );
   });
 
-  it("pays a 7-day streak once", async () => {
+  it("pays each streak goal once", async () => {
     const cookie = await signIn("Streak");
     const paid = [];
     for (let d = 0; d < 9; d++) {
@@ -173,7 +173,7 @@ describe("daily, trio and streak", () => {
       const { earned } = await play(cookie, level);
       paid.push((earned as { streak: number }).streak);
     }
-    expect(paid).toEqual([0, 0, 0, 0, 0, 0, 5, 0, 0]);
+    expect(paid).toEqual([0, 0, 2, 0, 3, 0, 5, 0, 0]);
   });
 
   it("doubles a past puzzle only for a player who owns the archive", async () => {

@@ -29,3 +29,23 @@ export function problemUrl(
 `;
   return `${NEW_ISSUE}?${new URLSearchParams({ title: `[${name}] `, body })}`;
 }
+
+/**
+ * The same for the guide of a type, "How to play", read on `level` if any. It
+ * opens the form .github/ISSUE_TEMPLATE/how-to-play.yml by its field ids: a
+ * form's own labels are set for everyone.
+ */
+export function guideUrl(
+  typeName: string,
+  origin: string,
+  level?: { id: string; label: string },
+): string {
+  const name = level ? `${typeName} ${level.label}` : typeName;
+  return `${NEW_ISSUE}?${new URLSearchParams({
+    template: "how-to-play.yml",
+    title: `[${name}] How to play: `,
+    game: typeName,
+    ...(level && { level: `${origin}/play/${level.id}` }),
+    version,
+  })}`;
+}

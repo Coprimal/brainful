@@ -1,0 +1,38 @@
+{
+  "id": "bb-e01",
+  "type": "bubble",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Lift the crates with a bubble, push them and climb them. Reach the flag.",
+    "vi": "Dùng bong bóng nâng thùng, đẩy và leo lên thùng để tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The flag stands three steps up. The crate alone makes one step, and a bubble under you makes one more.",
+      "vi": "Lá cờ cao ba bậc. Thùng chỉ giúp bạn lên một bậc, còn bong bóng nâng thêm một bậc nữa."
+    },
+    {
+      "en": "Climb the crate from the front: it can't slide, so you step onto it. What does a bubble do with a crate that you stand on?",
+      "vi": "Leo lên thùng từ phía trước: nó không trượt được nên bạn bước lên. Bong bóng làm gì với thùng mà bạn đang đứng trên?"
+    }
+  ],
+  "data": {
+    "ground": [
+      "3310",
+      "3000",
+      "0000",
+      "0000"
+    ],
+    "items": [
+      ".F..",
+      ".B..",
+      "....",
+      "...S"
+    ]
+  }
+}

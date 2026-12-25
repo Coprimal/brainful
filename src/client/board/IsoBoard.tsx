@@ -1,11 +1,13 @@
 import type { ComponentChildren, RefObject } from "preact";
-import { useRef } from "preact/hooks";
+import { useEffect, useMemo, useRef } from "preact/hooks";
 import {
   type Box,
   type Dir,
   pickBox,
+  project,
   screenDir,
   TILTS,
+  turnedView,
   type View,
   viewSize,
 } from "../../core/iso.ts";
@@ -13,7 +15,7 @@ import { addMessages, useT } from "../i18n";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
 import { tick } from "./haptic";
-import { Drawing, type Scene, useBoxes } from "./IsoPicture";
+import { Drawing, hiddenOf, type Scene, useBoxes } from "./IsoPicture";
 import { useIsoPointer } from "./isoInput";
 import type { Clock } from "./isoTurn";
 import { BOARD_MAX } from "./size";
@@ -35,6 +37,8 @@ addMessages({
     "iso.rightTip": "Turn right (E, or drag)",
     "iso.upTip": "Turn up (R, or drag)",
     "iso.downTip": "Turn down (F, or drag)",
+    "iso.step": "Go ({key})",
+    "iso.stepTip": "Go this way ({key})",
     "iso.drag": "Drag with the mouse to turn the board",
     "iso.board": "{name} Q, E, R and F turn the board.",
   },
@@ -47,6 +51,8 @@ addMessages({
     "iso.rightTip": "Xoay phải (E hoặc kéo chuột)",
     "iso.upTip": "Xoay lên (R hoặc kéo chuột)",
     "iso.downTip": "Xoay xuống (F hoặc kéo chuột)",
+    "iso.step": "Đi ({key})",
+    "iso.stepTip": "Đi hướng này ({key})",
     "iso.drag": "Kéo chuột để xoay bàn",
     "iso.board": "{name} Phím Q, E, R và F để xoay bàn.",
   },
@@ -59,18 +65,25 @@ type Props = Scene & {
   say?: string;
   /** The heights the camera may rest at, from the lowest, when not TILTS. */
   tilts?: readonly number[];
+  /** Changes on a reset: the board turns back to how it stood at the start. */
+  resetKey?: number;
   /** Only turning is left. */
   review?: boolean;
   onTap?: (id: string) => void;
   /** Shift and a click, the right button, or a finger held still. */
   onBack?: (id: string) => void;
   /** An arrow, W, A, S, D (`isRepeat`: held down) or a swipe, on the grid. */
-  onStep?: (dir: Dir, isRepeat: boolean) => void;
+  onStep?: (dir: Dir, isRepeat: boolean, isShift?: boolean) => void;
   /**
    * The steps move a mark that Enter acts on. A finger has no use for it: it
    * only taps, and scrolls the page.
    */
   hasCursor?: boolean;
+  /**
+   * Four buttons for a mouse, each a step like its arrow key: for a type where
+   * a tap on a cell can't always tell which way. A finger swipes.
+   */
+  hasArrows?: boolean;
   /** Any other key. */
   onKey?: (e: KeyboardEvent) => void;
   /** The board turns on by so many quarters: see `Clock.turn`. */
@@ -78,6 +91,8 @@ type Props = Scene & {
   /** Drawn behind and in front of the boxes, at every angle of a turn. */
   back?: (view: View) => ComponentChildren;
   over?: (view: View) => ComponentChildren;
+  /** In the top left corner, over the board. */
+  corner?: ComponentChildren;
   /** Between the turn buttons; beside the board on a wide screen. */
   children?: ComponentChildren;
 };
@@ -139,6 +154,40 @@ function TurnButtons({
   );
 }
 
+const ARROWS = ["L", "U", "D", "R"] as const;
+/** What the step buttons say: the key that does the same. */
+const KEY_OF = { L: "←", U: "↑", D: "↓", R: "→" } as const;
+
+/** The steps as buttons, each arrow as the step is seen on the board. */
+function StepButtons(props: { view: View; onStep: (dir: Dir) => void }) {
+  const { view, onStep } = props;
+  const t = useT();
+  const o = project(view, 0, 0, 0);
+  return (
+    <div class="iso__steps">
+      {ARROWS.map((arrow) => {
+        const dir = screenDir(view, ...DELTA[arrow]);
+        if (!dir) return null;
+        const p = project(view, ...DELTA[dir], 0);
+        const angle = (Math.atan2(p.y - o.y, p.x - o.x) * 180) / Math.PI;
+        const key = { key: KEY_OF[arrow] };
+        return (
+          <span key={arrow} style={{ "--way": `${Math.round(angle)}deg` }}>
+            <Button
+              variant="icon"
+              class="btn--secondary"
+              icon="way"
+              label={t("iso.step", key)}
+              data-tip={t("iso.stepTip", key)}
+              onClick={() => onStep(dir)}
+            />
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
 /** Degrees for each px of a drag: half the board's width is a quarter turn. */
 const pull = (el: Element | null) => 180 / (el?.clientWidth || BOARD_MAX);
 
@@ -178,6 +227,18 @@ export function IsoBoard(props: Props) {
   const lean = (by: 1 | -1) => {
     if (!clock.isHeld()) clock.lean(by);
   };
+  const hidden = useMemo(
+    () => hiddenOf(goal, items),
+    [items, goal.angle, goal.tilt, w, h, top],
+  );
+  const { resetKey } = props;
+  const lastReset = useRef(resetKey);
+  useEffect(() => {
+    if (resetKey === lastReset.current) return;
+    lastReset.current = resetKey;
+    const by = clock.home();
+    if (by) props.onTurn?.(by);
+  }, [resetKey]); // eslint-disable-line
   const pick = (x: number, y: number) => {
     const r = rootRef.current?.getBoundingClientRect();
     if (!r || r.width <= 0) return null;
@@ -242,7 +303,7 @@ export function IsoBoard(props: Props) {
     // So that Enter and Space go to the board as well from now on.
     if (hasCursor) rootRef.current?.focus({ preventScroll: true });
     const dir = screenDir(goal, ...DELTA[arrow]);
-    if (dir) onStep(dir, e.repeat);
+    if (dir) onStep(dir, e.repeat, e.shiftKey);
   };
 
   return (
@@ -273,8 +334,28 @@ export function IsoBoard(props: Props) {
             turns={turns}
             mark={mark}
           />
+          {items.map(({ id, box, deco }, i) => {
+            const { x0, y0, z0 } = boxes[i] ?? box;
+            return (
+              hidden.includes(id) && (
+                <g key={id} class="iso__hidden">
+                  {deco?.(
+                    (x, y, z) =>
+                      project(
+                        turnedView(view, turns[i]),
+                        x0 + x,
+                        y0 + y,
+                        z0 + z,
+                      ),
+                    0,
+                  )}
+                </g>
+              )
+            );
+          })}
           {props.over?.(view)}
         </svg>
+        {props.corner && <div class="iso__corner">{props.corner}</div>}
         <span class="iso__drag" data-tip={t("iso.drag")} aria-hidden="true">
           <Icon name="mouseDrag" size={34} />
         </span>
@@ -285,6 +366,9 @@ export function IsoBoard(props: Props) {
         tiltGoal={clock.tiltGoal}
         tilts={tilts}
       >
+        {props.hasArrows && onStep && !review && (
+          <StepButtons view={goal} onStep={(dir) => onStep(dir, false)} />
+        )}
         {props.children}
       </TurnButtons>
       <p class="sr-only" aria-live="polite">

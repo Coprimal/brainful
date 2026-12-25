@@ -30,6 +30,9 @@ addMessages({
     "home.searchHint": "Type a name",
     "home.searchNone": "No puzzle type with that name.",
     "home.new": "{n} new",
+    "home.addType": "Add a type",
+    "home.addTypeTip":
+      "Miss a kind of puzzle here? The guide on GitHub shows how to build it, or where to send us just the idea.",
     "home.progress": "Your progress",
     "home.favorites": "Favorites",
     "home.showAll": "Show all {n}",
@@ -54,6 +57,9 @@ addMessages({
     "home.searchHint": "Gõ tên trò chơi",
     "home.searchNone": "Không có loại nào tên như vậy.",
     "home.new": "{n} mới",
+    "home.addType": "Thêm loại mới",
+    "home.addTypeTip":
+      "Bạn muốn có thêm loại trò chơi ở đây? Hướng dẫn trên GitHub chỉ cách tự làm, hoặc chỗ để gửi riêng ý tưởng.",
     "home.progress": "Tiến độ của bạn",
     "home.favorites": "Yêu thích",
     "home.showAll": "Xem cả {n} màn",
@@ -122,6 +128,10 @@ export function Greeting() {
     </header>
   );
 }
+
+/** How to build a type; its first line links to the form for an idea. */
+const ADD_TYPE =
+  "https://github.com/Coprimal/brainful/blob/main/CONTRIBUTING.md#add-a-puzzle-type";
 
 /** Newest type first: the registry lists types in the order they were added. */
 const TYPES = Object.entries(clientTypes).reverse();
@@ -214,6 +224,7 @@ export function TypeCards({ levels }: { levels: Levels }) {
           <input
             type="checkbox"
             role="switch"
+            aria-label={t("home.only3d")}
             aria-checked={only3d}
             checked={only3d}
             onChange={(e) => {
@@ -221,10 +232,25 @@ export function TypeCards({ levels }: { levels: Levels }) {
               setPrefs({ only3d: e.currentTarget.checked });
             }}
           />
-          {t("home.only3d")}
+          <span class="home__only3d-full">{t("home.only3d")}</span>
+          <span class="home__only3d-short">3D</span>
         </label>
       </h2>
       <ul class="tcards">
+        {!query && (
+          <li key="add" class="tcards__item">
+            <a
+              class="tcard tcard--add"
+              href={ADD_TYPE}
+              target="_blank"
+              rel="noreferrer"
+              data-tip={t("home.addTypeTip")}
+            >
+              <Icon name="plus" size={28} />
+              <span class="tcard__name">{t("home.addType")}</span>
+            </a>
+          </li>
+        )}
         {shown.map(([id, type], i) => {
           const all = levels?.filter((l) => l.type === id) ?? [];
           const done = all.filter((l) => Object.hasOwn(solves, l.id)).length;

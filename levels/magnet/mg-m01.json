@@ -1,0 +1,44 @@
+{
+  "id": "mg-m01",
+  "type": "magnet",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Move the metal blocks with your magnet and use them as steps. Reach the flag.",
+    "vi": "Dùng nam châm dời các khối kim loại để làm bậc, rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "You need a step right beside the flag. Only the block that comes to you can get there, with a turn on the way.",
+      "vi": "Bạn cần một bậc ngay cạnh lá cờ. Chỉ khối bay về phía bạn mới tới được đó, và phải rẽ một lần."
+    },
+    {
+      "en": "Drive the other block off the edge, into the pit. There it is a bridge to stand on.",
+      "vi": "Đẩy khối kia rơi xuống hố ở mép bàn. Ở đó nó thành cây cầu để bạn đứng lên."
+    },
+    {
+      "en": "From that bridge pull the first block along its row. Then walk round to the back row and pull it up its column.",
+      "vi": "Từ cây cầu đó, hút khối đầu tiên dọc theo hàng. Rồi đi vòng ra hàng sau cùng và hút nó theo cột."
+    }
+  ],
+  "data": {
+    "ground": [
+      "31111",
+      "31111",
+      "01111",
+      "01111",
+      "00111"
+    ],
+    "items": [
+      ".....",
+      "F....",
+      ".....",
+      ".-+.S",
+      "....."
+    ]
+  }
+}

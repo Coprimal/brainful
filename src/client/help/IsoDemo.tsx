@@ -124,24 +124,44 @@ export const TurnSigns = () => (
   </>
 );
 
-/** An arrow between two points of a picture; `size`: of its head. */
+/** How high the way of a walker bends over its two ends: a share of its length, at least so many px. */
+const BEND = 0.5;
+const MIN_BEND = 16;
+
+/**
+ * An arrow between two points of a picture; `isHop`: bent like a leap, for the
+ * way a walker goes; `size`: of its head.
+ */
 export function Arrow({
   a,
   b,
+  isHop,
   size = 1,
 }: {
   a: Point;
   b: Point;
+  isHop?: boolean;
   size?: number;
 }) {
-  const turn = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+  const far = Math.hypot(b.x - a.x, b.y - a.y);
+  // A bend reaches half as high as its control point.
+  const c = isHop
+    ? {
+        x: a.x + (b.x - a.x) * 0.55,
+        y: Math.min(a.y, b.y) - Math.max(MIN_BEND, far * BEND),
+      }
+    : a;
+  const turn = (Math.atan2(b.y - c.y, b.x - c.x) * 180) / Math.PI;
+  const way = `M${a.x} ${a.y}Q${c.x} ${c.y} ${b.x} ${b.y}`;
+  const head = `translate(${b.x} ${b.y}) rotate(${turn}) scale(${size})`;
   return (
     <g class="isog-go">
-      <path d={`M${a.x} ${a.y}L${b.x} ${b.y}`} />
-      <path
-        d="M-9 -8L0 0L-9 8"
-        transform={`translate(${b.x} ${b.y}) rotate(${turn}) scale(${size})`}
-      />
+      {["is-edge", "is-line"].map((name) => (
+        <g key={name} class={name}>
+          <path d={way} />
+          <path d="M-8 -7L0 0L-8 7" transform={head} />
+        </g>
+      ))}
     </g>
   );
 }
@@ -149,9 +169,10 @@ export function Arrow({
 /** A sign or an arrow on a row of cells. `size`: larger on the small pictures of the rules, to stay readable. */
 export function SignMark(props: { sign: Sign; at: At; size?: number }) {
   const { sign, at, size = 1 } = props;
-  if (sign.kind === "go") {
+  if ("from" in sign) {
     return (
       <Arrow
+        isHop={sign.kind === "go"}
         a={at(sign.from[0], 0.5, sign.from[1])}
         b={at(sign.to[0], 0.5, sign.to[1])}
         size={size}

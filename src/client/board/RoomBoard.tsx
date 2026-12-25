@@ -1,6 +1,6 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import type { View } from "../../core/iso.ts";
+import type { Dir, View } from "../../core/iso.ts";
 import {
   MAX_MOVES,
   moveOf,
@@ -13,6 +13,7 @@ import { toast } from "../ui/Toast";
 import { DeadLine } from "./DeadLine";
 import { IsoBoard } from "./IsoBoard";
 import type { IsoItem } from "./IsoPicture";
+import { GemPlaces } from "./RoomPieces";
 import { useReplay } from "./replay";
 import { createHints, reviewMoves, stateOf } from "./room.ts";
 import { adjacentDir } from "./steps";
@@ -26,10 +27,12 @@ addMessages({
   en: {
     "room.back": "No way on from there, so the hint went back a little.",
     "room.dead": "No way to finish from here. Undo or reset.",
+    "room.gems": "Gems taken: {n} of {all}",
   },
   vi: {
     "room.back": "Từ chỗ đó hết đường đi, nên gợi ý đã lùi lại một chút.",
     "room.dead": "Hết đường giải rồi. Hãy hoàn tác hoặc làm lại.",
+    "room.gems": "Đã lấy {n} trên {all} viên ngọc",
   },
 });
 
@@ -73,20 +76,40 @@ type Props<State> = {
   say: (look: Look<State>) => string;
   /** What the live region says of a refused move, when the type tells why. */
   refused?: (letter: string) => string | undefined;
+  /** Why a move is refused, for everyone to read, where the board can't show it. */
+  why?: (letter: string, state: State) => string | undefined;
   /**
    * The move of a tap, before the one to a neighbor cell; null: no move. What
    * moves when tapped must leave a way to step onto it with the mouse alone.
+   * `last`: the letter of the move before, or "".
    */
-  letterOfTap?: (state: State, id: string) => string | null | undefined;
+  letterOfTap?: (
+    state: State,
+    id: string,
+    last: string,
+  ) => string | null | undefined;
   /** The move of any key but the arrows, W, A, S, D and Backspace. */
   letterOfKey?: (state: State, e: KeyboardEvent) => string | undefined;
+  /** The move of a step key with Shift, by the way it points; else a step. */
+  letterOfShift?: (dir: Dir) => string;
   /** Drawn in front of the boxes, at every angle of a turn. */
   over?: (view: View, look: Look<State>) => ComponentChildren;
+  /** For a mouse: a button for each step, see IsoBoard. */
+  hasArrows?: boolean;
   /** Between the turn buttons; beside the board on a wide screen. */
   children?: ComponentChildren | ((look: Look<State>) => ComponentChildren);
 };
 
-export function RoomBoard<State extends { at: number }>(props: Props<State>) {
+/**
+ * `at`: the walker's cell. With several walkers there is none, and
+ * `letterOfTap` tells the move of every tap. `left`: the gems not taken yet;
+ * the board then shows a place for each.
+ */
+type Walk =
+  | { at: number; left?: readonly unknown[] }
+  | { walkers: readonly unknown[]; at?: undefined; left?: undefined };
+
+export function RoomBoard<State extends Walk>(props: Props<State>) {
   const { game, w, h } = props;
   const { mode, submission, revealed, onSubmit, onCanUndo } = props.play;
   const { resetKey, undoKey, hintKey } = props.play;
@@ -122,6 +145,8 @@ export function RoomBoard<State extends { at: number }>(props: Props<State>) {
     } else if (!isRepeat) {
       // A held arrow is refused once, not at every repeat.
       setBump((b) => ({ letter, n: (b?.n ?? 0) + 1 }));
+      const why = props.why?.(letter, stateNow());
+      if (why) toast(why);
     }
   };
 
@@ -191,12 +216,16 @@ export function RoomBoard<State extends { at: number }>(props: Props<State>) {
   }, [game, shown]);
   const look: Look<State> = { ...past, moves: shown, bump };
 
+  const total = game.start.left?.length ?? 0;
+  const taken = total - (look.state.left?.length ?? 0);
+
   /** The letter of a tap; one on the walker means what it stands on. */
   const letterAt = (state: State, id: string) => {
-    if (id !== "walker") return props.letterOfTap?.(state, id);
+    const last = now.current.slice(-1);
+    if (id !== "walker") return props.letterOfTap?.(state, id, last);
     const under = props.under(state);
     return typeof under === "string"
-      ? props.letterOfTap?.(state, under)
+      ? props.letterOfTap?.(state, under, last)
       : undefined;
   };
   // Only then is the walker in the way of a tap on what is behind it.
@@ -237,21 +266,37 @@ export function RoomBoard<State extends { at: number }>(props: Props<State>) {
         top={props.top}
         items={items}
         name={props.name}
+        resetKey={resetKey}
         say={
           (bump && props.refused?.(bump.letter)) ??
           (shown === "" ? "" : props.say(look))
         }
         review={review}
         mark={props.under(look.state)}
+        corner={
+          total > 0 && (
+            <GemPlaces
+              taken={taken}
+              total={total}
+              label={t("room.gems", { n: String(taken), all: String(total) })}
+            />
+          )
+        }
         over={props.over && ((view) => props.over?.(view, look))}
-        onStep={go}
+        onStep={(dir, isRepeat, isShift) => {
+          if (!isShift || !props.letterOfShift) go(dir, isRepeat);
+          else if (!isRepeat) go(props.letterOfShift(dir));
+        }}
+        hasArrows={props.hasArrows}
         onTap={(id) => {
           const state = stateNow();
           let letter = letterAt(state, id);
           if (letter === undefined) {
             // -1 is also the "cell" of a step off the board: not to be asked.
             const cell = props.cellOf(state, id);
-            letter = cell < 0 ? null : adjacentDir(w, h, state.at, cell);
+            const { at } = state;
+            letter =
+              cell < 0 || at === undefined ? null : adjacentDir(w, h, at, cell);
           }
           if (letter) go(letter);
         }}

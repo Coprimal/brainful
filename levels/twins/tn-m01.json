@@ -1,0 +1,44 @@
+{
+  "id": "tn-m01",
+  "type": "twins",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "One press moves everyone at once. Bring each one to a flag.",
+    "vi": "Mỗi lần nhấn, cả nhóm cùng đi. Hãy đưa mỗi bạn tới một lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "You start in the same row, but the flags stand one behind the other.",
+      "vi": "Hai bạn đứng ngang nhau, còn hai lá cờ lại nối đuôi nhau."
+    },
+    {
+      "en": "At the edge of the board one of you has to wait. There the other can catch up and climb.",
+      "vi": "Ở mép bàn, một bạn phải đứng chờ. Bạn kia đuổi kịp rồi leo lên đầu được."
+    },
+    {
+      "en": "From a head you reach the high row. Coming back down, you are one behind the other.",
+      "vi": "Từ trên đầu bạn, leo được lên hàng cao. Khi xuống lại, hai bạn sẽ nối đuôi nhau."
+    }
+  ],
+  "data": {
+    "ground": [
+      "22222",
+      "00000",
+      "00000",
+      "00000",
+      "00000"
+    ],
+    "items": [
+      ".....",
+      ".....",
+      "...F.",
+      "...F.",
+      "S...S"
+    ]
+  }
+}

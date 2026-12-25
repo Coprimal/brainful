@@ -19,7 +19,7 @@ import {
 } from "../../core/room.ts";
 import { facesOf, line, type OnFace, upright, xy } from "../board/faces.ts";
 import { IsoBoard } from "../board/IsoBoard";
-import { type IsoItem, ink, roundness } from "../board/IsoPicture";
+import { type IsoItem, roundness } from "../board/IsoPicture";
 import type { Spot } from "../board/isoTurn";
 import { RoomBoard } from "../board/RoomBoard";
 import {
@@ -33,7 +33,7 @@ import type { ViewProps } from "../types/registry";
 import { Icon } from "../ui/Icon";
 import "./forces-specimen.css";
 
-// Look gate of six planned types, for now on the styleguide only: each shows
+// Look gate of four planned types, for now on the styleguide only: each shows
 // one force just before and just after it acts. Nothing here is a game.
 
 type Vec = readonly [x: number, y: number, z: number];
@@ -47,20 +47,6 @@ const round = (on: OnFace, r: number, from = 0, to = 360) =>
       return on(0.5 + Math.cos(t) * r, 0.5 + Math.sin(t) * r);
     }),
   );
-
-/** Arrow heads that point at the middle, or away from it. */
-function poleSign(on: OnFace, isIn: boolean, isTop: boolean) {
-  const [tip, tail] = isIn ? [0.42, 0.2] : [0.15, 0.37];
-  const one = (turn: (a: number, b: number) => Point) =>
-    `${line([turn(tail, 0.35), turn(tip, 0.5), turn(tail, 0.65)])}Z`;
-  const all = [one((a, b) => on(a, b)), one((a, b) => on(1 - a, b))];
-  if (isTop)
-    all.push(
-      one((a, b) => on(b, a)),
-      one((a, b) => on(b, 1 - a)),
-    );
-  return all.join("");
-}
 
 // ---- pieces -------------------------------------------------------------
 
@@ -77,100 +63,6 @@ const wings = [-1, 1].map((side) => (
     d="M12 -11C15 -24 25 -31 37 -29C39 -28 39 -26 37 -24C39 -22 37 -19 33 -18.5C34 -15.5 30 -13 26 -13.5C24 -10 17 -8 12 -11Z"
   />
 ));
-
-const magnet = (
-  <g transform="translate(20.1 -14.1) rotate(12)">
-    <path class="forces-shoe is-edge" d="M-6 -8V0A6 6 0 0 0 6 0V-8" />
-    <path class="forces-shoe" d="M-6 -8V0A6 6 0 0 0 6 0V-8" />
-    <path class="forces-shoe is-tip" d="M-6 -8V-5M6 -8V-5" />
-  </g>
-);
-
-const inBubble = (item: IsoItem): IsoItem => ({
-  ...item,
-  deco: (at, by) => (
-    <>
-      {item.deco?.(at, by)}
-      <g transform={`translate(${xy(at(0.45, 0.45, 0.5))})`}>
-        <circle class="forces-bubble" r={45} />
-        <path class="forces-gleam" d="M-35 -13A37 37 0 0 1 -13 -35" />
-        <path class="forces-gleam" d="M-5 -37.5A37 37 0 0 1 0 -38" />
-        <path class="forces-gleam is-low" d="M36 12A38 38 0 0 1 17 34" />
-      </g>
-    </>
-  ),
-});
-
-/** Where something hangs over the floor. */
-const spot = (x: number, y: number, z: number): IsoItem => ({
-  id: "spot",
-  box: cellBox(x, y, z, z),
-  deco: (at) => {
-    const p = at(0.5, 0.5, 0);
-    const r = 0.44 * UNIT;
-    return (
-      <ellipse
-        class="forces-spot"
-        cx={p.x}
-        cy={p.y}
-        rx={r}
-        ry={r * roundness(at)}
-      />
-    );
-  },
-});
-
-const POLE = {
-  in: "var(--board-key-3)",
-  out: "var(--board-key-2)",
-} as const;
-type Pole = keyof typeof POLE;
-
-const metal = (x: number, y: number, z: number, pole: Pole): IsoItem => ({
-  id: `metal ${pole}`,
-  box: cellBox(x, y, z, z + 1, 0.05),
-  color: `color-mix(in oklab, ${POLE[pole]} 78%, var(--board-cell))`,
-  deco: (at) =>
-    facesOf(at, 0.9, 1).map((on, i) => (
-      <g key={i}>
-        <path
-          class="forces-rim"
-          d={`${line([on(0.08, 0.08), on(0.92, 0.08), on(0.92, 0.92), on(0.08, 0.92)])}Z`}
-        />
-        <path class="forces-sign" d={poleSign(on, pole === "in", i === 2)} />
-      </g>
-    )),
-});
-
-/** An arrow head in the air of a cell: this way the block would fly. */
-const way = (
-  x: number,
-  y: number,
-  z: number,
-  [dx, dy]: readonly [number, number],
-  pole: Pole,
-): IsoItem => ({
-  id: `way ${x} ${y}`,
-  box: cellBox(x, y, z + 0.4, z + 0.5),
-  deco: (at) => (
-    <g class="forces-way" style={{ stroke: ink(POLE[pole], 18) }}>
-      {[-0.22, 0.12].map((off) => {
-        const p = (along: number, side: number) =>
-          at(
-            0.5 + dx * (off + along) - dy * side,
-            0.5 + dy * (off + along) + dx * side,
-            0,
-          );
-        return (
-          <path
-            key={off}
-            d={line([p(-0.06, -0.2), p(0.14, 0), p(-0.06, 0.2)])}
-          />
-        );
-      })}
-    </g>
-  ),
-});
 
 const Ball = ({ p }: { p: Point }) => (
   <g transform={`translate(${xy(p)})`}>
@@ -491,16 +383,14 @@ function Head({ from, to }: { from: Point; to: Point }) {
   );
 }
 
-// ---- the six scenes -----------------------------------------------------
+// ---- the five scenes -----------------------------------------------------
 
 type Frame = {
   items: IsoItem[];
   over?: (view: View) => ComponentChildren;
 };
-export type Scene = { w: number; h: number; top: number; frames: Frame[] };
+type Scene = { w: number; h: number; top: number; frames: Frame[] };
 
-const PULL = ground(["0000", "0000", "0020", "0000"]);
-const RIDE = ground(["0020", "0000", "0000"]);
 const HOP = ground(["0002", "0000", "0000"]);
 const FLY = ground(["1000", "1001", "1000"]);
 const BACK = ground(["0200", "1100", "0000"]);
@@ -520,70 +410,6 @@ const GLIDE: Vec[] = [
 ];
 
 const SCENES: Scene[] = [
-  {
-    w: 4,
-    h: 4,
-    top: 3.5,
-    frames: [
-      {
-        items: [
-          ...PULL,
-          flagOn([2, 2, 2]),
-          walkerOn([3, 3, 0], { dir: "L", beside: magnet }),
-          metal(0, 3, 0, "in"),
-          way(1, 3, 0, [1, 0], "in"),
-          way(2, 3, 0, [1, 0], "in"),
-          metal(3, 2, 0, "out"),
-          way(3, 1, 0, [0, -1], "out"),
-          way(3, 0, 0, [0, -1], "out"),
-        ],
-      },
-      {
-        items: [
-          ...PULL,
-          flagOn([2, 2, 2]),
-          walkerOn([3, 3, 0], { dir: "L", beside: magnet }),
-          metal(2, 3, 0, "in"),
-          metal(3, 2, 0, "out"),
-          way(3, 1, 0, [0, -1], "out"),
-          way(3, 0, 0, [0, -1], "out"),
-        ],
-      },
-      {
-        items: [
-          ...PULL,
-          flagOn([2, 2, 2]),
-          walkerOn([3, 3, 0], { dir: "U", beside: magnet }),
-          metal(2, 3, 0, "in"),
-          metal(3, 0, 0, "out"),
-        ],
-      },
-    ],
-  },
-  {
-    w: 4,
-    h: 3,
-    top: 3.5,
-    frames: [
-      {
-        items: [
-          ...RIDE,
-          flagOn([2, 0, 2]),
-          crateOn("crate", [2, 1, 0]),
-          walkerOn([2, 1, 1], { dir: "U" }),
-        ],
-      },
-      {
-        items: [
-          ...RIDE,
-          flagOn([2, 0, 2]),
-          spot(2, 1, 0),
-          inBubble(crateOn("crate", [2, 1, 1])),
-          walkerOn([2, 1, 2], { dir: "U" }),
-        ],
-      },
-    ],
-  },
   {
     w: 4,
     h: 3,
@@ -729,7 +555,7 @@ const SCENES: Scene[] = [
   },
 ];
 
-export function One({ scene, n }: { scene: Scene; n: number }) {
+function One({ scene, n }: { scene: Scene; n: number }) {
   const [at, setAt] = useState(0);
   const { items, over } = scene.frames[at] as Frame;
   return (
@@ -823,7 +649,7 @@ function Try() {
     [cell % HALL.w, Math.floor(cell / HALL.w)] as const;
   return (
     <div class="forces__one">
-      <h4>7</h4>
+      <h4>6</h4>
       <RoomBoard
         play={
           {
@@ -841,7 +667,7 @@ function Try() {
         w={HALL.w}
         h={HALL.h}
         top={4.5}
-        name="7"
+        name="6"
         say={(look) => look.moves.slice(-1)}
         cellOf={(s, id) =>
           id === "crate"

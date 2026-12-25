@@ -9,7 +9,6 @@ import { type Boxed, topOf as heightOf } from "../../../core/room.ts";
 import {
   blocksOf,
   blockUnder,
-  endOf,
   inWay,
   type Rail,
   type State,
@@ -34,7 +33,8 @@ import "./shapes.css";
 
 const BLOCK = "color-mix(in oklab, var(--board-key-3) 66%, var(--board-cell))";
 const METAL = "color-mix(in oklab, var(--board-ink) 48%, var(--board-cell))";
-const CAP = ink(METAL, 30);
+/** A rail that takes a tap. */
+const LIT = "var(--board-key-3)";
 
 /** The room beside a block in its cell, and how wide it is. */
 const IN = 0.1;
@@ -135,11 +135,57 @@ const Flash = ({
   />
 );
 
-/** The rail of block `n`: always seen, both ends marked. */
-function railOn(yard: Yard, { dir, stops }: Rail, n: number): IsoItem[] {
+/** Where a tap on a rail counts: wider than the rail, clear of its block. */
+function targetsOf(
+  { w }: Yard,
+  { dir, stops }: Rail,
+  isGone: boolean,
+): readonly Box[] {
+  const xy = ({ cell }: Boxed) => [cell % w, Math.floor(cell / w)] as const;
+  const [first, last] = [stops[0] as Boxed, stops[stops.length - 1] as Boxed];
+  if (dir === "^") {
+    const [x, y] = xy(first);
+    if (isGone) return [cellBox(x, y, first.z, last.z, IN)];
+    const [z0, z1] = [first.z + 1, last.z + 1];
+    // Both posts, and between their caps: not the top of the block, which is
+    // there to step onto.
+    return [
+      { x0: x + 0.72, x1: x + 1, y0: y, y1: y + 0.28, z0, z1 },
+      { x0: x, x1: x + 0.28, y0: y + 0.72, y1: y + 1, z0, z1 },
+      cellBox(x, y, z1 - 0.1, z1, 0.29),
+    ];
+  }
+  const free = isGone ? stops.slice(0, -1) : stops.slice(1);
+  const at = free.map(xy);
+  const [xs, ys] = [at.map(([x]) => x), at.map(([, y]) => y)];
+  const { z } = first;
+  return [
+    {
+      x0: Math.min(...xs) + IN,
+      x1: Math.max(...xs) + 1 - IN,
+      y0: Math.min(...ys) + IN,
+      y1: Math.max(...ys) + 1 - IN,
+      z0: z - 0.1,
+      z1: z,
+    },
+  ];
+}
+
+/**
+ * The rail of block `n`: always seen, both ends marked; `isLit`: a tap on it
+ * sends the block.
+ */
+function railOn(
+  yard: Yard,
+  { dir, stops }: Rail,
+  n: number,
+  isLit: boolean,
+): IsoItem[] {
   const { w, ground } = yard;
   const id = (part: string) => `rail ${n} ${part}`;
-  const bar = (part: string, box: Box, color = METAL): IsoItem => ({
+  const metal = isLit ? LIT : METAL;
+  const cap = ink(metal, 30);
+  const bar = (part: string, box: Box, color = metal): IsoItem => ({
     id: id(part),
     box,
     color,
@@ -168,9 +214,9 @@ function railOn(yard: Yard, { dir, stops }: Rail, n: number): IsoItem[] {
       });
       return [
         bar(`post ${i}`, box(0, floor, top)),
-        bar(`cap ${i}`, box(0.03, top, top + 0.1), CAP),
+        bar(`cap ${i}`, box(0.03, top, top + 0.1), cap),
         ...(first.z > floor
-          ? [bar(`foot ${i}`, box(0.03, first.z - 0.1, first.z), CAP)]
+          ? [bar(`foot ${i}`, box(0.03, first.z - 0.1, first.z), cap)]
           : []),
       ];
     });
@@ -223,7 +269,7 @@ function railOn(yard: Yard, { dir, stops }: Rail, n: number): IsoItem[] {
             `leg ${a}`,
             box(a, a + 0.08, 0.06, ground[cell.cell] ?? 0, z - 0.2),
           ),
-          bar(`end ${a}`, box(a, a + 0.08, 0.16, z - 0.2, top), CAP),
+          bar(`end ${a}`, box(a, a + 0.08, 0.16, z - 0.2, top), cap),
         );
       }
     } else {
@@ -247,13 +293,22 @@ function railOn(yard: Yard, { dir, stops }: Rail, n: number): IsoItem[] {
           const far = to - from;
           return (
             <>
-              <path class="rails-groove" d={band(0.09, a0, a1)} />
+              <path
+                class="rails-groove"
+                data-on={isLit ? "" : undefined}
+                d={band(0.09, a0, a1)}
+              />
               {isStart && (
-                <path class="rails-stop" d={band(0.24, 0.06, 0.15)} />
+                <path
+                  class="rails-stop"
+                  data-on={isLit ? "" : undefined}
+                  d={band(0.24, 0.06, 0.15)}
+                />
               )}
               {isEnd && (
                 <path
                   class="rails-stop"
+                  data-on={isLit ? "" : undefined}
                   d={band(0.24, far - 0.15, far - 0.06)}
                 />
               )}
@@ -345,48 +400,59 @@ export function itemsOf(
     };
   });
 
-  /** Where each block stands after its next move: only its edges. */
-  const places = rails.flatMap((rail, n): IsoItem[] => {
-    const { cell, z } = endOf(rail, gone[n] !== true);
+  // The shade of each block on the floor: nobody walks there, however high the
+  // block is. Under one that stands on the floor it is not seen.
+  const shades = blocks.map(({ cell }, n): IsoItem => {
+    const z = ground[cell] ?? 0;
     const [x, y] = spot(cell, z);
-    // A tap on the block itself would be a step onto it, so this sends it.
-    const { blocks: inIt, isWalker } = inWay(yard, state, n);
-    const isSent =
-      letterOn(yard, state, `block ${n}`) !== String(n + 1) &&
-      inIt.length === 0 &&
-      !isWalker;
-    const isUp = rail.dir === "^" && gone[n] !== true;
-    const place: IsoItem = {
-      id: `place ${n}`,
-      // Flat, so that somebody can stand in it.
-      box: cellBox(x, y, z, z + 0.01, IN),
+    const { x: dx, y: dy } = wayOf(yard, n, gone[n] === true);
+    const from = ground[cell + dx + dy * w] ?? z;
+    return {
+      id: `shade ${n}`,
+      box: cellBox(x, y, z, z, IN),
+      room: IN,
       ghost: true,
+      via: [{ x: dx, y: dy, z: from - z }],
       deco: (at) => (
         <path
-          class="rails-place"
-          data-on={isSent ? "" : undefined}
-          d={facesOf(at, WIDE, 1)
-            .map((on) => shape([on(0, 0), on(1, 0), on(1, 1), on(0, 1)]))
-            .join("")}
+          class="rails-shade"
+          d={shape([
+            at(0, 0, 0),
+            at(WIDE, 0, 0),
+            at(WIDE, WIDE, 0),
+            at(0, WIDE, 0),
+          ])}
         />
       ),
     };
-    if (!isSent) return [place];
-    // Not the whole outline: what is behind it, and the top of a block that is
-    // about to go up, can still be tapped.
-    const box = isUp
-      ? cellBox(x, y, z + 0.9, z + 1, 0.25)
-      : cellBox(x, y, z, z + 0.5, IN);
-    return [place, { id: `send ${n}`, box }];
   });
+
+  /**
+   * A tap on a block beside the walker is a step onto it, so the rail takes the
+   * tap that sends it, once nothing is in its way.
+   */
+  const isSent = rails.map((_, n) => {
+    if (letterOn(yard, state, `block ${n}`) === String(n + 1)) return false;
+    const { blocks: inIt, isWalker } = inWay(yard, state, n);
+    return inIt.length === 0 && !isWalker;
+  });
+  const sends = rails.flatMap((rail, n): IsoItem[] =>
+    isSent[n]
+      ? targetsOf(yard, rail, gone[n] === true).map((box) => ({
+          id: `send ${n}`,
+          box,
+        }))
+      : [],
+  );
 
   const lean: Bump | null =
     bump && stuck < 0 ? { dir: bump.letter as Dir, n: bump.n } : null;
   return [
     ...floors,
-    ...rails.flatMap((rail, n) => railOn(yard, rail, n)),
+    ...shades,
+    ...rails.flatMap((rail, n) => railOn(yard, rail, n, isSent[n] === true)),
     ...cubes,
-    ...places,
+    ...sends,
     ...left.map((cell) => gemOn(`gem ${cell}`, spot(cell, ground[cell] ?? 0))),
     ...(flag < 0 ? [] : [flagOn(spot(flag, ground[flag] ?? 0))]),
     {

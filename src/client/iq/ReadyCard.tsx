@@ -117,6 +117,7 @@ export function ReadyCard({ test, news, focus, onGone }: Props) {
       {helpOpen && client && (
         <HelpDialog
           guide={client.guide}
+          typeName={client.name.en}
           complex={client.complexGuide}
           onClose={() => setHelpOpen(false)}
         />

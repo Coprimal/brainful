@@ -10,6 +10,7 @@ import { answer } from "./answer/entry.ts";
 import { balance } from "./balance/entry.ts";
 import { beam } from "./beam/entry.ts";
 import { blocks } from "./blocks/entry.ts";
+import { bubble } from "./bubble/entry.ts";
 import { cards } from "./cards/entry.ts";
 import { chess } from "./chess/entry.ts";
 import { climb } from "./climb/entry.ts";
@@ -25,6 +26,7 @@ import { labyrinth } from "./labyrinth/entry.ts";
 import { latin } from "./latin/entry.ts";
 import { lights } from "./lights/entry.ts";
 import { link } from "./link/entry.ts";
+import { magnet } from "./magnet/entry.ts";
 import { matrix } from "./matrix/entry.ts";
 import { maze } from "./maze/entry.ts";
 import { mines } from "./mines/entry.ts";
@@ -45,6 +47,7 @@ import { sequence } from "./sequence/entry.ts";
 import { shadow } from "./shadow/entry.ts";
 import { shift } from "./shift/entry.ts";
 import { sight } from "./sight/entry.ts";
+import { sink } from "./sink/entry.ts";
 import { slice } from "./slice/entry.ts";
 import { slide } from "./slide/entry.ts";
 import { stroke } from "./stroke/entry.ts";
@@ -52,6 +55,7 @@ import { sudoku6 } from "./sudoku6/entry.ts";
 import { sums } from "./sums/entry.ts";
 import { swap } from "./swap/entry.ts";
 import { trail } from "./trail/entry.ts";
+import { twins } from "./twins/entry.ts";
 import { twist } from "./twist/entry.ts";
 import { water } from "./water/entry.ts";
 import { wheel } from "./wheel/entry.ts";
@@ -189,8 +193,12 @@ export const clientTypes = {
   beam,
   water,
   wheel,
-  rails,
   chess,
+  rails,
+  twins,
+  sink,
+  magnet,
+  bubble,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

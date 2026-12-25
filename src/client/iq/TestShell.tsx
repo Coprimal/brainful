@@ -289,6 +289,7 @@ export function TestShell(props: Props) {
       {helpOpen && client && (
         <HelpDialog
           guide={client.guide}
+          typeName={client.name.en}
           complex={client.complexGuide}
           clockRuns={isRunning}
           onClose={() => setHelpOpen(false)}

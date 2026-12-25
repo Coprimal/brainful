@@ -1,0 +1,33 @@
+# Linked from "Add a puzzle type" in CONTRIBUTING.md, by this file's name. The
+# dashed card of Home's puzzle types leads there.
+name: New puzzle type
+description: An idea for a kind of puzzle that Brainful does not have yet.
+title: "[New puzzle type] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: Fill in what you know, a rough idea is fine.
+      value: |
+        **Goal** (what does a solved board look like?)
+
+
+        **Moves** (what can the player do?)
+
+
+        **Rules** (what is not allowed?)
+
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A small level and its solution, as text, a sketch or a screenshot.
+  - type: input
+    id: links
+    attributes:
+      label: Seen elsewhere?
+      placeholder: A link to a game or a page like it

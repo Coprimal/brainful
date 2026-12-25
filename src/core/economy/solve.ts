@@ -8,7 +8,7 @@ import {
   streakEarn,
   trioEarn,
 } from "./ledger.ts";
-import { NO_HINT_STARS, STREAK_STARS } from "./rules.ts";
+import { NO_HINT_STARS, STREAK_GOALS } from "./rules.ts";
 import { earnFor } from "./stars.ts";
 import { freezeDays, streakOf } from "./streak.ts";
 
@@ -72,13 +72,11 @@ export function solveEntries(
   if (!has.has(`trio:${today}`) && trioComplete(daySolves, levels, today)) {
     out.push(trioEarn(at));
   }
-  const { current } = streakOf(
-    Object.keys(daySolves),
-    freezeDays(ledger),
-    today,
-  );
-  for (const days of Object.keys(STREAK_STARS).map(Number)) {
-    if (current >= days && !has.has(`streak:${days}`)) {
+  // The best one, as the badges: a goal that is new here, or a guest's days
+  // taken into an account, still pays for a streak that has ended.
+  const { best } = streakOf(Object.keys(daySolves), freezeDays(ledger), today);
+  for (const days of STREAK_GOALS) {
+    if (best >= days && !has.has(`streak:${days}`)) {
       out.push(streakEarn(days, at));
     }
   }

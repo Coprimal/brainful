@@ -5,6 +5,7 @@ import * as answer from "./types/answer.ts";
 import * as balance from "./types/balance.ts";
 import * as beam from "./types/beam.ts";
 import * as blocks from "./types/blocks.ts";
+import * as bubble from "./types/bubble.ts";
 import * as cards from "./types/cards.ts";
 import * as chess from "./types/chess.ts";
 import * as climb from "./types/climb.ts";
@@ -21,6 +22,7 @@ import * as labyrinth from "./types/labyrinth.ts";
 import * as latin from "./types/latin.ts";
 import * as lights from "./types/lights.ts";
 import * as link from "./types/link.ts";
+import * as magnet from "./types/magnet.ts";
 import * as matrix from "./types/matrix.ts";
 import * as maze from "./types/maze.ts";
 import * as mines from "./types/mines.ts";
@@ -41,6 +43,7 @@ import * as sequence from "./types/sequence.ts";
 import * as shadow from "./types/shadow.ts";
 import * as shift from "./types/shift.ts";
 import * as sight from "./types/sight.ts";
+import * as sink from "./types/sink.ts";
 import * as slice from "./types/slice.ts";
 import * as slide from "./types/slide.ts";
 import * as stroke from "./types/stroke.ts";
@@ -48,6 +51,7 @@ import * as sudoku6 from "./types/sudoku6.ts";
 import * as sums from "./types/sums.ts";
 import * as swap from "./types/swap.ts";
 import * as trail from "./types/trail.ts";
+import * as twins from "./types/twins.ts";
 import * as twist from "./types/twist.ts";
 import * as water from "./types/water.ts";
 import * as wheel from "./types/wheel.ts";
@@ -138,8 +142,12 @@ export const registry = {
   beam,
   water,
   wheel,
-  rails,
   chess,
+  rails,
+  twins,
+  sink,
+  magnet,
+  bubble,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

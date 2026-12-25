@@ -32,14 +32,6 @@ export function RailsArt({ size = 48 }: ArtProps) {
           stroke-width="2"
         />
       </g>
-      <path
-        d="M32.500 5.500L43 10.500V22L32.500 27M32.500 5.500L22 10.500"
-        fill="none"
-        stroke-width="1.600"
-        stroke-linecap="round"
-        stroke-dasharray="2.600 3"
-        style={{ stroke: dark(30) }}
-      />
       <g
         stroke-width="0.7"
         stroke-linejoin="round"

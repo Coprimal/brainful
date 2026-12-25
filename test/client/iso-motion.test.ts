@@ -3,6 +3,7 @@ import {
   advance,
   between,
   type Places,
+  quartersHome,
   quartersOf,
   type Shown,
   type Spot,
@@ -254,5 +255,13 @@ describe("a drag that turns a 3D board", () => {
     expect([-10, -29, -31, -90, -119, -121].map(by)).toEqual([
       0, 0, -1, -1, -1, -2,
     ]);
+  });
+});
+
+describe("a reset", () => {
+  it("turns the board back the short way", () => {
+    expect(
+      [-450, -90, 0, 90, 180, 270, 360, 630].map((a) => quartersHome(30 + a)),
+    ).toEqual([1, 1, 0, -1, -2, 1, 0, 1]);
   });
 });

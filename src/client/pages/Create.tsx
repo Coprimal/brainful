@@ -218,6 +218,7 @@ function MyLevels({ player }: { player: string }) {
       {helping && (
         <HelpDialog
           guide={helping.guide}
+          typeName={helping.name.en}
           complex={helping.complexGuide}
           onClose={() => setHelping(undefined)}
         />

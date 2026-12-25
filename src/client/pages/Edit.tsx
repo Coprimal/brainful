@@ -514,6 +514,7 @@ function Editor({
       {helpOpen && (
         <HelpDialog
           guide={client.guide}
+          typeName={client.name.en}
           complex={client.complexGuide}
           onClose={() => setHelpOpen(false)}
         />

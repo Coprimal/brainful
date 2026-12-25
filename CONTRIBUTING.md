@@ -58,9 +58,9 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth`, `climb`, `shadow`, `cubes`, `slice`, `beam`, `water`, `wheel`, `rails` and `chess` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth`, `climb`, `shadow`, `cubes`, `slice`, `beam`, `water`, `wheel`, `rails`, `twins`, `sink`, `magnet`, `bubble` and `chess` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
-On a 3D board the check also refuses what a player can't see (`[hidden]`). In `cubes` every tower and every empty cell of the floor must show about a third of its top in one of the four views, and on an easy level in the first one. In `climb` a cell that is needed must show at least half of its top in one of the four views, the walker, the flag and the crates must show in the first view, and on an easy level every cell must show that much in the first view. High blocks belong at the back and on the left. A block hides a cell right behind it, or one that is two steps lower on its left; a crate does not. A pit one step deep in the middle of the floor can't be seen from anywhere: put a hole that is needed at an edge, or into a trench. In `slice` a plane must not be seen nearly edge-on, in the first view on an easy level. In `beam` every piece and every crystal must show at least half of itself in one of the four views, and on an easy level all of them in the first one; pillars that stand side by side soon hide each other, so leave a cell between them. In `water` the cells of the start, the flag, the gems and the valves must show at least half of their tops in the first view, every cell that the shortest way crosses in one of the four, and on an easy level every cell in the first one; how high the water stands does not count. In `wheel` the walker, the flag, the gems, the middle and every arm of a turntable must show in the first view at the start, and all of them, with the cells of the shortest way, in one of the four after every move of it; on an easy level every cell in the first one. In `rails` the same holds for the walker, the flag, the gems and every block; a block right under another one shows no top at all. A level often shows more once it is mirrored or turned as a whole.
+On a 3D board the check also refuses what a player can't see (`[hidden]`). In `cubes` every tower and every empty cell of the floor must show about a third of its top in one of the four views, and on an easy level in the first one. In `climb` a cell that is needed must show at least half of its top in one of the four views, the walker, the flag and the crates must show in the first view, and on an easy level every cell must show that much in the first view. High blocks belong at the back and on the left. A block hides a cell right behind it, or one that is two steps lower on its left; a crate does not. A pit one step deep in the middle of the floor can't be seen from anywhere: put a hole that is needed at an edge, or into a trench. In `slice` a plane must not be seen nearly edge-on, in the first view on an easy level. In `beam` every piece and every crystal must show at least half of itself in one of the four views, and on an easy level all of them in the first one; pillars that stand side by side soon hide each other, so leave a cell between them. In `water` the cells of the start, the flag, the gems and the valves must show at least half of their tops in the first view, every cell that the shortest way crosses in one of the four, and on an easy level every cell in the first one; how high the water stands does not count. In `wheel` the walker, the flag, the gems, the middle and every arm of a turntable must show in the first view at the start, and all of them, with the cells of the shortest way, in one of the four after every move of it; on an easy level every cell in the first one. In `rails` the same holds for the walker, the flag, the gems and every block; a block right under another one shows no top at all. In `twins` it holds for the cells under the walkers and the flags. In `sink` it holds for the walker, the flag, the gems and every soft cell, each as high as it is at that moment: a soft cell in the middle that sinks can become a pit nobody sees into. In `magnet` it holds for the walker, the flag and every block that has no other one on it. In `bubble` it holds for the walker, the flag and every crate that has no other one on it. A level often shows more once it is mirrored or turned as a whole.
 
 As a guide to sizes:
 
@@ -111,6 +111,10 @@ As a guide to sizes:
 | `water` | 4×4, 1 valve and 1 gem, one turn; no way to get stuck | 5×5, 3 valves and 2 gems, about 3 turns; some steps down can't be taken back, so the order matters | 6×6, 4 valves, 3 or 4 gems, 6 turns and more, 35 moves and more |
 | `wheel` | 4×4, 1 turntable, no gem; at most 8 moves, with the turns at one point of the way | 5×5, 1 turntable, 1 gem, arms of different heights; about 3 points where one must choose, 2 rides | 6×6, 2 turntables, 2 gems; 5 rides, 20 moves and more, and the way comes back to a turntable |
 | `rails` | 4×4, 1 block, no gem; at most 8 moves with a single tap | 5×5 or 6×6, 3 or 4 blocks, 1 gem; 5 to 11 taps, about half of them rides | 6×6, 4 or 5 blocks that are all needed, 2 gems; 14 taps and more, and a block has to come back for the player |
+| `twins` | 4×4, 2 walkers; at most 8 moves with one climb onto a head, best between walls that leave little room | 5×5, 2 walkers; 10 to 14 moves, and the edges must bring them side by side or in line first | 5×5, 3 walkers; about 20 moves, and all three must stand on top of each other once |
+| `sink` | 4×4, 2 or 3 soft cells, 1 gem; at most 8 moves, down over a soft cell and back up on it | 5×5, 4 to 6 soft cells, 1 or 2 gems; about 10 moves, and a wall has to be walked over more than once before one may leave it | 6×6, 7 or 8 soft cells, 2 gems; 25 moves and more, and at nearly every step one way can no longer be won |
+| `magnet` | 4×4, 1 block that is pulled; at most 8 moves with one use; a block that stops in the wrong place can still be pulled on to the right one | 5×5, 2 blocks, one of each kind; 3 or 4 uses, and one block is needed only to get the other one there | 6×6, 3 blocks that are all needed; 7 uses, 30 moves and more, and a block has to stop another one |
+| `bubble` | 4×4, 1 crate that has nowhere to go; at most 8 moves with one tap on it, and no way into a dead end | 5×5, 2 crates that both have to move; about 13 moves, and one of them is carried over a lower place in its bubble | 6×6, 3 crates that are all needed; about 8 taps on crates, 30 moves and more, and a crate is lifted only to pop another one's bubble |
 | `chess` | Mate in 1 on 4×4 or 5×5; at most 4 moves give check, and the wrong ones let the king step away or take the piece | Mate in 2: the first move is a check, and the king has one or two squares to go to | Mate in 3, or in 2 with a first move that gives no check |
 
 ### The puzzle data
@@ -268,6 +272,43 @@ Positions are `x` (from the left) and `y` (from the top), both from 0. Every puz
 }
 ```
 
+**`twins`** (Twins): two or three walkers obey the same press at once. Up to 6 rows and columns. `ground` holds the height of each cell, 0 to 3; `items` puts 2 or 3 `S` (the walkers) and as many `F` (the flags) on it, `.` for nothing. Each walker goes by itself: level, one step up, or down from any height, and whoever can't go stays. A walker is one step high, so another may step onto its head and is carried along from then on. The front one goes first, so two in a row keep their distance and close up only where the front one is held back. Won when a walker stands on the floor of every flag, whoever it is. There must be no way without standing on a head.
+
+```json
+{
+  "ground": ["2233", "0033", "0000", "0000"],
+  "items": ["F...", "FS..", ".S..", "...."]
+}
+```
+
+**`sink`** (Soft Ground): ground that gives way. Up to 6 rows and columns. `ground` holds the height of each cell at the start, 0 to 3; `items` puts one `S` (the start), one `F` (the flag) and 1 to 3 `G` (gems) on it, `.` for nothing; `soft` has a `#` for each of the 1 to 8 cells that sink, `.` for firm ones. One walks level, one step up, or down from any height. A soft cell sinks one step each time one leaves it, down to 0 and no further. A soft cell is at least 1 high at the start and carries no start, flag or gem. Won on the flag with every gem taken. There must be no way without the sinking. What has sunk does not come back, so many positions are lost, and the board says so at once: keep a level under 10,000 positions, or neither that nor the hints are certain.
+
+```json
+{
+  "ground": ["2230", "2200", "0000", "0000"],
+  "items": ["S...", ".F..", "G...", "...."],
+  "soft": ["....", "#...", "....", "...."]
+}
+```
+
+**`magnet`** (Magnet): metal blocks that are too heavy to push. Up to 6 rows and columns. `ground` holds the height of each cell, 0 to 3; `items` puts one `S` (the start), one `F` (the flag) and 1 to 3 blocks on it, `+` for one that is pulled and `-` for one that is driven away, `.` for nothing. No block starts on a floor of height 3. One walks level, one step up, or down from any height; a block is one step high, and walking into one climbs it. The magnet reaches along the row or column to the first block that stands as high as the player does; anything higher on the way stops it. A `+` comes to the cell beside the player; a `-` flies away until something higher, the flag or the edge stops it. It flies level, over pits too, and drops where it stops. A block with another one on it stays, and none ever stops on the flag. There must be no way without the magnet. Keep a level under 10,000 positions, or neither the hints nor the word that nothing can be won any more are certain.
+
+```json
+{
+  "ground": ["0020", "0000", "0000"],
+  "items": ["..F.", "+...", "..S."]
+}
+```
+
+**`bubble`** (Bubbles): crates that a bubble lifts by one step. Up to 6 rows and columns. `ground` holds the height of each cell, 0 to 3; `items` puts one `S` (the start), one `F` (the flag) and 1 to 3 crates `B` on it, `.` for nothing. No crate starts on a floor of height 3. One walks level, one step up, or down from any height. A crate on the player's own level is pushed when nothing behind it stands higher than its foot, and climbed otherwise; it falls into a lower cell, and none ever goes onto the flag. The bubble takes a crate one step up, wherever it is, and holds it at that height, also while it is pushed and with the player on top; popped, the crate falls. There is one bubble: a new one pops the last. A crate with another one on it takes no bubble and does not lose its own. There must be no way without the bubble. Keep a level under 10,000 positions, or neither the hints nor the word that nothing can be won any more are certain.
+
+```json
+{
+  "ground": ["0302", "0100", "0000", "0000"],
+  "items": [".F..", "....", "SB..", "...."]
+}
+```
+
 **`chess`** (Checkmate): White mates the black king within `moves` moves (1 to 3). 4 to 6 rows and columns, White at the bottom: `KQRBNP` are White's pieces, `kqrbnp` Black's, `.` an empty square; one king each, 12 pieces at most, no pawn on the first or last row, and Black must not be in check at the start. The pieces move as in chess, but a pawn goes one square at a time and always turns into a queen, and there is no castling and no taking in passing. Black answers by itself, always so that it holds out the longest. The check wants exactly one first move that forces the mate, and none that does it in fewer moves.
 
 ```json
@@ -276,7 +317,9 @@ Positions are `x` (from the left) and `y` (from the top), both from 0. Every puz
 
 ## Add a puzzle type
 
-Open an issue first, so we can agree on the idea. Then, in a **first PR**, the code; for a type named `<type>`:
+[Open an issue](https://github.com/Coprimal/brainful/issues/new?template=new-type.yml) first, so we can agree on the idea. If an idea is all you have, that is enough: stop there.
+
+To build it yourself, send the code in a **first PR**; for a type named `<type>`:
 
 | File | What it holds |
 | --- | --- |
@@ -293,7 +336,7 @@ Copy the type closest to yours. `verify` must be pure and bounded: the same answ
 
 Animations follow `prefers-reduced-motion`: write only that media query, the build applies it to the player's own "Less motion" switch too. In code use `lessMotion()`. The build accepts a top-level `@media (prefers-reduced-motion: reduce)` with no other condition, holding only plain rules, with the root written as a leading `:root`; a `no-preference` block stays as it is; any other form stops the build.
 
-Its levels come in a **second PR**, once the type is on `main`.
+Its levels come in a **second PR**, once the type is on `main`: see [Add a level](#add-a-level) and [how hard each difficulty is](#difficulty).
 
 ### Give a type an editor
 

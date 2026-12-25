@@ -1,0 +1,47 @@
+{
+  "id": "sk-m01",
+  "type": "sink",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Cells with dots sink a step each time you leave them. Take every gem, then reach the flag.",
+    "vi": "Ô có chấm lún một bậc mỗi lần bạn rời đi. Lấy hết ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The wall beside the gem is three steps high. Leave it only once and it is still too high from the pit.",
+      "vi": "Bức tường cạnh viên ngọc cao ba bậc. Rời nó một lần thì từ dưới hố nhìn lên vẫn còn quá cao."
+    },
+    {
+      "en": "Step off that wall once and come back. The second time, jump down to the gem.",
+      "vi": "Hãy rời bức tường đó một lần rồi quay lại. Lần thứ hai mới nhảy xuống lấy ngọc."
+    }
+  ],
+  "data": {
+    "ground": [
+      "32202",
+      "12002",
+      "22202",
+      "32002",
+      "23002"
+    ],
+    "items": [
+      "S....",
+      ".....",
+      ".....",
+      ".....",
+      "F.G.."
+    ],
+    "soft": [
+      ".....",
+      "....#",
+      ".#...",
+      "#...#",
+      ".#..#"
+    ]
+  }
+}

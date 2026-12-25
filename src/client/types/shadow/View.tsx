@@ -183,6 +183,7 @@ function ShadowBoard(props: ViewProps & { board: Board }) {
         top={topOf(board)}
         items={itemsOf(n, heights)}
         name={t("shadow.board")}
+        resetKey={resetKey}
         say={[
           t("shadow.at", {
             row: String(row + 1),

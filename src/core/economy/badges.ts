@@ -8,6 +8,7 @@ import {
   trioComplete,
 } from "./daily.ts";
 import type { LedgerEntry } from "./ledger.ts";
+import { STREAK_GOALS } from "./rules.ts";
 import { freezeDays, streakOf } from "./streak.ts";
 
 // Every badge is a count that reaches a goal, never "all levels", so a growing
@@ -221,7 +222,7 @@ export function badges(types: readonly string[]): Badge[] {
           solvedLevels(s).filter((l) => l.difficulty === difficulty).length,
       }),
     ),
-    ...tiers([3, 7, 14, 30, 60, 100, 200, 365], {
+    ...tiers(STREAK_GOALS, {
       id: "streak",
       group: "streak",
       name: { en: "{n}-day streak", vi: "Chuỗi {n} ngày" },

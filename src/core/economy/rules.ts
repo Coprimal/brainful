@@ -13,12 +13,24 @@ export const NO_HINT_STARS = 1;
 /** A first solve of the Puzzle of the Day earns all of the above this often. */
 export const DAILY_FACTOR = 2;
 export const TRIO_STARS = 3;
-/** Streak length in days -> stars, once ever each. */
+/**
+ * Streak length in days -> stars, once ever each. Each one has a badge too, so
+ * none is ever taken out.
+ */
 export const STREAK_STARS: Readonly<Record<number, number>> = {
+  3: 2,
+  5: 3,
   7: 5,
+  10: 6,
+  14: 8,
+  21: 10,
   30: 15,
+  60: 25,
   100: 50,
+  200: 75,
+  365: 100,
 };
+export const STREAK_GOALS = Object.keys(STREAK_STARS).map(Number);
 
 export const HINT_PRICE = 1;
 export const FREEZE_PRICE = 5;

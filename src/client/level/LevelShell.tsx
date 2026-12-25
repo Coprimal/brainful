@@ -760,6 +760,8 @@ export function LevelShell({
       {helpOpen && help && (
         <HelpDialog
           guide={help.guide}
+          typeName={typeName?.en ?? level.type}
+          level={counted ? { id: level.id, label: run.label } : undefined}
           data={level.data}
           complex={help.complex}
           clockRuns={limit !== undefined && started && !done}

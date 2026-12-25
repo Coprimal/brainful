@@ -230,6 +230,12 @@ export const quartersOf = (off: number, by: number) =>
     ? Math.ceil((off - 90 + NEXT) / 90) + 0
     : Math.floor((off + 90 - NEXT) / 90) + 0;
 
+/** The quarters back to the angle a board starts at, the short way round. */
+export const quartersHome = (goal: number) => {
+  const gone = ((((goal - HOME_ANGLE) / 90) % 4) + 4) % 4;
+  return gone === 3 ? 1 : 0 - gone;
+};
+
 /** The one of `tilts` nearest to `tilt`: there a board comes to rest. */
 const restOf = (tilt: number, tilts: readonly number[]) =>
   tilts.reduce((a, b) => (Math.abs(b - tilt) < Math.abs(a - tilt) ? b : a));
@@ -249,6 +255,8 @@ export type Clock = {
   drag: (by: number, down: number) => void;
   /** Let go: it comes to rest at a quarter; how many it went on (`turn`). */
   drop: () => number;
+  /** Back to how it stood at the start; how many quarters it went on. */
+  home: () => number;
   isHeld: () => boolean;
   /** Where the piece `id` is drawn now. */
   spot: (id: string) => Shown | undefined;
@@ -358,6 +366,11 @@ export function useIsoClock(
     go(by, restOf(tiltOf(state, tilts), tilts));
     return by;
   };
+  const home = () => {
+    const by = quartersHome(state.goal);
+    go(by, CAMERA);
+    return by;
+  };
 
   return {
     angle,
@@ -368,6 +381,7 @@ export function useIsoClock(
     lean,
     drag,
     drop,
+    home,
     isHeld: () => state.held !== undefined,
     spot: (id) => shown(state.track, id, pieces[id]?.room ?? 0),
   };

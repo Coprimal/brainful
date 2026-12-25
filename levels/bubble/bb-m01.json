@@ -1,0 +1,44 @@
+{
+  "id": "bb-m01",
+  "type": "bubble",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Lift the crates with a bubble, push them and climb them. Reach the flag.",
+    "vi": "Dùng bong bóng nâng thùng, đẩy và leo lên thùng để tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The flag stands two steps over the corner beside it. In the end a crate has to stand in that corner.",
+      "vi": "Lá cờ cao hơn ô góc bàn ngay cạnh nó hai bậc. Cuối cùng phải có một thùng đứng ở góc đó."
+    },
+    {
+      "en": "The crate on the same edge as that corner goes along it to the corner. To push it, stand behind it and as high as it is: carry the other crate there in the bubble, then pop it.",
+      "vi": "Thùng nằm cùng mép bàn với góc đó sẽ đi dọc mép tới góc. Muốn đẩy, bạn phải đứng sau nó và cao bằng chân nó: dùng bong bóng đưa thùng kia tới đó rồi cho rơi."
+    },
+    {
+      "en": "Does a crate lie too low in front of you? A bubble brings it up to your height, and then you can push it.",
+      "vi": "Thùng nằm thấp hơn chỗ bạn đứng? Bong bóng nâng nó lên ngang chân bạn, khi đó đẩy được."
+    }
+  ],
+  "data": {
+    "ground": [
+      "13000",
+      "11000",
+      "22000",
+      "23000",
+      "12300"
+    ],
+    "items": [
+      ".F...",
+      ".....",
+      ".....",
+      "BS...",
+      ".B..."
+    ]
+  }
+}

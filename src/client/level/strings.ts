@@ -65,6 +65,8 @@ addMessages({
     "help.error": "The guide could not load.",
     "help.clockRuns": "The clock keeps running while you read.",
     "help.keys": "Prefer the keyboard?",
+    "help.unclear": "Not clear? Help us improve it",
+    "help.unclearText": "Opens a GitHub issue, already filled in.",
   },
   vi: {
     "level.notFound": "Không tìm thấy màn chơi",
@@ -130,5 +132,7 @@ addMessages({
     "help.error": "Không tải được hướng dẫn.",
     "help.clockRuns": "Đồng hồ vẫn chạy trong lúc bạn đọc.",
     "help.keys": "Muốn chơi bằng bàn phím?",
+    "help.unclear": "Hướng dẫn chưa ổn? Giúp cải thiện",
+    "help.unclearText": "Mở một issue GitHub đã điền sẵn.",
   },
 });
