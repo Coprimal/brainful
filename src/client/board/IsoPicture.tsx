@@ -137,6 +137,7 @@ const turnId = (id: string) => `turn ${id}`;
 export function useBoxes(
   items: readonly IsoItem[],
   tilts?: readonly number[],
+  viewStep?: number,
 ): [Clock, Box[], Turns] {
   const moving: Record<string, Moving> = {};
   for (const { id, box, room, via, on, late, grows, turn } of items) {
@@ -165,7 +166,7 @@ export function useBoxes(
         },
       };
   }
-  const clock = useIsoClock(moving, tilts);
+  const clock = useIsoClock(moving, tilts, viewStep);
   const turns = items.map(({ id, box, room, turn }): Turn | undefined => {
     if (room !== undefined) {
       const ride = clock.spot(id)?.ride;

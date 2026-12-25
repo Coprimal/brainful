@@ -15,6 +15,7 @@ import {
   degreesOf,
   foldOf,
   type Look,
+  middleOf as lowOf,
   nearestSeen,
   type Pull,
   pullOf,
@@ -43,11 +44,8 @@ addMessages({
   },
 });
 
-/** Seen from low, home, and from below: from high up the sides are slivers. */
-const TILTS = [-45, 25, 45];
-/** The second picture, from behind and below: how large, and how far in. */
-const BACK = 0.24;
-const BACK_AT = 39;
+/** How far in the second picture is, for its size. */
+const BACK_AT = 162;
 
 const WAYS: Record<string, Point> = {
   ArrowLeft: { x: -1, y: 0 },
@@ -58,9 +56,10 @@ const WAYS: Record<string, Point> = {
 
 const NOTHING: never[] = [];
 
-const middleOf = (view: View) => {
+/** Where on the board the solid's own (0, 0) is: its picture in the middle. */
+const middleOf = (shape: Shape, view: View) => {
   const { y, height } = viewSize(view, 0);
-  return y + height / 2;
+  return y + height / 2 - lowOf(shape, view);
 };
 
 export function LayerBoard(props: {
@@ -80,6 +79,8 @@ export function LayerBoard(props: {
   const [marked, setMarked] = useState<number | null>(null);
   /** What was said last is about the mark, not about a turn. */
   const [isMark, setIsMark] = useState(false);
+  /** The keys are in use: more than two ways have a number each. */
+  const [isKeyed, setIsKeyed] = useState(false);
   /** The layer a finger holds. */
   const drag = useRef<{ pull: Pull; degrees: number } | null>(null);
   /** The view as it was drawn last. */
@@ -92,6 +93,8 @@ export function LayerBoard(props: {
   };
   const game = useLayers(puzzle, shape.step, play, drop);
   const { s, spin, hinted, last, isDone } = game;
+  /** An arrow key can't say which of three lines: each has a number instead. */
+  const hasNumbers = shape.pulls.some((p) => p.length > 2);
 
   const mark = (sticker: number | null) => {
     setMarked(sticker);
@@ -109,7 +112,8 @@ export function LayerBoard(props: {
 
   const onGrab = (p: Point, view: View): Grab | null => {
     if (game.ended()) return null;
-    const at = { x: p.x, y: p.y - middleOf(view) };
+    setIsKeyed(false);
+    const at = { x: p.x, y: p.y - middleOf(shape, view) };
     const known = markIn(view);
     const arrow =
       known === null ? null : arrowAt(arrowsOf(shape, known), view, at);
@@ -121,6 +125,7 @@ export function LayerBoard(props: {
       onMove: (by) => {
         if (game.ended()) return;
         if (!mine) {
+          if (Math.hypot(by.x, by.y) < (shape.sure ?? 0)) return;
           const pull = pullOf(pulls, by);
           if (!pull) return;
           mine = { pull, degrees: 0 };
@@ -157,13 +162,28 @@ export function LayerBoard(props: {
 
   const onKey = (e: KeyboardEvent) => {
     const way = WAYS[e.key];
-    if (way) {
+    // By its place: with Shift the key gives another sign. Not the number pad,
+    // whose keys may be arrows.
+    const number = /^Digit([1-9])$/.exec(e.code)?.[1];
+    const isPlain = !e.ctrlKey && !e.metaKey && !e.altKey;
+    if (hasNumbers && number && isPlain) {
+      e.preventDefault();
+      setIsKeyed(true);
+      const from = nearestSeen(shape, look.current, marked);
+      const grip = shape.pulls[from]?.[Number(number) - 1];
+      if (marked === null) mark(from);
+      else if (grip && !e.repeat) {
+        setMarked(from);
+        turn({ on: grip, by: e.shiftKey ? -1 : 1 });
+      }
+    } else if (way) {
+      setIsKeyed(true);
       e.preventDefault();
       const from = nearestSeen(shape, look.current, marked);
       const pulls = pullsOf(shape, look.current, from);
       const pull = pullOf(pulls, way);
       if (marked === null) mark(from);
-      else if (!e.shiftKey)
+      else if (!e.shiftKey || hasNumbers)
         mark(besideAt(shape, look.current, from, way) ?? from);
       else if (pull && !e.repeat) {
         const by = pull.on.x * way.x + pull.on.y * way.y > 0 ? 1 : -1;
@@ -192,7 +212,8 @@ export function LayerBoard(props: {
       {...room}
       items={NOTHING}
       name={props.name}
-      tilts={TILTS}
+      tilts={shape.tilts}
+      viewStep={shape.viewStep}
       resetKey={play.resetKey}
       say={said()}
       review={play.mode === "review"}
@@ -207,11 +228,15 @@ export function LayerBoard(props: {
           <>
             <g
               class="layers-back"
-              transform={`translate(${(x + BACK_AT).toFixed(1)} ${(y + BACK_AT).toFixed(1)}) scale(${BACK})`}
+              transform={`translate(${(x + BACK_AT * shape.back).toFixed(1)} ${(y + BACK_AT * shape.back).toFixed(1)}) scale(${shape.back})`}
             >
-              <LayerSolid {...all} look={behind(view)} />
+              <g
+                transform={`translate(0 ${(-lowOf(shape, behind(view))).toFixed(1)})`}
+              >
+                <LayerSolid {...all} look={behind(view)} />
+              </g>
             </g>
-            <g transform={`translate(0 ${middleOf(view).toFixed(1)})`}>
+            <g transform={`translate(0 ${middleOf(shape, view).toFixed(1)})`}>
               <LayerSolid
                 {...all}
                 look={view}
@@ -227,7 +252,11 @@ export function LayerBoard(props: {
                 />
               )}
               {at !== null && !isDone && !spin && (
-                <TurnArrows arrows={arrowsOf(shape, at)} look={view} />
+                <TurnArrows
+                  arrows={arrowsOf(shape, at)}
+                  look={view}
+                  hasNumbers={hasNumbers && isKeyed}
+                />
               )}
             </g>
           </>

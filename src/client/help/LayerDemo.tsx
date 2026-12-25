@@ -97,10 +97,20 @@ export function LayerPicture(props: {
   );
 }
 
-/** On a small picture: the way a finger drags, from one point to another. */
-export const PullArrow = ({ look, a, b }: { look: Look; a: Vec; b: Vec }) => (
-  <g class="layerg-pull">
-    <Arrow a={onScreen(look, a)} b={onScreen(look, b)} size={2.2} />
+/** On a small picture: the way a finger drags, from one point to another.
+ * `isLight`: thinner, where there is less room beside it. */
+export const PullArrow = (props: {
+  look: Look;
+  a: Vec;
+  b: Vec;
+  isLight?: boolean;
+}) => (
+  <g class={props.isLight ? "layerg-pull is-light" : "layerg-pull"}>
+    <Arrow
+      a={onScreen(props.look, props.a)}
+      b={onScreen(props.look, props.b)}
+      size={props.isLight ? 1.6 : 2.2}
+    />
   </g>
 );
 

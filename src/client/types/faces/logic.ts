@@ -84,6 +84,9 @@ export function shapeOf(size: number): Shape {
     ),
     step: 90,
     past: 30,
+    // From higher up its sides are slivers.
+    tilts: [-45, 25, 45],
+    back: 0.24,
     radius: () => half,
   };
   SHAPES[size] = shape;

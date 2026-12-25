@@ -1,4 +1,4 @@
-import { type Point, project, STEP } from "../../core/iso.ts";
+import { type Point, project, STEP, UNIT } from "../../core/iso.ts";
 
 // The geometry of a solid whose layers turn, for every such type: which parts
 // a turn cuts it into, what is seen of them, and what a finger or an arrow on
@@ -64,6 +64,15 @@ export type Shape = {
   /** Degrees to one turn, and from where on a drag goes on to the next. */
   step: number;
   past: number;
+  /** Where it is seen from: degrees to the next view, when not a quarter, and
+   * the heights the camera may rest at, from the lowest. */
+  viewStep?: number;
+  tilts: readonly number[];
+  /** How large the second picture is, from behind, in the corner beside it. */
+  back: number;
+  /** How far a drag goes before it is clear along which line, in units of the
+   * drawing; else as soon as it is one. */
+  sure?: number;
   /** How far the finger goes for a turn, as the radius of its circle. */
   radius: (grip: string, sticker: number) => number;
 };
@@ -71,10 +80,10 @@ export type Shape = {
 /** Where the solid is seen from. */
 export type Look = { angle: number; tilt?: number };
 
-/** The view of the sides that are turned away. */
+/** The view of the sides that are turned away, soon as steep as can be. */
 export const behind = ({ angle, tilt = 45 }: Look): Look => ({
   angle: angle + 180,
-  tilt: -tilt,
+  tilt: Math.min(45, Math.max(-45, -2 * tilt)),
 });
 
 export const onScreen = ({ angle, tilt }: Look, [x, y, z]: Vec): Point =>
@@ -90,7 +99,19 @@ export function eyeOf({ angle, tilt = 45 }: Look): Vec {
   ];
 }
 
-const isSeen = (normal: Vec, look: Look) => dot(normal, eyeOf(look)) > 0.02;
+/** Turned to the viewer enough to be of use: a sliver is not. */
+const isSeen = (normal: Vec, look: Look) => dot(normal, eyeOf(look)) > 0.15;
+
+/** How far down the middle of the picture is: a solid may be wider below. The
+ * same at every angle, or it would sway as the view turns. */
+export function middleOf(shape: Shape, { tilt = 45 }: Look): number {
+  const [up, flat] = [Math.cos(tilt * RAD), Math.abs(Math.sin(tilt * RAD))];
+  const ends = shape.sides
+    .flatMap((side) => side.points)
+    .map(([x, y, z]) => ({ y: -z * up, r: Math.hypot(x, y) * flat }));
+  const top = Math.min(...ends.map((e) => e.y - e.r));
+  return ((top + Math.max(...ends.map((e) => e.y + e.r))) / 2) * UNIT;
+}
 
 /** A part that a turn cuts the solid into; it bulges nowhere inward. */
 export type Slab = {
@@ -322,9 +343,9 @@ export type Arrow = {
   v: Vec;
 };
 
-/** An arrow's radius, how far it is from its sticker, and how large its own
- * drawing is, in cells of the kit. */
-const ARROW = { r: 0.38, off: 0.2, unit: 1.3 };
+/** An arrow's radius, how far it is from its sticker (six of them need more
+ * room), and how large its own drawing is, in cells of the kit. */
+const ARROW = { r: 0.38, off: 0.2, offSix: 0.3, unit: 1.3 };
 /** The radius in its own drawing. */
 export const ARROW_R = ARROW.r / ARROW.unit;
 
@@ -332,7 +353,9 @@ export function arrowsOf(shape: Shape, sticker: number): Arrow[] {
   const at = shape.stickers[sticker];
   const normal = shape.sides[at?.side ?? -1]?.normal;
   if (!at || !normal) return [];
-  return pullsOf(shape, { angle: 0 }, sticker).flatMap(({ grip, way }) => {
+  const pulls = pullsOf(shape, { angle: 0 }, sticker);
+  const off = pulls.length > 2 ? ARROW.offSix : ARROW.off;
+  return pulls.flatMap(({ grip, way }) => {
     // To the sticker's edge that way, and a little on.
     const edge = Math.max(
       ...at.corners.map((c) => dot(plus(c, at.center, -1), way)),
@@ -341,7 +364,7 @@ export function arrowsOf(shape: Shape, sticker: number): Arrow[] {
       (by): Arrow => ({
         grip,
         by,
-        center: plus(at.center, way, by * (edge + ARROW.off)),
+        center: plus(at.center, way, by * (edge + off)),
         u: times(way, by * ARROW.unit),
         v: times(cross(normal, way), by * ARROW.unit),
       }),

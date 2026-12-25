@@ -3,13 +3,13 @@ import {
   advance,
   between,
   type Places,
-  quartersHome,
-  quartersOf,
   type Shown,
   type Spot,
   send,
   shown,
   type Track,
+  turnsHome,
+  turnsOf,
 } from "../../src/client/board/isoTurn.ts";
 
 const at = (x: number, y: number, z: number): Spot => ({ x, y, z });
@@ -304,18 +304,30 @@ describe("a part that turns", () => {
 
 describe("a drag that turns a 3D board", () => {
   it("goes on to the next quarter past 30 degrees, else back", () => {
-    const by = (d: number) => quartersOf(d, d);
+    const by = (d: number) => turnsOf(d, d);
     expect([10, 29, 31, 90, 119, 121].map(by)).toEqual([0, 0, 1, 1, 1, 2]);
     expect([-10, -29, -31, -90, -119, -121].map(by)).toEqual([
       0, 0, -1, -1, -1, -2,
     ]);
+  });
+
+  it("goes on by thirds where a board says so", () => {
+    const by = (d: number) => turnsOf(d, d, 120);
+    expect([29, 31, 120, 149, 151].map(by)).toEqual([0, 1, 1, 1, 2]);
+    expect([-29, -31, -149, -151].map(by)).toEqual([0, -1, -1, -2]);
   });
 });
 
 describe("a reset", () => {
   it("turns the board back the short way", () => {
     expect(
-      [-450, -90, 0, 90, 180, 270, 360, 630].map((a) => quartersHome(30 + a)),
+      [-450, -90, 0, 90, 180, 270, 360, 630].map((a) => turnsHome(30 + a)),
     ).toEqual([1, 1, 0, -1, -2, 1, 0, 1]);
+  });
+
+  it("does so by thirds too", () => {
+    expect(
+      [-240, -120, 0, 120, 240, 360].map((a) => turnsHome(30 + a, 120)),
+    ).toEqual([-1, 1, 0, -1, 1, 0]);
   });
 });

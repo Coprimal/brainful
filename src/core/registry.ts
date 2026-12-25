@@ -54,6 +54,7 @@ import * as stroke from "./types/stroke.ts";
 import * as sudoku6 from "./types/sudoku6.ts";
 import * as sums from "./types/sums.ts";
 import * as swap from "./types/swap.ts";
+import * as tetra from "./types/tetra.ts";
 import * as trail from "./types/trail.ts";
 import * as twins from "./types/twins.ts";
 import * as twist from "./types/twist.ts";
@@ -158,6 +159,7 @@ export const registry = {
   rewind,
   lift,
   faces,
+  tetra,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

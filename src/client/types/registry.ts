@@ -58,6 +58,7 @@ import { stroke } from "./stroke/entry.ts";
 import { sudoku6 } from "./sudoku6/entry.ts";
 import { sums } from "./sums/entry.ts";
 import { swap } from "./swap/entry.ts";
+import { tetra } from "./tetra/entry.ts";
 import { trail } from "./trail/entry.ts";
 import { twins } from "./twins/entry.ts";
 import { twist } from "./twist/entry.ts";
@@ -209,6 +210,7 @@ export const clientTypes = {
   rewind,
   lift,
   faces,
+  tetra,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

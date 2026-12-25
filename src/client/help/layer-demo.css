@@ -14,3 +14,11 @@
 .layerg-pull .isog-go .is-edge path {
   stroke-width: 20;
 }
+
+.layerg-pull.is-light .isog-go path {
+  stroke-width: 8;
+}
+
+.layerg-pull.is-light .isog-go .is-edge path {
+  stroke-width: 15;
+}

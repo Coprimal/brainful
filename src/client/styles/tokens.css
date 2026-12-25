@@ -88,6 +88,7 @@
   --mauve: #825a82;
   --fern: #3c9614;
   --khaki: #8c9664;
+  --heather: #a06eaa;
 
   /* Neutrals */
   --page: #ffffff;
@@ -173,6 +174,7 @@
   --accent-rewind: var(--mauve);
   --accent-lift: var(--fern);
   --accent-faces: var(--khaki);
+  --accent-tetra: var(--heather);
   --accent-chess: var(--royal);
 
   /* Spacing */

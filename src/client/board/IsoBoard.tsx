@@ -75,6 +75,8 @@ type Props = Scene & {
   say?: string;
   /** The heights the camera may rest at, from the lowest, when not TILTS. */
   tilts?: readonly number[];
+  /** How far one turn of the view goes, in degrees, when not a quarter. */
+  viewStep?: number;
   /** Changes on a reset: the board turns back to how it stood at the start. */
   resetKey?: number;
   /** Only turning is left. */
@@ -101,7 +103,7 @@ type Props = Scene & {
   hasArrows?: boolean;
   /** Any other key. */
   onKey?: (e: KeyboardEvent) => void;
-  /** The board turns on by so many quarters: see `Clock.turn`. */
+  /** The board turns on by so many turns: see `Clock.turn`. */
   onTurn?: (by: number) => void;
   /** Drawn behind and in front of the boxes, at every angle of a turn. */
   back?: (view: View) => ComponentChildren;
@@ -229,7 +231,7 @@ export function IsoBoard(props: Props) {
   const rootRef = useRef<SVGSVGElement>(null) as RefObject<SVGSVGElement>;
   // Takes the pointer for the board, so that a drag may start on the sign too.
   const stageRef = useRef<HTMLDivElement>(null) as RefObject<HTMLDivElement>;
-  const [clock, boxes, turns] = useBoxes(items, tilts);
+  const [clock, boxes, turns] = useBoxes(items, tilts, props.viewStep);
   const view: View = { w, h, top, angle: clock.angle, tilt: clock.tilt };
   const size = viewSize(view, BOARD_MAX);
 

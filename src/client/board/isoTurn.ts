@@ -266,23 +266,27 @@ export function shown(t: Track, id: string, room: number): Shown | undefined {
   return way ? along(way, f) : between(at, to, easeStep(f), room);
 }
 
-/** A drag past this many degrees goes on to the next quarter. */
+/** How far one turn of the view goes, when a board does not say. */
+const QUARTER = 90;
+/** A drag past this many degrees goes on to the next turn. */
 const NEXT = 30;
 
 /**
- * Where a drag lets the board go: how many quarters from the one it stood at.
- * `off`: how far it is from there, `by`: how far this drag took it (degrees).
+ * Where a drag lets the board go: how many turns from the one it stood at.
+ * `off`: how far it is from there, `by`: how far this drag took it, `step`:
+ * how far one turn goes (degrees).
  */
-export const quartersOf = (off: number, by: number) =>
+export const turnsOf = (off: number, by: number, step = QUARTER) =>
   // `+ 0`: never -0.
   by < 0
-    ? Math.ceil((off - 90 + NEXT) / 90) + 0
-    : Math.floor((off + 90 - NEXT) / 90) + 0;
+    ? Math.ceil((off - step + NEXT) / step) + 0
+    : Math.floor((off + step - NEXT) / step) + 0;
 
-/** The quarters back to the angle a board starts at, the short way round. */
-export const quartersHome = (goal: number) => {
-  const gone = ((((goal - HOME_ANGLE) / 90) % 4) + 4) % 4;
-  return gone === 3 ? 1 : 0 - gone;
+/** The turns back to the angle a board starts at, the short way round. */
+export const turnsHome = (goal: number, step = QUARTER) => {
+  const all = 360 / step;
+  const gone = ((((goal - HOME_ANGLE) / step) % all) + all) % all;
+  return gone > all / 2 ? all - gone : 0 - gone;
 };
 
 /** The one of `tilts` nearest to `tilt`: there a board comes to rest. */
@@ -296,15 +300,15 @@ export type Clock = {
   /** The same for how high the camera stands. */
   tilt: number;
   tiltGoal: number;
-  /** A quarter turn: 1 moves the front of the board to the left, -1 right. */
+  /** One turn, a quarter as a rule: 1 moves the front of the board to the left, -1 right. */
   turn: (by: 1 | -1) => void;
   /** 1 moves the front of the board down, so that more of its top is seen. */
   lean: (by: 1 | -1) => void;
   /** Follows a drag: degrees from where it was grabbed; `down`: see `lean`. */
   drag: (by: number, down: number) => void;
-  /** Let go: it comes to rest at a quarter; how many it went on (`turn`). */
+  /** Let go: it comes to rest at a turn; how many it went on (`turn`). */
   drop: () => number;
-  /** Back to how it stood at the start; how many quarters it went on. */
+  /** Back to how it stood at the start; how many turns it went on. */
   home: () => number;
   isHeld: () => boolean;
   /** Where the piece `id` is drawn now. */
@@ -347,19 +351,22 @@ const pass = (s: State, ms: number) => {
 /**
  * Hand in where every moving piece belongs now; the clock takes it there from
  * where the picture is. With reduced motion it is there at once. `tilts`: the
- * heights the camera may rest at, from the lowest.
+ * heights the camera may rest at, from the lowest; `step`: how far one turn of
+ * the view goes, in degrees.
  */
 export function useIsoClock(
   pieces: Record<string, Moving> = {},
   tilts = TILTS,
+  step = QUARTER,
 ): Clock {
   const [, draw] = useState(0);
   const ref = useRef<State>(undefined);
+  const start = restOf(CAMERA, tilts);
   ref.current ??= {
     goal: HOME_ANGLE,
     from: HOME_ANGLE,
-    tilt: CAMERA,
-    tiltFrom: CAMERA,
+    tilt: start,
+    tiltFrom: start,
     f: 1,
     track: { at: {}, todo: [], ms: 0 },
   };
@@ -394,7 +401,7 @@ export function useIsoClock(
     state.tiltFrom = tiltOf(state, tilts);
     state.tilt = tilt;
     state.held = undefined;
-    state.goal += 90 * by;
+    state.goal += step * by;
     state.f = prefersStill() ? 1 : FRAME_MS / TURN_MS;
     draw((n) => n + 1);
   };
@@ -411,13 +418,13 @@ export function useIsoClock(
   };
   const drop = () => {
     if (!state.held) return 0;
-    const by = quartersOf(angleOf(state) - state.goal, state.held.by);
+    const by = turnsOf(angleOf(state) - state.goal, state.held.by, step);
     go(by, restOf(tiltOf(state, tilts), tilts));
     return by;
   };
   const home = () => {
-    const by = quartersHome(state.goal);
-    go(by, CAMERA);
+    const by = turnsHome(state.goal, step);
+    go(by, start);
     return by;
   };
 

@@ -1,0 +1,42 @@
+{
+  "id": "te-h02",
+  "type": "tetra",
+  "difficulty": "hard",
+  "no": 4,
+  "prompt": {
+    "en": "Turn the corners until every side of the pyramid has one color.",
+    "vi": "Xoay các góc cho tới khi mỗi mặt của kim tự tháp chỉ còn một màu."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Leave the tips for the end. Each of them is put right by one turn of its own, and that disturbs nothing else.",
+      "vi": "Để các chóp lại sau cùng. Mỗi chóp chỉ cần xoay riêng một lần là đúng, không làm hỏng chỗ nào khác."
+    },
+    {
+      "en": "On each side of a corner, look at the triangle right under the tip. Those three always stay together, and the color they lack belongs on the side across.",
+      "vi": "Ở mỗi góc, nhìn ba ô nằm ngay dưới chóp. Ba ô đó luôn đi cùng nhau, và màu mà chúng thiếu thuộc về mặt đối diện."
+    },
+    {
+      "en": "First bring those triangles together, so that they show one color on each side. Then bring the pairs on the edges home.",
+      "vi": "Trước hết hãy xoay cho các ô đó khớp nhau, mỗi mặt chỉ một màu. Sau đó mới đưa các cặp ô ở cạnh về đúng chỗ."
+    }
+  ],
+  "data": {
+    "mix": [
+      "3b+",
+      "1b+",
+      "2r+",
+      "1r-",
+      "0r-",
+      "2b+",
+      "3b+",
+      "0b-",
+      "1t+",
+      "2t+"
+    ]
+  }
+}

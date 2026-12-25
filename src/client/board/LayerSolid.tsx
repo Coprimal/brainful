@@ -148,8 +148,11 @@ export function LayerSolid(props: {
 export function TurnArrows(props: {
   arrows: readonly Arrow[];
   look: Look;
+  /** With the number of its key at each one that a key alone turns. */
+  hasNumbers?: boolean;
 }): JSX.Element {
   const { arrows, look } = props;
+  const ahead = arrows.filter((a) => props.hasNumbers && a.by > 0);
   return (
     <g class="layers__arrows">
       {arrows.map((arrow) => (
@@ -161,6 +164,14 @@ export function TurnArrows(props: {
           <path class="layers__way" d="M-.15 0h.27M.02-.11l.12 .11l-.12 .11" />
         </g>
       ))}
+      {ahead.map((arrow, i) => {
+        const p = onScreen(look, plus(arrow.center, arrow.u, 0.5));
+        return (
+          <text key={arrow.grip} class="layers__number" x={p.x} y={p.y}>
+            {i + 1}
+          </text>
+        );
+      })}
     </g>
   );
 }
