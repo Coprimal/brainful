@@ -185,6 +185,7 @@ export function ShellTopBar(props: TopBarProps) {
           <Button
             variant="icon"
             icon="help"
+            class="shell__help"
             label={t("level.help")}
             data-tip={t("level.help")}
             onClick={props.onHelp}
@@ -746,7 +747,12 @@ export function LevelShell({
               {t("level.share")}
             </Button>
           )}
-          <Button variant="ghost" icon="help" onClick={openHelp}>
+          <Button
+            variant="ghost"
+            icon="help"
+            class="shell__help"
+            onClick={openHelp}
+          >
             {t("level.helpShort")}
           </Button>
         </span>

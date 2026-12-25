@@ -16,6 +16,11 @@
   background: var(--bar);
 }
 
+/* How to play stands out from the other tools: blue, on a pale tile in the bar */
+.shell__help .icon {
+  color: var(--sky-600);
+}
+
 .shell__bar .btn--icon .icon {
   width: 20px;
   height: 20px;
@@ -34,6 +39,16 @@
   z-index: 3; /* its tooltips lie over the board */
   flex: none;
   border-bottom: 0;
+}
+
+.shell__bar .shell__help {
+  background: var(--sky-100);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shell__bar .shell__help.btn--icon:hover:not(:disabled) {
+    background: var(--sky-200);
+  }
 }
 
 /* Full-bleed band without 100vw (which overflows by the scrollbar width):
