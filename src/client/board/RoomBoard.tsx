@@ -13,6 +13,7 @@ import { toast } from "../ui/Toast";
 import { DeadLine } from "./DeadLine";
 import { IsoBoard } from "./IsoBoard";
 import type { IsoItem } from "./IsoPicture";
+import { viaMs } from "./isoTurn.ts";
 import { GemPlaces } from "./RoomPieces";
 import { useReplay } from "./replay";
 import { createHints, reviewMoves, stateOf } from "./room.ts";
@@ -39,12 +40,8 @@ addMessages({
 /** One step of a hint, and of admin's solution, played back (ms). */
 const HINT_MS = 200;
 const SOLUTION_MS = 420;
-/** A dead end is told once the pieces have landed (ms), the longest flight
- * across a room too. */
+/** A dead end is told so long after a move, or once a flight is over (ms). */
 const DEAD_MS = 300;
-const FLOWN_MS = 750;
-/** The longest way (cells, steps) that is done in DEAD_MS. */
-const NEAR = 3;
 
 /** A refused move, to be shown each time `n` changes. */
 export type Bump = { letter: string; n: number };
@@ -236,14 +233,16 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
       isTapped && item.id === "walker" ? { ...item, ghost: false } : item,
     );
 
+  /** How long the last move flies: any piece at most, and the walker. */
+  const flightOf = ({ via }: IsoItem) => (via ? viaMs(via) : 0);
+  const flight = Math.max(0, ...items.map(flightOf));
+  const walker = items.find(({ id }) => id === "walker");
+
   // Looked for once the player rests, never in a press.
   const dead = !review && lostFrom !== null && moves.startsWith(lostFrom);
   useEffect(() => {
     if (review || dead || moves === "" || solved()) return;
-    const isFar = items.some(({ via }) =>
-      via?.some((v) => Math.hypot(v.x, v.y, v.z) > NEAR),
-    );
-    const wait = isFar ? FLOWN_MS : DEAD_MS;
+    const wait = Math.max(DEAD_MS, flight);
     const timer = setTimeout(() => setLostFrom(hints.lostFrom(moves)), wait);
     return () => clearTimeout(timer);
   }, [review, dead, moves, hints]); // eslint-disable-line
@@ -278,6 +277,7 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
             <GemPlaces
               taken={taken}
               total={total}
+              wait={walker ? flightOf(walker) : 0}
               label={t("room.gems", { n: String(taken), all: String(total) })}
             />
           )

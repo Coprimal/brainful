@@ -1,4 +1,4 @@
-/* Look gate of three planned types (ForcesSpecimen.tsx); colors from --board-*. */
+/* Look gate of two planned types (ForcesSpecimen.tsx); colors from --board-*. */
 
 .forces {
   display: grid;
@@ -42,50 +42,8 @@
   stroke-linejoin: round;
 }
 
-.forces-wing {
-  fill: color-mix(in oklab, var(--board-path) 24%, var(--board-cell));
-  stroke: color-mix(in oklab, var(--board-ink) 24%, var(--board-path));
-  stroke-width: 1.2;
-}
-
 .forces-planks {
   opacity: 0.55;
-}
-
-.forces-fan {
-  fill: color-mix(in oklab, var(--board-ink) 62%, var(--board-cell));
-}
-
-.forces-blade {
-  fill: var(--board-cell);
-  stroke: color-mix(in oklab, var(--board-ink) 40%, var(--board-cell));
-}
-
-.forces-air {
-  fill: color-mix(in oklab, var(--board-path) 15%, transparent);
-}
-
-.forces-air.is-top {
-  fill: color-mix(in oklab, var(--board-path) 14%, transparent);
-  stroke: color-mix(in oklab, var(--board-path) 50%, var(--board-cell));
-  stroke-dasharray: 4 5;
-}
-
-.forces-gust {
-  fill: none;
-  stroke: color-mix(in oklab, var(--board-path) 70%, var(--board-cell));
-  stroke-width: 2.6;
-}
-
-.forces-glide,
-.forces-head {
-  fill: none;
-  stroke: var(--board-path);
-  stroke-width: 3;
-}
-
-.forces-glide {
-  stroke-dasharray: 7 7;
 }
 
 .forces-memory {

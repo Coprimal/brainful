@@ -60,6 +60,7 @@ import { twins } from "./twins/entry.ts";
 import { twist } from "./twist/entry.ts";
 import { water } from "./water/entry.ts";
 import { wheel } from "./wheel/entry.ts";
+import { wind } from "./wind/entry.ts";
 
 // Client side of the puzzle types: one folder per type (`<type>/`), its view
 // and guide loaded lazily so the entry bundle never carries them.
@@ -201,6 +202,7 @@ export const clientTypes = {
   magnet,
   bubble,
   bounce,
+  wind,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

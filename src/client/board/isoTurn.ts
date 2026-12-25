@@ -109,6 +109,17 @@ const legsOf = (way: readonly Spot[]) =>
     return { a, b, long: Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z) };
   });
 
+/** How long a piece takes for its `via`, the stops as in Place (ms). */
+export const viaMs = (via: readonly Spot[]): number =>
+  Math.max(
+    STEP_MS,
+    WAY_MS *
+      legsOf([...via, { x: 0, y: 0, z: 0 }]).reduce(
+        (sum, l) => sum + l.long,
+        0,
+      ),
+  );
+
 /** Where it is after `f` (0 to 1) of its way: straight on, always as fast. */
 function along(way: readonly Spot[], f: number): Spot {
   const legs = legsOf(way);

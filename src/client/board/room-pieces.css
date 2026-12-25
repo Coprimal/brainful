@@ -206,6 +206,7 @@
 .room-gems__gem.is-on {
   opacity: 1;
   transform: none;
+  transition-delay: var(--wait);
 }
 
 /* A step that can't be made: the walker leans that way and springs back */
@@ -222,6 +223,10 @@
 @media (prefers-reduced-motion: reduce) {
   .room-gems__gem {
     transform: none;
+  }
+
+  .room-gems__gem.is-on {
+    transition-delay: 0s;
   }
 
   .room-nudge.is-on {

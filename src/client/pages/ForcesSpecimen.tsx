@@ -33,20 +33,10 @@ import type { ViewProps } from "../types/registry";
 import { Icon } from "../ui/Icon";
 import "./forces-specimen.css";
 
-// Look gate of three planned types, for now on the styleguide only: each shows
+// Look gate of two planned types, for now on the styleguide only: each shows
 // one force just before and just after it acts. Nothing here is a game.
 
 type Vec = readonly [x: number, y: number, z: number];
-
-// ---- signs --------------------------------------------------------------
-
-const round = (on: OnFace, r: number, from = 0, to = 360) =>
-  line(
-    Array.from({ length: 25 }, (_, i) => {
-      const t = ((from + ((to - from) * i) / 24) * Math.PI) / 180;
-      return on(0.5 + Math.cos(t) * r, 0.5 + Math.sin(t) * r);
-    }),
-  );
 
 // ---- pieces -------------------------------------------------------------
 
@@ -54,80 +44,6 @@ const ground = (rows: readonly string[]): IsoItem[] =>
   rows.flatMap((row, y) =>
     [...row].map((h, x) => blockOn(`cell ${x} ${y}`, [x, y, Number(h)])),
   );
-
-const wings = [-1, 1].map((side) => (
-  <path
-    key={side}
-    class="forces-wing"
-    transform={`scale(${side} 1)`}
-    d="M12 -11C15 -24 25 -31 37 -29C39 -28 39 -26 37 -24C39 -22 37 -19 33 -18.5C34 -15.5 30 -13 26 -13.5C24 -10 17 -8 12 -11Z"
-  />
-));
-
-const fan = (x: number, y: number, z: number): IsoItem => ({
-  id: "fan",
-  box: cellBox(x, y, z, z + 0.16, 0.06),
-  color: "color-mix(in oklab, var(--board-ink) 34%, var(--board-cell))",
-  deco: (at) => {
-    const on: OnFace = (u, v) => at(u * 0.88, v * 0.88, 0.16);
-    return (
-      <>
-        <path class="forces-fan" d={`${round(on, 0.44)}Z`} />
-        {[0, 1, 2, 3].map((i) => {
-          const p = (a: number, r: number) => {
-            const t = ((a + i * 90) * Math.PI) / 180;
-            return on(0.5 + Math.cos(t) * r, 0.5 + Math.sin(t) * r);
-          };
-          return (
-            <path
-              key={i}
-              class="forces-blade"
-              d={`M${xy(p(0, 0.05))}Q${xy(p(-10, 0.3))} ${xy(p(12, 0.4))}Q${xy(p(52, 0.42))} ${xy(p(60, 0.3))}Q${xy(p(48, 0.14))} ${xy(p(0, 0.05))}Z`}
-            />
-          );
-        })}
-      </>
-    );
-  },
-});
-
-/** The air over a fan, as high as it lifts. */
-const air = (x: number, y: number, z0: number, z1: number): IsoItem => ({
-  id: "air",
-  box: cellBox(x, y, z0 + 0.16, z1, 0.08),
-  deco: (at) => {
-    const high = z1 - z0 - 0.16;
-    const r = 0.42 * UNIT;
-    const flat = r * roundness(at);
-    const [low, top] = [at(0.42, 0.42, 0), at(0.42, 0.42, high)];
-    return (
-      <>
-        <path
-          class="forces-air"
-          d={`M${low.x - r} ${low.y}V${top.y}A${r} ${flat} 0 0 1 ${top.x + r} ${top.y}V${low.y}A${r} ${flat} 0 0 1 ${low.x - r} ${low.y}Z`}
-        />
-        <ellipse
-          class="forces-air is-top"
-          cx={top.x}
-          cy={top.y}
-          rx={r}
-          ry={flat}
-        />
-        {[0.2, 0.46, 0.72].map((f) => {
-          const p = at(0.42, 0.42, high * f);
-          return (
-            <path
-              key={f}
-              class="forces-gust"
-              transform={`translate(${xy(p)})`}
-              d="M-11 5Q0 -9 11 5M-11 13Q0 -1 11 13"
-            />
-          );
-        })}
-      </>
-    );
-  },
-});
 
 /** The crate as it stood before its last push: it goes back there. */
 const memory = (x: number, y: number, z: number): IsoItem => ({
@@ -229,18 +145,6 @@ const lift = (x: number, y: number, z: number, up: number): IsoItem[] => {
 
 const on = (view: View, [x, y, z]: Vec) => project(view, x, y, z);
 
-/** The end of a way: an arrow head along its last bit. */
-function Head({ from, to }: { from: Point; to: Point }) {
-  const turn = (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
-  return (
-    <path
-      class="forces-head"
-      transform={`translate(${xy(to)}) rotate(${turn.toFixed(0)})`}
-      d="M-9 -7L0 0L-9 7"
-    />
-  );
-}
-
 // ---- the scenes -----------------------------------------------------
 
 type Frame = {
@@ -249,62 +153,10 @@ type Frame = {
 };
 type Scene = { w: number; h: number; top: number; frames: Frame[] };
 
-const FLY = ground(["1000", "1001", "1000"]);
 const BACK = ground(["0200", "1100", "0000"]);
 const RISE = ground(["3200", "2000", "0000", "0000"]);
 
-const GLIDE: Vec[] = [
-  [0.5, 1.5, 4.1],
-  [1.5, 1.5, 3.1],
-  [2.5, 1.5, 2.1],
-  [3.38, 1.5, 1.22],
-];
-
 const SCENES: Scene[] = [
-  {
-    w: 4,
-    h: 3,
-    top: 5,
-    frames: [
-      {
-        items: [
-          ...FLY,
-          fan(0, 1, 1),
-          air(0, 1, 1, 4),
-          walkerOn([0, 2, 1], { dir: "U" }),
-          flagOn([3, 1, 1]),
-        ],
-      },
-      {
-        items: [
-          ...FLY,
-          fan(0, 1, 1),
-          air(0, 1, 1, 4),
-          walkerOn([0, 1, 4], { dir: "R", behind: wings, isAloft: true }),
-          flagOn([3, 1, 1]),
-        ],
-        over: (view) => {
-          const points = GLIDE.map((p) => on(view, p));
-          const [from, to] = points.slice(-2) as [Point, Point];
-          return (
-            <>
-              <path class="forces-glide" d={line(points)} />
-              <Head from={from} to={to} />
-            </>
-          );
-        },
-      },
-      {
-        items: [
-          ...FLY,
-          fan(0, 1, 1),
-          air(0, 1, 1, 4),
-          walkerOn([3, 1, 1], { dir: "R" }),
-          flagOn([3, 1, 1]),
-        ],
-      },
-    ],
-  },
   {
     w: 4,
     h: 3,

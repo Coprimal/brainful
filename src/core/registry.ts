@@ -56,6 +56,7 @@ import * as twins from "./types/twins.ts";
 import * as twist from "./types/twist.ts";
 import * as water from "./types/water.ts";
 import * as wheel from "./types/wheel.ts";
+import * as wind from "./types/wind.ts";
 import type { Exam } from "./vary.ts";
 
 export type LevelType = {
@@ -150,6 +151,7 @@ export const registry = {
   magnet,
   bubble,
   bounce,
+  wind,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

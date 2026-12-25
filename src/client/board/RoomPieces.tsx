@@ -83,8 +83,15 @@ export const GemPlaces = (props: {
   taken: number;
   total: number;
   label: string;
+  /** Until the walker is where it takes the last one (ms). */
+  wait?: number;
 }) => (
-  <div class="room-gems" role="img" aria-label={props.label}>
+  <div
+    class="room-gems"
+    role="img"
+    aria-label={props.label}
+    style={{ "--wait": `${Math.round(props.wait ?? 0)}ms` }}
+  >
     {Array.from({ length: props.total }, (_, i) => (
       <svg key={i} viewBox="-12.5 -11.5 25 23" aria-hidden="true">
         <path class="room-gems__place" d="M-11 -4L-6 -10H6L11 -4L0 10Z" />

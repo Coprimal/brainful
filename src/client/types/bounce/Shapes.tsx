@@ -14,6 +14,7 @@ import {
   JUMP,
   type Yard,
 } from "../../../core/types/bounce-sim.ts";
+import { hiddenIn, partsOf } from "../../board/behind.ts";
 import { line, xy } from "../../board/faces.ts";
 import { type At, type IsoItem, roundness } from "../../board/IsoPicture";
 import { blockOn, gemOn } from "../../board/RoomPieces";
@@ -223,29 +224,6 @@ export function itemsOf(yard: Yard, setup: Setup, now: Now = {}): IsoItem[] {
   ];
 }
 
-/** Whether a block stands between a point and the viewer. */
-export function hiddenIn({ w, h, ground }: Yard, view: View) {
-  // The way to the viewer, for one step up: it stays one point on the screen.
-  const o = project(view, 0, 0, 0);
-  const [x, y, z] = [
-    project(view, 1, 0, 0),
-    project(view, 0, 1, 0),
-    project(view, 0, 0, 1),
-  ].map((p) => ({ x: p.x - o.x, y: p.y - o.y })) as [Point, Point, Point];
-  const det = x.x * y.y - y.x * x.y;
-  const dx = (y.x * z.y - z.x * y.y) / det;
-  const dy = (z.x * x.y - x.x * z.y) / det;
-  const highest = Math.max(...ground);
-  return ([px, py, pz]: Vec): boolean => {
-    for (let up = 0.1; pz + up < highest; up += 0.1) {
-      const [cx, cy] = [Math.floor(px + dx * up), Math.floor(py + dy * up)];
-      const isOn = cx >= 0 && cy >= 0 && cx < w && cy < h;
-      if (isOn && pz + up < (ground[cy * w + cx] ?? 0)) return true;
-    }
-    return false;
-  };
-}
-
 /** The points of a way are this many to a leap. */
 const FINE = 18;
 
@@ -274,15 +252,7 @@ export function Way(props: {
       const v = mid(pointAt(leap, (n / FINE) * most));
       return { p: project(view, ...v), isBehind: isHidden(v) };
     });
-    let from = 0;
-    for (let n = 1; n <= FINE; n++) {
-      const isBehind = (i: number) =>
-        Boolean(points[i - 1]?.isBehind || points[i]?.isBehind);
-      if (n < FINE && isBehind(n + 1) === isBehind(n)) continue;
-      const d = line(points.slice(from, n + 1).map(({ p }) => p));
-      parts.push({ d, isBehind: isBehind(n) });
-      from = n;
-    }
+    parts.push(...partsOf(points));
   }
   const last = hops.at(-1);
   const rest =

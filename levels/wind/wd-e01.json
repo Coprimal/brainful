@@ -1,0 +1,42 @@
+{
+  "id": "wd-e01",
+  "type": "wind",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Collect the gem, let the fan lift you and glide to the flag.",
+    "vi": "Lấy viên ngọc, nhờ quạt nâng bạn lên rồi lượn tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The flag is too high to walk to. You have to come to it from above.",
+      "vi": "Lá cờ ở quá cao, không đi bộ lên được. Bạn phải bay tới từ phía trên."
+    },
+    {
+      "en": "Take the gem on your way, climb the low steps and walk onto the fan.",
+      "vi": "Lấy viên ngọc trên đường, leo các bậc thấp rồi bước vào quạt."
+    },
+    {
+      "en": "The fan and the flag are in the same row. From the fan, glide along that row.",
+      "vi": "Quạt và lá cờ nằm cùng một hàng. Từ quạt, hãy lượn dọc theo hàng đó."
+    }
+  ],
+  "data": {
+    "ground": [
+      "3122",
+      "0000",
+      "0000",
+      "0000"
+    ],
+    "items": [
+      "F..W",
+      ".G..",
+      ".S..",
+      "...."
+    ]
+  }
+}
