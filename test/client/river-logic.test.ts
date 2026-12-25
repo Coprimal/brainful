@@ -59,7 +59,7 @@ describe("river: hints", () => {
   it("go on from a way that led nowhere, whoever sits in the boat", () => {
     const d = h01.data as RiverData;
     const lost = trip(d, startOf(d), "wolf", "goat");
-    const back = trip(d, lost, "goat");
+    const back = trip(d, lost, "wolf");
     hintAll(d, board(d, back, "child") as Play);
   });
 });
@@ -83,10 +83,18 @@ describe("river: the boat", () => {
     expect(leftBehind(easy, start)).toEqual(["dog", "cat"]);
   });
 
-  it("lands: passengers get off, the rower stays", () => {
+  it("lands: everyone stays seated until they are tapped", () => {
     const over = trip(easy, startOf(easy), "dog");
-    expect(over).toMatchObject({ aboard: ["man"], trips: [["man", "dog"]] });
+    expect(over).toMatchObject({
+      aboard: ["man", "dog"],
+      trips: [["man", "dog"]],
+    });
     expect(over.at.boat).toBe(1);
+    const off = board(easy, over, "dog") as Play;
+    expect(off).toMatchObject({ at: over.at, aboard: ["man"] });
+    // Whoever is not tapped rows back too.
+    expect(trip(easy, over).at).toEqual(startOf(easy).at);
+    expect(trip(easy, off).at.far).toBe(over.at.far & ~1);
   });
 });
 
@@ -101,12 +109,13 @@ describe("river: pictures", () => {
 
   it("of a rower alone are just the landing, with nothing shown twice", () => {
     const over = trip(easy, startOf(easy), "dog");
-    const { at, aboard } = trip(easy, over);
-    expect(picturesOf(easy, over, ["man"])).toEqual([{ at, aboard }]);
+    const off = board(easy, over, "dog") as Play;
+    const { at, aboard } = trip(easy, off);
+    expect(picturesOf(easy, off, ["man"])).toEqual([{ at, aboard }]);
     // Seats stay as they were taken, and end where `go` ends.
     const start = { ...startOf(easy), aboard: ["dog", "man"] as Kind[] };
     const seen = picturesOf(easy, start, ["man", "dog"]);
-    expect(seen.map((s) => s.aboard)).toEqual([["dog", "man"], ["man"]]);
+    expect(seen.map((s) => s.aboard)).toEqual([["dog", "man"]]);
   });
 
   it("show the start for a submission that is none", () => {

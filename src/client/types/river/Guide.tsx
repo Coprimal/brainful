@@ -19,7 +19,7 @@ import "./guide.css";
 export { KEYS as keys } from "./guide-data";
 
 // The "river" guide: a small made-up crossing, drawn with the game's own
-// pieces. Each tap gets someone in or rows the boat as the game would
+// pieces. Each tap gets someone in or out, or rows the boat as the game would
 // (guide-data.ts). Under it, the two rules.
 
 const PAD = 0.08;

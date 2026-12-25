@@ -24,8 +24,6 @@ export type Point = { x: number; y: number };
 export type Scene = { at: Banks; aboard: readonly Kind[] };
 export type Play = Scene & { trips: readonly (readonly Kind[])[] };
 
-const canRow = (d: RiverData, k: Kind) => d.rowers.includes(k);
-
 /** A lone rower is needed on every trip, so they start in the boat. */
 export const startOf = (d: RiverData): Play => ({
   at: START,
@@ -51,9 +49,10 @@ export function board(
   return { ...play, aboard: [...aboard, k] };
 }
 
-/** The boat lands: rowers keep their seats, unless everyone is across. */
+/** The boat lands: all keep their seats until they are tapped, unless everyone
+ * is across. */
 function land(d: RiverData, at: Banks, trip: readonly Kind[]): Scene {
-  const scene = { at, aboard: trip.filter((k) => canRow(d, k)) };
+  const scene = { at, aboard: trip };
   return isAcross(d, scene) ? { at, aboard: [] } : scene;
 }
 
@@ -85,8 +84,8 @@ function seated(aboard: readonly Kind[], trip: readonly Kind[]): Kind[] {
 
 /**
  * The pictures one trip adds after `from`: everyone seated, the boat over, and
- * landed; one that looks like the picture before it is left out, so a rower
- * alone gives a single one.
+ * after the last trip all of them ashore; one that looks like the picture
+ * before it is left out, so a boat already seated gives a single one.
  */
 export function picturesOf(
   d: RiverData,
