@@ -11,7 +11,7 @@ import {
 import { type Look, RoomBoard } from "../../board/RoomBoard";
 import { addMessages, useT } from "../../i18n";
 import type { ViewProps } from "../registry";
-import { flightOf, forceOf, letterOn } from "./logic.ts";
+import { flightOf, forceOf, hiddenOf, letterOn } from "./logic.ts";
 import { Beam, cellOf, itemsOf, topOf, under } from "./Shapes.tsx";
 
 addMessages({
@@ -22,6 +22,7 @@ addMessages({
     "magnet.pulled": "The block came to you. {at}",
     "magnet.driven": "The block flew away. {at}",
     "magnet.none": "The magnet moves nothing that way.",
+    "magnet.hidden": "Another block is in between.",
     "magnet.at": "Row {row}, column {col}, height {z}.",
   },
   vi: {
@@ -31,6 +32,7 @@ addMessages({
     "magnet.pulled": "Khối đã bay tới cạnh bạn. {at}",
     "magnet.driven": "Khối đã bay ra xa. {at}",
     "magnet.none": "Nam châm không dời được gì về hướng đó.",
+    "magnet.hidden": "Có khối khác chắn ở giữa.",
     "magnet.at": "Hàng {row}, cột {col}, độ cao {z}.",
   },
 });
@@ -74,6 +76,7 @@ function MagnetBoard({ play, hall }: { play: ViewProps; hall: Hall }) {
       name={t("magnet.board")}
       say={say}
       refused={(letter) => (forceOf(letter) ? t("magnet.none") : undefined)}
+      why={(letter) => (hiddenOf(letter) < 0 ? undefined : t("magnet.hidden"))}
       under={(state) => under(hall, state)}
       cellOf={(_, id) => cellOf(id)}
       letterOfTap={(state, id) => letterOn(hall, state, id)}

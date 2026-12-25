@@ -76,6 +76,8 @@ type Props<State> = {
   say: (look: Look<State>) => string;
   /** What the live region says of a refused move, when the type tells why. */
   refused?: (letter: string) => string | undefined;
+  /** Why a move is refused, for everyone to read, where the board can't show it. */
+  why?: (letter: string) => string | undefined;
   /**
    * The move of a tap, before the one to a neighbor cell; null: no move. What
    * moves when tapped must leave a way to step onto it with the mouse alone.
@@ -143,6 +145,8 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
     } else if (!isRepeat) {
       // A held arrow is refused once, not at every repeat.
       setBump((b) => ({ letter, n: (b?.n ?? 0) + 1 }));
+      const why = props.why?.(letter);
+      if (why) toast(why);
     }
   };
 

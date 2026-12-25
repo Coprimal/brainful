@@ -15,7 +15,7 @@ import {
   itemsOf,
   under,
 } from "../../src/client/types/magnet/Shapes.tsx";
-import { checkRoom, HINT_BUDGET, search } from "../../src/core/room.ts";
+import { checkRoom, HINT_BUDGET, moveOf, search } from "../../src/core/room.ts";
 import {
   gameOf,
   type Hall,
@@ -135,7 +135,8 @@ describe("the magnet board", () => {
     }) as Hall;
     const { start } = gameOf(hall);
     expect(letterOn(hall, start, "block 1")).toBe("l");
-    expect(letterOn(hall, start, "block 0")).toBeNull();
+    expect(letterOn(hall, start, "block 0")).toBe("!0");
+    expect(moveOf(gameOf(hall), start, "!0")).toBeUndefined();
   });
 
   it("flies level first, then down", () => {

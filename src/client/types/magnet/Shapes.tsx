@@ -12,7 +12,7 @@ import { type At, type IsoItem, ink } from "../../board/IsoPicture";
 import type { Bump as Refused } from "../../board/RoomBoard";
 import { blockOn, flagOn, walkerOn } from "../../board/RoomPieces";
 import { DELTA, type Dir } from "../../board/steps.ts";
-import { facingOf, flightOf, forceOf } from "./logic.ts";
+import { dirTo, facingOf, flightOf, forceOf, hiddenOf } from "./logic.ts";
 import "./shapes.css";
 
 // The boxes of a Magnet board, for the view and the guide: the floor, the metal
@@ -120,7 +120,14 @@ export function itemsOf(
   // A block in reach that can't come or go leans its way.
   const force = forceOf(bump?.letter ?? "");
   const stuck = force ? reachOf(hall, state, force).n : -1;
+  const hidden = hiddenOf(bump?.letter ?? "");
   const nudgeOf = (n: number) => {
+    // One behind another leans to the walker, whatever its kind.
+    const dir = n === hidden && dirTo(w, blocks[n]?.cell ?? at, at);
+    if (dir && bump) {
+      const [x, y] = DELTA[dir];
+      return { x: LEAN * x, y: LEAN * y, z: 0, n: bump.n };
+    }
     if (n !== stuck || !force || !bump) return undefined;
     const [x, y] = DELTA[isPulled[n] ? BACK[force] : force];
     return { x: LEAN * x, y: LEAN * y, z: 0, n: bump.n };
@@ -162,7 +169,7 @@ export function itemsOf(
     }));
   });
 
-  const look = bump ? facingOf(bump.letter) : facingOf(moves);
+  const look = facingOf(bump && hidden < 0 ? bump.letter : moves);
   return [
     ...ground.map((z, cell) => blockOn(`cell ${cell}`, spot(cell, z))),
     ...metal,
@@ -170,7 +177,7 @@ export function itemsOf(
     ...(flag < 0 ? [] : [flagOn(spot(flag, ground[flag] ?? 0))]),
     walkerOn(spot(at, heightOf(hall, blocks, at)), {
       dir: look,
-      bump: bump && !force ? { dir: look, n: bump.n } : null,
+      bump: bump && !force && hidden < 0 ? { dir: look, n: bump.n } : null,
       beside: MAGNET,
     }),
   ];
