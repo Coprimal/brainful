@@ -1,30 +1,25 @@
-import { type RoomData, replayRoom } from "../../../core/room.ts";
+import { beside, type RoomData } from "../../../core/room.ts";
 import {
   type Cliff,
   cliffOf,
   gameOf,
+  isFan,
+  nowOf,
   parseCliff,
   type State,
 } from "../../../core/types/wind-sim.ts";
 import type { Dir } from "../../board/steps.ts";
 import type { DemoText, KeyRow, Sign } from "../../help/script.ts";
-import { facingOf } from "./logic.ts";
 
-// The pure part of the Glide guide: a made-up board (not a level) with the play
-// of the hand, and the rules, each with a small picture. No DOM.
+// The pure part of the Glide guide: a tab for gliding and, where a level has
+// fans that stand still, one for them. Each has a made-up board (not a level),
+// the play of the hand, and the rules with a small picture each. No DOM.
 
-export const DATA: RoomData = {
-  ground: ["0200", "0000"],
-  items: [".F.W", ".SG."],
-};
-/** The demo's board (the test checks that the core accepts it). */
-export const BOARD = parseCliff(DATA) as Cliff;
-
-/** To the gem, on to the fan, and a glide down onto the flag. */
-export const MOVES = "RRUL";
+/** A step, or one with `!` that the player tries and can't make. */
+type Press = Dir | `!${Dir}`;
 
 /**
- * `at`: the cell under the hand; `from`: where the walker was before;
+ * `at`: the cell under the hand; `from`: the state before the move;
  * `stuck`: a step that can't be made.
  */
 export type Frame = {
@@ -32,44 +27,33 @@ export type Frame = {
   moves: string;
   dir: Dir;
   at: number;
-  from?: number;
+  from?: State;
   stuck?: Dir;
   solved?: boolean;
   ms: number;
 };
 
-function framesOf(): Frame[] {
-  const { states } = replayRoom(gameOf(BOARD), MOVES);
-  const start = states[0] as State;
-  const out: Frame[] = [
-    { state: start, moves: "", dir: "D", at: start.at, ms: 900 },
-    // Two steps up are too high: that is what the fan is for.
-    { state: start, moves: "", dir: "U", at: BOARD.flag, stuck: "U", ms: 1500 },
-  ];
-  for (const i of [...MOVES].keys()) {
-    const state = states[i + 1] as State;
-    const moves = MOVES.slice(0, i + 1);
-    const from = states[i]?.at;
-    out.push({
-      state,
-      moves,
-      dir: facingOf(moves),
-      at: state.at,
-      from,
-      ms: state.at === BOARD.fans[0] ? 1500 : 900,
-    });
+function framesOf(board: Cliff, presses: readonly Press[]): Frame[] {
+  const game = gameOf(board);
+  let state = game.start;
+  let moves = "";
+  const out: Frame[] = [{ state, moves, dir: "D", at: state.at, ms: 900 }];
+  for (const press of presses) {
+    const dir = press.slice(-1) as Dir;
+    if (press !== dir) {
+      const at = beside(board, state.at, dir);
+      out.push({ state, moves, dir, at, stuck: dir, ms: 1500 });
+      continue;
+    }
+    const from = state;
+    state = game.moves(from).find((m) => m.letter === dir)?.state ?? from;
+    moves += dir;
+    const ms = isFan(nowOf(board, state), state.at) ? 1500 : 900;
+    out.push({ state, moves, dir, at: state.at, from, ms });
   }
   Object.assign(out[out.length - 1] as Frame, { solved: true, ms: 2400 });
   return out;
 }
-
-export const FRAMES: readonly Frame[] = framesOf();
-
-/** The instruction: one short sentence under the demo. */
-export const TEXT: DemoText = {
-  en: "Glide and use the fans. Take every gem, land on the flag.",
-  vi: "Lượn và nhờ quạt nâng. Lấy hết ngọc, đáp xuống cờ.",
-};
 
 /** A rule and its picture: rows of cells split by "/", the walker on its S. */
 export type Rule = {
@@ -81,7 +65,7 @@ export type Rule = {
   signs: readonly Sign[];
 };
 
-export const RULES: readonly Rule[] = [
+const GLIDE: readonly Rule[] = [
   {
     text: {
       en: "On foot: level, one step up, or one step down.",
@@ -153,6 +137,89 @@ export const RULES: readonly Rule[] = [
     signs: [{ kind: "go", from: [0.8, 3.9], to: [2.5, 3.3] }],
   },
 ];
+
+const STILL: readonly Rule[] = [
+  {
+    text: {
+      en: "A fan that stands still is a floor like any other.",
+      vi: "Quạt đứng yên thì chỉ như sàn thường.",
+    },
+    ground: "00",
+    items: "SO",
+    signs: [],
+  },
+  {
+    text: {
+      en: "Fly off a fan: it stops, and the still ones start.",
+      vi: "Bay khỏi quạt: quạt ấy tắt, quạt đứng yên bắt đầu thổi.",
+    },
+    ground: "000",
+    items: "W.O",
+    hasWays: true,
+    signs: [],
+  },
+  {
+    text: {
+      en: "Glide off a block and the fans stay as they are.",
+      vi: "Lượn từ mép khối thì các quạt giữ nguyên.",
+    },
+    ground: "3000",
+    items: "S..O",
+    hasWays: true,
+    signs: [],
+  },
+];
+
+/** One tab: a demo of its own and what goes with it. */
+export type Lesson = {
+  name: DemoText;
+  /** A made-up board, which the core accepts (tested). */
+  data: RoomData;
+  board: Cliff;
+  frames: readonly Frame[];
+  /** The instruction: one short sentence under the demo. */
+  text: DemoText;
+  rules: readonly Rule[];
+};
+
+const lesson = ({
+  presses,
+  ...rest
+}: Omit<Lesson, "board" | "frames"> & {
+  presses: readonly Press[];
+}): Lesson => {
+  const board = parseCliff(rest.data) as Cliff;
+  return { ...rest, board, frames: framesOf(board, presses) };
+};
+
+const LESSONS: readonly Lesson[] = [
+  lesson({
+    name: { en: "Gliding", vi: "Bay lượn" },
+    data: { ground: ["0200", "0000"], items: [".F.W", ".SG."] },
+    // Two steps up are too high: that is what the fan is for.
+    presses: ["!U", "R", "R", "U", "L"],
+    text: {
+      en: "Glide and use the fans. Take every gem, land on the flag.",
+      vi: "Lượn và nhờ quạt nâng. Lấy hết ngọc, đáp xuống cờ.",
+    },
+    rules: GLIDE,
+  }),
+  lesson({
+    name: { en: "Fans in turn", vi: "Quạt luân phiên" },
+    data: { ground: ["0002"], items: ["WSOF"] },
+    // The fan by the flag stands still at first: it lifts nobody.
+    presses: ["R", "!R", "L", "L", "R", "R"],
+    text: {
+      en: "Each time you fly off a fan, the others take over.",
+      vi: "Mỗi lần bạn bay khỏi một quạt, nhóm quạt kia thổi thay.",
+    },
+    rules: STILL,
+  }),
+];
+
+/** What the guide shows; the fans in turn only where the level has some. */
+export const lessonsOf = (hasStill: boolean): readonly Lesson[] =>
+  hasStill ? LESSONS : LESSONS.slice(0, 1);
 
 /** The room of a rule and its walker, who is over the fan when no S is there. */
 export function pictureOf(rule: Rule): { cliff: Cliff; state: State } {

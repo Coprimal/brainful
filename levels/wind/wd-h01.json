@@ -1,7 +1,7 @@
 {
   "id": "wd-h01",
   "type": "wind",
-  "difficulty": "hard",
+  "difficulty": "medium",
   "no": 3,
   "prompt": {
     "en": "Glide off high edges and let the fans lift you. Collect every gem, then land on the flag.",

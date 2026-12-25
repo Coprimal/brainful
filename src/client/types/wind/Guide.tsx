@@ -1,5 +1,7 @@
-import { heightOf } from "../../../core/types/wind-sim.ts";
+import { useMemo } from "preact/hooks";
+import { heightOf, nowOf, parseCliff } from "../../../core/types/wind-sim.ts";
 import { IsoPicture } from "../../board/IsoPicture";
+import { GuideTabs } from "../../help/GuideTabs";
 import {
   Hand,
   RuleRow,
@@ -10,51 +12,60 @@ import {
 } from "../../help/IsoDemo";
 import type { GuideProps } from "../registry";
 import {
-  BOARD,
-  FRAMES,
+  type Lesson,
+  lessonsOf,
   pictureOf,
-  RULES,
   type Rule,
-  TEXT,
   TURN_BOARD,
 } from "./guide-data";
 import { itemsOf, topOf, under, Ways } from "./Shapes.tsx";
 
 export { KEYS as keys } from "./guide-data";
 
-// The Glide guide: a small board drawn as in the game. The hand first taps a
-// block that is too high, then takes the gem and lets the fan lift the walker;
-// then a picture per rule.
+// The Glide guide: a small board drawn as in the game, where the hand first taps
+// a block that is too high and then lets the fan lift the walker; below it a
+// picture per rule. Fans that stand still have a tab of their own.
 
-function Demo() {
-  const i = useFrame(FRAMES);
-  const f = FRAMES[i];
+function Demo({ lesson: { board, frames } }: { lesson: Lesson }) {
+  const i = useFrame(frames);
+  const f = frames[i];
+  // Room for every step, so that the picture keeps its size.
+  const fit = useMemo(
+    () =>
+      frames.flatMap(({ state, dir }) =>
+        itemsOf(board, state, { dir }).map(({ box }) => box),
+      ),
+    [board, frames],
+  );
   if (!f) return null;
   const { state, dir, stuck, from, moves, solved } = f;
-  const [x, y] = [f.at % BOARD.w, Math.floor(f.at / BOARD.w)];
-  const z = BOARD.ground[f.at] ?? 0;
+  const [x, y] = [f.at % board.w, Math.floor(f.at / board.w)];
+  const z = board.ground[f.at] ?? 0;
   return (
     <Stage solved={solved}>
       <IsoPicture
-        w={BOARD.w}
-        h={BOARD.h}
-        top={topOf(BOARD)}
-        items={itemsOf(BOARD, state, {
+        w={board.w}
+        h={board.h}
+        top={topOf(board)}
+        items={itemsOf(board, state, {
           dir,
           bump: stuck ? { dir: stuck, n: i } : null,
-          came: from === undefined ? null : { from, dir, gem: false },
+          came: from
+            ? { cliff: nowOf(board, from), from: from.at, dir, gem: false }
+            : null,
         })}
         mark={under(state)}
         scale={0.7}
+        fit={fit}
         over={(at, view) => (
           <>
             {!solved && (
               <Ways
                 key={moves}
-                cliff={BOARD}
+                cliff={nowOf(board, state)}
                 at={state.at}
                 view={view}
-                wait={from === undefined ? 0 : 300}
+                wait={from ? 300 : 0}
               />
             )}
             {stuck && (
@@ -93,26 +104,41 @@ function Strip({ rule }: { rule: Rule }) {
   );
 }
 
-export default function WindGuide({ locale }: GuideProps) {
-  return (
-    <>
-      <div class="demo">
-        <Demo />
-        <p class="demo-text">{TEXT[locale]}</p>
-      </div>
-      <ul class="guide-rules isog-rules">
-        {RULES.map((rule) => (
-          <RuleRow key={rule.text.en} text={rule.text[locale]}>
-            <Strip rule={rule} />
-          </RuleRow>
-        ))}
-        <RuleRow
-          text={TURN_BOARD[locale]}
-          isWide={(RULES.length as number) % 2 === 0}
-        >
-          <TurnSigns />
+const lessonOf = (lesson: Lesson, locale: GuideProps["locale"]) => (
+  <>
+    <div class="demo">
+      {/* A new demo per tab: it starts from the beginning */}
+      <Demo key={lesson.name.en} lesson={lesson} />
+      <p class="demo-text">{lesson.text[locale]}</p>
+    </div>
+    <ul class="guide-rules isog-rules">
+      {lesson.rules.map((rule) => (
+        <RuleRow key={rule.text.en} text={rule.text[locale]}>
+          <Strip rule={rule} />
         </RuleRow>
-      </ul>
-    </>
+      ))}
+      <RuleRow text={TURN_BOARD[locale]} isWide={lesson.rules.length % 2 === 0}>
+        <TurnSigns />
+      </RuleRow>
+    </ul>
+  </>
+);
+
+export default function WindGuide({ locale, data }: GuideProps) {
+  const lessons = useMemo(
+    () => lessonsOf((parseCliff(data)?.still.length ?? 1) > 0),
+    [data],
+  );
+  const [first] = lessons;
+  if (!first) return null;
+  if (lessons.length === 1) return lessonOf(first, locale);
+  return (
+    <GuideTabs
+      id="windg"
+      names={lessons.map(({ name }) => name)}
+      locale={locale}
+    >
+      {(on) => lessonOf(lessons[on] ?? first, locale)}
+    </GuideTabs>
   );
 }

@@ -8,7 +8,8 @@ import {
 import type { Spot } from "../../board/isoTurn.ts";
 import { DELTA, type Dir, target } from "../../board/steps.ts";
 
-// The pure part of the Glide board. No DOM, no i18n.
+// The pure part of the Glide board. No DOM, no i18n. A `cliff` here is the room
+// as it is before the move: `nowOf` says which fans blow.
 
 /** The way the walker looks: that of its last step. */
 export const facingOf = (moves: string): Dir => (moves.slice(-1) || "D") as Dir;

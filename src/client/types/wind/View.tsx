@@ -5,6 +5,7 @@ import {
   glideOf,
   heightOf,
   isFan,
+  nowOf,
   parseCliff,
   type State,
 } from "../../../core/types/wind-sim.ts";
@@ -25,6 +26,7 @@ addMessages({
     "wind.gem": "Took a gem, {n} left. {at}",
     "wind.at": "Row {row}, column {col}, height {z}.",
     "wind.fan": "Over a fan.",
+    "wind.swap": "The other fans blow now.",
   },
   vi: {
     "wind.board":
@@ -34,6 +36,7 @@ addMessages({
     "wind.gem": "Đã lấy ngọc, còn {n}. {at}",
     "wind.at": "Hàng {row}, cột {col}, độ cao {z}.",
     "wind.fan": "Đang ở trên quạt.",
+    "wind.swap": "Các quạt kia giờ mới thổi.",
   },
 });
 
@@ -63,6 +66,7 @@ function WindBoard({ play, cliff }: { play: ViewProps; cliff: Cliff }) {
       };
     if (!before || !last.current.isOn) return null;
     return {
+      cliff: nowOf(cliff, before),
       from: before.at,
       dir: facingOf(moves),
       gem: state.left.length < before.left.length,
@@ -71,17 +75,22 @@ function WindBoard({ play, cliff }: { play: ViewProps; cliff: Cliff }) {
 
   const say = ({ state, moves, before }: Look<State>) => {
     const { at, left } = state;
+    const now = nowOf(cliff, state);
     const place = [
       t("wind.at", {
         row: String(Math.floor(at / cliff.w) + 1),
         col: String((at % cliff.w) + 1),
-        z: String(heightOf(cliff, at)),
+        z: String(heightOf(now, at)),
       }),
-      ...(isFan(cliff, at) ? [t("wind.fan")] : []),
+      ...(isFan(now, at) ? [t("wind.fan")] : []),
+      ...(before && !before.isSwapped !== !state.isSwapped
+        ? [t("wind.swap")]
+        : []),
     ].join(" ");
     if (before && left.length < before.left.length)
       return t("wind.gem", { n: String(left.length), at: place });
-    const way = before && glideOf(cliff, before.at, facingOf(moves));
+    const way =
+      before && glideOf(nowOf(cliff, before), before.at, facingOf(moves));
     if (!way) return t("wind.walk", { at: place });
     const cells = new Set(way.map((s) => s.cell)).size;
     return t("wind.glide", { n: String(cells), at: place });
@@ -98,7 +107,9 @@ function WindBoard({ play, cliff }: { play: ViewProps; cliff: Cliff }) {
       say={say}
       under={under}
       cellOf={(_, id) => cellOf(id)}
-      letterOfTap={(state, id) => letterOn(cliff, state.at, cellOf(id))}
+      letterOfTap={(state, id) =>
+        letterOn(nowOf(cliff, state), state.at, cellOf(id))
+      }
       items={(look) => {
         const { state, moves, bump } = look;
         const dir = (bump?.letter as Dir | undefined) ?? facingOf(moves);
@@ -110,17 +121,19 @@ function WindBoard({ play, cliff }: { play: ViewProps; cliff: Cliff }) {
           since: last.current.since,
         });
       }}
-      over={(view, look) => {
+      ways={(view, look) => {
         if (game.isWon(look.state)) return null;
         const came = cameBy(look);
-        const stops = came && stopsOf(cliff, came.from, came.dir);
+        const stops = came && stopsOf(came.cliff, came.from, came.dir);
+        // The ways may be switched on again in the middle of a flight, or later.
+        const flown = performance.now() - last.current.since;
         return (
           <Ways
             key={look.moves}
-            cliff={cliff}
+            cliff={nowOf(cliff, look.state)}
             at={look.state.at}
             view={view}
-            wait={stops ? viaMs(viaOf(stops)) : 0}
+            wait={stops ? Math.max(0, viaMs(viaOf(stops)) - flown) : 0}
           />
         );
       }}

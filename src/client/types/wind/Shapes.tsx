@@ -1,5 +1,5 @@
 import type { ComponentChildren } from "preact";
-import { useLayoutEffect, useRef } from "preact/hooks";
+import { useLayoutEffect, useRef, useState } from "preact/hooks";
 import {
   CAMERA,
   cellBox,
@@ -9,9 +9,9 @@ import {
 } from "../../../core/iso.ts";
 import {
   type Cliff,
-  heightOf,
   isFan,
   LIFT,
+  nowOf,
   type State,
 } from "../../../core/types/wind-sim.ts";
 import { hiddenIn, partsOf } from "../../board/behind.ts";
@@ -48,7 +48,12 @@ export const under = ({ at }: State): string => `cell ${at}`;
 
 /** The highest point ever drawn: the walker over a fan, or the flag. */
 export const topOf = (cliff: Cliff): number =>
-  Math.max(...cliff.ground.map((_, cell) => heightOf(cliff, cell))) + 1.45;
+  Math.max(
+    ...cliff.ground,
+    ...[...cliff.fans, ...cliff.still].map(
+      (cell) => (cliff.ground[cell] ?? 0) + LIFT,
+    ),
+  ) + 1.45;
 
 const circle = (on: OnFace, r: number) =>
   `${line(
@@ -58,11 +63,11 @@ const circle = (on: OnFace, r: number) =>
     }),
   )}Z`;
 
-function Blades({ at }: { at: At }) {
+function Blades({ at, isStill }: { at: At; isStill: boolean }) {
   const wide = 1 - 2 * FAN_ROOM;
   const on: OnFace = (u, v) => at(u * wide, v * wide, FAN_HIGH);
   return (
-    <>
+    <g class={isStill ? "wind-off" : undefined}>
       <path class="wind-fan" d={circle(on, 0.44)} />
       {[0, 90, 180, 270].map((turn) => {
         const p = (a: number, r: number) => {
@@ -77,7 +82,7 @@ function Blades({ at }: { at: At }) {
           />
         );
       })}
-    </>
+    </g>
   );
 }
 
@@ -105,15 +110,50 @@ function Air({ at }: { at: At }) {
   );
 }
 
-const Wings = () => (
+const BEND = "cubic-bezier(0.45, 0, 0.55, 1)";
+/** One flap: down at full width, up with the wing drawn in a little. */
+const FLAP: Keyframe[] = [
+  { transform: "rotate(-20deg)", easing: BEND },
+  { transform: "rotate(36deg)", offset: 0.42, easing: "ease-in" },
+  { transform: "rotate(12deg) scaleX(0.84)", offset: 0.7, easing: "ease-out" },
+  { transform: "rotate(-20deg)" },
+];
+const FLAP_MS = 520;
+
+/**
+ * The right wing. All flap to one clock, however often they are drawn anew.
+ * `ms`: how long it is to be seen, when it folds again.
+ */
+function Wing({ ms }: { ms?: number }) {
+  const ref = useRef<SVGPathElement>(null);
+  useLayoutEffect(() => {
+    if (prefersStill()) return;
+    const run = ref.current?.animate(FLAP, {
+      duration: FLAP_MS,
+      iterations: Number.POSITIVE_INFINITY,
+    });
+    if (run) run.startTime = 0;
+    const end = ms && setTimeout(() => run?.cancel(), ms);
+    return () => {
+      clearTimeout(end);
+      run?.cancel();
+    };
+  }, []); // eslint-disable-line
+  return (
+    <path
+      ref={ref}
+      class="wind-wing"
+      d="M12 -11C15 -24 25 -31 37 -29C39 -28 39 -26 37 -24C39 -22 37 -19 33 -18.5C34 -15.5 30 -13 26 -13.500C24 -10 17 -8 12 -11Z"
+    />
+  );
+}
+
+const Wings = ({ ms }: { ms?: number }) => (
   <>
     {[-1, 1].map((side) => (
-      <path
-        key={side}
-        class="wind-wing"
-        transform={`scale(${side} 1)`}
-        d="M12 -11C15 -24 25 -31 37 -29C39 -28 39 -26 37 -24C39 -22 37 -19 33 -18.5C34 -15.5 30 -13 26 -13.500C24 -10 17 -8 12 -11Z"
-      />
+      <g key={side} transform={`scale(${side} 1)`}>
+        <Wing ms={ms} />
+      </g>
     ))}
   </>
 );
@@ -157,27 +197,32 @@ function Passing(props: {
 type Look = {
   dir: Dir;
   bump?: Bump | null;
-  /** The move that led here, to be flown: where it began, and what it took. */
-  came?: { from: number; dir: Dir; gem: boolean } | null;
+  /**
+   * The move that led here, to be flown: where it began, in which room, and
+   * whether it took a gem.
+   */
+  came?: { cliff: Cliff; from: number; dir: Dir; gem: boolean } | null;
   /** When that was, if it may be drawn again later. */
   since?: number;
 };
 
 /** Everything on the board; one of a guide may do without a flag (-1). */
 export function itemsOf(
-  cliff: Cliff,
+  room: Cliff,
   state: State,
   { dir, bump, came, since }: Look,
 ): IsoItem[] {
-  const { w, ground, fans, flag } = cliff;
+  const cliff = nowOf(room, state);
+  const { w, ground, fans, still, flag } = cliff;
   const { at, left } = state;
   const spot = (cell: number, up = 0) =>
     [cell % w, Math.floor(cell / w), (ground[cell] ?? 0) + up] as const;
   const stops: Spot[] | null = came
-    ? stopsOf(cliff, came.from, came.dir)
+    ? stopsOf(came.cliff, came.from, came.dir)
     : null;
   const via = stops ? viaOf(stops) : undefined;
   const isAloft = isFan(cliff, at);
+  const isOnStill = still.includes(at);
   const isFlown = !isAloft && via !== undefined;
   /** When the walker is there. */
   const late = via ? viaMs(via) : 0;
@@ -204,7 +249,9 @@ export function itemsOf(
 
   let wings: ComponentChildren = null;
   // Off a fan they are open already.
-  const wasOpen = came != null && isFan(cliff, came.from);
+  const wasOpen = came != null && isFan(came.cliff, came.from);
+  // The other fans have just started.
+  const isFresh = wasOpen && still.length > 0;
   const opened = (what: ComponentChildren) =>
     wasOpen ? (
       what
@@ -225,7 +272,7 @@ export function itemsOf(
       <g key={`${came?.from} ${at}`}>
         {opened(
           <Passing way="out" frame={FOLDED} ms={160} wait={late} since={since}>
-            <Wings />
+            <Wings ms={late + 160} />
           </Passing>,
         )}
       </g>
@@ -233,27 +280,36 @@ export function itemsOf(
 
   return [
     ...ground.map((_, cell) => blockOn(`cell ${cell}`, spot(cell))),
-    ...fans.flatMap((cell): IsoItem[] => {
+    ...[...fans, ...still].map((cell): IsoItem => {
       const [x, y, z] = spot(cell);
-      return [
-        {
-          id: `fan ${cell}`,
-          box: cellBox(x, y, z, z + FAN_HIGH, FAN_ROOM),
-          color: "color-mix(in oklab, var(--board-ink) 34%, var(--board-cell))",
-          deco: (p) => <Blades at={p} />,
-        },
-        {
-          id: `air ${cell}`,
-          box: cellBox(x, y, z + FAN_HIGH, z + LIFT, AIR_ROOM),
-          ghost: true,
-          deco: (p) => <Air at={p} />,
-        },
-      ];
+      const isStill = !isFan(cliff, cell);
+      return {
+        id: `fan ${cell}`,
+        box: cellBox(x, y, z, z + FAN_HIGH, FAN_ROOM),
+        color: `color-mix(in oklab, var(--board-ink) ${isStill ? 20 : 34}%, var(--board-cell))`,
+        deco: (p) => <Blades at={p} isStill={isStill} />,
+      };
+    }),
+    ...fans.map((cell): IsoItem => {
+      const [x, y, z] = spot(cell);
+      return {
+        id: `air ${cell}`,
+        box: cellBox(x, y, z + FAN_HIGH, z + LIFT, AIR_ROOM),
+        ghost: true,
+        deco: (p) =>
+          isFresh ? (
+            <Passing way="in" frame={{ opacity: 0 }} ms={260} since={since}>
+              <Air at={p} />
+            </Passing>
+          ) : (
+            <Air at={p} />
+          ),
+      };
     }),
     ...gems,
     ...(flag < 0 ? [] : [flagOn(spot(flag))]),
     {
-      ...walkerOn(spot(at, isAloft ? LIFT : 0), {
+      ...walkerOn(spot(at, isAloft ? LIFT : isOnStill ? FAN_HIGH : 0), {
         dir,
         bump: bump ?? null,
         behind: wings,
@@ -271,7 +327,8 @@ const MIDDLE = 0.35;
 
 /**
  * Where each glide from the walker's place would go: dashes, fainter behind a
- * block, and a mark where it would come to rest. `wait`: until it has landed.
+ * block, and a mark where it would come to rest. `cliff`: the room as it is
+ * now; `wait`: from when it is first drawn until the walker has landed.
  */
 export function Ways({
   cliff,
@@ -285,8 +342,9 @@ export function Ways({
   wait?: number;
 }) {
   const isHidden = hiddenIn(cliff, view);
+  const [fly] = useState(wait);
   return (
-    <g class="wind-ways" style={{ "--fly": `${Math.round(wait)}ms` }}>
+    <g class="wind-ways" style={{ "--fly": `${Math.round(fly)}ms` }}>
       {glidesOf(cliff, at).map(({ dir }) => {
         const stops = stopsOf(cliff, at, dir) ?? [];
         const points = stops.slice(1).flatMap((b, i) => {

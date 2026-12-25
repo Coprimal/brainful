@@ -114,6 +114,34 @@ describe("wind", () => {
     ]);
   });
 
+  it("swaps the fans when somebody flies off one", () => {
+    // The first fan stops, the second one catches the walker.
+    const cliff = row("000300", "WSO.F.");
+    expect(way(cliff, 0, "R")).toEqual([
+      [1, 2],
+      [2, 1],
+      [2, 3],
+    ]);
+    // Nothing lifts who walks onto it before.
+    expect(placed(cliff, "R")).toEqual([2]);
+    expect(gameOf(cliff).moves({ at: 2, left: [] })).toHaveLength(1);
+    // Off the second one the first blows again, so on foot it lifts again.
+    const back = replayRoom(gameOf(cliff), "LRLR");
+    expect(back.states.map((s) => [s.at, s.isSwapped ?? false])).toEqual([
+      [1, false],
+      [0, false],
+      [2, true],
+      [0, false],
+      [2, true],
+    ]);
+  });
+
+  it("keeps the fans when somebody glides off a block", () => {
+    const cliff = row("300003", "S..O.W");
+    expect(placed(cliff, "R")).toEqual([3]);
+    expect(replayRoom(gameOf(cliff), "R").states.at(-1)?.isSwapped).toBeFalsy();
+  });
+
   it("does not take a gem it flies over", () => {
     expect(placed(row("300000", "SG...F"), "R")).toEqual([3, 1]);
     expect(placed(row("300000", "S..G.F"), "R")).toEqual([3]);
@@ -133,7 +161,9 @@ describe("wind", () => {
     expect(has({ items: ["..F.", "G...", ".S.."] })).toBe(false);
     expect(has({ items: ["..FW", "GWW.", ".S.."] })).toBe(true);
     expect(has({ items: ["..FW", "GWWW", ".S.."] })).toBe(false);
-    expect(has({ items: ["..FW", "GGGG", ".S.."] })).toBe(false);
+    expect(has({ items: ["..FW", "GOOO", ".S.."] })).toBe(true);
+    expect(has({ items: ["..FO", "G...", ".S.."] })).toBe(false);
+    expect(has({ items: ["G.FW", "GGGG", ".S.."] })).toBe(false);
     expect(has({ items: ["..FW", "GB..", ".S.."] })).toBe(false);
     expect(parseCliff({ ground: "0", items: [] })).toBeNull();
     expect(play(LOOP, "UX").reason).toBe("invalid-submission");
