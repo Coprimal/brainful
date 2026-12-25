@@ -60,6 +60,9 @@ export function between(a: Spot, b: Spot, f: number, room: number): Spot {
  * where it sets off, each as how far it is from the end. So pieces that go
  * together, one on top of the other, hand in the same. `on`: the piece that
  * lifts it: when only its height changes, it lies on that piece on the way.
+ * `late`: the last part of its way, straight up (under 0: down) by so many
+ * steps, once every piece has made the rest of it: a lift, with what it takes
+ * along.
  *
  * What turns is a piece too: `isTurn`, and x is how many quarters it has gone,
  * each tap one more, so that the fourth goes on and never spins back. `turn`:
@@ -68,6 +71,9 @@ export function between(a: Spot, b: Spot, f: number, room: number): Spot {
 export type Place = Spot & {
   via?: readonly Spot[] | undefined;
   on?: string | undefined;
+  late?: number | undefined;
+  /** In a picture that is only half a move: `late` is still to come. */
+  isHalf?: boolean;
   isTurn?: boolean;
   turn?: (Pivot & { id: string }) | undefined;
 };
@@ -120,6 +126,10 @@ export const viaMs = (via: readonly Spot[]): number =>
       ),
   );
 
+/** How long a move with a part `late` takes, both halves (ms). */
+export const lateMs = (late: number): number =>
+  2 * STEP_MS + RISE_MS * Math.abs(late);
+
 /** Where it is after `f` (0 to 1) of its way: straight on, always as fast. */
 function along(way: readonly Spot[], f: number): Spot {
   const legs = legsOf(way);
@@ -162,6 +172,25 @@ function longOf(a: Spot, b: Place): number {
     : STEP_MS + RISE_MS * Math.abs(b.z - a.z);
 }
 
+/** A move up to where the late pieces set off, or null if they don't. */
+function halfOf(from: Places, to: Places): Places | null {
+  const late = Object.entries(to).filter(([, b]) => b.late);
+  // Undone moves go the other way: then all goes at once.
+  const isNow = late.every(([id, { x, y, z, late = 0 }]) => {
+    const a = from[id];
+    // Heights are not whole: a slab lies a little under its floor.
+    const isLow = a && Math.abs(a.z - (z - late)) < 0.001;
+    return a && (a.x !== x || a.y !== y || isLow);
+  });
+  if (!late.length || !isNow) return null;
+  return Object.fromEntries(
+    Object.entries(to).map(([id, b]) => [
+      id,
+      { ...b, z: b.z - (b.late ?? 0), isHalf: true },
+    ]),
+  );
+}
+
 /**
  * Sends the pieces on to new places. One cell away, or by a way with stops,
  * they go there after the steps not finished yet; further (a reset), or with
@@ -178,8 +207,16 @@ export function send(t: Track, to: Places): Track {
   if (pairs.length !== Object.keys(from).length || !pairs.every(isNear))
     return { at: to, todo: [], ms: 0 };
   if (pairs.every(([a, b]) => a !== undefined && same(a, b))) return t;
-  return { ...t, todo: [...t.todo, to] };
+  const half = halfOf(from, to);
+  return { ...t, todo: [...t.todo, ...(half ? [half] : []), to] };
 }
+
+/** How many moves are waiting: two halves are one. */
+const waiting = (todo: readonly Places[]) =>
+  Math.max(
+    1,
+    todo.filter((to) => !Object.values(to).some((b) => b.isHalf)).length,
+  );
 
 /** `ms` later; with more steps waiting they go that much faster. */
 export function advance(t: Track, ms: number): Track {
@@ -191,9 +228,10 @@ export function advance(t: Track, ms: number): Track {
     const long = Math.max(
       ...Object.entries(to).map(([id, b]) => longOf(from[id] ?? b, b)),
     );
-    const left = (long - run) / todo.length;
+    const fast = waiting(todo);
+    const left = (long - run) / fast;
     if (rest < left) {
-      run += rest * todo.length;
+      run += rest * fast;
       break;
     }
     rest -= left;

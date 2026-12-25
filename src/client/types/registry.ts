@@ -25,6 +25,7 @@ import { jump } from "./jump/entry.ts";
 import { knight } from "./knight/entry.ts";
 import { labyrinth } from "./labyrinth/entry.ts";
 import { latin } from "./latin/entry.ts";
+import { lift } from "./lift/entry.ts";
 import { lights } from "./lights/entry.ts";
 import { link } from "./link/entry.ts";
 import { magnet } from "./magnet/entry.ts";
@@ -205,6 +206,7 @@ export const clientTypes = {
   bounce,
   wind,
   rewind,
+  lift,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

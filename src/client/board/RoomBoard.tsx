@@ -13,7 +13,7 @@ import { toast } from "../ui/Toast";
 import { DeadLine } from "./DeadLine";
 import { IsoBoard } from "./IsoBoard";
 import type { IsoItem } from "./IsoPicture";
-import { viaMs } from "./isoTurn.ts";
+import { lateMs, viaMs } from "./isoTurn.ts";
 import { GemPlaces } from "./RoomPieces";
 import { useReplay } from "./replay";
 import { createHints, reviewMoves, stateOf } from "./room.ts";
@@ -234,7 +234,8 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
     );
 
   /** How long the last move flies: any piece at most, and the walker. */
-  const flightOf = ({ via }: IsoItem) => (via ? viaMs(via) : 0);
+  const flightOf = ({ via, late }: IsoItem) =>
+    via ? viaMs(via) : late ? lateMs(late) : 0;
   const flight = Math.max(0, ...items.map(flightOf));
   const walker = items.find(({ id }) => id === "walker");
 

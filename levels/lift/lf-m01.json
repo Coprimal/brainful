@@ -1,0 +1,45 @@
+{
+  "id": "lf-m01",
+  "type": "lift",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Keep something on a plate, and the lifts of its sign stay up. Reach the flag.",
+    "vi": "Có vật đè lên tấm nút thì các bệ cùng dấu nâng lên. Tới được lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The two lifts side by side make stairs up to the high ground, but only while they are up. So a crate has to stay on the plate.",
+      "vi": "Hai bệ nâng cạnh nhau thành cầu thang lên sàn cao, nhưng chỉ khi chúng đang nâng. Vậy phải có một thùng nằm lại trên tấm nút."
+    },
+    {
+      "en": "The plate is in a corner. Ask yourself from which cell the last push onto it comes, and in which column the crate must stand before that.",
+      "vi": "Tấm nút nằm trong góc. Hãy tự hỏi cú đẩy cuối vào nó phải đứng từ ô nào, và trước đó thùng phải nằm ở cột nào."
+    },
+    {
+      "en": "Push the crate to the foot of the high ground. Get to its right side, then push it left along the wall as far as it goes.",
+      "vi": "Đẩy thùng tới chân sàn cao. Vòng sang bên phải nó, rồi đẩy nó sang trái dọc theo bức tường tới khi hết đường."
+    }
+  ],
+  "data": {
+    "ground": [
+      "00333",
+      "01333",
+      "00000",
+      "00001",
+      "00001"
+    ],
+    "items": [
+      "p....",
+      "PP.F.",
+      ".....",
+      "...B.",
+      "...S."
+    ],
+    "up": 1
+  }
+}

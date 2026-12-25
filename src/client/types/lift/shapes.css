@@ -1,0 +1,52 @@
+/* What a Lifts board and its guide draw (Shapes.tsx): colors only from
+   --board-*; units are about 1 px. */
+
+.lift-sign,
+.lift-held,
+.lift-button,
+.lift-hole {
+  pointer-events: none;
+}
+
+.lift-sign {
+  fill: var(--board-cell);
+}
+
+.lift-hole {
+  fill: color-mix(in oklab, var(--board-ink) 30%, var(--board-cell));
+}
+
+.lift-button {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* It gives way when the walker or the crate is there */
+.lift-button.is-down {
+  transform: translateY(var(--down));
+  transition-delay: 120ms;
+}
+
+.lift-button__top {
+  fill: var(--hue);
+  stroke: color-mix(in oklab, var(--board-ink) 30%, var(--hue));
+}
+
+.lift-button__side {
+  fill: color-mix(in oklab, var(--board-ink) 26%, var(--hue));
+}
+
+/* On the sides of a crate that holds a plate down */
+.lift-held {
+  fill: var(--hue);
+  stroke: var(--board-cell);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift-button,
+  .lift-button.is-down {
+    transition: none;
+  }
+}

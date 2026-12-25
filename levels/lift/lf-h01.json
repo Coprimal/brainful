@@ -1,0 +1,45 @@
+{
+  "id": "lf-h01",
+  "type": "lift",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Keep something on a plate, and the lifts of its sign stay up. Reach the flag.",
+    "vi": "Có vật đè lên tấm nút thì các bệ cùng dấu nâng lên. Tới được lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The lift beside the flag makes the last step. It rises too high to get onto it from the floor: one crate has to hold its plate, the other one is the step in front of it.",
+      "vi": "Bệ nâng cạnh lá cờ là bậc cuối cùng. Khi nâng lên nó quá cao để bước từ sàn: một thùng phải đè tấm nút của nó, thùng kia làm bậc ở phía trước."
+    },
+    {
+      "en": "Get the step ready first: one crate goes to the corner right in front of that lift. It takes two directions to get it there.",
+      "vi": "Chuẩn bị bậc trước: đưa một thùng tới góc ngay phía trước bệ nâng ấy. Phải đẩy theo hai hướng mới tới được đó."
+    },
+    {
+      "en": "Bring the second crate onto the other lift. From there push it sideways onto that lift's own plate, and then on to the plate next to it.",
+      "vi": "Đưa thùng thứ hai lên bệ nâng còn lại. Từ đó đẩy ngang nó vào tấm nút của chính bệ ấy, rồi đẩy tiếp sang tấm nút bên cạnh."
+    }
+  ],
+  "data": {
+    "ground": [
+      "00300",
+      "00100",
+      "00003",
+      "10000",
+      "20000"
+    ],
+    "items": [
+      ".....",
+      "..B..",
+      "..B.F",
+      "..pPQ",
+      "..qS."
+    ],
+    "up": 2
+  }
+}

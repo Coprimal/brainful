@@ -112,6 +112,60 @@ describe("a piece that another one lifts", () => {
   });
 });
 
+describe("a lift that goes once the step is done", () => {
+  // The walker steps onto the plate, and the lift takes a crate up two steps.
+  const crate = at(3.05, 0.05, 0);
+  const from = { walker: at(0.23, 0.23, 0), lift: at(3, 0, 0), crate };
+  const to = {
+    walker: at(1.23, 0.23, 0),
+    lift: { ...at(3, 0, 2), late: 2 },
+    crate: { ...crate, z: 2, late: 2 },
+  };
+
+  it("waits for the walker, and takes the crate along", () => {
+    let t = send(rest(from), to);
+    let ms = 0;
+    for (; t.todo.length > 0; t = advance(t, 8), ms += 8) {
+      const [w, l, c] = ["walker", "lift", "crate"].map((id) =>
+        shown(t, id, 0.05),
+      );
+      expect(c?.z).toBeCloseTo(l?.z ?? 9);
+      if (l && l.z > 0) expect(w?.x).toBe(1.23);
+    }
+    // Two halves are one move: nothing goes faster than it would alone.
+    expect(ms).toBeGreaterThan(400);
+    expect(shown(t, "lift", 0)).toMatchObject(at(3, 0, 2));
+  });
+
+  // Its slab lies a little under the floor, so its heights are no whole numbers.
+  it.each([
+    [0, 1],
+    [0, 2],
+    [1, 2],
+    [1, 3],
+    [2, 1],
+    [1, 0],
+    [2, 0],
+  ])("sets off late from any height: %i to %i", (low, high) => {
+    const thin = 0.16;
+    const lift = { ...at(3, 0, high - thin), late: high - low };
+    const t = send(rest({ ...from, lift: at(3, 0, low - thin) }), {
+      ...from,
+      walker: to.walker,
+      lift,
+    });
+    expect(t.todo).toHaveLength(2);
+  });
+
+  it("is still where it was drawn again, and takes a move back at once", () => {
+    let t = send(rest(from), to);
+    expect(send(t, to)).toBe(t);
+    while (t.todo.length > 0) t = advance(t, 16);
+    expect(send(t, to)).toBe(t);
+    expect(send(t, from).todo).toHaveLength(1);
+  });
+});
+
 describe("a way with stops on a 3D board", () => {
   // Four cells at the height of a ledge, then down from it.
   const via = [at(-4, 0, 1), at(0, 0, 1)];

@@ -26,7 +26,6 @@ import { DifficultyChip, LevelNo, ThreeDChip, TimedChip } from "../ui/Chip";
 import { ICON_NAMES, Icon } from "../ui/Icon";
 import { TabTitle } from "../ui/TabTitle";
 import { toast } from "../ui/Toast";
-import { ForcesSpecimen } from "./ForcesSpecimen";
 import "../home/home.css"; // .aside
 import "./pages.css";
 
@@ -61,7 +60,6 @@ addMessages({
     "styleguide.avatarColors": "The six colors",
     "styleguide.avatarMask": "Anonymous mask",
     "styleguide.iso": "3D board",
-    "styleguide.forces": "Forces",
     "styleguide.iq": "IQ test result",
   },
   vi: {
@@ -94,7 +92,6 @@ addMessages({
     "styleguide.avatarColors": "Sáu màu nền",
     "styleguide.avatarMask": "Mặt nạ ẩn danh",
     "styleguide.iso": "Bàn chơi 3D",
-    "styleguide.forces": "Các lực",
     "styleguide.iq": "Kết quả bài kiểm tra IQ",
   },
 });
@@ -166,6 +163,7 @@ const ACCENT_HUES = [
   "citrus",
   "jade",
   "mauve",
+  "fern",
 ];
 const NEUTRALS = [
   "page",
@@ -907,12 +905,6 @@ function IqResult() {
   );
 }
 
-const Forces = () => (
-  <Section title={useT()("styleguide.forces")}>
-    <ForcesSpecimen />
-  </Section>
-);
-
 /** Every part, by its name in the texts and in the address (`#motion`). */
 const PARTS = [
   ["palette", Palette],
@@ -927,7 +919,6 @@ const PARTS = [
   ["motion", Motion],
   ["regions", RegionsSection],
   ["path", PathSection],
-  ["forces", Forces],
   ["iso", IsoSection],
   ["shellBar", ShellBarSection],
   ["hints", HintsDemo],

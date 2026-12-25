@@ -21,6 +21,7 @@ import * as jump from "./types/jump.ts";
 import * as knight from "./types/knight.ts";
 import * as labyrinth from "./types/labyrinth.ts";
 import * as latin from "./types/latin.ts";
+import * as lift from "./types/lift.ts";
 import * as lights from "./types/lights.ts";
 import * as link from "./types/link.ts";
 import * as magnet from "./types/magnet.ts";
@@ -154,6 +155,7 @@ export const registry = {
   bounce,
   wind,
   rewind,
+  lift,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

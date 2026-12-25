@@ -86,6 +86,7 @@
   --citrus: #b4d232;
   --jade: #468c6e;
   --mauve: #825a82;
+  --fern: #3c9614;
 
   /* Neutrals */
   --page: #ffffff;
@@ -169,6 +170,7 @@
   --accent-bounce: var(--citrus);
   --accent-wind: var(--jade);
   --accent-rewind: var(--mauve);
+  --accent-lift: var(--fern);
   --accent-chess: var(--royal);
 
   /* Spacing */
