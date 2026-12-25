@@ -58,9 +58,11 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth`, `climb`, `shadow`, `cubes`, `slice`, `beam`, `water`, `wheel`, `rails`, `twins`, `sink`, `magnet`, `bubble` and `chess` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth`, `climb`, `shadow`, `cubes`, `slice`, `beam`, `water`, `wheel`, `rails`, `twins`, `sink`, `magnet`, `bubble`, `acorn` and `chess` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
 On a 3D board the check also refuses what a player can't see (`[hidden]`). In `cubes` every tower and every empty cell of the floor must show about a third of its top in one of the four views, and on an easy level in the first one. In `climb` a cell that is needed must show at least half of its top in one of the four views, the walker, the flag and the crates must show in the first view, and on an easy level every cell must show that much in the first view. High blocks belong at the back and on the left. A block hides a cell right behind it, or one that is two steps lower on its left; a crate does not. A pit one step deep in the middle of the floor can't be seen from anywhere: put a hole that is needed at an edge, or into a trench. In `slice` a plane must not be seen nearly edge-on, in the first view on an easy level. In `beam` every piece and every crystal must show at least half of itself in one of the four views, and on an easy level all of them in the first one; pillars that stand side by side soon hide each other, so leave a cell between them. In `water` the cells of the start, the flag, the gems and the valves must show at least half of their tops in the first view, every cell that the shortest way crosses in one of the four, and on an easy level every cell in the first one; how high the water stands does not count. In `wheel` the walker, the flag, the gems, the middle and every arm of a turntable must show in the first view at the start, and all of them, with the cells of the shortest way, in one of the four after every move of it; on an easy level every cell in the first one. In `rails` the same holds for the walker, the flag, the gems and every block; a block right under another one shows no top at all. In `twins` it holds for the cells under the walkers and the flags. In `sink` it holds for the walker, the flag, the gems and every soft cell, each as high as it is at that moment: a soft cell in the middle that sinks can become a pit nobody sees into. In `magnet` it holds for the walker, the flag and every block that has no other one on it. In `bubble` it holds for the walker, the flag and every crate that has no other one on it. A level often shows more once it is mirrored or turned as a whole.
+
+In `acorn` a `[flaw]` line names what makes a level that can be won unfair or unclear, such as two things that overlap, a swing out of the board, a toy the solution never uses, or a cut whose moment is too short, not needed or not found by the hints.
 
 As a guide to sizes:
 
@@ -115,6 +117,7 @@ As a guide to sizes:
 | `sink` | 4×4, 2 or 3 soft cells, 1 gem; at most 8 moves, down over a soft cell and back up on it | 5×5, 4 to 6 soft cells, 1 or 2 gems; about 10 moves, and a wall has to be walked over more than once before one may leave it | 6×6, 7 or 8 soft cells, 2 gems; 25 moves and more, and at nearly every step one way can no longer be won |
 | `magnet` | 4×4, 1 block that is pulled; at most 8 moves with one use; a block that stops in the wrong place can still be pulled on to the right one | 5×5, 2 blocks, one of each kind; 3 or 4 uses, and one block is needed only to get the other one there | 6×6, 3 blocks that are all needed; 7 uses, 30 moves and more, and a block has to stop another one |
 | `bubble` | 4×4, 1 crate that has nowhere to go; at most 8 moves with one tap on it, and no way into a dead end | 5×5, 2 crates that both have to move; about 13 moves, and one of them is carried over a lower place in its bubble | 6×6, 3 crates that are all needed; about 8 taps on crates, 30 moves and more, and a crate is lifted only to pop another one's bubble |
+| `acorn` | 3 cuts, each once the acorn hangs still; none of them can lose it, and a ring catches most hasty ones | 2 or 3 actions, one of them during the first swing or on its way back, at any moment of 100 ticks or more | 5 actions and more, with two kinds of toys or more besides the gems; a wrong first cut leads nowhere, and one or two actions have to come in a swing, each at any moment of 65 ticks or more |
 | `chess` | Mate in 1 on 4×4 or 5×5; at most 4 moves give check, and the wrong ones let the king step away or take the piece | Mate in 2: the first move is a check, and the king has one or two squares to go to | Mate in 3, or in 2 with a first move that gives no check |
 
 ### The puzzle data
@@ -309,6 +312,20 @@ Positions are `x` (from the left) and `y` (from the top), both from 0. Every puz
 }
 ```
 
+**`acorn`** (Acorn Drop): an acorn hangs on ropes; cut them so that it takes every gem and falls into the basket. The board is 360 wide and 480 high, `x` from the left and `y` from the top, whole numbers only. `ropes` holds 1 to 4 ropes: the pin's `x` and `y`, and the length. There is no start in the file: the acorn begins where these ropes hold it still, outside every ring. `rings` holds up to 3 (`x`, `y`, radius): an acorn that comes inside is caught by a new rope as long as the radius, once. `bubbles` holds up to 2 places: a bubble lifts the acorn until it is popped. `fans` holds up to 2: the height, and the side the fan stands on, `"left"` or `"right"`; a puff blows towards the other side. `gems` holds up to 3 places and `basket` is one place. Leave a list empty when the level has none of a kind. `solution` lists the moves as `[wait, action]`: `c0`, `c1`, … cuts a rope (the ropes come first, then the rings: with two ropes, `c2` cuts the rope of the first ring), `p` pops the bubble, `f0` or `f1` starts a fan. `wait` is how many ticks the acorn has moved since the move before; while it hangs still no tick is counted. Any way into the basket wins, so more than one solution is fine. Things stand at least 44 apart. A move that has to come in a swing must also do 32 ticks earlier and later, so store the middle of the time in which it works.
+
+```json
+{
+  "ropes": [[120, 60, 228], [180, 60, 184]],
+  "rings": [],
+  "bubbles": [],
+  "fans": [],
+  "gems": [[80, 280]],
+  "basket": [160, 440],
+  "solution": [[0, "c1"], [225, "c0"]]
+}
+```
+
 **`chess`** (Checkmate): White mates the black king within `moves` moves (1 to 3). 4 to 6 rows and columns, White at the bottom: `KQRBNP` are White's pieces, `kqrbnp` Black's, `.` an empty square; one king each, 12 pieces at most, no pawn on the first or last row, and Black must not be in check at the start. The pieces move as in chess, but a pawn goes one square at a time and always turns into a queen, and there is no castling and no taking in passing. Black answers by itself, always so that it holds out the longest. The check wants exactly one first move that forces the mate, and none that does it in fewer moves.
 
 ```json
@@ -324,7 +341,7 @@ To build it yourself, send the code in a **first PR**; for a type named `<type>`
 | File | What it holds |
 | --- | --- |
 | `src/core/types/<type>-sim.ts` | The rules, pure and without zod: `levelProblem(data)` and `check(...)`. The board uses them too. |
-| `src/core/types/<type>.ts` | `schema` (zod, the shape of `data`), `verify(level, submission)`, `solution(data)`, `allowsTimeLimit`, and `unique(data)` when a puzzle must have one solution (its solver goes in `<type>-solve.ts`). |
+| `src/core/types/<type>.ts` | `schema` (zod, the shape of `data`), `verify(level, submission)`, `solution(data)`, `allowsTimeLimit`, `unique(data)` when a puzzle must have one solution (its solver goes in `<type>-solve.ts`), and `flaw(data)` when a level that can be solved may still be unfair or unclear: one sentence that says why, or null. |
 | `src/client/types/<type>/entry.ts` | Its name in `en` and `vi`, accent, icon, art tile, badge `medal` and lazy `view` and `guide`. Loaded with the first page: keep it tiny. |
 | `src/client/types/<type>/View.tsx` | The board, for pointer, touch and keyboard. Keep `tabindex="0"` on the board or its current cell: the page hands it the keys, so no click is needed first. |
 | `src/client/types/<type>/Guide.tsx`, `guide-data.ts` | "How to play": a looping demo and the `keys` rows. Rules stand close together: use `.guide-rules`, and leave no empty room above or below a picture. |

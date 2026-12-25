@@ -4,6 +4,7 @@
 import { spawnSync } from "node:child_process";
 import {
   cpSync,
+  mkdirSync,
   mkdtempSync,
   readFileSync,
   realpathSync,
@@ -253,6 +254,36 @@ export const idle = (data: unknown) =>
     expect(r.status).toBe(1);
     expect(r.stderr).toContain("levels/climb/cl-h01.json: [idle]");
     expect(r.stderr).not.toContain("levels/climb/cl-e01.json");
+  });
+
+  it("fails a level its type finds unfair", () => {
+    const dir = fixture();
+    const folder = join(dir, "levels", "acorn");
+    mkdirSync(folder, { recursive: true });
+    // It can be won, but the gem hangs right over the basket.
+    const level = {
+      id: "ac-flaw1",
+      type: "acorn",
+      difficulty: "medium",
+      prompt: { en: "Drop it.", vi: "Thả nó." },
+      credit: { name: "Brainful" },
+      data: {
+        ropes: [[180, 60, 100]],
+        rings: [],
+        bubbles: [],
+        fans: [],
+        gems: [[180, 300]],
+        basket: [180, 330],
+        solution: [[0, "c0"]],
+      },
+    };
+    writeFileSync(join(folder, "ac-flaw1.json"), JSON.stringify(level));
+    const r = check(dir);
+    expect(r.status).toBe(1);
+    const lines = r.stderr.split("\n").filter((l) => l.includes("ac-flaw1"));
+    expect(lines).toEqual([
+      "  levels/acorn/ac-flaw1.json: [flaw] the gem at 180,300 and the basket at 180,330 are less than 44 apart",
+    ]);
   });
 
   it("fails a level its type cannot solve", () => {

@@ -1,6 +1,7 @@
 import type { z } from "zod";
 import type { Difficulty, Level } from "./level.ts";
 import type { Rating } from "./rating.ts";
+import * as acorn from "./types/acorn.ts";
 import * as answer from "./types/answer.ts";
 import * as balance from "./types/balance.ts";
 import * as beam from "./types/beam.ts";
@@ -77,6 +78,8 @@ export type LevelType = {
   seen?(data: unknown): "home" | "turned" | "lost" | "never";
   /** It can be solved without what its type is about, or that is not certain. */
   idle?(data: unknown): boolean;
+  /** What makes a valid level unfair or unclear, in one sentence; null if nothing. */
+  flaw?(data: unknown): string | null;
   /** The server accepts drafts of this type, made in the level editor. */
   creatable?: true;
   /** Its name for link previews, as in the client's registry; with `creatable`. */
@@ -145,6 +148,7 @@ export const registry = {
   sink,
   magnet,
   bubble,
+  acorn,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;
