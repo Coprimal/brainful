@@ -29,6 +29,19 @@
   opacity: 0;
 }
 
+/* Play again, after the fall */
+.acorng__again {
+  opacity: 1;
+}
+
+.acorng__again .demo-check__badge {
+  background: var(--ink);
+}
+
+.acorng__again:not(.is-on) .demo-check__badge {
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
 /* An outline: the board is as white as the glove */
 .acorng .demo-hand svg {
   filter: drop-shadow(0 0 0.6px var(--navy-600))

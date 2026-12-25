@@ -5,6 +5,7 @@ import { tick as buzz } from "../../board/haptic";
 import { markKeys } from "../../board/keys";
 import { prefersStill } from "../../help/script.ts";
 import { addMessages, useT } from "../../i18n";
+import { Button } from "../../ui/Button";
 import type { ViewProps } from "../registry";
 import {
   type Answer,
@@ -20,10 +21,12 @@ import {
   isAwake,
   isHintFree,
   isOpen,
+  isOver,
   type Move,
   movesOf,
   newBoard,
   orderOf,
+  restart,
   SPEED,
   solvedBoard,
   think,
@@ -50,8 +53,8 @@ addMessages({
     "acorn.lifted": "A bubble lifts the acorn.",
     "acorn.gem": "Gem taken.",
     "acorn.open": "Last gem taken. The basket is open.",
-    "acorn.gone": "The acorn is gone.",
-    "acorn.lost": "The acorn is gone. Back to where it last hung still.",
+    "acorn.gone": "The acorn is gone",
+    "acorn.lost": "Undo goes back only to where it last hung still.",
     "acorn.back": "Back to where the acorn last hung still.",
     "acorn.over":
       "A play can't get any longer, so it went back. Undo some more, or reset.",
@@ -81,8 +84,8 @@ addMessages({
     "acorn.lifted": "Bong bóng đang nâng hạt dẻ lên.",
     "acorn.gem": "Đã lấy một viên ngọc.",
     "acorn.open": "Đã lấy hết ngọc. Giỏ mở rồi.",
-    "acorn.gone": "Mất hạt dẻ rồi.",
-    "acorn.lost": "Mất hạt dẻ rồi. Quay về lúc nó đứng yên gần nhất.",
+    "acorn.gone": "Mất hạt dẻ rồi",
+    "acorn.lost": "Hoàn tác thì chỉ quay về lúc nó đứng yên gần nhất.",
     "acorn.back": "Đã quay về lúc hạt dẻ đứng yên gần nhất.",
     "acorn.over":
       "Một lượt chơi chỉ dài đến thế, nên bàn đã lùi lại. Hãy hoàn tác thêm hoặc làm lại.",
@@ -131,8 +134,10 @@ type Tell = {
   /** `line`: left out, the one under the board stays; null: it goes. */
   say(heard: Words | null, line?: Words | null): void;
   solved(moves: readonly Move[]): void;
-  /** After all that can change them: whether Undo is on, and a hint free. */
-  can(undo: boolean, freeHint: boolean): void;
+  restarted(): void;
+  /** After all that can change them: whether Undo is on, a hint free, and the
+   * loss shown. */
+  can(undo: boolean, freeHint: boolean, over: boolean): void;
 };
 
 /** Everything of one mounted board that is not rendered. */
@@ -192,19 +197,23 @@ function run(svg: SVGSVGElement, d: AcornData, tell: Tell) {
     mark(nodes, b, chosen);
     // A board that starts under an open dialog gets no frame to be drawn in.
     if (!raf) paint(nodes, b, rest, chosen, lessMotion);
-    tell.can(isOpen(b) && b.play.rests.length > 0, isHintFree(b));
+    const canUndo = isOpen(b) && b.play.rests.length > 0;
+    tell.can(canUndo, isHintFree(b), isOver(b));
     wake();
   };
   function hear(news: readonly Event[]) {
     if (b.film) return;
     for (const one of news) {
       const words = { key: `acorn.${one}` };
-      if (one === "over" || one === "back") strokes.clear();
+      if (one === "over" || one === "lost") strokes.clear();
       if (one === "solved") {
         tell.say(null, null);
         tell.solved([...b.play.moves]);
-      } else if (one === "lost") tell.say({ key: "acorn.gone" }, words);
-      else if (one === "over" || one === "missed") tell.say(words, words);
+      } else if (one === "lost") tell.say(null, null);
+      // From the first rest Undo and Play again are the same.
+      else if (one === "end") {
+        if (b.play.rests.length > 1) tell.say(null, { key: "acorn.lost" });
+      } else if (one === "over" || one === "missed") tell.say(words, words);
       else if (one !== "rest") tell.say(words);
     }
     changed();
@@ -215,6 +224,11 @@ function run(svg: SVGSVGElement, d: AcornData, tell: Tell) {
     strokes.clear();
     tell.say(null, null);
     changed();
+  };
+
+  const again = () => {
+    show(restart(b));
+    tell.restarted();
   };
 
   // ---- Actions ----
@@ -333,6 +347,7 @@ function run(svg: SVGSVGElement, d: AcornData, tell: Tell) {
   changed();
   return {
     undo: goBack,
+    again,
     reset: () => show(newBoard(d)),
     /** The solved board, or with `film` the way there, over and over. A win
      * just played is left to land. */
@@ -359,7 +374,8 @@ function run(svg: SVGSVGElement, d: AcornData, tell: Tell) {
       wake();
     },
     act() {
-      if (chosen) use([{ action: chosen }]);
+      if (isOver(b)) again();
+      else if (chosen) use([{ action: chosen }]);
       else this.choose(1);
     },
     pause(on: boolean) {
@@ -383,6 +399,7 @@ export default function AcornView(props: ViewProps) {
   const t = useT();
   const review = mode === "review";
   const [said, setSaid] = useState(SILENT);
+  const [over, setOver] = useState(false);
   const boardRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const board = useRef<ReturnType<typeof run> | null>(null);
@@ -400,7 +417,9 @@ export default function AcornView(props: ViewProps) {
           n: s.n + 1,
         })),
       solved: (moves) => latest.current.onSubmit({ moves }),
-      can: (undo, freeHint) => {
+      restarted: () => latest.current.onRestart(),
+      can: (undo, freeHint, isLost) => {
+        setOver(isLost);
         latest.current.onCanUndo(undo);
         latest.current.onHintIdle(freeHint);
       },
@@ -454,6 +473,12 @@ export default function AcornView(props: ViewProps) {
     does();
   };
 
+  /** The button goes, so the board takes the focus. */
+  const playAgain = () => {
+    board.current?.again();
+    boardRef.current?.focus({ preventScroll: true });
+  };
+
   const words = (w: Words) =>
     t(w.key, {
       n: String(w.n ?? ""),
@@ -464,23 +489,35 @@ export default function AcornView(props: ViewProps) {
 
   return (
     <div class="acorn">
-      <div
-        ref={boardRef}
-        class="acorn__board"
-        tabIndex={review ? undefined : 0}
-        role="application"
-        aria-label={t("acorn.board")}
-        onKeyDown={onKeyDown}
-        onPointerDown={(e) => e.currentTarget.removeAttribute("data-kbd")}
-      >
-        <svg
-          ref={svgRef}
-          class="bf-grid acorn-scene acorn__svg"
-          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-          aria-hidden="true"
+      <div class="acorn__stage">
+        <div
+          ref={boardRef}
+          class="acorn__board"
+          tabIndex={review ? undefined : 0}
+          role="application"
+          aria-label={t("acorn.board")}
+          onKeyDown={onKeyDown}
+          onPointerDown={(e) => e.currentTarget.removeAttribute("data-kbd")}
         >
-          {scene}
-        </svg>
+          <svg
+            ref={svgRef}
+            class="bf-grid acorn-scene acorn__svg"
+            viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+            aria-hidden="true"
+          >
+            {scene}
+          </svg>
+        </div>
+        {over && (
+          <div class="acorn__over">
+            <section class="card acorn__card anim-pop" role="alert">
+              <h2 class="card__title">{t("acorn.gone")}</h2>
+              <Button icon="reset" onClick={playAgain}>
+                {t("level.playAgain")}
+              </Button>
+            </section>
+          </div>
+        )}
       </div>
       <p class="acorn__line" aria-hidden="true">
         {said.line && <span key={said.line.key}>{words(said.line)}</span>}

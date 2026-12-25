@@ -13,7 +13,7 @@ import {
   start,
   step,
 } from "../../src/core/types/acorn-sim.ts";
-import { advice, finish, safe } from "../../src/core/types/acorn-solve.ts";
+import { advice, finish } from "../../src/core/types/acorn-solve.ts";
 
 // Two ropes: the long one, once alone, swings the acorn over the gem and back
 // above the basket.
@@ -269,11 +269,26 @@ describe("acorn advice", () => {
 });
 
 describe("acorn level checks", () => {
-  it("calls a level direct only when neither calm nor hasty cuts lose", () => {
+  it("calls a level direct when no cut needs timing and haste rarely loses", () => {
     expect(direct(NET)).toBe(true);
-    // A cut at a rest loses.
-    expect([safe(SWING), direct(SWING)]).toEqual([false, false]);
-    // None does, but too many in a swing do.
+    // Its first rope loses: that is a choice, not a moment.
+    const choice: AcornData = {
+      ropes: [
+        [110, 30, 179],
+        [310, 120, 139],
+      ],
+      rings: [[110, 240, 70]],
+      bubbles: [],
+      fans: [],
+      gems: [[100, 330]],
+      basket: [110, 440],
+      solution: [[0, "c1"]],
+    };
+    expect(check(choice, [[0, "c0"]])).toMatchObject({ reason: "lost" });
+    expect(direct(choice)).toBe(true);
+    // It can't be won from rests alone.
+    expect(direct(SWING)).toBe(false);
+    // The right cuts win at rests, but done too early they often lose.
     const hasty: AcornData = {
       ropes: [
         [140, 60, 120],
@@ -286,7 +301,7 @@ describe("acorn level checks", () => {
       basket: [220, 440],
       solution: [[0, "c0"]],
     };
-    expect([safe(hasty), direct(hasty)]).toEqual([true, false]);
+    expect(direct(hasty)).toBe(false);
   });
 
   it("finds no flaw in fair levels, with timing and without", () => {
@@ -297,6 +312,16 @@ describe("acorn level checks", () => {
     ["move 2 (c0) comes 260 ticks after", SWING, { solution: cutAt(260) }],
     ["move 2 (c0) fails 32 ticks earlier", SWING, { solution: cutAt(180) }],
     ["the pin at 60,80 and the gem at 80,100", ORDER, { gems: [[80, 100]] }],
+    [
+      "the rope c1 runs over the pin of c0",
+      NET,
+      {
+        ropes: [
+          [180, 80, 114],
+          [181, 20, 179],
+        ],
+      },
+    ],
     ["not use the bubble at 40,200", NET, { bubbles: [[40, 200]] }],
     ["not use the fan f0", NET, { fans: [[200, "left"]] }],
     [

@@ -9,10 +9,32 @@
   width: 100%;
 }
 
-/* The focusable board (role application) */
-.acorn__board {
+.acorn__stage {
+  position: relative;
   width: 100%;
   max-width: 380px; /* BOARD_MAX */
+}
+
+/* A loss, over the board: the dots of the fall still show through */
+.acorn__over {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 3.33% / 2.5%;
+  background: color-mix(in oklab, var(--board-cell) 62%, transparent);
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+.acorn__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: auto;
+  padding: var(--space-4) var(--space-6);
+  box-shadow: var(--shadow-md);
+  text-align: center;
 }
 
 /* What falls out of the board is cut off at its round corners */
@@ -50,14 +72,16 @@
 /* ---- The drawings ---- */
 
 /* Wood: no theme has a brown, but all have the same amber and red; together
-   they make an orange, and that with the theme's ink the browns */
+   they make an orange, and that with the theme's ink the browns. The ropes are
+   twine: the amber without red, so they never look like the acorn */
 .acorn-scene {
   --acorn-wood: color-mix(
     in oklab,
     var(--board-lit) 80%,
     var(--board-mark-red)
   );
-  --acorn-rope: color-mix(in oklab, var(--acorn-wood) 66%, var(--board-ink));
+  --acorn-rope: color-mix(in oklab, var(--board-lit) 66%, var(--board-cell));
+  --acorn-twist: color-mix(in oklab, var(--board-lit) 70%, var(--board-ink));
   --acorn-nut: color-mix(in oklab, var(--acorn-wood) 84%, var(--board-ink));
   --acorn-cup: color-mix(in oklab, var(--acorn-wood) 42%, var(--board-ink));
 }
@@ -94,13 +118,27 @@
 .acorn-rope {
   fill: none;
   stroke: var(--acorn-rope);
-  stroke-width: 4;
+  stroke-width: 5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
+/* The turns of the twine */
+.acorn-twist {
+  fill: none;
+  stroke: var(--acorn-twist);
+  stroke-width: 5;
+  stroke-dasharray: 1.8 3.6;
+  pointer-events: none;
+}
+
 .acorn-rope.is-hinted {
   stroke: var(--board-accent);
+  stroke-width: 6.5;
+}
+
+.acorn-twist.is-hinted {
+  stroke: color-mix(in oklab, var(--board-accent) 74%, var(--board-ink));
   stroke-width: 6.5;
 }
 
@@ -357,7 +395,7 @@
 
 /* Short phones: the line stays above the toolbar */
 @media (max-height: 700px) {
-  .acorn__board {
+  .acorn__stage {
     max-width: 300px;
   }
 }

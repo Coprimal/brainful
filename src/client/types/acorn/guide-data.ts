@@ -1,13 +1,16 @@
+import { HEIGHT, WIDTH } from "../../../core/types/acorn-sim.ts";
 import type { DemoText, KeyRow } from "../../help/script.ts";
 import { glideEase } from "../../help/tap.ts";
 import {
   type AcornData,
+  AWAY,
   act,
   advance,
   type Board,
   type Move,
   newBoard,
   placeOf,
+  restart,
   ropeAt,
 } from "./logic.ts";
 
@@ -45,10 +48,9 @@ export const WRONG: readonly Move[] = [
   [74, "c1"],
 ];
 
-/** Ticks before the first cut, and from the fall to the next one: the dots of
- * its way stand that long (1.6 s). */
+/** Ticks before the first cut of a try, and from the fall to Play again. */
 const LOOK = 150;
-const DOTS = 230;
+const LOST = AWAY + 110;
 /** After the win: until the check shows, and until all fades for a new round. */
 const LANDS = 60;
 const HOLD = 320;
@@ -58,8 +60,15 @@ const GLIDE = 52;
 const PRESS = 16;
 const RING = 60;
 
-/** A cut at a tick, there on the rope, and when the hand starts to go there. */
-type Cut = { tick: number; from: number; x: number; y: number };
+/** A cut at a tick, there on the rope, and when the hand starts to go there;
+ * `again`: no cut but the press on Play again. */
+type Cut = {
+  tick: number;
+  from: number;
+  x: number;
+  y: number;
+  again?: boolean;
+};
 export type Film = {
   readonly cuts: Cut[];
   /** The ticks at which the check shows and all fades; at `end` + FADE it
@@ -82,10 +91,11 @@ export function playTo(film: Film, tick: number): boolean {
   }
   for (; film.tick < tick; film.tick++) {
     const cut = film.cuts.find((c) => c.tick === film.tick);
-    const hit = cut && ropeAt(film.board.chains, [cut.x, cut.y]);
+    if (cut?.again) film.board = restart(film.board);
+    const hit = cut && !cut.again && ropeAt(film.board.chains, [cut.x, cut.y]);
     if (hit) act(film.board, hit);
     const news = advance(film.board);
-    if (hit || news.length > 0) isNew = true;
+    if (cut || news.length > 0) isNew = true;
   }
   return isNew;
 }
@@ -100,10 +110,10 @@ export function filmOf(): Film {
     board: newBoard(DEMO),
     tick: 0,
   };
-  const play = (moves: readonly Move[], pause: number) => {
+  const play = (moves: readonly Move[]) => {
     for (const [wait, action] of moves) {
       const before = film.tick;
-      playTo(film, before + (wait || pause));
+      playTo(film, before + (wait || LOOK));
       const { tick } = film;
       const [x, y] = placeOf(film.board, action) ?? [0, 0];
       // To a swinging rope it goes at once, and waits there for the moment.
@@ -113,8 +123,12 @@ export function filmOf(): Film {
     // No rope is left, so it always ends.
     while (film.board.phase === "play") playTo(film, film.tick + 1);
   };
-  play(WRONG, LOOK);
-  play(DEMO.solution, DOTS);
+  play(WRONG);
+  playTo(film, film.tick + LOST);
+  const { tick } = film;
+  const [x, y] = [WIDTH / 2, HEIGHT / 2];
+  film.cuts.push({ tick, from: tick - PRESS - GLIDE, x, y, again: true });
+  play(DEMO.solution);
   film.won = film.tick + LANDS;
   film.end = film.tick + HOLD;
   playTo(film, film.end);

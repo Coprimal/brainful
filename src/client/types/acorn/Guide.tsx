@@ -22,7 +22,7 @@ import {
   rulesOf,
   TEXT,
 } from "./guide-data";
-import { SPEED } from "./logic";
+import { isOver, SPEED } from "./logic";
 import {
   Basket,
   BasketBack,
@@ -34,6 +34,7 @@ import {
   nodesOf,
   Pin,
   paint,
+  Rope,
   Scene,
 } from "./Shapes.tsx";
 import "../../help/help.css";
@@ -42,7 +43,7 @@ import "./guide.css";
 export { KEYS as keys } from "./guide-data";
 
 // The Acorn Drop guide: a small board played by the game's own rules. The hand
-// first cuts too early, then waits for the way back; below it a picture per
+// first cuts too early, plays again, then waits for the way back; below it a picture per
 // rule, only for what the open level has.
 
 /** The demo's width in px. */
@@ -56,6 +57,7 @@ function Demo({ locale }: Pick<GuideProps, "locale">) {
   const glove = useRef<HTMLSpanElement>(null);
   const ripple = useRef<HTMLSpanElement>(null);
   const check = useRef<HTMLSpanElement>(null);
+  const again = useRef<HTMLSpanElement>(null);
 
   // The frames write to the nodes themselves, never through a render.
   useEffect(() => {
@@ -64,7 +66,8 @@ function Demo({ locale }: Pick<GuideProps, "locale">) {
     const gl = glove.current;
     const rp = ripple.current;
     const ok = check.current;
-    if (!board || !h || !gl || !rp || !ok) return;
+    const ag = again.current;
+    if (!board || !h || !gl || !rp || !ok || !ag) return;
     const nodes = nodesOf(board);
     const film = filmOf();
     const off = new AbortController();
@@ -106,6 +109,7 @@ function Demo({ locale }: Pick<GuideProps, "locale">) {
         rp.style.opacity = ring < 0 ? "0" : `${0.5 * (1 - ring)}`;
         ok.style.opacity = at < film.won ? "0" : `${seen}`;
         ok.classList.toggle("is-on", at >= film.won);
+        ag.classList.toggle("is-on", isOver(film.board));
         board.classList.toggle("is-over", at > film.end);
       },
     );
@@ -130,6 +134,11 @@ function Demo({ locale }: Pick<GuideProps, "locale">) {
           <span ref={check} class="demo-check">
             <span class="demo-check__badge">
               <Icon name="check" size={22} />
+            </span>
+          </span>
+          <span ref={again} class="demo-check acorng__again">
+            <span class="demo-check__badge">
+              <Icon name="reset" size={22} />
             </span>
           </span>
           <span ref={ripple} class="demo-ripple" />
@@ -172,7 +181,7 @@ const PICTURES: Record<
     h: 63,
     draw: (
       <>
-        <path class="acorn-rope" d="M9 9L28 21M38 27L64 43" />
+        <Rope d="M9 9L28 21M38 27L64 43" />
         <At x={9} y={9}>
           <Pin />
         </At>
@@ -210,7 +219,7 @@ const PICTURES: Record<
     draw: (
       <>
         <circle class="acorn-ring" cx={50} cy={35} r={33} />
-        <path class="acorn-rope" d="M50 35L76 50" />
+        <Rope d="M50 35L76 50" />
         <At x={50} y={35}>
           <Pin ring />
         </At>

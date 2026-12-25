@@ -107,6 +107,14 @@ export const Basket = () => (
   </g>
 );
 
+/** A rope that is not on the board: its strand and the turns of its twine. */
+export const Rope = ({ d }: { d: string }) => (
+  <>
+    <path class="acorn-rope" d={d} />
+    <path class="acorn-twist" d={d} />
+  </>
+);
+
 const SLOTS = Array.from({ length: 7 }, (_, slot) => slot);
 
 /** The whole board as it is before the first tick. */
@@ -155,6 +163,12 @@ export function Scene({ d }: { d: AcornData }) {
         {SLOTS.flatMap((slot) => [
           <path key={`${slot}t`} class="acorn-rope" />,
           <path key={`${slot}b`} class="acorn-rope" />,
+        ])}
+      </g>
+      <g data-part="twists">
+        {SLOTS.flatMap((slot) => [
+          <path key={`${slot}t`} class="acorn-twist" />,
+          <path key={`${slot}b`} class="acorn-twist" />,
         ])}
       </g>
       {d.rings.map(([x, y]) => (
@@ -220,7 +234,7 @@ const PARTS = [
   "basket",
   "press",
 ] as const;
-const LISTS = ["fans", "rings", "bubbles", "ropes", "gems"] as const;
+const LISTS = ["fans", "rings", "bubbles", "ropes", "twists", "gems"] as const;
 
 export type Nodes = Record<(typeof PARTS)[number], Element> &
   Record<(typeof LISTS)[number], Element[]> & {
@@ -291,7 +305,9 @@ export function mark(n: Nodes, b: Board, chosen: string | null): void {
     node.classList.toggle("is-hinted", b.mark?.bubble === i);
   });
   n.ropes.forEach((node, i) => {
-    node.classList.toggle("is-hinted", i % 2 === 0 && hinted === `c${i / 2}`);
+    const isIt = i % 2 === 0 && hinted === `c${i / 2}`;
+    node.classList.toggle("is-hinted", isIt);
+    n.twists[i]?.classList.toggle("is-hinted", isIt);
   });
   n.fans.forEach((node, i) => {
     node.classList.toggle("is-hinted", hinted === `f${i}`);
@@ -339,16 +355,19 @@ export function paint(
   let picked = "";
   for (const one of chains) {
     const at = one.slot * 2 + (one.top ? 0 : 1);
-    const node = n.ropes[at];
     const d = pathOf(one, k, x, y);
     drawn.add(at);
-    put(node, "d", d);
-    put(node, "opacity", opacityOf(one).toFixed(2));
+    for (const node of [n.ropes[at], n.twists[at]]) {
+      put(node, "d", d);
+      put(node, "opacity", opacityOf(one).toFixed(2));
+    }
     if (b.phase === "play" && isWhole(one) && chosen === `c${one.slot}`)
       picked = d;
   }
   n.ropes.forEach((node, i) => {
-    if (!drawn.has(i)) put(node, "d", "");
+    if (drawn.has(i)) return;
+    put(node, "d", "");
+    put(n.twists[i], "d", "");
   });
   put(n.pick, "d", picked);
 

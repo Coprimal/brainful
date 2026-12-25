@@ -130,15 +130,6 @@ function* restsFrom(d: AcornData, from: State): Steps<Rests | null> {
 export const rests = (d: AcornData, from = start(d)): Rests | null =>
   finish(restsFrom(d, from));
 
-const losesNone = ({ all }: Rests) =>
-  [...all.values()].every(({ next }) => next.every((n) => n.end !== "lost"));
-
-/** No action at a rest loses the acorn, whatever came before it. */
-export function safe(d: AcornData): boolean {
-  const found = rests(d);
-  return found !== null && losesNone(found);
-}
-
 // ---- advice ----------------------------------------------------------------
 
 /** A place on the acorn's way. */
@@ -343,41 +334,41 @@ export function* advice(
 
 /** An easy level takes this many actions at most. */
 const EASY_ACTIONS = 4;
-/** Of the moments for a hasty action, the share that may lose. */
+/** Of the moments to do the next right action too early, the share that may lose. */
 const HASTY_LOSSES = 0.1;
 
 /**
- * Whether haste is forgiven: from every rest each action, then every action
- * possible at every 8th tick of that swing.
+ * Whether haste is forgiven to who follows a way of actions at rests: the next
+ * one done at every 8th tick of the swing before it.
  */
-function forgiving(d: AcornData, { all }: Rests): boolean {
+function forgiving(d: AcornData, way: string[]): boolean {
   let moments = 0;
   let lost = 0;
-  const hurry = (s: State, action: string) => {
+  let s = start(d);
+  for (const [i, action] of way.entries()) {
     const swing = after(d, s, action);
-    const end = copy(swing);
-    settle(d, end);
-    moments++;
-    if (end.out === "lost") lost++;
-    return swing;
-  };
-  for (const { state } of all.values())
-    for (const action of restActions(d, state)) {
-      const swing = hurry(state, action);
-      for (;;) {
-        for (let n = 0; n < LOOK; n++) step(d, swing);
-        if (swing.out !== "move") break;
-        for (const next of actions(d, swing)) hurry(swing, next);
-      }
+    s = copy(swing);
+    settle(d, s);
+    const next = way[i + 1];
+    while (next && swing.out === "move") {
+      for (let n = 0; n < LOOK; n++) step(d, swing);
+      if (swing.out !== "move" || !actions(d, swing).includes(next)) continue;
+      const end = after(d, swing, next);
+      settle(d, end);
+      moments++;
+      if (end.out === "lost") lost++;
     }
+  }
   return lost <= moments * HASTY_LOSSES;
 }
 
-/** An easy level: a few actions at rests win, none of them loses, and haste rarely does. */
+/**
+ * An easy level: a few actions at rests win, so it never needs timing, and
+ * haste on that way rarely loses. A wrong cut may lose.
+ */
 export function direct(d: AcornData): boolean {
-  const found = rests(d);
-  if (!found?.win || found.win.length > EASY_ACTIONS) return false;
-  return losesNone(found) && forgiving(d, found);
+  const win = rests(d)?.win;
+  return !!win && win.length <= EASY_ACTIONS && forgiving(d, win);
 }
 
 /** A timed move must still do when it comes this much earlier or later. */
@@ -390,7 +381,9 @@ const MAX_MOVED = 6;
 const at = (what: string, [x, y]: readonly number[]) =>
   `the ${what} at ${x},${y}`;
 
-/** Two things too close to each other. */
+/** A pin stands at least this far from the line of another rope. */
+const PIN_CLEAR = 12;
+
 function crowded(d: AcornData): string | null {
   const s = start(d);
   const all = (what: string, places: readonly (readonly number[])[]) =>
@@ -411,6 +404,17 @@ function crowded(d: AcornData): string | null {
     for (const b of things.slice(i + 1))
       if (near(a.x, a.y, b.x, b.y, APART))
         return `${a.name} and ${b.name} are less than ${APART} apart`;
+  // Two ropes that lie over each other can't be told apart, nor cut one by one.
+  for (const [i, [px, py]] of d.ropes.entries())
+    for (const [j, [x, y]] of d.ropes.entries()) {
+      const [dx, dy] = [x - s.x, y - s.y];
+      const [qx, qy] = [px - s.x, py - s.y];
+      const long = Math.sqrt(dx * dx + dy * dy);
+      const along = (qx * dx + qy * dy) / long;
+      const off = Math.abs(qx * dy - qy * dx) / long;
+      if (i !== j && along > 0 && along < long && off < PIN_CLEAR)
+        return `the rope c${j} runs over the pin of c${i}`;
+    }
   return null;
 }
 

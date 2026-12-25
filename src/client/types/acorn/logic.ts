@@ -402,11 +402,11 @@ export type Board = {
   play: Play;
   chains: Chain[];
   acorn: Acorn;
-  /** "lost": out of the board, soon back. "won": it lands and lies. */
+  /** "lost": out of the board. "won": it lands and lies. */
   phase: "play" | "lost" | "won";
   /** Ticks since the board was made: the clock of the small movements. */
   clock: number;
-  /** Ticks until a lost acorn is back. */
+  /** Ticks until a loss is shown; the ropes still fall. */
   left: number;
   /** Where it has been since it last hung still, every few ticks. */
   trail: Place[];
@@ -426,8 +426,8 @@ export type Board = {
   press: { x: number; y: number; left: number };
 };
 
-/** Ticks a lost acorn stays away. */
-const AWAY = 60;
+/** Ticks from the fall until the loss is shown. */
+export const AWAY = 60;
 /** Ticks between two points of the trail, and the most of them that show. */
 const TRAIL_STEP = 5;
 const TRAIL_MOST = 160;
@@ -450,7 +450,6 @@ export function newBoard(
     play,
     ...shown(play.state),
     clock: 0,
-    left: 0,
     ghost: [],
     search: null,
     hint: "none",
@@ -464,6 +463,7 @@ const shown = (state: State) => ({
   chains: hang(state),
   acorn: acornAt(state.x, state.y, tilt(state) ?? 0),
   phase: "play" as const,
+  left: 0,
   trail: [] as Place[],
   mark: null,
 });
@@ -480,7 +480,16 @@ export function solvedBoard(data: AcornData, moves: readonly Move[]): Board {
   return board;
 }
 
-/** The player can act, now or once a lost acorn is back. */
+/** From the start again, with the dots of the last fall still there. */
+export const restart = (b: Board): Board => ({
+  ...newBoard(b.play.data),
+  ghost: b.ghost,
+});
+
+/** Lost, and the fall has been seen: only Play again or Undo go on. */
+export const isOver = (b: Board) => b.phase === "lost" && b.left === 0;
+
+/** The player can act, or take a fall back. */
 export const isOpen = (b: Board) => b.phase !== "won" && !b.film;
 
 /** An action of the player ends a hint: its search or its mark. */
@@ -510,8 +519,12 @@ export function act(b: Board, { action, at }: Hit): ReturnType<typeof use> {
 /** Back to the last rest, at any moment. False: at the start. */
 export function undo(b: Board): boolean {
   if (!isOpen(b) || !back(b.play)) return false;
-  endHint(b);
-  b.ghost = [];
+  // Of a fall the dots stay, they help with the next try, and so does a hint
+  // whose moment has passed: the next one is still free.
+  if (b.phase !== "lost") {
+    endHint(b);
+    b.ghost = [];
+  }
   Object.assign(b, shown(b.play.state));
   return true;
 }
@@ -552,8 +565,8 @@ function direct(b: Board, film: Film): void {
   film.stood = 0;
 }
 
-/** `tick`'s news; "back": a lost acorn hangs again; "missed": a marked moment. */
-export type Event = News | "back" | "missed";
+/** `tick`'s news; "end": a loss is to be shown; "missed": a marked moment. */
+export type Event = News | "end" | "missed";
 
 /** One tick of the whole board. */
 export function advance(b: Board): readonly Event[] {
@@ -569,11 +582,7 @@ export function advance(b: Board): readonly Event[] {
     land(acorn, data.basket);
     if (state.blow > 0) state.blow--;
   } else if (b.phase === "lost") {
-    if (--b.left <= 0) {
-      back(play);
-      Object.assign(b, shown(play.state));
-      return ["back"];
-    }
+    if (b.left > 0 && --b.left === 0) news = ["end"];
   } else {
     news = tick(play);
     if (news.includes("over")) {
@@ -605,7 +614,7 @@ export function advance(b: Board): readonly Event[] {
 export const isAwake = (b: Board): boolean =>
   b.film !== null ||
   b.search !== null ||
-  b.phase === "lost" ||
+  b.left > 0 ||
   (b.phase === "play" && b.play.state.out === "move") ||
   !isStill(b.acorn) ||
   moving(b.chains);
@@ -630,10 +639,11 @@ function* answerOf({
 /**
  * The Hint button. False: the mark of the last one still stands, or its search
  * is on. Else the search begins, and the board's time stands until `think` has
- * the answer.
+ * the answer. After a loss it looks from the last rest.
  */
 export function ask(b: Board): boolean {
   if (!isOpen(b) || b.search || b.mark) return false;
+  if (b.phase === "lost") undo(b);
   b.hint = "owed";
   b.search = answerOf(b.play);
   return true;

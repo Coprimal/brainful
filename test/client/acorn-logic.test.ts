@@ -29,12 +29,15 @@ import {
   hitAt,
   isAwake,
   isHintFree,
+  isOver,
   type News,
   newBoard,
   newPlay,
   type Play,
+  restart,
   think,
   tick,
+  undo,
   use,
 } from "../../src/client/types/acorn/logic.ts";
 import type { Level } from "../../src/core/level.ts";
@@ -228,7 +231,7 @@ function hint(b: Board): Answer {
 }
 
 describe("acorn: the board", () => {
-  it("brings a lost acorn back to its last rest after 60 ticks", () => {
+  it("shows a loss after 60 ticks; Play again and Undo keep its dots", () => {
     const b = newBoard(TIMED);
     act(b, { action: "c0" });
     go(b, 74);
@@ -236,8 +239,16 @@ describe("acorn: the board", () => {
     expect(go(b, "lost")).toEqual(["open", "lost"]);
     expect(b.play.moves).toHaveLength(2);
     expect(go(b, 59)).toEqual([]);
-    expect(b.phase).toBe("lost");
-    expect(advance(b)).toEqual(["back"]);
+    expect(isOver(b)).toBe(false);
+    expect(advance(b)).toEqual(["end"]);
+    expect(isOver(b)).toBe(true);
+    // It stays lost, and the loop can sleep.
+    expect(go(b, 400)).toEqual([]);
+    expect(isAwake(b)).toBe(false);
+    const again = restart(b);
+    expect(again.play).toEqual(newPlay(TIMED));
+    expect(again.ghost).toBe(b.ghost);
+    expect(undo(b)).toBe(true);
     expect(b.phase).toBe("play");
     expect(b.play).toEqual(newPlay(TIMED));
     // The dots of its way stand until the next action.
@@ -278,6 +289,37 @@ describe("acorn: the board", () => {
     expect(isHintFree(b)).toBe(false);
   });
 
+  it("keeps the hint free when the missed moment ends in a loss", () => {
+    // The bubble carries the acorn out of the board unless it is popped.
+    const b = newBoard({
+      ropes: [
+        [300, 80, 242],
+        [200, 60, 170],
+        [80, 80, 100],
+      ],
+      rings: [],
+      bubbles: [[280, 300]],
+      fans: [],
+      gems: [[180, 260]],
+      basket: [300, 440],
+      solution: [
+        [0, "c2"],
+        [1023, "c1"],
+        [191, "p"],
+        [584, "c0"],
+      ],
+    });
+    act(b, { action: "c2" });
+    go(b, "rest");
+    act(b, { action: "c1" });
+    hint(b);
+    expect(b.mark?.at).toBeTruthy();
+    go(b, "missed");
+    go(b, "end");
+    expect(undo(b)).toBe(true);
+    expect(isHintFree(b)).toBe(true);
+  });
+
   it("plays the stored solution to the end", () => {
     const b = newBoard(TOYS, TOYS.solution);
     expect(go(b, "solved").at(-1)).toBe("solved");
@@ -293,7 +335,7 @@ describe("acorn: guide", () => {
 
     // The hand is on each rope when it cuts it, or nothing would be cut.
     const film = filmOf();
-    expect(film.cuts).toHaveLength(4);
+    expect(film.cuts).toHaveLength(5);
     const [, wrong, again] = film.cuts;
     playTo(film, wrong.tick + 1);
     expect(film.board.play.moves).toEqual(WRONG);

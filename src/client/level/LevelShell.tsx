@@ -254,6 +254,7 @@ export type BoardApi = Pick<
   | "onCanUndo"
   | "hintKey"
   | "onHintIdle"
+  | "onRestart"
   | "paused"
 > & { locale: Locale };
 
@@ -549,6 +550,9 @@ export function LevelShell({
       onCanUndo: setCanUndo,
       hintKey,
       onHintIdle: setHintIdle,
+      onRestart: () => {
+        hintsUsed.current = 0;
+      },
       paused,
     }),
     [

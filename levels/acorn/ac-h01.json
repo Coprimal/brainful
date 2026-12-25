@@ -13,58 +13,63 @@
   "added": "2026-12-25",
   "hints": [
     {
-      "en": "The gem hangs far to the left, and only the wind takes the acorn that far. Which rope has to stay for that swing?",
-      "vi": "Viên ngọc ở tít bên trái, chỉ có gió mới đưa hạt dẻ tới đó được. Phải giữ lại dây nào cho cú lắc ấy?"
+      "en": "Only one rope swings the acorn past the gem and into the bubble. Which pin is on that side?",
+      "vi": "Chỉ một dây đưa được hạt dẻ qua viên ngọc rồi vào bong bóng. Chiếc chốt nào nằm về phía đó?"
     },
     {
-      "en": "The bubble is in the way. It lifts the acorn out of the board if you let it, so pop it before that.",
-      "vi": "Bong bóng nằm chắn đường. Nếu để yên, nó sẽ đưa hạt dẻ bay ra ngoài, nên hãy làm vỡ nó trước lúc đó."
+      "en": "The bubble floats out of the board. Pop it as soon as it lifts the acorn, and the rope holds the acorn again.",
+      "vi": "Bong bóng sẽ bay ra khỏi bàn. Thấy nó nâng hạt dẻ lên là chọc vỡ ngay, sợi dây sẽ giữ hạt dẻ lại."
     },
     {
-      "en": "An acorn that hangs still does not fall into the ring over the basket. A swing can throw it there.",
-      "vi": "Hạt dẻ đang đứng yên thì không rơi vào chiếc vòng phía trên giỏ được. Nhưng một cú lắc có thể ném nó vào đó."
+      "en": "Both rings catch the acorn. Keep the rope of the one above the basket for the last cut.",
+      "vi": "Cả hai chiếc vòng đều giữ hạt dẻ lại. Hãy để dây của chiếc vòng phía trên giỏ cho lần cắt cuối."
     }
   ],
   "data": {
     "ropes": [
       [
-        280,
-        120,
-        139
+        140,
+        20,
+        165
       ],
       [
-        180,
-        30,
-        226
+        100,
+        100,
+        113
+      ],
+      [
+        260,
+        40,
+        161
       ]
     ],
     "rings": [
       [
+        200,
         280,
-        320,
         80
+      ],
+      [
+        80,
+        260,
+        70
       ]
     ],
     "bubbles": [
       [
-        130,
-        230
+        280,
+        220
       ]
     ],
-    "fans": [
-      [
-        260,
-        "right"
-      ]
-    ],
+    "fans": [],
     "gems": [
       [
-        40,
-        200
+        240,
+        180
       ]
     ],
     "basket": [
-      280,
+      60,
       440
     ],
     "solution": [
@@ -73,20 +78,24 @@
         "c0"
       ],
       [
-        218,
-        "p"
-      ],
-      [
-        687,
-        "f0"
-      ],
-      [
-        188,
+        46,
         "c1"
       ],
       [
-        986,
+        146,
+        "p"
+      ],
+      [
+        897,
         "c2"
+      ],
+      [
+        167,
+        "c3"
+      ],
+      [
+        676,
+        "c4"
       ]
     ]
   }

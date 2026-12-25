@@ -13,44 +13,49 @@
   "added": "2026-12-25",
   "hints": [
     {
-      "en": "The basket opens only once the gem is taken. Let each swing come to an end before the next cut.",
-      "vi": "Giỏ chỉ mở khi đã lấy được viên ngọc. Hãy đợi hạt dẻ đứng yên rồi mới cắt tiếp."
+      "en": "One pin is right above the ring and the basket. Which rope swings the acorn there?",
+      "vi": "Có một chiếc chốt nằm ngay trên vòng và giỏ. Dây nào sẽ đưa hạt dẻ tới đó?"
     },
     {
-      "en": "A ring catches the acorn with a new rope. On which side does it fall into the upper ring, and where will it swing from there?",
-      "vi": "Hạt dẻ lọt vào vòng nào thì vòng đó giữ nó bằng một dây mới. Nó rơi vào phía nào của vòng trên, rồi sẽ lắc về phía nào?"
+      "en": "Cut that rope last of the three. The ring catches the acorn at the gem, and the basket opens.",
+      "vi": "Trong ba dây, hãy cắt dây đó sau cùng. Vòng giữ hạt dẻ lại ngay chỗ viên ngọc, rồi giỏ mở."
     }
   ],
   "data": {
     "ropes": [
       [
+        60,
+        140,
+        67
+      ],
+      [
+        120,
+        30,
+        173
+      ],
+      [
         200,
-        40,
-        72
+        110,
+        142
       ]
     ],
     "rings": [
       [
-        180,
-        200,
-        70
-      ],
-      [
-        170,
-        340,
-        60
+        210,
+        250,
+        90
       ]
     ],
     "bubbles": [],
     "fans": [],
     "gems": [
       [
-        130,
-        250
+        200,
+        300
       ]
     ],
     "basket": [
-      170,
+      220,
       440
     ],
     "solution": [
@@ -59,12 +64,16 @@
         "c0"
       ],
       [
-        685,
+        203,
         "c1"
       ],
       [
-        450,
+        840,
         "c2"
+      ],
+      [
+        366,
+        "c3"
       ]
     ]
   }

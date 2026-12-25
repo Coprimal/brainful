@@ -96,6 +96,11 @@ export type ViewProps = {
    */
   onHintIdle(idle: boolean): void;
   /**
+   * Tells the shell that the board began again by itself, as with Reset: the
+   * hints paid for are free on it. Only for a view with its own Play again.
+   */
+  onRestart(): void;
+  /**
    * The player cannot watch the board now: the clock has not started, a
    * dialog of the shell is open, or the time is up. Only for a view that
    * shows something by itself.
