@@ -1,0 +1,41 @@
+/* The Acorn Drop guide: the demo's board and the rules' pictures. The drawings
+   are the board's own (view.css). */
+
+.acorng {
+  position: relative;
+}
+
+.acorng__board {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3.33% / 2.5%;
+  overflow: hidden;
+}
+
+/* The way of the fall: this board is half as large as the real one */
+.acorng__board .acorn-ghost {
+  stroke: color-mix(in oklab, var(--board-ink) 45%, var(--board-cell));
+  stroke-width: 5;
+  stroke-dasharray: 0 12;
+}
+
+/* A new round: the acorn leaves the basket and is back on its ropes */
+.acorng__board :is([data-part="acorn"], [data-part="ropes"]) {
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.acorng__board.is-over :is([data-part="acorn"], [data-part="ropes"]) {
+  opacity: 0;
+}
+
+/* An outline: the board is as white as the glove */
+.acorng .demo-hand svg {
+  filter: drop-shadow(0 0 0.6px var(--navy-600))
+    drop-shadow(0 0 0.6px var(--navy-600));
+}
+
+/* The short lines alone show which way it blows */
+.acorng__rule :is(.acorn-fan__lane, .acorn-fan__gust) {
+  display: none;
+}

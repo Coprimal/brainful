@@ -1,0 +1,363 @@
+/* The Acorn Drop board and the line under it. The drawings are in the level's
+   units (360 x 480, Shapes.tsx) and shared with the guide. */
+
+.acorn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+/* The focusable board (role application) */
+.acorn__board {
+  width: 100%;
+  max-width: 380px; /* BOARD_MAX */
+}
+
+/* What falls out of the board is cut off at its round corners */
+.acorn .acorn__svg {
+  aspect-ratio: 3 / 4;
+  border-radius: 3.33% / 2.5%;
+  overflow: hidden;
+  -webkit-touch-callout: none;
+}
+
+.acorn__svg[data-hit] {
+  cursor: pointer;
+}
+
+/* Two lines high at all times, so nothing moves when it speaks */
+.acorn__line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  max-width: 380px;
+  min-height: calc(var(--text-sm) * 3);
+  margin: 0;
+  color: var(--board-ink);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.acorn__line span {
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+/* ---- The drawings ---- */
+
+/* Wood: no theme has a brown, but all have the same amber and red; together
+   they make an orange, and that with the theme's ink the browns */
+.acorn-scene {
+  --acorn-wood: color-mix(
+    in oklab,
+    var(--board-lit) 80%,
+    var(--board-mark-red)
+  );
+  --acorn-rope: color-mix(in oklab, var(--acorn-wood) 66%, var(--board-ink));
+  --acorn-nut: color-mix(in oklab, var(--acorn-wood) 84%, var(--board-ink));
+  --acorn-cup: color-mix(in oklab, var(--acorn-wood) 42%, var(--board-ink));
+}
+
+.acorn-ground {
+  fill: var(--board-cell);
+}
+
+.acorn-frame {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-line-strong) 70%, var(--board-cell));
+  stroke-width: 1.4;
+}
+
+.acorn-pin {
+  fill: var(--board-wall);
+}
+
+.acorn-pin.is-ring {
+  fill: var(--board-accent);
+}
+
+.acorn-pin__hole {
+  fill: var(--board-cell);
+}
+
+.acorn-ring {
+  fill: color-mix(in oklab, var(--board-accent) 7%, transparent);
+  stroke: var(--board-accent);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+
+.acorn-rope {
+  fill: none;
+  stroke: var(--acorn-rope);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.acorn-rope.is-hinted {
+  stroke: var(--board-accent);
+  stroke-width: 6.5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .acorn-rope.is-over:not(.is-hinted) {
+    stroke: var(--acorn-cup);
+  }
+}
+
+.acorn-nut__body {
+  fill: var(--acorn-nut);
+}
+
+.acorn-nut__cup {
+  fill: var(--acorn-cup);
+}
+
+.acorn-nut__stem {
+  stroke: var(--acorn-cup);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.acorn-bubble {
+  fill: color-mix(in oklab, var(--board-water) 16%, transparent);
+  stroke: color-mix(in oklab, var(--board-water) 50%, var(--board-cell));
+  stroke-width: 2.5;
+}
+
+.acorn-bubble.is-held {
+  fill: color-mix(in oklab, var(--board-water) 11%, transparent);
+  stroke: var(--board-water);
+}
+
+.acorn-bubble__shine {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.acorn-gem {
+  fill: var(--board-gem);
+  stroke: var(--board-cell);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.acorn-fan__lane {
+  fill: color-mix(in oklab, var(--board-accent) 6%, transparent);
+}
+
+.acorn-fan__calm,
+.acorn-fan__gust {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-accent) 45%, var(--board-cell));
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.acorn-fan__body {
+  fill: var(--board-accent);
+}
+
+.acorn-fan__slats {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.acorn-basket__back {
+  fill: var(--board-line-strong);
+}
+
+.acorn-basket__sides {
+  fill: color-mix(in oklab, var(--board-line-strong) 50%, var(--board-cell));
+  stroke: var(--board-line-strong);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.acorn-basket__weave {
+  fill: none;
+  stroke: var(--board-line-strong);
+  stroke-width: 2;
+}
+
+.acorn-basket__gold {
+  --acorn-gold: color-mix(in oklab, var(--board-lit) 78%, var(--board-cell));
+  opacity: 0;
+}
+
+.acorn-basket__gold > * {
+  stroke: color-mix(in oklab, var(--board-lit) 84%, var(--board-ink));
+}
+
+.acorn-basket__gold .acorn-basket__sides {
+  fill: var(--acorn-gold);
+}
+
+.acorn-basket__lid {
+  stroke: var(--board-wall);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+/* The way of the last fall */
+.acorn-ghost {
+  fill: none;
+  stroke: var(--board-line-strong);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0 9;
+}
+
+/* ---- Marks ---- */
+
+/* A hint: where the acorn is to be, and which way it goes there */
+.acorn-mark {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A ring's dashes would run through it */
+.acorn-mark circle {
+  fill: color-mix(in oklab, var(--board-cell) 78%, transparent);
+  stroke-dasharray: 5 6;
+}
+
+.acorn-mark path {
+  stroke-width: 4;
+}
+
+/* The bubble and the fan of a hint: they have the accent's look already */
+.is-hinted .acorn-bubble circle,
+.is-hinted .acorn-fan__body {
+  stroke: var(--board-wall);
+  stroke-width: 4;
+}
+
+/* The keyboard's choice: a pale band around it, only when played by keys */
+.acorn-pick,
+.acorn-fan__pick {
+  display: none;
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-accent) 42%, var(--board-cell));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.acorn-pick {
+  stroke-width: 15;
+}
+
+.acorn-fan__pick {
+  stroke-width: 5;
+}
+
+[data-kbd] .acorn-pick,
+[data-kbd] .is-chosen .acorn-fan__pick {
+  display: block;
+}
+
+[data-kbd] .is-chosen .acorn-bubble circle {
+  stroke: var(--board-accent);
+  stroke-width: 5;
+}
+
+/* The shown solution presses here */
+.acorn-press {
+  fill: color-mix(in oklab, var(--board-ink) 16%, transparent);
+  stroke: color-mix(in oklab, var(--board-ink) 55%, transparent);
+  stroke-width: 2;
+}
+
+/* ---- Small movements. Transitions, so that an undo turns them round ---- */
+
+.acorn-fx {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.acorn-fx.is-gone {
+  opacity: 0;
+  transform: scale(0.94);
+  transition-duration: var(--dur-fast);
+}
+
+/* A taken gem and a popped bubble burst; a ring draws in to its pin */
+.acorn-fx.is-burst.is-gone {
+  transform: scale(1.5);
+}
+
+.acorn-ring.is-gone {
+  transform: scale(0.25);
+}
+
+/* Gone for good: from here it comes back */
+.acorn-fx.is-gone.is-away {
+  transform: scale(0.94);
+  transition: none;
+}
+
+.acorn-basket__gold {
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.is-open .acorn-basket__gold {
+  opacity: 1;
+  transition-duration: var(--dur-base);
+}
+
+.acorn-basket__lid {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.is-open .acorn-basket__lid {
+  opacity: 0;
+  transform: rotate(-105deg);
+  transition-duration: var(--dur-draw);
+}
+
+/* A lost acorn that is back */
+.acorn-nut {
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.is-lost .acorn-nut {
+  opacity: 0;
+  transition: none;
+}
+
+/* No wind lines: the short ones stay and show which way it blows */
+@media (prefers-reduced-motion: reduce) {
+  .acorn-fan__calm {
+    opacity: 1;
+  }
+
+  .acorn-fan__gust {
+    display: none;
+  }
+}
+
+/* Short phones: the line stays above the toolbar */
+@media (max-height: 700px) {
+  .acorn__board {
+    max-width: 300px;
+  }
+}

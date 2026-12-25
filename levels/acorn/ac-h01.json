@@ -1,0 +1,93 @@
+{
+  "id": "ac-h01",
+  "type": "acorn",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Cut the ropes to take the gem and drop the acorn into the basket.",
+    "vi": "Cắt dây để lấy viên ngọc và thả hạt dẻ vào giỏ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The gem hangs far to the left, and only the wind takes the acorn that far. Which rope has to stay for that swing?",
+      "vi": "Viên ngọc ở tít bên trái, chỉ có gió mới đưa hạt dẻ tới đó được. Phải giữ lại dây nào cho cú lắc ấy?"
+    },
+    {
+      "en": "The bubble is in the way. It lifts the acorn out of the board if you let it, so pop it before that.",
+      "vi": "Bong bóng nằm chắn đường. Nếu để yên, nó sẽ đưa hạt dẻ bay ra ngoài, nên hãy làm vỡ nó trước lúc đó."
+    },
+    {
+      "en": "An acorn that hangs still does not fall into the ring over the basket. A swing can throw it there.",
+      "vi": "Hạt dẻ đang đứng yên thì không rơi vào chiếc vòng phía trên giỏ được. Nhưng một cú lắc có thể ném nó vào đó."
+    }
+  ],
+  "data": {
+    "ropes": [
+      [
+        280,
+        120,
+        139
+      ],
+      [
+        180,
+        30,
+        226
+      ]
+    ],
+    "rings": [
+      [
+        280,
+        320,
+        80
+      ]
+    ],
+    "bubbles": [
+      [
+        130,
+        230
+      ]
+    ],
+    "fans": [
+      [
+        260,
+        "right"
+      ]
+    ],
+    "gems": [
+      [
+        40,
+        200
+      ]
+    ],
+    "basket": [
+      280,
+      440
+    ],
+    "solution": [
+      [
+        0,
+        "c0"
+      ],
+      [
+        218,
+        "p"
+      ],
+      [
+        687,
+        "f0"
+      ],
+      [
+        188,
+        "c1"
+      ],
+      [
+        986,
+        "c2"
+      ]
+    ]
+  }
+}

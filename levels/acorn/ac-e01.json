@@ -1,0 +1,71 @@
+{
+  "id": "ac-e01",
+  "type": "acorn",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Cut the ropes to take the gem and drop the acorn into the basket.",
+    "vi": "Cắt dây để lấy viên ngọc và thả hạt dẻ vào giỏ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The basket opens only once the gem is taken. Let each swing come to an end before the next cut.",
+      "vi": "Giỏ chỉ mở khi đã lấy được viên ngọc. Hãy đợi hạt dẻ đứng yên rồi mới cắt tiếp."
+    },
+    {
+      "en": "A ring catches the acorn with a new rope. On which side does it fall into the upper ring, and where will it swing from there?",
+      "vi": "Hạt dẻ lọt vào vòng nào thì vòng đó giữ nó bằng một dây mới. Nó rơi vào phía nào của vòng trên, rồi sẽ lắc về phía nào?"
+    }
+  ],
+  "data": {
+    "ropes": [
+      [
+        200,
+        40,
+        72
+      ]
+    ],
+    "rings": [
+      [
+        180,
+        200,
+        70
+      ],
+      [
+        170,
+        340,
+        60
+      ]
+    ],
+    "bubbles": [],
+    "fans": [],
+    "gems": [
+      [
+        130,
+        250
+      ]
+    ],
+    "basket": [
+      170,
+      440
+    ],
+    "solution": [
+      [
+        0,
+        "c0"
+      ],
+      [
+        685,
+        "c1"
+      ],
+      [
+        450,
+        "c2"
+      ]
+    ]
+  }
+}

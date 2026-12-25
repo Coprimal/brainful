@@ -6,6 +6,7 @@ import type { EditorModule } from "../create/editor";
 import type { KeyRow } from "../help/script";
 import type { Locale } from "../i18n";
 import type { IconName } from "../ui/Icon";
+import { acorn } from "./acorn/entry.ts";
 import { answer } from "./answer/entry.ts";
 import { balance } from "./balance/entry.ts";
 import { beam } from "./beam/entry.ts";
@@ -199,6 +200,7 @@ export const clientTypes = {
   sink,
   magnet,
   bubble,
+  acorn,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

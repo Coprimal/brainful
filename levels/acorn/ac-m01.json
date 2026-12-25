@@ -1,0 +1,75 @@
+{
+  "id": "ac-m01",
+  "type": "acorn",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Cut the ropes to take the gem and drop the acorn into the basket.",
+    "vi": "Cắt dây để lấy viên ngọc và thả hạt dẻ vào giỏ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Only one of the two ropes can swing the acorn to the gem. Which pin should it still hang from?",
+      "vi": "Trong hai dây, chỉ một dây đưa được hạt dẻ tới viên ngọc. Nó nên còn treo vào chốt nào?"
+    },
+    {
+      "en": "Once the acorn hangs still on that rope, it is too far to the right to fall into the ring. In the swing it comes closer.",
+      "vi": "Khi đã đứng yên trên dây đó, hạt dẻ lệch quá xa về bên phải nên không rơi vào vòng được. Lúc đang lắc thì nó tới gần vòng hơn."
+    },
+    {
+      "en": "An acorn that is cut loose keeps its speed. Which way should it be moving at that moment?",
+      "vi": "Khi dây bị cắt, hạt dẻ vẫn giữ đà đang có. Lúc đó nó nên đang bay về phía nào?"
+    }
+  ],
+  "data": {
+    "ropes": [
+      [
+        260,
+        20,
+        214
+      ],
+      [
+        100,
+        70,
+        157
+      ]
+    ],
+    "rings": [
+      [
+        180,
+        310,
+        80
+      ]
+    ],
+    "bubbles": [],
+    "fans": [],
+    "gems": [
+      [
+        300,
+        210
+      ]
+    ],
+    "basket": [
+      180,
+      440
+    ],
+    "solution": [
+      [
+        0,
+        "c1"
+      ],
+      [
+        226,
+        "c0"
+      ],
+      [
+        424,
+        "c2"
+      ]
+    ]
+  }
+}
