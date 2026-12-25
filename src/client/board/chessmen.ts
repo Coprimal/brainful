@@ -1,0 +1,36 @@
+// The chessmen as path data, in a 100 x 100 box, shared by the boards that have
+// them and the eager art tiles (so nothing heavy may be imported here).
+
+/** The knight. */
+export const HEAD =
+  "M31 77C30 62 45 57 47 45C42 50 35 49 31 53C27 57.5 20.5 57 17.5 52.5C15 48.5 16.5 44.5 19.5 41L30.5 27.5C31.5 21.5 35 17.5 39 15.5L40.5 8.5C41 6.5 43 6.3 44.3 7.6L51 14.5C69 17 79 34 77.5 56C77 64 75.5 71 74 77Z";
+export const FOOT =
+  "M28 79.5H77A4 4 0 0 1 81 83.5V87A4 4 0 0 1 77 91H28A4 4 0 0 1 24 87V83.5A4 4 0 0 1 28 79.5Z";
+export const MANE = "M58 24C67 31 70 44 68 58";
+export const EYE = { cx: 40, cy: 30, r: 3.4 } as const;
+
+/** Under the others: like the knight's, in the middle. */
+const BASE =
+  "M25.500 79.5H74.500A4 4 0 0 1 78.500 83.5V87A4 4 0 0 1 74.500 91H25.500A4 4 0 0 1 21.500 87V83.5A4 4 0 0 1 25.500 79.5Z";
+const ball = (x: number, y: number, r: number) =>
+  `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+
+export const KING = `M46.500 4H53.500V10H60V17H53.500V24.500C58 26 60 29.500 60 33C66 28.500 76 28 81.500 35C88 44 82 55 73 64C72 69 73 73 75 77H25C27 73 28 69 27 64C18 55 12 44 18.500 35C24 28 34 28.500 40 33C40 29.500 42 26 46.500 24.500V17H40V10H46.500Z${BASE}`;
+export const QUEEN = `M18.500 29L31 49L34 21L45 45L50 16L55 45L66 21L69 49L81.500 29L73 64C72 69 73 73 75 77H25C27 73 28 69 27 64Z${[
+  [17, 26],
+  [33.5, 17.5],
+  [50, 12.5],
+  [66.5, 17.5],
+  [83, 26],
+]
+  .map(([x = 0, y = 0]) => ball(x, y, 5.5))
+  .join("")}${BASE}`;
+export const ROOK = `M28 14H38V22H45V14H55V22H62V14H72V34L64 41V65L71 77H29L36 65V41L28 34Z${BASE}`;
+export const BISHOP = `M50 5A5.500 5.500 0 0 1 53.500 14.700C63 21 69 32 67.500 43C66.800 49 63.500 53 60 55.500H63A2.500 2.500 0 0 1 63 60.500H59.500C61 67 64.500 72 70 77H30C35.500 72 39 67 40.500 60.500H37A2.500 2.500 0 0 1 37 55.500H40C36.500 53 33.200 49 32.500 43C31 32 37 21 46.500 14.700A5.500 5.500 0 0 1 50 5Z${BASE}`;
+export const PAWN = `M50 21A13.500 13.500 0 0 1 58.500 45H63A2.500 2.500 0 0 1 63 50H58.500C59.500 61 63 69 70 77H30C37 69 40.500 61 41.500 50H37A2.500 2.500 0 0 1 37 45H41.500A13.500 13.500 0 0 1 50 21Z${BASE}`;
+
+/** Lines on a piece: the king's lobes and band, the queen's band, and so on. */
+export const KING_LINES = "M50 39V56M30 66C43 62 57 62 70 66";
+export const QUEEN_LINES = "M30 66C43 62 57 62 70 66";
+export const ROOK_LINES = "M37 41H63M37 65H63";
+export const BISHOP_LINES = "M54.500 25L46.500 38";

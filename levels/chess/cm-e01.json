@@ -1,0 +1,34 @@
+{
+  "id": "cm-e01",
+  "type": "chess",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "You play White. Checkmate the black king in one move.",
+    "vi": "Bạn cầm quân trắng. Chiếu bí vua đen trong một nước."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "One rook already keeps the king on the top row. What can the other one do?",
+      "vi": "Một xe đã giữ vua ở hàng trên cùng. Xe còn lại làm được gì?"
+    },
+    {
+      "en": "A rook checks along a whole row. Keep it out of the king's reach.",
+      "vi": "Xe chiếu dọc cả một hàng. Đừng đặt xe sát bên vua."
+    }
+  ],
+  "data": {
+    "rows": [
+      "...k.",
+      "R....",
+      ".R...",
+      ".....",
+      "...K."
+    ],
+    "moves": 1
+  }
+}
