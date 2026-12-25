@@ -2,7 +2,7 @@ import { useMemo } from "preact/hooks";
 import { LayerBoard } from "../../board/LayerBoard";
 import { addMessages, useT } from "../../i18n";
 import type { ViewProps } from "../registry";
-import { type FacesData, layerOf, puzzleOf, shapeOf } from "./logic.ts";
+import { edgeOf, type FacesData, layerOf, puzzleOf, shapeOf } from "./logic.ts";
 import { SKIN } from "./Shapes.tsx";
 
 addMessages({
@@ -67,20 +67,25 @@ addMessages({
 });
 
 /** Room for the cube on every turn of the view, and the picture beside it. */
-const ROOM = { w: 4.6, h: 4.6, top: 3.4 };
+const roomFor = (edge: number) => ({
+  w: edge + 0.9,
+  h: edge + 0.9,
+  top: edge * 0.85,
+});
 
 export default function FacesView(props: ViewProps) {
   const data = props.level.data as FacesData;
   const t = useT();
   const puzzle = useMemo(() => puzzleOf(data), [data]);
   const { sideOf } = puzzle.solid;
+  const edge = edgeOf(data.size);
   return (
     <LayerBoard
       play={props}
       puzzle={puzzle}
-      shape={shapeOf(data.size)}
+      shape={shapeOf(data.size, edge)}
       skin={SKIN}
-      room={ROOM}
+      room={roomFor(edge)}
       name={t("faces.board")}
       turnText={({ on, by }) => {
         const way = Math.abs(by) === 2 ? "half" : by > 0 ? "clockwise" : "back";

@@ -1,6 +1,6 @@
 import type { JSX } from "preact";
 import { useRef, useState } from "preact/hooks";
-import { type Point, type View, viewSize } from "../../core/iso.ts";
+import { type Point, UNIT, type View, viewSize } from "../../core/iso.ts";
 import { sidesDone } from "../../core/layers.ts";
 import { addMessages, useT } from "../i18n";
 import type { ViewProps } from "../types/registry";
@@ -44,8 +44,9 @@ addMessages({
   },
 });
 
-/** How far in the second picture is, for its size. */
-const BACK_AT = 162;
+/** How far in the middle of the second picture is, as a share of how far the
+ * solid reaches. */
+const BACK_AT = 0.82;
 
 const WAYS: Record<string, Point> = {
   ArrowLeft: { x: -1, y: 0 },
@@ -75,6 +76,10 @@ export function LayerBoard(props: {
   stickerText: (sticker: number, color: string) => string;
 }): JSX.Element {
   const { play, puzzle, shape, skin, room } = props;
+  const reach = Math.max(
+    ...shape.sides.flatMap(({ points }) => points.map((p) => Math.hypot(...p))),
+  );
+  const inset = BACK_AT * reach * UNIT * shape.back;
   const t = useT();
   const [marked, setMarked] = useState<number | null>(null);
   /** What was said last is about the mark, not about a turn. */
@@ -228,7 +233,7 @@ export function LayerBoard(props: {
           <>
             <g
               class="layers-back"
-              transform={`translate(${(x + BACK_AT * shape.back).toFixed(1)} ${(y + BACK_AT * shape.back).toFixed(1)}) scale(${shape.back})`}
+              transform={`translate(${(x + inset).toFixed(1)} ${(y + inset).toFixed(1)}) scale(${shape.back})`}
             >
               <g
                 transform={`translate(0 ${(-lowOf(shape, behind(view))).toFixed(1)})`}

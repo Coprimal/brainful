@@ -2,24 +2,24 @@
    stickers are drawn one cell large, so strokes there are shares of a cell. */
 
 .layers {
-  --layers-body: color-mix(in oklab, var(--board-wall) 42%, var(--board-cell));
+  --layers-body: color-mix(in oklab, var(--board-wall) 26%, var(--board-cell));
 }
 
 .layers__body {
-  stroke: color-mix(in oklab, var(--board-wall) 62%, var(--board-cell));
+  stroke: color-mix(in oklab, var(--board-wall) 42%, var(--board-cell));
   stroke-width: 1;
   stroke-linejoin: round;
 }
 
 .layers__sign {
-  fill: color-mix(in oklab, var(--board-ink) 46%, var(--sticker));
+  fill: color-mix(in oklab, var(--board-ink) 42%, var(--sticker));
   stroke: none;
   pointer-events: none;
 }
 
 .layers__sign .is-line {
   fill: none;
-  stroke: color-mix(in oklab, var(--board-ink) 46%, var(--sticker));
+  stroke: color-mix(in oklab, var(--board-ink) 42%, var(--sticker));
   stroke-width: 0.07;
 }
 

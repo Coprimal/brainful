@@ -13,12 +13,12 @@ const dots = [
 
 export const SKIN: Skin = {
   colors: {
-    a: "var(--board-mark-blue)",
-    b: "var(--board-mark-green)",
-    c: "var(--board-mark-violet)",
-    d: "var(--board-mark-red)",
+    a: "var(--board-solid-blue)",
+    b: "var(--board-solid-green)",
+    c: "var(--board-solid-violet)",
+    d: "var(--board-solid-red)",
     e: "var(--board-cell)",
-    f: "var(--board-mark-yellow)",
+    f: "var(--board-solid-yellow)",
   },
   tile: "M-.33 -.44h.66a.11 .11 0 0 1 .11 .11v.66a.11 .11 0 0 1 -.11 .11h-.66a.11 .11 0 0 1 -.11 -.11v-.66a.11 .11 0 0 1 .11 -.11z",
   signs: {
