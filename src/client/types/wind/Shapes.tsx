@@ -1,5 +1,5 @@
 import type { ComponentChildren } from "preact";
-import { useLayoutEffect, useRef, useState } from "preact/hooks";
+import { useLayoutEffect, useRef } from "preact/hooks";
 import {
   CAMERA,
   cellBox,
@@ -204,13 +204,15 @@ type Look = {
   came?: { cliff: Cliff; from: number; dir: Dir; gem: boolean } | null;
   /** When that was, if it may be drawn again later. */
   since?: number;
+  /** Whether the air over the fans is left out: the fans show which blow. */
+  isAirHidden?: boolean;
 };
 
 /** Everything on the board; one of a guide may do without a flag (-1). */
 export function itemsOf(
   room: Cliff,
   state: State,
-  { dir, bump, came, since }: Look,
+  { dir, bump, came, since, isAirHidden }: Look,
 ): IsoItem[] {
   const cliff = nowOf(room, state);
   const { w, ground, fans, still, flag } = cliff;
@@ -290,7 +292,7 @@ export function itemsOf(
         deco: (p) => <Blades at={p} isStill={isStill} />,
       };
     }),
-    ...fans.map((cell): IsoItem => {
+    ...(isAirHidden ? [] : fans).map((cell): IsoItem => {
       const [x, y, z] = spot(cell);
       return {
         id: `air ${cell}`,
@@ -328,7 +330,7 @@ const MIDDLE = 0.35;
 /**
  * Where each glide from the walker's place would go: dashes, fainter behind a
  * block, and a mark where it would come to rest. `cliff`: the room as it is
- * now; `wait`: from when it is first drawn until the walker has landed.
+ * now; `wait`: until the walker has landed.
  */
 export function Ways({
   cliff,
@@ -342,9 +344,8 @@ export function Ways({
   wait?: number;
 }) {
   const isHidden = hiddenIn(cliff, view);
-  const [fly] = useState(wait);
   return (
-    <g class="wind-ways" style={{ "--fly": `${Math.round(fly)}ms` }}>
+    <g class="wind-ways" style={{ "--fly": `${Math.round(wait)}ms` }}>
       {glidesOf(cliff, at).map(({ dir }) => {
         const stops = stopsOf(cliff, at, dir) ?? [];
         const points = stops.slice(1).flatMap((b, i) => {

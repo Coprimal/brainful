@@ -95,6 +95,8 @@ type Props<State> = {
   over?: (view: View, look: Look<State>) => ComponentChildren;
   /** The same for the ways things would go, which the player can hide. */
   ways?: (view: View, look: Look<State>) => ComponentChildren;
+  /** The items have air that blows, which the player can hide. */
+  hasAir?: boolean;
   /** For a mouse: a button for each step, see IsoBoard. */
   hasArrows?: boolean;
   /** Between the turn buttons; beside the board on a wide screen. */
@@ -300,7 +302,7 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
             {!hideWays && props.ways?.(view, look)}
           </>
         )}
-        hasWays={props.ways !== undefined}
+        hides={props.ways ? "ways" : props.hasAir ? "air" : undefined}
         isCheering={cheer === "now"}
         onStep={(dir, isRepeat, isShift) => {
           if (!isShift || !props.letterOfShift) go(dir, isRepeat);

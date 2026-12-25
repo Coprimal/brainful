@@ -327,7 +327,7 @@ function BounceBoard(props: ViewProps & { yard: Yard }) {
             />
           )
         }
-        hasWays
+        hides="ways"
         isCheering={cheer === "now"}
         hasCursor
         onTap={(id) => {

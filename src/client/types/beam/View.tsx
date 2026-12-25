@@ -146,7 +146,7 @@ function BeamBoard(props: ViewProps & { board: Board }) {
         over={(view) =>
           !hideWays && <Covered board={board} setting={setting} view={view} />
         }
-        hasWays
+        hides="ways"
         hasCursor
         onTap={(id) => tap(pillarOf(id), false)}
         onStep={(dir) =>

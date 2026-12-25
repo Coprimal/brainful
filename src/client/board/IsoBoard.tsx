@@ -47,6 +47,9 @@ addMessages({
     "iso.ways": "Ways",
     "iso.hideWays": "Hide the ways",
     "iso.showWays": "Show the ways",
+    "iso.air": "Wind",
+    "iso.hideAir": "Hide the wind",
+    "iso.showAir": "Show the wind",
     "iso.board": "{name} Q, E, R and F turn the board.",
   },
   vi: {
@@ -64,6 +67,9 @@ addMessages({
     "iso.ways": "Đường đi",
     "iso.hideWays": "Ẩn đường đi",
     "iso.showWays": "Hiện đường đi",
+    "iso.air": "Gió",
+    "iso.hideAir": "Ẩn gió",
+    "iso.showAir": "Hiện gió",
     "iso.board": "{name} Phím Q, E, R và F để xoay bàn.",
   },
 });
@@ -119,11 +125,11 @@ type Props = Scene & {
   /** In the top left corner, over the board. */
   corner?: ComponentChildren;
   /**
-   * The type draws ways, of a ball or a glide: a switch in the top right corner
-   * hides them, on every board (`hideWays` in the preferences, for the type to
-   * heed).
+   * What a switch in the top right corner hides, on every board: the ways of
+   * things, such as a ball, or the air that blows (`hideWays` and `hideAir` in
+   * the preferences, for the type to heed).
    */
-  hasWays?: boolean;
+  hides?: Hides;
   /** Fireworks: somebody has just got there. */
   isCheering?: boolean;
   /** Between the turn buttons; beside the board on a wide screen. */
@@ -221,27 +227,34 @@ function StepButtons(props: { view: View; onStep: (dir: Dir) => void }) {
   );
 }
 
-/** Shows or hides the ways a type draws; `onDone`: after a click. */
-function WaysSwitch({ onDone }: { onDone: () => void }) {
+const HIDES = {
+  ways: { pref: "hideWays", hide: "iso.hideWays", show: "iso.showWays" },
+  air: { pref: "hideAir", hide: "iso.hideAir", show: "iso.showAir" },
+} as const;
+type Hides = keyof typeof HIDES;
+
+/** Shows or hides what a type draws to help; `onDone`: after a click. */
+function HideSwitch({ what, onDone }: { what: Hides; onDone: () => void }) {
   const t = useT();
-  const { hideWays } = usePrefs();
+  const { pref, hide, show } = HIDES[what];
+  const isHidden = usePrefs()[pref];
   return (
     <button
       type="button"
       class="iso__ways"
       role="switch"
-      aria-checked={!hideWays}
-      aria-label={t("iso.ways")}
-      data-tip={t(hideWays ? "iso.showWays" : "iso.hideWays")}
+      aria-checked={!isHidden}
+      aria-label={t(`iso.${what}`)}
+      data-tip={t(isHidden ? show : hide)}
       // A press there is not one on the board behind it.
       onPointerDown={(e) => e.stopPropagation()}
       onClick={(e) => {
-        setPrefs({ hideWays: !hideWays });
+        setPrefs({ [pref]: !isHidden });
         // `detail`: 0 from the keyboard, which stays on the button.
         if (e.detail > 0) onDone();
       }}
     >
-      <Icon name="ways" size={18} />
+      <Icon name={what} size={18} />
       <span class="iso__ways-track" />
     </button>
   );
@@ -444,8 +457,9 @@ export function IsoBoard(props: Props) {
         </svg>
         {props.corner && <div class="iso__corner">{props.corner}</div>}
         <div class="iso__tools">
-          {props.hasWays && (
-            <WaysSwitch
+          {props.hides && (
+            <HideSwitch
+              what={props.hides}
               onDone={() => rootRef.current?.focus({ preventScroll: true })}
             />
           )}

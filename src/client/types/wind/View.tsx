@@ -13,6 +13,7 @@ import { viaMs } from "../../board/isoTurn.ts";
 import { type Look, RoomBoard } from "../../board/RoomBoard";
 import type { Dir } from "../../board/steps.ts";
 import { addMessages, useT } from "../../i18n";
+import { usePrefs } from "../../store/prefs.ts";
 import type { ViewProps } from "../registry";
 import { facingOf, letterOn, stopsOf, viaOf } from "./logic.ts";
 import { cellOf, itemsOf, topOf, under, Ways } from "./Shapes.tsx";
@@ -48,6 +49,7 @@ export default function WindView(props: ViewProps) {
 function WindBoard({ play, cliff }: { play: ViewProps; cliff: Cliff }) {
   const t = useT();
   const game = useMemo(() => gameOf(cliff), [cliff]);
+  const { hideAir } = usePrefs();
 
   // Only a move forward is flown: Undo and Reset just set the walker back.
   // `null`: the first picture, of a play that is over already.
@@ -103,6 +105,7 @@ function WindBoard({ play, cliff }: { play: ViewProps; cliff: Cliff }) {
       w={cliff.w}
       h={cliff.h}
       top={topOf(cliff)}
+      hasAir
       name={t("wind.board")}
       say={say}
       under={under}
@@ -119,21 +122,20 @@ function WindBoard({ play, cliff }: { play: ViewProps; cliff: Cliff }) {
           bump: bump && { dir, n: bump.n },
           came,
           since: last.current.since,
+          isAirHidden: hideAir,
         });
       }}
-      ways={(view, look) => {
+      over={(view, look) => {
         if (game.isWon(look.state)) return null;
         const came = cameBy(look);
         const stops = came && stopsOf(came.cliff, came.from, came.dir);
-        // The ways may be switched on again in the middle of a flight, or later.
-        const flown = performance.now() - last.current.since;
         return (
           <Ways
             key={look.moves}
             cliff={nowOf(cliff, look.state)}
             at={look.state.at}
             view={view}
-            wait={stops ? Math.max(0, viaMs(viaOf(stops)) - flown) : 0}
+            wait={stops ? viaMs(viaOf(stops)) : 0}
           />
         );
       }}
