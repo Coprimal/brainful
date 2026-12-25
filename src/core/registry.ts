@@ -5,6 +5,7 @@ import * as answer from "./types/answer.ts";
 import * as balance from "./types/balance.ts";
 import * as beam from "./types/beam.ts";
 import * as blocks from "./types/blocks.ts";
+import * as bubble from "./types/bubble.ts";
 import * as cards from "./types/cards.ts";
 import * as chess from "./types/chess.ts";
 import * as climb from "./types/climb.ts";
@@ -143,6 +144,7 @@ export const registry = {
   twins,
   sink,
   magnet,
+  bubble,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

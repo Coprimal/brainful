@@ -1,0 +1,46 @@
+{
+  "id": "bb-h01",
+  "type": "bubble",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Lift the crates with a bubble, push them and climb them. Reach the flag.",
+    "vi": "Dùng bong bóng nâng thùng, đẩy và leo lên thùng để tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "In the end a crate has to stand beside the flag, on the low floor. It is the one that stands highest now, on the ledge.",
+      "vi": "Cuối cùng phải có một thùng đứng cạnh lá cờ, dưới sàn thấp. Đó là thùng đang ở cao nhất, trên bệ."
+    },
+    {
+      "en": "The crate at the outer edge is your way back up to the ledge: push it along that edge until it stands beside the highest crate.",
+      "vi": "Thùng ở mép ngoài là lối để bạn quay lại bệ cao: đẩy nó dọc mép tới khi nó đứng cạnh thùng cao nhất."
+    },
+    {
+      "en": "Pushed straight off the ledge, the highest crate is stuck below it. Lift it, push it one cell along the ledge, go round, and pop the bubble only when it is two cells out.",
+      "vi": "Đẩy thẳng khỏi bệ thì thùng cao nhất kẹt lại bên dưới. Nâng nó, đẩy một ô dọc bệ, vòng qua bên kia đẩy ra, đủ hai ô mới cho rơi."
+    }
+  ],
+  "data": {
+    "ground": [
+      "130313",
+      "330000",
+      "120000",
+      "130000",
+      "130000",
+      "220002"
+    ],
+    "items": [
+      "..BS..",
+      "......",
+      ".B....",
+      "......",
+      "B.....",
+      ".....F"
+    ]
+  }
+}

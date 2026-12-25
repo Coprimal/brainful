@@ -33,7 +33,7 @@ import type { ViewProps } from "../types/registry";
 import { Icon } from "../ui/Icon";
 import "./forces-specimen.css";
 
-// Look gate of five planned types, for now on the styleguide only: each shows
+// Look gate of four planned types, for now on the styleguide only: each shows
 // one force just before and just after it acts. Nothing here is a game.
 
 type Vec = readonly [x: number, y: number, z: number];
@@ -63,40 +63,6 @@ const wings = [-1, 1].map((side) => (
     d="M12 -11C15 -24 25 -31 37 -29C39 -28 39 -26 37 -24C39 -22 37 -19 33 -18.5C34 -15.5 30 -13 26 -13.5C24 -10 17 -8 12 -11Z"
   />
 ));
-
-const inBubble = (item: IsoItem): IsoItem => ({
-  ...item,
-  deco: (at, by) => (
-    <>
-      {item.deco?.(at, by)}
-      <g transform={`translate(${xy(at(0.45, 0.45, 0.5))})`}>
-        <circle class="forces-bubble" r={45} />
-        <path class="forces-gleam" d="M-35 -13A37 37 0 0 1 -13 -35" />
-        <path class="forces-gleam" d="M-5 -37.5A37 37 0 0 1 0 -38" />
-        <path class="forces-gleam is-low" d="M36 12A38 38 0 0 1 17 34" />
-      </g>
-    </>
-  ),
-});
-
-/** Where something hangs over the floor. */
-const spot = (x: number, y: number, z: number): IsoItem => ({
-  id: "spot",
-  box: cellBox(x, y, z, z),
-  deco: (at) => {
-    const p = at(0.5, 0.5, 0);
-    const r = 0.44 * UNIT;
-    return (
-      <ellipse
-        class="forces-spot"
-        cx={p.x}
-        cy={p.y}
-        rx={r}
-        ry={r * roundness(at)}
-      />
-    );
-  },
-});
 
 const Ball = ({ p }: { p: Point }) => (
   <g transform={`translate(${xy(p)})`}>
@@ -425,7 +391,6 @@ type Frame = {
 };
 type Scene = { w: number; h: number; top: number; frames: Frame[] };
 
-const RIDE = ground(["0020", "0000", "0000"]);
 const HOP = ground(["0002", "0000", "0000"]);
 const FLY = ground(["1000", "1001", "1000"]);
 const BACK = ground(["0200", "1100", "0000"]);
@@ -445,30 +410,6 @@ const GLIDE: Vec[] = [
 ];
 
 const SCENES: Scene[] = [
-  {
-    w: 4,
-    h: 3,
-    top: 3.5,
-    frames: [
-      {
-        items: [
-          ...RIDE,
-          flagOn([2, 0, 2]),
-          crateOn("crate", [2, 1, 0]),
-          walkerOn([2, 1, 1], { dir: "U" }),
-        ],
-      },
-      {
-        items: [
-          ...RIDE,
-          flagOn([2, 0, 2]),
-          spot(2, 1, 0),
-          inBubble(crateOn("crate", [2, 1, 1])),
-          walkerOn([2, 1, 2], { dir: "U" }),
-        ],
-      },
-    ],
-  },
   {
     w: 4,
     h: 3,

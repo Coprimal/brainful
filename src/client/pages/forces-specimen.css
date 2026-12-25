@@ -47,11 +47,6 @@
   opacity: 0.18;
 }
 
-.forces-spot {
-  fill: var(--board-ink);
-  opacity: 0.2;
-}
-
 .forces-wing {
   fill: color-mix(in oklab, var(--board-path) 24%, var(--board-cell));
   stroke: color-mix(in oklab, var(--board-ink) 24%, var(--board-path));
@@ -62,22 +57,11 @@
   opacity: 0.55;
 }
 
-.forces-bubble {
-  fill: color-mix(in oklab, var(--board-path) 7%, transparent);
-  stroke: color-mix(in oklab, var(--board-path) 65%, var(--board-cell));
-  stroke-width: 1.8;
-}
-
 .forces-gleam {
   fill: none;
   stroke: var(--board-cell);
   stroke-width: 3;
   opacity: 0.95;
-}
-
-.forces-gleam.is-low {
-  stroke-width: 2;
-  opacity: 0.6;
 }
 
 .forces-ball {

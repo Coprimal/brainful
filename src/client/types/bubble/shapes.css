@@ -1,0 +1,89 @@
+/* What a Bubbles board and its guide draw (Shapes.tsx): colors only from
+   --board-*; units are about 1 px. */
+
+.bubble-skin {
+  fill: color-mix(in oklab, var(--board-path) 9%, transparent);
+  stroke: color-mix(in oklab, var(--board-path) 65%, var(--board-cell));
+  stroke-width: 1.8;
+}
+
+.bubble-gleam {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.95;
+}
+
+.bubble-gleam.is-low {
+  stroke-width: 2;
+  opacity: 0.6;
+}
+
+/* It grows round its crate, which goes up at the same time */
+.bubble-ball {
+  transition:
+    opacity 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+/* Over a crate beside the walker: a tap blows its bubble or bursts it */
+.bubble-dot {
+  fill: color-mix(in oklab, var(--board-path) 22%, var(--board-cell));
+  stroke: color-mix(in oklab, var(--board-ink) 18%, var(--board-path));
+  stroke-width: 2;
+}
+
+/* A finger needs more room than the drawing takes */
+.bubble-touch {
+  fill: transparent;
+}
+
+.bubble-dot__gleam,
+.bubble-burst {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.bubble-burst {
+  stroke: color-mix(in oklab, var(--board-ink) 18%, var(--board-path));
+}
+
+/* Under the crate in the air */
+.bubble-shade {
+  fill: var(--board-ink);
+  opacity: 0.2;
+}
+
+/* The key of a crate, once the keys are in use */
+.bubble-key {
+  display: none;
+}
+
+.bubble-key circle {
+  fill: color-mix(in oklab, var(--board-ink) 62%, var(--board-sym-a));
+}
+
+.bubble-key text {
+  fill: var(--board-cell);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+[data-kbd] .bubble-key {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble-ball {
+    transition: opacity 200ms ease;
+  }
+}
