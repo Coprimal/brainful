@@ -18,14 +18,14 @@ import { blockOfLetter, facingOf } from "./logic.ts";
 
 export const DATA: RailsData = {
   ground: ["200", "000", "000"],
-  items: ["F..", ".S.", "..."],
+  items: ["FS.", "...", "..."],
   rails: [{ x: 1, y: 2, z: 0, dir: "U", len: 2 }],
 };
 /** The demo's board (the test checks that the core accepts it). */
 export const BOARD = parseYard(DATA) as Yard;
 
 /** Onto the block, along with it, and up to the flag. */
-export const MOVES = "D1L";
+export const MOVES = "DD1L";
 /** What the hand tries first: the walker stands on the rail. */
 export const WRONG = "1";
 
@@ -48,6 +48,12 @@ const framesOf = (): Frame[] => {
     const { cell, z } = endOf(rail as Rail, s.gone[0] === true);
     return { at: cell, z: z + 1 };
   };
+  /** Where the walker stands. */
+  const spot = (s: State) => {
+    const on = block(s);
+    if (s.at === on.at) return on;
+    return { at: s.at, z: BOARD.ground[s.at] ?? 0 };
+  };
   const out: Frame[] = [
     { state, dir: "D", at: state.at, z: 0, ms: 900 },
     { state, dir: "D", ...block(state), bump: WRONG, ms: 1500 },
@@ -58,7 +64,7 @@ const framesOf = (): Frame[] => {
     out.push({
       state,
       dir: facingOf(MOVES.slice(0, i + 1)),
-      ...(state.at === BOARD.flag ? { at: state.at, z: 2 } : block(state)),
+      ...spot(state),
       ms: isTap ? 1300 : 1000,
     });
   }
@@ -122,8 +128,18 @@ export const RULES: readonly Rule[] = [
   },
   {
     text: {
-      en: "Stand on it and it carries you along, or up.",
-      vi: "Đứng trên khối thì nó chở bạn đi ngang hoặc lên cao.",
+      en: "Tap a block beside you to step onto it.",
+      vi: "Chạm khối ngay bên cạnh để bước lên nó.",
+    },
+    data: row("000", { x: 1, len: 1 }),
+    at: 0,
+    dir: "R",
+    signs: [{ kind: "yes", at: 1, z: 1 }],
+  },
+  {
+    text: {
+      en: "Tap the block under you: it carries you along, or up.",
+      vi: "Chạm khối dưới chân: nó chở bạn sang ngang hoặc lên cao.",
     },
     data: row("00", { dir: "^", len: 1 }),
     at: 0,
@@ -139,16 +155,6 @@ export const RULES: readonly Rule[] = [
     at: 2,
     dir: "L",
     signs: [{ kind: "no", at: 0, z: 1 }],
-  },
-  {
-    text: {
-      en: "Swipe or use the arrow keys to step onto a block.",
-      vi: "Vuốt hoặc dùng phím mũi tên để bước lên một khối.",
-    },
-    data: row("000", { x: 1, len: 1 }),
-    at: 0,
-    dir: "R",
-    signs: [{ kind: "yes", at: 1, z: 1 }],
   },
   {
     text: {
@@ -194,8 +200,8 @@ export const KEYS: readonly KeyRow[] = [
   {
     keys: ["1", "2", "3", "4", "5"],
     text: {
-      en: "Move the block of that number",
-      vi: "Cho khối mang số đó chạy",
+      en: "Move that block, even one beside you",
+      vi: "Cho khối đó chạy, dù ở ngay cạnh",
     },
   },
   {

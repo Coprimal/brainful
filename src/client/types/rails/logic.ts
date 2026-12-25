@@ -1,5 +1,12 @@
 import type { Dir } from "../../../core/iso.ts";
-import type { Yard } from "../../../core/types/rails-sim.ts";
+import { canWalk, topOf } from "../../../core/room.ts";
+import {
+  blocksOf,
+  blockUnder,
+  type State,
+  type Yard,
+} from "../../../core/types/rails-sim.ts";
+import { adjacentDir } from "../../board/steps.ts";
 
 // The pure part of the On Rails board. No DOM, no i18n.
 
@@ -7,10 +14,32 @@ import type { Yard } from "../../../core/types/rails-sim.ts";
 export const blockOfLetter = (letter: string): number =>
   /^\d$/.test(letter) ? Number(letter) - 1 : -1;
 
-/** The move of a tapped item: a block, under the walker or not, always goes. */
-export function letterOn(id: string): string | undefined {
-  const [kind, n] = id.split(" ");
-  return kind === "block" ? String(Number(n) + 1) : undefined;
+/**
+ * The move of a tapped item: a block goes, but one beside the walker is a cell
+ * to step to, like any other, unless it is too high to climb. A tap on the
+ * walker means the block under it.
+ */
+export function letterOn(
+  yard: Yard,
+  { at, gone }: State,
+  id: string,
+): string | undefined {
+  const [kind, i] = id.split(" ");
+  const blocks = blocksOf(yard, gone);
+  const n =
+    kind === "walker"
+      ? blockUnder(yard, blocks, at)
+      : kind === "block"
+        ? Number(i)
+        : -1;
+  if (n < 0) return undefined;
+  const cell = blocks[n]?.cell ?? -1;
+  const step = adjacentDir(yard.w, yard.h, at, cell);
+  const isStep =
+    step !== null &&
+    blockUnder(yard, blocks, cell) === n &&
+    canWalk(topOf(yard, blocks, at), topOf(yard, blocks, cell));
+  return isStep ? step : String(n + 1);
 }
 
 /** The way the walker looks: that of its last step; a ride keeps it. */

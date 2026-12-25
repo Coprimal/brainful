@@ -103,7 +103,7 @@ describe("the walker on a block", () => {
       itemsOf(BOARD, stateOf(gameOf(BOARD), moves), "D").find(
         (i) => i.id === "block 0",
       );
-    const [here, there] = [block("D"), block("D1")];
+    const [here, there] = [block("DD"), block("DD1")];
     expect(there?.via).toMatchObject([
       { y: (here?.box.y0 ?? 0) - (there?.box.y0 ?? 0) },
     ]);
@@ -116,13 +116,42 @@ describe("the walker on a block", () => {
 });
 
 describe("a tap", () => {
-  it("moves a block, and leaves the rest to the steps", () => {
-    expect(letterOn("block 0")).toBe("1");
-    expect(letterOn("block 4")).toBe("5");
-    expect(letterOn("cell 3")).toBeUndefined();
+  const at = (moves: string) => stateOf(gameOf(BOARD), moves);
+
+  it("steps onto a block beside the walker, and sends any other", () => {
+    expect(letterOn(BOARD, at(""), "block 0")).toBe("1");
+    expect(letterOn(BOARD, at("D"), "block 0")).toBe("D");
+    expect(letterOn(BOARD, at("DD"), "block 0")).toBe("1");
+    expect(letterOn(BOARD, at("DD"), "walker")).toBe("1");
+    expect(letterOn(BOARD, at("D"), "walker")).toBeUndefined();
+    expect(letterOn(BOARD, at(""), "cell 3")).toBeUndefined();
     expect([cellOf("cell 3"), cellOf("gem 7"), cellOf("block 2")]).toEqual([
       3, 7, -1,
     ]);
+  });
+
+  it("sends a block beside the walker that is too high to climb", () => {
+    const yard = parseYard({
+      ground: ["003"],
+      items: ["S.F"],
+      rails: [{ x: 1, y: 0, z: 0, dir: "^", len: 2 }],
+    }) as Yard;
+    const { start } = gameOf(yard);
+    expect(letterOn(yard, start, "block 0")).toBe("R");
+    expect(letterOn(yard, { ...start, gone: [true] }, "block 0")).toBe("1");
+  });
+
+  it.each(LEVELS)("%s: is enough to win, without a key", (_id, level) => {
+    const yard = parseYard(level.data) as Yard;
+    const game = gameOf(yard);
+    const taps: Game = {
+      ...game,
+      moves: (s) => {
+        const sent = yard.rails.map((_, n) => letterOn(yard, s, `block ${n}`));
+        return game.moves(s).filter((m) => !m.isUse || sent.includes(m.letter));
+      },
+    };
+    expect(search(taps, taps.start, 60_000).kind).toBe("found");
   });
 });
 

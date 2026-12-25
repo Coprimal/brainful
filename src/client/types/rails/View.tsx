@@ -74,7 +74,7 @@ function RailsBoard({ play, yard }: { play: ViewProps; yard: Yard }) {
       }
       under={(state) => under(yard, state)}
       cellOf={(_, id) => cellOf(id)}
-      letterOfTap={(_, id) => letterOn(id)}
+      letterOfTap={(state, id) => letterOn(yard, state, id)}
       letterOfKey={(_, e) => {
         const n = blockOfLetter(e.key);
         return n >= 0 && n < yard.rails.length ? e.key : undefined;

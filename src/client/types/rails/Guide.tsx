@@ -22,8 +22,8 @@ import { itemsOf, topOf, under } from "./Shapes.tsx";
 export { KEYS as keys } from "./guide-data";
 
 // The On Rails guide: a small board drawn as in the game. The hand first taps a
-// block while the walker stands on its rail, then rides on it; then a picture
-// per rule.
+// block while the walker stands on its rail, then steps onto it and rides; then
+// a picture per rule.
 
 function Demo() {
   const i = useFrame(FRAMES);
