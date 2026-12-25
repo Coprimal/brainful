@@ -6,6 +6,7 @@ import * as balance from "./types/balance.ts";
 import * as beam from "./types/beam.ts";
 import * as blocks from "./types/blocks.ts";
 import * as cards from "./types/cards.ts";
+import * as chess from "./types/chess.ts";
 import * as climb from "./types/climb.ts";
 import type { VerifyResult } from "./types/common.ts";
 import * as cubes from "./types/cubes.ts";
@@ -30,6 +31,7 @@ import * as pegs from "./types/pegs.ts";
 import * as pipes from "./types/pipes.ts";
 import * as push from "./types/push.ts";
 import * as pyramid from "./types/pyramid.ts";
+import * as rails from "./types/rails.ts";
 import * as recall from "./types/recall.ts";
 import * as river from "./types/river.ts";
 import * as robot from "./types/robot.ts";
@@ -48,6 +50,7 @@ import * as swap from "./types/swap.ts";
 import * as trail from "./types/trail.ts";
 import * as twist from "./types/twist.ts";
 import * as water from "./types/water.ts";
+import * as wheel from "./types/wheel.ts";
 import type { Exam } from "./vary.ts";
 
 export type LevelType = {
@@ -134,6 +137,9 @@ export const registry = {
   slice,
   beam,
   water,
+  wheel,
+  rails,
+  chess,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

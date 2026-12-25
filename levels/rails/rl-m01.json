@@ -1,0 +1,67 @@
+{
+  "id": "rl-m01",
+  "type": "rails",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Move the blocks along their rails. Take the gem, then reach the flag.",
+    "vi": "Cho các khối chạy trên ray. Lấy ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The block between the two posts lifts you up to the high floor.",
+      "vi": "Khối đứng giữa hai cột nâng bạn lên khu cao."
+    },
+    {
+      "en": "From the high floor, ride the other two blocks one after the other. The second one stops right beside the gem.",
+      "vi": "Từ khu cao, hãy cưỡi lần lượt hai khối còn lại. Khối thứ hai dừng ngay cạnh viên ngọc."
+    },
+    {
+      "en": "The same two blocks take you back to the high floor, where the flag is.",
+      "vi": "Cũng hai khối đó chở bạn về lại khu cao, nơi có lá cờ."
+    }
+  ],
+  "data": {
+    "ground": [
+      "33300",
+      "33300",
+      "30100",
+      "00000",
+      "00031"
+    ],
+    "items": [
+      "..F..",
+      ".....",
+      ".....",
+      ".....",
+      "S..G."
+    ],
+    "rails": [
+      {
+        "x": 0,
+        "y": 3,
+        "z": 0,
+        "dir": "^",
+        "len": 1
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "z": 1,
+        "dir": "R",
+        "len": 2
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "z": 1,
+        "dir": "D",
+        "len": 1
+      }
+    ]
+  }
+}

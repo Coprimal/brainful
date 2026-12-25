@@ -1,0 +1,89 @@
+/* The chess board's drawings (Shapes.tsx), for the view and the guide. Colors
+   only from --board-* variables. */
+
+.chess-dark {
+  fill: color-mix(in oklab, var(--board-line-strong) 62%, var(--board-cell));
+  pointer-events: none;
+}
+
+.chess-piece {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A light edge round both colors, so that they stay clear on every square */
+.chess-piece__rim {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 10;
+}
+
+.chess-piece__body {
+  fill: var(--board-cell);
+  stroke: var(--board-ink);
+  stroke-width: 4.6;
+}
+
+.chess-piece__lines {
+  fill: none;
+  stroke: var(--board-ink);
+  stroke-width: 4;
+}
+
+.chess-piece__eye {
+  fill: var(--board-ink);
+}
+
+.chess-piece.is-black .chess-piece__body {
+  fill: var(--board-ink);
+}
+
+.chess-piece.is-black .chess-piece__lines {
+  stroke: var(--board-cell);
+  opacity: 0.6;
+}
+
+.chess-piece.is-black .chess-piece__eye {
+  fill: var(--board-cell);
+}
+
+.chess-tint {
+  pointer-events: none;
+}
+
+.chess-tint.is-last {
+  fill: var(--board-sym-a);
+  opacity: 0.24;
+}
+
+.chess-tint.is-way {
+  fill: var(--board-accent);
+  opacity: 0.5;
+}
+
+.chess-tint.is-check {
+  fill: var(--board-error);
+  opacity: 0.5;
+}
+
+.chess-way {
+  fill: var(--board-accent);
+  pointer-events: none;
+}
+
+.chess-way.is-taking {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.08;
+}
+
+.chess-missed {
+  fill: var(--board-error);
+}
+
+.chess-missed path {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 0.055;
+  stroke-linecap: round;
+}

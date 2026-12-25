@@ -11,6 +11,7 @@ import {
 } from "../../core/iso.ts";
 import { addMessages, useT } from "../i18n";
 import { Button } from "../ui/Button";
+import { Icon } from "../ui/Icon";
 import { tick } from "./haptic";
 import { Drawing, type Scene, useBoxes } from "./IsoPicture";
 import { useIsoPointer } from "./isoInput";
@@ -34,6 +35,7 @@ addMessages({
     "iso.rightTip": "Turn right (E, or drag)",
     "iso.upTip": "Turn up (R, or drag)",
     "iso.downTip": "Turn down (F, or drag)",
+    "iso.drag": "Drag with the mouse to turn the board",
     "iso.board": "{name} Q, E, R and F turn the board.",
   },
   vi: {
@@ -45,6 +47,7 @@ addMessages({
     "iso.rightTip": "Xoay phải (E hoặc kéo chuột)",
     "iso.upTip": "Xoay lên (R hoặc kéo chuột)",
     "iso.downTip": "Xoay xuống (F hoặc kéo chuột)",
+    "iso.drag": "Kéo chuột để xoay bàn",
     "iso.board": "{name} Phím Q, E, R và F để xoay bàn.",
   },
 });
@@ -54,6 +57,8 @@ type Props = Scene & {
   name: string;
   /** What changed, for screen readers. */
   say?: string;
+  /** The heights the camera may rest at, from the lowest, when not TILTS. */
+  tilts?: readonly number[];
   /** Only turning is left. */
   review?: boolean;
   onTap?: (id: string) => void;
@@ -82,8 +87,10 @@ function TurnButtons({
   turn,
   lean,
   tiltGoal,
+  tilts,
   children,
 }: Pick<Clock, "turn" | "lean" | "tiltGoal"> & {
+  tilts: readonly number[];
   children?: ComponentChildren;
 }) {
   const t = useT();
@@ -104,7 +111,7 @@ function TurnButtons({
           icon="turnUp"
           label={t("iso.up")}
           data-tip={t("iso.upTip")}
-          aria-disabled={tiltGoal === TILTS[0]}
+          aria-disabled={tiltGoal === tilts[0]}
           onClick={() => lean(-1)}
         />
       </div>
@@ -116,7 +123,7 @@ function TurnButtons({
           icon="turnDown"
           label={t("iso.down")}
           data-tip={t("iso.downTip")}
-          aria-disabled={tiltGoal === TILTS[TILTS.length - 1]}
+          aria-disabled={tiltGoal === tilts[tilts.length - 1]}
           onClick={() => lean(1)}
         />
         <Button
@@ -153,10 +160,12 @@ const dragTurn = (
 });
 
 export function IsoBoard(props: Props) {
-  const { w, h, top, items, review, mark } = props;
+  const { w, h, top, items, review, mark, tilts = TILTS } = props;
   const t = useT();
   const rootRef = useRef<SVGSVGElement>(null) as RefObject<SVGSVGElement>;
-  const [clock, boxes] = useBoxes(items);
+  // Takes the pointer for the board, so that a drag may start on the sign too.
+  const stageRef = useRef<HTMLDivElement>(null) as RefObject<HTMLDivElement>;
+  const [clock, boxes, turns] = useBoxes(items, tilts);
   const view: View = { w, h, top, angle: clock.angle, tilt: clock.tilt };
   const size = viewSize(view, BOARD_MAX);
 
@@ -178,11 +187,12 @@ export function IsoBoard(props: Props) {
       view,
       solid.map((i) => boxes[i] as Box),
       { x: size.x + (x - r.left) * scale, y: size.y + (y - r.top) * scale },
+      solid.map((i) => turns[i]),
     );
     return (hit && items[solid[hit.box] ?? -1]?.id) ?? null;
   };
   const { onTap, onBack, onStep, hasCursor } = props;
-  useIsoPointer(rootRef, {
+  useIsoPointer(stageRef, {
     enabled: !review,
     view: goal,
     pick,
@@ -241,25 +251,40 @@ export function IsoBoard(props: Props) {
       data-side={props.children ? "" : undefined}
       style={{ "--iso-w": `${Math.round(size.px)}px` }}
     >
-      <svg
-        ref={rootRef}
-        class="bf-grid iso__board"
-        viewBox={`${size.x} ${size.y} ${size.width} ${size.height}`}
-        style={{ maxWidth: `${Math.round(size.px)}px` }}
-        role="application"
-        aria-label={t("iso.board", { name: props.name })}
-        tabindex={0}
-        data-state={review ? "review" : "play"}
-        data-taps={props.onTap ? "" : undefined}
-        data-cursor={hasCursor ? "" : undefined}
-        onKeyDown={onKeyDown}
-        onPointerDown={(e) => e.currentTarget.removeAttribute("data-kbd")}
+      <div ref={stageRef} class="iso__stage">
+        <svg
+          ref={rootRef}
+          class="bf-grid iso__board"
+          viewBox={`${size.x} ${size.y} ${size.width} ${size.height}`}
+          role="application"
+          aria-label={t("iso.board", { name: props.name })}
+          tabindex={0}
+          data-state={review ? "review" : "play"}
+          data-taps={props.onTap ? "" : undefined}
+          data-cursor={hasCursor ? "" : undefined}
+          onKeyDown={onKeyDown}
+          onPointerDown={(e) => e.currentTarget.removeAttribute("data-kbd")}
+        >
+          {props.back?.(view)}
+          <Drawing
+            view={view}
+            items={items}
+            boxes={boxes}
+            turns={turns}
+            mark={mark}
+          />
+          {props.over?.(view)}
+        </svg>
+        <span class="iso__drag" data-tip={t("iso.drag")} aria-hidden="true">
+          <Icon name="mouseDrag" size={34} />
+        </span>
+      </div>
+      <TurnButtons
+        turn={turn}
+        lean={lean}
+        tiltGoal={clock.tiltGoal}
+        tilts={tilts}
       >
-        {props.back?.(view)}
-        <Drawing view={view} items={items} boxes={boxes} mark={mark} />
-        {props.over?.(view)}
-      </svg>
-      <TurnButtons turn={turn} lean={lean} tiltGoal={clock.tiltGoal}>
         {props.children}
       </TurnButtons>
       <p class="sr-only" aria-live="polite">

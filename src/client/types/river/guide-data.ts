@@ -24,12 +24,14 @@ export const DEMO: RiverData = {
 export const STEPS: readonly (Kind | "go")[] = [
   "goat",
   "go",
+  "goat",
   "go",
   "cabbage",
   "go",
 ];
-/** The targets' `data-tap`: the arrow has a place on each side. */
-export const TAPS = ["goat", "over", "back", "cabbage", "over"];
+/** The targets' `data-tap`: the arrow has a place on each side, the goat one on
+ * the bank and one in the boat. */
+export const TAPS = ["goat", "over", "goat-off", "back", "cabbage", "over"];
 
 /** The board at the start and after each tap. */
 export const STATES: Play[] = [startOf(DEMO)];
@@ -42,8 +44,8 @@ export const DEMO_TRIPS = submissionOf(DEMO, STATES[STATES.length - 1] as Play);
 
 /** The instruction. */
 export const TEXT: DemoText = {
-  en: "Tap who gets in, then the arrow to row across.",
-  vi: "Chạm để lên thuyền, rồi chạm mũi tên để chèo sang.",
+  en: "Tap who gets in or out, then the arrow to row.",
+  vi: "Chạm để lên hoặc xuống thuyền, rồi chạm mũi tên để chèo.",
 };
 
 export const RULES: Record<"row" | "pair", DemoText> = {

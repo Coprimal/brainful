@@ -1,6 +1,6 @@
 import type { ComponentChildren } from "preact";
 import { type Color, floorAt, hasStar } from "../../../core/types/robot-sim.ts";
-import { colorOf, commandOf, type Frame, TILE } from "./logic.ts";
+import { colorOf, commandOf, type Frame, PLAIN, TILE } from "./logic.ts";
 import "../../board/board.css";
 import "./shapes.css";
 
@@ -171,11 +171,11 @@ export function Code({ code }: { code: string }) {
   );
 }
 
-/** What a tool of the panel shows; "" empties a slot. */
+/** What a tool of the panel shows; "" empties a slot, PLAIN is a white tile. */
 export function Tool({ tool }: { tool: string }) {
   return (
     <>
-      <Code code={tool} />
+      <Code code={tool === PLAIN ? "" : tool} />
       {tool === "" && (
         <path
           class="robot-erase"

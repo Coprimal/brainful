@@ -1,6 +1,6 @@
+import { EYE, FOOT, HEAD, MANE } from "../../board/chessmen.ts";
 import { mixStyle } from "../../board/pathStyle.ts";
 import { type Board, innerHoles, spot } from "./logic.ts";
-import { EYE, FOOT, HEAD, MANE } from "./piece.ts";
 import "../../board/board.css";
 import "./shapes.css";
 

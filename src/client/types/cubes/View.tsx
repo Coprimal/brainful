@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { TILTS_ALL_ROUND } from "../../../core/iso.ts";
 import {
   type CubesData,
   layersOf,
@@ -230,6 +231,7 @@ export default function CubesView(props: ViewProps) {
       <IsoBoard
         {...room}
         items={isWhole ? wholeItems(row, room) : NOTHING}
+        tilts={TILTS_ALL_ROUND}
         name={t("cubes.board")}
         say={`${at + 1}. ${question} ${buildingText(row, locale)} ${layers}`}
         review={review}

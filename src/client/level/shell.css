@@ -16,6 +16,11 @@
   background: var(--bar);
 }
 
+/* How to play stands out from the other tools by its blue icon alone */
+.shell__help .icon {
+  color: var(--sky-600);
+}
+
 .shell__bar .btn--icon .icon {
   width: 20px;
   height: 20px;
@@ -491,11 +496,90 @@
   opacity: 1;
 }
 
+/* The hint sheet: the logo's bulb comes together, then its rays shoot out */
+.dialog.hint {
+  max-width: 300px;
+}
+
+.hint__stage {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  background: var(--sun-50);
+}
+
+.hint__stage[data-off] {
+  background: var(--subtle);
+}
+
 .hint__balance {
-  display: flex;
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.hint__close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+}
+
+.hint__bulb {
+  /* When the first piece moves (party.css) */
+  --start: var(--dur-fast);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 160px;
+  height: 120px;
+}
+
+.hint__bulb .medal {
+  width: 96px;
+  max-width: none;
+}
+
+.hint__rays {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transform-origin: 50% 50%;
+  /* As the last piece lands */
+  animation: hint-rays var(--dur-slow) var(--ease-out)
+    calc(var(--start) + var(--stagger) * 9 + var(--dur-base)) both;
+}
+
+@keyframes hint-rays {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+.hint__body {
   align-items: center;
   gap: var(--space-2);
-  font-weight: var(--weight-medium);
+  text-align: center;
+}
+
+.hint__title {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.hint__go {
+  width: 100%;
+  margin-top: var(--space-2);
 }
 
 .share__text {

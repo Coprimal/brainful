@@ -6,8 +6,12 @@ import {
   facesOf,
   HOME_ANGLE,
   orderBoxes,
+  type Pivot,
   type Point,
   project,
+  type Turn,
+  type Turns,
+  turnedView,
   UNIT,
   type View,
 } from "../../core/iso.ts";
@@ -27,6 +31,8 @@ export type IsoItem = {
   color?: string;
   /** The top's own color. */
   top?: string;
+  /** The bottom's own color, for a camera that goes below. */
+  bottom?: string;
   /** Under 1: see-through. */
   opacity?: number;
   /** Taps go through it. */
@@ -44,10 +50,24 @@ export type IsoItem = {
    * its top.
    */
   upTo?: string;
+  /** Its top glides to a new height; its decoration counts from there. */
+  grows?: boolean;
+  /**
+   * It turns with all that has the same `id`, about the pivot in the middle of
+   * their 3x3 cells. `quarters`: how many it has turned since the start,
+   * clockwise from above, never cut down to under four; `box` is where it is
+   * after them. A piece that glides hands it in while it stands on such a part.
+   */
+  turn?: (Pivot & { id: string; quarters: number }) | undefined;
+  /** It leans that far (cells, steps) and springs back, once for each `n`. */
+  nudge?: (Spot & { n: number }) | undefined;
   /** Called once, with its group, when it comes: hand in a fixed function. */
   onCome?: (el: SVGGElement | null) => void;
-  /** Drawn over the faces, in board units. */
-  deco?: (at: At) => ComponentChildren;
+  /**
+   * Drawn over the faces, in board units. `by`: how far a part that turns is
+   * from where it belongs now (degrees), under 0 on its way there.
+   */
+  deco?: (at: At, by: number) => ComponentChildren;
 };
 
 export type Scene = {
@@ -56,8 +76,8 @@ export type Scene = {
   /** The highest point ever drawn, in steps. */
   top: number;
   items: readonly IsoItem[];
-  /** The item whose top is marked: where a walker stands or the keys are. */
-  mark?: string;
+  /** The items whose top is marked: where walkers stand or the keys are. */
+  mark?: string | readonly string[];
 };
 
 /** A color with some ink in it: a darker side, a line. */
@@ -105,20 +125,66 @@ function Mark({ view, box }: { view: View; box: Box }) {
   );
 }
 
+/** The clock's name of what turns. */
+const turnId = (id: string) => `turn ${id}`;
+
 /** The clock of a scene, and where its boxes are now. */
-export function useBoxes(items: readonly IsoItem[]): [Clock, Box[]] {
+export function useBoxes(
+  items: readonly IsoItem[],
+  tilts?: readonly number[],
+): [Clock, Box[], Turns] {
   const moving: Record<string, Moving> = {};
-  for (const { id, box, room, via, on } of items)
-    if (room !== undefined)
-      moving[id] = { x: box.x0, y: box.y0, z: box.z0, room, via, on };
-  const clock = useIsoClock(moving);
-  const boxes = items.map(({ id, box: b, upTo }) => {
+  for (const { id, box, room, via, on, grows, turn } of items) {
+    if (turn)
+      moving[turnId(turn.id)] = {
+        x: turn.quarters,
+        y: 0,
+        z: 0,
+        room: 0,
+        isTurn: true,
+      };
+    if (grows) moving[id] = { x: box.x0, y: box.y0, z: box.z1, room: 0 };
+    else if (room !== undefined)
+      moving[id] = {
+        x: box.x0,
+        y: box.y0,
+        z: box.z0,
+        room,
+        via,
+        on,
+        turn: turn && {
+          id: turnId(turn.id),
+          x: turn.x - (box.x1 - box.x0) / 2,
+          y: turn.y - (box.y1 - box.y0) / 2,
+        },
+      };
+  }
+  const clock = useIsoClock(moving, tilts);
+  const turns = items.map(({ id, box, room, turn }): Turn | undefined => {
+    if (room !== undefined) {
+      const ride = clock.spot(id)?.ride;
+      return (
+        ride && {
+          ...ride,
+          x: ride.x + (box.x1 - box.x0) / 2,
+          y: ride.y + (box.y1 - box.y0) / 2,
+        }
+      );
+    }
+    if (!turn) return undefined;
+    const { x, y, quarters } = turn;
+    const key = turnId(turn.id);
+    const by = 90 * ((clock.spot(key)?.x ?? quarters) - quarters);
+    return by ? { id: key, x, y, by } : undefined;
+  });
+  const boxes = items.map(({ id, box: b, upTo, grows }) => {
     if (upTo !== undefined) {
       const top = clock.spot(upTo)?.z ?? b.z1;
       return { ...b, z1: Math.max(b.z0, top) };
     }
     const s = clock.spot(id);
     if (!s) return b;
+    if (grows) return { ...b, z1: Math.max(b.z0, s.z) };
     return {
       x0: s.x,
       x1: s.x + b.x1 - b.x0,
@@ -128,7 +194,7 @@ export function useBoxes(items: readonly IsoItem[]): [Clock, Box[]] {
       z1: s.z + b.z1 - b.z0,
     };
   });
-  return [clock, boxes];
+  return [clock, boxes, turns];
 }
 
 /** The faces to draw; of an item with `upTo` see there. */
@@ -157,24 +223,40 @@ export function Drawing({
   view,
   items,
   boxes,
+  turns = [],
   mark,
-}: Pick<Scene, "items" | "mark"> & { view: View; boxes: readonly Box[] }) {
+}: Pick<Scene, "items" | "mark"> & {
+  view: View;
+  boxes: readonly Box[];
+  turns?: Turns;
+}) {
+  const marks = typeof mark === "string" ? [mark] : mark;
   return (
     <>
-      {orderBoxes(view, boxes).map((i) => {
+      {orderBoxes(view, boxes, turns).map((i) => {
         const item = items[i] as IsoItem;
         const box = boxes[i] as Box;
+        const own = turnedView(view, turns[i]);
         const { color, upTo, opacity } = item;
         const isUp = upTo !== undefined;
-        const foot = isUp ? box.z1 : box.z0;
+        const foot = isUp || item.grows ? box.z1 : box.z0;
+        const { nudge } = item;
+        const [o, to] = nudge
+          ? [project(own, 0, 0, 0), project(own, nudge.x, nudge.y, nudge.z)]
+          : [];
         return (
           <g
             key={item.id}
             ref={item.onCome}
+            class={nudge && (nudge.n % 2 ? "iso__nudge" : "iso__nudge is-even")}
+            style={
+              o &&
+              to && { "--nx": `${to.x - o.x}px`, "--ny": `${to.y - o.y}px` }
+            }
             opacity={isUp ? undefined : opacity}
           >
             {color &&
-              facesOn(view, item, box).map((f) => (
+              facesOn(own, item, box).map((f) => (
                 <polygon
                   key={f.side}
                   class="iso__face"
@@ -182,17 +264,18 @@ export function Drawing({
                   opacity={isUp ? opacity : undefined}
                   style={{
                     fill:
-                      f.side === "top"
-                        ? (item.top ?? color)
-                        : ink(color, 20 * f.shade),
+                      (f.side === "top" && item.top) ||
+                      (f.side === "bottom" && item.bottom) ||
+                      ink(color, 20 * f.shade),
                     stroke: ink(color, 30),
                   }}
                 />
               ))}
-            {item.id === mark && <Mark view={view} box={box} />}
+            {marks?.includes(item.id) && <Mark view={own} box={box} />}
             {(!isUp || box.z1 > box.z0) &&
-              item.deco?.((x, y, z) =>
-                project(view, box.x0 + x, box.y0 + y, foot + z),
+              item.deco?.(
+                (x, y, z) => project(own, box.x0 + x, box.y0 + y, foot + z),
+                turns[i]?.by ?? 0,
               )}
           </g>
         );
@@ -226,7 +309,7 @@ export function IsoPicture({
   /** Drawn in front of everything, at grid points. */
   over?: (at: At, view: View) => ComponentChildren;
 }) {
-  const [, boxes] = useBoxes(scene.items);
+  const [, boxes, turns] = useBoxes(scene.items);
   const view: View = { ...scene, angle: HOME_ANGLE };
   // By where things belong, so that nothing shifts while a piece moves.
   const all = scene.items.map((item) => extent(view, item.box));
@@ -247,6 +330,7 @@ export function IsoPicture({
         view={view}
         items={scene.items}
         boxes={boxes}
+        turns={turns}
         mark={scene.mark}
       />
       {over?.((x, y, z) => project(view, x, y, z), view)}

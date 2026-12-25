@@ -25,8 +25,10 @@ export const emptyOf = (d: RobotData): Program =>
 
 export const colorOf = (slot: string): Color | null =>
   COLORS.find((c) => slot.startsWith(c)) ?? null;
+/** The white tool beside the colors: it takes a slot's color off. */
+export const PLAIN = "w";
 /** The command without its color, or "". */
-export const commandOf = (slot: string) => slot.replace(/^[rgb]/, "");
+export const commandOf = (slot: string) => slot.replace(/^[rgbw]/, "");
 export const codeAt = (p: Program, at: Spot) => p[at.row]?.[at.slot] ?? "";
 
 /** What runs and is handed in: a color without a command is nothing yet. */
@@ -42,11 +44,13 @@ function set(p: Program, at: Spot, code: string): Program {
 
 /**
  * A tool used on a slot: a command goes in and the slot keeps its color, a
- * color goes on or, when it is there, off; "" empties the slot.
+ * color goes on or, when it is there, off; PLAIN takes any color off; ""
+ * empties the slot.
  */
 export function use(p: Program, at: Spot, tool: string): Program {
   if (tool === "") return set(p, at, "");
   const code = codeAt(p, at);
+  if (tool === PLAIN) return set(p, at, commandOf(code));
   if (colorOf(tool))
     return set(p, at, (colorOf(code) === tool ? "" : tool) + commandOf(code));
   return set(p, at, (colorOf(code) ?? "") + tool);
@@ -219,10 +223,11 @@ export type Panel = {
 export function panelOf(d: RobotData): Panel {
   const { commands, colors } = toolsOf(d);
   // The colors stand beside the commands where there is room.
-  const beside = colors.length > 0 && commands.length + colors.length < 8;
+  const paints = colors.length > 0 ? [...colors, PLAIN] : [];
+  const beside = paints.length > 0 && commands.length + paints.length < 9;
   const lines = beside
-    ? [[...commands, "", null, ...colors]]
-    : [[...commands, ""], colors].filter((l) => l.length > 0);
+    ? [[...commands, "", null, ...paints]]
+    : [[...commands, ""], paints].filter((l) => l.length > 0);
   const widthOf = (line: (string | null)[]) =>
     line.reduce((sum, tool) => sum + (tool === null ? APART : 1), 0);
   const longest = Math.max(...d.slots);

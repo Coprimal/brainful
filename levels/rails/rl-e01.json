@@ -1,0 +1,43 @@
+{
+  "id": "rl-e01",
+  "type": "rails",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Ride the block along its rail to reach the flag.",
+    "vi": "Cưỡi khối chạy trên ray để tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Step onto the block first, then tap it. It takes you right beside the flag.",
+      "vi": "Bước lên khối trước, rồi chạm vào nó. Nó chở bạn tới ngay cạnh lá cờ."
+    }
+  ],
+  "data": {
+    "ground": [
+      "0002",
+      "0000",
+      "0000",
+      "0000"
+    ],
+    "items": [
+      "...F",
+      "....",
+      "....",
+      "S..."
+    ],
+    "rails": [
+      {
+        "x": 2,
+        "y": 2,
+        "z": 0,
+        "dir": "U",
+        "len": 2
+      }
+    ]
+  }
+}

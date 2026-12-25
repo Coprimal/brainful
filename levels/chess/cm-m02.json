@@ -1,0 +1,34 @@
+{
+  "id": "cm-m02",
+  "type": "chess",
+  "difficulty": "medium",
+  "no": 4,
+  "prompt": {
+    "en": "You play White. Checkmate the black king in two moves.",
+    "vi": "Bạn cầm quân trắng. Chiếu bí vua đen trong hai nước."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The two rooks protect each other when they stand in the same row.",
+      "vi": "Hai xe đứng cùng một hàng thì bảo vệ lẫn nhau."
+    },
+    {
+      "en": "A rook may go right up to the king if the other one guards it.",
+      "vi": "Xe có thể áp sát vua nếu xe kia đang canh cho nó."
+    }
+  ],
+  "data": {
+    "rows": [
+      "...K.",
+      "k....",
+      ".RR..",
+      "..p..",
+      "....."
+    ],
+    "moves": 2
+  }
+}

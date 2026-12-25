@@ -21,8 +21,8 @@
       "vi": "Hãy đi từng tầng. Ở mỗi tầng, xem các lỗ lấy mất khối nào và khối nào đã được tính rồi."
     },
     {
-      "en": "The bottom is painted too, so a cube on the floor has one more painted side than it seems.",
-      "vi": "Mặt đáy cũng được sơn, nên khối nằm sát sàn có thêm một mặt sơn mà bạn không thấy."
+      "en": "The bottom is painted too, so a cube on the floor has one more painted side. Turn the building up to see it from below.",
+      "vi": "Mặt đáy cũng được sơn, nên khối nằm sát sàn có thêm một mặt sơn. Hãy xoay lên để nhìn từ bên dưới."
     }
   ],
   "data": {

@@ -1,0 +1,34 @@
+{
+  "id": "cm-h01",
+  "type": "chess",
+  "difficulty": "hard",
+  "no": 5,
+  "prompt": {
+    "en": "You play White. Checkmate the black king in three moves.",
+    "vi": "Bạn cầm quân trắng. Chiếu bí vua đen trong ba nước."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Your king is close: a rook beside the black king can lean on it.",
+      "vi": "Vua của bạn đang ở gần: xe áp sát vua đen vẫn có vua bảo vệ."
+    },
+    {
+      "en": "The rook alone can't finish. Bring the knight closer in between.",
+      "vi": "Một mình xe không đủ. Hãy đưa mã lại gần ở nước giữa."
+    }
+  ],
+  "data": {
+    "rows": [
+      "...k.",
+      "R....",
+      ".pK..",
+      "..p..",
+      "..N.."
+    ],
+    "moves": 3
+  }
+}

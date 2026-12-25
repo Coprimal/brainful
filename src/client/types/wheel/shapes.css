@@ -1,0 +1,45 @@
+/* What a Turntable board and its guide draw (Shapes.tsx): colors only from
+   --board-*; units are about 1 px. */
+
+.wheel-well {
+  fill: color-mix(in oklab, var(--board-ink) 62%, var(--board-cell));
+}
+
+.wheel-disc {
+  fill: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--board-ink) 40%, var(--board-key-4)) 70%,
+    var(--board-cell)
+  );
+}
+
+.wheel-arrow {
+  fill: var(--board-cell);
+  stroke: color-mix(in oklab, var(--board-ink) 42%, transparent);
+  stroke-width: 1;
+}
+
+.wheel-socket {
+  fill: color-mix(in oklab, var(--board-ink) 72%, var(--board-key-4));
+}
+
+.wheel-pin {
+  fill: color-mix(in oklab, var(--board-ink) 58%, var(--board-key-4));
+}
+
+.wheel-pin.is-top {
+  fill: color-mix(in oklab, var(--board-ink) 34%, var(--board-key-4));
+}
+
+/* The key that turns it, once the keys are in use */
+.wheel-key {
+  display: none;
+  fill: var(--board-cell);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+[data-kbd] .wheel-key {
+  display: block;
+}

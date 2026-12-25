@@ -1,6 +1,7 @@
 import {
-  BASE,
+  CAMERA,
   cellBox,
+  isFromBelow,
   type Point,
   project,
   type View,
@@ -22,8 +23,9 @@ import {
 import { COUNTED, type Room, spread, WHOLE } from "./logic.ts";
 import "./shapes.css";
 
-// What Count the Cubes is drawn with, for the board and the guide: a building
-// on its floor, whole or taken apart, the box it does not fill, and holes.
+// What Count the Cubes is drawn with, for the board and the guide: a building,
+// whole or taken apart, the box it does not fill, and holes. It has no floor:
+// that would hide the bottom, and look like a side without paint.
 
 /** Cells to the left of and behind a building in the middle of its room. */
 const shiftOf = (room: Room, { w, d }: Solid) => ({
@@ -33,18 +35,13 @@ const shiftOf = (room: Room, { w, d }: Solid) => ({
 
 const CUBE = "var(--cubes-cube)";
 const PAINT = "var(--cubes-paint)";
-const FLOOR = "var(--cubes-floor)";
 
-const floorItem = (dx: number, dy: number, { w, d }: Solid): IsoItem => ({
-  id: "floor",
-  box: { x0: dx, x1: dx + w, y0: dy, y1: dy + d, z0: -BASE, z1: 0 },
-  color: FLOOR,
-});
-
-const bareItem = (dx: number, dy: number, x: number, y: number): IsoItem => ({
+/** A place of a layer without a cube. */
+const bareItem = (x: number, y: number): IsoItem => ({
   id: `bare ${x} ${y}`,
-  box: cellBox(dx + x, dy + y, 0, 0),
+  box: cellBox(x, y, 0, 0),
   color: "var(--cubes-cell)",
+  bottom: "var(--cubes-cell)",
 });
 
 /** The building as it stands; a drilled cube without its holes (`Holes`). */
@@ -56,12 +53,12 @@ export function wholeItems(row: Row, room: Room): IsoItem[] {
   const has: Solid["has"] = isFull
     ? (x, y, z) => x >= 0 && x < w && y >= 0 && y < d && z >= 0 && z < top
     : solid.has;
-  const out: IsoItem[] = [floorItem(dx, dy, solid)];
+  const out: IsoItem[] = [];
   for (let y = 0; y < d; y++)
-    for (let x = 0; x < w; x++) {
-      if (!has(x, y, 0)) out.push(bareItem(dx, dy, x, y));
+    for (let x = 0; x < w; x++)
       for (let z = 0; has(x, y, z); z++) {
         const isHidden =
+          z > 0 &&
           has(x + 1, y, z) &&
           has(x - 1, y, z) &&
           has(x, y + 1, z) &&
@@ -74,13 +71,12 @@ export function wholeItems(row: Row, room: Room): IsoItem[] {
           color: row.kind === "painted" ? PAINT : CUBE,
         });
       }
-    }
   return out;
 }
 
-/** On a cube that counts: a dot, flat on its top. */
-const dot = (at: At) => {
-  const p = at(0.5, 0.5, 1);
+/** On a cube that counts: a dot, flat on its top (`z` 1) or its bottom (0). */
+const dot = (at: At, z: number) => {
+  const p = at(0.5, 0.5, z);
   return (
     <ellipse
       class="cubes-dot"
@@ -93,7 +89,12 @@ const dot = (at: At) => {
 };
 
 /** One layer of the building; sides that were inside have no paint. */
-export function layerItems(row: Row, z: number, isCounted: boolean): IsoItem[] {
+export function layerItems(
+  row: Row,
+  z: number,
+  isCounted: boolean,
+  isBelow = false,
+): IsoItem[] {
   const solid = solidOf(row);
   const counts = countedIn(row);
   const isPainted = row.kind === "painted";
@@ -107,7 +108,11 @@ export function layerItems(row: Row, z: number, isCounted: boolean): IsoItem[] {
           box,
           color: isPainted ? PAINT : CUBE,
           top: isPainted && solid.has(x, y, z + 1) ? CUBE : undefined,
-          deco: isPainted && isCounted && counts(x, y, z) ? dot : undefined,
+          bottom: isPainted && z > 0 ? CUBE : undefined,
+          deco:
+            isPainted && isCounted && counts(x, y, z)
+              ? (at) => dot(at, isBelow ? 0 : 1)
+              : undefined,
         });
       else if (row.kind === "missing")
         out.push({
@@ -116,7 +121,7 @@ export function layerItems(row: Row, z: number, isCounted: boolean): IsoItem[] {
           color: "var(--cubes-gap)",
           opacity: 0.5,
         });
-      else out.push(bareItem(0, 0, x, y));
+      else out.push(bareItem(x, y));
     }
   return out;
 }
@@ -136,7 +141,7 @@ function Layers(props: {
   return (
     <g class="cubes-layers">
       {spread(room, row, view.tilt).map(({ z, x, y, scale, caption }) => {
-        const items = layerItems(row, z, isCounted);
+        const items = layerItems(row, z, isCounted, isFromBelow(view));
         return (
           <g key={z}>
             <g transform={`translate(${x} ${y}) scale(${scale})`}>
@@ -186,24 +191,23 @@ function FullBox(props: {
     [x1, y1],
     [x0, y1],
   ] as const;
+  const isBelow = isFromBelow(view);
   const feet = corners.map(([x, y]) => at(x, y, 0));
-  // The corner behind the building is the highest on the screen.
-  const far = feet.reduce(
-    (best, p, i) => (p.y < (feet[best]?.y ?? 0) ? i : best),
-    0,
-  );
+  // The corner behind the building is the highest on the screen, from below the
+  // lowest.
+  const far = feet.reduce((best, p, i) => {
+    const than = feet[best]?.y ?? 0;
+    return (isBelow ? p.y > than : p.y < than) ? i : best;
+  }, 0);
   const posts = corners.flatMap(([x, y], i) =>
     (i === far) === (props.isBack ?? false)
       ? [path([at(x, y, 0), at(x, y, solid.top)])]
       : [],
   );
-  const lid = `${path(corners.map(([x, y]) => at(x, y, solid.top)))}Z`;
-  return (
-    <path
-      class="cubes-box"
-      d={props.isBack ? posts.join("") : posts.join("") + lid}
-    />
-  );
+  // The lid is in front and the foot behind, from below the other way round.
+  const end = (props.isBack ?? false) === isBelow ? solid.top : 0;
+  const edges = `${path(corners.map(([x, y]) => at(x, y, end)))}Z`;
+  return <path class="cubes-box" d={posts.join("") + edges} />;
 }
 
 /** How far one looks into a hole at most, as a share of its width. */
@@ -219,12 +223,13 @@ function Holes(props: {
   const { size, room, view } = props;
   const sin = Math.sin((view.angle * Math.PI) / 180);
   const cos = Math.cos((view.angle * Math.PI) / 180);
+  const up = Math.sin(((view.tilt ?? CAMERA) * Math.PI) / 180);
   const [dx, dy] = [(room.w - size) / 2, (room.h - size) / 2];
   return (
     <>
       {props.holes.map(({ axis, a, b }) => {
         // Edge-on: nothing to see of that side.
-        const near = axis === "x" ? sin : axis === "y" ? cos : 1;
+        const near = axis === "x" ? sin : axis === "y" ? cos : up;
         if (Math.abs(near) < 0.02) return null;
         const face = near > 0 ? size : 0;
         const inward = near > 0 ? -1 : 1;

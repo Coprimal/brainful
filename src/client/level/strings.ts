@@ -42,14 +42,12 @@ addMessages({
     "feedback.problem": "Report a problem",
     "feedback.problemText":
       "Opens a GitHub issue with this level filled in. You need a GitHub account.",
-    "hint.title": "Use a hint?",
-    "hint.text": "It shows the next right step on the board.",
-    "hint.lose": "You lose the +{n} star for solving without hints.",
+    "hint.title": "Need a hint?",
+    "hint.lose": 'You lose the "No hints" bonus',
     "hint.balance": "You have",
-    "hint.use": "Use a hint",
+    "hint.use": "Show me",
     "hint.noStars": "Not enough stars",
-    "hint.earn":
-      "A hint costs {price} star. The first solve of a level earns {min} to {max} stars, and {extra} more without hints.",
+    "hint.earn": "Solve a new level to earn {min} to",
     "share.challenge":
       "Can you solve this one? Brainful · {level} · {difficulty}",
     "share.noHints": "no hints",
@@ -109,14 +107,12 @@ addMessages({
     "feedback.problem": "Báo lỗi",
     "feedback.problemText":
       "Mở một issue trên GitHub, đã điền sẵn thông tin màn này. Bạn cần có tài khoản GitHub.",
-    "hint.title": "Dùng gợi ý?",
-    "hint.text": "Gợi ý sẽ hiện bước đúng tiếp theo ngay trên bàn chơi.",
-    "hint.lose": "Bạn sẽ mất +{n} sao thưởng vì giải không cần gợi ý.",
+    "hint.title": "Cần gợi ý?",
+    "hint.lose": 'Mất thưởng "Không gợi ý"',
     "hint.balance": "Bạn đang có",
-    "hint.use": "Dùng gợi ý",
+    "hint.use": "Xem gợi ý",
     "hint.noStars": "Chưa đủ sao",
-    "hint.earn":
-      "Mỗi gợi ý tốn {price} sao. Lần đầu giải xong một màn được {min} đến {max} sao, thêm {extra} sao nếu không dùng gợi ý.",
+    "hint.earn": "Giải một màn mới để được {min} đến",
     "share.challenge":
       "Bạn giải được màn này không? Brainful · {level} · {difficulty}",
     "share.noHints": "không gợi ý",

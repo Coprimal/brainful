@@ -1,0 +1,23 @@
+/* Look gate of two planned types (DioramaSpecimen.tsx); colors from --board-*. */
+
+.diorama-fold {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 46%, var(--board-key-2));
+  stroke-width: 1.8;
+}
+
+.diorama-seam {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 44%, var(--board-key-2));
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+
+.diorama-seam.is-worn {
+  stroke-width: 1.2;
+  opacity: 0.45;
+}
+
+.diorama-button {
+  fill: color-mix(in oklab, var(--board-ink) 44%, var(--board-key-2));
+}

@@ -1,0 +1,34 @@
+{
+  "id": "cm-e02",
+  "type": "chess",
+  "difficulty": "easy",
+  "no": 2,
+  "prompt": {
+    "en": "You play White. Checkmate the black king in one move.",
+    "vi": "Bạn cầm quân trắng. Chiếu bí vua đen trong một nước."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Look at which squares beside the king the knight guards.",
+      "vi": "Nhìn xem quân mã đang canh những ô nào cạnh vua."
+    },
+    {
+      "en": "Only one move of the queen gives check.",
+      "vi": "Hậu chỉ có đúng một nước chiếu."
+    }
+  ],
+  "data": {
+    "rows": [
+      "k....",
+      ".....",
+      "p.N..",
+      ".....",
+      "Q..K."
+    ],
+    "moves": 1
+  }
+}

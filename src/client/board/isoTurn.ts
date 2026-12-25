@@ -1,5 +1,11 @@
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
-import { CAMERA, HOME_ANGLE, TILTS } from "../../core/iso.ts";
+import {
+  CAMERA,
+  HOME_ANGLE,
+  type Pivot,
+  quarterTurn,
+  TILTS,
+} from "../../core/iso.ts";
 import { prefersStill } from "../help/script.ts";
 
 // The clock of a 3D board: how far it is turned and where its moving pieces
@@ -11,8 +17,11 @@ const TURN_MS = 320;
 const STEP_MS = 160;
 /** More for each step a piece climbs or falls. */
 const RISE_MS = 60;
-/** For each cell or step of a way with stops: a flight, a glide, a ride. */
+/** For each cell or step of a way with stops: a flight, a glide, a ride. It
+ * takes as long as a step at least. */
 const WAY_MS = 90;
+/** For a part of the board that turns by a quarter. */
+const QUARTER_MS = 280;
 /** What a press shows at once, before the first frame. */
 const FRAME_MS = 16;
 
@@ -51,10 +60,25 @@ export function between(a: Spot, b: Spot, f: number, room: number): Spot {
  * where it sets off, each as how far it is from the end. So pieces that go
  * together, one on top of the other, hand in the same. `on`: the piece that
  * lifts it: when only its height changes, it lies on that piece on the way.
+ *
+ * What turns is a piece too: `isTurn`, and x is how many quarters it has gone,
+ * each tap one more, so that the fourth goes on and never spins back. `turn`:
+ * the one a piece stands on, with its pivot as seen from the piece's corner.
  */
 export type Place = Spot & {
   via?: readonly Spot[] | undefined;
   on?: string | undefined;
+  isTurn?: boolean;
+  turn?: (Pivot & { id: string }) | undefined;
+};
+
+/**
+ * Where a piece is drawn. `ride`: turned from there about that pivot, `by`
+ * degrees clockwise. It is that of the step drawn now: the piece may have been
+ * sent on already, off what turns.
+ */
+export type Shown = Spot & {
+  ride?: NonNullable<Place["turn"]> & { by: number };
 };
 
 /** Where every moving piece is, by its id. */
@@ -103,12 +127,27 @@ function along(way: readonly Spot[], f: number): Spot {
   return way[way.length - 1] as Spot;
 }
 
+/** The quarters that what it stands on takes piece `id` round, or 0. */
+function ridden(from: Places, to: Places, id: string): number {
+  const [a, b] = [from[id], to[id]];
+  if (!a || !b?.turn) return 0;
+  const { turn } = b;
+  const by = (to[turn.id]?.x ?? 0) - (from[turn.id]?.x ?? 0);
+  const was = quarterTurn(b, turn, -by);
+  const isRide = a.z === b.z && Math.hypot(was.x - a.x, was.y - a.y) < 0.001;
+  return isRide ? by : 0;
+}
+
 /** How long one piece takes: more for each step up or down. */
 function longOf(a: Spot, b: Place): number {
   if (same(a, b)) return 0;
+  if (b.isTurn) return QUARTER_MS;
   const way = wayOf(a, b);
   return way
-    ? WAY_MS * legsOf(way).reduce((sum, l) => sum + l.long, 0)
+    ? Math.max(
+        STEP_MS,
+        WAY_MS * legsOf(way).reduce((sum, l) => sum + l.long, 0),
+      )
     : STEP_MS + RISE_MS * Math.abs(b.z - a.z);
 }
 
@@ -119,10 +158,12 @@ function longOf(a: Spot, b: Place): number {
  */
 export function send(t: Track, to: Places): Track {
   const from = t.todo[t.todo.length - 1] ?? t.at;
-  const pairs = Object.entries(to).map(([id, b]) => [from[id], b] as const);
-  const isNear = ([a, b]: readonly [Spot | undefined, Place]) =>
+  const pairs = Object.entries(to).map(([id, b]) => [from[id], b, id] as const);
+  const isNear = ([a, b, id]: readonly [Spot | undefined, Place, string]) =>
     a !== undefined &&
-    (Math.abs(b.x - a.x) + Math.abs(b.y - a.y) < 1.001 || wayOf(a, b) !== null);
+    (Math.abs(b.x - a.x) + Math.abs(b.y - a.y) < 1.001 ||
+      wayOf(a, b) !== null ||
+      ridden(from, to, id) !== 0);
   if (pairs.length !== Object.keys(from).length || !pairs.every(isNear))
     return { at: to, todo: [], ms: 0 };
   if (pairs.every(([a, b]) => a !== undefined && same(a, b))) return t;
@@ -153,9 +194,16 @@ export function advance(t: Track, ms: number): Track {
 }
 
 /** Where piece `id` is drawn now. */
-export function shown(t: Track, id: string, room: number): Spot | undefined {
+export function shown(t: Track, id: string, room: number): Shown | undefined {
   const at = t.at[id];
-  const to = t.todo[0]?.[id];
+  const next = t.todo[0];
+  const to = next?.[id];
+  if (next && to?.turn && ridden(t.at, next, id) !== 0) {
+    const turn = to.turn.id;
+    const { x, y, z } = to;
+    const gone = (shown(t, turn, 0)?.x ?? 0) - (next[turn]?.x ?? 0);
+    return { x, y, z, ride: { ...to.turn, by: 90 * gone } };
+  }
   if (!at || !to || same(at, to)) return at;
   const f = Math.min(1, t.ms / longOf(at, to));
   const lift = to.on !== undefined && at.x === to.x && at.y === to.y;
@@ -182,11 +230,9 @@ export const quartersOf = (off: number, by: number) =>
     ? Math.ceil((off - 90 + NEXT) / 90) + 0
     : Math.floor((off + 90 - NEXT) / 90) + 0;
 
-/** The height nearest to `tilt` that a board comes to rest at. */
-const restOf = (tilt: number) =>
-  TILTS.reduce((a, b) => (Math.abs(b - tilt) < Math.abs(a - tilt) ? b : a));
-
-const [LOWEST, HIGHEST] = [Math.min(...TILTS), Math.max(...TILTS)];
+/** The one of `tilts` nearest to `tilt`: there a board comes to rest. */
+const restOf = (tilt: number, tilts: readonly number[]) =>
+  tilts.reduce((a, b) => (Math.abs(b - tilt) < Math.abs(a - tilt) ? b : a));
 
 export type Clock = {
   /** The angle drawn now, and the one the board turns to. */
@@ -205,7 +251,7 @@ export type Clock = {
   drop: () => number;
   isHeld: () => boolean;
   /** Where the piece `id` is drawn now. */
-  spot: (id: string) => Spot | undefined;
+  spot: (id: string) => Shown | undefined;
 };
 
 /** The places a piece may take; `room`: see `between`. */
@@ -226,9 +272,12 @@ type State = {
 const angleOf = (s: State) =>
   s.held ? s.held.at + s.held.by : lerp(s.from, s.goal, easeOut(s.f));
 
-const tiltOf = (s: State) =>
+const tiltOf = (s: State, tilts: readonly number[]) =>
   s.held
-    ? Math.min(HIGHEST, Math.max(LOWEST, s.held.tilt + s.held.down))
+    ? Math.min(
+        Math.max(...tilts),
+        Math.max(Math.min(...tilts), s.held.tilt + s.held.down),
+      )
     : lerp(s.tiltFrom, s.tilt, easeOut(s.f));
 
 const isBusy = (s: State) => s.f < 1 || s.track.todo.length > 0;
@@ -240,9 +289,13 @@ const pass = (s: State, ms: number) => {
 
 /**
  * Hand in where every moving piece belongs now; the clock takes it there from
- * where the picture is. With reduced motion it is there at once.
+ * where the picture is. With reduced motion it is there at once. `tilts`: the
+ * heights the camera may rest at, from the lowest.
  */
-export function useIsoClock(pieces: Record<string, Moving> = {}): Clock {
+export function useIsoClock(
+  pieces: Record<string, Moving> = {},
+  tilts = TILTS,
+): Clock {
   const [, draw] = useState(0);
   const ref = useRef<State>(undefined);
   ref.current ??= {
@@ -255,7 +308,7 @@ export function useIsoClock(pieces: Record<string, Moving> = {}): Clock {
   };
   const state = ref.current;
   const angle = angleOf(state);
-  const tilt = tiltOf(state);
+  const tilt = tiltOf(state, tilts);
 
   const still = prefersStill();
   const wasBusy = isBusy(state);
@@ -281,7 +334,7 @@ export function useIsoClock(pieces: Record<string, Moving> = {}): Clock {
 
   const go = (by: number, tilt: number) => {
     state.from = angleOf(state);
-    state.tiltFrom = tiltOf(state);
+    state.tiltFrom = tiltOf(state, tilts);
     state.tilt = tilt;
     state.held = undefined;
     state.goal += 90 * by;
@@ -289,11 +342,11 @@ export function useIsoClock(pieces: Record<string, Moving> = {}): Clock {
     draw((n) => n + 1);
   };
   const lean = (by: number) =>
-    go(0, TILTS[TILTS.indexOf(state.tilt) + by] ?? state.tilt);
+    go(0, tilts[tilts.indexOf(state.tilt) + by] ?? state.tilt);
   const drag = (by: number, down: number) => {
     const { at, tilt } = state.held ?? {
       at: angleOf(state),
-      tilt: tiltOf(state),
+      tilt: tiltOf(state, tilts),
     };
     state.held = { at, by, tilt, down };
     state.f = 1;
@@ -302,7 +355,7 @@ export function useIsoClock(pieces: Record<string, Moving> = {}): Clock {
   const drop = () => {
     if (!state.held) return 0;
     const by = quartersOf(angleOf(state) - state.goal, state.held.by);
-    go(by, restOf(tiltOf(state)));
+    go(by, restOf(tiltOf(state, tilts), tilts));
     return by;
   };
 

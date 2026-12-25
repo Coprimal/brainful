@@ -1,0 +1,76 @@
+{
+  "id": "rl-h01",
+  "type": "rails",
+  "difficulty": "medium",
+  "no": 3,
+  "prompt": {
+    "en": "Move the blocks along their rails. Take the gem, then reach the flag.",
+    "vi": "Cho các khối chạy trên ray. Lấy ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Never step down to the low floor: every block is too high to climb from there.",
+      "vi": "Đừng nhảy xuống sàn thấp: từ đó không leo lên được khối nào cả."
+    },
+    {
+      "en": "Call the left block to you and ride it to the back. Blocks that stand side by side make a bridge.",
+      "vi": "Gọi khối bên trái tới chỗ bạn rồi cưỡi nó ra phía sau. Các khối đứng cạnh nhau là một cây cầu."
+    },
+    {
+      "en": "The block on the longest rail has to come right beside the left one. First move the block that stands in its way.",
+      "vi": "Khối trên đường ray dài nhất phải tới sát khối bên trái. Hãy dời khối đang chắn đường nó trước."
+    }
+  ],
+  "data": {
+    "ground": [
+      "000000",
+      "000000",
+      "000000",
+      "220002",
+      "220002",
+      "220002"
+    ],
+    "items": [
+      "......",
+      "......",
+      "......",
+      "S.....",
+      ".F...G",
+      "......"
+    ],
+    "rails": [
+      {
+        "x": 5,
+        "y": 0,
+        "z": 2,
+        "dir": "L",
+        "len": 3
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 2,
+        "dir": "D",
+        "len": 2
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "z": 2,
+        "dir": "U",
+        "len": 2
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "z": 2,
+        "dir": "D",
+        "len": 1
+      }
+    ]
+  }
+}

@@ -1,9 +1,10 @@
 /* A badge is unlocked: full screen, in the light tints of the medal's four
    pieces. The pieces come together, the blue one last as in the logo, and then
    bits fly out. Every time here is made of tokens: 0 under reduced motion. */
-.party-backdrop {
+.backdrop.party-backdrop {
   z-index: 70;
   align-items: flex-start;
+  padding: var(--space-4);
   overflow: hidden auto;
 }
 

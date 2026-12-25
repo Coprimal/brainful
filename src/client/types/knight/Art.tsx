@@ -1,6 +1,6 @@
 import { Cut, type MedalShape } from "../../badges/Medal";
+import { EYE, FOOT, HEAD, MANE } from "../../board/chessmen.ts";
 import type { ArtProps } from "../registry.ts";
-import { EYE, FOOT, HEAD, MANE } from "./piece.ts";
 
 // The knight type's signature tile (Home cards, styleguide): a rounded square
 // in a soft Knight's Tour tint; the chess knight on two squares of its board.

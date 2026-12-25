@@ -38,8 +38,10 @@ const HINT_MS = 200;
 const SOLUTION_MS = 420;
 /** A dead end is told once the pieces have landed (ms), the longest flight
  * across a room too. */
-const DEAD_MS = 260;
+const DEAD_MS = 300;
 const FLOWN_MS = 750;
+/** The longest way (cells, steps) that is done in DEAD_MS. */
+const NEAR = 3;
 
 /** A refused move, to be shown each time `n` changes. */
 export type Bump = { letter: string; n: number };
@@ -62,14 +64,19 @@ type Props<State> = {
   /** The highest point ever drawn, in steps. */
   top: number;
   items: (look: Look<State>) => readonly IsoItem[];
-  /** The item the walker stands on. */
-  under: (state: State) => string;
+  /** The item the walker stands on, or those of all walkers. */
+  under: (state: State) => string | readonly string[];
   /** The cell of a tapped item, or -1. */
   cellOf: (state: State, id: string) => number;
   /** The board's label for screen readers, and what the last move did. */
   name: string;
   say: (look: Look<State>) => string;
-  /** The move of a tap, before the one to a neighbor cell; null: no move. */
+  /** What the live region says of a refused move, when the type tells why. */
+  refused?: (letter: string) => string | undefined;
+  /**
+   * The move of a tap, before the one to a neighbor cell; null: no move. What
+   * moves when tapped must leave a way to step onto it with the mouse alone.
+   */
   letterOfTap?: (state: State, id: string) => string | null | undefined;
   /** The move of any key but the arrows, W, A, S, D and Backspace. */
   letterOfKey?: (state: State, e: KeyboardEvent) => string | undefined;
@@ -183,13 +190,31 @@ export function RoomBoard<State extends { at: number }>(props: Props<State>) {
     };
   }, [game, shown]);
   const look: Look<State> = { ...past, moves: shown, bump };
-  const items = props.items(look);
+
+  /** The letter of a tap; one on the walker means what it stands on. */
+  const letterAt = (state: State, id: string) => {
+    if (id !== "walker") return props.letterOfTap?.(state, id);
+    const under = props.under(state);
+    return typeof under === "string"
+      ? props.letterOfTap?.(state, under)
+      : undefined;
+  };
+  // Only then is the walker in the way of a tap on what is behind it.
+  const isTapped = Boolean(letterAt(look.state, "walker"));
+  const items = props
+    .items(look)
+    .map((item) =>
+      isTapped && item.id === "walker" ? { ...item, ghost: false } : item,
+    );
 
   // Looked for once the player rests, never in a press.
   const dead = !review && lostFrom !== null && moves.startsWith(lostFrom);
   useEffect(() => {
     if (review || dead || moves === "" || solved()) return;
-    const wait = items.some((item) => item.via) ? FLOWN_MS : DEAD_MS;
+    const isFar = items.some(({ via }) =>
+      via?.some((v) => Math.hypot(v.x, v.y, v.z) > NEAR),
+    );
+    const wait = isFar ? FLOWN_MS : DEAD_MS;
     const timer = setTimeout(() => setLostFrom(hints.lostFrom(moves)), wait);
     return () => clearTimeout(timer);
   }, [review, dead, moves, hints]); // eslint-disable-line
@@ -212,14 +237,17 @@ export function RoomBoard<State extends { at: number }>(props: Props<State>) {
         top={props.top}
         items={items}
         name={props.name}
-        say={shown === "" ? "" : props.say(look)}
+        say={
+          (bump && props.refused?.(bump.letter)) ??
+          (shown === "" ? "" : props.say(look))
+        }
         review={review}
         mark={props.under(look.state)}
         over={props.over && ((view) => props.over?.(view, look))}
         onStep={go}
         onTap={(id) => {
           const state = stateNow();
-          let letter = props.letterOfTap?.(state, id);
+          let letter = letterAt(state, id);
           if (letter === undefined) {
             // -1 is also the "cell" of a step off the board: not to be asked.
             const cell = props.cellOf(state, id);

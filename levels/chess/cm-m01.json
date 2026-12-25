@@ -1,0 +1,34 @@
+{
+  "id": "cm-m01",
+  "type": "chess",
+  "difficulty": "medium",
+  "no": 3,
+  "prompt": {
+    "en": "You play White. Checkmate the black king in two moves.",
+    "vi": "Bạn cầm quân trắng. Chiếu bí vua đen trong hai nước."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Start with a check that leaves the king a single square.",
+      "vi": "Bắt đầu bằng nước chiếu chỉ chừa cho vua một ô."
+    },
+    {
+      "en": "See where the king will stand, then find the check for the bishop.",
+      "vi": "Hình dung vua sẽ đứng đâu, rồi tìm nước chiếu cho tượng."
+    }
+  ],
+  "data": {
+    "rows": [
+      ".K...",
+      ".....",
+      "...Q.",
+      "p...B",
+      "k...."
+    ],
+    "moves": 2
+  }
+}

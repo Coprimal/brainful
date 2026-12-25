@@ -148,6 +148,33 @@
   }
 }
 
+.room-gem {
+  pointer-events: none;
+}
+
+.room-gem__shade {
+  fill: var(--board-ink);
+  opacity: 0.16;
+}
+
+.room-gem__stone {
+  fill: var(--board-key-3);
+  stroke: color-mix(in oklab, var(--board-ink) 34%, var(--board-key-3));
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.room-gem__light {
+  fill: color-mix(in oklab, var(--board-cell) 45%, var(--board-key-3));
+}
+
+.room-gem__edge {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 28%, var(--board-key-3));
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
 /* A step that can't be made: the walker leans that way and springs back */
 .room-nudge.is-on {
   animation: room-nudge var(--dur-fast) var(--ease-out);

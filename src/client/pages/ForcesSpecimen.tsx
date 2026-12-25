@@ -17,8 +17,9 @@ import {
   type RoomGame,
   topOf,
 } from "../../core/room.ts";
+import { facesOf, line, type OnFace, upright, xy } from "../board/faces.ts";
 import { IsoBoard } from "../board/IsoBoard";
-import { type At, type IsoItem, ink, roundness } from "../board/IsoPicture";
+import { type IsoItem, ink, roundness } from "../board/IsoPicture";
 import type { Spot } from "../board/isoTurn";
 import { RoomBoard } from "../board/RoomBoard";
 import {
@@ -37,33 +38,7 @@ import "./forces-specimen.css";
 
 type Vec = readonly [x: number, y: number, z: number];
 
-const xy = (p: Point) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
-const line = (points: readonly Point[]) =>
-  points.map((p, i) => `${i ? "L" : "M"}${xy(p)}`).join("");
-
-// ---- faces and signs ----------------------------------------------------
-
-type OnFace = (u: number, v: number) => Point;
-
-/** Turned so that u goes to the right and v up: signs are never mirrored. */
-function upright(on: OnFace): OnFace {
-  const [o, u, v] = [on(0, 0), on(1, 0), on(0, 1)];
-  const isMirrored = (u.x - o.x) * (v.y - o.y) - (u.y - o.y) * (v.x - o.x) > 0;
-  return isMirrored ? (a, b) => on(1 - a, b) : on;
-}
-
-/** The three faces of a box that are turned to us; u and v go from 0 to 1. */
-function facesOf(at: At, wide: number, high: number): OnFace[] {
-  const o = at(0, 0, 0);
-  const x = at(1, 0, 0).y > o.y ? wide : 0;
-  const y = at(0, 1, 0).y > o.y ? wide : 0;
-  const faces: OnFace[] = [
-    (u, v) => at(x, u * wide, v * high),
-    (u, v) => at(u * wide, y, v * high),
-    (u, v) => at(u * wide, v * wide, high),
-  ];
-  return faces.map(upright);
-}
+// ---- signs --------------------------------------------------------------
 
 const round = (on: OnFace, r: number, from = 0, to = 360) =>
   line(
@@ -113,9 +88,9 @@ const magnet = (
 
 const inBubble = (item: IsoItem): IsoItem => ({
   ...item,
-  deco: (at) => (
+  deco: (at, by) => (
     <>
-      {item.deco?.(at)}
+      {item.deco?.(at, by)}
       <g transform={`translate(${xy(at(0.45, 0.45, 0.5))})`}>
         <circle class="forces-bubble" r={45} />
         <path class="forces-gleam" d="M-35 -13A37 37 0 0 1 -13 -35" />
@@ -522,7 +497,7 @@ type Frame = {
   items: IsoItem[];
   over?: (view: View) => ComponentChildren;
 };
-type Scene = { w: number; h: number; top: number; frames: Frame[] };
+export type Scene = { w: number; h: number; top: number; frames: Frame[] };
 
 const PULL = ground(["0000", "0000", "0020", "0000"]);
 const RIDE = ground(["0020", "0000", "0000"]);
@@ -754,7 +729,7 @@ const SCENES: Scene[] = [
   },
 ];
 
-function One({ scene, n }: { scene: Scene; n: number }) {
+export function One({ scene, n }: { scene: Scene; n: number }) {
   const [at, setAt] = useState(0);
   const { items, over } = scene.frames[at] as Frame;
   return (
@@ -777,7 +752,7 @@ function One({ scene, n }: { scene: Scene; n: number }) {
               aria-pressed={at === i}
               onClick={() => setAt(i)}
             >
-              {"ABCD"[i]}
+              {"ABCDE"[i]}
             </button>
           ))}
         </div>

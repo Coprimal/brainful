@@ -11,6 +11,7 @@ import { balance } from "./balance/entry.ts";
 import { beam } from "./beam/entry.ts";
 import { blocks } from "./blocks/entry.ts";
 import { cards } from "./cards/entry.ts";
+import { chess } from "./chess/entry.ts";
 import { climb } from "./climb/entry.ts";
 import { cubes } from "./cubes/entry.ts";
 import { fence } from "./fence/entry.ts";
@@ -34,6 +35,7 @@ import { pegs } from "./pegs/entry.ts";
 import { pipes } from "./pipes/entry.ts";
 import { push } from "./push/entry.ts";
 import { pyramid } from "./pyramid/entry.ts";
+import { rails } from "./rails/entry.ts";
 import { recall } from "./recall/entry.ts";
 import { river } from "./river/entry.ts";
 import { robot } from "./robot/entry.ts";
@@ -52,6 +54,7 @@ import { swap } from "./swap/entry.ts";
 import { trail } from "./trail/entry.ts";
 import { twist } from "./twist/entry.ts";
 import { water } from "./water/entry.ts";
+import { wheel } from "./wheel/entry.ts";
 
 // Client side of the puzzle types: one folder per type (`<type>/`), its view
 // and guide loaded lazily so the entry bundle never carries them.
@@ -95,7 +98,12 @@ export type ViewProps = {
   paused: boolean;
 };
 
-export type GuideProps = { locale: Locale };
+export type GuideProps = {
+  locale: Locale;
+  /** The data of the level it is opened on, for a guide that shows only what
+   * the level has; none on the pages of a whole type. */
+  data?: unknown;
+};
 
 /** The art tile's size in px (square); small sizes drop fine detail. */
 export type ArtProps = { size?: number };
@@ -180,6 +188,9 @@ export const clientTypes = {
   slice,
   beam,
   water,
+  wheel,
+  rails,
+  chess,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

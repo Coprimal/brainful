@@ -28,7 +28,7 @@ import { TabTitle } from "../ui/TabTitle";
 import { toast } from "../ui/Toast";
 import { Celebrate } from "./Celebrate";
 import { HintSheet, Stars } from "./Hints";
-import { usePageKeys } from "./page-keys.ts";
+import { usePageKeys, useUndoKey } from "./page-keys.ts";
 import { ResetDialog } from "./ResetDialog";
 import type { PastSolve, Run, RunState } from "./run.ts";
 import { type ShareData, ShareSheet, systemShare } from "./Share";
@@ -185,6 +185,7 @@ export function ShellTopBar(props: TopBarProps) {
           <Button
             variant="icon"
             icon="help"
+            class="shell__help"
             label={t("level.help")}
             data-tip={t("level.help")}
             onClick={props.onHelp}
@@ -390,6 +391,8 @@ export function LevelShell({
   });
   const boardRef = useRef<HTMLDivElement>(null);
   usePageKeys(boardRef, playing && !timeUp);
+  const undo = () => canUndo && setUndoKey((k) => k + 1);
+  useUndoKey(undo, playing && !timeUp);
   const play = useRef<Promise<string>>(undefined);
   const first = useRef(false); // as the play started: saving its solve ends it
   useEffect(() => {
@@ -704,7 +707,7 @@ export function LevelShell({
               variant="secondary"
               icon="undo"
               disabled={frozen || !canUndo}
-              onClick={() => setUndoKey(undoKey + 1)}
+              onClick={undo}
             >
               {t("common.undo")}
             </Button>
@@ -744,7 +747,12 @@ export function LevelShell({
               {t("level.share")}
             </Button>
           )}
-          <Button variant="ghost" icon="help" onClick={openHelp}>
+          <Button
+            variant="ghost"
+            icon="help"
+            class="shell__help"
+            onClick={openHelp}
+          >
             {t("level.helpShort")}
           </Button>
         </span>
@@ -752,6 +760,7 @@ export function LevelShell({
       {helpOpen && help && (
         <HelpDialog
           guide={help.guide}
+          data={level.data}
           complex={help.complex}
           clockRuns={limit !== undefined && started && !done}
           onClose={closeHelp}

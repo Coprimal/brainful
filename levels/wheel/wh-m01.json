@@ -1,0 +1,48 @@
+{
+  "id": "wh-m01",
+  "type": "wheel",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Turn the turntable to make a way. Take the gem, then reach the flag.",
+    "vi": "Xoay bàn xoay để mở đường. Lấy ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-24",
+  "hints": [
+    {
+      "en": "The lowest arm is right beside you. Ride on it to get to the gem's side.",
+      "vi": "Tay đỡ thấp nhất ở ngay cạnh bạn. Hãy cưỡi nó để sang phía viên ngọc."
+    },
+    {
+      "en": "The flag is at height 3, so you have to come from height 2. The arm of height 2 can be climbed from the block of height 1 beside the turntable.",
+      "vi": "Lá cờ ở độ cao 3, nên bạn phải tới từ độ cao 2. Tay đỡ cao 2 leo lên được từ khối cao 1 nằm cạnh bàn xoay."
+    }
+  ],
+  "data": {
+    "ground": [
+      "00033",
+      "00...",
+      "01...",
+      "22...",
+      "22000"
+    ],
+    "items": [
+      "...F.",
+      ".....",
+      ".....",
+      ".....",
+      "G..S."
+    ],
+    "wheels": [
+      {
+        "x": 3,
+        "y": 2,
+        "middle": 0,
+        "arms": "320-"
+      }
+    ]
+  }
+}

@@ -76,6 +76,9 @@
   --iris: #b46efa;
   --orchid: #fa6efa;
   --cyan: #3cc8f0;
+  --ochre: #be9600;
+  --periwinkle: #a08cdc;
+  --royal: #1450aa;
 
   /* Neutrals */
   --page: #ffffff;
@@ -151,6 +154,9 @@
   --accent-slice: var(--iris);
   --accent-beam: var(--orchid);
   --accent-water: var(--cyan);
+  --accent-wheel: var(--ochre);
+  --accent-rails: var(--periwinkle);
+  --accent-chess: var(--royal);
 
   /* Spacing */
   --space-1: 4px;

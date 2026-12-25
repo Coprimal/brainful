@@ -1,0 +1,118 @@
+/* The chess board. The pieces' colors are in shapes.css. */
+
+.chess {
+  width: 100%;
+}
+
+.chess-board {
+  -webkit-touch-callout: none;
+}
+
+.chess-board.is-play .is-live {
+  cursor: pointer;
+}
+
+.chess-men {
+  pointer-events: none;
+}
+
+/* Every move glides, back ones too; a piece let go of starts from the finger */
+.chess-man {
+  transition:
+    transform var(--dur-slow) var(--ease-in-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.chess-man.is-held {
+  transition: none;
+}
+
+/* Taken: it goes as the other one lands */
+.chess-man.is-gone {
+  opacity: 0;
+  transition-delay: 0ms, calc(var(--dur-slow) * 0.7);
+}
+
+.chess-lift,
+.chess-way {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.chess-lift.is-up {
+  transform: scale(1.12);
+}
+
+/* Mated: the king falls over once the piece that mates it has landed */
+.chess-lift.is-mated {
+  transform: rotate(84deg);
+  transition: transform var(--dur-slow) var(--ease-in-out) var(--dur-slow);
+}
+
+.chess-way {
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+.is-over .chess-way {
+  transform: scale(1.35);
+}
+
+.is-over .chess-way.is-taking {
+  transform: scale(1.08);
+}
+
+/* What a move brings about shows once its piece has landed */
+.chess-landed,
+.chess-missed {
+  animation: fade-in var(--dur-fast) var(--ease-out) var(--dur-slow) backwards;
+}
+
+/* The piece a hint points at */
+.chess-hint {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.07;
+  pointer-events: none;
+  animation: chess-hint 700ms var(--ease-out) 2;
+}
+
+@keyframes chess-hint {
+  from {
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+/* A piece that can't move */
+.chess-nudge {
+  animation: chess-nudge var(--dur-base) var(--ease-out);
+}
+
+@keyframes chess-nudge {
+  25% {
+    transform: translateX(-0.06px);
+  }
+
+  60% {
+    transform: translateX(0.05px);
+  }
+}
+
+.chess__note {
+  min-height: calc(var(--text-sm) * 1.5);
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.chess__note[data-lost] {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+}

@@ -2,7 +2,6 @@
 
 .cubes,
 .cubesg {
-  --cubes-floor: var(--board-clue-bg);
   --cubes-cell: var(--board-cell);
   --cubes-cube: color-mix(in oklab, var(--board-key-2) 40%, var(--board-cell));
   --cubes-paint: color-mix(in oklab, var(--board-key-1) 84%, var(--board-cell));

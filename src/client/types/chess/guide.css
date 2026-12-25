@@ -1,0 +1,123 @@
+/* The chess guide: a small board with the game's Undo button under it, a strip
+   beside each rule, and a link to pictures of how the pieces move. */
+
+.chessg-board {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chessg-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 184px;
+}
+
+.chessg-undo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.chessg-strip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 104px;
+}
+
+.chessg-arrow {
+  flex: none;
+  width: 9px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chessg-moves {
+  position: relative; /* the popover hangs on it, and is never wider */
+}
+
+.chessg-moves .help-pop {
+  max-width: 100%;
+}
+
+.chessg-more {
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: calc((var(--text-xs) + var(--text-sm)) / 2); /* 13px */
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.chessg-pieces {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 96px));
+  justify-content: center;
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  text-align: center;
+}
+
+.chessg-pieces li {
+  display: grid;
+  gap: var(--space-1);
+}
+
+/* A move glides, it never fades */
+.demo .chessg-move[data-after],
+.demo .chessg-move[data-during] {
+  opacity: 1;
+  transform: none;
+  transition: transform var(--dur-slow) var(--ease-in-out);
+}
+
+.demo .chessg-move[data-after].is-on,
+.demo .chessg-move[data-during].is-on {
+  transform: translate(var(--dx), var(--dy));
+}
+
+/* Black answers a moment after White's piece has landed, as in the game */
+.demo .chessg-move.is-answer.is-on {
+  transition-delay: calc(var(--dur-slow) + var(--dur-base));
+}
+
+.demo .chessg-missed[data-during].is-on {
+  transition-delay: calc(var(--dur-slow) * 2 + var(--dur-base));
+}
+
+/* Mated: the king falls over */
+.demo .chessg-fall[data-after] {
+  opacity: 1;
+  transform: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--dur-slow) var(--ease-in-out);
+}
+
+.demo .chessg-fall[data-after].is-on {
+  transform: rotate(84deg);
+  transition-delay: var(--dur-slow);
+}
+
+.demo .chessg-landed[data-after].is-on {
+  transition-delay: var(--dur-slow);
+}
