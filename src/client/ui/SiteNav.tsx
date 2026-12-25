@@ -6,6 +6,7 @@ addMessages({
   en: {
     "nav.main": "Main",
     "nav.daily": "Daily",
+    "nav.iq": "IQ",
     "nav.boards": "Leaderboards",
     "nav.shop": "Shop",
     "nav.create": "Create",
@@ -13,6 +14,7 @@ addMessages({
   vi: {
     "nav.main": "Chính",
     "nav.daily": "Hằng ngày",
+    "nav.iq": "IQ",
     "nav.boards": "Xếp hạng",
     "nav.shop": "Cửa hàng",
     "nav.create": "Sáng tạo",
@@ -22,6 +24,7 @@ addMessages({
 const LINKS = [
   ["/", "nav.home", "home"],
   ["/daily", "nav.daily", "calendar"],
+  ["/iq", "nav.iq", "brain"],
   ["/leaderboards", "nav.boards", "trophy"],
   ["/shop", "nav.shop", "bag"],
   ["/create", "nav.create", "pencil"],
