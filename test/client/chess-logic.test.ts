@@ -8,7 +8,9 @@ import { checkText } from "../../src/client/help/script.ts";
 import {
   DEMO,
   ESCAPE,
+  hasPiece,
   KEYS,
+  MOVES,
   PIECES,
   RIGHT,
   RIGHT_TAP,
@@ -178,5 +180,20 @@ describe("chess guide", () => {
             .length,
       ),
     ).toEqual([8, 16, 8, 8, 8, 3]);
+  });
+
+  it("shows only the pieces a level has, of either side", () => {
+    const shown = (rows?: string[]) =>
+      PIECES.filter(({ of }) => hasPiece(rows && { rows, moves: 1 }, of))
+        .map(({ of }) => of)
+        .join("");
+    expect(shown(["k...", "p.N.", "...K"])).toBe("knp");
+    expect(shown(["k...", ".R..", "...K"])).toBe("kr");
+    expect(shown()).toBe("kqrbnp"); // no level: the page of the whole type
+    const rules = RULES.filter(({ of }) =>
+      hasPiece({ rows: ["k..", "..R", "K.."], moves: 1 }, of),
+    );
+    expect(rules).toHaveLength(RULES.length - 1);
+    expect(checkText(MOVES)).toEqual([]);
   });
 });

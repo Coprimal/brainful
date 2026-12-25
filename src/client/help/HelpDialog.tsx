@@ -18,6 +18,8 @@ import "../level/strings";
 
 type Props = {
   guide: ClientType["guide"];
+  /** The level it is opened on; none on the pages of a whole type. */
+  data?: unknown;
   /** The guide has steps: Back and Next show. */
   complex?: boolean;
   /** A countdown runs while the guide is open: say so in one line. */
@@ -25,7 +27,13 @@ type Props = {
   onClose(): void;
 };
 
-export function HelpDialog({ guide, complex, clockRuns, onClose }: Props) {
+export function HelpDialog({
+  guide,
+  data,
+  complex,
+  clockRuns,
+  onClose,
+}: Props) {
   const t = useT();
   const locale = useLocale();
   const ref = useRef<HTMLDivElement>(null);
@@ -89,7 +97,7 @@ export function HelpDialog({ guide, complex, clockRuns, onClose }: Props) {
         <div class="dialog__body">
           {Guide ? (
             <StepsContext.Provider value={steps}>
-              <Guide locale={locale} />
+              <Guide locale={locale} data={data} />
             </StepsContext.Provider>
           ) : failed ? (
             <p class="help-placeholder" role="alert">

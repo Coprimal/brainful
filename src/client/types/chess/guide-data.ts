@@ -1,3 +1,4 @@
+import type { ChessData } from "../../../core/types/chess-sim.ts";
 import type { DemoText, KeyRow } from "../../help/script.ts";
 import type { Band } from "../../help/tap.ts";
 import type { Step } from "./logic.ts";
@@ -30,7 +31,12 @@ export type Strip = {
   mark?: "check" | "missed";
 };
 
-export const RULES: readonly { text: DemoText; strip: Strip }[] = [
+/** `of`: only for a level with this piece. */
+export const RULES: readonly {
+  text: DemoText;
+  strip: Strip;
+  of?: string;
+}[] = [
   {
     text: {
       en: "Check: your piece could take the king next.",
@@ -58,36 +64,58 @@ export const RULES: readonly { text: DemoText; strip: Strip }[] = [
       vi: "Tốt tới hàng cuối thì thành hậu.",
     },
     strip: { rows: ["..", "P."], next: ["Q.", ".."] },
+    of: "p",
   },
 ];
 
 /** How each piece moves: a board with it, and what it can take. */
-export const PIECES: readonly { name: DemoText; rows: string[] }[] = [
+export const PIECES: readonly {
+  name: DemoText;
+  of: string;
+  rows: string[];
+}[] = [
   {
     name: { en: "King", vi: "Vua" },
+    of: "k",
     rows: [".....", ".....", "..K..", ".....", "....."],
   },
   {
     name: { en: "Queen", vi: "Hậu" },
+    of: "q",
     rows: [".....", ".....", "..Q..", ".....", "....."],
   },
   {
     name: { en: "Rook", vi: "Xe" },
+    of: "r",
     rows: [".....", ".....", "..R..", ".....", "....."],
   },
   {
     name: { en: "Bishop", vi: "Tượng" },
+    of: "b",
     rows: [".....", ".....", "..B..", ".....", "....."],
   },
   {
     name: { en: "Knight", vi: "Mã" },
+    of: "n",
     rows: [".....", ".....", "..N..", ".....", "....."],
   },
   {
     name: { en: "Pawn", vi: "Tốt" },
+    of: "p",
     rows: [".....", ".p.p.", "..P..", ".....", "....."],
   },
 ];
+
+/** Whether the level has a piece `of` this kind, of either side; with no level,
+ * the guide is about them all. */
+export const hasPiece = (data: ChessData | undefined, of?: string) =>
+  !of || !data || data.rows.some((row) => row.toLowerCase().includes(of));
+
+/** The link to the pictures of the moves: most players know them. */
+export const MOVES: DemoText = {
+  en: "How do the pieces move?",
+  vi: "Các quân đi thế nào?",
+};
 
 /** The instruction: whose pieces, and the goal. */
 export const TEXT: DemoText = {

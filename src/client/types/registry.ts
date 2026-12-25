@@ -98,7 +98,12 @@ export type ViewProps = {
   paused: boolean;
 };
 
-export type GuideProps = { locale: Locale };
+export type GuideProps = {
+  locale: Locale;
+  /** The data of the level it is opened on, for a guide that shows only what
+   * the level has; none on the pages of a whole type. */
+  data?: unknown;
+};
 
 /** The art tile's size in px (square); small sizes drop fine detail. */
 export type ArtProps = { size?: number };

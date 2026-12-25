@@ -1,5 +1,5 @@
 /* The chess guide: a small board with the game's Undo button under it, a strip
-   beside each rule, and a picture of how each piece moves. */
+   beside each rule, and a link to pictures of how the pieces move. */
 
 .chessg-board {
   display: block;
@@ -44,9 +44,29 @@
   stroke-linejoin: round;
 }
 
+.chessg-moves {
+  position: relative; /* the popover hangs on it, and is never wider */
+}
+
+.chessg-moves .help-pop {
+  max-width: 100%;
+}
+
+.chessg-more {
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: calc((var(--text-xs) + var(--text-sm)) / 2); /* 13px */
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
 .chessg-pieces {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 96px));
+  grid-template-columns: repeat(var(--cols), minmax(0, 96px));
   justify-content: center;
   gap: var(--space-3) var(--space-5);
   margin: 0;

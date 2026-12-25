@@ -1,10 +1,16 @@
 import type { ComponentChildren } from "preact";
+import { useId } from "preact/hooks";
+import type { ChessData } from "../../../core/types/chess-sim.ts";
 import { TapDemo } from "../../help/TapDemo";
+import { usePopover } from "../../help/usePopover";
+import type { Locale } from "../../i18n";
 import { Icon } from "../../ui/Icon";
 import type { GuideProps } from "../registry";
 import {
   DEMO,
   ESCAPE,
+  hasPiece,
+  MOVES,
   PIECES,
   RESTS,
   RIGHT,
@@ -25,7 +31,7 @@ export { KEYS as keys } from "./guide-data";
 
 // The "chess" guide: a small board drawn with the game's own pieces. The hand
 // gives a check the king walks away from, takes it back and mates; then a strip
-// per rule, and how each piece moves.
+// per rule, and a link to how the level's pieces move.
 
 const B = boardOf(DEMO);
 const QUEEN = WRONG.from;
@@ -197,42 +203,73 @@ function Reach({ rows }: { rows: string[] }) {
   );
 }
 
-export default function ChessGuide({ locale }: GuideProps) {
+/** A link that opens the pictures of how the pieces move. */
+function Moves({ locale, data }: { locale: Locale; data?: ChessData }) {
+  const { open, toggle, button, pop } = usePopover();
+  const id = useId();
+  const pieces = PIECES.filter(({ of }) => hasPiece(data, of));
+  // Four stand two by two, else three in a row.
+  const cols = pieces.length === 4 ? 2 : Math.min(pieces.length, 3);
+  return (
+    <div class="chessg-moves">
+      <button
+        ref={button}
+        type="button"
+        class="chessg-more"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={toggle}
+      >
+        {MOVES[locale]}
+      </button>
+      {open && (
+        <div ref={pop} id={id} class="help-pop">
+          <ul class="chessg-pieces" style={{ "--cols": cols }}>
+            {pieces.map(({ name, rows }) => (
+              <li key={name.en}>
+                <Reach rows={rows} />
+                <span>{name[locale]}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function ChessGuide({ locale, data }: GuideProps) {
+  const level = data as ChessData | undefined;
   return (
     <>
       <TapDemo locale={locale} text={TEXT} taps={TAPS} bands={RESTS}>
         <Demo />
       </TapDemo>
       <ul class="guide-rules">
-        {RULES.map(({ text, strip: { rows, next, mark } }) => (
-          <li key={text.en}>
-            <span class="chessg-strip" aria-hidden="true">
-              <Still rows={rows} cell={21} mark={mark} />
-              {next && (
-                <>
-                  <svg
-                    class="chessg-arrow"
-                    viewBox="0 0 10 10"
-                    aria-hidden="true"
-                  >
-                    <path d="M1.500 5H8.500M5.700 2.200L8.500 5L5.700 7.800" />
-                  </svg>
-                  <Still rows={next} cell={21} />
-                </>
-              )}
-            </span>
-            <span>{text[locale]}</span>
-          </li>
-        ))}
+        {RULES.filter(({ of }) => hasPiece(level, of)).map(
+          ({ text, strip: { rows, next, mark } }) => (
+            <li key={text.en}>
+              <span class="chessg-strip" aria-hidden="true">
+                <Still rows={rows} cell={21} mark={mark} />
+                {next && (
+                  <>
+                    <svg
+                      class="chessg-arrow"
+                      viewBox="0 0 10 10"
+                      aria-hidden="true"
+                    >
+                      <path d="M1.500 5H8.500M5.700 2.200L8.500 5L5.700 7.800" />
+                    </svg>
+                    <Still rows={next} cell={21} />
+                  </>
+                )}
+              </span>
+              <span>{text[locale]}</span>
+            </li>
+          ),
+        )}
       </ul>
-      <ul class="chessg-pieces">
-        {PIECES.map(({ name, rows }) => (
-          <li key={name.en}>
-            <Reach rows={rows} />
-            <span>{name[locale]}</span>
-          </li>
-        ))}
-      </ul>
+      <Moves locale={locale} data={level} />
     </>
   );
 }
