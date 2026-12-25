@@ -309,7 +309,7 @@
 }
 
 /* The "?" that opens what there is to know: in the first card's corner, and
-   beside a heading */
+   right after a heading */
 .iq-hero > .iq-hero__help {
   position: absolute;
   top: var(--space-2);
@@ -321,8 +321,7 @@
 .iq-levels__head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
+  gap: var(--space-1);
 }
 
 .iq-about {
