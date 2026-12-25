@@ -12,6 +12,7 @@ import * as chess from "./types/chess.ts";
 import * as climb from "./types/climb.ts";
 import type { VerifyResult } from "./types/common.ts";
 import * as cubes from "./types/cubes.ts";
+import * as eras from "./types/eras.ts";
 import * as faces from "./types/faces.ts";
 import * as fence from "./types/fence.ts";
 import * as flags from "./types/flags.ts";
@@ -160,6 +161,7 @@ export const registry = {
   lift,
   faces,
   tetra,
+  eras,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

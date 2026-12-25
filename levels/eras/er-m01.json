@@ -1,0 +1,37 @@
+{
+  "id": "er-m01",
+  "type": "eras",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "A crate on a sapling in the past means no tree now. Reach the flag in the present.",
+    "vi": "Ngày xưa có thùng đè lên mầm cây thì ngày nay không có cây. Hãy tới lá cờ ở ngày nay."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The way to the flag leads through the tree and over the ruin beside the flag. In the past, put the crate on the sapling.",
+      "vi": "Đường tới lá cờ đi qua chỗ cái cây, rồi qua đống đổ nát cạnh lá cờ. Ngày xưa, hãy đặt thùng lên mầm cây."
+    },
+    {
+      "en": "You start on the wrong side of the crate. In the present, push it to the right edge and go down into the corner below it. Then jump, step up, and push the crate left until it is below the sapling.",
+      "vi": "Lúc đầu bạn đứng sai phía của thùng. Ở ngày nay, đẩy nó tới mép phải rồi đi xuống góc bên dưới nó. Sau đó nhảy về ngày xưa, bước lên và đẩy thùng sang trái tới khi nó ở ngay dưới mầm cây."
+    },
+    {
+      "en": "To push it up you must get below it. In the present, push it one more cell to the left and step down. Then jump, and push it up onto the sapling.",
+      "vi": "Muốn đẩy thùng lên, bạn phải đứng dưới nó. Ở ngày nay, đẩy nó thêm một ô sang trái rồi bước xuống. Sau đó nhảy về ngày xưa và đẩy nó lên mầm cây."
+    }
+  ],
+  "data": {
+    "rows": [
+      "#.##.",
+      "Fr#..",
+      "#t#.#",
+      ".S.B.",
+      "..#.."
+    ]
+  }
+}

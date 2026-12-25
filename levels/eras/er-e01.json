@@ -1,0 +1,36 @@
+{
+  "id": "er-e01",
+  "type": "eras",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Jump between two times. A crate you push in the past stands elsewhere now. Reach the flag in the present.",
+    "vi": "Nhảy qua lại giữa ngày xưa và ngày nay. Thùng bạn đẩy ngày xưa thì ngày nay nằm ở chỗ khác. Hãy tới lá cờ ở ngày nay."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "A tree blocks the way now. In the past it is only a sapling, and it can't grow while a crate stands on it.",
+      "vi": "Ngày nay có một cái cây chắn đường. Ngày xưa nó mới là mầm cây, và nó không lớn lên được khi có thùng đè lên."
+    },
+    {
+      "en": "Jump to the past and push the crate to the left, onto the sapling.",
+      "vi": "Nhảy về ngày xưa rồi đẩy thùng sang trái, đè lên mầm cây."
+    },
+    {
+      "en": "Back in the present, go in from below, where the wall has fallen, and push the crate up until the flag is beside you.",
+      "vi": "Trở lại ngày nay, đi vào từ phía dưới, chỗ bức tường đã đổ, rồi đẩy thùng lên tới khi lá cờ ở ngay cạnh bạn."
+    }
+  ],
+  "data": {
+    "rows": [
+      "#.#.",
+      "F.#.",
+      "#tBS",
+      ".r.."
+    ]
+  }
+}

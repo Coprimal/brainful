@@ -1,0 +1,193 @@
+/* The drawings of Then and Now (Shapes.tsx), for the view and the guide.
+   Colors only from --board-* variables; units are cell units (1px is one cell
+   inside the board's SVG). */
+
+.eras-at,
+.eras-bricks,
+.eras-sprout,
+.eras-tree,
+.eras-flag {
+  pointer-events: none;
+}
+
+/* The walker and a pushed crate glide together; a held arrow retargets the
+   transition at once and never queues behind */
+.eras-at {
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.eras-crate {
+  --eras-edge: color-mix(in oklab, var(--board-ink) 32%, var(--board-sym-a));
+  fill: none;
+  stroke: var(--eras-edge);
+  stroke-width: 0.045;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.eras-crate__box {
+  fill: color-mix(in oklab, var(--board-sym-a) 62%, var(--board-cell));
+}
+
+.eras-walker__body {
+  fill: var(--board-path);
+  stroke: color-mix(in oklab, var(--board-ink) 32%, var(--board-path));
+  stroke-width: 0.04;
+}
+
+.eras-walker__eyes {
+  fill: var(--board-cell);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.eras-ring {
+  fill: none;
+}
+
+.eras-ring__under {
+  stroke: var(--board-cell);
+  stroke-width: 0.15;
+  opacity: 0.85;
+}
+
+.eras-ring__dash {
+  stroke: color-mix(in oklab, var(--board-ink) 22%, var(--board-path));
+  stroke-width: 0.07;
+  stroke-dasharray: 0.14 0.0862;
+}
+
+.eras-flag {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.eras-flag__disc {
+  fill: color-mix(in oklab, var(--board-accent) 16%, var(--board-cell));
+  stroke: none;
+}
+
+.eras-flag__cloth {
+  fill: var(--board-accent);
+  stroke-width: 0.03;
+}
+
+.eras-flag.is-faint {
+  stroke: color-mix(in oklab, var(--board-accent) 60%, var(--board-cell));
+  stroke-width: 0.035;
+}
+
+.eras-flag.is-faint .eras-flag__disc {
+  fill: none;
+  stroke: inherit;
+  stroke-width: 0.03;
+  stroke-dasharray: 0.09 0.08;
+}
+
+.eras-flag.is-faint .eras-flag__cloth {
+  fill: none;
+}
+
+.eras-sprout,
+.eras-tree {
+  --eras-green: color-mix(
+    in oklab,
+    var(--board-mark-green) 88%,
+    var(--board-ink)
+  );
+}
+
+.eras-sprout {
+  fill: var(--eras-green);
+}
+
+.eras-sprout__soil {
+  fill: color-mix(in oklab, var(--board-mark-green) 20%, var(--board-cell));
+}
+
+.eras-sprout__stem {
+  fill: none;
+  stroke: var(--eras-green);
+  stroke-width: 0.06;
+  stroke-linecap: round;
+}
+
+/* In the present the sapling is only a trace: a tree or a crate is there, or
+   the floor that a crate kept open */
+.eras-past {
+  opacity: 0.4;
+}
+
+.eras-tree {
+  fill: var(--eras-green);
+}
+
+.eras-tree__tile {
+  fill: color-mix(in oklab, var(--board-mark-green) 34%, var(--board-cell));
+}
+
+.eras-tree__trunk {
+  fill: color-mix(in oklab, var(--board-ink) 55%, var(--board-sym-a));
+}
+
+/* A tree grows or goes at the same moment as the crate leaves or comes */
+.eras-grow {
+  opacity: 0;
+  transform: scale(0.9);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.eras-grow.is-tree {
+  opacity: 1;
+  transform: none;
+}
+
+.eras-bricks {
+  fill: color-mix(in oklab, var(--board-wall) 58%, var(--board-cell));
+}
+
+.eras-bricks__joints {
+  fill: color-mix(in oklab, var(--board-wall) 20%, var(--board-cell));
+}
+
+/* A push that a crate refused, or a jump that the ring did */
+.eras-shake {
+  animation: eras-shake var(--dur-base) var(--ease-out);
+}
+
+@keyframes eras-shake {
+  25% {
+    transform: translateX(-0.06px);
+  }
+
+  50% {
+    transform: translateX(0.06px);
+  }
+
+  75% {
+    transform: translateX(-0.03px);
+  }
+}
+
+/* Less motion: things are at their new place at once, only fades stay */
+@media (prefers-reduced-motion: reduce) {
+  .eras-at,
+  .eras-walker__eyes {
+    transition: none;
+  }
+
+  .eras-grow {
+    transform: none;
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+
+  .eras-shake {
+    animation: none;
+  }
+}
