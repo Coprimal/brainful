@@ -8,6 +8,7 @@ import {
   parseBoard,
   step,
 } from "../../../core/types/climb-sim.ts";
+import { useCheer } from "../../board/Cheer";
 import { DeadLine } from "../../board/DeadLine";
 import { IsoBoard } from "../../board/IsoBoard";
 import type { Bump } from "../../board/RoomPieces";
@@ -55,8 +56,8 @@ addMessages({
 /** One step of a hint, and of admin's solution, played back (ms). */
 const HINT_MS = 200;
 const SOLUTION_MS = 420;
-/** A dead end is told once the pieces have landed (ms). */
-const DEAD_MS = 260;
+/** By then the pieces have landed (ms): a dead end is told, or a win. */
+const LAND_MS = 260;
 
 export default function ClimbView(props: ViewProps) {
   const board = useMemo(() => parseBoard(props.level.data), [props.level.data]);
@@ -73,6 +74,7 @@ function ClimbBoard(props: ViewProps & { board: Board }) {
   );
   const now = useRef(moves);
   const [shake, setShake] = useState(false);
+  const [isWon, setIsWon] = useState(false); // in this play, not one before
   const [bump, setBump] = useState<Bump | null>(null);
   // A play that ends out of reach of the flag; every longer play is lost too.
   // Undone, the push or way down before it is looked at again.
@@ -82,6 +84,7 @@ function ClimbBoard(props: ViewProps & { board: Board }) {
     props.revealed ? SOLUTION_MS : HINT_MS,
     props.revealed ? moves.length : 0,
   );
+  const cheer = useCheer(isWon && left === 0, LAND_MS);
 
   const show = (next: string) => {
     now.current = next;
@@ -111,7 +114,8 @@ function ClimbBoard(props: ViewProps & { board: Board }) {
   // On the flag: submitted at once, while the picture may still walk there.
   useEffect(() => {
     if (review || !solved()) return;
-    if (!onSubmit({ moves }).ok) setShake(true);
+    if (onSubmit({ moves }).ok) setIsWon(true);
+    else setShake(true);
   }, [moves]); // eslint-disable-line
 
   // Review shows the end; admin's solution plays from the start, over and over.
@@ -129,6 +133,7 @@ function ClimbBoard(props: ViewProps & { board: Board }) {
     show("");
     play(0);
     setShake(false);
+    setIsWon(false);
   }, [resetKey]); // eslint-disable-line
 
   const lastUndo = useRef(undoKey);
@@ -166,7 +171,7 @@ function ClimbBoard(props: ViewProps & { board: Board }) {
     const timer = setTimeout(() => {
       if (!isDead(board, stateOf(board, risk))) return;
       setDeadFrom((d) => (d !== null && risk.startsWith(d) ? d : risk));
-    }, DEAD_MS);
+    }, LAND_MS);
     return () => clearTimeout(timer);
   }, [board, review, risk]); // eslint-disable-line
   const dead = !review && deadFrom !== null && moves.startsWith(deadFrom);
@@ -184,6 +189,7 @@ function ClimbBoard(props: ViewProps & { board: Board }) {
     <div
       class={shake ? "climb anim-shake" : "climb"}
       data-lost={dead ? "" : undefined}
+      data-cheer={cheer}
       onAnimationEnd={(e) => {
         if (e.animationName === "shake") setShake(false);
       }}
@@ -207,6 +213,7 @@ function ClimbBoard(props: ViewProps & { board: Board }) {
             : ""
         }
         review={review}
+        isCheering={cheer === "now"}
         mark={under(board, state)}
         onStep={go}
         onTap={(id) => {

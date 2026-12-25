@@ -13,8 +13,10 @@ import {
   viewSize,
 } from "../../core/iso.ts";
 import { addMessages, useT } from "../i18n";
+import { setPrefs, usePrefs } from "../store/prefs.ts";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
+import { Cheer } from "./Cheer";
 import { tick } from "./haptic";
 import { Drawing, hiddenOf, type Scene, useBoxes } from "./IsoPicture";
 import { useIsoPointer } from "./isoInput";
@@ -42,6 +44,9 @@ addMessages({
     "iso.step": "Go ({key})",
     "iso.stepTip": "Go this way ({key})",
     "iso.drag": "Drag with the mouse to turn the board",
+    "iso.ways": "Ways",
+    "iso.hideWays": "Hide the ways",
+    "iso.showWays": "Show the ways",
     "iso.board": "{name} Q, E, R and F turn the board.",
   },
   vi: {
@@ -56,6 +61,9 @@ addMessages({
     "iso.step": "Đi ({key})",
     "iso.stepTip": "Đi hướng này ({key})",
     "iso.drag": "Kéo chuột để xoay bàn",
+    "iso.ways": "Đường đi",
+    "iso.hideWays": "Ẩn đường đi",
+    "iso.showWays": "Hiện đường đi",
     "iso.board": "{name} Phím Q, E, R và F để xoay bàn.",
   },
 });
@@ -110,6 +118,14 @@ type Props = Scene & {
   over?: (view: View) => ComponentChildren;
   /** In the top left corner, over the board. */
   corner?: ComponentChildren;
+  /**
+   * The type draws ways, of a ball or a glide: a switch in the top right corner
+   * hides them, on every board (`hideWays` in the preferences, for the type to
+   * heed).
+   */
+  hasWays?: boolean;
+  /** Fireworks: somebody has just got there. */
+  isCheering?: boolean;
   /** Between the turn buttons; beside the board on a wide screen. */
   children?: ComponentChildren;
 };
@@ -202,6 +218,32 @@ function StepButtons(props: { view: View; onStep: (dir: Dir) => void }) {
         );
       })}
     </div>
+  );
+}
+
+/** Shows or hides the ways a type draws; `onDone`: after a click. */
+function WaysSwitch({ onDone }: { onDone: () => void }) {
+  const t = useT();
+  const { hideWays } = usePrefs();
+  return (
+    <button
+      type="button"
+      class="iso__ways"
+      role="switch"
+      aria-checked={!hideWays}
+      aria-label={t("iso.ways")}
+      data-tip={t(hideWays ? "iso.showWays" : "iso.hideWays")}
+      // A press there is not one on the board behind it.
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={(e) => {
+        setPrefs({ hideWays: !hideWays });
+        // `detail`: 0 from the keyboard, which stays on the button.
+        if (e.detail > 0) onDone();
+      }}
+    >
+      <Icon name="ways" size={18} />
+      <span class="iso__ways-track" />
+    </button>
   );
 }
 
@@ -401,9 +443,17 @@ export function IsoBoard(props: Props) {
           {props.over?.(view)}
         </svg>
         {props.corner && <div class="iso__corner">{props.corner}</div>}
-        <span class="iso__drag" data-tip={t("iso.drag")} aria-hidden="true">
-          <Icon name="mouseDrag" size={34} />
-        </span>
+        <div class="iso__tools">
+          {props.hasWays && (
+            <WaysSwitch
+              onDone={() => rootRef.current?.focus({ preventScroll: true })}
+            />
+          )}
+          <span class="iso__drag" data-tip={t("iso.drag")} aria-hidden="true">
+            <Icon name="mouseDrag" size={34} />
+          </span>
+        </div>
+        {props.isCheering && <Cheer />}
       </div>
       <TurnButtons
         turn={turn}

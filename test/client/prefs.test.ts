@@ -8,6 +8,7 @@ const OFF = {
   hideStats: false,
   quickHint: false,
   only3d: false,
+  hideWays: false,
   difficulties: ["easy", "medium", "hard"],
 };
 

@@ -242,6 +242,10 @@ function Walker(props: Wear & { at: At }) {
                     r={2}
                   />
                   <path class="room-cross" d="M-2 -2L2 2M2 -2L-2 2" />
+                  <path
+                    class="room-happy"
+                    d="M-2.900 1.500L0 -2.400L2.900 1.500"
+                  />
                 </g>
               ))}
             </g>
@@ -253,7 +257,7 @@ function Walker(props: Wear & { at: At }) {
             d={`M${-r * 1.35} -2a${r * 1.35} ${low * 1.35} 0 0 0 ${2.7 * r} 0`}
           />
         )}
-        {beside}
+        {beside && <g class="room-beside">{beside}</g>}
       </g>
     </g>
   );

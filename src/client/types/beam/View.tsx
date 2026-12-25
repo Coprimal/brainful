@@ -11,6 +11,7 @@ import {
 } from "../../../core/types/beam-sim.ts";
 import { IsoBoard } from "../../board/IsoBoard";
 import { addMessages, useT } from "../../i18n";
+import { usePrefs } from "../../store/prefs.ts";
 import type { ViewProps } from "../registry";
 import { nextHint, pillarFrom, reviewTurns, withTurn } from "./logic.ts";
 import {
@@ -58,6 +59,7 @@ function BeamBoard(props: ViewProps & { board: Board }) {
   const [cursor, setCursor] = useState({ pillar: 0, isShown: false });
   const [shake, setShake] = useState(false);
   const spins = useSpins(setting);
+  const { hideWays } = usePrefs();
 
   const show = (next: Setting) => {
     now.current = next;
@@ -126,7 +128,7 @@ function BeamBoard(props: ViewProps & { board: Board }) {
         w={roomOf(board.n)}
         h={roomOf(board.n)}
         top={topOf()}
-        items={itemsOf(board, setting, { spins })}
+        items={itemsOf(board, setting, { spins, isDark: hideWays })}
         name={t("beam.board")}
         resetKey={resetKey}
         say={[
@@ -141,7 +143,10 @@ function BeamBoard(props: ViewProps & { board: Board }) {
         ].join(" ")}
         review={review}
         mark={cursor.isShown && !review ? floorOf(cursor.pillar) : undefined}
-        over={(view) => <Covered board={board} setting={setting} view={view} />}
+        over={(view) =>
+          !hideWays && <Covered board={board} setting={setting} view={view} />
+        }
+        hasWays
         hasCursor
         onTap={(id) => tap(pillarOf(id), false)}
         onStep={(dir) =>

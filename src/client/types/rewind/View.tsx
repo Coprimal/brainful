@@ -97,7 +97,7 @@ function RewindBoard({ play, yard }: { play: ViewProps; yard: Yard }) {
       items={({ state, moves, before, bump }) =>
         itemsOf(yard, state, moves, { bump, back: backOf(moves, before) })
       }
-      over={(view, { state }) => (
+      ways={(view, { state }) => (
         <WaysBack yard={yard} state={state} view={view} />
       )}
     />

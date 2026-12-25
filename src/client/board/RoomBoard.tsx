@@ -8,8 +8,10 @@ import {
   replayRoom,
 } from "../../core/room.ts";
 import { addMessages, useT } from "../i18n";
+import { usePrefs } from "../store/prefs.ts";
 import type { ViewProps } from "../types/registry";
 import { toast } from "../ui/Toast";
+import { useCheer } from "./Cheer";
 import { DeadLine } from "./DeadLine";
 import { IsoBoard } from "./IsoBoard";
 import type { IsoItem } from "./IsoPicture";
@@ -91,6 +93,8 @@ type Props<State> = {
   letterOfShift?: (dir: Dir) => string;
   /** Drawn in front of the boxes, at every angle of a turn. */
   over?: (view: View, look: Look<State>) => ComponentChildren;
+  /** The same for the ways things would go, which the player can hide. */
+  ways?: (view: View, look: Look<State>) => ComponentChildren;
   /** For a mouse: a button for each step, see IsoBoard. */
   hasArrows?: boolean;
   /** Between the turn buttons; beside the board on a wide screen. */
@@ -117,6 +121,8 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
   );
   const now = useRef(moves);
   const [shake, setShake] = useState(false);
+  const [isWon, setIsWon] = useState(false); // in this play, not one before
+  const { hideWays } = usePrefs();
   const [bump, setBump] = useState<Bump | null>(null);
   // The play after which nothing wins; every longer one is lost too.
   const [lostFrom, setLostFrom] = useState<string | null>(null);
@@ -156,7 +162,8 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
   // Won: submitted at once, while the picture may still walk there.
   useEffect(() => {
     if (review || !solved()) return;
-    if (!onSubmit({ moves }).ok) setShake(true);
+    if (onSubmit({ moves }).ok) setIsWon(true);
+    else setShake(true);
   }, [moves]); // eslint-disable-line
 
   // Review shows the end; admin's solution plays from the start, over and over.
@@ -174,6 +181,7 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
     show("");
     play(0);
     setShake(false);
+    setIsWon(false);
   }, [resetKey]); // eslint-disable-line
 
   const lastUndo = useRef(undoKey);
@@ -238,6 +246,8 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
     via ? viaMs(via) : late ? lateMs(late) : 0;
   const flight = Math.max(0, ...items.map(flightOf));
   const walker = items.find(({ id }) => id === "walker");
+  // A step without a flight takes a moment as well.
+  const cheer = useCheer(isWon && left === 0, Math.max(DEAD_MS, flight));
 
   // Looked for once the player rests, never in a press.
   const dead = !review && lostFrom !== null && moves.startsWith(lostFrom);
@@ -256,6 +266,7 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
     <div
       class={shake ? "room anim-shake" : "room"}
       data-lost={dead ? "" : undefined}
+      data-cheer={cheer}
       onAnimationEnd={(e) => {
         if (e.animationName === "shake") setShake(false);
       }}
@@ -283,7 +294,14 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
             />
           )
         }
-        over={props.over && ((view) => props.over?.(view, look))}
+        over={(view) => (
+          <>
+            {props.over?.(view, look)}
+            {!hideWays && props.ways?.(view, look)}
+          </>
+        )}
+        hasWays={props.ways !== undefined}
+        isCheering={cheer === "now"}
         onStep={(dir, isRepeat, isShift) => {
           if (!isShift || !props.letterOfShift) go(dir, isRepeat);
           else if (!isRepeat) go(props.letterOfShift(dir));
