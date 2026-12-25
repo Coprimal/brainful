@@ -5,12 +5,8 @@ import m01 from "../../levels/twins/tn-m01.json";
 import { createHints, stateOf } from "../../src/client/board/room.ts";
 import { checkText } from "../../src/client/help/script.ts";
 import {
-  BOARD,
-  DATA,
-  FRAMES,
-  MOVES,
-  RULES,
-  TEXT,
+  type Frame,
+  LESSONS,
   TURN,
 } from "../../src/client/types/twins/guide-data.ts";
 import { heldBack, letterOn } from "../../src/client/types/twins/logic.ts";
@@ -20,10 +16,12 @@ import {
   under,
 } from "../../src/client/types/twins/Shapes.tsx";
 import { checkRoom, search } from "../../src/core/room.ts";
+import { solution } from "../../src/core/types/twins.ts";
 import {
   gameOf,
   levelProblem,
   parseStage,
+  press,
   type Stage,
   type State,
 } from "../../src/core/types/twins-sim.ts";
@@ -143,6 +141,7 @@ describe("the board", () => {
   });
 
   it("knows who was held back", () => {
+    const BOARD = LESSONS[0]?.board as Stage;
     const game = gameOf(BOARD);
     expect(heldBack(BOARD, stateOf(game, ""), "R")).toEqual([false, false]);
     expect(heldBack(BOARD, stateOf(game, "RR"), "RRR")).toEqual([false, true]);
@@ -151,23 +150,39 @@ describe("the board", () => {
 });
 
 describe("twins guide data", () => {
-  it("is a legal play that wins, after one tap that moves nobody", () => {
-    expect(levelProblem(DATA)).toBeUndefined();
-    const game = gameOf(BOARD);
-    expect(checkRoom(game, MOVES)).toEqual({ ok: true });
-    expect(FRAMES.filter((f) => f.isStuck)).toHaveLength(1);
-    for (const [i, f] of FRAMES.entries()) {
+  it.each(LESSONS)("plays $name.en to the end, after one wrong tap", (one) => {
+    const { data, board, frames } = one;
+    expect(levelProblem(data)).toBeUndefined();
+    const game = gameOf(board);
+    const moves = frames[frames.length - 1]?.moves ?? "";
+    expect(checkRoom(game, moves)).toEqual({ ok: true });
+    // No press too many.
+    expect(solution(data)?.moves).toHaveLength(moves.length);
+    expect(frames.filter((f) => f.isStuck)).toHaveLength(1);
+    for (const [i, f] of frames.entries()) {
       if (i === 0) continue;
-      const before = (FRAMES[i - 1] as (typeof FRAMES)[number]).state;
+      const before = (frames[i - 1] as Frame).state;
       // The hand taps what does it on a real board.
-      expect(letterOn(BOARD, before, f.tap)).toBe(f.dir);
+      expect(letterOn(board, before, f.tap)).toBe(f.dir);
       const can = game.moves(before).some((m) => m.letter === f.dir);
       expect(can).toBe(!f.isStuck);
     }
   });
 
+  it("tells the truth about towers", () => {
+    const flat = { w: 3, h: 1, ground: [0, 0, 0] };
+    const [two, one] = LESSONS[1]?.rules ?? [];
+    expect(press(flat, two?.walkers ?? [], "R").went).not.toContain(true);
+    const wall = { ...flat, ground: [0, 0, 2] };
+    const up = press(wall, one?.walkers ?? [], "R").walkers;
+    expect(up.map((o) => `${o.cell}/${o.z}`)).toEqual(["1/1", "1/2", "1/0"]);
+  });
+
   it("says it in a few short words", () => {
-    for (const text of [TEXT, TURN, ...RULES.map((r) => r.text)])
-      expect(checkText(text)).toEqual([]);
+    const texts = LESSONS.flatMap((l) => [
+      l.text,
+      ...l.rules.map((r) => r.text),
+    ]);
+    for (const text of [TURN, ...texts]) expect(checkText(text)).toEqual([]);
   });
 });

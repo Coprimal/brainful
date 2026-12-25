@@ -299,11 +299,14 @@ const PAD = 2;
  */
 export function IsoPicture({
   scale,
+  fit = [],
   back,
   over,
   ...scene
 }: Scene & {
   scale: number;
+  /** Boxes to leave room for as well, such as those of the steps to come. */
+  fit?: readonly Box[];
   /** Drawn behind everything. */
   back?: (view: View) => ComponentChildren;
   /** Drawn in front of everything, at grid points. */
@@ -312,7 +315,9 @@ export function IsoPicture({
   const [, boxes, turns] = useBoxes(scene.items);
   const view: View = { ...scene, angle: HOME_ANGLE };
   // By where things belong, so that nothing shifts while a piece moves.
-  const all = scene.items.map((item) => extent(view, item.box));
+  const all = [...scene.items.map((item) => item.box), ...fit].map((box) =>
+    extent(view, box),
+  );
   const left = Math.min(...all.map((e) => e.left)) - PAD;
   const top = Math.min(...all.map((e) => e.top)) - PAD;
   const width = Math.max(...all.map((e) => e.right)) + PAD - left;

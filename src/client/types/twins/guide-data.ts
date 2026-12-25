@@ -14,17 +14,8 @@ import type { DemoText, KeyRow, Sign } from "../../help/script.ts";
 // The pure part of the Twins guide: a made-up board (not a level) with the
 // play of the hand, and the rules, each with a row of cells. No DOM.
 
-export const DATA = {
-  ground: ["2222", "0000"],
-  items: ["...F", "SS.F"],
-};
-/** The demo's board (the test checks that the core accepts it). */
-export const BOARD = parseStage(DATA) as Stage;
-
-/** To the edge, there one climbs the other, and on up from its head. */
-export const MOVES = "RRRU";
-/** The cells the hand taps for them. */
-const TAPS = [6, 7, 7, 3];
+/** A press of the hand: the cell it taps; `isStuck`: nobody can go there. */
+type Press = { dir: Dir; tap: number; isStuck?: boolean };
 
 /** `tap`: the cell under the hand; `isStuck`: nobody can go there. */
 export type Frame = {
@@ -37,29 +28,18 @@ export type Frame = {
   ms: number;
 };
 
-const framesOf = (): Frame[] => {
-  const game = gameOf(BOARD);
-  const { start } = game;
-  const out: Frame[] = [
-    { moves: "", state: start, dir: "D", tap: 5, ms: 900 },
-    // Two steps up is too high for either, which makes a head the step.
-    { moves: "", state: start, dir: "U", tap: 1, isStuck: true, ms: 1500 },
-  ];
-  for (const [i, tap] of TAPS.entries()) {
-    const moves = MOVES.slice(0, i + 1);
-    const dir = MOVES[i] as Dir;
-    out.push({ moves, state: stateOf(game, moves), dir, tap, ms: 1000 });
+const framesOf = (board: Stage, presses: readonly Press[]): Frame[] => {
+  const game = gameOf(board);
+  let moves = "";
+  const tap = presses[0]?.tap ?? 0;
+  const out: Frame[] = [{ moves, state: game.start, dir: "D", tap, ms: 900 }];
+  for (const press of presses) {
+    if (!press.isStuck) moves += press.dir;
+    const ms = press.isStuck ? 1500 : 1000;
+    out.push({ ...press, moves, state: stateOf(game, moves), ms });
   }
   Object.assign(out[out.length - 1] as Frame, { solved: true, ms: 2400 });
   return out;
-};
-
-export const FRAMES: readonly Frame[] = framesOf();
-
-/** The instruction: one short sentence under the demo. */
-export const TEXT: DemoText = {
-  en: "One press moves everyone at once. Bring each one to a flag.",
-  vi: "Cả nhóm luôn cùng đi. Đưa mỗi bạn tới một lá cờ.",
 };
 
 /** A rule and its picture: cells in a row, everyone looks right. */
@@ -84,7 +64,7 @@ export function pictureOf({ ground, flags = [] }: Rule): Stage {
   return stageOf(room);
 }
 
-export const RULES: readonly Rule[] = [
+const BASICS: readonly Rule[] = [
   {
     text: {
       en: "Everyone goes the same way at the same time.",
@@ -111,6 +91,18 @@ export const RULES: readonly Rule[] = [
       { kind: "yes", at: 0, z: 1 },
       { kind: "no", at: 2, z: 2 },
     ],
+  },
+  {
+    text: {
+      en: "Any edge or wall holds one back. The other climbs on.",
+      vi: "Mép bàn, tường nào cũng chặn được, để bạn kia leo lên.",
+    },
+    ground: "002",
+    walkers: [
+      { cell: 0, z: 0 },
+      { cell: 1, z: 0 },
+    ],
+    signs: [{ kind: "go", from: [0.7, 0.9], to: [1.4, 1.5] }],
   },
   {
     text: {
@@ -165,6 +157,97 @@ export const RULES: readonly Rule[] = [
       { kind: "no", at: 2.9, z: 1.5 },
     ],
   },
+];
+
+const TOWER: readonly Rule[] = [
+  {
+    text: {
+      en: "One can't climb a tower of two: it is two steps up.",
+      vi: "Một bạn không leo nổi tháp hai bạn: cao tới hai bậc.",
+    },
+    ground: "000",
+    walkers: [
+      { cell: 1, z: 0 },
+      { cell: 2, z: 0 },
+      { cell: 2, z: 1 },
+    ],
+    signs: [{ kind: "no", at: 1.4, z: 1.5 }],
+  },
+  {
+    text: {
+      en: "A tower of two climbs onto one who is held back.",
+      vi: "Tháp hai bạn leo được lên đầu bạn đang bị chặn.",
+    },
+    ground: "002",
+    walkers: [
+      { cell: 0, z: 0 },
+      { cell: 0, z: 1 },
+      { cell: 1, z: 0 },
+    ],
+    signs: [{ kind: "go", from: [0.7, 0.9], to: [1.4, 1.5] }],
+  },
+];
+
+/** One tab: a demo of its own and what goes with it. */
+export type Lesson = {
+  name: DemoText;
+  /** A made-up board, which the core accepts (tested). */
+  data: { ground: string[]; items: string[] };
+  board: Stage;
+  frames: readonly Frame[];
+  /** The instruction: one short sentence under the demo. */
+  text: DemoText;
+  rules: readonly Rule[];
+};
+
+const lesson = ({
+  presses,
+  ...rest
+}: Omit<Lesson, "board" | "frames"> & {
+  presses: readonly Press[];
+}): Lesson => {
+  const board = parseStage(rest.data) as Stage;
+  return { ...rest, board, frames: framesOf(board, presses) };
+};
+
+/** The second one is for levels with three walkers. */
+export const LESSONS: readonly Lesson[] = [
+  lesson({
+    name: { en: "Basics", vi: "Cơ bản" },
+    data: { ground: ["2222", "0000"], items: ["...F", "SS.F"] },
+    presses: [
+      // Two steps up is too high for either, which makes a head the step.
+      { dir: "U", tap: 1, isStuck: true },
+      // To the edge, there one climbs the other, and on up from its head.
+      { dir: "R", tap: 6 },
+      { dir: "R", tap: 7 },
+      { dir: "R", tap: 7 },
+      { dir: "U", tap: 3 },
+    ],
+    text: {
+      en: "One press moves everyone at once. Bring each one to a flag.",
+      vi: "Cả nhóm luôn cùng đi. Đưa mỗi bạn tới một lá cờ.",
+    },
+    rules: BASICS,
+  }),
+  lesson({
+    name: { en: "Tower of three", vi: "Tháp ba bạn" },
+    data: { ground: ["030", "200"], items: ["FSS", "FFS"] },
+    presses: [
+      { dir: "D", tap: 5 },
+      // Two at the edge, one beside them: too high for the one.
+      { dir: "R", tap: 5, isStuck: true },
+      // The other way the wall holds the one, and the two climb on.
+      { dir: "L", tap: 4 },
+      { dir: "U", tap: 1 },
+      { dir: "L", tap: 0 },
+    ],
+    text: {
+      en: "The tower of two climbs the third one, not the reverse.",
+      vi: "Tháp hai bạn leo lên bạn thứ ba, không phải ngược lại.",
+    },
+    rules: TOWER,
+  }),
 ];
 
 /** The rule of the two turn buttons, which are its picture. */
