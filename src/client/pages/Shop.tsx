@@ -1,25 +1,19 @@
 import type { ComponentChildren } from "preact";
 import {
   ARCHIVE_PRICE,
-  DAILY_FACTOR,
   FREEZE_PRICE,
   MAX_FREEZES,
-  NO_HINT_STARS,
-  SOLVE_STARS,
-  STREAK_STARS,
   THEME_PRICE,
   THEMES,
   type Theme,
-  TRIO_STARS,
 } from "../../core/economy/rules.ts";
-import type { Difficulty } from "../../core/level.ts";
 import { streakNow } from "../account/PlayerBar";
 import { addMessages, useT } from "../i18n";
 import { Stars } from "../level/Hints";
 import { BuyButton } from "../shop/BuyButton";
+import { EarnTable } from "../shop/EarnTable";
 import { game, useGame } from "../store/game.ts";
 import { Button } from "../ui/Button";
-import { DifficultyChip } from "../ui/Chip";
 import { Icon, type IconName } from "../ui/Icon";
 import { TabTitle } from "../ui/TabTitle";
 import { toast } from "../ui/Toast";
@@ -41,12 +35,6 @@ addMessages({
     "shop.themes": "Board themes",
     "shop.use": "Use",
     "shop.using": "In use",
-    "shop.earn": "How to earn stars",
-    "shop.earnSolve": "First solve of a level",
-    "shop.earnNoHint": "Without hints",
-    "shop.earnDaily": "Puzzle of the Day",
-    "shop.earnTrio": "All three of the daily trio",
-    "shop.earnStreak": "{n}-day streak, once",
   },
   vi: {
     "shop.title": "Cửa hàng",
@@ -62,12 +50,6 @@ addMessages({
     "shop.themes": "Chủ đề bàn chơi",
     "shop.use": "Dùng",
     "shop.using": "Đang dùng",
-    "shop.earn": "Cách kiếm sao",
-    "shop.earnSolve": "Lần đầu giải xong một màn",
-    "shop.earnNoHint": "Không dùng gợi ý",
-    "shop.earnDaily": "Câu đố trong ngày",
-    "shop.earnTrio": "Giải cả bộ ba trong ngày",
-    "shop.earnStreak": "Chuỗi {n} ngày, một lần",
   },
 });
 
@@ -136,7 +118,10 @@ export function Shop() {
           ))}
         </div>
       </section>
-      <Earning />
+      <section class="shop__part">
+        <h2 class="section-title">{t("earn.title")}</h2>
+        <EarnTable />
+      </section>
     </section>
   );
 }
@@ -227,52 +212,5 @@ function Preview({ theme }: { theme: Theme | null }) {
       <circle class="shop__clue" cx=".5" cy="2.5" r=".29" />
       <circle class="shop__clue" cx="3.5" cy=".5" r=".29" />
     </svg>
-  );
-}
-
-/** Every way to earn, from the game's own rules. */
-function Earning() {
-  const t = useT();
-  return (
-    <section class="shop__part">
-      <h2 class="section-title">{t("shop.earn")}</h2>
-      <dl class="earn">
-        <div class="earn__row">
-          <dt>{t("shop.earnSolve")}</dt>
-          <dd>
-            {(Object.keys(SOLVE_STARS) as Difficulty[]).map((d) => (
-              <span key={d} class="earn__level">
-                <DifficultyChip difficulty={d} />
-                <Stars n={SOLVE_STARS[d]} plus />
-              </span>
-            ))}
-          </dd>
-        </div>
-        <div class="earn__row">
-          <dt>{t("shop.earnNoHint")}</dt>
-          <dd>
-            <Stars n={NO_HINT_STARS} plus />
-          </dd>
-        </div>
-        <div class="earn__row">
-          <dt>{t("shop.earnDaily")}</dt>
-          <dd>×{DAILY_FACTOR}</dd>
-        </div>
-        <div class="earn__row">
-          <dt>{t("shop.earnTrio")}</dt>
-          <dd>
-            <Stars n={TRIO_STARS} plus />
-          </dd>
-        </div>
-        {Object.entries(STREAK_STARS).map(([days, stars]) => (
-          <div key={days} class="earn__row">
-            <dt>{t("shop.earnStreak", { n: days })}</dt>
-            <dd>
-              <Stars n={stars} plus />
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
   );
 }

@@ -143,7 +143,8 @@ describe("import", () => {
       solves: { [a.id]: solve(a) },
       daySolves: Object.fromEntries(days.map((day) => [day, [a.id]])),
     });
-    expect((await play(cookie, a)).earned).toMatchObject({ streak: 5 });
+    // The goals of 3, 5 and 7 days, all at once.
+    expect((await play(cookie, a)).earned).toMatchObject({ streak: 10 });
     expect(await isImported(cookie, "streak:7")).toBe(true);
   });
 
@@ -158,7 +159,8 @@ describe("import", () => {
     vi.setSystemTime(day(7));
     // Bought "back then", for the day missed since.
     await send(cookie, { spends: [freezeSpend(1, day(2))] });
-    expect((await play(cookie, a)).earned).toMatchObject({ streak: 5 });
+    // 5 and 7 days: 3 were paid before the missed one.
+    expect((await play(cookie, a)).earned).toMatchObject({ streak: 8 });
     expect(await isImported(cookie, "streak:7")).toBe(true);
   });
 

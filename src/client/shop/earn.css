@@ -1,0 +1,49 @@
+/* How to earn stars: in the shop and on the profile. Tokens only. */
+.earn {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.earn__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+}
+
+.earn__row + .earn__row {
+  border-top: 1px solid var(--line);
+}
+
+.earn__row dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  font-weight: var(--weight-medium);
+}
+
+.earn__level {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* Many goals: under their name, not beside it */
+.earn__goals {
+  flex-basis: 100%;
+}
+
+.earn__goal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--subtle);
+  font-size: var(--text-xs);
+}

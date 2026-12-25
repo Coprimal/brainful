@@ -7,6 +7,7 @@ import {
   type PlayerState,
 } from "../../src/core/economy/badges.ts";
 import { puzzleOfDay, trio } from "../../src/core/economy/daily.ts";
+import { byLatest } from "../../src/core/economy/latest.ts";
 import {
   archiveSpend,
   balance,
@@ -20,6 +21,7 @@ import {
   themeSpend,
   timeSpend,
 } from "../../src/core/economy/ledger.ts";
+import { STREAK_GOALS, STREAK_STARS } from "../../src/core/economy/rules.ts";
 import { solveEntries, withSolve } from "../../src/core/economy/solve.ts";
 import { earnFor } from "../../src/core/economy/stars.ts";
 import { streakOf } from "../../src/core/economy/streak.ts";
@@ -246,8 +248,37 @@ test("streak bonuses pay once ever, practice solves count", () => {
     // Nine days in a row, a gap, then ten more.
     i === 9 ? [] : p.solve(level, T + i * DAY_MS),
   );
+  expect(paid[2]).toContain("streak:3");
   expect(paid[6]).toContain("streak:7");
-  expect(paid.flat().filter((id) => id === "streak:7")).toHaveLength(1);
+  expect(paid.flat().filter((id) => id.startsWith("streak:"))).toEqual([
+    "streak:3",
+    "streak:5",
+    "streak:7",
+    "streak:10",
+  ]);
+});
+
+test("streak bonuses also pay for a streak that ended unpaid", () => {
+  const [level] = plain(TODAY);
+  const rows = solveEntries(
+    { level, at: T, hinted: false },
+    {
+      levels: LEVELS,
+      daySolves: Object.fromEntries(
+        run("2026-02-01", 5).map((d) => [d, [level.id]]),
+      ),
+      ledger: [],
+      solved: true,
+    },
+  );
+  expect(rows.map((e) => e.id)).toEqual(["streak:3", "streak:5"]);
+});
+
+test("every streak bonus has its badge, and a longer one pays more", () => {
+  const ids = badges(TYPES).map((b) => b.id);
+  for (const days of STREAK_GOALS) expect(ids).toContain(`streak-${days}`);
+  const stars = STREAK_GOALS.map((days) => STREAK_STARS[days]);
+  expect(stars).toEqual([...new Set(stars)].sort((a, b) => a - b));
 });
 
 // --- importing a guest's spends --------------------------------------------
@@ -405,6 +436,7 @@ test("badges: streak, favorites and sharing", () => {
     "first-heart",
     "first-share",
     "streak-3",
+    "streak-5",
     "streak-7",
     "days-7",
     "hearts-5",
@@ -469,4 +501,41 @@ test("badges: stars, themes, a freeze and the archive from the ledger", () => {
     "first-freeze",
     "archive",
   ]);
+});
+
+test("badges: the latest first, each with its time", () => {
+  const day = (n: number) => T + n * DAY_MS;
+  const solves = {
+    "gems-easy": { at: day(0), ms: 90_000, hinted: true },
+    "maze-easy": { at: day(1), ms: 90_000, hinted: false },
+  };
+  const state = {
+    ...NOBODY,
+    solves,
+    daySolves: {
+      [TODAY]: ["gems-easy"],
+      [addDays(TODAY, 1)]: ["maze-easy"],
+      // Solved again: the badge of three days in a row, at noon.
+      [addDays(TODAY, 2)]: ["maze-easy"],
+    },
+    ledger: [themeSpend("mint", day(1) + 5)],
+    hearts: ["gems-easy"],
+    today: addDays(TODAY, 4),
+  };
+  const got = earnedBadges(state, TYPES);
+  const earned = badges(TYPES).filter((b) => got.includes(b.id));
+  const dated = byLatest(state, earned);
+  expect(byLatest(state, earned, 3)).toEqual(dated.slice(0, 3));
+  const at = Object.fromEntries(dated.map((d) => [d.badge.id, d.at]));
+  expect(dated).toHaveLength(got.length);
+  expect(at).toMatchObject({
+    "first-solve": day(0),
+    "type-gems-1": day(0),
+    "first-no-hint": day(1),
+    themes: day(1) + 5,
+    "streak-3": Date.parse(`${addDays(TODAY, 2)}T12:00Z`),
+    "first-heart": undefined,
+  });
+  expect(dated[0]?.badge.id).toBe("streak-3");
+  expect(dated.at(-1)?.badge.id).toBe("first-heart");
 });

@@ -14,6 +14,38 @@
   gap: var(--space-3);
 }
 
+/* The profile's ten: two rows of five, or three of three on a phone */
+.profile > .profile__part > .badges {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (max-width: 559px) {
+  .badges-dialog .badges,
+  .profile > .profile__part > .badges {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .profile > .profile__part > .badges > :nth-child(n + 10) {
+    display: none;
+  }
+}
+
+.dialog.badges-dialog {
+  max-width: 640px;
+}
+
+.badges-dialog .dialog__body {
+  gap: var(--space-6);
+}
+
+.badges__group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+}
+
 .badges[data-loading] {
   opacity: 0.5;
 }
