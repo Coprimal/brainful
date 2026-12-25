@@ -125,7 +125,7 @@ describe("a tap", () => {
     expect(letterOn(BOARD, at("D"), "block 0")).toBe("D");
     expect(letterOn(BOARD, at("DD"), "block 0")).toBe("1");
     expect(letterOn(BOARD, at(""), "cell 3")).toBeUndefined();
-    // The block can't start from beside the walker here: no outline to tap.
+    // The block can't start from beside the walker here: its rail takes no tap.
     const sends = (moves: string) =>
       itemsOf(BOARD, at(moves), "D").filter((i) => i.id.startsWith("send"));
     expect([sends(""), sends("D"), sends("DD")].map((s) => s.length)).toEqual([

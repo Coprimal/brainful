@@ -16,8 +16,8 @@ export const blockOfLetter = (letter: string): number =>
 
 /**
  * The move of a tapped item: a block goes, but one beside the walker is a cell
- * to step to, like any other, unless it is too high to climb. The outline where
- * it stops next ("send n") sends that one.
+ * to step to, like any other, unless it is too high to climb. Its rail
+ * ("send n") sends that one.
  */
 export function letterOn(
   yard: Yard,
