@@ -190,9 +190,9 @@ export const clientTypes = {
   beam,
   water,
   wheel,
+  chess,
   rails,
   twins,
-  chess,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

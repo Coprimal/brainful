@@ -136,9 +136,9 @@ export const registry = {
   beam,
   water,
   wheel,
+  chess,
   rails,
   twins,
-  chess,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;
