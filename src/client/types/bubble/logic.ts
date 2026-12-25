@@ -1,6 +1,7 @@
 import { canWalk, topOf } from "../../../core/room.ts";
 import {
   crateUnder,
+  gameOf,
   type Loft,
   type State,
   toggle,
@@ -49,6 +50,17 @@ export const liftable = (loft: Loft, state: State): number[] =>
 /** The crates whose top is a step. */
 export const besideOf = (loft: Loft, state: State): number[] =>
   [...state.crates.keys()].filter((n) => stepTo(loft, state, n) !== null);
+
+/** The way that a tap on the top of crate n pushes it, or null. */
+export function pushOf(loft: Loft, state: State, n: number): Dir | null {
+  const dir = stepTo(loft, state, n);
+  if (!dir) return null;
+  const step = gameOf(loft, false)
+    .moves(state)
+    .find((m) => m.letter === dir);
+  const isPushed = step?.state.crates[n]?.cell !== state.crates[n]?.cell;
+  return isPushed ? dir : null;
+}
 
 /** The crate that has another one on it, so that the bubble of n can't come. */
 export function heldBy(loft: Loft, { crates, up }: State, n: number): number {

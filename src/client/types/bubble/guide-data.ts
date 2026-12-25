@@ -114,7 +114,7 @@ const BUBBLE: readonly Rule[] = [
   {
     text: {
       en: "Crate beside you: tap its top to walk, its side to lift.",
-      vi: "Thùng kế bên: nhấn mặt trên để đi, mặt bên để nâng.",
+      vi: "Thùng kế bên: nhấn mặt trên đẩy hoặc leo, mặt bên nâng.",
     },
     ground: "000",
     items: ".B.",
@@ -179,8 +179,8 @@ const SEVERAL: readonly Rule[] = [
 const CRATES: readonly Rule[] = [
   {
     text: {
-      en: "A crate with room behind it is pushed.",
-      vi: "Thùng còn chỗ trống phía sau thì bị đẩy đi.",
+      en: "Arrow on top: a tap pushes it, you can't climb it.",
+      vi: "Có mũi tên: nhấn là đẩy thùng, lúc này không leo được.",
     },
     ground: "000",
     items: ".B.",
@@ -190,8 +190,8 @@ const CRATES: readonly Rule[] = [
   },
   {
     text: {
-      en: "At an edge or a block it stops, and you climb it.",
-      vi: "Gặp mép bàn hay khối cao, thùng đứng yên: bạn leo lên.",
+      en: "No arrow, at an edge or a block: you climb it.",
+      vi: "Không có mũi tên (mép bàn, khối cao): bạn leo lên.",
     },
     ground: "001",
     items: ".B.",
