@@ -180,7 +180,7 @@ describe("the Bounce guide", () => {
     expect(go(high)?.hops.length).toBeGreaterThan(3);
     expect(go(wall)?.end).toBe("wall");
     expect(go(edge)?.end).toBe("off");
-    expect(springs?.rules).toHaveLength(6);
+    expect(springs?.rules).toHaveLength(7);
     expect(lessonsOf(false)[0]?.rules).toHaveLength(5);
   });
 

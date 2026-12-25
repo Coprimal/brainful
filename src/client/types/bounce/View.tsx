@@ -7,11 +7,13 @@ import {
   type Run,
   type Yard,
 } from "../../../core/types/bounce-sim.ts";
+import { useCheer } from "../../board/Cheer";
 import { IsoBoard } from "../../board/IsoBoard";
 import { GemPlaces } from "../../board/RoomPieces";
 import { target } from "../../board/steps.ts";
 import { prefersStill } from "../../help/script.ts";
 import { addMessages, useT } from "../../i18n";
+import { usePrefs } from "../../store/prefs.ts";
 import { Button } from "../../ui/Button";
 import { toast } from "../../ui/Toast";
 import type { ViewProps } from "../registry";
@@ -28,7 +30,7 @@ import {
   tapped,
   without,
 } from "./logic.ts";
-import { cellOf, itemsOf, SpringSign, topOf, Way } from "./Shapes.tsx";
+import { Aim, cellOf, itemsOf, SpringSign, topOf, Way } from "./Shapes.tsx";
 import "./view.css";
 
 addMessages({
@@ -45,6 +47,7 @@ addMessages({
     "bounce.D": "Spring to the front.",
     "bounce.L": "Spring to the left.",
     "bounce.taken": "No spring fits here.",
+    "bounce.onGem": "A spring can stand on a gem's cell too.",
     "bounce.stop": "The ball ran out of bounce.",
     "bounce.wall": "The next block is too high for the ball.",
     "bounce.off": "The ball fell off the board.",
@@ -64,6 +67,7 @@ addMessages({
     "bounce.D": "Lò xo hướng ra trước.",
     "bounce.L": "Lò xo hướng sang trái.",
     "bounce.taken": "Không đặt lò xo ở đây được.",
+    "bounce.onGem": "Ô có ngọc cũng đặt được lò xo.",
     "bounce.stop": "Bóng hết đà nảy rồi.",
     "bounce.wall": "Khối kế tiếp quá cao, bóng không qua được.",
     "bounce.off": "Bóng rơi khỏi bàn rồi.",
@@ -105,6 +109,8 @@ function BounceBoard(props: ViewProps & { yard: Yard }) {
   // The cell the keys are on, or a hint has just set; `isShown`: marked.
   const [cursor, setCursor] = useState({ cell: start, isShown: false });
   const [isIn, setIsIn] = useState(false);
+  const cheer = useCheer(isIn, 0);
+  const { hideWays } = usePrefs();
 
   const show = (next: Setup) => {
     now.current = next;
@@ -308,15 +314,21 @@ function BounceBoard(props: ViewProps & { yard: Yard }) {
             />
           )
         }
-        over={(view) => (
-          <Way
-            yard={yard}
-            setup={setup}
-            hops={hopsSoFar}
-            end={end}
-            view={view}
-          />
-        )}
+        over={(view) =>
+          hideWays ? (
+            !flight && !isIn && !review && <Aim yard={yard} view={view} />
+          ) : (
+            <Way
+              yard={yard}
+              setup={setup}
+              hops={hopsSoFar}
+              end={end}
+              view={view}
+            />
+          )
+        }
+        hasWays
+        isCheering={cheer === "now"}
         hasCursor
         onTap={(id) => {
           if (id === "start") letGo();
@@ -367,6 +379,11 @@ function BounceBoard(props: ViewProps & { yard: Yard }) {
       )}
       <p class="bounce__end" role="status">
         {end && end !== "in" && <span key={end}>{t(`bounce.${end}`)}</span>}
+        {!end && !review && gems.length > 0 && (
+          <span key="gem" class="is-tip">
+            {t("bounce.onGem")}
+          </span>
+        )}
       </p>
     </div>
   );

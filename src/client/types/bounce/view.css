@@ -26,7 +26,8 @@
   gap: var(--space-1);
 }
 
-/* How a run ended. Its line is always there, so nothing moves */
+/* How a run ended, before that a tip. Its line is always there, so nothing
+   moves */
 .bounce__end {
   min-height: calc(var(--text-sm) * 1.5);
   margin: var(--space-3) 0 0;
@@ -38,4 +39,8 @@
 .bounce__end span {
   display: block;
   animation: fade-up var(--dur-base) var(--ease-out);
+}
+
+.bounce__end .is-tip {
+  color: var(--muted);
 }

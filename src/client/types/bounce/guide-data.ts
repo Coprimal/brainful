@@ -154,15 +154,26 @@ const SPRINGS: readonly Rule[] = [
   },
 ];
 
-const GEMS: Rule = {
-  text: {
-    en: "Touch every gem first, only then land in the basket.",
-    vi: "Chạm hết các viên ngọc rồi mới vào giỏ.",
+const GEMS: readonly Rule[] = [
+  {
+    text: {
+      en: "Touch every gem first, only then land in the basket.",
+      vi: "Chạm hết các viên ngọc rồi mới vào giỏ.",
+    },
+    ground: "000",
+    items: "SGF",
+    setup: [],
   },
-  ground: "000",
-  items: "SGF",
-  setup: [],
-};
+  {
+    text: {
+      en: "A spring can stand on a gem's cell too.",
+      vi: "Ô có ngọc cũng đặt được lò xo.",
+    },
+    ground: "00",
+    items: ".G",
+    setup: at(1),
+  },
+];
 
 const HEIGHTS: readonly Rule[] = [
   {
@@ -278,7 +289,7 @@ const lesson = (
 
 /** What the guide shows; the gems only where the level has some. */
 export const lessonsOf = (hasGems: boolean): Lesson[] => [
-  lesson(PLACE, hasGems ? [...SPRINGS, GEMS] : SPRINGS),
+  lesson(PLACE, hasGems ? [...SPRINGS, ...GEMS] : SPRINGS),
   lesson(BOUNCE, HEIGHTS),
 ];
 

@@ -71,22 +71,27 @@
   stroke-width: 1.6;
 }
 
-/* The way of the ball so far, or of the last try */
+/* The way of the ball so far, or of the last try: a quiet gray */
 .bounce-way {
   pointer-events: none;
 }
 
 .bounce-way path {
   fill: none;
-  stroke: color-mix(in oklab, var(--board-ink) 22%, var(--board-key-1));
+  stroke: color-mix(in oklab, var(--board-ink) 38%, var(--board-cell));
   stroke-width: 3.4;
   stroke-linecap: round;
   stroke-dasharray: 0.1 7;
 }
 
+.bounce-aim {
+  fill: color-mix(in oklab, var(--board-ink) 72%, var(--board-key-3));
+  pointer-events: none;
+}
+
 .bounce-end circle {
-  fill: color-mix(in oklab, var(--board-key-1) 26%, transparent);
-  stroke: color-mix(in oklab, var(--board-ink) 22%, var(--board-key-1));
+  fill: color-mix(in oklab, var(--board-ink) 12%, transparent);
+  stroke: color-mix(in oklab, var(--board-ink) 38%, var(--board-cell));
   stroke-width: 1.8;
 }
 
