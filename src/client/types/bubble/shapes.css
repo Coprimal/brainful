@@ -39,9 +39,8 @@
   stroke-width: 2;
 }
 
-/* A finger needs more room than the drawing takes */
-.bubble-touch {
-  fill: transparent;
+.bubble-dot.is-up {
+  fill: var(--board-cell);
 }
 
 .bubble-dot__gleam,
@@ -53,7 +52,7 @@
 }
 
 .bubble-burst {
-  stroke: color-mix(in oklab, var(--board-ink) 18%, var(--board-path));
+  stroke: color-mix(in oklab, var(--board-ink) 30%, var(--board-path));
 }
 
 /* Under the crate in the air */

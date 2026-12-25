@@ -61,13 +61,12 @@ const Bubble = ({ r }: { r: number }) => (
 /** The small bubble that a tap blows, or bursts. */
 const Small = ({ at, isUp }: { at: At; isUp: boolean }) => (
   <g transform={`translate(${xy(at(SMALL, SMALL, SMALL))})`}>
-    <circle class="bubble-touch" r={18} />
     {isUp ? (
       <>
-        <circle class="bubble-dot" r={5} />
+        <circle class="bubble-dot is-up" r={13} />
         <path
           class="bubble-burst"
-          d="M0 -9V-14M0 9V14M-9 0H-14M9 0H14M-6.4 -6.4L-10 -10M6.4 6.4L10 10M-6.4 6.4L-10 10M6.4 -6.4L10 -10"
+          d="M0 -4V-9M0 4V9M-4 0H-9M4 0H9M-3 -3L-6.200 -6.200M3 3L6.200 6.200M-3 3L-6.200 6.200M3 -3L6.200 -6.200"
         />
       </>
     ) : (
@@ -114,9 +113,10 @@ export function itemsOf(
                 </g>
               </g>
             )}
+            {/* On the front edge, clear of the small bubble. */}
             <g class="bubble-key">
-              <circle cx={mid.x} cy={mid.y} r={9} />
-              <text x={mid.x} y={mid.y + 4}>
+              <circle cx={mid.x} cy={mid.y + 11} r={9} />
+              <text x={mid.x} y={mid.y + 15}>
                 {n + 1}
               </text>
             </g>

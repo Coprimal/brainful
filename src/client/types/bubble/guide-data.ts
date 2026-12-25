@@ -124,6 +124,18 @@ const BUBBLE: readonly Rule[] = [
   },
   {
     text: {
+      en: "A burst sign over a crate: tap it to pop the bubble.",
+      vi: "Thùng có dấu vỡ ở trên: nhấn dấu đó thì thùng rơi.",
+    },
+    ground: "100",
+    items: ".B.",
+    up: 0,
+    at: 0,
+    dir: "R",
+    signs: [],
+  },
+  {
+    text: {
       en: "Nobody can walk under a crate in the air.",
       vi: "Không ai đi qua được bên dưới thùng đang lơ lửng.",
     },
