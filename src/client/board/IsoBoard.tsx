@@ -18,6 +18,7 @@ import { tick } from "./haptic";
 import { Drawing, hiddenOf, type Scene, useBoxes } from "./IsoPicture";
 import { useIsoPointer } from "./isoInput";
 import type { Clock } from "./isoTurn";
+import { markKeys } from "./keys";
 import { BOARD_MAX } from "./size";
 import { DELTA, dirOfKey } from "./steps";
 import "./board.css";
@@ -281,7 +282,7 @@ export function IsoBoard(props: Props) {
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    rootRef.current?.setAttribute("data-kbd", "");
+    markKeys(rootRef.current, e.key);
     const key = e.key.toLowerCase();
     if (key === "q" || key === "e") {
       e.preventDefault();

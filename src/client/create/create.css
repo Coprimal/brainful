@@ -385,10 +385,6 @@ html:has(.edit__top) {
   color: var(--ink);
 }
 
-.modes__item:has(:focus-visible) {
-  outline: var(--ring-width) solid var(--focus-color);
-}
-
 .modes:disabled {
   opacity: 0.5;
 }

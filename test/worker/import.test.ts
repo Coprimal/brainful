@@ -7,7 +7,7 @@ import {
   hintSpend,
   themeSpend,
 } from "../../src/core/economy/ledger.ts";
-import { SOLVE_STARS } from "../../src/core/economy/rules.ts";
+import { SOLVE_STARS, STREAK_STARS } from "../../src/core/economy/rules.ts";
 import type { Level } from "../../src/core/level.ts";
 import { allLevels } from "../../src/worker/levels.ts";
 import {
@@ -144,7 +144,9 @@ describe("import", () => {
       daySolves: Object.fromEntries(days.map((day) => [day, [a.id]])),
     });
     // The goals of 3, 5 and 7 days, all at once.
-    expect((await play(cookie, a)).earned).toMatchObject({ streak: 10 });
+    expect((await play(cookie, a)).earned).toMatchObject({
+      streak: STREAK_STARS[3] + STREAK_STARS[5] + STREAK_STARS[7],
+    });
     expect(await isImported(cookie, "streak:7")).toBe(true);
   });
 
@@ -160,7 +162,9 @@ describe("import", () => {
     // Bought "back then", for the day missed since.
     await send(cookie, { spends: [freezeSpend(1, day(2))] });
     // 5 and 7 days: 3 were paid before the missed one.
-    expect((await play(cookie, a)).earned).toMatchObject({ streak: 8 });
+    expect((await play(cookie, a)).earned).toMatchObject({
+      streak: STREAK_STARS[5] + STREAK_STARS[7],
+    });
     expect(await isImported(cookie, "streak:7")).toBe(true);
   });
 

@@ -2,7 +2,7 @@ import { env as testEnv } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { addDays, utcDay } from "../../src/core/day.ts";
 import { puzzleOfDay, trio } from "../../src/core/economy/daily.ts";
-import { SOLVE_STARS } from "../../src/core/economy/rules.ts";
+import { SOLVE_STARS, STREAK_STARS } from "../../src/core/economy/rules.ts";
 import { clientKey } from "../../src/worker/api.ts";
 import { allLevels } from "../../src/worker/levels.ts";
 import {
@@ -173,7 +173,9 @@ describe("daily, trio and streak", () => {
       const { earned } = await play(cookie, level);
       paid.push((earned as { streak: number }).streak);
     }
-    expect(paid).toEqual([0, 0, 2, 0, 3, 0, 5, 0, 0]);
+    expect(paid).toEqual(
+      [1, 2, 3, 4, 5, 6, 7, 8, 9].map((days) => STREAK_STARS[days] ?? 0),
+    );
   });
 
   it("doubles a past puzzle only for a player who owns the archive", async () => {

@@ -4,6 +4,7 @@ import { addMessages, useT } from "../i18n";
 import type { ViewProps } from "../types/registry";
 import { toast } from "../ui/Toast";
 import { tick } from "./haptic";
+import { markKeys } from "./keys";
 import {
   type Game,
   isArrow,
@@ -337,7 +338,7 @@ export function MoveBoard<M extends Move>(props: Props<M>) {
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    rootRef.current?.setAttribute("data-kbd", "");
+    markKeys(rootRef.current, e.key);
     const from = pickedRef.current;
     if (isArrow(e.key)) {
       e.preventDefault();

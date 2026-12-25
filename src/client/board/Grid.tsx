@@ -1,5 +1,6 @@
 import type { ComponentChildren, JSX, Ref, SVGAttributes } from "preact";
 import { useId } from "preact/hooks";
+import { markKeys } from "./keys";
 import { type RegionMap, Regions } from "./Regions.tsx";
 import { boardSize } from "./size";
 import "./board.css";
@@ -86,7 +87,7 @@ export function Grid(props: GridProps): JSX.Element {
       data-rows={h}
       // The focus ring is for keyboard play only: a key marks the board, a
       // press clears it, so a tapped or clicked cell never shows the ring.
-      onKeyDown={(e) => e.currentTarget.setAttribute("data-kbd", "")}
+      onKeyDown={(e) => markKeys(e.currentTarget, e.key)}
       onPointerDown={(e) => e.currentTarget.removeAttribute("data-kbd")}
     >
       <defs>

@@ -73,7 +73,7 @@
   pointer-events: none;
 }
 
-.pyramid__board:focus-visible .pyramid__cursor {
+.pyramid__board[data-kbd]:focus-visible .pyramid__cursor {
   opacity: 1;
 }
 

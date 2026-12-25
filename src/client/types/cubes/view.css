@@ -35,11 +35,6 @@
   touch-action: pan-y;
 }
 
-/* With the keys on the board, its number box shows it */
-.cubes[data-state="play"] .iso__board:focus-visible {
-  outline: none;
-}
-
 .cubes__box {
   display: grid;
   place-items: center;
@@ -67,7 +62,8 @@
   background: color-mix(in oklab, var(--board-ok) 14%, var(--board-cell));
 }
 
-.cubes[data-state="play"]:has(.iso__board:focus-visible) .cubes__box {
+/* With the keys on the board, its number box shows it */
+.cubes[data-state="play"]:has(.iso__board[data-kbd]:focus-visible) .cubes__box {
   box-shadow: 0 0 0 3px
     color-mix(in oklab, var(--board-accent) 30%, transparent);
 }

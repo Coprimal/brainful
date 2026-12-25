@@ -15,12 +15,14 @@ import {
   Planks,
   walkerOn,
 } from "../../board/RoomPieces";
+import { DELTA, type Dir } from "../../board/steps.ts";
 import {
   besideOf,
   crateOfLetter,
   facingOf,
   heldBy,
   liftable,
+  pushOf,
 } from "./logic.ts";
 import "./shapes.css";
 
@@ -126,6 +128,26 @@ function Signs(props: { at: At; n: number; isUp: boolean; hasTop: boolean }) {
   );
 }
 
+/** Flat on the top of a crate: a tap there pushes it this way. */
+function PushArrow({ at, dir }: { at: At; dir: Dir }) {
+  const [dx, dy] = DELTA[dir];
+  const mid = WIDE / 2;
+  // Along the way, and across it.
+  const points = [
+    [-0.3, -0.08],
+    [0.02, -0.08],
+    [0.02, -0.24],
+    [0.33, 0],
+    [0.02, 0.24],
+    [0.02, 0.08],
+    [-0.3, 0.08],
+  ] as const;
+  const d = line(
+    points.map(([a, b]) => at(mid + dx * a - dy * b, mid + dy * a + dx * b, 1)),
+  );
+  return <path class="bubble-push" d={`${d}Z`} />;
+}
+
 /** Where a tap finds the sides of a crate: a thin box on each. */
 function sidesOf(n: number, [x, y, z]: Spot): IsoItem[] {
   const all = cellBox(x, y, z, z + 1, BOX_INSET);
@@ -158,6 +180,7 @@ export function itemsOf(
 
   const boxes = crates.map(({ cell, z }, n): IsoItem => {
     const item = crateOn(`crate ${n}`, spot(cell, z));
+    const push = pushOf(loft, state, n);
     return {
       ...item,
       nudge:
@@ -165,6 +188,7 @@ export function itemsOf(
       deco: (p) => (
         <>
           <Planks at={p} />
+          {push && <PushArrow at={p} dir={push} />}
           {canLift.includes(n) && (
             <Signs
               at={p}

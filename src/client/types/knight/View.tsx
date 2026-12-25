@@ -7,6 +7,7 @@ import {
   useState,
 } from "preact/hooks";
 import { tick } from "../../board/haptic";
+import { markKeys } from "../../board/keys";
 import { type Point, useBoardPointer } from "../../board/pointer";
 import { useReplay } from "../../board/replay";
 import { boardSize } from "../../board/size";
@@ -242,7 +243,7 @@ export default function KnightView(props: ViewProps) {
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    rootRef.current?.setAttribute("data-kbd", "");
+    markKeys(rootRef.current, e.key);
     if (isArrow(e.key)) {
       e.preventDefault();
       if (ended()) return;

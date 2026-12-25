@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "preact/hooks";
-import { useBoardKeys } from "../../board/keys";
+import { markKeys, useBoardKeys } from "../../board/keys";
 import { addMessages, useLocale, useT } from "../../i18n";
 import { Icon } from "../../ui/Icon";
 import { toast } from "../../ui/Toast";
@@ -166,6 +166,7 @@ export default function CardsView(props: ViewProps) {
     onUndo: undo,
   });
   const onKeyDown = (e: KeyboardEvent) => {
+    markKeys(e.currentTarget as Element | null, e.key);
     // Enter and Space click the card that has the focus by themselves.
     if (e.key === "Enter" || e.key === " ") {
       if (e.repeat) e.preventDefault();

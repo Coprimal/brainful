@@ -15,6 +15,7 @@ import {
   heldBy,
   letterOn,
   liftable,
+  pushOf,
 } from "../../src/client/types/bubble/logic.ts";
 import {
   cellOf,
@@ -129,6 +130,9 @@ describe("the bubble board", () => {
     expect(letterOn(ROW, start, "side 0 1")).toBe("1");
     expect(letterOn(ROW, start, "crate 1")).toBe("2");
     expect(besideOf(ROW, start)).toEqual([0]);
+    // The next push would run into the crate at the edge.
+    expect(pushOf(ROW, start, 0)).toBe("R");
+    expect(pushOf(ROW, stateOf(gameOf(ROW), "R"), 0)).toBeNull();
     expect(liftable(ROW, start)).toEqual([0, 1]);
   });
 

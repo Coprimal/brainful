@@ -7,6 +7,7 @@ import {
   waysOn,
 } from "../../../core/types/stroke-sim.ts";
 import { tick } from "../../board/haptic";
+import { markKeys } from "../../board/keys";
 import { mixStyle } from "../../board/pathStyle.ts";
 import { useBoardPointer } from "../../board/pointer";
 import { useReplay } from "../../board/replay";
@@ -248,7 +249,7 @@ export default function StrokeView(props: ViewProps) {
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    rootRef.current?.setAttribute("data-kbd", "");
+    markKeys(rootRef.current, e.key);
     if (isArrow(e.key)) {
       e.preventDefault();
       if (over()) return;

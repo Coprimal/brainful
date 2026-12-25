@@ -18,17 +18,17 @@ export const TRIO_STARS = 3;
  * none is ever taken out.
  */
 export const STREAK_STARS: Readonly<Record<number, number>> = {
-  3: 2,
-  5: 3,
-  7: 5,
-  10: 6,
-  14: 8,
-  21: 10,
-  30: 15,
-  60: 25,
-  100: 50,
-  200: 75,
-  365: 100,
+  3: 5,
+  5: 8,
+  7: 10,
+  10: 15,
+  14: 20,
+  21: 30,
+  30: 40,
+  60: 60,
+  100: 100,
+  200: 150,
+  365: 300,
 };
 export const STREAK_GOALS = Object.keys(STREAK_STARS).map(Number);
 

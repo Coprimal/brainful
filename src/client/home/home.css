@@ -102,8 +102,6 @@
   width: 100%;
   margin-top: var(--space-3);
   font-weight: var(--weight-regular);
-  /* Inside the field: what slides it clips a ring around it */
-  outline-offset: calc(var(--ring-width) * -1);
 }
 
 /* The narrowest phones: a shorter switch, so the title's row stays one row */
