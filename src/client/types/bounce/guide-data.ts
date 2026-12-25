@@ -65,7 +65,7 @@ function framesOf(yard: Yard, presses: readonly Press[]): Frame[] {
   return out;
 }
 
-/** A rule and its picture: cells in a row, seen from the side. */
+/** A rule and its picture: cells in a row, or in two with a `/` between. */
 export type Rule = {
   text: DemoText;
   ground: string;
@@ -83,17 +83,20 @@ export type Rule = {
 };
 
 /** The rule's row as a board to draw; it may do without a ball or a basket. */
-export function yardOf({ ground, items }: Rule): Yard {
+export function yardOf(rule: Rule): Yard {
+  const rows = rule.ground.split("/");
+  const ground = [...rows.join("")].map(Number);
+  const items = [...rule.items.replace("/", "")];
   return {
-    w: ground.length,
-    h: 1,
-    ground: [...ground].map(Number),
-    items: [...items],
+    w: rows[0]?.length ?? 0,
+    h: rows.length,
+    ground,
+    items,
     start: items.indexOf("S"),
     flag: items.indexOf("F"),
     throw: "R",
     springs: 1,
-    gems: [...items].flatMap((c, i) => (c === "G" ? [i] : [])),
+    gems: items.flatMap((c, i) => (c === "G" ? [i] : [])),
   };
 }
 
@@ -204,6 +207,16 @@ const HEIGHTS: readonly Rule[] = [
     setup: [],
     way: 9,
   },
+  {
+    text: {
+      en: "Faint dots: there the ball is behind a block.",
+      vi: "Chấm mờ: chỗ đó bóng ở phía sau khối.",
+    },
+    ground: "000/030",
+    items: "S../...",
+    setup: [],
+    way: 2,
+  },
 ];
 
 /** One tab: a demo of its own and what goes with it. */
@@ -237,8 +250,9 @@ const PLACE = {
 const BOUNCE = {
   name: { en: "Bounces", vi: "Độ nảy" },
   data: {
-    ground: ["0002"],
-    items: ["S..F"],
+    // The block in front hides where the ball lands before the basket.
+    ground: ["00002", "00002"],
+    items: ["S...F", "....."],
     throw: "R" as const,
     springs: 1,
   },

@@ -91,7 +91,7 @@ export default function BounceView(props: ViewProps) {
 
 function BounceBoard(props: ViewProps & { yard: Yard }) {
   const { yard, mode, submission, revealed, onSubmit, onCanUndo } = props;
-  const { resetKey, undoKey, hintKey, onHintIdle } = props;
+  const { resetKey, undoKey, hintKey, onHintIdle, paused } = props;
   const { w, h, start, gems } = yard;
   const t = useT();
   const review = mode === "review";
@@ -165,7 +165,8 @@ function BounceBoard(props: ViewProps & { yard: Yard }) {
 
   const isFlying = flight !== null;
   useEffect(() => {
-    if (!isFlying) return;
+    // Behind a dialog nobody would see it: it hangs in the air until then.
+    if (!isFlying || paused) return;
     let before = performance.now();
     let id = requestAnimationFrame(function frame(at) {
       // After a hidden tab it goes on, it does not catch up.
@@ -175,7 +176,7 @@ function BounceBoard(props: ViewProps & { yard: Yard }) {
       id = requestAnimationFrame(frame);
     });
     return () => cancelAnimationFrame(id);
-  }, [isFlying]);
+  }, [isFlying, paused]);
 
   const moment = flight && momentOf(flight.leaps, flight.ms);
   const isResting = moment?.isOver ?? false;

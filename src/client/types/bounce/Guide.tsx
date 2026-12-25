@@ -69,6 +69,7 @@ function Demo({ lesson: { board, frames } }: { lesson: Lesson }) {
     : drawnHops(tried ? run.hops : [], run);
   const [x, y] = [tap % board.w, Math.floor(tap / board.w)];
   const stop = run.hops.at(-1)?.to ?? 0;
+  const row = Math.floor(board.start / board.w);
   return (
     <Stage solved={solved}>
       <IsoPicture
@@ -81,7 +82,8 @@ function Demo({ lesson: { board, frames } }: { lesson: Lesson }) {
         scale={0.7}
         fit={[
           ...fit,
-          { x0: 0, x1: 1, y0: board.h - 1, y1: board.h, z0: 0, z1: 4 },
+          // Room for the first leap.
+          { x0: 0, x1: 1, y0: row, y1: row + 1, z0: 0, z1: 4 },
         ]}
         over={(at, view) => (
           <>
@@ -131,7 +133,7 @@ function Strip({ rule }: { rule: Rule }) {
   return (
     <IsoPicture
       w={yard.w}
-      h={1}
+      h={yard.h}
       top={topOf(yard)}
       items={items}
       scale={yard.w > 3 ? 0.33 : 0.42}

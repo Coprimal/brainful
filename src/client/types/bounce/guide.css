@@ -11,3 +11,9 @@
   stroke-width: 5.5;
   stroke-dasharray: 0.1 11;
 }
+
+/* The faint ones, in the demo too, still clearly there */
+.demo .bounce-way .is-behind,
+.isog-rules .bounce-way .is-behind {
+  opacity: 0.5;
+}

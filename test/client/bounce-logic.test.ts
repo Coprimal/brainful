@@ -26,6 +26,7 @@ import { cellOf, itemsOf } from "../../src/client/types/bounce/Shapes.tsx";
 import type { Level } from "../../src/core/level.ts";
 import { verify } from "../../src/core/types/bounce.ts";
 import {
+  type Hop,
   isFree,
   levelProblem,
   parseYard,
@@ -123,8 +124,13 @@ describe.each(LEVELS)("the bounce board of %s", (_, level) => {
     for (let i = 0; i < 300; i++) {
       const before = anySetup(yard, yard.springs, roll);
       const after = tapped(yard, before, roll(yard.ground.length));
-      const kept = stillTrue(runOf(yard, before).hops, runOf(yard, after));
-      expect(kept).toEqual(runOf(yard, after).hops.slice(0, kept.length));
+      const [old, now] = [runOf(yard, before).hops, runOf(yard, after).hops];
+      const kept = stillTrue(old, runOf(yard, after)).length;
+      // The way through the air: the same up to there, another one after it.
+      const way = (hop: Hop | undefined) =>
+        hop && [hop.from, hop.to, hop.dir, hop.peak].join();
+      for (let n = 0; n < kept; n++) expect(way(now[n])).toBe(way(old[n]));
+      if (kept < old.length) expect(way(now[kept])).not.toBe(way(old[kept]));
     }
   });
 
