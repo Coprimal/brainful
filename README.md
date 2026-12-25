@@ -72,6 +72,12 @@ difficulty that was shown, `null` in a blind test. `pnpm levels:verdicts` lists
 the levels that were judged unlike their label; what to do about them is decided
 by hand.
 
+For a blind test, put boards into `<folder>/levels/<type>/<id>.json` and run
+`VITE_BLIND=<folder> BRAINFUL_PORT=5176 pnpm dev`: that server plays only them
+and hides the difficulty on the level page. Give them all the same `difficulty`:
+the lists, the order, the numbers and the stars still follow it. The answers go
+into `verdicts/` here all the same.
+
 ## Level editor
 
 `/create` is for signed-in players. A type can be made there once it has an

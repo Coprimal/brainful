@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { cloudflareTest, readD1Migrations } from "@cloudflare/vitest-plugin";
@@ -20,6 +21,13 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error(`BRAINFUL_PORT is not a port: ${devPort}`);
 }
 
+// `VITE_BLIND=<folder> BRAINFUL_PORT=5176 pnpm dev`: plays the levels/ of that
+// folder and hides how hard they are (src/client/level/verdict.ts).
+const blind = process.env.VITE_BLIND;
+if (blind && !existsSync(path(`${blind}/levels`))) {
+  throw new Error(`VITE_BLIND has no levels/: ${blind}`);
+}
+
 export default defineConfig(({ command }) => ({
   // App plugins only for dev and build: under Vitest, cloudflare() would load
   // the real .dev.vars and start a dev Worker that no test uses.
@@ -28,7 +36,7 @@ export default defineConfig(({ command }) => ({
   plugins: process.env.VITEST
     ? []
     : [
-        levelData(path(".")),
+        levelData(path("."), blind ? path(blind) : undefined),
         preact(),
         cloudflare({
           persistState: { path: ".cloudflare/state" },

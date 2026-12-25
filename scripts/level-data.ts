@@ -2,14 +2,18 @@
 // fetches: /data/types/<type>.json and /data/levels/<id>.json. The originals
 // stay in levels/, one file per level. In dev, `POST /dev/levels` adds one and
 // `POST /dev/verdicts` keeps what the admin says about how hard one is.
-import { sep } from "node:path";
+import { join, sep } from "node:path";
 import type { Plugin } from "vite";
 import { utcDay } from "../src/core/day.ts";
 import { dataFiles, readLevelFiles, stamp } from "./level-files.ts";
 import { publishRoute } from "./publish-level.ts";
 import { verdictRoute } from "./verdicts.ts";
 
-export function levelData(root: string): Plugin {
+/**
+ * `played`: the folder whose levels/ the dev server serves, for a blind test.
+ * What is written goes under `root` all the same.
+ */
+export function levelData(root: string, played = root): Plugin {
   return {
     name: "brainful:level-data",
 
@@ -17,7 +21,7 @@ export function levelData(root: string): Plugin {
     configureServer(server) {
       let files: Map<string, string> | undefined;
       server.watcher.on("all", (_event, path) => {
-        if (!path.includes(`${sep}levels${sep}`)) return;
+        if (!path.startsWith(join(played, "levels") + sep)) return;
         files = undefined;
         server.ws.send({ type: "full-reload" });
       });
@@ -34,7 +38,7 @@ export function levelData(root: string): Plugin {
         try {
           files ??= dataFiles(
             stamp(
-              readLevelFiles(root).map((l) => l.file),
+              readLevelFiles(played).map((l) => l.file),
               utcDay(Date.now()),
             ),
           );

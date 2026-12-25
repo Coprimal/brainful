@@ -3,6 +3,7 @@ import { markPlayed } from "../help/seen";
 import { type GameState, game } from "../store/game.ts";
 import { levelCode } from "./code.ts";
 import type { Run, RunState } from "./run.ts";
+import { BLIND } from "./verdict.ts";
 
 /** A level of the site, played in the player's game: progress and stars. */
 export function officialRun(
@@ -38,7 +39,7 @@ export function officialRun(
       return state;
     },
     label: levelCode(level),
-    difficulty: level.difficulty,
+    difficulty: BLIND ? null : level.difficulty,
     card: { stars: true, hints: true, note: "level.practice" },
     badges: true,
     past: () => game.state().solves[level.id],
