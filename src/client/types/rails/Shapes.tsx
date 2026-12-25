@@ -26,7 +26,7 @@ import {
   walkerOn,
 } from "../../board/RoomPieces";
 import { prefersStill } from "../../help/script.ts";
-import { blockOfLetter, wayOf } from "./logic.ts";
+import { blockOfLetter, letterOn, wayOf } from "./logic.ts";
 import "./shapes.css";
 
 // The boxes of an On Rails board, for the view and the guide: the floor, the
@@ -346,10 +346,17 @@ export function itemsOf(
   });
 
   /** Where each block stands after its next move: only its edges. */
-  const places = rails.map((rail, n): IsoItem => {
+  const places = rails.flatMap((rail, n): IsoItem[] => {
     const { cell, z } = endOf(rail, gone[n] !== true);
     const [x, y] = spot(cell, z);
-    return {
+    // A tap on the block itself would be a step onto it, so this sends it.
+    const { blocks: inIt, isWalker } = inWay(yard, state, n);
+    const isSent =
+      letterOn(yard, state, `block ${n}`) !== String(n + 1) &&
+      inIt.length === 0 &&
+      !isWalker;
+    const isUp = rail.dir === "^" && gone[n] !== true;
+    const place: IsoItem = {
       id: `place ${n}`,
       // Flat, so that somebody can stand in it.
       box: cellBox(x, y, z, z + 0.01, IN),
@@ -357,12 +364,20 @@ export function itemsOf(
       deco: (at) => (
         <path
           class="rails-place"
+          data-on={isSent ? "" : undefined}
           d={facesOf(at, WIDE, 1)
             .map((on) => shape([on(0, 0), on(1, 0), on(1, 1), on(0, 1)]))
             .join("")}
         />
       ),
     };
+    if (!isSent) return [place];
+    // Not the whole outline: what is behind it, and the top of a block that is
+    // about to go up, can still be tapped.
+    const box = isUp
+      ? cellBox(x, y, z + 0.9, z + 1, 0.25)
+      : cellBox(x, y, z, z + 0.5, IN);
+    return [place, { id: `send ${n}`, box }];
   });
 
   const lean: Bump | null =

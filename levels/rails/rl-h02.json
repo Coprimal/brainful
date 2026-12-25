@@ -1,0 +1,76 @@
+{
+  "id": "rl-h02",
+  "type": "rails",
+  "difficulty": "hard",
+  "no": 4,
+  "prompt": {
+    "en": "Move the blocks along their rails. Take the gems, then reach the flag.",
+    "vi": "Cho các khối chạy trên ray. Lấy hết ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "One gem and the flag stand on high ledges. You can only step up to them from the top of a block.",
+      "vi": "Một viên ngọc và lá cờ nằm trên bệ cao. Chỉ từ trên mặt một khối mới bước lên đó được."
+    },
+    {
+      "en": "Send the block on the longest rail away: under its first place is a small step. From there you can climb onto a block beside it.",
+      "vi": "Cho khối trên đường ray dài nhất chạy đi: dưới chỗ đứng đầu tiên của nó là một bậc thấp. Từ đó bạn leo lên được khối bên cạnh."
+    },
+    {
+      "en": "The block on the longest rail has to come back for you. Wait on another block while the one that crosses its way lets it pass.",
+      "vi": "Khối trên đường ray dài nhất phải quay lại đón bạn. Hãy đứng chờ trên một khối khác trong lúc khối cắt ngang nhường đường cho nó."
+    }
+  ],
+  "data": {
+    "ground": [
+      "113330",
+      "113330",
+      "000130",
+      "000000",
+      "000000",
+      "003100"
+    ],
+    "items": [
+      "G....S",
+      "......",
+      "....G.",
+      "......",
+      "......",
+      "..F..."
+    ],
+    "rails": [
+      {
+        "x": 3,
+        "y": 5,
+        "z": 1,
+        "dir": "U",
+        "len": 3
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "z": 1,
+        "dir": "D",
+        "len": 1
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "z": 1,
+        "dir": "R",
+        "len": 2
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "z": 1,
+        "dir": "^",
+        "len": 1
+      }
+    ]
+  }
+}

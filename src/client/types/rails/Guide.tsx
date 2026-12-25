@@ -94,7 +94,7 @@ export default function RailsGuide({ locale }: GuideProps) {
             <Strip rule={rule} />
           </RuleRow>
         ))}
-        <RuleRow text={TURN_BOARD[locale]} isWide>
+        <RuleRow text={TURN_BOARD[locale]}>
           <TurnSigns />
         </RuleRow>
       </ul>

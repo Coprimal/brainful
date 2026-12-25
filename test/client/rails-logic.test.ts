@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import e01 from "../../levels/rails/rl-e01.json";
 import h01 from "../../levels/rails/rl-h01.json";
+import h02 from "../../levels/rails/rl-h02.json";
 import m01 from "../../levels/rails/rl-m01.json";
 import { createHints, stateOf } from "../../src/client/board/room.ts";
 import { checkText } from "../../src/client/help/script.ts";
@@ -35,6 +36,7 @@ const LEVELS = [
   ["rl-e01", e01],
   ["rl-m01", m01],
   ["rl-h01", h01],
+  ["rl-h02", h02],
 ] as const;
 
 type Game = ReturnType<typeof gameOf>;
@@ -123,6 +125,12 @@ describe("a tap", () => {
     expect(letterOn(BOARD, at("D"), "block 0")).toBe("D");
     expect(letterOn(BOARD, at("DD"), "block 0")).toBe("1");
     expect(letterOn(BOARD, at(""), "cell 3")).toBeUndefined();
+    // The block can't start from beside the walker here: no outline to tap.
+    const sends = (moves: string) =>
+      itemsOf(BOARD, at(moves), "D").filter((i) => i.id.startsWith("send"));
+    expect([sends(""), sends("D"), sends("DD")].map((s) => s.length)).toEqual([
+      0, 0, 0,
+    ]);
     expect([cellOf("cell 3"), cellOf("gem 7"), cellOf("block 2")]).toEqual([
       3, 7, -1,
     ]);
@@ -139,17 +147,21 @@ describe("a tap", () => {
     expect(letterOn(yard, { ...start, gone: [true] }, "block 0")).toBe("1");
   });
 
-  it.each(LEVELS)("%s: is enough to win, without a key", (_id, level) => {
+  it.each(LEVELS)("%s: does every move, without a key", (_id, level) => {
     const yard = parseYard(level.data) as Yard;
     const game = gameOf(yard);
-    const taps: Game = {
-      ...game,
-      moves: (s) => {
-        const sent = yard.rails.map((_, n) => letterOn(yard, s, `block ${n}`));
-        return game.moves(s).filter((m) => !m.isUse || sent.includes(m.letter));
-      },
-    };
-    expect(search(taps, taps.start, 60_000).kind).toBe("found");
+    const all = [game.start];
+    const had = new Set(all.map(game.key));
+    for (const s of all) {
+      const ids = itemsOf(yard, s, "D").flatMap((i) => (i.ghost ? [] : i.id));
+      const sent = ids.map((id) => letterOn(yard, s, id));
+      for (const { letter, state, isUse } of game.moves(s)) {
+        if (isUse) expect(sent).toContain(letter);
+        if (had.has(game.key(state))) continue;
+        had.add(game.key(state));
+        all.push(state);
+      }
+    }
   });
 });
 

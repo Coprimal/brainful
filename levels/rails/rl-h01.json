@@ -1,7 +1,7 @@
 {
   "id": "rl-h01",
   "type": "rails",
-  "difficulty": "hard",
+  "difficulty": "medium",
   "no": 3,
   "prompt": {
     "en": "Move the blocks along their rails. Take the gem, then reach the flag.",

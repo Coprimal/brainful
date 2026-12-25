@@ -110,7 +110,7 @@ As a guide to sizes:
 | `beam` | 3×3, 2 pillars and 1 crystal; the light meets at most 2 pillars | 4×4, 4 pillars that are all needed, 1 crystal; the light changes levels and comes back to a pillar that bent it before | 5×5, 5 or 6 pillars, 2 crystals; the light uses all three levels and comes back to two or more pillars that bent it before, and a pillar may be there for nothing |
 | `water` | 4×4, 1 valve and 1 gem, one turn; no way to get stuck | 5×5, 3 valves and 2 gems, about 3 turns; some steps down can't be taken back, so the order matters | 6×6, 4 valves, 3 or 4 gems, 6 turns and more, 35 moves and more |
 | `wheel` | 4×4, 1 turntable, no gem; at most 8 moves, with the turns at one point of the way | 5×5, 1 turntable, 1 gem, arms of different heights; about 3 points where one must choose, 2 rides | 6×6, 2 turntables, 2 gems; 5 rides, 20 moves and more, and the way comes back to a turntable |
-| `rails` | 4×4, 1 block, no gem; at most 8 moves with a single tap | 5×5, 3 blocks, 1 gem; 5 taps, all of them rides, and about 17 moves | 6×6, 4 blocks, 1 gem; 10 taps and more, and a block has to make room for another |
+| `rails` | 4×4, 1 block, no gem; at most 8 moves with a single tap | 5×5 or 6×6, 3 or 4 blocks, 1 gem; 5 to 11 taps, about half of them rides | 6×6, 4 or 5 blocks that are all needed, 2 gems; 14 taps and more, and a block has to come back for the player |
 | `chess` | Mate in 1 on 4×4 or 5×5; at most 4 moves give check, and the wrong ones let the king step away or take the piece | Mate in 2: the first move is a check, and the king has one or two squares to go to | Mate in 3, or in 2 with a first move that gives no check |
 
 ### The puzzle data

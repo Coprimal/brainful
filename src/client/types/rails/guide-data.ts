@@ -138,6 +138,16 @@ export const RULES: readonly Rule[] = [
   },
   {
     text: {
+      en: "To send a block beside you, tap its dashed outline.",
+      vi: "Muốn khối bên cạnh chạy đi, chạm viền nét đứt của nó.",
+    },
+    data: row("000", { x: 1, len: 1 }),
+    at: 0,
+    dir: "R",
+    signs: [{ kind: "yes", at: 2, z: 0.5 }],
+  },
+  {
+    text: {
       en: "Tap the block under you: it carries you along, or up.",
       vi: "Chạm khối dưới chân: nó chở bạn sang ngang hoặc lên cao.",
     },

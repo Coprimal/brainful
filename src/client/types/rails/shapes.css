@@ -16,6 +16,13 @@
   stroke-dasharray: 4 5;
 }
 
+/* A tap on it sends the block beside the walker */
+.rails-place[data-on] {
+  fill: color-mix(in oklab, var(--board-key-3) 34%, transparent);
+  stroke: color-mix(in oklab, var(--board-ink) 62%, var(--board-key-3));
+  stroke-width: 2.25;
+}
+
 .rails-go {
   fill: var(--board-cell);
   stroke: color-mix(in oklab, var(--board-ink) 42%, transparent);
