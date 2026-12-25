@@ -40,6 +40,8 @@ const SOLUTION_MS = 420;
  * across a room too. */
 const DEAD_MS = 300;
 const FLOWN_MS = 750;
+/** The longest way (cells, steps) that is done in DEAD_MS. */
+const NEAR = 3;
 
 /** A refused move, to be shown each time `n` changes. */
 export type Bump = { letter: string; n: number };
@@ -69,6 +71,8 @@ type Props<State> = {
   /** The board's label for screen readers, and what the last move did. */
   name: string;
   say: (look: Look<State>) => string;
+  /** What the live region says of a refused move, when the type tells why. */
+  refused?: (letter: string) => string | undefined;
   /** The move of a tap, before the one to a neighbor cell; null: no move. */
   letterOfTap?: (state: State, id: string) => string | null | undefined;
   /** The move of any key but the arrows, W, A, S, D and Backspace. */
@@ -189,7 +193,10 @@ export function RoomBoard<State extends { at: number }>(props: Props<State>) {
   const dead = !review && lostFrom !== null && moves.startsWith(lostFrom);
   useEffect(() => {
     if (review || dead || moves === "" || solved()) return;
-    const wait = items.some((item) => item.via) ? FLOWN_MS : DEAD_MS;
+    const isFar = items.some(({ via }) =>
+      via?.some((v) => Math.hypot(v.x, v.y, v.z) > NEAR),
+    );
+    const wait = isFar ? FLOWN_MS : DEAD_MS;
     const timer = setTimeout(() => setLostFrom(hints.lostFrom(moves)), wait);
     return () => clearTimeout(timer);
   }, [review, dead, moves, hints]); // eslint-disable-line
@@ -212,7 +219,10 @@ export function RoomBoard<State extends { at: number }>(props: Props<State>) {
         top={props.top}
         items={items}
         name={props.name}
-        say={shown === "" ? "" : props.say(look)}
+        say={
+          (bump && props.refused?.(bump.letter)) ??
+          (shown === "" ? "" : props.say(look))
+        }
         review={review}
         mark={props.under(look.state)}
         over={props.over && ((view) => props.over?.(view, look))}

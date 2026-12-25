@@ -59,6 +59,8 @@ export type IsoItem = {
    * after them. A piece that glides hands it in while it stands on such a part.
    */
   turn?: (Pivot & { id: string; quarters: number }) | undefined;
+  /** It leans that far (cells, steps) and springs back, once for each `n`. */
+  nudge?: (Spot & { n: number }) | undefined;
   /** Called once, with its group, when it comes: hand in a fixed function. */
   onCome?: (el: SVGGElement | null) => void;
   /**
@@ -238,10 +240,19 @@ export function Drawing({
         const { color, upTo, opacity } = item;
         const isUp = upTo !== undefined;
         const foot = isUp || item.grows ? box.z1 : box.z0;
+        const { nudge } = item;
+        const [o, to] = nudge
+          ? [project(own, 0, 0, 0), project(own, nudge.x, nudge.y, nudge.z)]
+          : [];
         return (
           <g
             key={item.id}
             ref={item.onCome}
+            class={nudge && (nudge.n % 2 ? "iso__nudge" : "iso__nudge is-even")}
+            style={
+              o &&
+              to && { "--nx": `${to.x - o.x}px`, "--ny": `${to.y - o.y}px` }
+            }
             opacity={isUp ? undefined : opacity}
           >
             {color &&

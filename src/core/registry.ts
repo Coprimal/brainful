@@ -31,6 +31,7 @@ import * as pegs from "./types/pegs.ts";
 import * as pipes from "./types/pipes.ts";
 import * as push from "./types/push.ts";
 import * as pyramid from "./types/pyramid.ts";
+import * as rails from "./types/rails.ts";
 import * as recall from "./types/recall.ts";
 import * as river from "./types/river.ts";
 import * as robot from "./types/robot.ts";
@@ -134,6 +135,7 @@ export const registry = {
   beam,
   water,
   wheel,
+  rails,
   chess,
 } satisfies Record<string, LevelType>;
 

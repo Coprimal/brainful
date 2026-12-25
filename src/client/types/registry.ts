@@ -35,6 +35,7 @@ import { pegs } from "./pegs/entry.ts";
 import { pipes } from "./pipes/entry.ts";
 import { push } from "./push/entry.ts";
 import { pyramid } from "./pyramid/entry.ts";
+import { rails } from "./rails/entry.ts";
 import { recall } from "./recall/entry.ts";
 import { river } from "./river/entry.ts";
 import { robot } from "./robot/entry.ts";
@@ -183,6 +184,7 @@ export const clientTypes = {
   beam,
   water,
   wheel,
+  rails,
   chess,
 } satisfies Record<string, ClientType>;
 

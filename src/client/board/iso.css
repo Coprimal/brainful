@@ -151,3 +151,31 @@
     grid-area: 1 / 3;
   }
 }
+
+/* What can't start leans that way and springs back. The same twice, so that
+   another press starts it again */
+.iso__nudge {
+  animation: iso-nudge var(--dur-base) var(--ease-out);
+}
+
+.iso__nudge.is-even {
+  animation-name: iso-nudge-even;
+}
+
+@keyframes iso-nudge {
+  40% {
+    transform: translate(var(--nx), var(--ny));
+  }
+}
+
+@keyframes iso-nudge-even {
+  40% {
+    transform: translate(var(--nx), var(--ny));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iso__nudge {
+    animation: none;
+  }
+}

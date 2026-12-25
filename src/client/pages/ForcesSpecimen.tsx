@@ -17,8 +17,9 @@ import {
   type RoomGame,
   topOf,
 } from "../../core/room.ts";
+import { facesOf, line, type OnFace, upright, xy } from "../board/faces.ts";
 import { IsoBoard } from "../board/IsoBoard";
-import { type At, type IsoItem, ink, roundness } from "../board/IsoPicture";
+import { type IsoItem, ink, roundness } from "../board/IsoPicture";
 import type { Spot } from "../board/isoTurn";
 import { RoomBoard } from "../board/RoomBoard";
 import {
@@ -37,33 +38,7 @@ import "./forces-specimen.css";
 
 type Vec = readonly [x: number, y: number, z: number];
 
-export const xy = (p: Point) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
-export const line = (points: readonly Point[]) =>
-  points.map((p, i) => `${i ? "L" : "M"}${xy(p)}`).join("");
-
-// ---- faces and signs ----------------------------------------------------
-
-type OnFace = (u: number, v: number) => Point;
-
-/** Turned so that u goes to the right and v up: signs are never mirrored. */
-function upright(on: OnFace): OnFace {
-  const [o, u, v] = [on(0, 0), on(1, 0), on(0, 1)];
-  const isMirrored = (u.x - o.x) * (v.y - o.y) - (u.y - o.y) * (v.x - o.x) > 0;
-  return isMirrored ? (a, b) => on(1 - a, b) : on;
-}
-
-/** The three faces of a box that are turned to us; u and v go from 0 to 1. */
-export function facesOf(at: At, wide: number, high: number): OnFace[] {
-  const o = at(0, 0, 0);
-  const x = at(1, 0, 0).y > o.y ? wide : 0;
-  const y = at(0, 1, 0).y > o.y ? wide : 0;
-  const faces: OnFace[] = [
-    (u, v) => at(x, u * wide, v * high),
-    (u, v) => at(u * wide, y, v * high),
-    (u, v) => at(u * wide, v * wide, high),
-  ];
-  return faces.map(upright);
-}
+// ---- signs --------------------------------------------------------------
 
 const round = (on: OnFace, r: number, from = 0, to = 360) =>
   line(

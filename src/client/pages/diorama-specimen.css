@@ -1,25 +1,4 @@
-/* Look gate of three planned types (DioramaSpecimen.tsx); colors from --board-*. */
-
-.diorama-go {
-  fill: var(--board-cell);
-  stroke: color-mix(in oklab, var(--board-ink) 42%, transparent);
-  stroke-width: 1;
-}
-
-.diorama-place {
-  fill: color-mix(in oklab, var(--board-key-3) 9%, transparent);
-  stroke: color-mix(in oklab, var(--board-ink) 34%, var(--board-key-3));
-  stroke-width: 1.5;
-  stroke-dasharray: 4 5;
-}
-
-.diorama-groove {
-  fill: color-mix(in oklab, var(--board-ink) 56%, var(--board-cell));
-}
-
-.diorama-stop {
-  fill: color-mix(in oklab, var(--board-ink) 72%, var(--board-cell));
-}
+/* Look gate of two planned types (DioramaSpecimen.tsx); colors from --board-*. */
 
 .diorama-fold {
   fill: none;

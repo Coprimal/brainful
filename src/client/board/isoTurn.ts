@@ -17,7 +17,8 @@ const TURN_MS = 320;
 const STEP_MS = 160;
 /** More for each step a piece climbs or falls. */
 const RISE_MS = 60;
-/** For each cell or step of a way with stops: a flight, a glide, a ride. */
+/** For each cell or step of a way with stops: a flight, a glide, a ride. It
+ * takes as long as a step at least. */
 const WAY_MS = 90;
 /** For a part of the board that turns by a quarter. */
 const QUARTER_MS = 280;
@@ -143,7 +144,10 @@ function longOf(a: Spot, b: Place): number {
   if (b.isTurn) return QUARTER_MS;
   const way = wayOf(a, b);
   return way
-    ? WAY_MS * legsOf(way).reduce((sum, l) => sum + l.long, 0)
+    ? Math.max(
+        STEP_MS,
+        WAY_MS * legsOf(way).reduce((sum, l) => sum + l.long, 0),
+      )
     : STEP_MS + RISE_MS * Math.abs(b.z - a.z);
 }
 

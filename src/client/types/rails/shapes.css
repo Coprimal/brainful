@@ -1,0 +1,49 @@
+/* What an On Rails board and its guide draw (Shapes.tsx): colors only from
+   --board-*; units are about 1 px. */
+
+.rails-groove {
+  fill: color-mix(in oklab, var(--board-ink) 56%, var(--board-cell));
+}
+
+.rails-stop {
+  fill: color-mix(in oklab, var(--board-ink) 72%, var(--board-cell));
+}
+
+.rails-place {
+  fill: color-mix(in oklab, var(--board-key-3) 9%, transparent);
+  stroke: color-mix(in oklab, var(--board-ink) 34%, var(--board-key-3));
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+}
+
+.rails-go {
+  fill: var(--board-cell);
+  stroke: color-mix(in oklab, var(--board-ink) 42%, transparent);
+  stroke-width: 1;
+}
+
+/* What keeps a block from starting */
+.rails-flash {
+  fill: var(--board-error);
+  opacity: 0;
+}
+
+/* The key that moves it, once the keys are in use */
+.rails-key {
+  display: none;
+}
+
+.rails-key circle {
+  fill: color-mix(in oklab, var(--board-ink) 62%, var(--board-key-3));
+}
+
+.rails-key text {
+  fill: var(--board-cell);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+[data-kbd] .rails-key {
+  display: block;
+}
