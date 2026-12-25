@@ -31,6 +31,8 @@ export type Frame = {
   dir: Dir;
   at: number;
   lean?: Dir;
+  /** The hand is on the button of the turntable. */
+  isPress?: boolean;
   solved?: boolean;
   ms: number;
 };
@@ -56,6 +58,7 @@ const framesOf = (): Frame[] => {
       state,
       dir: facingOf(BOARD, MOVES.slice(0, i + 1)),
       at: wheel?.cell ?? state.at,
+      isPress: wheel !== undefined,
       ms: wheel ? 1300 : 900,
     });
   }
@@ -115,8 +118,8 @@ const row = (ground: string, items = "..."): WheelData => ({
 export const RULES: readonly Rule[] = [
   {
     text: {
-      en: "Tap a turntable: it turns a quarter, from anywhere.",
-      vi: "Đứng đâu cũng được, chạm bàn xoay để quay một phần tư.",
+      en: "Tap the button: the turntable turns a quarter, from anywhere.",
+      vi: "Chạm nút giữa, đứng đâu cũng được: bàn quay một phần tư.",
     },
     data: ALONE,
     at: -1,
@@ -135,8 +138,8 @@ export const RULES: readonly Rule[] = [
   },
   {
     text: {
-      en: "Tap the arm beside you to step onto it.",
-      vi: "Chạm tay đỡ ngay cạnh bạn để bước sang.",
+      en: "Tap an arm or the middle beside you to step there.",
+      vi: "Chạm tay đỡ hoặc ô giữa ngay cạnh để bước sang.",
     },
     data: {
       ground: ["...1", "...1", "...1"],

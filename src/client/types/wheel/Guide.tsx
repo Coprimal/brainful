@@ -30,7 +30,7 @@ function Demo() {
   const i = useFrame(FRAMES);
   const f = FRAMES[i];
   if (!f) return null;
-  const { state, dir, lean } = f;
+  const { state, dir, lean, isPress } = f;
   const [x, y] = [f.at % BOARD.w, Math.floor(f.at / BOARD.w)];
   const z = heightsOf(BOARD, state.turns)[f.at] ?? 0;
   return (
@@ -50,8 +50,11 @@ function Demo() {
                 at={(a, b, c) => at(a, b + y, c)}
               />
             )}
-            {/* On the front of the cell, clear of what stands there. */}
-            <Hand p={at(x + 0.75, y + 0.8, z)} isBack={i === 0} />
+            {/* Else on the front of the cell, clear of what stands there. */}
+            <Hand
+              p={isPress ? at(x + 0.5, y + 0.5, z) : at(x + 0.75, y + 0.8, z)}
+              isBack={i === 0}
+            />
           </>
         )}
       />

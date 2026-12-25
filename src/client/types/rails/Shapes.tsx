@@ -379,8 +379,6 @@ export function itemsOf(
         dir: lean?.dir ?? dir,
         bump: lean,
       }),
-      // On a block it is part of what a tap sends (`letterOn`).
-      ghost: on < 0,
       via: on < 0 ? undefined : viaOf(on),
       nudge: (on === stuck && nudge) || undefined,
     },

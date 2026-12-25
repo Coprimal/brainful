@@ -122,8 +122,6 @@ describe("a tap", () => {
     expect(letterOn(BOARD, at(""), "block 0")).toBe("1");
     expect(letterOn(BOARD, at("D"), "block 0")).toBe("D");
     expect(letterOn(BOARD, at("DD"), "block 0")).toBe("1");
-    expect(letterOn(BOARD, at("DD"), "walker")).toBe("1");
-    expect(letterOn(BOARD, at("D"), "walker")).toBeUndefined();
     expect(letterOn(BOARD, at(""), "cell 3")).toBeUndefined();
     expect([cellOf("cell 3"), cellOf("gem 7"), cellOf("block 2")]).toEqual([
       3, 7, -1,

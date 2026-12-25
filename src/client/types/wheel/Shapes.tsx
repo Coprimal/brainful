@@ -29,6 +29,8 @@ import "./shapes.css";
 const TABLE = "color-mix(in oklab, var(--board-key-4) 62%, var(--board-cell))";
 /** The room round a cross, so that it stays inside its square as it turns. */
 const GAP = 0.08;
+/** Half as wide as the button takes a tap, with its socket. */
+const PRESS = 0.21;
 
 /** To the cell of an arm, from the middle: north, east, south, west. */
 const SIDES = [
@@ -44,7 +46,8 @@ const shape = (points: readonly Point[]) =>
 /** Of a tapped item: its turntable and, for an arm, which it was at the start. */
 export function partOf(id: string): { n: number; arm: number } | null {
   const [kind, n, arm] = id.split(" ");
-  if (!["well", "plate", "hub", "arm"].includes(kind as string)) return null;
+  if (!["well", "plate", "hub", "button", "arm"].includes(kind as string))
+    return null;
   return { n: Number(n), arm: kind === "arm" ? Number(arm) : -1 };
 }
 
@@ -52,6 +55,7 @@ export function partOf(id: string): { n: number; arm: number } | null {
 export function cellOf(hall: Hall, { turns }: State, id: string): number {
   const part = partOf(id);
   if (part) {
+    if (id.startsWith("hub")) return hall.wheels[part.n]?.cell ?? -1;
     if (part.arm < 0) return -1;
     const side = (part.arm + (turns[part.n] ?? 0)) % 4;
     return hall.wheels[part.n]?.arms[side] ?? -1;
@@ -200,6 +204,13 @@ function wheelOn(
     },
   };
 
+  /** Where a tap means the button (drawn with the middle), not the middle. */
+  const button: IsoItem = {
+    id: `button ${n}`,
+    box: cellBox(x, y, wheel.middle, wheel.middle + 0.2, 0.5 - PRESS),
+    turn,
+  };
+
   const arms = wheel.highs.flatMap((high, own): IsoItem[] => {
     if (high === WELL) return [];
     const [dx, dy] = SIDES[(own + quarters) % 4] as (typeof SIDES)[number];
@@ -212,7 +223,7 @@ function wheelOn(
     return [{ id: `arm ${n} ${own}`, box, turn, color: TABLE }];
   });
 
-  return [well, plate, hub, ...arms];
+  return [well, plate, hub, button, ...arms];
 }
 
 /** Everything on the board; one of a guide may do without a flag (-1). */

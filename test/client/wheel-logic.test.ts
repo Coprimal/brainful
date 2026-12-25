@@ -13,7 +13,11 @@ import {
   TEXT,
   TURN_BOARD,
 } from "../../src/client/types/wheel/guide-data.ts";
-import { facingOf, letterOn } from "../../src/client/types/wheel/logic.ts";
+import {
+  facingOf,
+  letterOn,
+  wheelOf,
+} from "../../src/client/types/wheel/logic.ts";
 import {
   cellOf,
   itemsOf,
@@ -78,7 +82,7 @@ describe("the walker on a turntable", () => {
       const floor = items.find((i) => i.id === id);
       const walker = items.at(-1);
       expect(floor?.box.z1).toBe(walker?.box.z0);
-      if (!id.startsWith("hub")) expect(cellOf(hall, state, id)).toBe(state.at);
+      expect(cellOf(hall, state, id)).toBe(state.at);
       expect(walker?.turn?.id).toBe(floor?.turn?.id);
     }
   });
@@ -94,17 +98,52 @@ describe("the walker on a turntable", () => {
 });
 
 describe("a tap on a turntable", () => {
-  it("steps onto the arm beside the walker, and turns it otherwise", () => {
-    const start = stateOf(gameOf(BOARD), "L");
-    const tap = (state: typeof start, id: string) =>
-      letterOn(BOARD, state, partOf(id)?.n ?? -1, cellOf(BOARD, state, id));
-    expect(tap(start, "arm 0 0")).toBe("D");
-    for (const id of ["arm 0 3", "hub 0", "plate 0", "well 0"])
-      expect(tap(start, id)).toBe("1");
-    const on = stateOf(gameOf(BOARD), "LD");
-    expect(tap(on, "arm 0 0")).toBe("1");
-    expect(tap(on, "hub 0")).toBe("1");
+  const tap = (hall: Hall, moves: string, id: string) => {
+    const state = stateOf(gameOf(hall), moves);
+    const at = cellOf(hall, state, id);
+    return letterOn(hall, state, partOf(id)?.n ?? -1, at);
+  };
+
+  it("steps onto what is beside the walker, and turns it otherwise", () => {
+    expect(tap(BOARD, "L", "arm 0 0")).toBe("D");
+    for (const id of ["arm 0 3", "hub 0", "button 0", "plate 0", "well 0"])
+      expect(tap(BOARD, "L", id)).toBe("1");
+    // On an arm: the middle is beside it, its button still turns.
+    expect(tap(BOARD, "LD", "arm 0 0")).toBe("1");
+    expect(tap(BOARD, "LD", "hub 0")).toBe("D");
+    expect(tap(BOARD, "LD", "button 0")).toBe("1");
     expect(partOf("cell 2")).toBeNull();
+  });
+
+  it("turns it when the arm beside the walker is too high", () => {
+    const hall = parseHall({
+      ground: ["0000", "...0", "...0", "...0"],
+      items: [".S..", "....", "....", "...F"],
+      wheels: [{ x: 1, y: 2, middle: 0, arms: "2-0-" }],
+    }) as Hall;
+    expect(tap(hall, "", "arm 0 0")).toBe("1");
+    expect(tap(hall, "11", "arm 0 2")).toBe("D");
+  });
+
+  it.each(LEVELS)("%s: is enough to win, without a key", (_id, level) => {
+    const hall = parseHall(level.data) as Hall;
+    const game = gameOf(hall);
+    let state = game.start;
+    for (const letter of follow(game, "")) {
+      if (wheelOf(letter) < 0) {
+        // Every step ends on an item whose tap means it.
+        const next = game.moves(state).find((m) => m.letter === letter);
+        const id = under(hall, next?.state ?? state);
+        const part = partOf(id);
+        if (part)
+          expect(letterOn(hall, state, part.n, cellOf(hall, state, id))).toBe(
+            letter,
+          );
+      }
+      state = game.moves(state).find((m) => m.letter === letter)
+        ?.state as typeof state;
+    }
+    expect(game.isWon(state)).toBe(true);
   });
 });
 

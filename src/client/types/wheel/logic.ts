@@ -1,8 +1,9 @@
 import type { Dir } from "../../../core/iso.ts";
-import { replayRoom } from "../../../core/room.ts";
+import { canWalk, replayRoom, WELL } from "../../../core/room.ts";
 import {
   gameOf,
   type Hall,
+  heightsOf,
   type State,
   wheelAt,
 } from "../../../core/types/wheel-sim.ts";
@@ -30,12 +31,18 @@ export function facingOf(hall: Hall, moves: string): Dir {
 }
 
 /**
- * The move of a tap on turntable `n`: it turns, but the arm beside the walker
- * is a cell to step to, like any other. `cell`: that of the arm, or -1.
+ * The move of a tap on turntable `n`: it turns, but an arm or the middle beside
+ * the walker is a cell to step to, like any other, unless it is too high to
+ * climb. `cell`: that of the arm or the middle, or -1.
  */
-export const letterOn = (
-  { w, h }: Hall,
-  { at }: State,
+export function letterOn(
+  hall: Hall,
+  { at, turns }: State,
   n: number,
   cell: number,
-): string => (cell < 0 ? null : adjacentDir(w, h, at, cell)) ?? String(n + 1);
+): string {
+  const step = cell < 0 ? null : adjacentDir(hall.w, hall.h, at, cell);
+  const highs = heightsOf(hall, turns);
+  const isStep = canWalk(highs[at] ?? WELL, highs[cell] ?? WELL);
+  return step && isStep ? step : String(n + 1);
+}

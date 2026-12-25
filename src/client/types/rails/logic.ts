@@ -16,8 +16,7 @@ export const blockOfLetter = (letter: string): number =>
 
 /**
  * The move of a tapped item: a block goes, but one beside the walker is a cell
- * to step to, like any other, unless it is too high to climb. A tap on the
- * walker means the block under it.
+ * to step to, like any other, unless it is too high to climb.
  */
 export function letterOn(
   yard: Yard,
@@ -25,14 +24,9 @@ export function letterOn(
   id: string,
 ): string | undefined {
   const [kind, i] = id.split(" ");
+  if (kind !== "block") return undefined;
+  const n = Number(i);
   const blocks = blocksOf(yard, gone);
-  const n =
-    kind === "walker"
-      ? blockUnder(yard, blocks, at)
-      : kind === "block"
-        ? Number(i)
-        : -1;
-  if (n < 0) return undefined;
   const cell = blocks[n]?.cell ?? -1;
   const step = adjacentDir(yard.w, yard.h, at, cell);
   const isStep =
