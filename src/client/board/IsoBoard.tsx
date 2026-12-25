@@ -4,6 +4,7 @@ import {
   type Box,
   type Dir,
   pickBox,
+  project,
   screenDir,
   TILTS,
   type View,
@@ -35,6 +36,8 @@ addMessages({
     "iso.rightTip": "Turn right (E, or drag)",
     "iso.upTip": "Turn up (R, or drag)",
     "iso.downTip": "Turn down (F, or drag)",
+    "iso.step": "Go ({key})",
+    "iso.stepTip": "Go this way ({key})",
     "iso.drag": "Drag with the mouse to turn the board",
     "iso.board": "{name} Q, E, R and F turn the board.",
   },
@@ -47,6 +50,8 @@ addMessages({
     "iso.rightTip": "Xoay phải (E hoặc kéo chuột)",
     "iso.upTip": "Xoay lên (R hoặc kéo chuột)",
     "iso.downTip": "Xoay xuống (F hoặc kéo chuột)",
+    "iso.step": "Đi ({key})",
+    "iso.stepTip": "Đi hướng này ({key})",
     "iso.drag": "Kéo chuột để xoay bàn",
     "iso.board": "{name} Phím Q, E, R và F để xoay bàn.",
   },
@@ -71,6 +76,11 @@ type Props = Scene & {
    * only taps, and scrolls the page.
    */
   hasCursor?: boolean;
+  /**
+   * Four buttons for a mouse, each a step like its arrow key: for a type where
+   * a tap on a cell can't always tell which way. A finger swipes.
+   */
+  hasArrows?: boolean;
   /** Any other key. */
   onKey?: (e: KeyboardEvent) => void;
   /** The board turns on by so many quarters: see `Clock.turn`. */
@@ -137,6 +147,40 @@ function TurnButtons({
           onClick={() => turn(-1)}
         />
       </div>
+    </div>
+  );
+}
+
+const ARROWS = ["L", "U", "D", "R"] as const;
+/** What the step buttons say: the key that does the same. */
+const KEY_OF = { L: "←", U: "↑", D: "↓", R: "→" } as const;
+
+/** The steps as buttons, each arrow as the step is seen on the board. */
+function StepButtons(props: { view: View; onStep: (dir: Dir) => void }) {
+  const { view, onStep } = props;
+  const t = useT();
+  const o = project(view, 0, 0, 0);
+  return (
+    <div class="iso__steps">
+      {ARROWS.map((arrow) => {
+        const dir = screenDir(view, ...DELTA[arrow]);
+        if (!dir) return null;
+        const p = project(view, ...DELTA[dir], 0);
+        const angle = (Math.atan2(p.y - o.y, p.x - o.x) * 180) / Math.PI;
+        const key = { key: KEY_OF[arrow] };
+        return (
+          <span key={arrow} style={{ "--way": `${Math.round(angle)}deg` }}>
+            <Button
+              variant="icon"
+              class="btn--secondary"
+              icon="way"
+              label={t("iso.step", key)}
+              data-tip={t("iso.stepTip", key)}
+              onClick={() => onStep(dir)}
+            />
+          </span>
+        );
+      })}
     </div>
   );
 }
@@ -288,6 +332,9 @@ export function IsoBoard(props: Props) {
         tiltGoal={clock.tiltGoal}
         tilts={tilts}
       >
+        {props.hasArrows && onStep && !review && (
+          <StepButtons view={goal} onStep={(dir) => onStep(dir, false)} />
+        )}
         {props.children}
       </TurnButtons>
       <p class="sr-only" aria-live="polite">

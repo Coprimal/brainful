@@ -1,0 +1,44 @@
+{
+  "id": "tn-h01",
+  "type": "twins",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "One press moves everyone at once. Bring each one to a flag.",
+    "vi": "Mỗi lần nhấn, cả nhóm cùng đi. Hãy đưa mỗi bạn tới một lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "One flag stands three steps up. A single head is not enough to get there.",
+      "vi": "Một lá cờ ở trên cao ba bậc. Đứng lên đầu một bạn thôi thì chưa đủ."
+    },
+    {
+      "en": "Two edges meet in a corner. There all three can end up on top of each other.",
+      "vi": "Góc bàn là nơi hai mép gặp nhau. Ở đó cả ba bạn có thể chồng lên nhau."
+    },
+    {
+      "en": "With one of you up on the high block, use edges and walls to put the other two in place.",
+      "vi": "Khi một bạn đã ở trên khối cao, hãy dùng mép bàn và tường để xếp chỗ cho hai bạn còn lại."
+    }
+  ],
+  "data": {
+    "ground": [
+      "33333",
+      "00000",
+      "33302",
+      "33000",
+      "00000"
+    ],
+    "items": [
+      ".....",
+      ".....",
+      "...SS",
+      ".F..F",
+      ".FS.."
+    ]
+  }
+}

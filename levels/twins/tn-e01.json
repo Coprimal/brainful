@@ -1,0 +1,34 @@
+{
+  "id": "tn-e01",
+  "type": "twins",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "One press moves everyone at once. Bring each one to a flag.",
+    "vi": "Mỗi lần nhấn, cả nhóm cùng đi. Hãy đưa mỗi bạn tới một lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "One flag is high up. Could one of you stand on the other's head?",
+      "vi": "Một lá cờ ở trên cao. Một bạn có thể đứng lên đầu bạn kia không?"
+    }
+  ],
+  "data": {
+    "ground": [
+      "3331",
+      "3331",
+      "3331",
+      "3310"
+    ],
+    "items": [
+      "..FF",
+      "....",
+      "....",
+      "..SS"
+    ]
+  }
+}

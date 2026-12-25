@@ -5,10 +5,8 @@ import { blockOn, flagOn, gemOn, walkerOn } from "../board/RoomPieces";
 import { One, type Scene } from "./ForcesSpecimen";
 import "./diorama-specimen.css";
 
-// Look gate of two planned types in which the building itself is the toy, for
-// now on the styleguide only: each board step by step. Nothing here is a game.
-
-type Vec = readonly [x: number, y: number, z: number];
+// Look gate of a planned type in which the building itself is the toy, for now
+// on the styleguide only: its board step by step. Nothing here is a game.
 
 /** `.`: no block there. */
 const ground = (rows: readonly string[]): IsoItem[] =>
@@ -87,19 +85,7 @@ const soft = (x: number, y: number, high: number): IsoItem => ({
   },
 });
 
-// ---- the boards ---------------------------------------------------------
-
-const as = (id: string, item: IsoItem): IsoItem => ({ ...item, id });
-
-const PAIR = [
-  ...ground(["3322", "3300", "0000", "0000"]),
-  as("flag 1", flagOn([3, 0, 2])),
-  as("flag 2", flagOn([3, 1, 0])),
-];
-const two = (a: Vec, b: Vec, dir: "U" | "R") => [
-  as("walker 1", walkerOn(a, { dir })),
-  as("walker 2", walkerOn(b, { dir })),
-];
+// ---- the board ----------------------------------------------------------
 
 const worn = (high: number) => [
   ...ground(["0322", "002.", "0000", "0000"]),
@@ -108,17 +94,6 @@ const worn = (high: number) => [
 ];
 
 const SCENES: Scene[] = [
-  {
-    w: 4,
-    h: 4,
-    top: 4,
-    frames: [
-      { items: [...PAIR, ...two([2, 1, 0], [2, 2, 0], "U")] },
-      { items: [...PAIR, ...two([2, 1, 0], [2, 1, 1], "U")] },
-      { items: [...PAIR, ...two([2, 1, 0], [2, 0, 2], "U")] },
-      { items: [...PAIR, ...two([3, 1, 0], [3, 0, 2], "R")] },
-    ],
-  },
   {
     w: 4,
     h: 4,

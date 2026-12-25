@@ -154,6 +154,7 @@ const ACCENT_HUES = [
   "cyan",
   "ochre",
   "periwinkle",
+  "amethyst",
   "royal",
 ];
 const NEUTRALS = [

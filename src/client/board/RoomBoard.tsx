@@ -79,18 +79,31 @@ type Props<State> = {
   /**
    * The move of a tap, before the one to a neighbor cell; null: no move. What
    * moves when tapped must leave a way to step onto it with the mouse alone.
+   * `last`: the letter of the move before, or "".
    */
-  letterOfTap?: (state: State, id: string) => string | null | undefined;
+  letterOfTap?: (
+    state: State,
+    id: string,
+    last: string,
+  ) => string | null | undefined;
   /** The move of any key but the arrows, W, A, S, D and Backspace. */
   letterOfKey?: (state: State, e: KeyboardEvent) => string | undefined;
   /** Drawn in front of the boxes, at every angle of a turn. */
   over?: (view: View, look: Look<State>) => ComponentChildren;
+  /** For a mouse: a button for each step, see IsoBoard. */
+  hasArrows?: boolean;
   /** Between the turn buttons; beside the board on a wide screen. */
   children?: ComponentChildren | ((look: Look<State>) => ComponentChildren);
 };
 
-/** `left`: the gems not taken yet; the board then shows a place for each. */
-type Walk = { at: number; left?: readonly unknown[] };
+/**
+ * `at`: the walker's cell. With several walkers there is none, and
+ * `letterOfTap` tells the move of every tap. `left`: the gems not taken yet;
+ * the board then shows a place for each.
+ */
+type Walk =
+  | { at: number; left?: readonly unknown[] }
+  | { walkers: readonly unknown[]; at?: undefined; left?: undefined };
 
 export function RoomBoard<State extends Walk>(props: Props<State>) {
   const { game, w, h } = props;
@@ -202,10 +215,11 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
 
   /** The letter of a tap; one on the walker means what it stands on. */
   const letterAt = (state: State, id: string) => {
-    if (id !== "walker") return props.letterOfTap?.(state, id);
+    const last = now.current.slice(-1);
+    if (id !== "walker") return props.letterOfTap?.(state, id, last);
     const under = props.under(state);
     return typeof under === "string"
-      ? props.letterOfTap?.(state, under)
+      ? props.letterOfTap?.(state, under, last)
       : undefined;
   };
   // Only then is the walker in the way of a tap on what is behind it.
@@ -263,13 +277,16 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
         }
         over={props.over && ((view) => props.over?.(view, look))}
         onStep={go}
+        hasArrows={props.hasArrows}
         onTap={(id) => {
           const state = stateNow();
           let letter = letterAt(state, id);
           if (letter === undefined) {
             // -1 is also the "cell" of a step off the board: not to be asked.
             const cell = props.cellOf(state, id);
-            letter = cell < 0 ? null : adjacentDir(w, h, state.at, cell);
+            const { at } = state;
+            letter =
+              cell < 0 || at === undefined ? null : adjacentDir(w, h, at, cell);
           }
           if (letter) go(letter);
         }}

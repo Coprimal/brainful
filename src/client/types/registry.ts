@@ -52,6 +52,7 @@ import { sudoku6 } from "./sudoku6/entry.ts";
 import { sums } from "./sums/entry.ts";
 import { swap } from "./swap/entry.ts";
 import { trail } from "./trail/entry.ts";
+import { twins } from "./twins/entry.ts";
 import { twist } from "./twist/entry.ts";
 import { water } from "./water/entry.ts";
 import { wheel } from "./wheel/entry.ts";
@@ -190,6 +191,7 @@ export const clientTypes = {
   water,
   wheel,
   rails,
+  twins,
   chess,
 } satisfies Record<string, ClientType>;
 

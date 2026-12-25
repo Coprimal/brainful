@@ -48,6 +48,7 @@ import * as sudoku6 from "./types/sudoku6.ts";
 import * as sums from "./types/sums.ts";
 import * as swap from "./types/swap.ts";
 import * as trail from "./types/trail.ts";
+import * as twins from "./types/twins.ts";
 import * as twist from "./types/twist.ts";
 import * as water from "./types/water.ts";
 import * as wheel from "./types/wheel.ts";
@@ -136,6 +137,7 @@ export const registry = {
   water,
   wheel,
   rails,
+  twins,
   chess,
 } satisfies Record<string, LevelType>;
 

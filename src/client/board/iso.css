@@ -121,6 +121,36 @@
   gap: var(--space-2);
 }
 
+/* The steps as buttons, for a mouse only: a finger swipes */
+.iso__steps {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .iso__steps {
+    display: flex;
+    gap: var(--space-1);
+  }
+}
+
+/* A narrow window: a row of their own */
+@media (max-width: 420px) {
+  .iso__turn:has(.iso__steps) {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .iso__steps {
+    flex-basis: 100%;
+    justify-content: center;
+    order: -1;
+  }
+}
+
+.iso__steps svg {
+  rotate: var(--way);
+}
+
 /* As high or as low as it goes; not `disabled`, so that it keeps the focus */
 .iso__pair .btn[aria-disabled="true"] {
   opacity: 0.4;
