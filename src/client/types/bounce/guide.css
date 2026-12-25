@@ -1,0 +1,13 @@
+/* How high a leap gets, over it, in a rule's picture (small, so drawn large) */
+.bounceg-high {
+  fill: var(--board-ink);
+  font-size: 34px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+/* The strips are drawn small: their dots larger, to be seen */
+.isog-rules .bounce-way path {
+  stroke-width: 5.5;
+  stroke-dasharray: 0.1 11;
+}

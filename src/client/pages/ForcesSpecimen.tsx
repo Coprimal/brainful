@@ -33,7 +33,7 @@ import type { ViewProps } from "../types/registry";
 import { Icon } from "../ui/Icon";
 import "./forces-specimen.css";
 
-// Look gate of four planned types, for now on the styleguide only: each shows
+// Look gate of three planned types, for now on the styleguide only: each shows
 // one force just before and just after it acts. Nothing here is a game.
 
 type Vec = readonly [x: number, y: number, z: number];
@@ -63,132 +63,6 @@ const wings = [-1, 1].map((side) => (
     d="M12 -11C15 -24 25 -31 37 -29C39 -28 39 -26 37 -24C39 -22 37 -19 33 -18.5C34 -15.5 30 -13 26 -13.5C24 -10 17 -8 12 -11Z"
   />
 ));
-
-const Ball = ({ p }: { p: Point }) => (
-  <g transform={`translate(${xy(p)})`}>
-    <circle class="forces-ball" r={13} />
-    <path class="forces-ball__seam" d="M-12.4 -4C-5 2 5 2 12.4 -4" />
-    <path class="forces-gleam" d="M-8 -5.5A9.8 9.8 0 0 1 -2.5 -9.4" />
-  </g>
-);
-
-const ball = (x: number, y: number, z: number): IsoItem => ({
-  id: "ball",
-  box: cellBox(x, y, z, z + 0.6, 0.25),
-  deco: (at) => {
-    const foot = at(0.25, 0.25, 0);
-    return (
-      <>
-        <ellipse
-          class="forces-shade"
-          cx={foot.x}
-          cy={foot.y}
-          rx={13}
-          ry={13 * roundness(at)}
-        />
-        <Ball p={at(0.25, 0.25, 0.3)} />
-      </>
-    );
-  },
-});
-
-/** The way it is thrown, on the floor beside it. */
-const thrown = (x: number, y: number, z: number): IsoItem => ({
-  id: "thrown",
-  box: cellBox(x, y, z, z + 0.01),
-  deco: (at) => (
-    <path
-      class="forces-thrown"
-      d={
-        line([at(0.86, 0.5, 0), at(1.42, 0.5, 0)]) +
-        line([at(1.24, 0.3, 0), at(1.44, 0.5, 0), at(1.24, 0.7, 0)])
-      }
-    />
-  ),
-});
-
-const spring = (
-  x: number,
-  y: number,
-  z: number,
-  [dx, dy]: readonly [number, number],
-): IsoItem => ({
-  id: "spring",
-  box: cellBox(x, y, z, z + 0.62, 0.14),
-  deco: (at) => {
-    const flat = roundness(at);
-    const ring = (r: number, h: number, name: string) => {
-      const p = at(0.36, 0.36, h);
-      return (
-        <ellipse
-          key={h}
-          class={name}
-          cx={p.x}
-          cy={p.y}
-          rx={r * UNIT}
-          ry={r * UNIT * flat}
-        />
-      );
-    };
-    const p = (along: number, side: number) =>
-      at(0.36 + dx * along - dy * side, 0.36 + dy * along + dx * side, 0.62);
-    return (
-      <>
-        {ring(0.32, 0.03, "forces-plate")}
-        {[0.14, 0.26, 0.38, 0.5].map((h) => ring(0.2, h, "forces-coil"))}
-        {ring(0.34, 0.55, "forces-plate is-edge")}
-        {ring(0.34, 0.62, "forces-plate")}
-        <path
-          class="forces-arrow"
-          d={
-            line([p(-0.2, 0), p(0.18, 0)]) +
-            line([p(0.02, -0.17), p(0.2, 0), p(0.02, 0.17)])
-          }
-        />
-      </>
-    );
-  },
-});
-
-const basket = (x: number, y: number, z: number, isFull: boolean): IsoItem => ({
-  id: "basket",
-  box: cellBox(x, y, z, z + 0.7, 0.1),
-  deco: (at) => {
-    const flat = roundness(at);
-    const [top, low] = [at(0.4, 0.4, 0.7), at(0.4, 0.4, 0)];
-    const [R, r] = [0.38 * UNIT, 0.27 * UNIT];
-    const mid = (f: number) => ({
-      y: top.y + (low.y - top.y) * f,
-      r: R + (r - R) * f,
-    });
-    return (
-      <>
-        <ellipse
-          class="forces-basket is-in"
-          cx={top.x}
-          cy={top.y}
-          rx={R}
-          ry={R * flat}
-        />
-        {isFull && <Ball p={{ x: top.x, y: top.y - 2 }} />}
-        <path
-          class="forces-basket"
-          d={`M${top.x - R} ${top.y}L${low.x - r} ${low.y}A${r} ${r * flat} 0 0 0 ${low.x + r} ${low.y}L${top.x + R} ${top.y}A${R} ${R * flat} 0 0 1 ${top.x - R} ${top.y}Z`}
-        />
-        {[0.33, 0.68].map((f) => {
-          const m = mid(f);
-          return (
-            <path
-              key={f}
-              class="forces-weave"
-              d={`M${top.x - m.r} ${m.y}A${m.r} ${m.r * flat} 0 0 0 ${top.x + m.r} ${m.y}`}
-            />
-          );
-        })}
-      </>
-    );
-  },
-});
 
 const fan = (x: number, y: number, z: number): IsoItem => ({
   id: "fan",
@@ -355,22 +229,6 @@ const lift = (x: number, y: number, z: number, up: number): IsoItem[] => {
 
 const on = (view: View, [x, y, z]: Vec) => project(view, x, y, z);
 
-/** One bounce, as high as `peak`. */
-function arc(view: View, a: Vec, b: Vec, peak: number) {
-  const k = peak - (a[2] + b[2]) / 2;
-  return line(
-    Array.from({ length: 21 }, (_, i) => {
-      const t = i / 20;
-      const [x, y, z] = a.map((v, n) => v + ((b[n] as number) - v) * t);
-      return on(view, [
-        x as number,
-        y as number,
-        (z as number) + 4 * k * t * (1 - t),
-      ]);
-    }),
-  );
-}
-
 /** The end of a way: an arrow head along its last bit. */
 function Head({ from, to }: { from: Point; to: Point }) {
   const turn = (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
@@ -383,7 +241,7 @@ function Head({ from, to }: { from: Point; to: Point }) {
   );
 }
 
-// ---- the five scenes -----------------------------------------------------
+// ---- the scenes -----------------------------------------------------
 
 type Frame = {
   items: IsoItem[];
@@ -391,17 +249,10 @@ type Frame = {
 };
 type Scene = { w: number; h: number; top: number; frames: Frame[] };
 
-const HOP = ground(["0002", "0000", "0000"]);
 const FLY = ground(["1000", "1001", "1000"]);
 const BACK = ground(["0200", "1100", "0000"]);
 const RISE = ground(["3200", "2000", "0000", "0000"]);
 
-const BOUNCES: [Vec, Vec, number][] = [
-  [[0.5, 1.5, 0.3], [1.5, 1.5, 0.3], 3],
-  [[1.5, 1.5, 0.3], [2.5, 1.5, 0.3], 2],
-  [[2.5, 1.5, 0.3], [3.5, 1.5, 0.8], 1.4],
-  [[3.5, 1.5, 0.8], [3.5, 0.5, 2.9], 3.6],
-];
 const GLIDE: Vec[] = [
   [0.5, 1.5, 4.1],
   [1.5, 1.5, 3.1],
@@ -410,31 +261,6 @@ const GLIDE: Vec[] = [
 ];
 
 const SCENES: Scene[] = [
-  {
-    w: 4,
-    h: 3,
-    top: 3.6,
-    frames: [
-      {
-        items: [
-          ...HOP,
-          ball(0, 1, 0),
-          thrown(0, 1, 0),
-          spring(3, 1, 0, [0, -1]),
-          basket(3, 0, 2, false),
-        ],
-      },
-      {
-        items: [...HOP, spring(3, 1, 0, [0, -1]), basket(3, 0, 2, true)],
-        over: (view) => (
-          <path
-            class="forces-arc"
-            d={BOUNCES.map(([a, b, peak]) => arc(view, a, b, peak)).join("")}
-          />
-        ),
-      },
-    ],
-  },
   {
     w: 4,
     h: 3,

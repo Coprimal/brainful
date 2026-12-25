@@ -1,0 +1,46 @@
+{
+  "id": "bn-m01",
+  "type": "bounce",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Set up the springs, then let the ball go. It must touch the gem and bounce into the basket.",
+    "vi": "Đặt lò xo rồi thả bóng, sao cho bóng chạm viên ngọc rồi nảy vào giỏ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Let the ball go once: it gets up onto the corner block and stops there. That is where it needs a new throw.",
+      "vi": "Thả thử một lần: bóng lên được khối ở góc rồi dừng. Chỗ đó cần một cú ném mới."
+    },
+    {
+      "en": "From a high block the ball flies far. Which way from there touches the gem?",
+      "vi": "Từ khối cao bóng bay được xa. Từ đó hướng nào chạm được viên ngọc?"
+    },
+    {
+      "en": "The second spring stands on another high block, in line with the basket.",
+      "vi": "Lò xo thứ hai đứng trên một khối cao khác, thẳng hàng với giỏ."
+    }
+  ],
+  "data": {
+    "ground": [
+      "20001",
+      "10000",
+      "10002",
+      "11120",
+      "20211"
+    ],
+    "items": [
+      "..S..",
+      "G....",
+      ".....",
+      ".....",
+      "....F"
+    ],
+    "throw": "L",
+    "springs": 2
+  }
+}

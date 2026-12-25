@@ -1,0 +1,41 @@
+/* The Bounce board: what stands under it. The drawings' colors are in
+   shapes.css. */
+
+.bounce {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.bounce__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+/* The label changes with a run, the button does not move */
+.bounce__controls .btn {
+  min-width: 7.5rem;
+}
+
+.bounce__stock {
+  display: flex;
+  gap: var(--space-1);
+}
+
+/* How a run ended. Its line is always there, so nothing moves */
+.bounce__end {
+  min-height: calc(var(--text-sm) * 1.5);
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.bounce__end span {
+  display: block;
+  animation: fade-up var(--dur-base) var(--ease-out);
+}

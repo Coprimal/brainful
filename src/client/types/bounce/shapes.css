@@ -1,0 +1,109 @@
+/* What a Bounce board and its guide draw (Shapes.tsx): colors only from
+   --board-*; units are about 1 px. */
+
+.bounce-shade {
+  fill: var(--board-ink);
+  opacity: 0.2;
+}
+
+.bounce-ball {
+  fill: var(--board-key-1);
+  stroke: color-mix(in oklab, var(--board-ink) 40%, var(--board-key-1));
+}
+
+.bounce-ball__seam {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 30%, var(--board-key-1));
+  stroke-width: 1.4;
+}
+
+.bounce-ball__gleam {
+  fill: none;
+  stroke: var(--board-cell);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.95;
+}
+
+.bounce-plate {
+  fill: color-mix(in oklab, var(--board-key-3) 78%, var(--board-cell));
+  stroke: color-mix(in oklab, var(--board-ink) 34%, var(--board-key-3));
+}
+
+.bounce-plate.is-edge {
+  fill: color-mix(in oklab, var(--board-ink) 24%, var(--board-key-3));
+}
+
+.bounce-coil {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 55%, var(--board-cell));
+  stroke-width: 2.6;
+}
+
+.bounce-arrow {
+  fill: color-mix(in oklab, var(--board-ink) 72%, var(--board-key-3));
+  stroke-linejoin: round;
+}
+
+/* The one at the start can't be moved */
+.is-fixed .bounce-plate {
+  fill: color-mix(in oklab, var(--board-ink) 16%, var(--board-cell));
+  stroke: color-mix(in oklab, var(--board-ink) 45%, var(--board-cell));
+}
+
+.is-fixed .bounce-plate.is-edge {
+  fill: color-mix(in oklab, var(--board-ink) 40%, var(--board-cell));
+}
+
+.bounce-basket {
+  fill: var(--board-key-2);
+  stroke: color-mix(in oklab, var(--board-ink) 45%, var(--board-key-2));
+  stroke-width: 1.4;
+}
+
+.bounce-basket.is-in {
+  fill: color-mix(in oklab, var(--board-ink) 40%, var(--board-key-2));
+}
+
+.bounce-weave {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 30%, var(--board-key-2));
+  stroke-width: 1.6;
+}
+
+/* The way of the ball so far, or of the last try */
+.bounce-way {
+  pointer-events: none;
+}
+
+.bounce-way path {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 22%, var(--board-key-1));
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 7;
+}
+
+.bounce-end circle {
+  fill: color-mix(in oklab, var(--board-key-1) 26%, transparent);
+  stroke: color-mix(in oklab, var(--board-ink) 22%, var(--board-key-1));
+  stroke-width: 1.8;
+}
+
+.bounce-sign {
+  display: block;
+  width: 26px;
+  height: 24px;
+}
+
+.bounce-sign__place {
+  fill: none;
+  stroke: var(--board-line-strong);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 2.5;
+}
+
+/* Behind a block it still shows, but not as if it were in front of it */
+.bounce-way .is-behind {
+  opacity: 0.3;
+}

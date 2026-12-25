@@ -10,6 +10,7 @@ import { answer } from "./answer/entry.ts";
 import { balance } from "./balance/entry.ts";
 import { beam } from "./beam/entry.ts";
 import { blocks } from "./blocks/entry.ts";
+import { bounce } from "./bounce/entry.ts";
 import { bubble } from "./bubble/entry.ts";
 import { cards } from "./cards/entry.ts";
 import { chess } from "./chess/entry.ts";
@@ -199,6 +200,7 @@ export const clientTypes = {
   sink,
   magnet,
   bubble,
+  bounce,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

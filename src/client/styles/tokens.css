@@ -83,6 +83,7 @@
   --indigo: #4646b4;
   --royal: #1450aa;
   --azure: #0078b4;
+  --citrus: #b4d232;
 
   /* Neutrals */
   --page: #ffffff;
@@ -163,6 +164,7 @@
   --accent-sink: var(--sage);
   --accent-magnet: var(--indigo);
   --accent-bubble: var(--azure);
+  --accent-bounce: var(--citrus);
   --accent-chess: var(--royal);
 
   /* Spacing */
