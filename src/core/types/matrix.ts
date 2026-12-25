@@ -96,7 +96,7 @@ const PLAIN: readonly sim.Shape[] = SHAPES.filter((s) => s !== "arrow");
 const PLACES = Array.from({ length: OPTIONS }, (_, i) => i);
 
 export const exam: Exam = {
-  seconds: [60, 60, 100],
+  seconds: [60, 60, 200],
   once: true,
   vary(data, turn, shuffled) {
     const questions = shuffled((data as MatrixData).questions);

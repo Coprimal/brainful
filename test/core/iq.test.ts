@@ -216,6 +216,23 @@ test("an average is of the last 3 tests' thetas, not of their scores", () => {
   });
 });
 
+test("a held level is in no test, even as the only one left", () => {
+  const held = "l-m01";
+  const pick = (ids: string[]) =>
+    pickLevel({
+      levels: ids.map((id) => ({ id, type: id, difficulty: "medium" })),
+      wanted: "medium",
+      usedTypes: new Set(),
+      met: new Map(),
+      solved: new Set(),
+      canVary: () => true,
+      barred: () => false,
+      next: () => 0,
+    })?.id;
+  expect(pick([held, "other"])).toBe("other");
+  expect(pick([held])).toBeUndefined();
+});
+
 test("a barred level comes only when no other level is left", () => {
   const level = (id: string, difficulty: Difficulty) => ({
     id,

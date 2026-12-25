@@ -198,11 +198,18 @@ function nearest(wanted: Difficulty): Difficulty[] {
 }
 
 /**
+ * Levels that no test has for now: their label says medium, and they play like
+ * hard ones, so a miss there counts for too much. Until other levels have
+ * their places.
+ */
+const HELD: ReadonlySet<string> = new Set(["l-m01", "f-m01", "p-m01"]);
+
+/**
  * The next puzzle's level: of the wanted label, or else the nearest one, and
  * of a type not used yet. First those never met, then the one met longest ago;
  * among equals those not solved in normal play, then at random. Null when no
  * level is left. A `barred` level comes only when no other is left: a test
- * has at most one long puzzle.
+ * has at most one long puzzle. A level that is `HELD` never comes.
  */
 export function pickLevel<
   T extends Pick<Level, "id" | "type" | "difficulty">,
@@ -222,8 +229,8 @@ export function pickLevel<
   /** Random numbers in [0, 1). */
   next: () => number;
 }): T | null {
-  const { levels, wanted, usedTypes, met, solved, canVary, next } = options;
-  const { barred } = options;
+  const { wanted, usedTypes, met, solved, canVary, next, barred } = options;
+  const levels = options.levels.filter((l) => !HELD.has(l.id));
   const open = levels.filter((l) => !barred(l));
   return (
     pickFrom(open) ?? (open.length < levels.length ? pickFrom(levels) : null)
