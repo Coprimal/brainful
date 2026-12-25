@@ -1,5 +1,5 @@
 import type { ComponentChildren, RefObject } from "preact";
-import { useEffect, useRef } from "preact/hooks";
+import { useEffect, useMemo, useRef } from "preact/hooks";
 import {
   type Box,
   type Dir,
@@ -7,6 +7,7 @@ import {
   project,
   screenDir,
   TILTS,
+  turnedView,
   type View,
   viewSize,
 } from "../../core/iso.ts";
@@ -14,7 +15,7 @@ import { addMessages, useT } from "../i18n";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
 import { tick } from "./haptic";
-import { Drawing, type Scene, useBoxes } from "./IsoPicture";
+import { Drawing, hiddenOf, type Scene, useBoxes } from "./IsoPicture";
 import { useIsoPointer } from "./isoInput";
 import type { Clock } from "./isoTurn";
 import { BOARD_MAX } from "./size";
@@ -226,6 +227,10 @@ export function IsoBoard(props: Props) {
   const lean = (by: 1 | -1) => {
     if (!clock.isHeld()) clock.lean(by);
   };
+  const hidden = useMemo(
+    () => hiddenOf(goal, items),
+    [items, goal.angle, goal.tilt, w, h, top],
+  );
   const { resetKey } = props;
   const lastReset = useRef(resetKey);
   useEffect(() => {
@@ -329,6 +334,25 @@ export function IsoBoard(props: Props) {
             turns={turns}
             mark={mark}
           />
+          {items.map(({ id, box, deco }, i) => {
+            const { x0, y0, z0 } = boxes[i] ?? box;
+            return (
+              hidden.includes(id) && (
+                <g key={id} class="iso__hidden">
+                  {deco?.(
+                    (x, y, z) =>
+                      project(
+                        turnedView(view, turns[i]),
+                        x0 + x,
+                        y0 + y,
+                        z0 + z,
+                      ),
+                    0,
+                  )}
+                </g>
+              )
+            );
+          })}
           {props.over?.(view)}
         </svg>
         {props.corner && <div class="iso__corner">{props.corner}</div>}

@@ -79,6 +79,7 @@
   --ochre: #be9600;
   --periwinkle: #a08cdc;
   --amethyst: #a046aa;
+  --sage: #96d2b4;
   --royal: #1450aa;
 
   /* Neutrals */
@@ -158,6 +159,7 @@
   --accent-wheel: var(--ochre);
   --accent-rails: var(--periwinkle);
   --accent-twins: var(--amethyst);
+  --accent-sink: var(--sage);
   --accent-chess: var(--royal);
 
   /* Spacing */

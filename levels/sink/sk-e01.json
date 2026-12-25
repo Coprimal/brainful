@@ -1,0 +1,40 @@
+{
+  "id": "sk-e01",
+  "type": "sink",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Cells with dots sink a step each time you leave them. Take every gem, then reach the flag.",
+    "vi": "Ô có chấm lún một bậc mỗi lần bạn rời đi. Lấy hết ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The gem lies in a pit, two steps down. A cell with dots beside it will be your step back up.",
+      "vi": "Viên ngọc nằm dưới hố, sâu hai bậc. Một ô có chấm ngay cạnh hố sẽ thành bậc để bạn leo lên lại."
+    }
+  ],
+  "data": {
+    "ground": [
+      "1122",
+      "1122",
+      "1122",
+      "1120"
+    ],
+    "items": [
+      "....",
+      "..S.",
+      "..F.",
+      "...G"
+    ],
+    "soft": [
+      "#...",
+      "....",
+      "...#",
+      "..#."
+    ]
+  }
+}

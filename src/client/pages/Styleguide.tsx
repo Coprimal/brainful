@@ -24,7 +24,6 @@ import { DifficultyChip, LevelNo, ThreeDChip, TimedChip } from "../ui/Chip";
 import { ICON_NAMES, Icon } from "../ui/Icon";
 import { TabTitle } from "../ui/TabTitle";
 import { toast } from "../ui/Toast";
-import { DioramaSpecimen } from "./DioramaSpecimen";
 import { ForcesSpecimen } from "./ForcesSpecimen";
 import "./pages.css";
 
@@ -59,7 +58,6 @@ addMessages({
     "styleguide.avatarMask": "Anonymous mask",
     "styleguide.iso": "3D board",
     "styleguide.forces": "Forces",
-    "styleguide.dioramas": "Dioramas",
   },
   vi: {
     "styleguide.title": "Hướng dẫn kiểu dáng",
@@ -91,7 +89,6 @@ addMessages({
     "styleguide.avatarMask": "Mặt nạ ẩn danh",
     "styleguide.iso": "Bàn chơi 3D",
     "styleguide.forces": "Các lực",
-    "styleguide.dioramas": "Các mô hình",
   },
 });
 
@@ -155,6 +152,7 @@ const ACCENT_HUES = [
   "ochre",
   "periwinkle",
   "amethyst",
+  "sage",
   "royal",
 ];
 const NEUTRALS = [
@@ -879,9 +877,6 @@ export function Styleguide() {
         <ForcesSpecimen />
       </Section>
 
-      <Section title={t("styleguide.dioramas")}>
-        <DioramaSpecimen />
-      </Section>
       <IsoSection />
       <ShellBarSection />
       <HintsDemo />

@@ -41,6 +41,7 @@ import * as sequence from "./types/sequence.ts";
 import * as shadow from "./types/shadow.ts";
 import * as shift from "./types/shift.ts";
 import * as sight from "./types/sight.ts";
+import * as sink from "./types/sink.ts";
 import * as slice from "./types/slice.ts";
 import * as slide from "./types/slide.ts";
 import * as stroke from "./types/stroke.ts";
@@ -139,6 +140,7 @@ export const registry = {
   chess,
   rails,
   twins,
+  sink,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

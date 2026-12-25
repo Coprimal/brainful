@@ -9,6 +9,7 @@ import {
   type Pivot,
   type Point,
   project,
+  seenShare,
   type Turn,
   type Turns,
   turnedView,
@@ -37,6 +38,8 @@ export type IsoItem = {
   opacity?: number;
   /** Taps go through it. */
   ghost?: boolean;
+  /** Never lost: behind other boxes its decoration shows faintly through. */
+  isKept?: boolean;
   /** It glides to a new place; `room`: how far before it meets the next cell. */
   room?: number;
   /** The stops on its way there, for more than one cell: see `Place`. */
@@ -281,6 +284,21 @@ export function Drawing({
         );
       })}
     </>
+  );
+}
+
+/** Under this share in sight a kept item shows through what hides it. */
+const HIDDEN = 0.3;
+
+/** The kept items that are hidden once everything has come to rest. */
+export function hiddenOf(view: View, items: readonly IsoItem[]): string[] {
+  const kept = items.filter((item) => item.isKept);
+  if (!kept.length) return [];
+  const walls = items.flatMap(({ color, opacity = 1, box }) =>
+    color && opacity === 1 ? [box] : [],
+  );
+  return kept.flatMap(({ id, box }) =>
+    seenShare(view, [box, ...walls], 0, "all") < HIDDEN ? [id] : [],
   );
 }
 

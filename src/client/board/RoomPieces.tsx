@@ -274,5 +274,6 @@ export const walkerOn = ([x, y, z]: Spot, wear: Wear): IsoItem => ({
   box: cellBox(x, y, z, z + 0.9, ROOM),
   room: ROOM,
   ghost: true,
+  isKept: true,
   deco: (at) => <Walker at={at} {...wear} />,
 });

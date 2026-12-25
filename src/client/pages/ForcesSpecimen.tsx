@@ -497,7 +497,7 @@ type Frame = {
   items: IsoItem[];
   over?: (view: View) => ComponentChildren;
 };
-export type Scene = { w: number; h: number; top: number; frames: Frame[] };
+type Scene = { w: number; h: number; top: number; frames: Frame[] };
 
 const PULL = ground(["0000", "0000", "0020", "0000"]);
 const RIDE = ground(["0020", "0000", "0000"]);
@@ -729,7 +729,7 @@ const SCENES: Scene[] = [
   },
 ];
 
-export function One({ scene, n }: { scene: Scene; n: number }) {
+function One({ scene, n }: { scene: Scene; n: number }) {
   const [at, setAt] = useState(0);
   const { items, over } = scene.frames[at] as Frame;
   return (

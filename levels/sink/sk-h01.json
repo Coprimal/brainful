@@ -1,0 +1,54 @@
+{
+  "id": "sk-h01",
+  "type": "sink",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Cells with dots sink a step each time you leave them. Take every gem, then reach the flag.",
+    "vi": "Ô có chấm lún một bậc mỗi lần bạn rời đi. Lấy hết ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Fetch the gem in the third row first, and keep the one in the corner pit for last, right before the flag.",
+      "vi": "Lấy viên ngọc ở hàng thứ ba trước, còn viên dưới hố ở góc thì để sau cùng, ngay trước lá cờ."
+    },
+    {
+      "en": "You climb out of the corner pit over the cell above it in the same column. It may be one step high at most by then.",
+      "vi": "Bạn leo ra khỏi hố ở góc qua ô ngay phía trên nó trong cùng cột. Tới lúc đó ô này chỉ được cao nhiều nhất một bậc."
+    },
+    {
+      "en": "Start by stepping back and forth beside the start: those walls have to come down before you leave.",
+      "vi": "Lúc đầu hãy bước qua lại cạnh chỗ xuất phát: phải làm các bức tường ở đó lún xuống rồi mới đi."
+    }
+  ],
+  "data": {
+    "ground": [
+      "113222",
+      "220222",
+      "220022",
+      "020000",
+      "223033",
+      "202320"
+    ],
+    "items": [
+      "......",
+      "......",
+      ".G....",
+      "......",
+      "..S...",
+      "....FG"
+    ],
+    "soft": [
+      "......",
+      "...##.",
+      "......",
+      ".#....",
+      ".#..##",
+      "..##.."
+    ]
+  }
+}
