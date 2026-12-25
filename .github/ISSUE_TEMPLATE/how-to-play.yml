@@ -1,0 +1,30 @@
+# Opened filled in by the Feedback button of "How to play": guideUrl() in
+# src/client/level/feedback.ts names this file and the ids below.
+name: How to play feedback
+description: A guide is unclear, or could be better.
+labels: [documentation]
+body:
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason
+      placeholder: What is unclear?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggestion
+      placeholder: How could it be better?
+  - type: input
+    id: game
+    attributes:
+      label: Game
+  - type: input
+    id: level
+    attributes:
+      label: Level
+  - type: input
+    id: version
+    attributes:
+      label: Version
