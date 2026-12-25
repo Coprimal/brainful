@@ -21,6 +21,7 @@ import * as labyrinth from "./types/labyrinth.ts";
 import * as latin from "./types/latin.ts";
 import * as lights from "./types/lights.ts";
 import * as link from "./types/link.ts";
+import * as magnet from "./types/magnet.ts";
 import * as matrix from "./types/matrix.ts";
 import * as maze from "./types/maze.ts";
 import * as mines from "./types/mines.ts";
@@ -141,6 +142,7 @@ export const registry = {
   rails,
   twins,
   sink,
+  magnet,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

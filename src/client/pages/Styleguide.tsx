@@ -153,6 +153,7 @@ const ACCENT_HUES = [
   "periwinkle",
   "amethyst",
   "sage",
+  "indigo",
   "royal",
 ];
 const NEUTRALS = [

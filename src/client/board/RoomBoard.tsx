@@ -1,6 +1,6 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import type { View } from "../../core/iso.ts";
+import type { Dir, View } from "../../core/iso.ts";
 import {
   MAX_MOVES,
   moveOf,
@@ -88,6 +88,8 @@ type Props<State> = {
   ) => string | null | undefined;
   /** The move of any key but the arrows, W, A, S, D and Backspace. */
   letterOfKey?: (state: State, e: KeyboardEvent) => string | undefined;
+  /** The move of a step key with Shift, by the way it points; else a step. */
+  letterOfShift?: (dir: Dir) => string;
   /** Drawn in front of the boxes, at every angle of a turn. */
   over?: (view: View, look: Look<State>) => ComponentChildren;
   /** For a mouse: a button for each step, see IsoBoard. */
@@ -277,7 +279,10 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
           )
         }
         over={props.over && ((view) => props.over?.(view, look))}
-        onStep={go}
+        onStep={(dir, isRepeat, isShift) => {
+          if (!isShift || !props.letterOfShift) go(dir, isRepeat);
+          else if (!isRepeat) go(props.letterOfShift(dir));
+        }}
         hasArrows={props.hasArrows}
         onTap={(id) => {
           const state = stateNow();

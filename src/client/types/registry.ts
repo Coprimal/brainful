@@ -25,6 +25,7 @@ import { labyrinth } from "./labyrinth/entry.ts";
 import { latin } from "./latin/entry.ts";
 import { lights } from "./lights/entry.ts";
 import { link } from "./link/entry.ts";
+import { magnet } from "./magnet/entry.ts";
 import { matrix } from "./matrix/entry.ts";
 import { maze } from "./maze/entry.ts";
 import { mines } from "./mines/entry.ts";
@@ -195,6 +196,7 @@ export const clientTypes = {
   rails,
   twins,
   sink,
+  magnet,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

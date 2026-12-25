@@ -1,0 +1,38 @@
+{
+  "id": "mg-e01",
+  "type": "magnet",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Move the metal block with your magnet and use it as a step. Reach the flag.",
+    "vi": "Dùng nam châm dời khối kim loại để làm bậc, rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The flag stands two steps up, and you climb only one. The metal block can be the step in between.",
+      "vi": "Lá cờ cao hai bậc mà bạn chỉ leo được một. Khối kim loại có thể làm bậc ở giữa."
+    },
+    {
+      "en": "Walk to the far end of the block's row and pull it. It stops right beside you, in front of the ledge.",
+      "vi": "Đi tới đầu bên kia của hàng có khối rồi hút nó lại. Nó dừng ngay cạnh bạn, trước bệ cao."
+    }
+  ],
+  "data": {
+    "ground": [
+      "2222",
+      "0022",
+      "0000",
+      "0000"
+    ],
+    "items": [
+      ".F..",
+      "....",
+      "+...",
+      "..S."
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "mg-h01",
+  "type": "magnet",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Move the metal blocks with your magnet and use them as steps. Reach the flag.",
+    "vi": "Dùng nam châm dời các khối kim loại để làm bậc, rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "You climb to the flag from the back row, off a block that stands against the high wall. A block that flies away from you can get there.",
+      "vi": "Bạn lên chỗ lá cờ từ hàng sau cùng, nhờ một khối đứng sát bức tường cao. Khối bay ra xa bạn tới được chỗ đó."
+    },
+    {
+      "en": "That block takes three flights: forward along its column, one cell to the side, and back along the next column.",
+      "vi": "Khối đó phải bay ba lần: ra trước theo cột của nó, sang bên một ô, rồi về phía sau theo cột kế bên."
+    },
+    {
+      "en": "The block you can pull is the stopper. Put it right behind the place where the other one has to stop, first in its column, then in its row.",
+      "vi": "Khối hút được dùng để chặn. Đặt nó ngay phía sau chỗ khối kia phải dừng, trước là trong cột, sau là trong hàng."
+    }
+  ],
+  "data": {
+    "ground": [
+      "300133",
+      "211100",
+      "211110",
+      "111111",
+      "311111",
+      "311210"
+    ],
+    "items": [
+      "..-..F",
+      ".+-...",
+      "......",
+      "......",
+      "......",
+      ".S...."
+    ]
+  }
+}

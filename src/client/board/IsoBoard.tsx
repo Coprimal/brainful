@@ -73,7 +73,7 @@ type Props = Scene & {
   /** Shift and a click, the right button, or a finger held still. */
   onBack?: (id: string) => void;
   /** An arrow, W, A, S, D (`isRepeat`: held down) or a swipe, on the grid. */
-  onStep?: (dir: Dir, isRepeat: boolean) => void;
+  onStep?: (dir: Dir, isRepeat: boolean, isShift?: boolean) => void;
   /**
    * The steps move a mark that Enter acts on. A finger has no use for it: it
    * only taps, and scrolls the page.
@@ -303,7 +303,7 @@ export function IsoBoard(props: Props) {
     // So that Enter and Space go to the board as well from now on.
     if (hasCursor) rootRef.current?.focus({ preventScroll: true });
     const dir = screenDir(goal, ...DELTA[arrow]);
-    if (dir) onStep(dir, e.repeat);
+    if (dir) onStep(dir, e.repeat, e.shiftKey);
   };
 
   return (

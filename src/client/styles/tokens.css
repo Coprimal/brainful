@@ -80,6 +80,7 @@
   --periwinkle: #a08cdc;
   --amethyst: #a046aa;
   --sage: #96d2b4;
+  --indigo: #4646b4;
   --royal: #1450aa;
 
   /* Neutrals */
@@ -160,6 +161,7 @@
   --accent-rails: var(--periwinkle);
   --accent-twins: var(--amethyst);
   --accent-sink: var(--sage);
+  --accent-magnet: var(--indigo);
   --accent-chess: var(--royal);
 
   /* Spacing */
