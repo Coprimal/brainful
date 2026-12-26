@@ -1,5 +1,37 @@
-/* The Past Self guide: the board with its two buttons, a row of cells beside
+/* The Past Self guide: who is who, the board with its two buttons, a row of cells beside
    each rule, and a link to the finer points. */
+
+/* Who is who: the idea of the game, so it is larger than the rules */
+.echog-cast {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.echog-cast li {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.echog-cast svg {
+  flex: none;
+  width: 104px;
+}
+
+.echog-cast p {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.echog-cast strong {
+  display: block;
+  font-weight: var(--weight-semibold);
+}
 
 /* A little larger than drawn where there is room; smaller on a narrow phone */
 .echog .isog {

@@ -5,6 +5,7 @@ import m01 from "../../levels/echo/ec-m01.json";
 import { checkText } from "../../src/client/help/script.ts";
 import {
   BOARD,
+  CAST,
   DEMO,
   LIMITS,
   MORE,
@@ -190,7 +191,6 @@ describe("echo guide data", () => {
     };
     // Who stands where, the first self first.
     expect(RULES.map((r) => r.pictures.map(show))).toEqual([
-      ["aA open"],
       ["S shut"],
       ["a open"],
       ["a open", "SS shut"],
@@ -217,6 +217,8 @@ describe("echo guide data", () => {
     for (const text of [
       TEXT,
       MORE,
+      CAST.you.text,
+      CAST.copy.text,
       ...[...RULES, ...LIMITS].map((r) => r.text),
     ])
       expect(checkText(text)).toEqual([]);

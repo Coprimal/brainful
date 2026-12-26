@@ -7,6 +7,7 @@ import type { GuideProps } from "../registry";
 import {
   BOARD,
   BUTTONS,
+  CAST,
   type Key,
   LAST,
   LIMITS,
@@ -20,12 +21,19 @@ import {
   TEXT,
 } from "./guide-data";
 import { facingOf, stripsOf } from "./logic.ts";
-import { keyClass, type Refused, Scene } from "./Shapes.tsx";
+import {
+  Figure,
+  Flag,
+  keyClass,
+  Plate,
+  type Refused,
+  Scene,
+} from "./Shapes.tsx";
 import "./guide.css";
 
 export { KEYS as keys } from "./guide-data";
 
-// The Past Self guide: a small board with its two buttons, drawn as in the
+// The Past Self guide: who you are and what a copy is; then a small board with its two buttons, drawn as in the
 // game, where the hand first tries a shut door, then walks onto the plate,
 // starts round 2 and lets the copy hold the door; then a picture per rule, and a
 // link to the finer points. In px, as the hand is.
@@ -293,6 +301,40 @@ function Clock({ picture }: { picture: Picture }) {
   );
 }
 
+const CAST_CELL = 40;
+const CAST_W = 104;
+
+/** You and your copy, each on the way to where it goes: the flag, the plate. */
+function Cast({ locale }: Lang) {
+  return (
+    <ul class="echog-cast">
+      {(["you", "copy"] as const).map((who) => (
+        <li key={who}>
+          <svg viewBox={`0 0 ${CAST_W} ${CAST_CELL}`} aria-hidden="true">
+            <g transform={`translate(20 20) scale(${CAST_CELL * 1.2})`}>
+              <Figure no={1} isPast={who === "copy"} dir="R" />
+            </g>
+            <path
+              class="echog-arrow"
+              d="M-7 0H7M2.500 -4.500L7 0L2.500 4.500"
+              transform={`translate(${CAST_W / 2 - 1} ${CAST_CELL / 2})`}
+            />
+            <g
+              transform={`translate(${CAST_W - CAST_CELL} 0) scale(${CAST_CELL})`}
+            >
+              {who === "you" ? <Flag /> : <Plate char="a" isDown={false} />}
+            </g>
+          </svg>
+          <p>
+            <strong>{CAST[who].name[locale]}</strong>
+            {CAST[who].text[locale]}
+          </p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** A link that opens the finer points. */
 function More({ locale }: Lang) {
   const { open, toggle, button, pop } = usePopover();
@@ -333,6 +375,7 @@ function More({ locale }: Lang) {
 export default function EchoGuide({ locale, data }: GuideProps) {
   return (
     <>
+      <Cast locale={locale} />
       <div class="demo echog">
         <Demo locale={locale} />
         <p class="demo-text">{TEXT[locale]}</p>

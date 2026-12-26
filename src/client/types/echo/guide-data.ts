@@ -13,10 +13,29 @@ import { playOf } from "./logic.ts";
 // play of the hand on it, then the rules, each with a row of cells. Every
 // position is a play that the core replays. No DOM.
 
+/** The idea of the game, before all else: who you are, and what a copy is. */
+export const CAST: Record<"you" | "copy", { name: DemoText; text: DemoText }> =
+  {
+    you: {
+      name: { en: "You", vi: "Bạn" },
+      text: {
+        en: "The main character. Your task: reach the flag.",
+        vi: "Nhân vật chính. Nhiệm vụ của bạn là tới lá cờ.",
+      },
+    },
+    copy: {
+      name: { en: "Your copy", vi: "Bản sao của bạn" },
+      text: {
+        en: "Walks just as you did in the round before, to help.",
+        vi: "Đi y hệt cách bạn đi ở lượt trước, để giúp bạn.",
+      },
+    },
+  };
+
 /** The instruction: one short sentence under the demo. */
 export const TEXT: DemoText = {
-  en: "Reach the flag while a copy of you holds the door.",
-  vi: "Tới lá cờ, nhờ bản sao của bạn giữ cửa mở.",
+  en: "Your copy stands on the plate, so you can go through.",
+  vi: "Bản sao đứng trên nút thay bạn, để bạn qua cửa.",
 };
 
 /** A button under the board, by the letter it adds to the play. */
@@ -119,13 +138,6 @@ export type Rule = {
 };
 
 const RULES: readonly Rule[] = [
-  {
-    text: {
-      en: "You are the one with eyes. Reach the flag to win.",
-      vi: "Bạn là hình xanh có mắt. Tới lá cờ là thắng.",
-    },
-    pictures: [{ row: "aSAF", moves: "LBWR", from: 0, cols: 4 }],
-  },
   {
     text: {
       en: "A shut door lets nobody through.",
