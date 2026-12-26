@@ -91,6 +91,7 @@
   --khaki: #8c9664;
   --heather: #a06eaa;
   --umber: #5a3c00;
+  --lagoon: #7db4b4;
 
   /* Neutrals */
   --page: #ffffff;
@@ -180,6 +181,7 @@
   --accent-eras: var(--umber);
   --accent-chess: var(--royal);
   --accent-acorn: var(--clay);
+  --accent-pin: var(--lagoon);
 
   /* Spacing */
   --space-1: 4px;

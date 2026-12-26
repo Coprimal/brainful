@@ -6,6 +6,7 @@ import {
   PUFF,
   WIDTH,
 } from "../../../core/types/acorn-sim.ts";
+import { Gem, Nut } from "../../board/nut.tsx";
 import { isWhole, lerp, opacityOf, pathOf } from "./chain.ts";
 import type { Board } from "./logic.ts";
 import "../../board/board.css";
@@ -14,6 +15,8 @@ import "./view.css";
 // The "acorn" board's drawings, in the level's units, shared by the view and
 // the guide. `Scene` makes every node once; from then on `mark` sets what an
 // event changes and `paint` what moves in each frame, on the nodes themselves.
+
+export { Gem, Nut };
 
 const Put = ({
   x,
@@ -29,27 +32,6 @@ export const Pin = ({ ring }: { ring?: boolean }) => (
   <g class={ring ? "acorn-pin is-ring" : "acorn-pin"}>
     <circle r={8} />
     <circle class="acorn-pin__hole" r={3} />
-  </g>
-);
-
-export const Gem = () => (
-  <g class="acorn-gem">
-    <path d="M-12 -4L-7 -11H7L12 -4L0 11Z" />
-    <path d="M-12 -4H12" />
-  </g>
-);
-
-export const Nut = () => (
-  <g class="acorn-nut">
-    <path
-      class="acorn-nut__body"
-      d="M-12 -4C-12 9 -4 15 0 17C4 15 12 9 12 -4Z"
-    />
-    <path
-      class="acorn-nut__cup"
-      d="M-15 -3C-15 -13 -7 -15 0 -15S15 -13 15 -3Z"
-    />
-    <path class="acorn-nut__stem" d="M0 -14V-20" />
   </g>
 );
 

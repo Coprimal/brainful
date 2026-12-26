@@ -3,9 +3,9 @@ import type { AcornData, Place } from "../../../core/types/acorn-sim.ts";
 import { HEIGHT, WIDTH } from "../../../core/types/acorn-sim.ts";
 import { tick as buzz } from "../../board/haptic";
 import { markKeys } from "../../board/keys";
+import { LostCard } from "../../board/LostCard.tsx";
 import { prefersStill } from "../../help/script.ts";
 import { addMessages, useT } from "../../i18n";
-import { Button } from "../../ui/Button";
 import type { ViewProps } from "../registry";
 import {
   type Answer,
@@ -508,16 +508,7 @@ export default function AcornView(props: ViewProps) {
             {scene}
           </svg>
         </div>
-        {over && (
-          <div class="acorn__over">
-            <section class="card acorn__card anim-pop" role="alert">
-              <h2 class="card__title">{t("acorn.gone")}</h2>
-              <Button icon="reset" onClick={playAgain}>
-                {t("level.playAgain")}
-              </Button>
-            </section>
-          </div>
-        )}
+        {over && <LostCard title={t("acorn.gone")} onAgain={playAgain} />}
       </div>
       <p class="acorn__line" aria-hidden="true">
         {said.line && <span key={said.line.key}>{words(said.line)}</span>}

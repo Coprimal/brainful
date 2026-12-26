@@ -1,0 +1,19 @@
+/* A loss, over the board (LostCard.tsx): what lies there still shows through */
+.lost {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 3.33% / 2.5%;
+  background: color-mix(in oklab, var(--board-cell) 62%, transparent);
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+/* As .card too: which stylesheet comes last is not certain, so these rules
+   must be the stronger ones */
+.card.lost__card {
+  gap: var(--space-3);
+  width: auto;
+  padding: var(--space-4) var(--space-6);
+  box-shadow: var(--shadow-md);
+}

@@ -35,6 +35,7 @@ import * as mirror from "./types/mirror.ts";
 import * as nonogram from "./types/nonogram.ts";
 import * as patch from "./types/patch.ts";
 import * as pegs from "./types/pegs.ts";
+import * as pin from "./types/pin.ts";
 import * as pipes from "./types/pipes.ts";
 import * as push from "./types/push.ts";
 import * as pyramid from "./types/pyramid.ts";
@@ -166,6 +167,7 @@ export const registry = {
   faces,
   tetra,
   eras,
+  pin,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

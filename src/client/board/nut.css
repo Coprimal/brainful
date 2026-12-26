@@ -1,0 +1,30 @@
+/* The nut and the gem (nut.tsx). Colors only from --board-*. */
+
+/* Wood: no theme has a brown, but all have the same amber and red; together
+   they make an orange, and that with the theme's ink the browns */
+.nut {
+  --nut-wood: color-mix(in oklab, var(--board-lit) 80%, var(--board-mark-red));
+  --nut-body: color-mix(in oklab, var(--nut-wood) 84%, var(--board-ink));
+  --nut-cup: color-mix(in oklab, var(--nut-wood) 42%, var(--board-ink));
+}
+
+.nut__body {
+  fill: var(--nut-body);
+}
+
+.nut__cup {
+  fill: var(--nut-cup);
+}
+
+.nut__stem {
+  stroke: var(--nut-cup);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.gem {
+  fill: var(--board-gem);
+  stroke: var(--board-cell);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}

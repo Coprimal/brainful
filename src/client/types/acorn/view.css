@@ -1,5 +1,6 @@
 /* The Acorn Drop board and the line under it. The drawings are in the level's
-   units (360 x 480, Shapes.tsx) and shared with the guide. */
+   units (360 x 480, Shapes.tsx) and shared with the guide; the acorn and the
+   gem are in board/nut.css. */
 
 .acorn {
   display: flex;
@@ -13,28 +14,6 @@
   position: relative;
   width: 100%;
   max-width: 380px; /* BOARD_MAX */
-}
-
-/* A loss, over the board: the dots of the fall still show through */
-.acorn__over {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 3.33% / 2.5%;
-  background: color-mix(in oklab, var(--board-cell) 62%, transparent);
-  animation: fade-in var(--dur-fast) var(--ease-out);
-}
-
-.acorn__card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-  width: auto;
-  padding: var(--space-4) var(--space-6);
-  box-shadow: var(--shadow-md);
-  text-align: center;
 }
 
 /* What falls out of the board is cut off at its round corners */
@@ -71,9 +50,8 @@
 
 /* ---- The drawings ---- */
 
-/* Wood: no theme has a brown, but all have the same amber and red; together
-   they make an orange, and that with the theme's ink the browns. The ropes are
-   twine: the amber without red, so they never look like the acorn */
+/* The acorn's browns (board/nut.css) for the rope under the mouse. The ropes
+   are twine: the amber without red, so they never look like the acorn */
 .acorn-scene {
   --acorn-wood: color-mix(
     in oklab,
@@ -82,7 +60,6 @@
   );
   --acorn-rope: color-mix(in oklab, var(--board-lit) 66%, var(--board-cell));
   --acorn-twist: color-mix(in oklab, var(--board-lit) 70%, var(--board-ink));
-  --acorn-nut: color-mix(in oklab, var(--acorn-wood) 84%, var(--board-ink));
   --acorn-cup: color-mix(in oklab, var(--acorn-wood) 42%, var(--board-ink));
 }
 
@@ -148,20 +125,6 @@
   }
 }
 
-.acorn-nut__body {
-  fill: var(--acorn-nut);
-}
-
-.acorn-nut__cup {
-  fill: var(--acorn-cup);
-}
-
-.acorn-nut__stem {
-  stroke: var(--acorn-cup);
-  stroke-width: 4;
-  stroke-linecap: round;
-}
-
 .acorn-bubble {
   fill: color-mix(in oklab, var(--board-water) 16%, transparent);
   stroke: color-mix(in oklab, var(--board-water) 50%, var(--board-cell));
@@ -178,13 +141,6 @@
   stroke: var(--board-cell);
   stroke-width: 4;
   stroke-linecap: round;
-}
-
-.acorn-gem {
-  fill: var(--board-gem);
-  stroke: var(--board-cell);
-  stroke-width: 1.5;
-  stroke-linejoin: round;
 }
 
 .acorn-fan__lane {
@@ -373,11 +329,11 @@
 }
 
 /* A lost acorn that is back */
-.acorn-nut {
+.acorn-scene .nut {
   transition: opacity var(--dur-base) var(--ease-out);
 }
 
-.is-lost .acorn-nut {
+.acorn-scene .is-lost .nut {
   opacity: 0;
   transition: none;
 }
