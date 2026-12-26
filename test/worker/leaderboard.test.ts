@@ -198,6 +198,7 @@ it("keeps an anonymous player's rank, and says nothing else of them", async () =
   const ann = await player("Ann");
   const bob = await player("Bobby");
   const cat = await player("Cat");
+  const door = levelOf(doorId(1));
   // One after the other, each slower: the same order on every board.
   for (const [i, [cookie, avatar]] of (
     [
@@ -211,10 +212,12 @@ it("keeps an anonymous player's rank, and says nothing else of them", async () =
     const id = await startPlay(cookie, daily.id);
     vi.setSystemTime(NOW + i * 60_000 + (i + 1) * 4000);
     await submit(cookie, id, solutionOf(daily));
+    if (!door) throw new Error("no door 1");
+    await play(cookie, { ...door, id: doorId(1) });
     await finishedIq(cookie, NOW, 60 - 10 * i);
   }
   const id = await idOf(bob);
-  const boards = ["stars-week", "stars-all", "daily", "iq"];
+  const boards = ["stars-week", "stars-all", "daily", "iq", "doors"];
   const text = async (name: string) =>
     (await get(`/api/boards/${name}`)).text();
   for (const name of boards) {
