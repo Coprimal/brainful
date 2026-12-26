@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   advance,
   between,
+  moveMs,
   type Places,
   type Shown,
   type Spot,
@@ -109,6 +110,28 @@ describe("a piece that another one lifts", () => {
     };
     for (const p of all(send(rest(from), to)))
       expect(p.swimmer).toBeCloseTo(Math.max(1, p.top));
+  });
+
+  it("stands on top of a crate that floats, up and down", () => {
+    // The crate lies one step above the water, so both wait for it at first.
+    const when = (level: number, z: number) => ({
+      water: water(level),
+      crate: { ...at(1.05, 1.05, z), on: "water" },
+      rider: { ...at(1.23, 1.23, z + 1), on: "crate" },
+    });
+    for (const [from, to] of [
+      [when(0, 1), when(2, 2)],
+      [when(2, 2), when(0, 1)],
+    ] as const) {
+      let t = send(rest(from), to);
+      const seen = new Set<number>();
+      for (; t.todo.length > 0; t = advance(t, 8)) {
+        const [crate, rider] = [shown(t, "crate", 0.05), shown(t, "rider", 0)];
+        expect(rider?.z).toBeCloseTo((crate?.z ?? 9) + 1);
+        seen.add(rider?.z ?? 9);
+      }
+      expect(seen.size).toBeGreaterThan(5);
+    }
   });
 });
 
@@ -231,6 +254,49 @@ describe("a way with stops on a 3D board", () => {
     // Back at a place whose own way there set off somewhere else.
     const other = send(rest({ crate: at(2.05, 0.05, 0) }), { crate });
     expect(other.todo).toEqual([]);
+  });
+});
+
+describe("a way with stops that ends on a lift", () => {
+  // The walker glides two cells onto a lift, which then takes it up two steps.
+  const via = [at(-2, 0, 0), at(-1, 0, -1), at(0, 0, -2)];
+  const from = { walker: at(0.23, 0.23, 2), lift: at(2, 0, 0) };
+  const to = {
+    walker: { ...at(2.23, 0.23, 2), via, late: 2 },
+    lift: { ...at(2, 0, 2), late: 2 },
+  };
+
+  it("goes over every stop first, and only then up with the lift", () => {
+    let t = send(rest(from), to);
+    expect(t.todo).toHaveLength(2);
+    let near = 9;
+    for (; t.todo.length > 0; t = advance(t, 8)) {
+      const [w, l] = [shown(t, "walker", 0.23), shown(t, "lift", 0)];
+      const [x, z] = [(w?.x ?? 9) - 0.23, w?.z ?? 9];
+      near = Math.min(near, Math.hypot(x - 1, z - 1));
+      // A step lower with each cell, then on top of the lift.
+      expect(z).toBeCloseTo(x < 2 - 1e-9 ? 2 - x : (l?.z ?? 9));
+      if (x < 2 - 1e-9) expect(l?.z).toBe(0);
+    }
+    expect(near).toBeLessThan(0.1);
+    expect(shown(t, "walker", 0.23)).toMatchObject(at(2.23, 0.23, 2));
+  });
+
+  it("takes the longest way and then the lift, not the longer of the two", () => {
+    /** Until the clock is at rest. */
+    const clock = (a: Places, b: Places) => {
+      let ms = 0;
+      for (let t = send(rest(a), b); t.todo.length > 0; ms++) t = advance(t, 1);
+      return ms;
+    };
+    // Also when one thing flies and another one is lifted.
+    const apart = { ...to, walker: { ...to.walker, z: 0, late: undefined } };
+    const down = [at(-2, 0, 2), at(-1, 0, 1)];
+    for (const end of [
+      to,
+      { ...apart, walker: { ...apart.walker, via: down } },
+    ])
+      expect(moveMs(Object.values(end))).toBeCloseTo(clock(from, end), -1);
   });
 });
 

@@ -1,0 +1,52 @@
+{
+  "id": "cr-e05",
+  "type": "combo",
+  "difficulty": "easy",
+  "no": 12,
+  "prompt": {
+    "en": "Let the water out and send the block along its rail. Take the gem, then reach the flag.",
+    "vi": "Cho nước rút hết và cho khối chạy trên ray. Lấy ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "The gem and the flag lie at the bottom, but you only ever swim on top of the water. So the water has to go first.",
+      "vi": "Viên ngọc và lá cờ nằm dưới đáy, mà bạn chỉ bơi được trên mặt nước. Vì vậy phải cho nước rút trước."
+    },
+    {
+      "en": "The number on a valve is the height the water goes to. The valve beside the start has a 0: it lets all the water out.",
+      "vi": "Số trên van là mực nước sau khi xoay. Chiếc van cạnh chỗ xuất phát có số 0: nó cho nước rút hết."
+    },
+    {
+      "en": "Even without water you can't walk under the block. At the start it hangs over the only way from the gem to the flag, so it has to get out of the way.",
+      "vi": "Dù nước đã rút hết, bạn vẫn không chui qua dưới khối được. Lúc đầu nó chắn lối đi duy nhất từ viên ngọc tới lá cờ, nên nó phải tránh sang chỗ khác."
+    }
+  ],
+  "data": {
+    "ground": [
+      "0222",
+      "0022",
+      "0000",
+      "0000"
+    ],
+    "items": [
+      "G.0.",
+      "..S.",
+      "..F.",
+      "...."
+    ],
+    "water": 2,
+    "rails": [
+      {
+        "x": 0,
+        "y": 1,
+        "z": 2,
+        "dir": "D",
+        "len": 2
+      }
+    ]
+  }
+}

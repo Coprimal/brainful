@@ -1,0 +1,44 @@
+{
+  "id": "cr-m04",
+  "type": "combo",
+  "difficulty": "medium",
+  "no": 9,
+  "prompt": {
+    "en": "Push the crates, lift one with a bubble, and drive the metal block away with your magnet. Take the gem, then reach the flag.",
+    "vi": "Đẩy các thùng, dùng bong bóng nâng một thùng và dùng nam châm đẩy khối kim loại ra xa. Lấy ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "The gem lies three steps high. You get up there only from the crate with the bubble sign: it has to stand beside the gem, with you on top, and rise in its bubble.",
+      "vi": "Viên ngọc ở độ cao ba bậc. Muốn lên đó, chỉ có cách đưa chiếc thùng có hình bong bóng tới cạnh viên ngọc, đứng lên nó rồi cho bong bóng nâng lên."
+    },
+    {
+      "en": "You push that crate towards the gem from the high edge across from the start. The metal block is the step up to that edge: drive it there with your magnet.",
+      "vi": "Phải đứng trên mép bàn cao ở phía đối diện chỗ xuất phát mới đẩy được thùng đó về phía viên ngọc. Khối kim loại là bậc để leo lên mép ấy: dùng nam châm đẩy nó tới đó."
+    },
+    {
+      "en": "The magnet only reaches blocks that stand as high as you. The cell you need for that is under the plain crate, so push this crate away first.",
+      "vi": "Nam châm chỉ với tới khối đứng ngang bậc với bạn. Ô bạn cần đứng đang bị chiếc thùng thường chiếm chỗ, nên hãy đẩy thùng này đi trước."
+    }
+  ],
+  "data": {
+    "ground": [
+      "33012",
+      "03002",
+      "20002",
+      "21200",
+      "21100"
+    ],
+    "items": [
+      ".G.O.",
+      "..F..",
+      ".....",
+      "B.-..",
+      "S...."
+    ]
+  }
+}

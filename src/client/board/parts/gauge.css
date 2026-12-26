@@ -1,4 +1,4 @@
-/* The gauge beside a Water Level board. */
+/* The gauge beside a board with water (gauge.tsx), for every type that has one. */
 
 .water-gauge {
   flex: none;

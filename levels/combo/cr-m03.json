@@ -1,0 +1,45 @@
+{
+  "id": "cr-m03",
+  "type": "combo",
+  "difficulty": "medium",
+  "no": 8,
+  "prompt": {
+    "en": "Push the crate, send it back to its old place, and let the lift take you up to the flag.",
+    "vi": "Đẩy thùng, cho nó quay về chỗ cũ rồi nhờ bệ nâng đưa bạn lên tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "The flag stands three steps high, and only the lift takes you up there. While you stand on the lift, the crate has to press the plate.",
+      "vi": "Lá cờ ở độ cao ba bậc, chỉ có bệ nâng đưa bạn lên đó. Khi bạn đứng trên bệ thì phải có thùng đè lên nút."
+    },
+    {
+      "en": "From where you start, you can only push the crate away from the plate. At the edge of the board, climb onto it, send it back and get down on its other side.",
+      "vi": "Từ chỗ xuất phát, bạn chỉ đẩy được thùng ra xa nút. Khi thùng đã ở mép bàn, hãy leo lên, cho nó quay về rồi xuống ở phía bên kia."
+    },
+    {
+      "en": "When the crate lies on the plate, the lift is up, too high to climb onto from the floor. So stand on the lift first, then send the crate back onto the plate.",
+      "vi": "Khi thùng nằm trên nút thì bệ đã nâng lên, đứng dưới sàn không leo lên được. Vì vậy hãy đứng lên bệ trước, rồi mới cho thùng quay về nút."
+    }
+  ],
+  "data": {
+    "ground": [
+      "33303",
+      "33103",
+      "33300",
+      "33000",
+      "00000"
+    ],
+    "items": [
+      "....F",
+      "...P.",
+      ".....",
+      ".....",
+      ".CpS."
+    ],
+    "up": 2
+  }
+}

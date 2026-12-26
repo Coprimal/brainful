@@ -1,5 +1,5 @@
-/* What a Lifts board and its guide draw (Shapes.tsx): colors only from
-   --board-*; units are about 1 px. */
+/* Plates with their buttons and lifts (lift.tsx), for every type that has them:
+   colors only from --board-*; units are about 1 px. */
 
 .lift-sign,
 .lift-held,

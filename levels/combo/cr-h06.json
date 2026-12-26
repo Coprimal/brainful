@@ -1,0 +1,62 @@
+{
+  "id": "cr-h06",
+  "type": "combo",
+  "difficulty": "hard",
+  "no": 22,
+  "prompt": {
+    "en": "Push the crates, send one back to its old place, turn the turntable, let the cell with dots sink and let the fan lift you. Take both gems, then reach the flag.",
+    "vi": "Đẩy các thùng, cho một thùng quay về chỗ cũ, xoay bàn xoay, làm ô có chấm lún xuống và nhờ quạt nâng bạn lên. Lấy cả hai viên ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "Only the highest arm of the turntable takes you to the flag. The first time, you get onto this arm only from the top of the crate with the round arrow.",
+      "vi": "Chỉ có tay đỡ cao nhất của bàn xoay đưa bạn tới lá cờ. Lần đầu, chỉ từ nóc chiếc thùng có hình mũi tên cong bạn mới sang được tay đỡ này."
+    },
+    {
+      "en": "You can push a crate only when your feet are as high as its bottom. At the start, the cell with dots is two steps too high for the plain crate, so let this cell sink first.",
+      "vi": "Chỉ khi bạn đứng ngang với đáy thùng thì mới đẩy được thùng. Lúc đầu, ô có chấm cao hơn đáy chiếc thùng thường hai bậc, nên hãy làm ô này lún xuống trước."
+    },
+    {
+      "en": "If you drop onto the deep ground while the crate with the round arrow is up at its first place, you are stuck. If it lies down there, stand on it and send it back: it takes you up.",
+      "vi": "Nếu bạn xuống chỗ trũng khi chiếc thùng có hình mũi tên cong còn ở chỗ ban đầu trên cao thì bạn bị kẹt. Nếu nó nằm dưới đó, hãy đứng lên nó rồi cho nó quay về: nó chở bạn lên."
+    }
+  ],
+  "data": {
+    "ground": [
+      "332031",
+      "130002",
+      "0...02",
+      "1...22",
+      "0...22",
+      "003132"
+    ],
+    "items": [
+      ".S..G.",
+      "B.....",
+      "......",
+      "C...W.",
+      "......",
+      "..F..G"
+    ],
+    "soft": [
+      "#.....",
+      "......",
+      "......",
+      "......",
+      "......",
+      "......"
+    ],
+    "wheels": [
+      {
+        "x": 2,
+        "y": 3,
+        "middle": 0,
+        "arms": "0--3"
+      }
+    ]
+  }
+}

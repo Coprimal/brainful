@@ -1,0 +1,63 @@
+{
+  "id": "cr-h07",
+  "type": "combo",
+  "difficulty": "hard",
+  "no": 23,
+  "prompt": {
+    "en": "Lift the crate with a bubble, send the block along its rail, turn the turntable and glide from high edges. Take both gems, then let the spring throw you to the flag.",
+    "vi": "Dùng bong bóng nâng thùng, cho khối chạy trên ray, xoay bàn xoay và lượn từ các mép cao. Lấy cả hai viên ngọc rồi nhờ lò xo hất tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "Both gems lie too high to climb to from the floor, and the fan doesn't get you there either. The way up begins on the crate, once a bubble has lifted it.",
+      "vi": "Cả hai viên ngọc đều ở cao, đứng dưới sàn không leo lên được, mà quạt cũng không đưa bạn tới đó. Đường lên bắt đầu từ nóc thùng, khi bong bóng đã nâng thùng lên."
+    },
+    {
+      "en": "You get to the higher gem only from the top of the block, when it stands at the end of its rail beside this gem. Don't drop into the hole beside the gem: no way leads out of it.",
+      "vi": "Chỉ từ nóc khối bạn mới tới được viên ngọc cao hơn, khi khối ở đầu ray cạnh viên ngọc đó. Đừng nhảy xuống cái hố cạnh viên ngọc: đã xuống đó thì không còn lối ra."
+    },
+    {
+      "en": "You get to the gem in the corner only by gliding from the highest arm of the turntable. You step onto this arm only from the top of the block, where the block stands at the start.",
+      "vi": "Chỉ có lượn từ tay đỡ cao nhất của bàn xoay mới tới được viên ngọc ở góc bàn. Chỉ từ nóc khối bạn mới bước sang tay đỡ này được, khi khối ở chỗ ban đầu của nó."
+    }
+  ],
+  "data": {
+    "ground": [
+      "200313",
+      "000133",
+      "...103",
+      "...000",
+      "...000",
+      "200200"
+    ],
+    "items": [
+      "F<.G..",
+      "......",
+      "......",
+      "...S.O",
+      "......",
+      "G...W."
+    ],
+    "rails": [
+      {
+        "x": 1,
+        "y": 1,
+        "z": 2,
+        "dir": "R",
+        "len": 2
+      }
+    ],
+    "wheels": [
+      {
+        "x": 1,
+        "y": 3,
+        "middle": 1,
+        "arms": "1-03"
+      }
+    ]
+  }
+}

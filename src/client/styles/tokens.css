@@ -89,6 +89,7 @@
   --fern: #3c9614;
   --khaki: #8c9664;
   --heather: #a06eaa;
+  --straw: #bebe6e;
   --umber: #5a3c00;
   --mist: #82b4b4;
 
@@ -177,6 +178,7 @@
   --accent-lift: var(--fern);
   --accent-faces: var(--khaki);
   --accent-tetra: var(--heather);
+  --accent-combo: var(--straw);
   --accent-eras: var(--umber);
   --accent-echo: var(--mist);
   --accent-chess: var(--royal);
