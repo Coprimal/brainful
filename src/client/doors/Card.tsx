@@ -5,6 +5,7 @@ import { Icon } from "../ui/Icon";
 import { DoorArt } from "./Art";
 import { DOORS } from "./total.ts";
 import "../daily/daily.css";
+import "../home/modes.css";
 import "./strings.ts";
 
 /**
@@ -38,6 +39,36 @@ export function DoorsCard() {
         </span>
       </span>
       <Icon name="next" size={16} class="pick__go" />
+    </a>
+  );
+}
+
+/** The same on Home, large: the next door, and two locked ones after it. */
+export function DoorsMode() {
+  const t = useT();
+  const opened = doorsOpened(useGame().solves);
+  const next = opened + 1;
+  const done = opened >= DOORS;
+  return (
+    <a class="mode mode--doors" href={done ? "/doors" : `/doors/${next}`}>
+      <span class="mode__art">
+        <DoorArt no={next} look={done ? "soon" : undefined} />
+        {[next + 1, next + 2].map(
+          (no) => no <= DOORS && <DoorArt key={no} no={no} look="locked" />,
+        )}
+      </span>
+      <span class="mode__name">
+        {opened > 0
+          ? t("doors.reached", { n: String(opened) })
+          : t("doors.title")}
+      </span>
+      <span class="mode__text">
+        {t(done ? "doors.soonText" : "doors.cardText")}
+      </span>
+      <span class="mode__go">
+        {done ? t("doors.title") : t("doors.open", { n: String(next) })}
+        <Icon name="next" size={14} />
+      </span>
     </a>
   );
 }

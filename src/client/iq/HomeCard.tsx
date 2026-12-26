@@ -1,13 +1,11 @@
-import { useId } from "preact/hooks";
 import { useLocation } from "preact-iso";
 import { SIZE } from "../../core/iq.ts";
 import { addMessages, useT } from "../i18n";
 import { Icon } from "../ui/Icon";
-import { IqArt } from "./Art";
+import { Brain } from "./Brain";
 import { useNextOn } from "./next.ts";
 import { type IqState, useIq } from "./state.ts";
-import "../daily/daily.css";
-import "../home/home.css";
+import "../home/modes.css";
 
 // In the first bundle: never the result, the test or their texts.
 
@@ -17,17 +15,20 @@ addMessages({
       "Once a week, {size} puzzles show how much of your brain power you use.",
     "iq.homeNow": "This week's test is waiting for you.",
     "iq.homeOpen": "Your test is open: puzzle {n} of {size}.",
-    "iq.homeScore": "Your last result: {score}%",
-    "iq.homeTip": "Your last IQ test result. Click for the details.",
+    "iq.homeScore": "Last result: {score}%",
+    "iq.homeStart": "Take the test",
+    "iq.homeOn": "Go on",
+    "iq.homeResult": "See the result",
   },
   vi: {
     "iq.homeText":
       "Mỗi tuần một lần, {size} câu đố đo xem bạn dùng bao nhiêu công suất não bộ.",
     "iq.homeNow": "Bài của tuần này đang chờ bạn.",
     "iq.homeOpen": "Bài của bạn đang mở: câu {n} trên {size}.",
-    "iq.homeScore": "Kết quả gần nhất của bạn: {score}%",
-    "iq.homeTip":
-      "Kết quả bài kiểm tra IQ gần nhất của bạn. Bấm để xem chi tiết.",
+    "iq.homeScore": "Kết quả gần nhất: {score}%",
+    "iq.homeStart": "Làm bài",
+    "iq.homeOn": "Làm tiếp",
+    "iq.homeResult": "Xem kết quả",
   },
 });
 
@@ -46,62 +47,9 @@ function useText(state: IqState): string | null {
   return !test && next ? nextOn(next) : t("iq.homeNow");
 }
 
-/** One wave after the other, 100 wide and 6 high, over all that is below. */
-const WAVES = "M-100 0q25-12 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0V200H-100Z";
-
 /**
- * The last score in a square that is as full as the score is high, like a
- * glass: two waves that run on. The level goes from below the square (0) to
- * above it (100), crests and troughs too.
- */
-function ScoreTile({ score }: { score: number }) {
-  const t = useT();
-  const id = useId();
-  const y = 109 - 1.18 * score;
-  return (
-    <a
-      class="pick home__iq-score"
-      href="/iq"
-      style={{ "--card-accent": "var(--navy)" }}
-      aria-label={t("iq.homeScore", { score: String(score) })}
-      data-tip={t("iq.homeTip")}
-    >
-      <span class="home__iq-fill">
-        <svg
-          viewBox="0 0 150 100"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <defs>
-            <linearGradient
-              id={id}
-              gradientUnits="userSpaceOnUse"
-              x1="0"
-              y1="-6"
-              x2="0"
-              y2={100 - y}
-            >
-              <stop offset="0" stop-color="var(--sky-200)" />
-              <stop offset="1" stop-color="var(--sky)" />
-            </linearGradient>
-          </defs>
-          <g transform={`translate(0 ${y})`}>
-            <g transform="translate(-50 -3)">
-              <path class="home__iq-wave home__iq-wave--back" d={WAVES} />
-            </g>
-            <path class="home__iq-wave" d={WAVES} fill={`url(#${id})`} />
-          </g>
-        </svg>
-      </span>
-      <span class="home__iq-num">{score}%</span>
-    </a>
-  );
-}
-
-/**
- * The weekly test, like a daily pick: how it stands, and the way there. Before
- * it, in a square, the player's last score, once there is one.
+ * The weekly test, large: how it stands, and the way there. The brain is as
+ * full as the player's last score is high; full before the first one.
  */
 export function HomeCard() {
   const t = useT();
@@ -109,26 +57,26 @@ export function HomeCard() {
   const state = useIq((goesOn) => route(goesOn ? "/play/iq" : "/iq"));
   const text = useText(state);
   const isOpen = state.kind === "ready" && state.test?.closesAt != null;
+  const isWaiting = state.kind === "ready" && !state.test && !!state.next;
   const score = state.kind === "ready" ? state.last?.score : undefined;
   return (
-    <div class="home__iq-row">
-      {score !== undefined && <ScoreTile score={score} />}
-      <a
-        class="pick home__iq"
-        href={isOpen ? "/play/iq" : "/iq"}
-        style={{ "--card-accent": "var(--navy)" }}
-      >
-        <span class="pick__art">
-          <IqArt size={40} />
-        </span>
-        <span class="pick__text">
-          <span class="pick__name">{t("iq.name")}</span>
-          <span class="pick__label" aria-busy={text === null}>
-            {text ?? <span class="skel home__iq-wait" />}
+    <a class="mode mode--iq" href={isOpen ? "/play/iq" : "/iq"}>
+      <span class="mode__art">
+        <Brain level={score ?? 100} />
+        {score !== undefined && (
+          <span class="chip mode__chip">
+            {t("iq.homeScore", { score: String(score) })}
           </span>
-        </span>
-        <Icon name="next" size={16} class="pick__go" />
-      </a>
-    </div>
+        )}
+      </span>
+      <span class="mode__name">{t("iq.name")}</span>
+      <span class="mode__text" aria-busy={text === null}>
+        {text ?? <span class="skel mode__wait" />}
+      </span>
+      <span class="mode__go">
+        {t(isOpen ? "iq.homeOn" : isWaiting ? "iq.homeResult" : "iq.homeStart")}
+        <Icon name="next" size={14} />
+      </span>
+    </a>
   );
 }

@@ -34,6 +34,9 @@
 }
 
 .door-art {
+  --frame: var(--navy-200);
+  --locked: var(--navy-100);
+  --lock: var(--slate);
   display: block;
   width: 150px;
 }
@@ -42,16 +45,13 @@
   width: 200px;
 }
 
-.door-art__step {
-  fill: var(--navy-200);
-}
-
+.door-art__step,
 .door-art__frame {
-  fill: var(--navy);
+  fill: var(--frame);
 }
 
 .door-art__behind {
-  fill: var(--navy-600);
+  fill: var(--door-dark, var(--frame));
 }
 
 .door-art__empty {
@@ -59,7 +59,7 @@
 }
 
 .door-art__wood {
-  fill: var(--door, var(--navy-200));
+  fill: var(--door, var(--locked));
 }
 
 .door-art__plate {
@@ -84,12 +84,12 @@
 
 .door-art__lock > path {
   fill: none;
-  stroke: var(--navy);
+  stroke: var(--lock);
   stroke-width: 5;
 }
 
 .door-art__lock > rect {
-  fill: var(--navy);
+  fill: var(--lock);
 }
 
 .door-art__lock > circle {
