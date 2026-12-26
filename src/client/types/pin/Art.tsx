@@ -10,8 +10,8 @@ const MIN_DETAIL_PX = 40;
 
 const mix = (part: number) =>
   `color-mix(in oklab, var(--accent-pin) ${part}%, var(--surface))`;
-const dark = (part: number) =>
-  `color-mix(in oklab, var(--accent-pin) ${part}%, var(--board-ink))`;
+/** The pins' metal (view.css). */
+const METAL = "#74808d";
 /** The browns of the board (board/nut.css). */
 const wood = (part: number) =>
   `color-mix(in oklab, color-mix(in oklab, var(--board-lit) 80%, var(--board-mark-red)) ${part}%, var(--board-ink))`;
@@ -41,11 +41,7 @@ export function PinArt({ size = 48 }: ArtProps) {
           style={{ fill: wood(42) }}
         />
       </g>
-      <g
-        stroke-width="3.200"
-        stroke-linecap="round"
-        style={{ stroke: dark(62) }}
-      >
+      <g stroke-width="3.200" stroke-linecap="round" style={{ stroke: METAL }}>
         <path d="M5 21.500L36.500 29.400" />
         <circle cx="40.200" cy="30.300" r="3.800" style={{ fill: mix(46) }} />
       </g>
