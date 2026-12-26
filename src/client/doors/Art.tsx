@@ -62,30 +62,25 @@ export function DoorArt({ no, look }: Props) {
   );
 }
 
-/** The door as a tile, like the art of a puzzle type: its upper part, near. */
+/** Only the door's leaf, for the top bar: a little shorter, its sign larger. */
 export function DoorIcon({ no, size = 48 }: ArtProps & { no: number }) {
-  const { sign, frame, leaf } = doorLook(no);
+  const { sign, leaf } = doorLook(no);
   return (
     <svg
       class="door-icon"
-      viewBox="0 0 48 48"
-      width={size}
+      viewBox="17 15 86 108"
       height={size}
       style={doorColors(no)}
       aria-hidden="true"
       focusable="false"
     >
-      <rect class="door-icon__wall" width="48" height="48" />
-      <g transform="translate(1.8 3) scale(0.37)">
-        <path class="door-icon__frame" d={frame} />
-        <path class="door-art__wood" d={leaf} />
-        <path
-          class="door-icon__sign"
-          transform="translate(29 38) scale(0.56)"
-          d={sign}
-        />
-        <circle class="door-art__knob" cx="93" cy="98" r="5" />
-      </g>
+      <path class="door-art__wood" d={leaf} />
+      <path
+        class="door-icon__sign"
+        transform="translate(31 41) scale(0.54)"
+        d={sign}
+      />
+      <circle class="door-art__knob" cx="94" cy="98" r="4.5" />
     </svg>
   );
 }

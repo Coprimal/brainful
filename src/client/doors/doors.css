@@ -112,17 +112,12 @@
   transform: translate(26px, 58px) scale(0.6);
 }
 
-/* The tile in the top bar */
+/* In the top bar */
 .door-icon {
   display: block;
-  border-radius: 22%;
+  border-radius: 3px;
 }
 
-.door-icon__wall {
-  fill: color-mix(in oklab, var(--door) 28%, var(--surface));
-}
-
-.door-icon__frame,
 .door-icon__sign {
   fill: var(--surface);
 }
