@@ -551,10 +551,16 @@ export const startPuzzle = ({ id, n }: Asked): Promise<Reply> =>
 
 /**
  * The guide is open: the running puzzle's clock stands there until the next
- * request. Without a connection it goes on, and `startPuzzle` tells.
+ * request, at most for the ms this gives. Null: no answer, so it may go on, and
+ * `startPuzzle` tells.
  */
-export async function pausePuzzle({ id, n }: Asked): Promise<void> {
-  await api("POST", `/api/iq/${id}/pause`, { n }).catch(() => {});
+export async function pausePuzzle({ id, n }: Asked): Promise<number | null> {
+  try {
+    const raw = await api("POST", `/api/iq/${id}/pause`, { n });
+    return number(record(raw).pauseMs);
+  } catch {
+    return null;
+  }
 }
 
 /**

@@ -63,7 +63,8 @@ const startIt = (cookie: string, id: string, n: number) =>
 const answer = (cookie: string, id: string, n: number, submission: unknown) =>
   json<Reply>(post(`/api/iq/${id}/answer`, { n, submission }, cookie));
 const pause = (cookie: string, id: string, n: number) =>
-  json<Reply>(post(`/api/iq/${id}/pause`, { n }, cookie));
+  json<{ pauseMs: number }>(post(`/api/iq/${id}/pause`, { n }, cookie));
+const PAUSE = 5 * 60_000; // the most
 const SKIP = null;
 const WRONG = {};
 
@@ -223,14 +224,28 @@ describe("a puzzle", () => {
     const one = await begin(cookie, id, 1);
     setNow(NOW + 1000);
     await pause(cookie, id, 1);
-    setNow(NOW + 1000 + one.limit);
+    setNow(NOW + 1000 + PAUSE / 2);
     await pause(cookie, id, 1); // asked again, it still stands
-    setNow(NOW + 1000 + 2 * one.limit);
+    setNow(NOW + 1000 + PAUSE);
     const { test } = await startIt(cookie, id, 1);
     expect(test?.running?.leftMs).toBe(one.limit - 1000);
-    setNow(NOW + 2000 + 2 * one.limit);
+    setNow(NOW + 2000 + PAUSE);
     const reply = await answer(cookie, id, 1, one.right);
     expect(reply.test?.done).toMatchObject([{ outcome: 3, ms: 2000 }]);
+  });
+
+  it("has a clock that stands for 5 minutes at most, in all", async () => {
+    const cookie = await signIn("Iq long guide");
+    const { id } = await open(cookie);
+    const one = await begin(cookie, id, 1);
+    expect(await pause(cookie, id, 1)).toEqual({ pauseMs: PAUSE });
+    setNow(NOW + PAUSE + 1000);
+    const { test } = await startIt(cookie, id, 1);
+    expect(test?.running?.leftMs).toBe(one.limit - 1000);
+    expect(await pause(cookie, id, 1)).toEqual({ pauseMs: 0 });
+    setNow(NOW + PAUSE + 2000);
+    const later = await startIt(cookie, id, 1);
+    expect(later.test?.running?.leftMs).toBe(one.limit - 2000);
   });
 
   it("of a type with one answer is closed by a wrong one", async () => {
@@ -279,13 +294,13 @@ describe("the end of a test", () => {
   it("does not wait for a clock that stands", async () => {
     const cookie = await signIn("Iq guide left open");
     const { id } = await open(cookie);
-    await begin(cookie, id, 1);
+    const { limit } = await begin(cookie, id, 1);
     setNow(NOW + 1000);
     await pause(cookie, id, 1);
     setNow(NOW + OPEN_MS + GRACE + 1);
     const { test, last } = await view(cookie);
     expect(test).toBeNull();
-    expect(last?.done).toMatchObject([{ outcome: 0, ms: 1000 }]);
+    expect(last?.done).toMatchObject([{ outcome: 0, ms: limit }]);
   });
 
   it("is one result for all requests that bring it about", async () => {
