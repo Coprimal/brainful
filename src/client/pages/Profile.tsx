@@ -1,3 +1,4 @@
+import { levelsSolved } from "../../core/doors.ts";
 import { streakNow } from "../account/PlayerBar";
 import { openSettings } from "../account/Settings";
 import { openSignIn } from "../account/SignIn";
@@ -49,7 +50,7 @@ export function Profile() {
   const streak = streakNow(state);
   const stats = [
     ["star", "profile.stars", state.balance],
-    ["check", "profile.solved", Object.keys(state.solves).length],
+    ["check", "profile.solved", levelsSolved(state.solves, me !== null)],
     ["flame", "profile.streak", streak.current],
     ["trophy", "profile.best", streak.best],
   ] as const;

@@ -100,6 +100,16 @@ const IqPlayPage = lazyPage(
   LevelSkeleton,
 );
 
+const DoorsPage = lazyPage(
+  () => import("./pages/Doors").then((m) => m.Doors),
+  PageWait,
+);
+
+const DoorPage = lazyPage(
+  () => import("./pages/Door").then((m) => m.Door),
+  LevelSkeleton,
+);
+
 const PlayPage = lazyPage(
   () => import("./pages/Level").then((m) => m.Level),
   LevelSkeleton,
@@ -174,6 +184,8 @@ export function App() {
           <Route path="/create" component={CreatePage} />
           <Route path="/create/:id" component={EditPage} />
           <Route path="/iq" component={IqPage} />
+          <Route path="/doors" component={DoorsPage} />
+          <Route path="/doors/:n" component={DoorPage} />
           <Route path="/play/iq" component={IqPlayPage} />
           <Route path="/play/:id" component={PlayPage} />
           <Route path="/player/:id" component={PlayerPage} />

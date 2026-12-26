@@ -22,3 +22,12 @@ export function doorsOpened(solves: Readonly<Record<string, unknown>>): number {
   while (Object.hasOwn(solves, doorId(n + 1))) n++;
   return n;
 }
+
+/**
+ * How many levels are solved. On an account a door also solves the level
+ * behind it; a guest has only the door's own row.
+ */
+export const levelsSolved = (
+  solves: Readonly<Record<string, unknown>>,
+  account: boolean,
+): number => Object.keys(solves).length - (account ? doorsOpened(solves) : 0);

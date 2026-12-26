@@ -48,8 +48,11 @@ addMessages({
     "hint.use": "Show me",
     "hint.noStars": "Not enough stars",
     "hint.earn": "Solve a new level to earn {min} to",
+    "hint.left": "Hints left: {n}",
+    "hint.none": "No hints left: all are used",
     "share.challenge":
       "Can you solve this one? Brainful · {level} · {difficulty}",
+    "share.challengePlain": "Can you solve this one? Brainful · {level}",
     "share.noHints": "no hints",
     "share.copy": "Copy",
     "share.copied": "Copied",
@@ -115,8 +118,11 @@ addMessages({
     "hint.use": "Xem gợi ý",
     "hint.noStars": "Chưa đủ sao",
     "hint.earn": "Giải một màn mới để được {min} đến",
+    "hint.left": "Còn {n} gợi ý",
+    "hint.none": "Hết gợi ý: bạn đã dùng hết rồi",
     "share.challenge":
       "Bạn giải được màn này không? Brainful · {level} · {difficulty}",
+    "share.challengePlain": "Bạn giải được màn này không? Brainful · {level}",
     "share.noHints": "không gợi ý",
     "share.copy": "Sao chép",
     "share.copied": "Đã sao chép",

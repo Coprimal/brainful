@@ -44,6 +44,7 @@ function world() {
   };
   type Player = GameData & { imports: ImportBody[]; me: object };
   const players: Record<string, Player> = {};
+  let played = level.id; // a door's id at a door, with this level behind it
   const w = {
     disk,
     store,
@@ -87,12 +88,13 @@ function world() {
       p.solves = { ...p.solves, ...(chunk.solves as GameData["solves"]) };
       p.hearts = [...new Set([...p.hearts, ...chunk.hearts])];
       answer = { accepted: [], refused: [], droppedSpends: 0 };
-    } else if (path === "/api/attempts") answer = { id: "server-play" };
-    else if (path.endsWith("/submit")) {
-      if (p.solves[level.id]) throw new HttpError(404); // the play is gone
-      p.solves = {
-        [level.id]: { at: T, ms: 1, hinted: false, submission: {} },
-      };
+    } else if (path === "/api/attempts") {
+      played = (body as { levelId: string }).levelId;
+      answer = { id: "server-play" };
+    } else if (path.endsWith("/submit")) {
+      if (p.solves[played]) throw new HttpError(404); // the play is gone
+      const solve = { at: T, ms: 1, hinted: false, submission: {} };
+      p.solves = { [played]: solve, [level.id]: solve };
       p.daySolves = { [utcDay(T)]: [level.id] };
       p.ledger = [solveEarn(level.id, 2, T)];
       answer = { ok: true, earned: EARNED, durationMs: 1 };
@@ -412,6 +414,22 @@ describe("playing on an account", () => {
     expect(await account.solve(await account.start(level), {}, 1)).toEqual({
       ok: false,
       reason: "network",
+    });
+  });
+
+  it("knows a door's solve whose answer was lost, though no day has it", async () => {
+    const account = await signedIn();
+    const play = await account.start({ ...level, id: "door-1" });
+    let lost = true;
+    w.after = async (path) => {
+      if (path.endsWith("/submit") && lost) {
+        lost = false;
+        throw offline();
+      }
+    };
+    expect(await account.solve(play, {}, 1)).toEqual({
+      ok: true,
+      earned: EARNED,
     });
   });
 
