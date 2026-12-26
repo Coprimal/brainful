@@ -1,5 +1,6 @@
-/* What a Rewind board and its guide draw (Shapes.tsx): colors only from
-   --board-*; units are about 1 px. */
+/* The copy of a crate at its old place, its key and the way back (rewind.tsx),
+   for every type that has them: colors only from --board-*; units are about
+   1 px. */
 
 .rewind-copy,
 .rewind-back,

@@ -1,5 +1,10 @@
-import { heightOf, type Pool } from "../../../core/types/water-sim.ts";
+import {
+  heightOf,
+  MAX_WATER,
+  type Pool,
+} from "../../../core/types/water-sim.ts";
 import { IsoPicture } from "../../board/IsoPicture";
+import { Gauge } from "../../board/parts/gauge";
 import {
   Hand,
   RuleRow,
@@ -9,7 +14,6 @@ import {
   useFrame,
 } from "../../help/IsoDemo";
 import type { GuideProps } from "../registry";
-import { Gauge } from "./Gauge.tsx";
 import {
   BOARD,
   FRAMES,
@@ -104,7 +108,7 @@ export default function WaterGuide({ locale }: GuideProps) {
           </RuleRow>
         ))}
         <RuleRow text={GAUGE[locale]}>
-          <Gauge water={1} />
+          <Gauge water={1} max={MAX_WATER} />
         </RuleRow>
         <RuleRow text={TURN_BOARD[locale]} isWide>
           <TurnSigns />

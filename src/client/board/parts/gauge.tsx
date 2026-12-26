@@ -1,14 +1,15 @@
 import { useId } from "preact/hooks";
-import { MAX_WATER } from "../../../core/types/water-sim.ts";
 import "./gauge.css";
 
 // How high the water stands: the heights a valve can show, the present one
-// marked. It moves together with the water on the board.
+// marked. It moves together with the water on the board. Drawn once for every
+// type that has water.
 
 const HIGH = 14;
 const BOTTOM = 40;
 
-export function Gauge({ water }: { water: number }) {
+/** `max`: the highest the water can stand. */
+export function Gauge({ water, max }: { water: number; max: number }) {
   const inside = useId();
   return (
     <svg
@@ -32,10 +33,10 @@ export function Gauge({ water }: { water: number }) {
         <rect
           class="water-gauge__fill"
           x={4}
-          y={BOTTOM - MAX_WATER * HIGH}
+          y={BOTTOM - max * HIGH}
           width={11}
-          height={MAX_WATER * HIGH + 4}
-          style={{ transform: `translateY(${(MAX_WATER - water) * HIGH}px)` }}
+          height={max * HIGH + 4}
+          style={{ transform: `translateY(${(max - water) * HIGH}px)` }}
         />
       </g>
       {[0, 1, 2].map((level) => {

@@ -16,9 +16,10 @@ import {
 } from "../../../core/types/bounce-sim.ts";
 import { hiddenIn, partsOf } from "../../board/behind.ts";
 import { line, xy } from "../../board/faces.ts";
-import { type At, type IsoItem, roundness } from "../../board/IsoPicture";
+import { type IsoItem, roundness } from "../../board/IsoPicture";
+import { PLATE, springOn } from "../../board/parts/spring";
 import { blockOn, gemOn } from "../../board/RoomPieces";
-import { DELTA, type Dir } from "../../board/steps.ts";
+import { DELTA } from "../../board/steps.ts";
 import { leapOf, pointAt, R, restOn, type Vec } from "./flight.ts";
 import { type Setup, springsOf } from "./logic.ts";
 import "./shapes.css";
@@ -26,11 +27,6 @@ import "./shapes.css";
 // What a Bounce board draws, for the view and the guide: the floor, the springs,
 // the basket, the gems, the ball and the way it went.
 
-/** The spring's plate: how high it lies, and half of its width (steps, cells). */
-const PLATE = 0.6;
-const WIDE = 0.34;
-/** The room round a spring in its cell. */
-const INSET = 0.14;
 const BALL = R * UNIT;
 
 export const topOf = ({ ground }: Yard) => Math.max(...ground) + JUMP + 0.6;
@@ -54,59 +50,6 @@ const Ball = ({ p }: { p: Point }) => (
     />
   </g>
 );
-
-/** A spring with an arrow on its plate; a fixed one is the start's. */
-function Spring({ at, dir, isFixed }: { at: At; dir: Dir; isFixed: boolean }) {
-  const mid = 0.5 - INSET;
-  const flat = roundness(at);
-  const ring = (r: number, h: number, name: string) => {
-    const p = at(mid, mid, h);
-    return (
-      <ellipse
-        key={h}
-        class={name}
-        cx={p.x}
-        cy={p.y}
-        rx={r * UNIT}
-        ry={r * UNIT * flat}
-      />
-    );
-  };
-  const [dx, dy] = DELTA[dir];
-  const p = ([a, b]: readonly [number, number]) =>
-    at(mid + dx * a - dy * b, mid + dy * a + dx * b, PLATE);
-  const arrow = (
-    [
-      [-0.24, -0.065],
-      [0.02, -0.065],
-      [0.02, -0.19],
-      [0.27, 0],
-      [0.02, 0.19],
-      [0.02, 0.065],
-      [-0.24, 0.065],
-    ] as const
-  ).map(p);
-  return (
-    <g class={isFixed ? "bounce-spring is-fixed" : "bounce-spring"}>
-      {ring(WIDE - 0.02, 0.03, "bounce-plate")}
-      {[0.14, 0.26, 0.38, 0.5].map((h) => ring(0.2, h, "bounce-coil"))}
-      {ring(WIDE, PLATE - 0.07, "bounce-plate is-edge")}
-      {ring(WIDE, PLATE, "bounce-plate")}
-      <path class="bounce-arrow" d={`${line(arrow)}Z`} />
-    </g>
-  );
-}
-
-const springOn = (
-  id: string,
-  [x, y, z]: Vec,
-  dir: Dir,
-  isFixed: boolean,
-): IsoItem => ({
-  id,
-  box: cellBox(x, y, z, z + PLATE, INSET),
-  deco: (at) => <Spring at={at} dir={dir} isFixed={isFixed} />,
-});
 
 const basketOn = ([x, y, z]: Vec, isFull: boolean): IsoItem => ({
   id: "basket",

@@ -4,16 +4,17 @@ import {
   gameOf,
   heightOf,
   isDry,
+  MAX_WATER,
   type Pool,
   parsePool,
   type State,
   TURN,
   valveOf,
 } from "../../../core/types/water-sim.ts";
+import { Gauge } from "../../board/parts/gauge";
 import { type Look, RoomBoard } from "../../board/RoomBoard";
 import { addMessages, useT } from "../../i18n";
 import type { ViewProps } from "../registry";
-import { Gauge } from "./Gauge.tsx";
 import { facingOf, turnsOf } from "./logic.ts";
 import { cellOf, itemsOf, topOf, under } from "./Shapes.tsx";
 
@@ -104,7 +105,7 @@ function WaterBoard({ play, pool }: { play: ViewProps; pool: Pool }) {
         });
       }}
     >
-      {({ state }) => <Gauge water={state.water} />}
+      {({ state }) => <Gauge water={state.water} max={MAX_WATER} />}
     </RoomBoard>
   );
 }
