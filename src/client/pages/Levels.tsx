@@ -15,6 +15,7 @@ import { addMessages, useLocale, useT } from "../i18n";
 import { typeLevels } from "../level/data.ts";
 import { LevelCards, ListSkeleton, LoadFailed } from "../level/LevelList";
 import { TypeStats } from "../level/TypeStats";
+import { BLIND } from "../level/verdict.ts";
 import { useGame } from "../store/game.ts";
 import { usePrefs } from "../store/prefs.ts";
 import { type ClientType, clientType } from "../types/registry.ts";
@@ -177,7 +178,7 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
       )}
       <div class="levels__tools">
         <div class="levels__filter">
-          {difficulties.length > 1 && (
+          {!BLIND && difficulties.length > 1 && (
             <nav class="segments" aria-label={t("levels.filter")}>
               {[undefined, ...difficulties].map((d) => (
                 <a
