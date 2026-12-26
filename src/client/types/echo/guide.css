@@ -20,6 +20,14 @@
   transition-duration: var(--dur-slow);
 }
 
+/* As over the board of the game (view.css) */
+.echog-round {
+  fill: var(--ink);
+  font-size: 14px;
+  font-weight: var(--weight-semibold);
+  dominant-baseline: central;
+}
+
 /* The hand presses once it is there */
 .echog-demo.is-down .demo-glove {
   transform: scale(0.86);
@@ -80,25 +88,12 @@
   stroke-linejoin: round;
 }
 
-/* A self that is not there yet: dashed, as its number under the board */
-.echog-later circle {
-  fill: var(--board-cell);
-  stroke: var(--muted);
-  stroke-width: 1.5;
-  stroke-dasharray: 3 2.2;
-}
-
-.echog-later text,
 .echog-no text,
 .echog-stand text {
   font-size: 12px;
   font-weight: var(--weight-bold);
   text-anchor: middle;
   dominant-baseline: central;
-}
-
-.echog-later text {
-  fill: var(--muted);
 }
 
 /* The strip under the board, in the colors it has there (view.css) */

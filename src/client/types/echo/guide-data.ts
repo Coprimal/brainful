@@ -15,8 +15,8 @@ import { playOf } from "./logic.ts";
 
 /** The instruction: one short sentence under the demo. */
 export const TEXT: DemoText = {
-  en: "Back to the start of time: your past self holds the door.",
-  vi: "Về lúc đầu để mình của lúc trước giữ cửa mở.",
+  en: "Reach the flag while a copy of you holds the door.",
+  vi: "Tới lá cờ, nhờ bản sao của bạn giữ cửa mở.",
 };
 
 /** A button under the board, by the letter it adds to the play. */
@@ -24,8 +24,15 @@ export type Key = "W" | "B";
 /** In the words of the board. */
 export const BUTTONS: Record<Key, DemoText> = {
   W: { en: "Wait", vi: "Đợi" },
-  B: { en: "Back to the start of time", vi: "Về lúc đầu" },
+  B: { en: "Start round 2", vi: "Sang lượt 2" },
 };
+/** On the second button once there is no next round. */
+export const LAST: DemoText = { en: "Last round", vi: "Lượt cuối" };
+/** Over the demo: the rounds, the first first. */
+export const ROUNDS: readonly DemoText[] = [
+  { en: "Round 1 of 2", vi: "Lượt 1 trên 2" },
+  { en: "Round 2 of 2", vi: "Lượt 2 trên 2" },
+];
 
 export const DEMO = { rows: ["aSAF"], selves: 2 };
 export const BOARD = parsePlace(DEMO) as Place;
@@ -91,8 +98,6 @@ export type Picture = {
   cols: number;
   /** The way the player can't go. */
   refused?: Dir;
-  /** Where a self that is not there yet will stand. */
-  later?: number;
 };
 
 export function pictureOf({ row, moves }: Picture): {
@@ -116,6 +121,13 @@ export type Rule = {
 const RULES: readonly Rule[] = [
   {
     text: {
+      en: "You are the one with eyes. Reach the flag to win.",
+      vi: "Bạn là hình xanh có mắt. Tới lá cờ là thắng.",
+    },
+    pictures: [{ row: "aSAF", moves: "LBWR", from: 0, cols: 4 }],
+  },
+  {
+    text: {
       en: "A shut door lets nobody through.",
       vi: "Cửa đang đóng thì không ai qua được.",
     },
@@ -123,33 +135,43 @@ const RULES: readonly Rule[] = [
   },
   {
     text: {
-      en: "Door A is open while somebody stands on plate a (same letter).",
-      vi: "Có người trên nút a thì cửa A mở (cùng chữ cái).",
+      en: "Door A is open while somebody stands on plate a.",
+      vi: "Có người đứng trên nút a thì cửa A mở.",
     },
     pictures: [{ row: "aSAF", moves: "L", from: 0, cols: 3 }],
   },
   {
     text: {
-      en: "Back at the start, self 1 repeats your steps, then stops.",
-      vi: "Về lúc đầu: mình số 1 đi lại như cũ rồi dừng.",
+      en: "In round 2 you begin at the start again.",
+      vi: "Sang lượt 2, bạn bắt đầu lại từ ô xuất phát.",
     },
     pictures: [
       { row: "aSAF", moves: "L", from: 0, cols: 2 },
+      { row: "aSAF", moves: "LB", from: 0, cols: 2 },
+    ],
+  },
+  {
+    text: {
+      en: "Copy 1 repeats your round 1, then stands still.",
+      vi: "Bản sao 1 đi lại y hệt lượt 1, rồi đứng yên.",
+    },
+    pictures: [
+      { row: "aSAF", moves: "LB", from: 0, cols: 2 },
       { row: "aSAF", moves: "LBW", from: 0, cols: 2 },
     ],
   },
   {
     text: {
-      en: "If self 1 is not on the plate yet, press Wait.",
-      vi: "Nếu mình số 1 chưa tới nút thì nhấn Đợi.",
+      en: "If copy 1 is not on the plate yet, press Wait.",
+      vi: "Nếu bản sao 1 chưa tới nút thì nhấn Đợi.",
     },
     pictures: [{ row: "a.SAF", moves: "LLBW", from: 0, cols: 4 }],
     of: "plates",
   },
   {
     text: {
-      en: "The strip under the board shows when self 1 holds a plate.",
-      vi: "Dải dưới bàn cho biết lúc mình số 1 đứng trên nút.",
+      en: "The strip below shows when copy 1 gets to the plate.",
+      vi: "Dải dưới bàn cho biết lúc nào bản sao 1 tới nút.",
     },
     pictures: [{ row: "a.SAF", moves: "LLBW", from: 0, cols: 4 }],
     isStrip: true,
@@ -165,38 +187,31 @@ export function rulesOf(data: unknown): Rule[] {
 
 /** The link to the finer points. */
 export const MORE: DemoText = {
-  en: "More about doors and selves",
+  en: "More about doors and copies",
   vi: "Thêm vài điều nên biết",
 };
 
 export const LIMITS: readonly { text: DemoText; picture: Picture }[] = [
   {
     text: {
-      en: "You and your past selves walk through each other.",
-      vi: "Bạn và mình của lúc trước đi xuyên qua nhau được.",
+      en: "You and your copies can walk through each other.",
+      vi: "Bạn và các bản sao đi xuyên qua nhau được.",
     },
     picture: { row: "S..aAF", moves: "RRBR", from: 0, cols: 3 },
   },
   {
     text: {
       en: "A door stays open while somebody stands in it.",
-      vi: "Còn người đứng trong cửa thì cửa vẫn mở.",
+      vi: "Cửa vẫn mở nếu có người đứng trong.",
     },
     picture: { row: "SaAF", moves: "RR", from: 0, cols: 3 },
   },
   {
     text: {
-      en: "Self 2 can't help self 1: it is not there yet.",
-      vi: "Mình số 2 đến sau nên không giúp được mình số 1.",
+      en: "A copy keeps its old way, even if you open a door.",
+      vi: "Bản sao không đổi đường đi, dù bạn mở cửa cho nó.",
     },
-    picture: {
-      row: "aSAF",
-      moves: "",
-      from: 0,
-      cols: 3,
-      refused: "R",
-      later: 0,
-    },
+    picture: { row: "aSAF", moves: "WBL", from: 0, cols: 3 },
   },
 ];
 
@@ -211,7 +226,10 @@ export const KEYS: readonly KeyRow[] = [
     text: { en: "Walk too", vi: "Cũng để đi" },
   },
   { keys: ["Space"], text: BUTTONS.W },
-  { keys: ["B"], text: BUTTONS.B },
+  {
+    keys: ["B"],
+    text: { en: "Start the next round", vi: "Sang lượt sau" },
+  },
   {
     keys: ["Backspace"],
     text: { en: "Take the last move back", vi: "Lùi lại một bước" },

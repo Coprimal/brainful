@@ -8,10 +8,12 @@ import {
   BOARD,
   BUTTONS,
   type Key,
+  LAST,
   LIMITS,
   MORE,
   type Picture,
   pictureOf,
+  ROUNDS,
   type Rule,
   rulesOf,
   SHOTS,
@@ -24,9 +26,9 @@ import "./guide.css";
 export { KEYS as keys } from "./guide-data";
 
 // The Past Self guide: a small board with its two buttons, drawn as in the
-// game, where the hand first tries a shut door, then walks onto the plate, goes
-// back to the start of time and lets the past self hold the door; then a picture
-// per rule, and a link to the finer points. In px, as the hand is.
+// game, where the hand first tries a shut door, then walks onto the plate,
+// starts round 2 and lets the copy hold the door; then a picture per rule, and a
+// link to the finer points. In px, as the hand is.
 
 type Lang = Pick<GuideProps, "locale">;
 
@@ -37,6 +39,8 @@ const DEMO_CELL = 64;
 const DEMO_W = BOARD.w * DEMO_CELL + 2 * EDGE;
 const BUTTON_Y = DEMO_CELL + 2 * EDGE + 12;
 const BUTTON_H = 44;
+/** Room over the board for the round. */
+const HEAD_H = 26;
 /** Each button from its left to its right side; the longer words have more room. */
 const BUTTON_X: Record<Key, readonly [number, number]> = {
   W: [1, 61],
@@ -129,9 +133,12 @@ function Demo({ locale }: Lang) {
     <Stage solved={f.solved}>
       <svg
         class={f.isDown ? "echog-demo is-down" : "echog-demo"}
-        viewBox={`0 0 ${DEMO_W} ${BUTTON_Y + BUTTON_H + 1}`}
+        viewBox={`0 ${-HEAD_H} ${DEMO_W} ${HEAD_H + BUTTON_Y + BUTTON_H + 1}`}
         aria-hidden="true"
       >
+        <text class="echog-round" x={1} y={-HEAD_H / 2 - 2}>
+          {ROUNDS[play.past.length]?.[locale]}
+        </text>
         <Room
           place={BOARD}
           play={play}
@@ -155,7 +162,11 @@ function Demo({ locale }: Lang) {
                 rx={8}
               />
               <text x={(left + right) / 2} y={BUTTON_Y + BUTTON_H / 2}>
-                {BUTTONS[key][locale]}
+                {
+                  (key === "B" && play.past.length > 0 ? LAST : BUTTONS[key])[
+                    locale
+                  ]
+                }
               </text>
             </g>
           );
@@ -170,21 +181,12 @@ function Demo({ locale }: Lang) {
 /** A picture's cells and its marks, its left side at `x` px. */
 function Cells({ picture, x = EDGE }: { picture: Picture; x?: number }) {
   const { place, play } = pictureOf(picture);
-  const { moves, from, cols, refused, later } = picture;
+  const { moves, from, cols, refused } = picture;
   const at = (play.walk.at(-1) as number) - from + 0.5;
   const mid = EDGE + RULE_CELL / 2;
   return (
     <>
       <Room {...{ place, play, moves, from, cols, x }} cell={RULE_CELL} />
-      {later !== undefined && (
-        <g
-          class="echog-later"
-          transform={`translate(${x + (later - from + 0.5) * RULE_CELL} ${mid})`}
-        >
-          <circle r={0.33 * RULE_CELL} />
-          <text>{place.selves}</text>
-        </g>
-      )}
       {refused && (
         <No
           x={x + (at + DELTA[refused][0] / 2) * RULE_CELL}

@@ -190,16 +190,18 @@ describe("echo guide data", () => {
     };
     // Who stands where, the first self first.
     expect(RULES.map((r) => r.pictures.map(show))).toEqual([
+      ["aA open"],
       ["S shut"],
       ["a open"],
-      ["a open", "aS open"],
+      ["a open", "SS shut"],
+      ["SS shut", "aS open"],
       [".S shut"],
       [".S shut"],
     ]);
     expect(LIMITS.map((l) => show(l.picture))).toEqual([
       ".. shut",
       "A open",
-      "S shut",
+      "Sa open",
     ]);
     const { play } = pictureOf(LIMITS[0]?.picture as Picture);
     expect(cellAt(play.past[0] ?? [], 1)).toBe(cellAt(play.walk, 1));

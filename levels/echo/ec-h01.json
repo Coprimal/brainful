@@ -4,8 +4,8 @@
   "difficulty": "hard",
   "no": 3,
   "prompt": {
-    "en": "Three plates, and you may go back to the start of time twice. Reach the flag.",
-    "vi": "Có ba nút, và bạn được quay về lúc đầu hai lần. Hãy tới lá cờ."
+    "en": "Reach the flag in round 3. There are three plates, and two copies of you to help.",
+    "vi": "Hãy tới lá cờ ở lượt 3. Có ba nút, và hai bản sao của bạn giúp giữ cửa."
   },
   "credit": {
     "name": "Brainful"
@@ -13,16 +13,16 @@
   "added": "2026-12-26",
   "hints": [
     {
-      "en": "Plate c opens the last door, but it lies behind doors A and B. So plate c is the job of self 2, and self 1 has to look after both a and b.",
-      "vi": "Nút c mở cánh cửa cuối cùng, nhưng nó nằm sau cửa A và cửa B. Vậy nút c là việc của mình số 2, còn mình số 1 phải lo cả nút a và nút b."
+      "en": "Plate c opens the last door, but it lies behind doors A and B. So plate c is the job of copy 2, and copy 1 has to look after both a and b.",
+      "vi": "Nút c mở cánh cửa cuối cùng, nhưng nó nằm sau cửa A và cửa B. Vậy nút c là việc của bản sao 2, còn bản sao 1 phải lo cả nút a và nút b."
     },
     {
-      "en": "On the way to the flag come door A, door B, the other door A and door C. So self 1 goes to plate a, then to b, then back to a, and stays there.",
-      "vi": "Trên đường tới lá cờ lần lượt có cửa A, cửa B, cửa A còn lại và cửa C. Vậy mình số 1 tới nút a, rồi nút b, rồi trở lại nút a và đứng luôn ở đó."
+      "en": "On the way to the flag come door A, door B, the other door A and door C. So in round 1, go to plate a, then to b, then back to a, and stay there.",
+      "vi": "Trên đường tới lá cờ lần lượt có cửa A, cửa B, cửa A còn lại và cửa C. Vậy ở lượt 1, bạn tới nút a, rồi nút b, rồi trở lại nút a và đứng luôn ở đó."
     },
     {
-      "en": "Go through the first door A and door B together with self 2. It stays on plate c, and you go on: down through the other door A, then up on the left to the flag.",
-      "vi": "Hãy đi cùng mình số 2 qua cửa A đầu tiên và cửa B. Mình số 2 đứng lại ở nút c, còn bạn đi tiếp: xuống qua cửa A còn lại, rồi lên theo mép trái tới lá cờ."
+      "en": "In round 2, go through the first door A and door B, and stay on plate c. In round 3, go the same way beside copy 2, then on: down through the other door A, then up on the left to the flag.",
+      "vi": "Ở lượt 2, bạn qua cửa A đầu tiên và cửa B rồi đứng lại ở nút c. Ở lượt 3, bạn đi cùng bản sao 2 qua hai cửa đó rồi đi tiếp: xuống qua cửa A còn lại, rồi lên theo mép trái tới lá cờ."
     }
   ],
   "data": {

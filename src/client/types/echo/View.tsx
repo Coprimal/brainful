@@ -36,34 +36,38 @@ import "./view.css";
 addMessages({
   en: {
     "echo.board":
-      "Past Self: walk, go back to the start of time, and walk again beside your past self. Arrow keys or W, A, S, D walk one step; Space waits; B goes back to the start of time; Backspace takes a move back.",
-    "echo.self": "Self {n} of {all}",
+      "Past Self: reach the flag. In each new round you begin at the start again, and copies of you repeat the rounds before. Arrow keys or W, A, S, D walk one step; Space waits; B starts the next round; Backspace takes a move back.",
+    "echo.self": "Round {n} of {all}",
     "echo.tick": "Tick",
     "echo.wait": "Wait",
-    "echo.back": "Back to the start of time",
-    "echo.new": "Back at the start of time. Now you are self {n}.",
+    "echo.back": "Start round {n}",
+    "echo.last": "Last round",
+    "echo.new":
+      "Round {n}. You are back at the start, and copies of you repeat the rounds before.",
     "echo.no.door": "Door {door} is shut: nobody is on plate {plate}.",
-    "echo.no.ticks": "That was the last tick: a self has {n}.",
+    "echo.no.ticks": "That was the last tick: a round has {n}.",
     "echo.hint.back": "No way on from there, so the hint went back a little.",
-    "echo.hint.way": "Self {n} has to go another way from here.",
+    "echo.hint.way": "In round {n} you have to go another way from here.",
     "echo.hint.more":
-      "That was too soon to go back: self {n} has to go on from here.",
+      "That was too soon for a new round: in round {n} you have to go on from here.",
     "echo.dead": "No way to finish from here. Undo or reset.",
   },
   vi: {
     "echo.board":
-      "Mình của lúc trước: đi, quay về lúc đầu, rồi đi lại cùng mình của lúc trước. Phím mũi tên hoặc W, A, S, D để đi từng bước; phím cách để đợi; B để về lúc đầu; Backspace để lùi lại.",
-    "echo.self": "Mình số {n} trên {all}",
+      "Bản sao của bạn: hãy tới lá cờ. Mỗi lượt mới, bạn lại bắt đầu từ ô xuất phát, còn các bản sao đi lại y hệt những lượt trước. Phím mũi tên hoặc W, A, S, D để đi từng bước; phím cách để đợi; B để sang lượt sau; Backspace để lùi lại.",
+    "echo.self": "Lượt {n} trên {all}",
     "echo.tick": "Nhịp",
     "echo.wait": "Đợi",
-    "echo.back": "Về lúc đầu",
-    "echo.new": "Đã về lúc đầu. Giờ bạn là mình số {n}.",
+    "echo.back": "Sang lượt {n}",
+    "echo.last": "Lượt cuối",
+    "echo.new":
+      "Lượt {n}. Bạn về ô xuất phát, còn các bản sao đi lại những lượt trước.",
     "echo.no.door": "Cửa {door} đang đóng: không có ai trên nút {plate}.",
-    "echo.no.ticks": "Hết nhịp rồi: mỗi mình chỉ có {n} nhịp.",
+    "echo.no.ticks": "Hết nhịp rồi: mỗi lượt chỉ có {n} nhịp.",
     "echo.hint.back": "Từ chỗ đó hết đường đi, nên gợi ý đã lùi lại một chút.",
-    "echo.hint.way": "Từ đây, mình số {n} phải đi đường khác.",
+    "echo.hint.way": "Từ đây, ở lượt {n} bạn phải đi đường khác.",
     "echo.hint.more":
-      "Về lúc đầu như vậy là sớm quá: mình số {n} còn phải đi tiếp từ đây.",
+      "Sang lượt mới như vậy là sớm quá: ở lượt {n} bạn còn phải đi tiếp từ đây.",
     "echo.dead": "Hết đường rồi. Hãy hoàn tác hoặc làm lại.",
   },
 });
@@ -388,7 +392,9 @@ function EchoBoard(props: ViewProps & { place: Place }) {
             focusBoard();
           }}
         >
-          {t("echo.back")}
+          {now + 1 < place.selves
+            ? t("echo.back", { n: String(now + 2) })
+            : t("echo.last")}
         </Button>
       </div>
       <DeadLine text={dead ? t("echo.dead") : null} />
