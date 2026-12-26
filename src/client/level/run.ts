@@ -64,11 +64,15 @@ export type Run = {
   past(): PastSolve | undefined;
   /** The clock starts. Gives the play's id, never empty. */
   start(): Promise<string>;
-  /** A verified solve; `ms` is the player's clock. */
+  /**
+   * A verified solve; `ms` is the player's clock, which stood for `guideMs`
+   * while the guide was open.
+   */
   solve(
     playId: string,
     submission: unknown,
     ms: number,
+    guideMs?: number,
   ): Promise<
     SolveResult | { ok: true; earned: null } | { ok: false; reason: "gone" }
   >;

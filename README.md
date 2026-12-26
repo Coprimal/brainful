@@ -134,9 +134,9 @@ by hand.
 
 For a blind test, put boards into `<folder>/levels/<type>/<id>.json` and run
 `VITE_BLIND=<folder> BRAINFUL_PORT=5176 pnpm dev`: that server plays only them
-and hides the difficulty on the level page. Give them all the same `difficulty`:
-the lists, the order, the numbers and the stars still follow it. The answers go
-into `verdicts/` here all the same.
+and hides the difficulty. Give them all the same `difficulty`: the order, the
+numbers and the stars still follow it. The answers go into `verdicts/` here all
+the same.
 
 ## Doors
 

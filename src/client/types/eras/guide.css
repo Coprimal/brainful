@@ -1,0 +1,86 @@
+/* The Then and Now guide: the two times side by side with their words above,
+   a strip of both beside each rule, and a link to how crates move. */
+
+/* As wide as the drawing at full size; smaller on a narrow phone */
+.erasg .isog {
+  width: 100%;
+  min-width: 0;
+  max-width: 312px;
+}
+
+.erasg-demo {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible; /* the hand reaches below the boards */
+}
+
+.erasg-word {
+  fill: var(--muted);
+  font-size: 14px;
+}
+
+.erasg-word.is-here {
+  fill: var(--ink);
+  font-weight: var(--weight-bold);
+}
+
+/* The hand presses once it is there */
+.erasg-demo.is-down .demo-glove {
+  transform: scale(0.86);
+}
+
+/* Over the two boards of the strips below: as wide as they are (Guide.tsx) */
+.erasg-head {
+  display: flex;
+  justify-content: space-between;
+  width: 126px;
+  margin: 0 0 var(--space-1);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.erasg-head span {
+  width: 56px;
+}
+
+.erasg-strip {
+  flex: none;
+  width: 126px;
+}
+
+.erasg-limit {
+  flex: none;
+  width: 82px;
+}
+
+.erasg-arrow {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.erasg-crates {
+  position: relative; /* the popover hangs on it, and is never wider */
+}
+
+.erasg-crates .help-pop {
+  max-width: 100%;
+}
+
+.erasg-more {
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: calc((var(--text-xs) + var(--text-sm)) / 2); /* 13px */
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

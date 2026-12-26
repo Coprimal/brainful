@@ -104,8 +104,24 @@ type Found = {
   known: Puzzle[];
 };
 
-async function read({ env, player }: Call, id?: string): Promise<Found> {
-  const [all, some] = await env.DB.batch([
+/**
+ * A puzzle whose clock stood goes on first: only an open guide holds it, and a
+ * player who asks for anything else has closed that, or left. The end of the
+ * test does not wait, so the clock stood no longer than until then.
+ */
+const resume = ({ env, player }: Call, now: number) =>
+  env.DB.prepare(
+    `UPDATE iq_puzzles SET paused_at = NULL,
+       started_at = started_at + max(0, min(?1, (SELECT started_at + ?2
+         FROM iq_tests WHERE id = test_id)) - paused_at)
+     WHERE paused_at IS NOT NULL AND test_id IN (
+       SELECT id FROM iq_tests WHERE player_id = ?3 AND finished_at IS NULL)`,
+  ).bind(now, OPEN_MS, player.id);
+
+async function read(call: Call, now: number, id?: string): Promise<Found> {
+  const { env, player } = call;
+  const [, all, some] = await env.DB.batch([
+    resume(call, now),
     env.DB.prepare(
       `SELECT id, week, size, started_at AS startedAt,
          finished_at AS finishedAt, theta, se,
@@ -324,7 +340,7 @@ async function settled(
   const { env } = call;
   let redrawn = false;
   for (let round = 1; ; round++) {
-    const found = await read(call, id);
+    const found = await read(call, now, id);
     const { test, puzzles } = found;
     const writes =
       test && round <= ROUNDS ? await overdue(call, test, puzzles, now) : null;
@@ -497,6 +513,28 @@ export async function startPuzzle(call: Call) {
     found = await settled(call, now, id);
   }
   return found.test ? answer(present(found.test, found, now)) : notFound();
+}
+
+/**
+ * `POST /api/iq/:id/pause` `{ n }` → `{ ok: true }`: the guide is open, so the
+ * running puzzle's clock stands until the next request. Asked again, it only
+ * goes on standing.
+ */
+export async function pausePuzzle(call: Call) {
+  const { request, env, id } = call;
+  const body = await parseBody(request, Start);
+  if (!body) return badRequest();
+  const now = Date.now();
+  const { test } = await settled(call, now, id);
+  if (!test) return notFound();
+  await env.DB.prepare(
+    `UPDATE iq_puzzles SET paused_at = ?1
+     WHERE test_id = ?2 AND n = ?3 AND outcome IS NULL
+       AND started_at IS NOT NULL`,
+  )
+    .bind(now, test.id, body.n)
+    .run();
+  return answer({ ok: true });
 }
 
 const Answer = z.object({

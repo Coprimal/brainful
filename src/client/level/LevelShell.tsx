@@ -375,10 +375,10 @@ export function LevelShell({
 
   const limit =
     level.timeLimit === undefined ? undefined : level.timeLimit + extra;
-  // A count-up clock waits while the guide is open; a countdown never does.
-  // The clock halts by itself at the limit, until "Play again".
+  // The clock waits while the guide is open, and halts by itself at the limit,
+  // until "Play again".
   const seconds = useClock(
-    done || showing || !started || (helpOpen && limit === undefined),
+    done || showing || !started || helpOpen,
     runKey,
     limit,
   );
@@ -403,13 +403,24 @@ export function LevelShell({
   const undo = () => canUndo && setUndoKey((k) => k + 1);
   useUndoKey(undo, playing && !timeUp);
   const play = useRef<Promise<string>>(undefined);
+  const guideMs = useRef(0); // of this play, with the guide open
   const first = useRef(false); // as the play started: saving its solve ends it
   useEffect(() => {
     if (!playing) return;
     first.current = !solvedBefore;
     run.markPlayed();
+    guideMs.current = 0;
     play.current = run.start();
   }, [playing, runKey]);
+  // The server's clock goes on meanwhile: the solve says how long that was.
+  const reading = helpOpen && playing && !timeUp;
+  useEffect(() => {
+    if (!reading) return;
+    const from = Date.now();
+    return () => {
+      guideMs.current += Math.max(0, Date.now() - from);
+    };
+  }, [reading]);
   // A badge's party waits for the solve: never over a running puzzle.
   useEffect(() => {
     if (!done || !run.badges) return;
@@ -542,7 +553,7 @@ export function LevelShell({
     const mine = play.current;
     const id = await mine;
     const result = id
-      ? await run.solve(id, submission, ms)
+      ? await run.solve(id, submission, ms, guideMs.current)
       : ({ ok: false, reason: "unknown-play" } as const);
     // Played again meanwhile: these stars are not the new play's.
     if (play.current === mine) setEarned(result.ok ? result.earned : null);
@@ -821,7 +832,6 @@ export function LevelShell({
           }
           data={level.data}
           complex={help.complex}
-          clockRuns={limit !== undefined && started && !done}
           onClose={closeHelp}
         />
       )}

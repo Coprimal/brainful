@@ -1,4 +1,4 @@
-import type { z } from "zod";
+import { z } from "zod";
 
 // Helpers shared by the API routes.
 
@@ -91,6 +91,9 @@ export async function parseBody<T>(
   const parsed = schema.safeParse(await readBody(request));
   return parsed.success ? parsed.data : null;
 }
+
+/** How long "How to play" was open in a play: its clock stood meanwhile. */
+export const GuideMs = z.int().min(0).default(0);
 
 export const badRequest = () => json({ error: "bad-request" }, 400);
 

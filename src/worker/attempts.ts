@@ -7,14 +7,22 @@ import { TIME_BONUS_MS } from "../core/economy/rules.ts";
 import { earnedOf, solveEntries } from "../core/economy/solve.ts";
 import { LevelId } from "../core/level.ts";
 import { levelType } from "../core/registry.ts";
-import { badRequest, json, notFound, parseBody, randomToken } from "./api.ts";
+import {
+  badRequest,
+  GuideMs,
+  json,
+  notFound,
+  parseBody,
+  randomToken,
+} from "./api.ts";
 import { levelOf, playableLevel } from "./doors.ts";
 import { addEarns, addSpends, hasRow, readGame } from "./economy.ts";
 import { allLevels } from "./levels.ts";
 import type { Call } from "./play.ts";
 
 // Plays. The clock, the time limit, the check and the stars are all the
-// server's; the client only sends its solution.
+// server's; the client only sends its solution, and how long its clock stood
+// while the guide was open.
 
 /** The network's share of a timed play: the player saw time left. */
 const GRACE_MS = 3000;
@@ -65,10 +73,10 @@ export async function startAttempt({ request, env, player }: Call) {
   return json({ id });
 }
 
-const Submit = z.object({ submission: z.unknown() });
+const Submit = z.object({ submission: z.unknown(), guideMs: GuideMs });
 
 /**
- * `POST /api/attempts/:id/submit` `{ submission }` →
+ * `POST /api/attempts/:id/submit` `{ submission, guideMs? }` →
  * `{ ok: true, earned, durationMs }` or `{ ok: false, reason }`. The client also
  * sends what it knows to be lost (a wrong board, or null once the time is up):
  * a refusal is what counts as a fail. A door's solve is also one of the level
@@ -91,10 +99,10 @@ export async function submitAttempt(call: Call) {
       .run();
     return json({ ok: false, reason });
   };
-  if (attempt.deadline !== null && at > attempt.deadline + GRACE_MS) {
+  const { submission, guideMs } = body;
+  if (attempt.deadline !== null && at > attempt.deadline + guideMs + GRACE_MS) {
     return refuse("time-up");
   }
-  const { submission } = body;
   if (!levelType(level.type)?.verify(level, submission).ok) {
     return refuse("wrong");
   }
@@ -126,7 +134,7 @@ export async function submitAttempt(call: Call) {
     imported: own.has(row.id) ? (0 as const) : (1 as const),
   }));
   const today = utcDay(at);
-  const durationMs = Math.max(0, at - attempt.started_at);
+  const durationMs = Math.max(0, at - attempt.started_at - guideMs);
   const isDaily = puzzleOfDay(allLevels, today)?.id === level.id;
   await env.DB.batch([
     addEarns(env, player.id, earns),

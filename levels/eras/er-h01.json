@@ -1,0 +1,37 @@
+{
+  "id": "er-h01",
+  "type": "eras",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Two crates, two times. Reach the flag in the present.",
+    "vi": "Hai chiếc thùng, hai thời xưa và nay. Hãy tới lá cờ ở ngày nay."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Only the row below the flag leads to it, and now a tree closes that row. So in the past a crate must stand on that tree's sapling.",
+      "vi": "Chỉ có hàng ngay dưới lá cờ dẫn tới nó, mà ngày nay một cái cây chắn hàng ấy. Vậy ngày xưa phải có thùng đè lên mầm của cây đó."
+    },
+    {
+      "en": "Only the lower crate gets there, from above: in the past, push it up, then left, then down. Before that last push, move the other crate left: it stands where you must stand.",
+      "vi": "Chỉ chiếc thùng phía dưới tới được đó, từ bên trên: ngày xưa, đẩy nó lên, sang trái, rồi xuống. Trước cú đẩy cuối, hãy dời thùng kia sang trái, vì nó chiếm đúng chỗ bạn phải đứng."
+    },
+    {
+      "en": "A push in the present clears your way only until your next push in the past. At the end, push the crate ahead of you left as far as it goes, jump, walk on to the flag's cell and jump back.",
+      "vi": "Đẩy thùng ở ngày nay chỉ mở lối cho bạn tới cú đẩy tiếp theo ở ngày xưa. Cuối cùng, đẩy thùng trước mặt sang trái hết mức, nhảy, đi tiếp tới ô có lá cờ rồi nhảy trở lại."
+    }
+  ],
+  "data": {
+    "rows": [
+      "#..B.t",
+      "F#t..t",
+      "..rt.#",
+      "#.##B.",
+      "##S..r"
+    ]
+  }
+}

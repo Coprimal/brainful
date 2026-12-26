@@ -550,6 +550,14 @@ export const startPuzzle = ({ id, n }: Asked): Promise<Reply> =>
   );
 
 /**
+ * The guide is open: the running puzzle's clock stands there until the next
+ * request. Without a connection it goes on, and `startPuzzle` tells.
+ */
+export async function pausePuzzle({ id, n }: Asked): Promise<void> {
+  await api("POST", `/api/iq/${id}/pause`, { n }).catch(() => {});
+}
+
+/**
  * Hands in an answer (null: a skip) and sends it until the server has replied;
  * meanwhile the state may say `resending`. `solved`: it is right here, so a
  * reload or a sign-in must not lose it; closed with outcome 0, it came too

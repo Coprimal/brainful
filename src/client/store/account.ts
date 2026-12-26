@@ -227,7 +227,7 @@ export function createAccount(deps: {
       return id;
     },
 
-    async solve(playId, submission) {
+    async solve(playId, submission, _ms, guideMs) {
       const play = plays.get(playId);
       if (!play) return { ok: false, reason: "unknown-play" };
       const before = new Set(state.ledger.map((e) => e.id));
@@ -236,12 +236,13 @@ export function createAccount(deps: {
         const id = await play.attempt;
         const result = await retry(
           () =>
-            send("POST", `/api/attempts/${id}/submit`, { submission }).catch(
-              (e) => {
-                lost ||= !isStatus(e, 404);
-                throw e;
-              },
-            ),
+            send("POST", `/api/attempts/${id}/submit`, {
+              submission,
+              ...(guideMs ? { guideMs } : {}),
+            }).catch((e) => {
+              lost ||= !isStatus(e, 404);
+              throw e;
+            }),
           { tries: 3, wait },
         );
         if (isRecord(result) && result.ok === true) {

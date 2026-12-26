@@ -14,6 +14,7 @@ import type { LevelEntry } from "../../core/level.ts";
 import { addMessages, useLocale, useT } from "../i18n";
 import { levelCode } from "../level/code.ts";
 import { Stars } from "../level/Hints";
+import { BLIND } from "../level/verdict.ts";
 import { useGame } from "../store/game.ts";
 import { clientType } from "../types/registry.ts";
 import { DifficultyChip, ThreeDChip } from "../ui/Chip";
@@ -235,7 +236,7 @@ export function Trio({ levels }: { levels: Levels }) {
             <Pick
               key={level.id}
               level={level}
-              label={t(`difficulty.${level.difficulty}`)}
+              label={!BLIND && t(`difficulty.${level.difficulty}`)}
               done={solvedSince(daySolves, today, level.id)}
             />
           ))}

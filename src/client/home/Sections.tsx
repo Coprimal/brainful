@@ -7,6 +7,7 @@ import { api } from "../api.ts";
 import { BoardRows, boardHref, TABS, useBoard } from "../boards/Board";
 import { Pick } from "../daily/Picks";
 import { addMessages, useLocale, useT } from "../i18n";
+import { BLIND } from "../level/verdict.ts";
 import { useGame, useMe } from "../store/game.ts";
 import { isRecord } from "../store/guest.ts";
 import { setPrefs, usePrefs } from "../store/prefs.ts";
@@ -302,7 +303,7 @@ const RING = 2 * Math.PI * 15;
 export function Progress({ levels }: { levels: Levels }) {
   const t = useT();
   const { solves } = useGame();
-  if (!levels || Object.keys(solves).length === 0) return null;
+  if (BLIND || !levels || Object.keys(solves).length === 0) return null;
   return (
     <section class="home__part">
       <h2 class="section-title">{t("home.progress")}</h2>
@@ -357,7 +358,7 @@ export function Favorites({ levels }: { levels: Levels }) {
           <Pick
             key={level.id}
             level={level}
-            label={t(`difficulty.${level.difficulty}`)}
+            label={!BLIND && t(`difficulty.${level.difficulty}`)}
             done={Object.hasOwn(solves, level.id)}
           />
         ))}
