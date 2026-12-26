@@ -284,9 +284,10 @@
   align-self: flex-start;
 }
 
-/* Four tabs side by side on a phone: the spare width is shared out around the
-   labels, so the padding is only the least there is */
-@media (max-width: 480px) {
+/* Five tabs side by side on a phone: the spare width is shared out around the
+   labels, so the padding is only the least there is. Where they do not fit on one
+   line, the labels take two. */
+@media (max-width: 520px) {
   .boards__tabs {
     align-self: stretch;
   }
@@ -294,9 +295,10 @@
   .boards__tabs .segments__item {
     flex: auto;
     justify-content: center;
-    padding: 0 2px;
+    padding: 0 var(--space-1);
     font-size: var(--text-xs);
-    white-space: nowrap;
+    text-align: center;
+    text-wrap: balance;
   }
 }
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { addDays, utcDay } from "../../core/day.ts";
+import { levelsSolved } from "../../core/doors.ts";
 import type { LevelEntry } from "../../core/level.ts";
 import { streakNow } from "../account/PlayerBar";
 import { api } from "../api.ts";
@@ -94,7 +95,7 @@ export function Greeting() {
   const me = useMe();
   const state = useGame();
   const { current, freezes } = streakNow(state);
-  const solved = Object.keys(state.solves).length;
+  const solved = levelsSolved(state.solves, me !== null);
   const stats = [
     ["flame", current, "home.streak"],
     ...(freezes > 0 ? [["snowflake", freezes, "home.freezes"] as const] : []),

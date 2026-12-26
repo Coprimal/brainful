@@ -20,6 +20,8 @@ const ROOT = realpathSync.native(
   fileURLToPath(new URL("../..", import.meta.url)),
 );
 
+const DOORS = "src/core/door-order.json";
+
 let tmp: string;
 let n = 0;
 
@@ -81,10 +83,10 @@ function git(dir: string, args: string[]): void {
   expect(r.status, r.stderr).toBe(0);
 }
 
-/** git init + one commit of levels/. */
+/** git init + one commit of levels/ and the doors. */
 function commitBase(dir: string): void {
   git(dir, ["init", "-q"]);
-  git(dir, ["add", "levels"]);
+  git(dir, ["add", "levels", DOORS]);
   git(dir, ["commit", "-q", "--no-verify", "--no-gpg-sign", "-m", "base"]);
 }
 
@@ -422,6 +424,19 @@ describe("levels:check base", () => {
     expect(stampLevels(dir).status).toBe(0);
     const r = check(dir, { BASE_REF: "HEAD" });
     expect(r.status, r.stderr).toBe(0);
+  });
+
+  it("fails a changed earlier door", () => {
+    const dir = fixture();
+    commitBase(dir);
+    const path = join(dir, DOORS);
+    const [one, two, ...rest] = JSON.parse(readFileSync(path, "utf8"));
+    writeFileSync(path, JSON.stringify([two, one, ...rest]));
+    const r = check(dir, { BASE_REF: "HEAD" });
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain(
+      `[door-changed] door 1 was "${one}", now "${two}"`,
+    );
   });
 
   it("fails in CI without BASE_REF", () => {

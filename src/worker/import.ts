@@ -1,10 +1,12 @@
 import { z } from "zod";
 import { isDay, utcDay } from "../core/day.ts";
+import { DOOR_HINTS, doorNo } from "../core/doors.ts";
 import { mergeImported, solveEarn } from "../core/economy/ledger.ts";
 import { earnFor } from "../core/economy/stars.ts";
 import { LevelId } from "../core/level.ts";
 import { levelType } from "../core/registry.ts";
 import { badRequest, json, parseBody } from "./api.ts";
+import { levelOf, openedDoors } from "./doors.ts";
 import { addEarns, addSpends, readGame } from "./economy.ts";
 import { levels } from "./levels.ts";
 import type { Call } from "./play.ts";
@@ -33,12 +35,17 @@ const Import = z.object({
   hearts: z.array(LevelId).default([]),
   shares: Count.max(1_000_000).default(0),
 });
+/** A door's hint past those it sells. */
+const PastHints = z.object({
+  id: z.string().regex(new RegExp(`^hint:door-\\d+:(?![1-${DOOR_HINTS}]$)`)),
+});
 
 /**
  * `POST /api/progress/import` →
  * `{ accepted, refused, droppedSpends }`. The client splits the progress over
  * several calls, solves first: the spends need their stars, the day solves
- * need the solves.
+ * need the solves. A door is taken only when it is the account's next one; its
+ * solve is also one of the level behind it, which the answer never names.
  */
 export async function importProgress({ request, env, player }: Call) {
   const body = await parseBody(request, Import);
@@ -49,48 +56,70 @@ export async function importProgress({ request, env, player }: Call) {
   const solved = new Set(
     ledger.flatMap((e) => (e.reason === "solve" && e.levelId) || []),
   );
+  let opened = await openedDoors(env, player.id); // not in the ledger
 
   const accepted: string[] = [];
   const refused: string[] = [];
   const solves = [];
   const earns = [];
-  for (const [id, solve] of Object.entries(body.solves)) {
-    const level = levels.get(id);
-    if (solved.has(id)) {
+  // The doors last and by number: each opens the next one.
+  const sent = Object.entries(body.solves).sort(
+    ([x], [y]) => (doorNo(x) ?? 0) - (doorNo(y) ?? 0),
+  );
+  for (const [id, solve] of sent) {
+    const no = doorNo(id);
+    const level = levelOf(id);
+    if (no === null ? solved.has(id) : no <= opened) {
       accepted.push(id); // the account's own solve stays
     } else if (
       level &&
+      (no === null || no === opened + 1) &&
       levelType(level.type)?.verify(level, solve.submission).ok
     ) {
       accepted.push(id);
-      solved.add(id);
       const hinted =
         solve.hinted ||
-        ledger.some((e) => e.reason === "hint" && e.levelId === id);
+        ledger.some(
+          (e) =>
+            e.reason === "hint" && (e.levelId === id || e.levelId === level.id),
+        );
+      const row = {
+        id: level.id,
+        at: Math.min(solve.at, now),
+        ms: solve.ms,
+        hinted: hinted ? 1 : 0,
+        submission: JSON.stringify(solve.submission),
+      };
+      solves.push(row);
+      if (no !== null) {
+        opened = no;
+        // Ranked by when it was opened, so never the time the client says.
+        solves.push({ ...row, id, at: now });
+      }
+      if (solved.has(level.id)) continue; // paid before
+      solved.add(level.id);
       const stars = earnFor({
         difficulty: level.difficulty,
         hinted,
         isDaily: false,
         firstSolve: true,
       });
-      const earn = solveEarn(id, stars.solve, now);
+      const earn = solveEarn(level.id, stars.solve, now);
       earns.push({ ...earn, imported: 1 as const });
-      solves.push({
-        id,
-        at: Math.min(solve.at, now),
-        ms: solve.ms,
-        hinted: hinted ? 1 : 0,
-        submission: JSON.stringify(solve.submission),
-      });
     } else refused.push(id);
   }
-  const { added, paid } = mergeImported([...ledger, ...earns], body.spends);
+  const spends = body.spends.filter((s) => !PastHints.safeParse(s).success);
+  const { added, paid } = mergeImported([...ledger, ...earns], spends);
 
-  // Only days a solved level could have been solved on.
+  // Only days a solved level could have been solved on. A door counts as its
+  // level, but only once open: a locked one must not tell which that is.
   const days = Object.entries(body.daySolves).flatMap(([day, ids]) =>
-    ids.flatMap((id) => {
-      const added = solved.has(id) && levels.get(id)?.added;
-      return added && added <= day && day <= today ? [{ day, id }] : [];
+    ids.flatMap((sentId) => {
+      if ((doorNo(sentId) ?? 0) > opened) return [];
+      const { id = "", added = "" } = levelOf(sentId) ?? {};
+      return solved.has(id) && added <= day && day <= today
+        ? [{ day, id }]
+        : [];
     }),
   );
 

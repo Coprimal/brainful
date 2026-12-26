@@ -1,0 +1,129 @@
+/* The doors: the hub and the pages of a door that is not open. Tokens only. */
+
+/* The whole page is one door, with what to do under it */
+.doors {
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.doors > p {
+  max-width: 440px;
+}
+
+/* The door and its button are one link */
+.doors__go {
+  --control-h: 40px;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+}
+
+.doors__go .btn {
+  min-width: 200px;
+}
+
+.doors__more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.door-art {
+  display: block;
+  width: 150px;
+}
+
+.doors__go .door-art {
+  width: 200px;
+}
+
+.door-art__step {
+  fill: var(--navy-200);
+}
+
+.door-art__frame {
+  fill: var(--navy);
+}
+
+.door-art__behind {
+  fill: var(--navy-600);
+}
+
+.door-art__empty {
+  fill: var(--navy-50);
+}
+
+.door-art__wood {
+  fill: var(--door, var(--navy-200));
+}
+
+.door-art__plate {
+  fill: var(--surface);
+}
+
+.door-art__no {
+  fill: var(--ink);
+  font-size: 22px;
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+}
+
+.door-art__piece {
+  fill: var(--door-dark);
+}
+
+.door-art__knob {
+  fill: var(--surface);
+}
+
+.door-art__lock > path {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 5;
+}
+
+.door-art__lock > rect {
+  fill: var(--navy);
+}
+
+.door-art__lock > circle {
+  fill: var(--surface);
+}
+
+/* On a card: too small for the number, which the text says */
+.pick > .door-art {
+  flex: none;
+  width: 32px;
+  margin-inline: 4px; /* as wide as the pictures of the other cards */
+}
+
+.pick .door-art__plate,
+.pick .door-art__no {
+  display: none;
+}
+
+.pick .door-art__piece {
+  transform: translate(26px, 58px) scale(0.6);
+}
+
+/* Turns on its left side: narrower, its free side lower */
+.door-art__leaf {
+  transform-origin: 17px 88px;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .doors__go:hover .door-art__leaf {
+    transform: skewY(3deg) scaleX(0.84);
+  }
+
+  .doors__go:hover .btn {
+    background: color-mix(in oklab, var(--ink) 85%, var(--surface));
+  }
+}
