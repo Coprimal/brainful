@@ -1,0 +1,38 @@
+{
+  "id": "ec-m01",
+  "type": "echo",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Your past self can stand on only one plate at a time. Reach the flag.",
+    "vi": "Mỗi lúc, mình của lúc trước chỉ đứng được trên một nút. Hãy tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "Your way to the flag leads through door B, then door A, then the other door B. So your past self has to change plates while you walk.",
+      "vi": "Đường tới lá cờ đi qua cửa B, rồi cửa A, rồi cửa B còn lại. Vậy mình của lúc trước phải đổi nút trong lúc bạn đi."
+    },
+    {
+      "en": "Self 1 goes to plate b first, then up to plate a, then back down to plate b. There it stays.",
+      "vi": "Mình số 1 tới nút b trước, rồi lên nút a, rồi lại xuống nút b và đứng luôn ở đó."
+    },
+    {
+      "en": "A past self never waits for you, so let it wait a little on its first two plates. It must still be on plate a when you stand between the first door B and door A.",
+      "vi": "Mình của lúc trước không đợi bạn đâu, nên hãy cho mình số 1 đợi một chút ở hai nút đầu. Khi bạn đứng giữa cửa B đầu tiên và cửa A, mình số 1 phải còn ở trên nút a."
+    }
+  ],
+  "data": {
+    "rows": [
+      ".B.A.",
+      "Sa##.",
+      ".b##.",
+      "####B",
+      "F...."
+    ],
+    "selves": 2
+  }
+}

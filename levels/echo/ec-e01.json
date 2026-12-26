@@ -1,0 +1,37 @@
+{
+  "id": "ec-e01",
+  "type": "echo",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Stand on the plate, go back to the start of time, and your past self holds the door open for you. Reach the flag.",
+    "vi": "Đứng lên nút rồi quay về lúc đầu, mình của lúc trước sẽ giữ cửa mở cho bạn. Hãy tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "Door A lets you in only while somebody stands on plate a. You can't be in both places at once, but you and your past self can.",
+      "vi": "Cửa A chỉ cho qua khi có ai đó đứng trên nút a. Một mình bạn không thể ở cả hai chỗ, nhưng bạn và mình của lúc trước thì được."
+    },
+    {
+      "en": "Walk to plate a in the top left corner. Stay on it and go back to the start of time.",
+      "vi": "Đi tới nút a ở góc trên bên trái. Đứng yên trên đó rồi quay về lúc đầu."
+    },
+    {
+      "en": "Your past self now walks to the plate again. Meanwhile, go left and down to door A, through it, and right to the flag.",
+      "vi": "Giờ mình của lúc trước lại đi tới nút a. Trong lúc đó, bạn đi sang trái rồi xuống cửa A, qua cửa, rồi sang phải tới lá cờ."
+    }
+  ],
+  "data": {
+    "rows": [
+      "a...",
+      "...S",
+      ".###",
+      "A..F"
+    ],
+    "selves": 2
+  }
+}

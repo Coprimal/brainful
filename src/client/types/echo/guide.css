@@ -1,0 +1,160 @@
+/* The Past Self guide: the board with its two buttons, a row of cells beside
+   each rule, and a link to the finer points. */
+
+/* A little larger than drawn where there is room; smaller on a narrow phone */
+.echog .isog {
+  width: 100%;
+  min-width: 0;
+  max-width: 286px;
+}
+
+.echog-demo {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible; /* the hand reaches below the buttons */
+}
+
+/* Slower than in play, to see that the past self walks as the player did */
+.echog-demo .echo-at {
+  transition-duration: var(--dur-slow);
+}
+
+/* The hand presses once it is there */
+.echog-demo.is-down .demo-glove {
+  transform: scale(0.86);
+}
+
+/* As the buttons of the game (ui.css) */
+.echog-button {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.echog-button.is-down {
+  transform: scale(0.95);
+}
+
+.echog-button.is-off {
+  opacity: 0.5;
+}
+
+.echog-button rect {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+}
+
+.echog-button text {
+  fill: var(--ink);
+  font-size: 14px;
+  font-weight: var(--weight-medium);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* Rules: as wide as they are drawn (Guide.tsx) */
+.echog-strip {
+  flex: none;
+  width: 142px;
+}
+
+.echog-limit {
+  flex: none;
+  width: 94px;
+}
+
+/* Larger than in play, for the rules are about the letters */
+.echog-strip .echo-letter.echo-letter.is-aside,
+.echog-limit .echo-letter.echo-letter.is-aside {
+  transform: translate(0.21px, 0.21px) scale(0.84);
+}
+
+.echog-arrow {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A self that is not there yet: dashed, as its number under the board */
+.echog-later circle {
+  fill: var(--board-cell);
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2.2;
+}
+
+.echog-later text,
+.echog-no text,
+.echog-stand text {
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.echog-later text {
+  fill: var(--muted);
+}
+
+/* The strip under the board, in the colors it has there (view.css) */
+.echog-no circle {
+  fill: color-mix(in oklab, var(--board-path) 30%, var(--board-cell));
+  stroke: color-mix(in oklab, var(--board-ink) 32%, var(--board-path));
+  stroke-width: 1.5;
+}
+
+.echog-no text {
+  fill: color-mix(in oklab, var(--board-ink) 62%, var(--board-path));
+}
+
+.echog-walk {
+  fill: color-mix(in oklab, var(--board-path) 42%, var(--board-cell));
+}
+
+.echog-stand rect {
+  fill: color-mix(in oklab, var(--echo-key) 62%, var(--board-cell));
+}
+
+.echog-stand .is-after {
+  fill: color-mix(in oklab, var(--echo-key) 24%, var(--board-cell));
+}
+
+.echog-stand text {
+  fill: color-mix(in oklab, var(--board-ink) 78%, var(--echo-key));
+}
+
+.echog-tick {
+  stroke: var(--board-cell);
+  opacity: 0.55;
+}
+
+.echog-now {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 32%, var(--board-path));
+  stroke-width: 2;
+}
+
+.echog-more {
+  position: relative; /* the popover hangs on it, and is never wider */
+}
+
+.echog-more .help-pop {
+  max-width: 100%;
+}
+
+.echog-more > button {
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: calc((var(--text-xs) + var(--text-sm)) / 2); /* 13px */
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
