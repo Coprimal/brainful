@@ -7,6 +7,7 @@ in English and Vietnamese.
   hints on the board.
 - A Puzzle of the Day (double stars), a daily trio, a puzzle for the week and
   one for the month, and an archive of past days.
+- Doors: one fixed row of levels, the same for everyone, opened one by one.
 - A weekly IQ test: seven puzzles that get harder or easier as you go, a score of
   its own from 0 to 100 %, its history and a leaderboard.
 - Stars, streaks with freezes, badges, board themes, favorites, sharing.
@@ -31,7 +32,7 @@ pnpm db:seed        # optional: fake players on the local leaderboards
 pnpm dev            # local dev server
 pnpm test           # vitest
 pnpm levels:check   # validates every level file
-pnpm levels:stamp   # publishes new levels: writes their number and date
+pnpm levels:stamp   # publishes new levels: writes their number, date and door
 pnpm levels:verdicts  # levels that felt easier or harder than their label
 pnpm iq:report      # IQ tests in the local database: scores and time limits
 pnpm lint           # biome + type-name check
@@ -114,7 +115,8 @@ this.
 
 One file per level: `levels/<type>/<id>.json`. A new level is that one file,
 without `no` and `added`; `pnpm levels:stamp` writes them, once, after the
-merge. `pnpm dev` shows unstamped levels too; a build leaves them out.
+merge. It also gives each new level a door in `src/core/door-order.json` (see
+[Doors](#doors)): commit that file together with the levels. `pnpm dev` shows unstamped levels too; a build leaves them out.
 [CONTRIBUTING.md](./CONTRIBUTING.md) describes the file and each type's data.
 
 The client never loads the whole catalog: `scripts/level-data.ts` splits it
@@ -134,6 +136,25 @@ For a blind test, put boards into `<folder>/levels/<type>/<id>.json` and run
 and hides the difficulty on the level page. Give them all the same `difficulty`:
 the lists, the order, the numbers and the stars still follow it. The answers go
 into `verdicts/` here all the same.
+
+## Doors
+
+Every player opens the same doors in the same order, one after another. Behind
+each door is one official level; the page shows the door's number and the type,
+never which level it is. A level solved elsewhere has to be solved again at its
+door, but pays its stars only once.
+
+- Guests can open the first 3 doors. After signing in, these are in the account.
+- A door sells at most 3 hints. Both limits are in `src/core/doors.ts`.
+- A door is played as the level `door-<n>` (`door-7`): that id is in the plays,
+  the solves and the paid hints. Only the server knows the level behind it.
+
+The order is in `src/core/door-order.json`, a list of level ids: the first one is
+behind door 1. `pnpm levels:stamp` adds new levels at its end. A door that is
+there never changes, or players would have opened another level than the one
+behind it now; `pnpm levels:check` refuses such a change. Only the server may
+import the file (`src/worker/doors.ts`): in the client it would tell every
+player what is behind the doors.
 
 ## Level editor
 
