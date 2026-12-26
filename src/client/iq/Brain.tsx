@@ -1,5 +1,6 @@
 import { useId } from "preact/hooks";
 import { above, FOLDS, HALF, PIECES, RAYS, WAVES, waveAt } from "./shape.ts";
+import "./brain.css";
 
 const MIRROR = "matrix(-1 0 0 1 200 0)";
 

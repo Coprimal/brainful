@@ -102,6 +102,15 @@
   stroke-linecap: round;
 }
 
+.room-happy {
+  display: none;
+  fill: none;
+  stroke: var(--board-ink);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* In water: how deep it lies, and the ring on the surface round it */
 .room-body {
   transition: transform var(--dur-base) var(--ease-out);
@@ -155,6 +164,51 @@
 
   50% {
     rotate: 7deg;
+  }
+}
+
+/* There (`data-cheer` on the wrapper, Cheer.tsx): eyes like ^^, and hops */
+[data-cheer] .room-happy {
+  display: block;
+}
+
+[data-cheer] :is(.room-eye, .room-pupil) {
+  display: none;
+}
+
+[data-cheer] .room-cheek {
+  opacity: 0.75;
+}
+
+[data-cheer="now"] :is(.room-body, .room-beside) {
+  animation: room-hop 520ms linear 6;
+}
+
+/* Down on its heels, up with ease, down faster and faster, and soft landing */
+@keyframes room-hop {
+  from,
+  to {
+    scale: 1 1;
+    translate: 0 0;
+    animation-timing-function: var(--ease-out);
+  }
+
+  16% {
+    scale: 1.1 0.86;
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+
+  52% {
+    scale: 0.95 1.06;
+    translate: 0 -17px;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3);
+  }
+
+  88% {
+    scale: 1.08 0.9;
+    translate: 0 0;
+    animation-timing-function: var(--ease-out);
   }
 }
 
@@ -244,7 +298,8 @@
   }
 
   .room-body,
-  [data-lost] .room-body {
+  [data-lost] .room-body,
+  [data-cheer="now"] :is(.room-body, .room-beside) {
     transition: none;
     animation: none;
   }

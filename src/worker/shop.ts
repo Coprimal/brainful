@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { addDays, isDay, utcDay } from "../core/day.ts";
+import { DOOR_HINTS, doorNo } from "../core/doors.ts";
 import {
   archiveSpend,
   freezeSpend,
@@ -11,8 +12,8 @@ import { MAX_FREEZES, THEMES } from "../core/economy/rules.ts";
 import { freezeDays, streakOf } from "../core/economy/streak.ts";
 import { LevelId } from "../core/level.ts";
 import { badRequest, json, notFound, parseBody } from "./api.ts";
+import { playableLevel } from "./doors.ts";
 import { addSpends, hasRow, readGame } from "./economy.ts";
-import { levels } from "./levels.ts";
 import type { Call } from "./play.ts";
 
 /** Spends once: a row already in the ledger is paid for. */
@@ -28,12 +29,18 @@ async function spend({ env, player }: Call, row: LedgerEntry) {
 
 const Hint = z.object({ levelId: LevelId, n: z.int().min(1).max(9999) });
 
-/** `POST /api/hints` `{ levelId, n }`: the n-th hint of a level, paid once. */
+/**
+ * `POST /api/hints` `{ levelId, n }`: the n-th hint of a level, paid once. A
+ * door sells only `DOOR_HINTS`, and none while it is locked.
+ */
 export async function takeHint(call: Call) {
   const body = await parseBody(call.request, Hint);
   if (!body) return badRequest();
-  if (!levels.has(body.levelId)) return notFound();
-  return spend(call, hintSpend(body.levelId, body.n, Date.now()));
+  const { levelId, n } = body;
+  if (doorNo(levelId) !== null && n > DOOR_HINTS) return badRequest();
+  const { env, player } = call;
+  if (!(await playableLevel(env, player.id, levelId))) return notFound();
+  return spend(call, hintSpend(levelId, n, Date.now()));
 }
 
 const Buy = z.union([

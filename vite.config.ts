@@ -6,6 +6,7 @@ import preact from "@preact/preset-vite";
 import { defineConfig } from "vitest/config";
 import { lessMotionCss } from "./scripts/less-motion.ts";
 import { levelData } from "./scripts/level-data.ts";
+import doors from "./src/core/door-order.json";
 
 const path = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 
@@ -63,6 +64,7 @@ export default defineConfig(({ command }) => ({
               : undefined,
         }),
       ],
+  define: { __DOORS__: doors.length },
   css: { postcss: { plugins: [lessMotionCss()] } },
   resolve: { alias: { "~levels": levelsEntry } },
   server: { host: "localhost", port, strictPort: true },

@@ -1,0 +1,48 @@
+{
+  "id": "bn-h02",
+  "type": "bounce",
+  "difficulty": "hard",
+  "no": 4,
+  "prompt": {
+    "en": "Set up the springs, then let the ball go. It must touch every gem and bounce into the basket.",
+    "vi": "Đặt lò xo rồi thả bóng, sao cho bóng chạm hết ngọc rồi nảy vào giỏ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "One gem lies on a block three steps high. The ball has to get up there first, and it takes two more throws to do so.",
+      "vi": "Có một viên ngọc nằm trên khối cao ba bậc. Bóng phải lên được đó trước, và cần thêm hai cú ném nữa mới tới."
+    },
+    {
+      "en": "A spring can stand on that gem's cell too. From so high up the ball flies far: which way does it touch another gem?",
+      "vi": "Ô có viên ngọc ấy cũng đặt được lò xo. Từ trên cao bóng bay được xa: hướng nào chạm được viên ngọc khác?"
+    },
+    {
+      "en": "The last gem lies right beside the basket. In which cell, in line with both, does the ball come down before?",
+      "vi": "Viên ngọc cuối nằm ngay cạnh giỏ. Trước đó bóng đáp xuống ô nào thẳng hàng với cả hai?"
+    }
+  ],
+  "data": {
+    "ground": [
+      "022312",
+      "001000",
+      "000010",
+      "110100",
+      "020000",
+      "013200"
+    ],
+    "items": [
+      "......",
+      "FG....",
+      "..G...",
+      "......",
+      ".....S",
+      "..G..."
+    ],
+    "throw": "D",
+    "springs": 4
+  }
+}

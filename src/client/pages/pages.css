@@ -1281,6 +1281,13 @@ code {
   gap: var(--space-4);
 }
 
+/* Two boards side by side are wider than a phone */
+@media (max-width: 559px) {
+  .themes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .theme {
   display: flex;
   flex-direction: column;
@@ -1471,6 +1478,10 @@ code {
   color: var(--success);
 }
 
+.stat__flag {
+  color: var(--sky-600);
+}
+
 /* The avatar's button is round, as it is */
 .player .btn:has(> .avatar) {
   border-radius: var(--radius-full);
@@ -1550,6 +1561,21 @@ code {
 /* /player/:id, a player's public page */
 .public__name {
   overflow-wrap: anywhere;
+}
+
+/* Five tiles: the last one fills its row on a phone */
+.public__stats > :last-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 560px) {
+  .public__stats {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .public__stats > :last-child {
+    grid-column: auto;
+  }
 }
 
 /* As high as a tile */

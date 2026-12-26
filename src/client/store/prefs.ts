@@ -14,6 +14,8 @@ const SWITCHES = [
   "hideStats",
   "quickHint",
   "only3d",
+  "hideWays",
+  "hideAir",
 ] as const;
 export type Switch = (typeof SWITCHES)[number];
 /** Easy to hard; the ones shown are always in this order. */

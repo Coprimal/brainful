@@ -22,12 +22,68 @@
   pointer-events: none;
 }
 
-/* That a mouse turns the board: a finger has the buttons */
-.iso__drag {
-  display: none;
+.iso__tools {
   position: absolute;
   top: 0;
   right: 0;
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+/* Hides the ways, small and quiet: it is no part of the puzzle */
+.iso__ways {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  height: 28px;
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+@media (pointer: coarse) {
+  .iso__ways::after {
+    content: "";
+    position: absolute;
+    inset: -8px -4px;
+  }
+}
+
+.iso__ways-track {
+  width: 24px;
+  height: 14px;
+  padding: 2px;
+  border-radius: var(--radius-full);
+  background: var(--board-line-strong);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.iso__ways-track::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.iso__ways[aria-checked="true"] .iso__ways-track {
+  background: var(--board-path);
+}
+
+.iso__ways[aria-checked="true"] .iso__ways-track::before {
+  transform: translateX(10px);
+}
+
+/* That a mouse turns the board: a finger has the buttons */
+.iso__drag {
+  display: none;
   color: var(--muted);
   cursor: grab;
   user-select: none;

@@ -7,10 +7,11 @@ import type { Call } from "./play.ts";
 
 // Leaderboards: rank, nickname, avatar and value, never an id. Anonymous
 // players (`hidden`) keep their rank, with an empty nickname and avatar: nothing
-// tells who they are, nor two of them apart. Equal stars, or equal IQ scores, go
-// to who got there first. The boards of stars are also there for one puzzle type
-// (`?type=`): the stars of its levels only, so not those of a streak or of the
-// daily three. The boards of the day's puzzle and of the IQ test are not.
+// tells who they are, nor two of them apart. Equal stars, IQ scores or numbers of
+// doors go to who got there first. The boards of stars are also there for one
+// puzzle type (`?type=`): the stars of its levels only, so not those of a streak
+// or of the daily three. The boards of the day's puzzle, of the IQ test and of the
+// doors are not.
 
 const PAGE_SIZE = 50; // the same in src/client/boards/Board.tsx
 const CACHE_SECONDS = 30;
@@ -75,6 +76,16 @@ const BOARDS: Record<
     order: "DESC",
     typed: false,
     from: boardFrom,
+  },
+  // Opened doors. The GLOB stays as in the index `solves_doors`, or it is not
+  // used. There is no first day, but every board binds ?1.
+  doors: {
+    sql: () => `SELECT player_id, count(*) AS value, max(solved_at) AS reached
+      FROM solves WHERE level_id GLOB 'door-*' AND ?1 = ''
+      GROUP BY player_id`,
+    order: "DESC",
+    typed: false,
+    from: () => "",
   },
 };
 

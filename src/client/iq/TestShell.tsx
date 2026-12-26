@@ -73,7 +73,8 @@ export function TestShell(props: Props) {
   const Art = client?.art;
   const name = client?.name[locale] ?? type;
   const { parts, failed, retry } = useParts(type);
-  const running = usePuzzle(puzzle, wasRenewed, isPast, onGone);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const running = usePuzzle(puzzle, wasRenewed, isPast, helpOpen, onGone);
   const { phase, now, go, send, solvedBefore } = running;
   const { board, clock, timeUp, renewed, lost } = running;
   const level = useMemo(() => standIn(type, board), [type, board]);
@@ -85,7 +86,6 @@ export function TestShell(props: Props) {
     solvedBefore !== undefined && !once ? { submission: solvedBefore } : null,
   );
   const [resetOpen, setResetOpen] = useState(false);
-  const [helpOpen, setHelpOpen] = useState(false);
   const [sure, setSure] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
@@ -208,7 +208,7 @@ export function TestShell(props: Props) {
             <Countdown
               key={clock.key}
               running={clock.running}
-              stopped={!isRunning}
+              stopped={!isRunning || helpOpen}
               onUp={timeUp}
             />
           )}
@@ -234,6 +234,7 @@ export function TestShell(props: Props) {
             class="shell__board"
             data-board-theme={theme ?? undefined}
             data-dim={isDim ? "" : undefined}
+            data-hidden={isRunning && helpOpen ? "" : undefined}
             inert={!isPlay && !solved}
           >
             <div ref={viewRef} class={once ? "iq__once" : undefined}>
@@ -291,7 +292,6 @@ export function TestShell(props: Props) {
           guide={client.guide}
           typeName={client.name.en}
           complex={client.complexGuide}
-          clockRuns={isRunning}
           onClose={() => setHelpOpen(false)}
         />
       )}

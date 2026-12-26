@@ -1,13 +1,19 @@
 // `pnpm levels:stamp`: publishes the levels that have no number yet. Writes
 // `no` (the next free one of the type) and `added` (today, UTC) into each file,
-// once; a stamped file is never touched. Run it on main after merging levels.
+// once; a stamped file is never touched. Then gives every level without a door
+// the next one, at the end of src/core/door-order.json: a door that exists never
+// changes. Run it on main after merging levels.
 import { readFileSync, writeFileSync } from "node:fs";
 import { relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { utcDay } from "../src/core/day.ts";
+import { nextDoors } from "./door-order.ts";
 import { readLevelFiles, stamp } from "./level-files.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
+const DOORS = fileURLToPath(
+  new URL("../src/core/door-order.json", import.meta.url),
+);
 
 const files = readLevelFiles(ROOT);
 const half = files.filter(
@@ -43,3 +49,10 @@ for (const { path, file } of files) {
   count++;
 }
 console.log(`levels:stamp: ${count} level(s) stamped`);
+
+const order: string[] = JSON.parse(readFileSync(DOORS, "utf8"));
+const added = nextDoors(order, [...stamped.values()]);
+if (added.length > 0) {
+  writeFileSync(DOORS, `${JSON.stringify([...order, ...added], null, 2)}\n`);
+}
+console.log(`levels:stamp: ${added.length} door(s) added`);

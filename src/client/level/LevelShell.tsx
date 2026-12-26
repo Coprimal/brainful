@@ -38,7 +38,8 @@ import "./shell.css";
 import "./strings";
 
 type TopBarProps = {
-  typeName: string;
+  /** Undefined: the label alone names the level. */
+  typeName?: string;
   /** The type's art tile, its logo in the bar. */
   art?: ClientType["art"];
   /** The list of this type's levels. */
@@ -146,12 +147,17 @@ export function ShellTopBar(props: TopBarProps) {
         ) : (
           <div class="shell__title">
             <div class="shell__name">
-              <a class="shell__type" href={props.typeHref}>
-                {props.typeName}
-              </a>
+              {props.typeName === undefined ? (
+                <span class="shell__type">{props.label}</span>
+              ) : (
+                <a class="shell__type" href={props.typeHref}>
+                  {props.typeName}
+                </a>
+              )}
               {props.no !== undefined ? (
                 <LevelNo no={props.no} />
               ) : (
+                props.typeName !== undefined &&
                 props.label && <span class="level-no">{props.label}</span>
               )}
             </div>
@@ -349,7 +355,10 @@ export function LevelShell({
   const lastAsk = useRef(0);
   const [resetOpen, setResetOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
-  const hintsUsed = useRef(0); // on this board, since the last reset
+  // On this board, since the last reset; with `maxHints` a reset leaves it.
+  const hintsUsed = useRef(0);
+  const unshown = useRef(0); // with `maxHints`: the hint paid but not shown yet
+  const lost = useRef(0); // with `maxHints`: the hint whose answer never came
   const hintBoard = useRef<number | null>(null);
   const [solved, setSolved] = useState<unknown>(past?.submission);
   const [done, setDone] = useState(!!past);
@@ -366,10 +375,10 @@ export function LevelShell({
 
   const limit =
     level.timeLimit === undefined ? undefined : level.timeLimit + extra;
-  // A count-up clock waits while the guide is open; a countdown never does.
-  // The clock halts by itself at the limit, until "Play again".
+  // The clock waits while the guide is open, and halts by itself at the limit,
+  // until "Play again".
   const seconds = useClock(
-    done || showing || !started || (helpOpen && limit === undefined),
+    done || showing || !started || helpOpen,
     runKey,
     limit,
   );
@@ -387,20 +396,31 @@ export function LevelShell({
     playing: !!counted && playing,
     timeUp,
     done,
-    levelId: solvedBefore ? undefined : level.id,
+    levelId: solvedBefore || run.page ? undefined : level.id,
   });
   const boardRef = useRef<HTMLDivElement>(null);
   usePageKeys(boardRef, playing && !timeUp);
   const undo = () => canUndo && setUndoKey((k) => k + 1);
   useUndoKey(undo, playing && !timeUp);
   const play = useRef<Promise<string>>(undefined);
+  const guideMs = useRef(0); // of this play, with the guide open
   const first = useRef(false); // as the play started: saving its solve ends it
   useEffect(() => {
     if (!playing) return;
     first.current = !solvedBefore;
     run.markPlayed();
+    guideMs.current = 0;
     play.current = run.start();
   }, [playing, runKey]);
+  // The server's clock goes on meanwhile: the solve says how long that was.
+  const reading = helpOpen && playing && !timeUp;
+  useEffect(() => {
+    if (!reading) return;
+    const from = Date.now();
+    return () => {
+      guideMs.current += Math.max(0, Date.now() - from);
+    };
+  }, [reading]);
   // A badge's party waits for the solve: never over a running puzzle.
   useEffect(() => {
     if (!done || !run.badges) return;
@@ -431,26 +451,63 @@ export function LevelShell({
     run.heart &&
     (() => void run.heart?.().catch(() => toast(t("common.failed"))));
 
-  /** The n-th hint of a level is paid for once; on a fresh board it is free. */
+  /** With `maxHints`: the hint to show for free, or 0. A lost one may be paid. */
+  const owed = () =>
+    unshown.current || (lost.current <= hintsTaken ? lost.current : 0);
+  /** The number of the last hint; the next one is paid as the one after it. */
+  const lastHint = () =>
+    run.maxHints === undefined
+      ? hintsUsed.current
+      : Math.max(hintsTaken, hintsUsed.current, owed());
+  /** Undefined: no limit. One that is paid but not shown is still there. */
+  const hintsLeft =
+    run.maxHints === undefined
+      ? undefined
+      : Math.max(0, run.maxHints - lastHint()) + (owed() ? 1 : 0);
+  const hintTip =
+    hintsLeft === undefined
+      ? undefined
+      : t(hintsLeft ? "hint.left" : "hint.none", { n: String(hintsLeft) });
+
+  /**
+   * The n-th hint of a level is paid for once; on a fresh board it is free,
+   * unless the run has `maxHints`.
+   */
   const askHint = () => {
     const now = Date.now();
     const again = now - lastAsk.current < AGAIN_MS;
     lastAsk.current = now;
-    if (payingNow.current) return;
+    if (payingNow.current || hintsLeft === 0) return;
+    const paid =
+      run.maxHints === undefined ? hintsUsed.current < hintsTaken : owed() > 0;
     if (hintIdle) setHintKey((k) => k + 1);
-    else if (run.hint === "free" || hintsUsed.current < hintsTaken) showHint();
+    else if (run.hint === "free" || paid) showHint();
     else if (quickHint && again) return;
     else if (quickHint && balance >= HINT_PRICE) void payHint();
     else setHintOpen(true);
   };
   const showHint = () => {
-    hintsUsed.current++;
+    hintsUsed.current = owed() || hintsUsed.current + 1;
+    unshown.current = 0;
+    lost.current = 0;
     setHintKey((k) => k + 1);
   };
   const takeHint = async () => {
-    if (run.hint === "free") return true;
-    const result = await run.hint(hintsUsed.current + 1);
+    // A second click while the sheet closes pays nothing more.
+    if (run.hint === "free" || owed()) return true;
+    const n = lastHint() + 1;
+    if (run.maxHints !== undefined && n > run.maxHints) {
+      // Another tab took the last one while the sheet was open.
+      setHintOpen(false);
+      toast(t("hint.none"));
+      return false;
+    }
+    const result = await run.hint(n);
     if (!result.ok) toast(t("common.failed"));
+    if (run.maxHints !== undefined) {
+      if (result.ok) unshown.current = n;
+      else if (result.reason === "network") lost.current = n;
+    }
     return result.ok;
   };
   /** Without the sheet. What the board no longer takes is free the next time. */
@@ -496,7 +553,7 @@ export function LevelShell({
     const mine = play.current;
     const id = await mine;
     const result = id
-      ? await run.solve(id, submission, ms)
+      ? await run.solve(id, submission, ms, guideMs.current)
       : ({ ok: false, reason: "unknown-play" } as const);
     // Played again meanwhile: these stars are not the new play's.
     if (play.current === mine) setEarned(result.ok ? result.earned : null);
@@ -505,7 +562,7 @@ export function LevelShell({
   const resetBoard = () => {
     setResetKey(resetKey + 1);
     setCanUndo(false);
-    hintsUsed.current = 0;
+    if (run.maxHints === undefined) hintsUsed.current = 0;
   };
   /** Asks first, unless there is no move to lose. */
   const askReset = () => (canUndo ? setResetOpen(true) : resetBoard());
@@ -567,11 +624,11 @@ export function LevelShell({
   const frozen = timeUp || done || showing;
   // For a payment's late answer: another board, or none that takes a hint.
   hintBoard.current = frozen || hintIdle ? null : resetKey;
-  const name = typeName ? typeName[locale] : level.type;
+  // With a `page` the level is unknown, and its type is not told either.
+  const name = run.page ? undefined : (typeName?.[locale] ?? level.type);
+  const title = name === undefined ? run.label : `${name} ${run.label}`;
 
   const shareLevel = async () => {
-    const what = `${name} ${run.label}`;
-    // Only an unchecked draft has none, and a draft is never shared.
     const difficulty = run.difficulty ? t(`difficulty.${run.difficulty}`) : "";
     const noHints = run.card.hints && (past ? !past.hinted : hintsTaken === 0);
     const time = past ? past.ms : seconds * 1000;
@@ -579,13 +636,16 @@ export function LevelShell({
       text: done
         ? [
             "Brainful",
-            what,
-            difficulty,
+            title,
+            ...(difficulty ? [difficulty] : []),
             ...(time === null ? [] : [formatClock(time / 1000)]),
             ...(noHints ? [t("share.noHints")] : []),
           ].join(" · ")
-        : t("share.challenge", { level: what, difficulty }),
-      url: `${location.origin}/play/${level.id}`,
+        : t(difficulty ? "share.challenge" : "share.challengePlain", {
+            level: title,
+            difficulty,
+          }),
+      url: `${location.origin}${run.page ?? `/play/${level.id}`}`,
     };
     setSystemSharing(true);
     const result = await systemShare(data);
@@ -595,7 +655,7 @@ export function LevelShell({
   };
   const share = run.share && shareLevel;
   const Feedback = run.feedback;
-  const typeHref = `/type/${level.type}`;
+  const typeHref = run.page ? undefined : `/type/${level.type}`;
 
   return (
     <section
@@ -632,9 +692,9 @@ export function LevelShell({
         onFeedback={Feedback && (() => setFeedbackOpen(true))}
         feedbackLabel={feedbackLabel}
       />
-      <TabTitle text={`${name} ${run.label}`} />
+      <TabTitle text={title} />
       {/* Levels have no names: the heading is "<Type> #n" (or a draft's title), for screen readers */}
-      <h1 class="sr-only">{`${name} ${run.label}`}</h1>
+      <h1 class="sr-only">{title}</h1>
       {level.prompt && <p class="shell__prompt">{level.prompt[locale]}</p>}
       <div class="shell__stage">
         <div
@@ -723,9 +783,13 @@ export function LevelShell({
               variant="secondary"
               icon="bulb"
               disabled={frozen || !boardHint || paying}
+              aria-disabled={hintsLeft === 0 || undefined}
+              aria-label={hintTip && `${t("common.hint")}. ${hintTip}`}
+              data-tip={hintTip}
               onClick={askHint}
             >
               {t("common.hint")}
+              {hintsLeft !== undefined && ` (${hintsLeft})`}
             </Button>
           </>
         )}
@@ -761,10 +825,13 @@ export function LevelShell({
         <HelpDialog
           guide={help.guide}
           typeName={typeName?.en ?? level.type}
-          level={counted ? { id: level.id, label: run.label } : undefined}
+          level={
+            counted && !run.page
+              ? { id: level.id, label: run.label }
+              : undefined
+          }
           data={level.data}
           complex={help.complex}
-          clockRuns={limit !== undefined && started && !done}
           onClose={closeHelp}
         />
       )}
@@ -772,6 +839,7 @@ export function LevelShell({
         <HintSheet
           balance={balance}
           noHintGone={hintsTaken > 0 || solvedBefore}
+          left={hintTip}
           onTake={takeHint}
           onClose={(show) => {
             setHintOpen(false);

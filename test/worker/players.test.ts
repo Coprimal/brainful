@@ -1,5 +1,6 @@
 import { env as testEnv } from "cloudflare:workers";
 import { beforeEach, expect, it, vi } from "vitest";
+import { doorId } from "../../src/core/doors.ts";
 import { allLevels } from "../../src/worker/levels.ts";
 import {
   draft,
@@ -47,6 +48,12 @@ async function solver(name: string) {
 
 it("shows a player's stats, and nothing else of the account", async () => {
   const { cookie, id, solved } = await solver("Ann");
+  await testEnv.DB.prepare(
+    `INSERT INTO solves (player_id, level_id, solved_at, duration_ms, hinted,
+       submission) VALUES (?, ?, 1, 90000, 0, 'null')`,
+  )
+    .bind(id, doorId(1))
+    .run();
   const count = (test: (l: (typeof allLevels)[number]) => boolean) =>
     solved.filter((l) => l && test(l)).length;
   const [status, body] = await page(id);
@@ -65,6 +72,7 @@ it("shows a player's stats, and nothing else of the account", async () => {
         hard: count((l) => l.difficulty === "hard"),
         types,
       },
+      doors: 1,
       badges: expect.arrayContaining(["first-solve", "first-no-hint"]),
     },
   });

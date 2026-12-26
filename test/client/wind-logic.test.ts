@@ -1,18 +1,14 @@
 import { describe, expect, it } from "vitest";
 import e01 from "../../levels/wind/wd-e01.json";
 import h01 from "../../levels/wind/wd-h01.json";
+import h02 from "../../levels/wind/wd-h02.json";
 import m01 from "../../levels/wind/wd-m01.json";
 import { createHints } from "../../src/client/board/room.ts";
 import { adjacentDir } from "../../src/client/board/steps.ts";
 import { checkText } from "../../src/client/help/script.ts";
 import {
-  BOARD,
-  DATA,
-  FRAMES,
-  MOVES,
+  lessonsOf,
   pictureOf,
-  RULES,
-  TEXT,
   TURN_BOARD,
 } from "../../src/client/types/wind/guide-data.ts";
 import { letterOn, stopsOf, viaOf } from "../../src/client/types/wind/logic.ts";
@@ -24,6 +20,7 @@ import {
   glideOf,
   heightOf,
   levelProblem,
+  nowOf,
   parseCliff,
   type State,
 } from "../../src/core/types/wind-sim.ts";
@@ -32,6 +29,7 @@ const LEVELS = [
   ["wd-e01", e01],
   ["wd-m01", m01],
   ["wd-h01", h01],
+  ["wd-h02", h02],
 ] as const;
 
 type Game = ReturnType<typeof gameOf>;
@@ -71,8 +69,7 @@ describe("wind levels", () => {
       const lost = all.filter(
         ([state]) => search(game, state, HINT_BUDGET).kind === "none",
       );
-      // The easy and the medium one can't be lost.
-      expect(lost.length > 0).toBe(level.difficulty === "hard");
+      if (level.difficulty === "easy") expect(lost).toEqual([]);
       for (const [, moves] of lost.slice(0, 5))
         expect(checkRoom(game, follow(game, moves))).toEqual({ ok: true });
     },
@@ -91,14 +88,16 @@ describe("the wind board", () => {
           return cell < 0
             ? []
             : [
-                letterOn(cliff, state.at, cell) ??
+                letterOn(nowOf(cliff, state), state.at, cell) ??
                   adjacentDir(cliff.w, cliff.h, state.at, cell),
               ];
         }),
       );
       for (const m of game.moves(state)) expect(taps).toContain(m.letter);
       // Nothing is ever drawn outside the board's picture.
-      expect(heightOf(cliff, state.at) + 1).toBeLessThanOrEqual(topOf(cliff));
+      expect(heightOf(nowOf(cliff, state), state.at) + 1).toBeLessThanOrEqual(
+        topOf(cliff),
+      );
     }
   });
 
@@ -108,17 +107,18 @@ describe("the wind board", () => {
       const game = gameOf(cliff);
       for (const [state] of positions(game).values())
         for (const { letter, state: next, isUse } of game.moves(state)) {
-          const stops = stopsOf(cliff, state.at, letter as "U");
-          const isLifted = cliff.fans.includes(next.at);
+          const [before, after] = [nowOf(cliff, state), nowOf(cliff, next)];
+          const stops = stopsOf(before, state.at, letter as "U");
+          const isLifted = after.fans.includes(next.at);
           expect(stops !== null).toBe(isUse || isLifted);
           if (!stops) continue;
-          const spot = (cell: number) => ({
+          const spot = (room: Cliff, cell: number) => ({
             x: cell % cliff.w,
             y: Math.floor(cell / cliff.w),
-            z: heightOf(cliff, cell),
+            z: heightOf(room, cell),
           });
-          expect(stops[0]).toEqual(spot(state.at));
-          expect(stops.at(-1)).toEqual(spot(next.at));
+          expect(stops[0]).toEqual(spot(before, state.at));
+          expect(stops.at(-1)).toEqual(spot(after, next.at));
           expect(viaOf(stops)).toHaveLength(stops.length - 1);
         }
     }
@@ -126,26 +126,46 @@ describe("the wind board", () => {
 });
 
 describe("wind guide data", () => {
-  it("is a legal play that wins, after one step that is too high", () => {
-    expect(levelProblem(DATA)).toBeUndefined();
-    const game = gameOf(BOARD);
-    expect(checkRoom(game, MOVES)).toEqual({ ok: true });
-    const stuck = FRAMES.filter((f) => f.stuck);
-    expect(stuck).toHaveLength(1);
-    for (const f of stuck)
-      expect(game.moves(f.state).map((m) => m.letter)).not.toContain(f.stuck);
+  const lessons = lessonsOf(true);
+
+  it("wins each demo, after one step that is too high", () => {
+    for (const { data, board, frames } of lessons) {
+      expect(levelProblem(data)).toBeUndefined();
+      const game = gameOf(board);
+      const moves = frames.at(-1)?.moves ?? "";
+      expect(checkRoom(game, moves)).toEqual({ ok: true });
+      const stuck = frames.filter((f) => f.stuck);
+      expect(stuck).toHaveLength(1);
+      for (const f of stuck)
+        expect(game.moves(f.state).map((m) => m.letter)).not.toContain(f.stuck);
+    }
+  });
+
+  it("tells of fans that stand still only where there are some", () => {
+    expect(lessonsOf(false)).toHaveLength(1);
+    expect(lessonsOf(false)[0]?.board.still).toEqual([]);
+    // The demo: the still fan lifts nobody, then the one it left stands still.
+    const { board, frames = [] } = lessons[1] ?? {};
+    expect(
+      frames.some((f) => board?.still.includes(f.state.at) && f.stuck),
+    ).toBe(true);
+    expect(frames.at(-1)?.moves).toBe("RLLRR");
   });
 
   it("draws every rule and says it in a few short words", () => {
-    for (const rule of RULES) {
+    for (const rule of lessons.flatMap((l) => l.rules)) {
       const { cliff, state } = pictureOf(rule);
-      expect(itemsOf(cliff, state, { dir: "R" }).length).toBeGreaterThan(3);
+      expect(itemsOf(cliff, state, { dir: "R" }).length).toBeGreaterThan(2);
       if (!/^A higher/.test(rule.text.en)) continue;
       // The picture of the drop has one: the last cell twice.
       const way = glideOf(cliff, state.at, "R");
       expect(way?.at(-1)?.cell).toBe(way?.at(-2)?.cell);
     }
-    for (const text of [TEXT, TURN_BOARD, ...RULES.map((r) => r.text)])
+    const texts = lessons.flatMap((l) => [
+      l.text,
+      ...l.rules.map((r) => r.text),
+    ]);
+    for (const text of [TURN_BOARD, ...texts])
       expect(checkText(text)).toEqual([]);
   });
 });

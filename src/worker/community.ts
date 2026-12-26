@@ -3,7 +3,14 @@ import { isCreationId, REPORT_REASONS } from "../core/creation.ts";
 import { utcDay } from "../core/day.ts";
 import { Difficulty, type Level, type LevelFile } from "../core/level.ts";
 import { levelType } from "../core/registry.ts";
-import { badRequest, json, NO_STORE, notFound, parseBody } from "./api.ts";
+import {
+  badRequest,
+  GuideMs,
+  json,
+  NO_STORE,
+  notFound,
+  parseBody,
+} from "./api.ts";
 import { Flat } from "./creations.ts";
 import { shared } from "./leaderboard.ts";
 import type { Call } from "./play.ts";
@@ -189,10 +196,10 @@ export async function startCommunity(call: Call) {
   return level?.results.length ? json({ ok: true }) : notFound();
 }
 
-const Solve = z.object({ submission: Flat });
+const Solve = z.object({ submission: Flat, guideMs: GuideMs });
 
 /**
- * `POST /api/community/:id/solve` `{ submission }` → `{ ok: true, ms }` or
+ * `POST /api/community/:id/solve` `{ submission, guideMs? }` → `{ ok: true, ms }` or
  * `{ ok: false, reason }`. Only the first solve is kept, and `ms` is always its
  * time: null without a stored start, and for the author, whose own is not kept.
  */
@@ -217,7 +224,7 @@ export async function solveCommunity({ request, env, player, id }: Call) {
     added: utcDay(now),
     data: JSON.parse(row.data),
   };
-  const { submission } = body;
+  const { submission, guideMs } = body;
   if (!levelType(row.type)?.verify(level, submission).ok) {
     return json({ ok: false, reason: "wrong" });
   }
@@ -227,10 +234,10 @@ export async function solveCommunity({ request, env, player, id }: Call) {
        (creation_id, player_id, solved_at, submission)
        SELECT ?1, ?2, ?3, ?4 ${PLAYABLE}
        ON CONFLICT DO UPDATE SET solved_at = excluded.solved_at,
-         duration_ms = max(0, excluded.solved_at - started_at),
+         duration_ms = max(0, excluded.solved_at - started_at - ?5),
          submission = excluded.submission
        WHERE solved_at IS NULL`,
-    ).bind(id, player.id, now, JSON.stringify(submission)),
+    ).bind(id, player.id, now, JSON.stringify(submission), guideMs),
     env.DB.prepare(
       `SELECT s.duration_ms AS ms FROM creations c
          LEFT JOIN creation_plays s

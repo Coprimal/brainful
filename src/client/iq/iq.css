@@ -177,6 +177,11 @@
   opacity: 0.55;
 }
 
+/* The guide is open and the clock stands: no thinking for free */
+.iq .shell__board[data-hidden] {
+  visibility: hidden;
+}
+
 /* A round that was handed in looks the same, right or wrong */
 .iq__once {
   --board-ok: var(--board-accent);
@@ -322,63 +327,6 @@
   align-self: stretch;
   gap: var(--space-2);
   padding-block: var(--space-5);
-}
-
-.iq-brain {
-  width: min(248px, 72%);
-  margin-block: var(--space-2) var(--space-1);
-  overflow: visible;
-}
-
-/* The waves run on, one further each time: `translate` adds to the place the
-   picture gives them (its `transform`) */
-@media (prefers-reduced-motion: no-preference) {
-  .iq-brain__wave {
-    animation: iq-brain-wave 7s linear infinite;
-  }
-}
-
-@keyframes iq-brain-wave {
-  to {
-    translate: -100px 0;
-  }
-}
-
-.iq-brain__empty {
-  fill: var(--surface);
-  stroke: var(--navy-200);
-  stroke-width: 3;
-  stroke-linejoin: round;
-}
-
-.iq-brain__fold {
-  fill: none;
-  stroke: var(--navy-200);
-  stroke-width: 4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.iq-brain__fold--full {
-  stroke: rgb(255 255 255 / 0.75);
-}
-
-.iq-brain__seam {
-  fill: none;
-  stroke: var(--surface);
-  stroke-width: 4;
-}
-
-/* Lit once the brain is that full, and grey until then */
-.iq-brain__ray {
-  stroke: var(--navy-100);
-  stroke-width: 5;
-  stroke-linecap: round;
-  transition: stroke var(--dur-base) var(--ease-out);
-}
-
-.iq-brain__ray[data-on] {
-  stroke: var(--ray);
 }
 
 .iq-result__score {

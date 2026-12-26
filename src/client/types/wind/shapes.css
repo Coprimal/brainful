@@ -19,6 +19,15 @@
   stroke: color-mix(in oklab, var(--board-ink) 40%, var(--board-cell));
 }
 
+/* A fan that stands still: paler, and no air over it */
+.wind-off .wind-fan {
+  fill: color-mix(in oklab, var(--board-ink) 34%, var(--board-cell));
+}
+
+.wind-off .wind-blade {
+  stroke: color-mix(in oklab, var(--board-ink) 28%, var(--board-cell));
+}
+
 .wind-air {
   fill: color-mix(in oklab, var(--board-path) 15%, transparent);
 }
@@ -59,6 +68,8 @@
   stroke: color-mix(in oklab, var(--board-ink) 24%, var(--board-path));
   stroke-width: 1.2;
   stroke-linejoin: round;
+  /* It flaps round the shoulder */
+  transform-origin: 13px -12px;
 }
 
 /* The wings open and fold by a scale, round the walker's shoulders */

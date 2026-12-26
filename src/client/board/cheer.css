@@ -1,0 +1,85 @@
+/* Fireworks over a 3D board (Cheer.tsx): a rocket goes up, and its rays fly out
+   and fall a little. Six of them, one after the other. */
+
+.cheer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cheer__burst {
+  position: absolute;
+  --wait: calc(var(--n) * 330ms);
+  animation: cheer-fall 1400ms linear calc(var(--wait) + 260ms) both;
+}
+
+.cheer__rocket,
+.cheer__ray {
+  position: absolute;
+  border-radius: var(--radius-full);
+  background: var(--c);
+}
+
+.cheer__rocket {
+  left: -1.5px;
+  width: 3px;
+  height: 12px;
+  opacity: 0;
+  animation: cheer-rise 280ms var(--ease-out) var(--wait) backwards;
+}
+
+.cheer__ray {
+  top: -2px;
+  left: -5px;
+  width: 10px;
+  height: 4px;
+  opacity: 0;
+  animation: cheer-ray 1000ms cubic-bezier(0.23, 1, 0.32, 1)
+    calc(var(--wait) + 260ms);
+}
+
+@keyframes cheer-rise {
+  from {
+    opacity: 0;
+    transform: translateY(90px);
+  }
+
+  30%,
+  90% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cheer-ray {
+  from {
+    opacity: 1;
+    transform: rotate(var(--turn)) translateX(4px) scaleX(0.6);
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: rotate(var(--turn)) translateX(var(--far)) scaleX(1);
+  }
+}
+
+@keyframes cheer-fall {
+  to {
+    transform: translateY(14px);
+  }
+}
+
+/* No fireworks then: the walker's happy eyes and the card say it */
+@media (prefers-reduced-motion: reduce) {
+  .cheer {
+    display: none;
+  }
+}

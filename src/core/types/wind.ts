@@ -82,12 +82,12 @@ export function idle(data: unknown): boolean {
 export function seen(data: unknown): "home" | "turned" | "lost" | "never" {
   const cliff = parseCliff(data);
   if (!cliff) return "never";
-  const { start, flag, fans, gems } = cliff;
+  const { start, flag, fans, still, gems } = cliff;
   const { states } = replayRoom(gameOf(cliff), solution(data)?.moves ?? "");
   return roomSeen(
     cliff,
     [],
-    [start, flag, ...fans, ...gems],
+    [start, flag, ...fans, ...still, ...gems],
     states.map((s) => s.at),
   );
 }

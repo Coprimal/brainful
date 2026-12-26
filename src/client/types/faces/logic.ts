@@ -16,8 +16,10 @@ import { cross, plus, type Shape, times } from "../../board/layerShape.ts";
 
 export { cubeOf, type FacesData };
 
-/** The cube's edge, in cells of the 3D kit. */
-export const EDGE = 4;
+/** The cube's edge in the guide's pictures, in cells of the 3D kit. */
+const EDGE = 4;
+/** The same on the board, where fewer stickers need less room. */
+export const edgeOf = (size: number) => (size > 2 ? 3.4 : 2.7);
 
 const unitOf = (axis: Axis): Vec => [
   axis === 0 ? 1 : 0,
@@ -25,13 +27,14 @@ const unitOf = (axis: Axis): Vec => [
   axis === 2 ? 1 : 0,
 ];
 
-const SHAPES: Partial<Record<number, Shape>> = {};
+const SHAPES: Partial<Record<string, Shape>> = {};
 /** The cube of a size round (0, 0, 0), worked out once. */
-export function shapeOf(size: number): Shape {
-  const known = SHAPES[size];
+export function shapeOf(size: number, edge = EDGE): Shape {
+  const name = `${size} ${edge}`;
+  const known = SHAPES[name];
   if (known) return known;
-  const cell = EDGE / size;
-  const half = EDGE / 2;
+  const cell = edge / size;
+  const half = edge / 2;
   const square = (center: Vec, u: Vec, v: Vec): Vec[] =>
     [
       [-1, -1],
@@ -48,7 +51,7 @@ export function shapeOf(size: number): Shape {
   const shape: Shape = {
     sides: ([0, 1, 2] as const).flatMap((axis) =>
       [-1, 1].map((way) => {
-        const { normal, u, v } = frame(axis, way, EDGE);
+        const { normal, u, v } = frame(axis, way, edge);
         return { normal, points: square(times(normal, half), u, v) };
       }),
     ),
@@ -86,10 +89,10 @@ export function shapeOf(size: number): Shape {
     past: 30,
     // From higher up its sides are slivers.
     tilts: [-45, 25, 45],
-    back: 0.24,
+    back: 0.96 / edge,
     radius: () => half,
   };
-  SHAPES[size] = shape;
+  SHAPES[name] = shape;
   return shape;
 }
 

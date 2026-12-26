@@ -1,4 +1,5 @@
 import { utcDay } from "../core/day.ts";
+import { doorsOpened } from "../core/doors.ts";
 import { earnedBadges } from "../core/economy/badges.ts";
 import { freezeDays, streakOf } from "../core/economy/streak.ts";
 import type { Difficulty } from "../core/level.ts";
@@ -17,6 +18,8 @@ type Stats = {
   streak: { current: number; best: number };
   /** Official levels. */
   solved: Record<Difficulty, number> & { types: Record<string, number> };
+  /** Opened doors. */
+  doors: number;
   /** Ids of src/core/economy/badges.ts. */
   badges: string[];
 };
@@ -48,6 +51,12 @@ async function statsOf(env: Env, id: string): Promise<Stats> {
     solved[level.difficulty]++;
     solved.types[level.type] = (solved.types[level.type] ?? 0) + 1;
   }
+  const byId = Object.fromEntries(
+    solves.map((s) => [
+      s.level_id,
+      { ms: s.duration_ms, hinted: s.hinted === 1 },
+    ]),
+  );
   const { current, best } = streakOf(
     Object.keys(daySolves),
     freezeDays(ledger),
@@ -57,14 +66,10 @@ async function statsOf(env: Env, id: string): Promise<Stats> {
     stars: ledger.reduce((n, e) => n + (e.kind === "earn" ? e.amount : 0), 0),
     streak: { current, best },
     solved,
+    doors: doorsOpened(byId),
     badges: earnedBadges(
       {
-        solves: Object.fromEntries(
-          solves.map((s) => [
-            s.level_id,
-            { ms: s.duration_ms, hinted: s.hinted === 1 },
-          ]),
-        ),
+        solves: byId,
         daySolves,
         ledger,
         hearts: hearts.map((h) => h.level_id),

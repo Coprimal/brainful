@@ -62,6 +62,8 @@ const startIt = (cookie: string, id: string, n: number) =>
   json<Reply>(post(`/api/iq/${id}/start`, { n }, cookie));
 const answer = (cookie: string, id: string, n: number, submission: unknown) =>
   json<Reply>(post(`/api/iq/${id}/answer`, { n, submission }, cookie));
+const pause = (cookie: string, id: string, n: number) =>
+  json<Reply>(post(`/api/iq/${id}/pause`, { n }, cookie));
 const SKIP = null;
 const WRONG = {};
 
@@ -215,6 +217,22 @@ describe("a puzzle", () => {
     expect(late.test?.done[1]).toMatchObject({ outcome: 0, ms: two.limit });
   });
 
+  it("has a clock that stands while the guide is open", async () => {
+    const cookie = await signIn("Iq guide");
+    const { id } = await open(cookie);
+    const one = await begin(cookie, id, 1);
+    setNow(NOW + 1000);
+    await pause(cookie, id, 1);
+    setNow(NOW + 1000 + one.limit);
+    await pause(cookie, id, 1); // asked again, it still stands
+    setNow(NOW + 1000 + 2 * one.limit);
+    const { test } = await startIt(cookie, id, 1);
+    expect(test?.running?.leftMs).toBe(one.limit - 1000);
+    setNow(NOW + 2000 + 2 * one.limit);
+    const reply = await answer(cookie, id, 1, one.right);
+    expect(reply.test?.done).toMatchObject([{ outcome: 3, ms: 2000 }]);
+  });
+
   it("of a type with one answer is closed by a wrong one", async () => {
     const cookie = await signIn("Iq one answer");
     const { id } = await open(cookie);
@@ -256,6 +274,18 @@ describe("the end of a test", () => {
     expect(last?.score).toBeLessThan(40);
     expect(history).toMatchObject([{ played: 2, size: SIZE }]);
     expect(await testsOf(cookie)).toMatchObject([{ finished_at: closesAt }]);
+  });
+
+  it("does not wait for a clock that stands", async () => {
+    const cookie = await signIn("Iq guide left open");
+    const { id } = await open(cookie);
+    await begin(cookie, id, 1);
+    setNow(NOW + 1000);
+    await pause(cookie, id, 1);
+    setNow(NOW + OPEN_MS + GRACE + 1);
+    const { test, last } = await view(cookie);
+    expect(test).toBeNull();
+    expect(last?.done).toMatchObject([{ outcome: 0, ms: 1000 }]);
   });
 
   it("is one result for all requests that bring it about", async () => {

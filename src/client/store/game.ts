@@ -56,8 +56,16 @@ export interface GameBackend {
   subscribe(listener: () => void): () => void;
   /** The clock starts: a new play of the level. Gives the play's id. */
   start(level: LevelEntry, options?: { dailyDay?: string }): Promise<string>;
-  /** A verified solve; `ms` is the player's clock (accounts use the server's). */
-  solve(playId: string, submission: unknown, ms: number): Promise<SolveResult>;
+  /**
+   * A verified solve; `ms` is the player's clock. Accounts use the server's,
+   * less `guideMs`: the time the guide was open.
+   */
+  solve(
+    playId: string,
+    submission: unknown,
+    ms: number,
+    guideMs?: number,
+  ): Promise<SolveResult>;
   /** A lost play, for the type's stats: a wrong solution, or null when out of time. */
   fail(playId: string, submission: unknown): Promise<void>;
   /** The n-th hint (from 1) on a level; one already taken is free. */

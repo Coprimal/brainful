@@ -51,6 +51,11 @@ export type Run = {
   back?: string;
   /** The text of the back link, a message; else only its arrow. */
   backLabel?: string;
+  /**
+   * The path to share, when the level's own must stay unknown: then nothing
+   * leads to the level or its type either.
+   */
+  page?: string;
   card: RunCard;
   /** A new badge's party waits for this solve. */
   badges: boolean;
@@ -59,11 +64,15 @@ export type Run = {
   past(): PastSolve | undefined;
   /** The clock starts. Gives the play's id, never empty. */
   start(): Promise<string>;
-  /** A verified solve; `ms` is the player's clock. */
+  /**
+   * A verified solve; `ms` is the player's clock, which stood for `guideMs`
+   * while the guide was open.
+   */
   solve(
     playId: string,
     submission: unknown,
     ms: number,
+    guideMs?: number,
   ): Promise<
     SolveResult | { ok: true; earned: null } | { ok: false; reason: "gone" }
   >;
@@ -73,6 +82,8 @@ export type Run = {
   markPlayed(): void;
   /** How the n-th hint (from 1) is paid. */
   hint: "free" | ((n: number) => Promise<SpendResult>);
+  /** All the hints it ever gives: then none is shown again after a reset. */
+  maxHints?: number;
 
   // Without one of these, its button is not there.
   extendTime?(playId: string): Promise<SpendResult>;

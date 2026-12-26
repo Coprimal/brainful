@@ -5,6 +5,7 @@ import {
   type Asked,
   answerPuzzle,
   leftOf,
+  pausePuzzle,
   type Reply,
   type Running,
   sentAnswer,
@@ -41,6 +42,8 @@ export function usePuzzle(
   wasRenewed: boolean,
   /** The state has moved on from this puzzle. */
   isPast: boolean,
+  /** The guide is open: the clock stands, here and on the server. */
+  reading: boolean,
   onGone: () => void,
 ) {
   const asked = { id, n };
@@ -162,8 +165,11 @@ export function usePuzzle(
     return () => clearTimeout(timer);
   }, [phase]);
 
+  const stands = useRef(false);
+  stands.current = reading && isOpen(phase);
   const check = async () => {
-    if (!isOpen(now.current)) return;
+    // Asking would let the clock go on: closing the guide asks.
+    if (!isOpen(now.current) || stands.current) return;
     setClock((c) => ({ ...c, key: c.key + 1 }));
     const reply = await startPuzzle(asked);
     const at = now.current;
@@ -174,6 +180,23 @@ export function usePuzzle(
   // The clock may have stood still meanwhile: at once by this computer's time,
   // then by the server's.
   useWake(check);
+  /** One after the other: a pause must not come after what ends it. */
+  const asking = useRef(Promise.resolve());
+  useEffect(() => {
+    if (!stands.current) return;
+    const from = Date.now();
+    asking.current = asking.current.then(() => pausePuzzle(asked));
+    return () => {
+      setClock(({ running, key }) => {
+        const stood = Date.now() - Math.max(from, running.at);
+        return {
+          running: { ...running, at: running.at + stood },
+          key: key + 1,
+        };
+      });
+      asking.current = asking.current.then(check);
+    };
+  }, [stands.current]);
   // Not by a reply this shell waits for: closed in another tab, say.
   useEffect(() => {
     if (isPast) void check();

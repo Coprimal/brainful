@@ -30,7 +30,7 @@ const LINKS = [
   ["/create", "nav.create", "pencil"],
 ] as const;
 
-/** Whether this address is a board to play: a level, or a test play. */
+/** Whether this address is a board to play: a level, a door, or a test play. */
 export const isBoardPage = ({
   path,
   query,
@@ -39,6 +39,7 @@ export const isBoardPage = ({
   query: Record<string, string>;
 }): boolean =>
   path.startsWith("/play/") ||
+  path.startsWith("/doors/") ||
   (path.startsWith("/create/") && query.play === "1");
 
 /** The tab that a page is part of. */

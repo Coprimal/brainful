@@ -97,9 +97,14 @@ export async function startPlay(
   return ((await res.json()) as { id: string }).id;
 }
 
-export const submit = async (cookie: string, id: string, submission: unknown) =>
+export const submit = async (
+  cookie: string,
+  id: string,
+  submission: unknown,
+  more: Record<string, unknown> = {},
+) =>
   (
-    await post(`/api/attempts/${id}/submit`, { submission }, cookie)
+    await post(`/api/attempts/${id}/submit`, { submission, ...more }, cookie)
   ).json() as Promise<Record<string, unknown>>;
 
 /** Plays a level to its solution. */

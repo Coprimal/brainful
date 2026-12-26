@@ -1,0 +1,46 @@
+{
+  "id": "wd-h02",
+  "type": "wind",
+  "difficulty": "hard",
+  "no": 4,
+  "prompt": {
+    "en": "The fans take turns: fly off one and the still ones start to blow, while the others stop. Collect every gem, then land on the flag.",
+    "vi": "Quạt chạy luân phiên: bay khỏi một chiếc thì những chiếc đứng yên bắt đầu thổi, còn những chiếc kia dừng. Lấy hết ngọc rồi đáp xuống lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Before you walk to a fan, count: every ride on a fan swaps them all. Will this one still blow when you get there?",
+      "vi": "Trước khi đi tới một chiếc quạt, hãy đếm: mỗi lần cưỡi quạt là cả bàn đổi lượt. Lúc bạn tới nơi, chiếc ấy còn thổi không?"
+    },
+    {
+      "en": "Start with the blowing fan in your own row. It takes you onto the flag's block, one glide from the first gem, and wakes the fan on the way to the other two.",
+      "vi": "Hãy bắt đầu với chiếc quạt đang thổi cùng hàng với bạn. Nó đưa bạn lên khối có lá cờ, từ đó lượn một lần là tới viên ngọc đầu, và đánh thức chiếc quạt trên đường tới hai viên kia."
+    },
+    {
+      "en": "The flag is reached from the same fan as at the start. If it stands still when you come back, ride the fan next to your starting cell first.",
+      "vi": "Muốn tới lá cờ, bạn lại cần chiếc quạt dùng lúc đầu. Nếu khi quay về nó đang đứng yên, hãy cưỡi chiếc quạt cạnh ô xuất phát trước đã."
+    }
+  ],
+  "data": {
+    "ground": [
+      "033022",
+      "000022",
+      "000000",
+      "220003",
+      "002220",
+      "200220"
+    ],
+    "items": [
+      "G.G.O.",
+      "W....G",
+      "......",
+      ".....F",
+      ".OS..W",
+      "......"
+    ]
+  }
+}

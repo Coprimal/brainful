@@ -1,4 +1,5 @@
 import { isDay, utcDay } from "../../core/day.ts";
+import { doorNo } from "../../core/doors.ts";
 import { balance } from "../../core/economy/ledger.ts";
 import { MAX_FREEZES } from "../../core/economy/rules.ts";
 import { type Earned, earnedOf } from "../../core/economy/solve.ts";
@@ -226,7 +227,7 @@ export function createAccount(deps: {
       return id;
     },
 
-    async solve(playId, submission) {
+    async solve(playId, submission, _ms, guideMs) {
       const play = plays.get(playId);
       if (!play) return { ok: false, reason: "unknown-play" };
       const before = new Set(state.ledger.map((e) => e.id));
@@ -235,12 +236,13 @@ export function createAccount(deps: {
         const id = await play.attempt;
         const result = await retry(
           () =>
-            send("POST", `/api/attempts/${id}/submit`, { submission }).catch(
-              (e) => {
-                lost ||= !isStatus(e, 404);
-                throw e;
-              },
-            ),
+            send("POST", `/api/attempts/${id}/submit`, {
+              submission,
+              ...(guideMs ? { guideMs } : {}),
+            }).catch((e) => {
+              lost ||= !isStatus(e, 404);
+              throw e;
+            }),
           { tries: 3, wait },
         );
         if (isRecord(result) && result.ok === true) {
@@ -256,13 +258,20 @@ export function createAccount(deps: {
       // Gone on the second try: the first one was the solve.
       await sync().catch(() => {});
       const { daySolves, solves, ledger } = state;
-      if (!daySolves[utcDay(now())]?.includes(play.levelId)) {
+      // An account's days hold no door. One opened before counts as saved, which
+      // costs nothing: it is practice, and only new rows are shown as earned.
+      const { levelId } = play;
+      const saved =
+        doorNo(levelId) === null
+          ? daySolves[utcDay(now())]?.includes(levelId)
+          : Object.hasOwn(solves, levelId);
+      if (!saved) {
         return { ok: false, reason: "network" };
       }
       const rows = ledger.filter((e) => e.kind === "earn" && !before.has(e.id));
       return {
         ok: true,
-        earned: earnedOf(rows, solves[play.levelId]?.hinted ?? false),
+        earned: earnedOf(rows, solves[levelId]?.hinted ?? false),
       };
     },
 

@@ -10,6 +10,7 @@ import {
 } from "./api.ts";
 import { callback, devLogin, providers, start } from "./auth.ts";
 import { getCommunity, listCommunity } from "./community.ts";
+import { getDoor } from "./doors.ts";
 import { board, stats, typeStats } from "./leaderboard.ts";
 import { listReports, moderate } from "./moderation.ts";
 import { passkeySignIn, signInOptions } from "./passkeys.ts";
@@ -71,6 +72,10 @@ const route = async (request: Request, env: Env): Promise<Response> => {
     return method === "GET"
       ? playerPage(request, env, playerId)
       : wrongMethod("GET");
+  }
+  const door = /^\/api\/doors\/([^/]+)$/.exec(pathname)?.[1];
+  if (door) {
+    return method === "GET" ? getDoor(request, env, door) : wrongMethod("GET");
   }
   // Also before playRoute: guests count too.
   if (pathname === "/api/visits") {

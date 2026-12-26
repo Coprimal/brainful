@@ -11,10 +11,10 @@ const DOTS = [0, 120, 240].map((degrees) => {
 
 export const SKIN: Skin = {
   colors: {
-    a: "var(--board-mark-yellow)",
-    b: "var(--board-mark-blue)",
-    c: "var(--board-mark-red)",
-    d: "var(--board-mark-green)",
+    a: "var(--board-solid-yellow)",
+    b: "var(--board-solid-blue)",
+    c: "var(--board-solid-red)",
+    d: "var(--board-solid-green)",
   },
   // A triangle with round corners.
   tile: "M-.062-.342Q0-.45 .062-.342L.327 .117Q.39 .225 .265 .225L-.265 .225Q-.39 .225-.327 .117z",

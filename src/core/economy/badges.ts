@@ -1,4 +1,5 @@
 import { addDays, isDay, monthStart, weekStart } from "../day.ts";
+import { doorsOpened } from "../doors.ts";
 import type { Difficulty, LevelEntry, LocaleText } from "../level.ts";
 import {
   type DaySolves,
@@ -195,12 +196,19 @@ export function badges(types: readonly string[]): Badge[] {
       count: (s) => solvedLevels(s).length,
     }),
     // Fixed goals, not the number of types: a new type takes no badge away.
-    ...tiers([4, 8, 15], {
+    ...tiers([4, 8, 15, 30, 50], {
       id: "explorer",
       group: "total",
       name: { en: "{n} kinds of puzzle", vi: "Thử {n} loại trò chơi" },
       icon: "compass",
       count: (s) => new Set(solvedLevels(s).map((l) => l.type)).size,
+    }),
+    ...tiers([10, 25, 50, 100, 200], {
+      id: "doors",
+      group: "total",
+      name: { en: "{n} doors opened", vi: "Mở {n} cánh cửa" },
+      icon: "door",
+      count: (s) => doorsOpened(s.solves),
     }),
     ...types.flatMap((type) =>
       tiers([1, 10, 25, 50, 100], {
@@ -302,7 +310,7 @@ export function badges(types: readonly string[]): Badge[] {
       icon: "shield",
       count: (s) => noHint(s).filter((l) => l.difficulty === "hard").length,
     }),
-    ...firstThen([4, 8, 15], {
+    ...firstThen([4, 8, 15, 30, 50], {
       id: "ladder",
       group: "skill",
       name: { en: "Easy to hard in a type", vi: "Đủ ba độ khó một loại" },

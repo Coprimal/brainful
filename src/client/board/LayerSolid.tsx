@@ -52,8 +52,8 @@ const matrix = (m: readonly number[]) =>
   `matrix(${m.map((v) => v.toFixed(2)).join(" ")})`;
 
 /** Ink on the body, and at most on a sticker (%): its color must stay clear. */
-const BODY = 30;
-const STICKER = 6;
+const BODY = 22;
+const STICKER = 4;
 
 export function LayerSolid(props: {
   shape: Shape;

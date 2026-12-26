@@ -277,6 +277,22 @@ export function Way(props: {
   );
 }
 
+/** Where the first throw goes, when no way is drawn: the ball hides its arrow. */
+export function Aim({ yard, view }: { yard: Yard; view: View }) {
+  const { w, ground, start } = yard;
+  const [x, y] = [(start % w) + 0.5, Math.floor(start / w) + 0.5];
+  const z = (ground[start] ?? 0) + PLATE;
+  const [dx, dy] = DELTA[yard.throw];
+  const tip = (
+    [
+      [0.46, -0.17],
+      [0.72, 0],
+      [0.46, 0.17],
+    ] as const
+  ).map(([a, b]) => project(view, x + dx * a - dy * b, y + dy * a + dx * b, z));
+  return <path class="bounce-aim" d={`${line(tip)}Z`} />;
+}
+
 /** A spring as an icon, for the ones still to place; gone: only its place. */
 export const SpringSign = ({ isLeft }: { isLeft: boolean }) => (
   <svg viewBox="-14 -13 28 26" class="bounce-sign" aria-hidden="true">

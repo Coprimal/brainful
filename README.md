@@ -3,9 +3,11 @@
 Puzzle games for brain training: small, calm levels you play in the browser,
 in English and Vietnamese.
 
-- Eight puzzle types, three difficulties, timed levels, hints on the board.
+- About 60 puzzle types on flat and 3D boards, three difficulties, timed levels,
+  hints on the board.
 - A Puzzle of the Day (double stars), a daily trio, a puzzle for the week and
   one for the month, and an archive of past days.
+- Doors: one fixed row of levels, the same for everyone, opened one by one.
 - A weekly IQ test: seven puzzles that get harder or easier as you go, a score of
   its own from 0 to 100 %, its history and a leaderboard.
 - Stars, streaks with freezes, badges, board themes, favorites, sharing.
@@ -30,7 +32,7 @@ pnpm db:seed        # optional: fake players on the local leaderboards
 pnpm dev            # local dev server
 pnpm test           # vitest
 pnpm levels:check   # validates every level file
-pnpm levels:stamp   # publishes new levels: writes their number and date
+pnpm levels:stamp   # publishes new levels: writes their number, date and door
 pnpm levels:verdicts  # levels that felt easier or harder than their label
 pnpm iq:report      # IQ tests in the local database: scores and time limits
 pnpm lint           # biome + type-name check
@@ -50,6 +52,59 @@ pnpm build
 | `lights` | Lanterns | Taps that switch neighbours, to match a picture |
 | `nonogram` | Pixel | Runs of cells that draw a picture |
 | `maze` | Maze | Keys, doors and a way out |
+| `push` | Crates | Push every crate onto a spot |
+| `latin` | More or Less | Each number once per row and column, and every `<` true |
+| `pipes` | Pipes | Turned tiles that carry water everywhere without a leak |
+| `fence` | Loop | One closed line; a number counts the sides on it |
+| `stroke` | One Stroke | Every line drawn once, without lifting the finger |
+| `slide` | Sliding Tiles | Numbers slid into order through one gap |
+| `patch` | Shapes | Pieces that fill an outline |
+| `scales` | Weights | Loose weights that level every scale |
+| `river` | River Crossing | Everyone over the river, nobody left with the wrong one |
+| `answer` | Mystery Number | Shapes that stand for numbers, and one to work out |
+| `robot` | Robot | A short program that takes a robot to every star |
+| `mirror` | Symmetry | Pieces joined into a shape with a mirror line |
+| `sums` | Sum Hunt | Every rectangle of digits that makes the target |
+| `link` | Color Pairs | Lines that join equal dots and use every cell |
+| `knight` | Knight's Tour | A chess knight on every square once |
+| `pyramid` | Number Pyramid | Three blocks that make a number |
+| `cards` | Four Cards | Four cards that keep every rule |
+| `roll` | Rolling Die | A die rolled onto marks, their number on top |
+| `sight` | Lines of Sight | Shapes placed by what is seen from the edges |
+| `fleet` | Fleet | Hidden ships, found by the numbers around them |
+| `pegs` | Last Peg | Jumps that take pegs off until one is left |
+| `swap` | Trading Places | Two kinds of pieces that change places |
+| `shift` | Shifting Rows | Rows and columns pushed round to match a picture |
+| `twist` | Turning Blocks | Blocks of four turned to match a picture |
+| `jump` | Leaps | Leaps as long as the number under the piece |
+| `flags` | Flags | The flags of all countries |
+| `recall` | Flashback | Squares tapped in the order they lit up |
+| `hanoi` | Tower of Hanoi | Discs moved from peg to peg, never onto a smaller one |
+| `mines` | Minesweeper | Every cell opened but the mines, without a guess |
+| `matrix` | Missing Picture | The picture that completes a 3×3 grid |
+| `sequence` | Next Number | The number that comes next |
+| `labyrinth` | Classic Maze | A maze with walls only, as printed on paper |
+| `climb` | Step Up | Crates pushed as steps up to a flag |
+| `shadow` | Shadows | Few cubes that throw two wanted shadows |
+| `cubes` | Count the Cubes | Cubes counted, hidden ones too |
+| `slice` | Slices | The shape of a cut through a solid |
+| `beam` | Light Beam | Pillars turned until light reaches the crystals |
+| `water` | Water Level | Valves that raise the water to swim up |
+| `wheel` | Turntable | Parts of the floor turned into a way |
+| `rails` | On Rails | Blocks that carry the player along their rails |
+| `twins` | Twins | Walkers that all obey the same press |
+| `sink` | Soft Ground | Ground that sinks behind the player |
+| `magnet` | Magnet | Metal blocks pulled and driven away |
+| `bubble` | Bubbles | Crates lifted by a bubble |
+| `bounce` | Bounce | Springs that throw a ball into a basket |
+| `wind` | Glide | Fans and high edges to glide from |
+| `rewind` | Rewind | Crates sent back to where they were pushed from |
+| `lift` | Lifts | Plates that hold up lifts |
+| `faces` | Color Cube | A cube whose layers turn until each side has one color |
+| `tetra` | Color Pyramid | The same with a pyramid |
+| `chess` | Checkmate | Mate in one to three moves |
+
+`climb` to `tetra` are played in 3D (`src/client/board/`).
 
 Each type lives in `src/client/types/<type>/` and `src/core/types/<type>.ts`,
 and is named only there and in the two registries
@@ -60,7 +115,8 @@ this.
 
 One file per level: `levels/<type>/<id>.json`. A new level is that one file,
 without `no` and `added`; `pnpm levels:stamp` writes them, once, after the
-merge. `pnpm dev` shows unstamped levels too; a build leaves them out.
+merge. It also gives each new level a door in `src/core/door-order.json` (see
+[Doors](#doors)): commit that file together with the levels. `pnpm dev` shows unstamped levels too; a build leaves them out.
 [CONTRIBUTING.md](./CONTRIBUTING.md) describes the file and each type's data.
 
 The client never loads the whole catalog: `scripts/level-data.ts` splits it
@@ -80,6 +136,25 @@ For a blind test, put boards into `<folder>/levels/<type>/<id>.json` and run
 and hides the difficulty on the level page. Give them all the same `difficulty`:
 the lists, the order, the numbers and the stars still follow it. The answers go
 into `verdicts/` here all the same.
+
+## Doors
+
+Every player opens the same doors in the same order, one after another. Behind
+each door is one official level; the page shows the door's number and the type,
+never which level it is. A level solved elsewhere has to be solved again at its
+door, but pays its stars only once.
+
+- Guests can open the first 3 doors. After signing in, these are in the account.
+- A door sells at most 3 hints. Both limits are in `src/core/doors.ts`.
+- A door is played as the level `door-<n>` (`door-7`): that id is in the plays,
+  the solves and the paid hints. Only the server knows the level behind it.
+
+The order is in `src/core/door-order.json`, a list of level ids: the first one is
+behind door 1. `pnpm levels:stamp` adds new levels at its end. A door that is
+there never changes, or players would have opened another level than the one
+behind it now; `pnpm levels:check` refuses such a change. Only the server may
+import the file (`src/worker/doors.ts`): in the client it would tell every
+player what is behind the doors.
 
 ## Level editor
 
