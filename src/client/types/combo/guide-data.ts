@@ -1,4 +1,4 @@
-import { beside, DIRS, topOf as heightIn } from "../../../core/room.ts";
+import { beside, DIRS } from "../../../core/room.ts";
 import {
   type Box,
   type ComboData,
@@ -14,7 +14,16 @@ import {
 import { stateOf } from "../../board/room.ts";
 import type { Dir } from "../../board/steps.ts";
 import type { DemoText, KeyRow, Sign } from "../../help/script.ts";
-import { type Came, cameOf, cellOf, facingOf, forceOf } from "./logic.ts";
+import {
+  type Came,
+  cameOf,
+  cellOf,
+  facingOf,
+  forceOf,
+  hasGone,
+  letterOn,
+  topAt,
+} from "./logic.ts";
 
 // The pure part of the Challenge Rooms guide: for each mechanic a made-up room
 // (not a level) with the play of the hand, and its rules with a small room each;
@@ -31,7 +40,7 @@ type Tap = { cell: number; z: number; on: "front" | "button" | "side" | "air" };
 export type Frame = {
   state: State;
   moves: string;
-  dir: Dir;
+  dir: Dir | readonly Dir[];
   came: Came | null;
   bump?: string;
   tap: Tap;
@@ -39,11 +48,11 @@ export type Frame = {
   ms: number;
 };
 
-const onTop = (
-  { floor, boxes }: State,
-  cell: number,
-  on: Tap["on"] = "front",
-): Tap => ({ cell, z: heightIn({ ground: [...floor] }, boxes, cell), on });
+const onTop = (state: State, cell: number, on: Tap["on"] = "front"): Tap => ({
+  cell,
+  z: topAt(state, cell),
+  on,
+});
 
 /** Before it moves: the hand does not go with the crate. */
 const onSide = (_hall: Hall, _now: State, { boxes }: State, n: number): Tap => {
@@ -60,6 +69,8 @@ const THINGS: Partial<
   rails: (hall, now, _, n) => onTop(now, cellOf(hall, now, `block ${n}`)),
   wheel: (hall, now, _, n) =>
     onTop(now, cellOf(hall, now, `hub ${n}`), "button"),
+  // Its walker is tapped, and the hand goes up with the water.
+  water: (_hall, now, _, cell) => onTop(now, cell),
 };
 
 /** On the one piece of metal of a demo; beside the walker on its first arrow. */
@@ -68,6 +79,18 @@ function onMetal(hall: Hall, before: State, from: number, dir: Dir): Tap {
   return beside(hall, from, dir) === cell
     ? { cell: beside(hall, cell, dir), z, on: "air" }
     : onTop(before, cell);
+}
+
+/** The cell a step leads to: of two, a free one where a tap means this way. */
+function nextTo(hall: Hall, before: State, dir: Dir, came: Came | null) {
+  const { walkers } = before;
+  const cells = walkers.flatMap(({ cell }, i) =>
+    came && !hasGone(came, i) ? [] : [beside(hall, cell, dir)],
+  );
+  const isClear = (cell: number) =>
+    letterOn(hall, before, `cell ${cell}`) === dir &&
+    !walkers.some((o) => o.cell === cell);
+  return cells.find(isClear) ?? cells[0] ?? 0;
 }
 
 /** Where the hand taps for `letter`; `came` is null when it is refused. */
@@ -79,7 +102,7 @@ function tapOf(hall: Hall, now: State, letter: string, came: Came | null) {
   if (came?.move.uses.includes("wind"))
     return onTop(now, now.walkers[0]?.cell ?? 0);
   const dir = DIRS.find((d) => d === letter);
-  if (dir) return onTop(before, beside(hall, from, dir));
+  if (dir) return onTop(before, nextTo(hall, before, dir, came));
   const { mechanic, n = 0 } = hall.taps.find((t) => t.letter === letter) ?? {};
   const tap = mechanic && THINGS[mechanic]?.(hall, now, before, n);
   return tap ?? onTop(now, from);
@@ -178,6 +201,14 @@ const lesson = ({
 /** All crates and metal, in the order in which a rule looks for one. */
 const BOXES = "BOC+-";
 const METAL = "+-";
+const WOOD = "BOC";
+
+/** What a `{box}` is called that is no crate; a walker is a weight as well. */
+const NAMES: Record<string, DemoText> = {
+  "+": { en: "metal block", vi: "khối kim loại" },
+  "-": { en: "metal block", vi: "khối kim loại" },
+  S: { en: "second walker", vi: "bạn kia" },
+};
 
 /** The first of some kinds of boxes that a level has. */
 const boxIn = (items: string, kinds: string): string | undefined =>
@@ -188,13 +219,12 @@ const boxIn = (items: string, kinds: string): string | undefined =>
  * kind `box`, its picture has a `B` for it, and an `M` for the level's metal.
  */
 function withBox(rule: Rule, box: string, metal = box): Rule {
-  const isMetal = METAL.includes(box);
-  const { en, vi } = rule.text;
+  const name = NAMES[box] ?? { en: "crate", vi: "thùng" };
   return {
     ...rule,
     text: {
-      en: en.replaceAll("{box}", isMetal ? "metal block" : "crate"),
-      vi: vi.replaceAll("{box}", isMetal ? "khối kim loại" : "thùng"),
+      en: rule.text.en.replaceAll("{box}", name.en),
+      vi: rule.text.vi.replaceAll("{box}", name.vi),
     },
     data: {
       ...rule.data,
@@ -206,7 +236,7 @@ function withBox(rule: Rule, box: string, metal = box): Rule {
 }
 
 /** What a lesson has to know of a level: all its items, and how far lifts go. */
-type Has = { items: string; up: number };
+type Has = { items: string; up: number; mechanics: readonly Mechanic[] };
 
 const PULLED: Rule = {
   text: {
@@ -265,7 +295,7 @@ function magnetLesson({ items }: Has): Lesson {
   });
 }
 
-/** How the box of the lift's demo gets onto the plate: pushed, or flown. */
+/** How metal gets onto the plate of the lift's demo: not pushed, but flown. */
 const HOLDS: Record<string, { items: string; play: string }> = {
   "+": { items: "+p.S", play: "!ULlLURR" },
   "-": { items: "p-.S", play: "!ULlLURR" },
@@ -273,8 +303,26 @@ const HOLDS: Record<string, { items: string; play: string }> = {
 
 /** The plate is pressed by what the level has, and its lifts go as far. */
 function liftLesson({ items, up }: Has): Lesson {
-  const box = boxIn(items, BOXES) ?? "B";
+  // Every level has an `S`, but only two walkers need no box for the plate.
+  const box = boxIn(items, `${BOXES}S`) ?? "B";
   const hold = HOLDS[box] ?? { items: `p${box}.S`, play: "!ULLURR" };
+  const low = 2 - up;
+  const demo =
+    box === "S"
+      ? {
+          // A wall holds one on the plate while the lift takes the other up.
+          data: { ground: ["3221", `${low}000`], items: [".F.S", "PSpF"], up },
+          play: "!UDLUR",
+        }
+      : {
+          // From the left the lift is one step up, but only while it is raised.
+          data: {
+            ground: [`01${low}3`, "0001"],
+            items: ["..PF", hold.items],
+            up,
+          },
+          play: hold.play,
+        };
   const rules: Rule[] = [
     {
       text: {
@@ -297,13 +345,7 @@ function liftLesson({ items, up }: Has): Lesson {
   ];
   return lesson({
     name: { en: "Lifts", vi: "Bệ nâng" },
-    // From the left the lift is one step up, but only while it is raised.
-    data: {
-      ground: [`01${2 - up}3`, "0001"],
-      items: ["..PF", hold.items],
-      up,
-    },
-    play: hold.play,
+    ...demo,
     text: {
       en: "While something stands on a plate, its lifts are up.",
       vi: "Khi có vật đè lên nút, các bệ của nó nâng lên.",
@@ -324,8 +366,193 @@ const tableWith = (items: string[], arms: string): ComboData => ({
   wheels: [{ x: 1, y: 1, middle: 0, arms }],
 });
 
+/** "a, b and c" */
+const listed = (names: readonly string[], and: string): string =>
+  names.join(", ").replace(/, ([^,]*)$/, ` ${and} $1`);
+
+/** What water puts out of use: the items, and what they are called. */
+const FLOODED: readonly (readonly [string, DemoText])[] = [
+  ["W", { en: "fans", vi: "quạt" }],
+  ["^>v<", { en: "springs", vi: "lò xo" }],
+  ["G", { en: "gems", vi: "ngọc" }],
+  ["012", { en: "valves", vi: "van" }],
+  ["F", { en: "flags", vi: "cờ" }],
+];
+
+/** What the water carries, and what of the level stays at the bottom. */
+function floatRule({ items, mechanics }: Has): Rule {
+  const wood = boxIn(items, WOOD);
+  const metal = boxIn(items, METAL);
+  const hasRails = mechanics.includes("rails");
+  const [en, vi] =
+    metal && hasRails
+      ? [
+          "Metal and blocks on rails sink.",
+          "Kim loại và khối trên ray thì chìm.",
+        ]
+      : metal
+        ? ["Metal sinks.", "Khối kim loại thì chìm."]
+        : hasRails
+          ? ["Blocks on rails sink.", "Khối trên ray thì chìm."]
+          : ["You swim over low floors.", "Bạn bơi qua được chỗ thấp."];
+  // Three cells at least, the block in the last one.
+  const loose = `S${wood ?? ""}${metal ?? ""}`.padEnd(hasRails ? 2 : 3, ".");
+  const row = hasRails ? `${loose}.` : loose;
+  return {
+    text: {
+      en: `Rising water lifts you${wood ? " and the crates" : ""}. ${en}`,
+      vi: `Nước dâng thì nâng bạn${wood ? " và thùng" : ""} lên. ${vi}`,
+    },
+    data: {
+      ground: ["0".repeat(row.length)],
+      items: [row],
+      water: 2,
+      ...(hasRails && {
+        rails: [{ x: loose.length, y: 0, z: 0, dir: "^", len: 1 }],
+      }),
+    },
+  };
+}
+
+function waterLesson(has: Has): Lesson {
+  // A level has a valve and a flag at least.
+  const names = FLOODED.filter(([chars]) => boxIn(has.items, chars));
+  const thing = boxIn(has.items, "W^>v<G") ?? "1";
+  const vi = listed(
+    names.map(([, name]) => name.vi),
+    "và",
+  );
+  return lesson({
+    name: { en: "Water", vi: "Nước" },
+    // Two steps up: the water makes it one, and that one is climbed.
+    data: { ground: ["0020", "0000"], items: ["..F.", ".1S."], water: 0 },
+    play: "!UL1RU",
+    text: {
+      en: "Turn a valve: the water lifts you near the flag.",
+      vi: "Xoay van để nước dâng, nâng bạn lên gần lá cờ.",
+    },
+    rules: [
+      {
+        text: {
+          en: "Unlike in Water Level, you can climb here: one step at most, also out of the water.",
+          vi: "Khác với trò Mực nước, ở đây bạn leo lên được một bậc, kể cả từ dưới nước.",
+        },
+        data: { ground: ["203"], items: [".S."], water: 1 },
+        signs: [
+          { kind: "yes", at: 0, z: 2 },
+          { kind: "no", at: 2, z: 3 },
+        ],
+      },
+      {
+        text: {
+          en: "Stand on a valve and tap yourself: the water goes to its number.",
+          vi: "Đứng lên van rồi chạm vào mình: nước lên hoặc xuống đúng số của van.",
+        },
+        data: { ground: ["110"], items: ["S1."], water: 1 },
+        moves: "R",
+      },
+      floatRule(has),
+      {
+        text: {
+          en: `Under water, ${listed(
+            names.map(([, name]) => name.en),
+            "and",
+          )} do nothing until they are dry again.`,
+          vi: `${vi.charAt(0).toUpperCase()}${vi.slice(1)} bị ngập thì không dùng được, tới khi nước rút.`,
+        },
+        data: { ground: ["200"], items: [`S${thing}F`], water: 1 },
+        signs: [
+          { kind: "no", at: 1, z: 1.7 },
+          { kind: "no", at: 2, z: 1.7 },
+        ],
+      },
+    ],
+  });
+}
+
+/** One of two walkers on a thing that a tap on them uses. */
+const USED: Partial<Record<Mechanic, Omit<Rule, "text">>> = {
+  water: { data: { ground: ["0000"], items: ["S.S1"], water: 0 }, moves: "R" },
+  bubble: { data: { ground: ["0000"], items: ["S.SO"] }, moves: "R" },
+  rewind: {
+    data: { ground: ["0000"], items: ["S.SC"] },
+    box: { was: { cell: 2, z: 0 } },
+    moves: "R",
+  },
+  rails: {
+    data: {
+      ground: ["0000"],
+      items: ["S.S."],
+      rails: [{ x: 3, y: 0, z: 0, dir: "^", len: 1 }],
+    },
+    moves: "R",
+  },
+  wheel: { data: tableWith(["...S", "..S.", "...."], "-0-0") },
+};
+
+function twinsLesson({ mechanics }: Has): Lesson {
+  const used = mechanics.flatMap((m) => USED[m] ?? [])[0];
+  return lesson({
+    name: { en: "Twins", vi: "Song sinh" },
+    // Two steps up is too high for either, which makes a head the step.
+    data: { ground: ["2222", "0000"], items: ["...F", "SS.F"] },
+    play: "!URRRU",
+    text: {
+      en: "One press moves both. Bring each one to a flag.",
+      vi: "Cả hai luôn cùng đi. Đưa mỗi bạn tới một lá cờ.",
+    },
+    rules: [
+      {
+        text: {
+          en: "Both go the same way at the same time. Whoever is blocked stays put.",
+          vi: "Cả hai luôn đi cùng một hướng, cùng một lúc. Ai bị chặn thì đứng yên.",
+        },
+        data: { ground: ["0002"], items: ["S.S."] },
+        signs: [
+          { kind: "go", from: [0.85, 0.4], to: [1.6, 0.4] },
+          { kind: "no", at: 3, z: 2 },
+        ],
+      },
+      {
+        text: {
+          en: "When one is blocked, the other can climb onto its head, and from there one step higher.",
+          vi: "Khi một bạn bị chặn, bạn kia leo được lên đầu bạn ấy, rồi từ đó lên cao thêm một bậc.",
+        },
+        data: { ground: ["002"], items: ["SS."] },
+        moves: "R",
+        signs: [{ kind: "go", from: [1.55, 2.1], to: [2.5, 2.1] }],
+      },
+      {
+        text: {
+          en: "Each has to stand at a flag, any of them. On the other's head it does not count.",
+          vi: "Mỗi bạn phải đứng ở một lá cờ, cờ nào cũng được. Đứng trên đầu bạn kia thì không tính.",
+        },
+        data: { ground: ["0000"], items: ["SFSF"] },
+        moves: "R",
+        signs: [
+          { kind: "yes", at: 0.9, z: 0.5 },
+          { kind: "yes", at: 2.9, z: 0.5 },
+        ],
+      },
+      ...(used
+        ? [
+            {
+              ...used,
+              text: {
+                en: "Tap one of the two to use the thing under its feet.",
+                vi: "Chạm vào một bạn để dùng thứ nằm dưới chân bạn ấy.",
+              },
+            },
+          ]
+        : []),
+    ],
+  });
+}
+
 /** A mechanic without a lesson has no tab. */
 const LESSONS: Partial<Record<Mechanic, Lesson | ((has: Has) => Lesson)>> = {
+  water: waterLesson,
+  twins: twinsLesson,
   crate: lesson({
     name: { en: "Crates", vi: "Thùng" },
     // Two steps up is too high, which makes the crate a step.
@@ -647,6 +874,178 @@ const TOGETHER: readonly (Rule & {
   boxes?: string;
 })[] = [
   {
+    pair: ["lift", "twins"],
+    text: {
+      en: "While one stands on the plate, the lifts are up for the other. Keep that one there: let an edge or a wall hold it back.",
+      vi: "Một bạn đứng trên nút thì bệ nâng lên cho bạn kia. Muốn bạn trên nút không rời đi, hãy để mép bàn hay tường chặn lại.",
+    },
+    data: { ground: ["0000"], items: ["pSPS"], up: 1 },
+    moves: "L",
+  },
+  {
+    pair: ["rewind", "twins"],
+    text: {
+      en: "When a crate goes back, it takes along the one on top, and the other stays. It can't go back while someone stands on its old place.",
+      vi: "Khi quay về, thùng chở theo bạn đứng trên nóc, bạn kia ở lại. Có ai đứng ở chỗ cũ của thùng thì nó không về được.",
+    },
+    data: { ground: ["0000"], items: ["S.SC"] },
+    box: { was: { cell: 2, z: 0 } },
+    signs: [{ kind: "no", at: 2, z: 1.7 }],
+  },
+  {
+    pair: ["wheel", "twins"],
+    text: {
+      en: "The turntable takes along whoever stands on an arm. Leave one beside it and turn it: only the other one is brought round.",
+      vi: "Bàn xoay chở bạn nào đang đứng trên tay đỡ. Để một bạn đứng ngoài rồi xoay, thì chỉ bạn kia được đưa sang chỗ khác.",
+    },
+    data: tableWith(["...S", "....", ".S.."], "--00"),
+  },
+  {
+    pair: ["bubble", "twins"],
+    text: {
+      en: "Let one climb onto a crate, then blow its bubble: this one gets a step higher, and the other stays below.",
+      vi: "Cho một bạn leo lên thùng rồi thổi bong bóng: bạn ấy lên cao thêm một bậc, còn bạn kia vẫn ở dưới.",
+    },
+    data: { ground: ["0000"], items: ["S.SO"] },
+    moves: "R1",
+  },
+  {
+    pair: ["rails", "twins"],
+    text: {
+      en: "A block takes along the one on top. It won't start while the other one is in its way, so bring that one aside first.",
+      vi: "Khối chở theo bạn đứng trên nóc. Bạn kia đang chắn đường thì khối không chạy, nên hãy đưa bạn ấy tránh ra trước.",
+    },
+    data: {
+      ground: ["0000"],
+      items: ["S..S"],
+      rails: [{ x: 1, y: 0, z: 0, dir: "R", len: 2 }],
+    },
+    moves: "R",
+    signs: [{ kind: "no", at: 2, z: 0.6 }],
+  },
+  {
+    pair: ["spring", "twins"],
+    text: {
+      en: "A spring throws only the one who steps onto it, the other goes just one step. That way one of you gets up high and the other stays below.",
+      vi: "Lò xo chỉ hất bạn nào bước lên nó, bạn kia chỉ đi một bước. Nhờ vậy một bạn lên được chỗ cao, còn bạn kia vẫn ở dưới.",
+    },
+    data: { ground: ["0020"], items: ["S>.S"] },
+    signs: [{ kind: "go", from: [1.4, 0.4], to: [2.4, 2.2] }],
+  },
+  {
+    pair: ["sink", "twins"],
+    text: {
+      en: "A cell with dots sinks once for each of you who leaves it, so two steps when both walk across. Is one step enough? Lead only one of you over it.",
+      vi: "Ô có chấm lún một bậc mỗi khi có một bạn rời nó, cả hai đi qua thì lún hai bậc. Chỉ cần lún một bậc thì cho một bạn đi qua thôi.",
+    },
+    data: { ground: ["2222"], items: ["SS.."], soft: [".#.."] },
+    moves: "RR",
+    signs: [{ kind: "move", from: [1.5, 2.1], to: [1.5, 0.5] }],
+  },
+  {
+    pair: ["water", "rails"],
+    text: {
+      en: "Blocks run under water too, but not while you float over the block or its rail. Swim aside first, then tap the block.",
+      vi: "Khối chìm dưới nước vẫn chạy được, trừ khi bạn đang nổi phía trên khối hay ray của nó. Hãy bơi tránh ra rồi mới chạm khối.",
+    },
+    data: {
+      ground: ["0000"],
+      items: ["S..."],
+      water: 2,
+      rails: [{ x: 1, y: 0, z: 0, dir: "R", len: 2 }],
+    },
+    moves: "RR",
+    signs: [{ kind: "no", at: 1, z: 1.5 }],
+  },
+  {
+    pair: ["water", "magnet"],
+    text: {
+      en: "Metal lies at the bottom, where the magnet can't reach it while you swim. Let the water out until you stand as high as the metal.",
+      vi: "Kim loại nằm dưới đáy, bạn đang bơi thì nam châm không với tới. Hãy xoay van cho nước rút, tới khi bạn đứng ngang bậc với nó.",
+    },
+    data: { ground: ["0000"], items: ["S.M."], water: 1 },
+    signs: [{ kind: "no", at: 1, z: 1.4 }],
+  },
+  {
+    pair: ["water", "rewind"],
+    text: {
+      en: "A crate can go back only when the water at its old place is as high as it was at the push. If it is not, turn a valve first.",
+      vi: "Thùng chỉ quay về được khi nước ở chỗ cũ vẫn cao như lúc bạn đẩy. Nếu nước đã lên hoặc xuống, hãy xoay van lại trước.",
+    },
+    data: { ground: ["0000"], items: ["S.C."], water: 1 },
+    box: { was: { cell: 1, z: 0 } },
+    signs: [{ kind: "no", at: 1, z: 1.4 }],
+  },
+  {
+    pair: ["water", "lift"],
+    boxes: WOOD,
+    text: {
+      en: "A floating crate does not press the plate under it. Let the water out: the crate comes down onto the plate, and the lifts go up.",
+      vi: "Thùng đang nổi thì không đè được nút ở dưới. Hãy xoay van cho nước rút: thùng hạ xuống đè lên nút và bệ nâng lên.",
+    },
+    data: { ground: ["0000"], items: ["SBpP"], up: 1, water: 1 },
+    box: { cell: 2 },
+  },
+  {
+    pair: ["water", "lift"],
+    boxes: METAL,
+    text: {
+      en: "When a plate is under water, you float above it and can't press it. Metal sinks onto it and keeps the lifts up.",
+      vi: "Khi nút bị ngập, bạn nổi phía trên nên không đè được. Khối kim loại chìm xuống nút thì giữ được bệ trên cao.",
+    },
+    data: { ground: ["0000"], items: ["SBpP"], up: 2, water: 1 },
+    box: { cell: 2 },
+    moves: "R",
+  },
+  {
+    pair: ["water", "bubble"],
+    text: {
+      en: "When the water goes down, a crate in its bubble stays up. So let the water lift the crate, tap it, and then let the water out.",
+      vi: "Khi nước rút, thùng trong bong bóng vẫn ở trên cao. Vậy hãy để nước nâng thùng lên, chạm vào thùng, rồi mới cho nước rút.",
+    },
+    data: { ground: ["220"], items: ["S0O"], water: 1 },
+    moves: "R12",
+  },
+  {
+    pair: ["water"],
+    boxes: WOOD,
+    text: {
+      en: "When the water rises, crates float up with it. Push a crate while it floats, and it gets onto a higher floor.",
+      vi: "Khi nước dâng, thùng cũng nổi lên theo. Đẩy thùng lúc nó đang nổi thì đưa được nó lên chỗ cao hơn.",
+    },
+    data: { ground: ["0011"], items: ["SB.."], water: 1 },
+    signs: [{ kind: "move", from: [2.05, 1.5], to: [2.75, 1.5] }],
+  },
+  {
+    pair: ["twins"],
+    boxes: WOOD,
+    text: {
+      en: "Nothing can be pushed onto a walker. When one is stuck right behind a crate, the other climbs onto the crate instead.",
+      vi: "Không đẩy được thùng vào chỗ có người. Khi một bạn bị kẹt ngay sau thùng, bạn kia sẽ leo lên nóc thùng.",
+    },
+    data: { ground: ["000"], items: ["SBS"] },
+    signs: [{ kind: "go", from: [0.6, 1.2], to: [1.4, 1.2] }],
+  },
+  {
+    pair: ["water", "sink"],
+    text: {
+      en: "When you swim over a cell with dots, it does not sink. So flood a cell that has to stay as high as it is.",
+      vi: "Khi bạn bơi qua ô có chấm, ô đó không lún. Vậy ô nào cần giữ nguyên độ cao thì hãy cho nước ngập lên trước.",
+    },
+    data: { ground: ["111"], items: ["S.."], soft: [".#."], water: 2 },
+    signs: [{ kind: "go", from: [0.85, 2.4], to: [1.6, 2.4] }],
+  },
+  {
+    pair: ["water", "twins"],
+    text: {
+      en: "Bring one onto the valve and the other to a high wall. Turn the valve: the water lifts the other one, and it can climb out.",
+      vi: "Đưa một bạn lên van, bạn kia đứng cạnh tường cao. Xoay van thì nước nâng bạn kia lên, và bạn ấy leo ra được.",
+    },
+    data: { ground: ["1102"], items: ["S1S."], water: 0 },
+    moves: "R1",
+    signs: [{ kind: "go", from: [2.6, 2.1], to: [3.5, 2.1] }],
+  },
+  {
     pair: ["rewind", "lift"],
     text: {
       en: "Push the crate past the plate and stand on the lift. Tap the crate: it goes back, and the lift takes you up.",
@@ -826,6 +1225,24 @@ const TOGETHER: readonly (Rule & {
     moves: "RRL",
     signs: [{ kind: "move", from: [0.5, 1.3], to: [0.5, 0.3] }],
   },
+  {
+    pair: ["water", "spring"],
+    text: {
+      en: "When a spring is under water, you swim over it and it does not throw you. Turn a valve first, until the spring is dry.",
+      vi: "Khi lò xo bị ngập, bạn chỉ bơi qua chứ nó không hất bạn lên. Hãy xoay van cho nước rút khỏi lò xo trước.",
+    },
+    data: { ground: ["000"], items: ["S>."], water: 1 },
+    signs: [{ kind: "no", at: 1, z: 1.4 }],
+  },
+  {
+    pair: ["water", "wind"],
+    text: {
+      en: "When a fan is under water, it stands still and does not lift you. Turn a valve first, until the fan is dry.",
+      vi: "Khi quạt bị ngập, nó đứng yên và không nâng bạn lên. Hãy xoay van cho nước rút khỏi quạt trước.",
+    },
+    data: { ground: ["000"], items: ["SW."], water: 1 },
+    signs: [{ kind: "no", at: 1, z: 1.4 }],
+  },
 ];
 
 /** The title of these rules. */
@@ -833,7 +1250,7 @@ export const TITLE: DemoText = { en: "Together", vi: "Kết hợp" };
 
 /** What always shows above the tabs, and what more where there are gems. */
 export const NEEDED: DemoText = {
-  en: "To reach the flag, you need every kind of thing here.",
+  en: "To win, you need every kind of thing here.",
   vi: "Phải dùng đủ mọi loại đồ trong phòng mới tới được cờ.",
 };
 export const GEMS: DemoText = {
@@ -855,7 +1272,11 @@ export function guideOf(data: unknown): {
   const mechanics = level
     ? mechanicsOf(level)
     : MECHANICS.filter((m) => USUAL.includes(m));
-  const has = { items: level?.items.join("") ?? "", up: level?.up ?? 1 };
+  const has = {
+    items: level?.items.join("") ?? "",
+    up: level?.up ?? 1,
+    mechanics,
+  };
   const [pusher, crate = ""] =
     PUSHED.find(([m]) => mechanics.includes(m)) ?? [];
   const lessons = mechanics.flatMap((m): Lesson | [] => {
@@ -866,13 +1287,15 @@ export function guideOf(data: unknown): {
       ? { ...own, rules: [withBox(PUSH, crate), ...own.rules] }
       : own;
   });
-  // Where there is room for it, so that no tab gets long.
-  const walked = mechanics.includes("wind")
-    ? -1
-    : Math.max(
-        0,
-        lessons.findIndex(({ rules }) => rules.length < MAX_RULES),
-      );
+  // Where there is room for it, so that no tab gets long. The water has a rule of
+  // its own for it.
+  const walked =
+    mechanics.includes("wind") || mechanics.includes("water")
+      ? -1
+      : Math.max(
+          0,
+          lessons.findIndex(({ rules }) => rules.length < MAX_RULES),
+        );
   return {
     lessons: lessons.map((one, n) =>
       n === walked ? { ...one, rules: [...one.rules, ON_FOOT] } : one,
@@ -883,12 +1306,12 @@ export function guideOf(data: unknown): {
         ? [withBox(rule, box, boxIn(has.items, METAL))]
         : [];
     }).slice(0, MAX_TOGETHER),
-    hasGems: level?.items.join("").includes("G") ?? true,
+    hasGems: level ? has.items.includes("G") : true,
   };
 }
 
-/** Keyboard play, for How to play on computers (keys as on the caps). */
-export const KEYS: readonly KeyRow[] = [
+/** Keyboard play (keys as on the caps); `for`: only with one of these. */
+const KEYS: readonly (KeyRow & { for?: readonly Mechanic[] })[] = [
   {
     keys: ["←", "↑", "→", "↓"],
     text: { en: "Walk or glide that way", vi: "Đi hoặc lượn hướng đó" },
@@ -898,15 +1321,23 @@ export const KEYS: readonly KeyRow[] = [
     text: { en: "The same as the arrows", vi: "Giống các phím mũi tên" },
   },
   {
+    keys: ["T"],
+    text: { en: "Turn the valve you stand on", vi: "Xoay van dưới chân" },
+    for: ["water"],
+  },
+  {
     keys: ["Shift", "←", "↑", "→", "↓"],
     text: {
       en: "Use the magnet that way",
       vi: "Dùng nam châm về hướng đó",
     },
+    for: ["magnet"],
   },
   {
     keys: ["1", "2", "3"],
     text: { en: "Use the thing with that number", vi: "Dùng thứ mang số đó" },
+    // Not the valves, whose number is that of the water.
+    for: ["bubble", "rewind", "rails", "wheel"],
   },
   {
     keys: ["Q", "E"],
@@ -924,3 +1355,14 @@ export const KEYS: readonly KeyRow[] = [
     text: { en: "Take the last step back", vi: "Lùi lại một bước" },
   },
 ];
+
+/** The keys of a level, for How to play on computers. */
+export function keysOf(data: unknown): readonly KeyRow[] {
+  const mechanics =
+    levelProblem(data) === undefined
+      ? mechanicsOf(data as ComboData)
+      : MECHANICS;
+  return KEYS.filter(
+    (row) => row.for?.some((m) => mechanics.includes(m)) ?? true,
+  );
+}

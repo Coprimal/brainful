@@ -121,10 +121,10 @@ export type ArtProps = { size?: number };
 
 export type ViewModule = { default: ComponentType<ViewProps> };
 /** `keys`: the type's keyboard help rows, shown on computers only (empty for
- * a type with no keyboard play). */
+ * a type with no keyboard play); a function where they depend on the level. */
 export type GuideModule = {
   default: ComponentType<GuideProps>;
-  keys: readonly KeyRow[];
+  keys: readonly KeyRow[] | ((data: unknown) => readonly KeyRow[]);
 };
 
 export type ClientType = {

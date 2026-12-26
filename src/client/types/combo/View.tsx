@@ -8,9 +8,11 @@ import {
   hallOf,
   heightOf,
   levelProblem,
+  MAX_WATER,
   type Mechanic,
   type State,
 } from "../../../core/types/combo-sim.ts";
+import { Gauge } from "../../board/parts/gauge";
 import { type Look, RoomBoard } from "../../board/RoomBoard";
 import { addMessages, useT } from "../../i18n";
 import { usePrefs } from "../../store/prefs.ts";
@@ -21,10 +23,16 @@ import {
   cellOf,
   crateLetter,
   facingOf,
+  flagsTaken,
   forceOf,
   glidden,
+  hasWater,
+  isAfloat,
+  isDry,
+  letterOf,
   letterOn,
   under,
+  valveLetter,
   whyNot,
 } from "./logic.ts";
 import { Beam, itemsOf, topOf, Ways, WaysBack } from "./Shapes.tsx";
@@ -36,6 +44,8 @@ addMessages({
     "combo.keys":
       "Challenge Rooms board. Arrow keys or W, A, S, D walk one step; {keys} uses the thing with that number; Backspace takes it back.",
     "combo.shift": "With Shift the arrow keys use the magnet that way.",
+    "combo.valves": "T, Enter or Space turns the valve you stand on.",
+    "combo.both": "Each step key moves both walkers the same way.",
     "combo.walk": "Walked.",
     "combo.push": "Pushed a crate.",
     "combo.pushed": "Pushed crate {n}.",
@@ -50,6 +60,7 @@ addMessages({
     "combo.ride": "Crate {n} went back with you on it.",
     "combo.pulled": "The block came to you.",
     "combo.driven": "The block flew away.",
+    "combo.water": "Turned the valve: the water stands at {n}.",
     "combo.none": "The magnet moves nothing that way.",
     "combo.0.up": "The lifts with a diamond went up.",
     "combo.0.down": "The lifts with a diamond went down.",
@@ -67,6 +78,9 @@ addMessages({
     "combo.at": "Row {row}, column {col}, height {z}.",
     "combo.fan": "Over a fan.",
     "combo.soft": "Soft cell.",
+    "combo.swim": "Swimming.",
+    "combo.on": "Valve {n}.",
+    "combo.flags": "Flags taken: {n} of {all}.",
   },
   vi: {
     "combo.board":
@@ -74,6 +88,8 @@ addMessages({
     "combo.keys":
       "Bàn Phòng thử thách. Phím mũi tên hoặc W, A, S, D để đi từng bước; {keys} để dùng thứ mang số đó; Backspace để lùi lại.",
     "combo.shift": "Giữ thêm Shift để dùng nam châm về hướng phím mũi tên.",
+    "combo.valves": "T, Enter hoặc phím cách để xoay van dưới chân.",
+    "combo.both": "Mỗi lần bấm, cả hai cùng đi một hướng.",
     "combo.walk": "Đã đi.",
     "combo.push": "Đã đẩy thùng.",
     "combo.pushed": "Đã đẩy thùng {n}.",
@@ -88,6 +104,7 @@ addMessages({
     "combo.ride": "Thùng {n} đã quay về, chở theo bạn.",
     "combo.pulled": "Khối đã bay tới cạnh bạn.",
     "combo.driven": "Khối đã bay ra xa.",
+    "combo.water": "Đã xoay van: nước ở mức {n}.",
     "combo.none": "Nam châm không dời được gì về hướng đó.",
     "combo.0.up": "Các bệ hình thoi đã nâng lên.",
     "combo.0.down": "Các bệ hình thoi đã hạ xuống.",
@@ -105,6 +122,9 @@ addMessages({
     "combo.at": "Hàng {row}, cột {col}, độ cao {z}.",
     "combo.fan": "Đang ở trên quạt.",
     "combo.soft": "Ô lún được.",
+    "combo.swim": "Đang bơi.",
+    "combo.on": "Van số {n}.",
+    "combo.flags": "Đã tới {n} trên {all} lá cờ.",
   },
 });
 
@@ -120,7 +140,9 @@ const DID: Partial<Record<Mechanic, Event>> = {
   rails: () => "combo.move",
   bubble: (_, { move }) => (move.state.up < 0 ? "combo.pop" : "combo.up"),
   rewind: (_, { before, move }) =>
-    before.at === move.state.at ? "combo.back" : "combo.ride",
+    before.walkers.some((o, i) => o.cell !== move.state.walkers[i]?.cell)
+      ? "combo.ride"
+      : "combo.back",
   magnet: ({ boxes }, { move }) =>
     boxes[Number(Object.keys(move.trace.boxes)[0])]?.kind === "+"
       ? "combo.pulled"
@@ -162,16 +184,30 @@ function ComboBoard({ play, hall }: { play: ViewProps; hall: Hall }) {
     return last.current.came;
   };
 
+  /** Where a walker is, and what is special there. */
+  const placeOf = (state: State, me: State["walkers"][number]) => {
+    const { cell } = me;
+    const z = heightOf(hall, state, me);
+    return [
+      t("combo.at", {
+        row: String(Math.floor(cell / hall.w) + 1),
+        col: String((cell % hall.w) + 1),
+        z: String(z),
+      }),
+      z > me.z && t("combo.fan"),
+      hall.soft.includes(cell) && me.z > 0 && t("combo.soft"),
+      isAfloat(state, me) && t("combo.swim"),
+      letterOf(hall, "water", cell) !== undefined &&
+        isDry(state, cell) &&
+        t("combo.on", { n: hall.items[cell] ?? "" }),
+    ];
+  };
+
   const say = ({ state, moves, before }: Look<State>) => {
     const letter = moves.slice(-1);
     const came = before && cameOf(hall, before, letter);
     if (!came) return "";
     const { uses } = came.move;
-    const [was, me] = [before, state].map((s) => s.walkers[0]) as [
-      State["walkers"][number],
-      State["walkers"][number],
-    ];
-    const z = heightOf(hall, state, me);
     const isStep = DIRS.some((dir) => dir === letter);
     const pushed = isStep ? shifted(came) : -1;
     const digit = crateLetter(hall, pushed);
@@ -185,6 +221,7 @@ function ComboBoard({ play, hall }: { play: ViewProps; hall: Hall }) {
       uses.includes("wind") &&
         t("combo.glide", { n: String(glidden(hall, came)) }),
       uses.includes("spring") && t("combo.thrown"),
+      uses.includes("water") && t("combo.water", { n: String(state.water) }),
       state.left.length < before.left.length &&
         t("combo.gem", { n: String(state.left.length) }),
     ].filter(Boolean);
@@ -194,21 +231,29 @@ function ComboBoard({ play, hall }: { play: ViewProps; hall: Hall }) {
         (isUp, n) =>
           isUp !== before.raised[n] && t(`combo.${n}.${isUp ? "up" : "down"}`),
       ),
-      uses.includes("sink") &&
-        t("combo.sank", { z: String(state.floor[was.cell]) }),
-      t("combo.at", {
-        row: String(Math.floor(me.cell / hall.w) + 1),
-        col: String((me.cell % hall.w) + 1),
-        z: String(z),
-      }),
-      z > me.z && t("combo.fan"),
-      hall.soft.includes(me.cell) && me.z > 0 && t("combo.soft"),
+      ...hall.soft.map(
+        (cell) =>
+          state.floor[cell] !== before.floor[cell] &&
+          t("combo.sank", { z: String(state.floor[cell]) }),
+      ),
+      ...state.walkers.flatMap((me) => placeOf(state, me)),
+      state.walkers.length > 1 &&
+        t("combo.flags", {
+          n: String(flagsTaken(hall, state)),
+          all: String(hall.flags.length),
+        }),
     ]
       .filter(Boolean)
       .join(" ");
   };
 
   const keys = hall.taps.map(({ letter }) => letter);
+  // The number on a valve is that of the water, not its key.
+  const named = hall.taps
+    .filter(({ mechanic }) => mechanic !== "water")
+    .map(({ letter }) => letter);
+  const isWet = hasWater(hall);
+  const isTwo = hall.starts.length > 1;
   return (
     <RoomBoard
       play={play}
@@ -218,9 +263,11 @@ function ComboBoard({ play, hall }: { play: ViewProps; hall: Hall }) {
       top={topOf(hall)}
       hasAir={hall.fans.length > 0}
       name={[
-        keys.length
-          ? t("combo.keys", { keys: keys.join(", ") })
+        named.length
+          ? t("combo.keys", { keys: named.join(", ") })
           : t("combo.board"),
+        isWet && t("combo.valves"),
+        isTwo && t("combo.both"),
         hall.hasMagnet && t("combo.shift"),
       ]
         .filter(Boolean)
@@ -239,12 +286,20 @@ function ComboBoard({ play, hall }: { play: ViewProps; hall: Hall }) {
       }}
       under={(state) => under(hall, state)}
       cellOf={(state, id) => cellOf(hall, state, id)}
-      letterOfTap={(state, id) => letterOn(hall, state, id)}
-      letterOfKey={(_, e) => (keys.includes(e.key) ? e.key : undefined)}
+      letterOfTap={(state, id, last) => letterOn(hall, state, id, last)}
+      letterOfKey={(state, e) =>
+        isWet && ["t", "enter", " "].includes(e.key.toLowerCase())
+          ? valveLetter(hall, state)
+          : keys.includes(e.key)
+            ? e.key
+            : undefined
+      }
+      hasArrows={isTwo}
       letterOfShift={hall.hasMagnet ? (dir) => FORCE[dir] : undefined}
       items={(look) =>
         itemsOf(hall, look.state, {
           dir: facingOf(hall, look.moves),
+          moves: look.moves,
           bump: look.bump,
           came: cameBy(look),
           since: last.current.since,
@@ -279,6 +334,10 @@ function ComboBoard({ play, hall }: { play: ViewProps; hall: Hall }) {
             )
           : undefined
       }
-    />
+    >
+      {isWet
+        ? ({ state }) => <Gauge water={state.water} max={MAX_WATER} />
+        : undefined}
+    </RoomBoard>
   );
 }

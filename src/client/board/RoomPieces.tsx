@@ -1,7 +1,8 @@
 import type { ComponentChildren } from "preact";
-import { useId } from "preact/hooks";
+import { useId, useLayoutEffect, useRef } from "preact/hooks";
 import { BASE, cellBox, type Dir, UNIT } from "../../core/iso.ts";
 import { BOX_INSET } from "../../core/room.ts";
+import { prefersStill } from "../help/script.ts";
 import { facesOf, line, type OnFace, xy } from "./faces.ts";
 import { type At, type IsoItem, roundness } from "./IsoPicture";
 import { DELTA } from "./steps";
@@ -22,8 +23,13 @@ const POLE_HIGH = 1.45;
 
 const n = (v: number) => v.toFixed(1);
 
-/** A refused step: the walker leans that way and comes back. */
-export type Bump = { dir: Dir; n: number };
+/**
+ * A refused step: the walker leans that way and comes back. `since`: when that
+ * was, if others move at the same time.
+ */
+export type Bump = { dir: Dir; n: number; since?: number | undefined };
+
+const EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
 
 type Wear = {
   /** The way it looks. */
@@ -52,6 +58,18 @@ export function Planks({ at }: { at: At }) {
       d={`M${p(a, a)}L${p(b, a)}L${p(b, b)}L${p(a, b)}ZM${p(a, b)}L${p(b, a)}`}
     />
   );
+}
+
+/** The line of the water round a crate that floats, where it is in sight. */
+export function Waterline({ at }: { at: At }) {
+  const [a, b] = [-0.06, 1.06 - 2 * BOX_INSET];
+  const [, ...front] = [
+    at(a, a, 0),
+    at(a, b, 0),
+    at(b, a, 0),
+    at(b, b, 0),
+  ].sort((p, q) => p.y - q.y);
+  return <path class="room-ring" d={line(front.sort((p, q) => p.x - q.x))} />;
 }
 
 /** The top turned by quarters until what is written on it can be read. */
@@ -201,6 +219,19 @@ function Walker(props: Wear & { at: At }) {
   };
   const look = toward(dir, 0.11);
   const lean = bump ? toward(bump.dir, 0.14) : { x: 0, y: 0 };
+  const since = bump?.since;
+  const body = useRef<SVGGElement>(null);
+  // As the class `is-on` does, which starts again each time that others change
+  // the order in which the pieces are drawn.
+  useLayoutEffect(() => {
+    if (since === undefined || prefersStill()) return;
+    const by = `translate(${lean.x}px, ${lean.y}px)`;
+    const run = body.current?.animate(
+      [{ easing: EASE }, { transform: by, offset: 0.4, easing: EASE }, {}],
+      { duration: 160 },
+    );
+    if (run) run.currentTime = performance.now() - since;
+  }, [since]); // eslint-disable-line
   const r = R * UNIT;
   /** How far its round foot and the scarf bend down. */
   const flat = roundness(at);
@@ -209,7 +240,8 @@ function Walker(props: Wear & { at: At }) {
     <g transform={`translate(${n(p.x)} ${n(p.y)})`}>
       <g
         key={bump?.n ?? 0}
-        class={bump ? "room-nudge is-on" : "room-nudge"}
+        ref={body}
+        class={bump && since === undefined ? "room-nudge is-on" : "room-nudge"}
         style={{ "--nx": `${n(lean.x)}px`, "--ny": `${n(lean.y)}px` }}
       >
         <defs>

@@ -9,7 +9,8 @@ const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 describe("keyboard help", () => {
   for (const [type, entry] of Object.entries(clientTypes)) {
     it(`${type}: short rows with key caps in both locales`, async () => {
-      const { keys: rows } = await entry.guide();
+      const { keys } = await entry.guide();
+      const rows = typeof keys === "function" ? keys(undefined) : keys;
       expect(rows.length).toBeGreaterThan(0);
       for (const row of rows) {
         expect(row.keys.length).toBeGreaterThan(0);

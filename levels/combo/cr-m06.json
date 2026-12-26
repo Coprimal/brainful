@@ -1,0 +1,44 @@
+{
+  "id": "cr-m06",
+  "type": "combo",
+  "difficulty": "medium",
+  "no": 15,
+  "prompt": {
+    "en": "One press moves you both. Climb onto a head, push the crate and send it back to its old place, then bring each one to a flag.",
+    "vi": "Mỗi lần nhấn, cả hai cùng đi. Leo lên đầu bạn kia, đẩy thùng và cho nó quay về chỗ cũ, rồi đưa mỗi bạn tới một lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "At the start, the one down in the pit can't get out alone. The crate stands one step higher, so from the floor it can be neither pushed nor climbed. The other one has to come down and help.",
+      "vi": "Lúc đầu, bạn ở dưới hố không tự ra được. Chiếc thùng nằm trên ô cao hơn một bậc nên đứng dưới sàn không đẩy được, cũng không leo lên được. Bạn kia phải xuống giúp."
+    },
+    {
+      "en": "Take care while the crate lies on the raised cell in the pit: if you two stand on the floor on either side of it, neither can move any more.",
+      "vi": "Cẩn thận khi thùng nằm trên ô cao dưới hố: nếu hai bạn đứng dưới sàn ở hai bên thùng thì cả hai không đi đâu được nữa."
+    },
+    {
+      "en": "Once only one is left in the pit, there is no head to climb onto. The only way out is from the top of the crate on the raised cell. You get up there only by riding on the crate when it goes back.",
+      "vi": "Khi dưới hố chỉ còn một bạn thì không còn đầu ai để leo lên. Lối ra duy nhất là từ nóc thùng nằm trên ô cao, và chỉ lên đó được bằng cách đứng trên thùng khi nó quay về."
+    }
+  ],
+  "data": {
+    "ground": [
+      "11000",
+      "22000",
+      "33033",
+      "33333",
+      "33010"
+    ],
+    "items": [
+      ".....",
+      ".....",
+      "....F",
+      "...SF",
+      "...CS"
+    ]
+  }
+}

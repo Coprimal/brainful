@@ -13,6 +13,7 @@ import {
   type Hall,
   heightOf,
   LIFT,
+  MAX_WATER,
   type Mechanic,
   type State,
 } from "../../../core/types/combo-sim.ts";
@@ -21,6 +22,7 @@ import type { IsoItem } from "../../board/IsoPicture";
 import {
   moveMs,
   QUARTER_MS,
+  riseMs,
   type Spot as Shift,
   viaMs,
 } from "../../board/isoTurn.ts";
@@ -37,6 +39,13 @@ import {
 import { BackArrows, BackSigns, copyOn } from "../../board/parts/rewind";
 import { softOn } from "../../board/parts/sink";
 import { Plate } from "../../board/parts/spring";
+import {
+  SUNK_HIGH,
+  surfaceOn,
+  valveOn,
+  valveWheelOn,
+  waterOn,
+} from "../../board/parts/water";
 import { wheelOn } from "../../board/parts/wheel";
 import {
   airOn,
@@ -54,6 +63,7 @@ import {
   Planks,
   PushArrow,
   sidesOf,
+  Waterline,
   walkerOn,
 } from "../../board/RoomPieces";
 import { DELTA, type Dir } from "../../board/steps.ts";
@@ -68,10 +78,16 @@ import {
   crateLetter,
   dirTo,
   flightsIn,
+  footOf,
   forceOf,
   glidesOf,
+  hasGone,
+  hasWater,
   heldBy,
   inWay,
+  isAfloat,
+  isDry,
+  isStep,
   landsOf,
   letterOf,
   letterOn,
@@ -122,27 +138,31 @@ const hidden = ({ id, box }: IsoItem): IsoItem => ({
 const isOverFan = (hall: Hall, state: State): boolean =>
   state.walkers.some((o) => heightOf(hall, state, o) > o.z);
 
-/** The highest point ever drawn: the walker over a fan or on a crate, or the flag. */
+/** The highest point ever drawn: a walker over a fan, on a crate or on the
+ * other's head, or the flag. */
 export function topOf(hall: Hall): number {
-  const { floor, wheels, rails, fans, pairs, boxes, taps } = hall;
+  const { floor, wheels, rails, fans, pairs, boxes, taps, starts } = hall;
   const highest = Math.max(
     ...[...floor, ...wheels.flatMap((w) => w.highs)].filter((z) => z !== WELL),
     ...rails.flatMap(({ stops }) => stops.map(({ z }) => z + 1)),
     ...pairs.flatMap(({ lifts }) =>
       lifts.map((cell) => (floor[cell] ?? 0) + hall.up),
     ),
+    ...(hasWater(hall) ? [MAX_WATER] : []),
   );
   const over = fans.map((cell) => (floor[cell] ?? 0) + LIFT);
   const top = Math.max(highest, ...over) + 1.45;
-  if (boxes.length === rails.length) return top;
   // One step up in a bubble it can be pushed onto what is as high.
   const hasBubble = taps.some(({ mechanic }) => mechanic === "bubble");
-  return Math.max(top, highest + (hasBubble ? 3 : 2));
+  const crate = boxes.length === rails.length ? 0 : hasBubble ? 2 : 1;
+  return Math.max(top, highest + crate + starts.length);
 }
 
 type Look = {
-  /** The way the walker looks. */
-  dir: Dir;
+  /** The way the walker looks, or each of them. */
+  dir: Dir | readonly Dir[];
+  /** The play up to here: it turns the wheels of the valves. */
+  moves?: string;
   /** A refused move. */
   bump?: { letter: string; n: number } | null;
   /** The move that led here, to be flown. */
@@ -207,10 +227,27 @@ function leanOf(hall: Hall, state: State, letter: string): Lean | null {
   return { box, by: toward(force, isPulled ? -LEAN.metal : LEAN.metal) };
 }
 
+const walkerId = ({ walkers }: State, i: number): string =>
+  walkers.length > 1 ? `walker ${i}` : "walker";
+
+/** All that a piece can go up and down with: what is lower in its cell. */
+const liftsOf = (hall: Hall, state: State, { cell, z }: Boxed): string[] => [
+  ...state.boxes.flatMap((b, n) =>
+    b.cell === cell && b.z < z ? [boxId(hall, n)] : [],
+  ),
+  ...state.walkers.flatMap((o, i) =>
+    o.cell === cell && o.z < z ? [walkerId(state, i)] : [],
+  ),
+  ...(hall.pairs.some(({ lifts }) => lifts.includes(cell))
+    ? [`lift ${cell}`]
+    : []),
+  ...(hasWater(hall) ? ["surface"] : []),
+];
+
 /**
  * What a piece shares with what is under it: the lean and the way of a block on
  * a rail, undone as well, and the turn of a turntable. `n`: its index if it is a
- * box. `on`: only what goes up and down under it.
+ * box. `on`: what goes up and down under it.
  */
 function borneOf(
   hall: Hall,
@@ -219,23 +256,16 @@ function borneOf(
   piece: Boxed,
   n?: number,
 ): Pick<IsoItem, "via" | "on" | "nudge" | "turn"> {
-  const { cell, z } = piece;
-  const [box, rail] = [boxUnder(state, piece), railUnder(hall, state, piece)];
+  const { cell } = piece;
+  const box = boxUnder(state, footOf(state, piece));
+  const rail = railUnder(hall, state, piece);
   const lean = bump && leanOf(hall, state, bump.letter);
   const leaning = [n ?? box, rail < 0 ? -1 : blockAt(hall, rail)];
-  const isOnLift =
-    z === state.floor[cell] &&
-    hall.pairs.some(({ lifts }) => lifts.includes(cell));
   const at = wheelAt(hall, cell);
   const wheel = hall.wheels[at];
   return {
     via: rail < 0 ? undefined : [nextOf(hall, rail, state.gone[rail] === true)],
-    on:
-      box >= 0 && box < blockAt(hall, 0)
-        ? boxId(hall, box)
-        : isOnLift
-          ? `lift ${cell}`
-          : undefined,
+    on: liftsOf(hall, state, piece),
     nudge:
       bump && lean && lean.box >= 0 && leaning.includes(lean.box)
         ? { ...lean.by, n: bump.n }
@@ -272,6 +302,23 @@ const flashing = (
   ),
 });
 
+/**
+ * A bar or a post in a room with water: its part under the water and the one that
+ * looks out of it are two items, so that the water covers the one and not the
+ * other.
+ */
+const inWater = (hall: Hall, item: IsoItem): IsoItem[] =>
+  hasWater(hall) && item.color
+    ? [
+        { ...item, cut: { at: "surface", isOver: false } },
+        {
+          ...item,
+          id: `${item.id} over`,
+          cut: { at: "surface", isOver: true },
+        },
+      ]
+    : [item];
+
 /** The floor with its plates and lifts, but for the cells of a turntable. */
 function floorsOf(hall: Hall, state: State, look: Look): IsoItem[] {
   const { w, floor, soft, wheels, pairs } = hall;
@@ -301,13 +348,50 @@ function floorsOf(hall: Hall, state: State, look: Look): IsoItem[] {
         top: z,
         late: (came && liftedBy(came, cell)) || undefined,
         idOf: (part) => `${part} ${cell}`,
-      });
+      }).flatMap((item) =>
+        item.id === `post ${cell}` ? inWater(hall, item) : [item],
+      );
     const on = soft.includes(cell) ? softOn : blockOn;
     const item = on(`cell ${cell}`, spot(hall, cell, z));
     return [
       hits.includes(item.id) ? flashing(item, BASE + z, 1, 1, bump?.n) : item,
     ];
   });
+}
+
+/** The water: how high it stands, for the clock, and what of it is in each cell. */
+function watersOf(hall: Hall, state: State, look: Look): IsoItem[] {
+  if (!hasWater(hall)) return [];
+  const { water, boxes, floor } = state;
+  const hits = hitsOf(hall, state, look);
+  const sunk = boxes.flatMap((_, n) => {
+    const id = boxId(hall, n);
+    return id.startsWith("crate") ? [] : [id];
+  });
+  return [
+    surfaceOn("surface", water),
+    ...hall.floor.flatMap((low, cell): IsoItem[] => {
+      const isSoft = hall.soft.includes(cell);
+      if (low >= MAX_WATER && !isSoft) return [];
+      // Under a lift that is up there is water too.
+      const z = isSoft ? (floor[cell] ?? 0) : low;
+      const item = waterOn(`water ${cell}`, spot(hall, cell, z), {
+        top: Math.max(z, water),
+        upTo: "surface",
+        cell,
+        above: [...sunk, `lift ${cell}`],
+      });
+      // One taps what looks out of it, not the water round that.
+      const isOut = boxes.some(
+        (b) => b.cell === cell && b.z < water && b.z + 1 >= water,
+      );
+      return [
+        hits.includes(item.id)
+          ? flashing(item, 0, 1, 1, look.bump?.n)
+          : { ...item, ghost: isOut || isDry(state, cell) },
+      ];
+    }),
+  ];
 }
 
 /** The rails, their blocks, and where a tap on a rail sends one. */
@@ -341,12 +425,27 @@ function railsOf(hall: Hall, state: State, look: Look): IsoItem[] {
         y: next.y,
         z: from - low,
       }),
-      ...railOn(`rail ${n}`, { w, ground: floor }, rail, isSent[n] === true),
+      ...railOn(
+        `rail ${n}`,
+        { w, ground: floor },
+        rail,
+        isSent[n] === true,
+      ).flatMap((item) => inWater(hall, item)),
       block,
-      ...all.map((item) => (isSent[n] ? item : hidden(item))),
+      ...all.map((item) =>
+        isSent[n] ? overWater(hall, state, item) : hidden(item),
+      ),
     ];
   });
 }
+
+/** What only takes taps lies on the water, not in it. */
+const overWater = (hall: Hall, { water }: State, item: IsoItem): IsoItem => {
+  const { z0, z1 } = item.box;
+  if (!hasWater(hall)) return item;
+  const box = { ...item.box, z0: Math.max(z0, water), z1: Math.max(z1, water) };
+  return { ...item, box };
+};
 
 /** The four sides of a crate, which take a tap of their own while they are there. */
 const sidesIf = (is: boolean, id: string, place: Spot): IsoItem[] =>
@@ -371,8 +470,7 @@ function boxesOf(hall: Hall, state: State, look: Look): IsoItem[] {
   const legal = gameOf(hall)
     .moves(state)
     .map(({ letter }) => letter);
-  const isStep = (id: string) =>
-    DIRS.some((dir) => dir === letterOn(hall, state, id));
+  const ground = [under(hall, state)].flat();
 
   return state.boxes.slice(0, blockAt(hall, 0)).flatMap((box, n) => {
     const { kind, cell, z, was } = box;
@@ -387,9 +485,9 @@ function boxesOf(hall: Hall, state: State, look: Look): IsoItem[] {
     const letter = crateLetter(hall, n);
     const digit = Number(letter);
     const isUsable = letter !== undefined && legal.includes(letter);
-    const isTop = isStep(id);
+    const isTop = isStep(hall, state, id);
     const push = pushOf(hall, state, n);
-    const hasTop = !isTop && id !== under(hall, state);
+    const hasTop = !isTop && !ground.includes(id);
 
     const metal = metalOn(id, place, {
       isPulled: kind === "+",
@@ -412,6 +510,7 @@ function boxesOf(hall: Hall, state: State, look: Look): IsoItem[] {
               )}
             </g>
           )}
+          {!isMetal && isAfloat(state, box) && <Waterline at={at} />}
           {isHeld && heldSigns(at, pair, kind !== "B")}
           {push && <PushArrow at={at} dir={push} />}
           {isUp && bubbleRound(at)}
@@ -435,6 +534,7 @@ function boxesOf(hall: Hall, state: State, look: Look): IsoItem[] {
         {
           ...bubbleShadeOn(`fall ${n}`, spot(hall, cell, rest)),
           via: rest === z ? moved.via : undefined,
+          on: moved.on,
           late: (landed && rest - restOf(landed, n)) || undefined,
           turn: moved.turn,
         },
@@ -471,7 +571,7 @@ function boxesOf(hall: Hall, state: State, look: Look): IsoItem[] {
       drawn,
       ...sides,
       ...sidesIf(
-        was !== null && isUsable && isStep(`copy ${n}`),
+        was !== null && isUsable && isStep(hall, state, `copy ${n}`),
         `back ${n}`,
         back,
       ),
@@ -532,15 +632,43 @@ const springsOf = (hall: Hall, { floor }: State): IsoItem[] =>
     };
   });
 
-const fansOf = (hall: Hall, { floor }: State, look: Look): IsoItem[] =>
+/** Under water a fan stands still. */
+const fansOf = (hall: Hall, state: State, look: Look): IsoItem[] =>
   hall.fans.flatMap((cell) => {
-    const place = spot(hall, cell, floor[cell] ?? 0);
+    const place = spot(hall, cell, state.floor[cell] ?? 0);
     const air = airOn(`air ${cell}`, place, LIFT);
+    const isBlowing = isDry(state, cell);
     return [
-      fanOn(`fan ${cell}`, place, false),
-      look.isAirHidden ? hidden(air) : air,
+      fanOn(`fan ${cell}`, place, !isBlowing),
+      look.isAirHidden || !isBlowing ? hidden(air) : air,
     ];
   });
+
+/** The valves with their wheels; a wheel takes a tap only next to a walker. */
+function valvesOf(hall: Hall, state: State, { moves = "" }: Look): IsoItem[] {
+  const legal = gameOf(hall)
+    .moves(state)
+    .map(({ letter }) => letter);
+  return hall.taps.flatMap(({ letter, mechanic, n: cell }) => {
+    if (mechanic !== "water") return [];
+    const place = spot(hall, cell, state.floor[cell] ?? 0);
+    const isUp = isDry(state, cell);
+    const isBeside = state.walkers.some((o) => {
+      const { x, y } = between(hall, cell, o.cell);
+      return Math.abs(x) < 2 && Math.abs(y) < 2;
+    });
+    const wheel = valveWheelOn(`handle ${cell}`, place);
+    return [
+      valveOn(`valve ${cell}`, place, {
+        level: Number(hall.items[cell]),
+        isUp,
+        isNear: legal.includes(letter),
+        turn: 60 * (moves.split(letter).length - 1),
+      }),
+      isUp && isBeside ? wheel : hidden(wheel),
+    ];
+  });
+}
 
 /** Where a tap means the glide that ends there, not a turn of what it ends on. */
 const landsOn = (hall: Hall, state: State): IsoItem[] =>
@@ -555,11 +683,13 @@ function gemsOf(
   hall: Hall,
   { floor, left }: State,
   { came, since }: Look,
-  landed: number,
+  /** For each cell, when a walker comes there. */
+  landedOn: (cell: number) => number,
 ): IsoItem[] {
   return hall.gems.map((cell) => {
     const gem = gemOn(`gem ${cell}`, spot(hall, cell, floor[cell] ?? 0));
     if (left.includes(cell)) return gem;
+    const landed = landedOn(cell);
     if (!landed || !came?.before.left.includes(cell)) return hidden(gem);
     return {
       ...gem,
@@ -618,21 +748,74 @@ function wingsOf(
   );
 }
 
+/** How long walker `i` flies in the move that led here, or 0 (ms). */
+function landedAt(hall: Hall, { came }: Look, i: number): number {
+  const stops = came ? stopsOf(hall, came, i) : null;
+  return stops ? viaMs(viaOf(stops)) : 0;
+}
+
+/**
+ * The lean of walker `i`: at a refused step, or one on which only the other went,
+ * and at a valve that does not turn, of who stands on it or else of both.
+ */
+function bumpOf(hall: Hall, state: State, look: Look, i: number, dir: Dir) {
+  const { bump, came, moves = "", since } = look;
+  if (!bump) {
+    const isHeld = came && came.move.letter in DELTA && !hasGone(came, i);
+    return isHeld ? { dir, n: moves.length, since } : null;
+  }
+  const { letter, n } = bump;
+  if (letter in DELTA) return { dir: letter as Dir, n };
+  const tap = hall.taps.find((one) => one.letter === letter);
+  if (tap?.mechanic !== "water") return null;
+  const isOn = (o?: Boxed) => o?.cell === tap.n;
+  return isOn(state.walkers[i]) || !state.walkers.some(isOn)
+    ? { dir, n }
+    : null;
+}
+
+function walkersOf(hall: Hall, state: State, look: Look): IsoItem[] {
+  const { bump, came } = look;
+  const dirs = [look.dir].flat();
+  return state.walkers.map((me, i) => {
+    const id = walkerId(state, i);
+    const way = came ? walkerWay(hall, came, i) : undefined;
+    const borne = borneOf(hall, state, look, me);
+    const lean = bumpOf(hall, state, look, i, dirs[i] ?? dirs[0] ?? "D");
+    const dir =
+      lean?.dir ?? forceOf(bump?.letter ?? "") ?? dirs[i] ?? dirs[0] ?? "D";
+    const item = walkerOn(spot(hall, me.cell, heightOf(hall, state, me)), {
+      dir,
+      bump: lean,
+      behind: wingsOf(hall, state, look, landedAt(hall, look, i)),
+      beside: hall.hasMagnet && MAGNET,
+      isAloft: isOverFan(hall, state),
+      isAfloat: footOf(state, me) === me && isAfloat(state, me),
+    });
+    return {
+      ...item,
+      ...borne,
+      id,
+      via: way?.via ?? borne.via,
+      late: way?.late,
+      // Whoever is alone takes a tap from RoomBoard.
+      ghost: letterOn(hall, state, id) === undefined,
+    };
+  });
+}
+
 /** Everything on the board; one of a guide may do without a flag. */
 export function itemsOf(hall: Hall, state: State, look: Look): IsoItem[] {
-  const { bump, came } = look;
-  const me = state.walkers[0] ?? { cell: 0, z: 0 };
-  const stops = came ? stopsOf(hall, came) : null;
-  const landed = stops ? viaMs(viaOf(stops)) : 0;
-  const way = came ? walkerWay(hall, came) : undefined;
-  const borne = borneOf(hall, state, look, me);
-  const isStep = bump && bump.letter in DELTA;
-  const dir = isStep
-    ? (bump.letter as Dir)
-    : (forceOf(bump?.letter ?? "") ?? look.dir);
-
+  const landedOn = (cell: number) =>
+    Math.max(
+      0,
+      ...state.walkers.map((o, i) =>
+        o.cell === cell ? landedAt(hall, look, i) : 0,
+      ),
+    );
   return [
     ...floorsOf(hall, state, look),
+    ...watersOf(hall, state, look),
     ...wheelsOf(hall, state),
     ...railsOf(hall, state, look),
     ...boxesOf(hall, state, look),
@@ -640,23 +823,16 @@ export function itemsOf(hall: Hall, state: State, look: Look): IsoItem[] {
     ...springsOf(hall, state),
     ...fansOf(hall, state, look),
     ...(hall.fans.length ? landsOn(hall, state) : []),
-    ...gemsOf(hall, state, look, landed),
+    ...valvesOf(hall, state, look),
+    ...gemsOf(hall, state, look, landedOn),
     ...hall.flags.map((cell) => ({
-      ...flagOn(spot(hall, cell, state.floor[cell] ?? 0)),
+      ...flagOn(
+        spot(hall, cell, state.floor[cell] ?? 0),
+        isDry(state, cell) ? undefined : SUNK_HIGH.flag,
+      ),
       id: `flag ${cell}`,
     })),
-    {
-      ...walkerOn(spot(hall, me.cell, heightOf(hall, state, me)), {
-        dir,
-        bump: isStep ? { dir, n: bump.n } : null,
-        behind: wingsOf(hall, state, look, landed),
-        beside: hall.hasMagnet && MAGNET,
-        isAloft: isOverFan(hall, state),
-      }),
-      ...borne,
-      via: way?.via ?? borne.via,
-      late: way?.late,
-    },
+    ...walkersOf(hall, state, look),
   ];
 }
 
@@ -664,12 +840,16 @@ export function itemsOf(hall: Hall, state: State, look: Look): IsoItem[] {
 function msOf(hall: Hall, came: Came): number {
   const { state, uses } = came.move;
   const lifts = hall.pairs.flatMap((pair) => pair.lifts);
+  const deep = state.water - came.before.water;
   return Math.max(
-    moveMs([
-      walkerWay(hall, came),
-      ...state.boxes.map((_, n) => boxWay(hall, came, n)),
-      ...lifts.map((cell) => ({ late: liftedBy(came, cell) })),
-    ]),
+    moveMs(
+      [
+        ...state.walkers.map((_, i) => walkerWay(hall, came, i)),
+        ...state.boxes.map((_, n) => boxWay(hall, came, n)),
+        ...lifts.map((cell) => ({ late: liftedBy(came, cell) })),
+      ],
+      deep ? riseMs(deep) : 0,
+    ),
     uses.includes("wheel") ? QUARTER_MS : 0,
   );
 }

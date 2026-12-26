@@ -5,6 +5,19 @@
   flex: auto;
 }
 
+/* Five do not: three, and two in the middle below them */
+@media (max-width: 479px) {
+  .guide-tabs:has(#combog-tab-4) {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .guide-tabs:has(#combog-tab-4) button {
+    flex: none;
+    width: calc((100% - 4px) / 3);
+  }
+}
+
 /* The hand on a cell at the front reaches over the picture */
 #combog-lesson .demo .iso__picture {
   overflow: visible;

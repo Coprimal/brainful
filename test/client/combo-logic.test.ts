@@ -3,13 +3,18 @@ import e01 from "../../levels/combo/cr-e01.json";
 import e02 from "../../levels/combo/cr-e02.json";
 import e03 from "../../levels/combo/cr-e03.json";
 import e04 from "../../levels/combo/cr-e04.json";
+import e05 from "../../levels/combo/cr-e05.json";
+import e06 from "../../levels/combo/cr-e06.json";
 import h01 from "../../levels/combo/cr-h01.json";
 import h02 from "../../levels/combo/cr-h02.json";
 import h03 from "../../levels/combo/cr-h03.json";
+import h04 from "../../levels/combo/cr-h04.json";
 import m01 from "../../levels/combo/cr-m01.json";
 import m02 from "../../levels/combo/cr-m02.json";
 import m03 from "../../levels/combo/cr-m03.json";
 import m04 from "../../levels/combo/cr-m04.json";
+import m05 from "../../levels/combo/cr-m05.json";
+import m06 from "../../levels/combo/cr-m06.json";
 import { createHints, stateOf } from "../../src/client/board/room.ts";
 import { adjacentDir } from "../../src/client/board/steps.ts";
 import { guideOf } from "../../src/client/types/combo/guide-data.ts";
@@ -20,6 +25,7 @@ import {
   glidden,
   letterOn,
   under,
+  valveLetter,
 } from "../../src/client/types/combo/logic.ts";
 import { itemsOf, topOf } from "../../src/client/types/combo/Shapes.tsx";
 import { checkRoom, HINT_BUDGET, search } from "../../src/core/room.ts";
@@ -27,13 +33,31 @@ import {
   type ComboData,
   type ComboGame,
   gameOf,
+  type Hall,
   hallOf,
   levelProblem,
   mechanicsOf,
   type State,
 } from "../../src/core/types/combo-sim.ts";
 
-const LEVELS = [e01, e02, m01, m02, h01, e03, e04, m03, m04, h02, h03];
+const LEVELS = [
+  e01,
+  e02,
+  m01,
+  m02,
+  h01,
+  e03,
+  e04,
+  m03,
+  m04,
+  h02,
+  h03,
+  e05,
+  e06,
+  m05,
+  m06,
+  h04,
+];
 
 const ON_WHEEL: ComboData = {
   ground: ["00132", "30...", "11...", "30..."],
@@ -109,6 +133,114 @@ const ROOMS: readonly [name: string, canLose: boolean, data: ComboData][] = [
   ],
 ];
 
+/** The same with water or with two walkers. */
+const WATER_ROOMS: typeof ROOMS = [
+  ["cr-e05", false, e05.data as ComboData],
+  ["cr-e06", false, e06.data],
+  ["cr-m05", true, m05.data],
+  ["cr-m06", true, m06.data],
+  ["cr-h04", true, h04.data as ComboData],
+  [
+    "water and rails",
+    false,
+    {
+      ground: ["3201", "3301", "1300", "1000"],
+      items: ["....", ".0..", ".1.F", "S.G."],
+      water: 1,
+      rails: [
+        { x: 1, y: 0, z: 2, dir: "R", len: 2 },
+        { x: 1, y: 3, z: 0, dir: "^", len: 1 },
+      ],
+    },
+  ],
+  [
+    "water and a crate",
+    true,
+    {
+      ground: ["2323", "2110", "2220", "0220"],
+      items: [".2..", ".SBG", ".F0.", "...."],
+      water: 1,
+    },
+  ],
+  [
+    "water, metal, a rail and a spring",
+    true,
+    {
+      ground: ["30020", "12303", "30201", "13000", "31311"],
+      items: [".<.-.", "....0", "S..G.", ".....", ".F.2."],
+      water: 2,
+      rails: [{ x: 1, y: 2, z: 0, dir: "^", len: 1 }],
+    },
+  ],
+  [
+    "water, soft ground, a plate and a crate that lifts take along",
+    true,
+    {
+      ground: ["1100", "1122"],
+      items: ["SBpP", "0.1F"],
+      soft: ["....", ".#.."],
+      water: 0,
+      up: 2,
+    },
+  ],
+  [
+    "two walkers and a spring",
+    false,
+    {
+      ground: ["3113", "3112", "3102", "3001"],
+      items: [".S..", "G.F.", "vS..", ".F.."],
+    },
+  ],
+  [
+    "two walkers and a crate that goes back",
+    false,
+    {
+      ground: ["3331", "2130", "0020", "3000"],
+      items: ["....", ".F..", "..FS", "G.CS"],
+    },
+  ],
+  [
+    "two walkers and a turntable",
+    false,
+    {
+      ground: ["2323", "...0", "...0", "...0"],
+      items: ["..GF", "...F", "...S", "...S"],
+      wheels: [{ x: 1, y: 2, middle: 2, arms: "-022" }],
+    },
+  ],
+  [
+    "two walkers, a plate and its lift",
+    false,
+    {
+      ground: ["3112", "1110", "0100", "0000"],
+      items: ["G...", ".pP.", ".F.F", "SS.."],
+      up: 2,
+    },
+  ],
+  [
+    "two walkers and blocks",
+    true,
+    {
+      ground: ["3031", "2300", "2000", "0010"],
+      items: ["..G.", ".FF.", "....", "..SS"],
+      rails: [
+        { x: 2, y: 2, z: 0, dir: "^", len: 2 },
+        { x: 1, y: 2, z: 0, dir: "^", len: 1 },
+      ],
+    },
+  ],
+  [
+    "two walkers, water and a crate",
+    true,
+    {
+      ground: ["1111", "0011"],
+      items: ["0S1S", "2BFF"],
+      water: 1,
+    },
+  ],
+];
+const ALL = [...ROOMS, ...WATER_ROOMS];
+
 /** Every position, with a play that leads there; none goes on from a won one. */
 function reached(game: ComboGame): [State, string][] {
   const all = new Map([
@@ -178,7 +310,7 @@ describe("the combo levels", () => {
 });
 
 describe("combo hints", () => {
-  it.each(ROOMS)(
+  it.each(ALL)(
     "%s: win from the start and from lost positions",
     (_name, canLose, data) => {
       expect(levelProblem(data)).toBeUndefined();
@@ -225,6 +357,41 @@ describe("a tap", () => {
   });
 });
 
+describe("a tap with two walkers", () => {
+  const both: ComboData = {
+    ground: ["1111", "0011"],
+    items: ["0S1S", "2.FF"],
+    water: 1,
+  };
+
+  it("turns the valve of the walker that is tapped", () => {
+    const hall = hallOf(both);
+    const game = gameOf(hall);
+    // One on the 0 and one on the 1, where the water stands already.
+    const state = stateOf(game, "L");
+    const tapped = ["walker 0", "walker 1"].map((id) =>
+      letterOn(hall, state, id),
+    );
+    expect(tapped).toEqual(["1", "2"]);
+    expect(valveLetter(hall, state)).toBe("1");
+    const low = stateOf(game, "L1");
+    expect(low.water).toBe(0);
+    expect(valveLetter(hall, low)).toBe("2");
+    expect(stateOf(game, "L12").water).toBe(1);
+  });
+
+  it("goes the way that brings one there, and in doubt the way before", () => {
+    const hall = hallOf({ ground: ["0000", "0000"], items: ["S...", ".SFF"] });
+    const { start } = gameOf(hall);
+    expect(letterOn(hall, start, "cell 6")).toBe("R");
+    expect(letterOn(hall, start, "cell 7")).toBeUndefined();
+    // Right of the one, over the other: both could go there.
+    expect(letterOn(hall, start, "cell 1")).toBeUndefined();
+    expect(letterOn(hall, start, "cell 1", "L")).toBeUndefined();
+    expect(letterOn(hall, start, "cell 1", "U")).toBe("U");
+  });
+});
+
 describe("a tap on a crate that stands on a block", () => {
   // Pushed onto it; then the walker goes back, away from both.
   const tapOn = (kind: string) => {
@@ -267,32 +434,68 @@ describe("the combo board", () => {
     expect(isCarried).toBe(true);
   });
 
-  it.each(ROOMS)("%s: is won by taps alone", (_name, _canLose, data) => {
-    const hall = hallOf(data);
-    const game = gameOf(hall);
-    /** What the taps on all that is drawn do, as RoomBoard asks for them. */
-    const tapsIn = (state: State) =>
-      itemsOf(hall, state, look).flatMap(({ id, ghost }) => {
-        if (ghost) return [];
-        const { cell } = state.walkers[0] ?? { cell: -1 };
-        const to = cellOf(hall, state, id);
-        const step = to < 0 ? null : adjacentDir(hall.w, hall.h, cell, to);
-        return letterOn(hall, state, id) ?? step ?? [];
-      });
-    for (const [state] of positions(game)) {
-      const taps = tapsIn(state);
-      for (const { letter } of game.moves(state))
-        expect(taps).toContain(letter);
-    }
-  });
+  /** What the taps on all that is drawn do, as RoomBoard asks for them. */
+  const tapsIn = (hall: Hall, state: State, last = "") =>
+    itemsOf(hall, state, look).flatMap(({ id, ghost }) => {
+      if (ghost) return [];
+      const letter = letterOn(hall, state, id, last);
+      const to = cellOf(hall, state, id);
+      // With two walkers there is no other step than that of `letterOn`.
+      if (letter || to < 0 || state.at === undefined) return letter ?? [];
+      return adjacentDir(hall.w, hall.h, state.at, to) ?? [];
+    });
+  const isTwo = ([, , { items }]: (typeof ALL)[number]) =>
+    items.join("").split("S").length > 2;
 
-  it.each(ROOMS)(
+  it.each(ALL.filter((room) => !isTwo(room)))(
+    "%s: is won by taps alone",
+    (_name, _canLose, data) => {
+      const hall = hallOf(data);
+      const game = gameOf(hall);
+      for (const [state] of positions(game)) {
+        const taps = tapsIn(hall, state);
+        for (const { letter } of game.moves(state))
+          expect(taps).toContain(letter);
+      }
+    },
+  );
+
+  // A step can lie beside both walkers in different ways, so not every one has a
+  // tap at any time: but the taps there are lead to the flags.
+  it.each(ALL.filter(isTwo))(
+    "%s: is won by taps alone with two",
+    (_name, _canLose, data) => {
+      const hall = hallOf(data);
+      const game = gameOf(hall);
+      const seen = new Map([["", [game.start, ""] as [State, string]]]);
+      let isWon = false;
+      for (const [state, last] of seen.values()) {
+        isWon ||= game.isWon(state);
+        if (game.isWon(state)) continue;
+        const taps = tapsIn(hall, state, last);
+        for (const { letter, state: next } of game.moves(state)) {
+          const isUse = !["U", "D", "L", "R"].includes(letter);
+          if (isUse) expect(taps).toContain(letter);
+          if (taps.includes(letter))
+            seen.set(`${game.key(next)} ${letter}`, [next, letter]);
+        }
+      }
+      expect(isWon).toBe(true);
+    },
+  );
+
+  it.each(ALL)(
     "%s: has the same items all the time, and none jumps",
     (_name, _canLose, data) => {
       const hall = hallOf(data);
       const game = gameOf(hall);
+      // Those that move are the same as well, or the clock starts anew.
       const idsOf = (items: ReturnType<typeof itemsOf>) =>
-        items.map(({ id }) => id).sort();
+        items
+          .map(({ id, room, grows }) =>
+            room === undefined && !grows ? id : `${id} moves`,
+          )
+          .sort();
       const all = idsOf(itemsOf(hall, game.start, look));
       expect(new Set(all).size).toBe(all.length);
       for (const [state] of positions(game)) {
@@ -301,18 +504,20 @@ describe("the combo board", () => {
           const came = cameOf(hall, state, letter);
           const after = itemsOf(hall, next, { ...look, came });
           expect(idsOf(after)).toEqual(all);
-          const [from, to] = [before.at(-1), after.at(-1)];
-          if (!from || !to) continue;
-          expect(to.box.z1).toBeLessThanOrEqual(topOf(hall));
-          expect(
-            after.find(({ id }) => id === under(hall, next)),
-          ).toBeDefined();
-          // The clock takes the walker along a way only from exactly there.
-          if (!came?.move.trace.walkers[0]) continue;
-          const { x, y, z } = to.via?.[0] ?? { x: 9, y: 9, z: 9 };
-          expect(to.box.x0 + x).toBeCloseTo(from.box.x0);
-          expect(to.box.y0 + y).toBeCloseTo(from.box.y0);
-          expect(to.box.z0 + z).toBeCloseTo(from.box.z0);
+          for (const id of [under(hall, next)].flat())
+            expect(after.map((item) => item.id)).toContain(id);
+          for (const i of next.walkers.keys()) {
+            const n = i - next.walkers.length;
+            const [from, to] = [before.at(n), after.at(n)];
+            if (!from || !to) continue;
+            expect(to.box.z1).toBeLessThanOrEqual(topOf(hall));
+            // The clock takes a walker along a way only from exactly there.
+            if (!came?.move.trace.walkers[i]) continue;
+            const { x, y, z } = to.via?.[0] ?? { x: 9, y: 9, z: 9 };
+            expect(to.box.x0 + x).toBeCloseTo(from.box.x0);
+            expect(to.box.y0 + y).toBeCloseTo(from.box.y0);
+            expect(to.box.z0 + z).toBeCloseTo(from.box.z0);
+          }
         }
         const bump = { letter: "1", n: 1 };
         const other = { ...look, bump, isAirHidden: true };
@@ -333,7 +538,7 @@ describe("a glide onto a spring", () => {
 });
 
 describe("the combo guide", () => {
-  const guides = [undefined, ...ROOMS.map(([, , data]) => data)].map(guideOf);
+  const guides = [undefined, ...ALL.map(([, , data]) => data)].map(guideOf);
 
   it("wins each demo, after one move that is refused", () => {
     for (const { hall, frames } of guides.flatMap((g) => g.lessons)) {
@@ -349,7 +554,7 @@ describe("the combo guide", () => {
   });
 
   it("has a tab for each mechanic of the level", () => {
-    for (const [, , data] of ROOMS)
+    for (const [, , data] of ALL)
       expect(guideOf(data).lessons).toHaveLength(mechanicsOf(data).length);
   });
 });

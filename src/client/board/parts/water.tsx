@@ -30,17 +30,20 @@ type Water = {
   upTo: string;
   /** The cell: it picks the waves. */
   cell: number;
+  /** What can be sunk there and look out: see `IsoItem`. */
+  above?: readonly string[];
 };
 
 /** The water of a cell, from `z` up. */
 export const waterOn = (
   id: string,
   [x, y, z]: Spot,
-  { top, upTo, cell }: Water,
+  { top, upTo, cell, above }: Water,
 ): IsoItem => ({
   id,
   box: cellBox(x, y, z, top),
   upTo,
+  above,
   color: "var(--board-water)",
   opacity: 0.5,
   deco: (at) => <Waves at={at} cell={cell} />,
@@ -143,7 +146,7 @@ export const valveOn = (
     y0: y + POST.from,
     y1: y + POST.to,
     z0: z,
-    z1: z + POST_HIGH + WHEEL_HIGH,
+    z1: z + (isUp ? POST_HIGH + WHEEL_HIGH : SUNK_HIGH.valve),
   },
   deco: (at) => (
     <Valve

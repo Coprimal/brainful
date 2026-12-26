@@ -24,7 +24,12 @@ import { adjacentDir, type Dir } from "../../board/steps.ts";
 
 type Walker = State["walkers"][number];
 
+/** The walker who is alone, or the first of two. */
 const walkerOf = ({ walkers }: State): Walker => walkers[0] as Walker;
+
+/** Every level with water has a valve; a picture of the guide need not. */
+export const hasWater = ({ taps, water }: Hall): boolean =>
+  water > 0 || taps.some(({ mechanic }) => mechanic === "water");
 
 /** The letter that uses thing `n` of a mechanic, `n` as in `Hall.taps`. */
 export const letterOf = (
@@ -56,12 +61,32 @@ export const topAt = (
 export const boxUnder = ({ boxes }: State, { cell, z }: Boxed): number =>
   boxes.findIndex((b) => b.cell === cell && b.z + 1 === z);
 
+/** Who carries a walker on their head, or the walker itself. */
+export const footOf = ({ walkers }: State, me: Boxed): Boxed =>
+  walkers.find((o) => o.cell === me.cell && o.z + 1 === me.z) ?? me;
+
 /** The rail whose block takes a piece along that is stacked on it, or -1. */
 export function railUnder(hall: Hall, state: State, piece: Boxed): number {
   const blocks = blockAt(hall, 0);
-  let n = boxUnder(state, piece);
+  let n = boxUnder(state, footOf(state, piece));
   while (n >= 0 && n < blocks) n = boxUnder(state, state.boxes[n] as Box);
   return n < 0 ? -1 : n - blocks;
+}
+
+/** Whether things on the floor of a cell work: no water covers it. */
+export const isDry = (
+  { floor, water }: Pick<State, "floor" | "water">,
+  cell: number,
+): boolean => water <= (floor[cell] ?? 0);
+
+/** Whether water carries a piece, or the one on whose head it stands. */
+export function isAfloat(state: State, piece: Boxed): boolean {
+  const foot = footOf(state, piece);
+  return (
+    foot.z === state.water &&
+    !isDry(state, foot.cell) &&
+    boxUnder(state, foot) < 0
+  );
 }
 
 /** How high it is under box `n`, without what is on it. */
@@ -111,6 +136,9 @@ const CELLS: Record<
   knob: (_hall, _state, n) => n,
   post: (_hall, _state, n) => n,
   lift: (_hall, _state, n) => n,
+  water: (_hall, _state, n) => n,
+  valve: (_hall, _state, n) => n,
+  handle: (_hall, _state, n) => n,
   crate: cellOfBox,
   metal: cellOfBox,
   copy: (_hall, { boxes }, n) => boxes[n]?.was?.cell ?? -1,
@@ -126,11 +154,12 @@ export function cellOf(hall: Hall, state: State, id: string): number {
   return CELLS[kind]?.(hall, state, n, part) ?? -1;
 }
 
-/** The item the walker stands on. */
-export function under(hall: Hall, state: State): string {
-  const box = boxUnder(state, walkerOf(state));
+/** The item a walker stands or swims on, or that is under who carries it. */
+function groundOf(hall: Hall, state: State, me: Walker): string {
+  const { cell } = me;
+  const box = boxUnder(state, footOf(state, me));
   if (box >= 0) return boxId(hall, box);
-  const { cell } = walkerOf(state);
+  if (isAfloat(state, me)) return `water ${cell}`;
   if (hall.pairs.some(({ plate }) => plate === cell)) return `plate ${cell}`;
   if (hall.pairs.some(({ lifts }) => lifts.includes(cell)))
     return `lift ${cell}`;
@@ -141,6 +170,12 @@ export function under(hall: Hall, state: State): string {
     ? `hub ${n}`
     : `arm ${n} ${(side + 4 - ((state.turns[n] ?? 0) % 4)) % 4}`;
 }
+
+/** The items the walkers stand on: one name for a walker who is alone. */
+export const under = (hall: Hall, state: State): string | string[] =>
+  state.walkers.length === 1
+    ? groundOf(hall, state, walkerOf(state))
+    : [...new Set(state.walkers.map((o) => groundOf(hall, state, o)))];
 
 // ---- taps ---------------------------------------------------------------
 
@@ -158,15 +193,62 @@ const USES: Record<string, Mechanic> = {
 /** The items of a loose box: itself, its old place, and the sides of both. */
 const LOOSE = ["crate", "metal", "copy", "side", "back"];
 
-/** What uses an item; a box without a use is a part of the block under it. */
-function useOf(hall: Hall, state: State, kind: string, n: number) {
+/** What uses box `n`; one without a use is a part of the block under it. */
+function boxUse(hall: Hall, state: State, n: number) {
+  const box = state.boxes[n];
+  if (!box) return undefined;
+  const rail = n - blockAt(hall, 0);
+  if (rail >= 0) return letterOf(hall, "rails", rail);
+  return (
+    crateLetter(hall, n) ?? letterOf(hall, "rails", railUnder(hall, state, box))
+  );
+}
+
+/** What uses an item: water stands for what is sunk in it, or for a valve. */
+function useOf(hall: Hall, state: State, id: string): string | undefined {
+  const { kind, n } = partsOf(id);
   const mechanic = USES[kind];
   if (mechanic) return letterOf(hall, mechanic, n);
-  const box = LOOSE.includes(kind) && state.boxes[n];
-  if (!box) return undefined;
-  const rail = railUnder(hall, state, box);
-  return crateLetter(hall, n) ?? letterOf(hall, "rails", rail);
+  if (LOOSE.includes(kind)) return boxUse(hall, state, n);
+  const cell = cellOf(hall, state, id);
+  if (state.walkers.some((o) => o.cell === cell)) {
+    const valve = letterOf(hall, "water", cell);
+    if (valve) return valve;
+  }
+  if (kind !== "water") return undefined;
+  const sunk = state.boxes
+    .filter((b) => b.cell === cell && b.z < state.water)
+    .sort((a, b) => b.z - a.z)[0];
+  return sunk && boxUse(hall, state, state.boxes.indexOf(sunk));
 }
+
+/** Whether a walker went a step in a move, also if a spring threw it back. */
+export const hasGone = ({ before, move }: Came, i: number): boolean =>
+  move.trace.walkers[i] !== undefined ||
+  move.state.walkers[i]?.cell !== before.walkers[i]?.cell;
+
+/** The steps that bring a walker onto `cell`, or those that only try to. */
+function stepsTo(hall: Hall, before: State, cell: number) {
+  const isBeside = (dir: Dir) => (o: Walker) =>
+    beside(hall, o.cell, dir) === cell;
+  const near =
+    cell < 0 ? [] : DIRS.filter((dir) => before.walkers.some(isBeside(dir)));
+  const moves = near.length > 0 ? gameOf(hall).moves(before) : [];
+  const open = near.filter((dir) => {
+    const move = moves.find(({ letter }) => letter === dir);
+    return (
+      move &&
+      before.walkers.some(
+        (o, i) => isBeside(dir)(o) && hasGone({ before, move }, i),
+      )
+    );
+  });
+  return { near, open };
+}
+
+/** Whether a tap on an item is a step, in one way or in several. */
+export const isStep = (hall: Hall, state: State, id: string): boolean =>
+  stepsTo(hall, state, cellOf(hall, state, id)).open.length > 0;
 
 /** The glides among some moves, each with its stops. */
 const glidesIn = (moves: readonly ComboMove[]) =>
@@ -230,28 +312,40 @@ function triedOn(hall: Hall, state: State, n: number): string | undefined {
   return hit === n || hit < 0 ? FORCE[dir] : `!${n}`;
 }
 
+/** Of several ways the one that everybody went before. */
+const oneOf = (ways: readonly Dir[], last: string): Dir | undefined =>
+  ways.length === 1 ? ways[0] : ways.find((dir) => dir === last);
+
 /**
  * The move of a tapped item. One that is no cell, such as a button, the side of
  * a crate or the far end of a rail, is there to be used, and so is what the
  * walker stands on. Any other is a step if it is beside the walker and one can
  * get onto it, else its use, else the glide that goes over it, else the metal
  * that would fly over it. Undefined: none of all these.
+ *
+ * With two walkers the cell of one can be a step for the other, so a tap on a
+ * walker uses what it stands on. Beside both in different ways a cell means the
+ * way of the move before, `last`.
  */
 export function letterOn(
   hall: Hall,
   state: State,
   id: string,
+  last = "",
 ): string | undefined {
   const { kind, n } = partsOf(id);
+  const me = kind === "walker" && state.walkers[n];
+  if (me) return useOf(hall, state, groundOf(hall, state, me));
   if (kind === "land") return DIRS[n];
   if (kind === "fly") return FORCE[DIRS[n] as Dir];
-  const use = useOf(hall, state, kind, n);
+  const use = useOf(hall, state, id);
   const cell = cellOf(hall, state, id);
-  const { cell: at } = walkerOf(state);
-  if (cell < 0 || cell === at) return use;
+  if (cell < 0 || cell === state.at || (use && kind === "handle")) return use;
+  const { near, open } = stepsTo(hall, state, cell);
+  if (open.length > 0) return oneOf(open, last);
+  // Only one who is alone has a magnet or wings.
+  if (state.at === undefined) return use ?? oneOf(near, last);
   const moves = gameOf(hall).moves(state);
-  const step = adjacentDir(hall.w, hall.h, at, cell);
-  if (step && moves.some((m) => m.letter === step)) return step;
   const flights = flightsIn(moves);
   const flight = kind === "metal" && flights.find((f) => f.n === n);
   if (flight) return FORCE[flight.dir];
@@ -265,6 +359,20 @@ export function letterOn(
     (over && FORCE[over.dir]) ??
     (kind === "metal" ? triedOn(hall, state, n) : undefined)
   );
+}
+
+/** The valve that T turns: the first that can be, else one to be refused. */
+export function valveLetter(hall: Hall, state: State): string | undefined {
+  const valves = hall.taps.filter(({ mechanic }) => mechanic === "water");
+  const legal = gameOf(hall)
+    .moves(state)
+    .map(({ letter }) => letter);
+  const isOn = (cell: number) => state.walkers.some((o) => o.cell === cell);
+  return (
+    valves.find(({ letter }) => legal.includes(letter)) ??
+    valves.find(({ n }) => isOn(n)) ??
+    valves[0]
+  )?.letter;
 }
 
 /** The way that a tap on the top of box `n` pushes it, or undefined. */
@@ -291,7 +399,7 @@ export function landsOf(hall: Hall, state: State): (Walker | null)[] {
       ({ letter, uses }) => letter === dir && uses.includes("wind"),
     )?.trace.landed;
     if (!end || walkerOf(end).cell === walkerOf(state).cell) return null;
-    const tap = letterOn(hall, state, under(hall, end));
+    const tap = letterOn(hall, state, groundOf(hall, end, walkerOf(end)));
     return tap === dir ? null : walkerOf(end);
   });
 }
@@ -311,6 +419,15 @@ export function sentOf(hall: Hall, state: State): boolean[] {
   });
 }
 
+/** How many flags have a walker on them, dry. */
+export const flagsTaken = ({ flags }: Hall, state: State): number =>
+  flags.filter((flag) =>
+    state.walkers.some(
+      ({ cell, z }) =>
+        cell === flag && z === state.floor[cell] && isDry(state, cell),
+    ),
+  ).length;
+
 // ---- refused moves ------------------------------------------------------
 
 /** The crate that is held down when the bubble of `n` can't come or pop. */
@@ -325,14 +442,15 @@ export function inWay(hall: Hall, state: State, n: number): string[] {
   const isOther = (piece: Boxed) => railUnder(hall, state, piece) !== n;
   const isIn = (piece: Boxed) =>
     way.slice(1).includes(piece.cell) && isOther(piece);
-  const me = walkerOf(state);
   // No two rails share a cell, so no block is ever in the way of another.
   const loose = boxes.slice(0, blockAt(hall, 0));
   return [
     ...loose.flatMap((b, i) => (isIn(b) ? [boxId(hall, i)] : [])),
-    ...(isIn(me) || (me.cell === way[0] && isOther(me))
-      ? [under(hall, state)]
-      : []),
+    ...state.walkers.flatMap((me) =>
+      isIn(me) || (me.cell === way[0] && isOther(me))
+        ? [groundOf(hall, state, me)]
+        : [],
+    ),
   ];
 }
 
@@ -412,14 +530,21 @@ const backOf = (hall: Hall, { uses }: ComboMove, from: Boxed, to: Boxed) =>
     : null;
 
 /**
- * The stops of the walker when a move takes it further than a step, from where
+ * The stops of walker `i` when a move takes it further than a step, from where
  * it was to where it comes to rest, before the lifts move; else null. A step onto
  * a fan is one too: over the higher of the two floors, and up.
  */
-export function stopsOf(hall: Hall, { before, move }: Came): Spot[] | null {
+export function stopsOf(
+  hall: Hall,
+  { before, move }: Came,
+  i: number,
+): Spot[] | null {
   const { landed, walkers } = move.trace;
-  if (walkers[0]) return cornered(hall, walkers[0]);
-  const [was, now] = [walkerOf(before), walkerOf(landed)];
+  if (walkers[i]) return cornered(hall, walkers[i]);
+  const [was, now] = [before, landed].map((s) => s.walkers[i]) as [
+    Walker,
+    Walker,
+  ];
   const back = backOf(hall, move, was, now);
   if (back) return back;
   const [from, to] = [
@@ -465,13 +590,13 @@ export function boxWay(hall: Hall, { before, move }: Came, n: number): Way {
   );
 }
 
-/** The way of the walker. */
-export function walkerWay(hall: Hall, came: Came): Way {
+/** The way of walker `i`. */
+export function walkerWay(hall: Hall, came: Came, i: number): Way {
   const { state, trace } = came.move;
   const [to, end] = [trace.landed, state].map((s) =>
-    heightOf(hall, s, walkerOf(s)),
+    heightOf(hall, s, s.walkers[i] as Walker),
   ) as [number, number];
-  return wayOf(stopsOf(hall, came), end - to);
+  return wayOf(stopsOf(hall, came, i), end - to);
 }
 
 /** Every glide from where the walker is, with its way through the air. */
@@ -502,29 +627,30 @@ export function nextOf(hall: Hall, n: number, isGone: boolean): Spot {
 const NEXT = { U: "R", R: "D", D: "L", L: "U" } as const;
 
 /**
- * The way the walker looks: that of its last step or of the magnet, or the one a
+ * The way each walker looks: that of its last step or of the magnet, or the one a
  * spring threw it after that, turned with the turntable it stands on; a ride keeps it.
  */
-export function facingOf(hall: Hall, moves: string): Dir {
+export function facingOf(hall: Hall, moves: string): Dir[] {
   const game = gameOf(hall);
   let state = game.start;
-  let dir: Dir = "D";
+  let dirs: Dir[] = state.walkers.map(() => "D");
   for (const letter of moves) {
     const move = game.moves(state).find((m) => m.letter === letter);
     if (!move) break;
-    const { cell } = walkerOf(state);
-    if (letterOf(hall, "wheel", wheelAt(hall, cell)) === letter)
-      dir = NEXT[dir];
     const step = DIRS.find((d) => d === letter) ?? forceOf(letter);
-    if (step) {
-      dir = step;
+    dirs = state.walkers.map(({ cell }, i) => {
+      let dir = step ?? (dirs[i] as Dir);
+      if (letterOf(hall, "wheel", wheelAt(hall, cell)) === letter)
+        dir = NEXT[dir];
+      if (!step) return dir;
       let from = cell;
-      for (const stop of move.trace.walkers[0] ?? []) {
+      for (const stop of move.trace.walkers[i] ?? []) {
         dir = adjacentDir(hall.w, hall.h, from, stop.cell) ?? dir;
         from = stop.cell;
       }
-    }
+      return dir;
+    });
     state = move.state;
   }
-  return dir;
+  return dirs;
 }

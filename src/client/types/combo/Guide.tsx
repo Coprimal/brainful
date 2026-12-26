@@ -19,7 +19,7 @@ import { under } from "./logic.ts";
 import { Beam, itemsOf, topOf, Ways, WaysBack } from "./Shapes.tsx";
 import "./guide.css";
 
-export { KEYS as keys } from "./guide-data";
+export { keysOf as keys } from "./guide-data";
 
 // The Challenge Rooms guide: a tab for each mechanic of the level, with a small
 // board drawn as in the game, where the hand first does what can't be done, and
@@ -60,6 +60,7 @@ function Demo({ lesson: { hall, frames } }: { lesson: Lesson }) {
         top={topOf(hall)}
         items={itemsOf(hall, state, {
           dir,
+          moves,
           bump: refused,
           came,
         })}
@@ -96,7 +97,7 @@ function Demo({ lesson: { hall, frames } }: { lesson: Lesson }) {
 function Strip({ rule }: { rule: Rule }) {
   const { hall, state } = pictureOf(rule);
   const { signs = [], isEmpty, hasWays } = rule;
-  const items = itemsOf(hall, state, { dir: "R" });
+  const items = itemsOf(hall, state, { dir: "R", moves: rule.moves ?? "" });
   // The fan that gives the wings need not be in the picture.
   const wings = hall.fans.length ? hall : { ...hall, fans: [-1] };
   return (
@@ -104,7 +105,7 @@ function Strip({ rule }: { rule: Rule }) {
       w={hall.w}
       h={hall.h}
       top={topOf(hall)}
-      items={isEmpty ? items.slice(0, -1) : items}
+      items={isEmpty ? items.slice(0, -state.walkers.length) : items}
       scale={hall.h > 1 ? 0.35 : hall.w > 3 ? 0.4 : 0.45}
       over={(at, view) => (
         <>
