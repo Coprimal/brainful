@@ -185,5 +185,6 @@ export function Ways({
     dir,
     stops: stopsOf(cliff, at, dir) ?? [],
   }));
-  return <Glides room={cliff} glides={glides} view={view} wait={wait} />;
+  const room = { ...cliff, heights: cliff.ground };
+  return <Glides room={room} glides={glides} view={view} wait={wait} />;
 }

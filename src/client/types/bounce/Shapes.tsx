@@ -183,7 +183,7 @@ export function Way(props: {
 }): ComponentChildren {
   const { yard, setup, hops, end, view } = props;
   const springs = springsOf(setup);
-  const isHidden = hiddenIn(yard, view);
+  const isHidden = hiddenIn({ ...yard, heights: yard.ground }, view);
   /** The middle of a ball that lies there. */
   const mid = ([x, y, z]: Vec): Vec => [x, y, z + R / STEP];
   const parts: { d: string; isBehind: boolean }[] = [];

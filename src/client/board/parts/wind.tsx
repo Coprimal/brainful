@@ -8,9 +8,8 @@ import {
   UNIT,
   type View,
 } from "../../../core/iso.ts";
-import type { Room } from "../../../core/room.ts";
 import { prefersStill } from "../../help/script.ts";
-import { hiddenIn, partsOf } from "../behind.ts";
+import { type Heights, hiddenIn, partsOf } from "../behind.ts";
 import { line, type OnFace, xy } from "../faces.ts";
 import { type At, type IsoItem, roundness } from "../IsoPicture";
 import type { Spot } from "../isoTurn.ts";
@@ -196,8 +195,8 @@ type Glide = { dir: Dir; stops: readonly Spot[] };
 
 /**
  * Where each glide would go: dashes, fainter behind a block, and a mark where
- * it would come to rest. `room`: the heights as they are now; `wait`: until the
- * walker has landed (ms).
+ * it would come to rest. `room`: see `Heights`; `wait`: until the walker has
+ * landed (ms).
  */
 export function Glides({
   room,
@@ -205,7 +204,7 @@ export function Glides({
   view,
   wait,
 }: {
-  room: Pick<Room, "w" | "h" | "ground">;
+  room: Heights;
   glides: readonly Glide[];
   view: View;
   wait: number;

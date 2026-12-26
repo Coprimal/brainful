@@ -59,10 +59,10 @@ export function between(a: Spot, b: Spot, f: number, room: number): Spot {
  * Where a piece belongs. `via`: the stops on its way there, the first of them
  * where it sets off, each as how far it is from the end. So pieces that go
  * together, one on top of the other, hand in the same. `on`: the piece that
- * lifts it: when only its height changes, it lies on that piece on the way.
- * `late`: the last part of its way, straight up (under 0: down) by so many
- * steps, once every piece has made the rest of it: a lift, with what it takes
- * along.
+ * lifts it, the water or the crate under it: when only its height changes, it
+ * lies on that piece on the way. `late`: the last part of its way, straight up
+ * (under 0: down) by so many steps, once every piece has made the rest of it: a
+ * lift, with what it takes along. The end that `via` counts from is after it.
  *
  * What turns is a piece too: `isTurn`, and x is how many quarters it has gone,
  * each tap one more, so that the fourth goes on and never spins back. `turn`:
@@ -126,9 +126,24 @@ export const viaMs = (via: readonly Spot[]): number =>
       ),
   );
 
-/** How long a move with a part `late` takes, both halves (ms). */
-export const lateMs = (late: number): number =>
-  2 * STEP_MS + RISE_MS * Math.abs(late);
+/** The stops as seen from where the piece is before its part `late`. */
+const viaBefore = (via: Place["via"], late: number) =>
+  late ? via?.map((v) => ({ ...v, z: v.z + late })) : via;
+
+/**
+ * How long a move takes in which these pieces fly or are lifted (ms): the
+ * longest `via`, and then the longest part `late`. 0 when none does either.
+ */
+export function moveMs(pieces: readonly Pick<Place, "via" | "late">[]): number {
+  const flights = pieces.map(({ via, late = 0 }) => {
+    const way = viaBefore(via, late);
+    return way ? viaMs(way) : 0;
+  });
+  const flight = Math.max(0, ...flights);
+  const rise = Math.max(0, ...pieces.map(({ late = 0 }) => Math.abs(late)));
+  // A step is counted before the lifts, also when nothing else moves.
+  return rise ? Math.max(STEP_MS, flight) + STEP_MS + RISE_MS * rise : flight;
+}
 
 /** Where it is after `f` (0 to 1) of its way: straight on, always as fast. */
 function along(way: readonly Spot[], f: number): Spot {
@@ -184,10 +199,11 @@ function halfOf(from: Places, to: Places): Places | null {
   });
   if (!late.length || !isNow) return null;
   return Object.fromEntries(
-    Object.entries(to).map(([id, b]) => [
-      id,
-      { ...b, z: b.z - (b.late ?? 0), isHalf: true },
-    ]),
+    Object.entries(to).map(([id, b]) => {
+      const { z, via, late = 0 } = b;
+      const way = viaBefore(via, late);
+      return [id, { ...b, z: z - late, via: way, isHalf: true }];
+    }),
   );
 }
 
@@ -255,12 +271,18 @@ export function shown(t: Track, id: string, room: number): Shown | undefined {
   }
   if (!at || !to || same(at, to)) return at;
   const f = Math.min(1, t.ms / longOf(at, to));
-  const lift = to.on !== undefined && at.x === to.x && at.y === to.y;
-  const under = lift ? shown(t, to.on as string, 0) : undefined;
-  if (under) {
+  const { on = "" } = to;
+  const [was, will] = [t.at[on], next?.[on]];
+  const isUpright = at.x === to.x && at.y === to.y;
+  // What does not move now lifts nothing: a crate that a lift takes up once the
+  // water under it is gone.
+  if (isUpright && was && will && was.z !== will.z) {
+    // How far over the other's foot it lies on it: 0 on the water, 1 on a crate.
+    const over = Math.min(at.z - was.z, to.z - will.z);
     // It waits on the lower of its two places until the other piece comes.
     const [low, high] = [Math.min(at.z, to.z), Math.max(at.z, to.z)];
-    return { ...to, z: Math.min(high, Math.max(low, under.z)) };
+    const under = (shown(t, on, 0) ?? will).z + over;
+    return { ...to, z: Math.min(high, Math.max(low, under)) };
   }
   const way = wayOf(at, to);
   return way ? along(way, f) : between(at, to, easeStep(f), room);

@@ -1,5 +1,5 @@
 import { type Point, project, type View } from "../../core/iso.ts";
-import type { Room } from "../../core/room.ts";
+import { type Room, WELL } from "../../core/room.ts";
 import { line } from "./faces.ts";
 
 // A way through the air of a room, drawn over its blocks: which parts of it
@@ -7,11 +7,15 @@ import { line } from "./faces.ts";
 
 type Vec = readonly [x: number, y: number, z: number];
 
-/** Whether a block stands between a point and the viewer. */
-export function hiddenIn(
-  { w, h, ground }: Pick<Room, "w" | "h" | "ground">,
-  view: View,
-) {
+/**
+ * The cells of a room. `heights`: how high each is now, with the boxes and lifts
+ * on it; a `WELL` hides nothing.
+ */
+export type Heights = Pick<Room, "w" | "h"> & { heights: readonly number[] };
+
+/** Whether something stands between a point and the viewer. */
+export function hiddenIn({ w, h, heights }: Heights, view: View) {
+  const tops = heights.map((z) => (z === WELL ? 0 : z));
   // The way to the viewer, for one step up: it stays one point on the screen.
   const o = project(view, 0, 0, 0);
   const [x, y, z] = [
@@ -22,12 +26,12 @@ export function hiddenIn(
   const det = x.x * y.y - y.x * x.y;
   const dx = (y.x * z.y - z.x * y.y) / det;
   const dy = (z.x * x.y - x.x * z.y) / det;
-  const highest = Math.max(...ground);
+  const highest = Math.max(...tops);
   return ([px, py, pz]: Vec): boolean => {
     for (let up = 0.1; pz + up < highest; up += 0.1) {
       const [cx, cy] = [Math.floor(px + dx * up), Math.floor(py + dy * up)];
       const isOn = cx >= 0 && cy >= 0 && cx < w && cy < h;
-      if (isOn && pz + up < (ground[cy * w + cx] ?? 0)) return true;
+      if (isOn && pz + up < (tops[cy * w + cx] ?? 0)) return true;
     }
     return false;
   };
