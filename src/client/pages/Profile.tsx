@@ -8,6 +8,7 @@ import { Badges } from "../badges/Badges";
 import { addMessages, useT } from "../i18n";
 import { IqHistory } from "../iq/History";
 import { Cover } from "../profile/Cover";
+import { DoorsPart } from "../profile/DoorsPart";
 import { StreakPart } from "../profile/StreakPart";
 import { useGame, useMe } from "../store/game.ts";
 import { Button } from "../ui/Button";
@@ -94,6 +95,7 @@ export function Profile() {
           </div>
         ))}
       </dl>
+      <DoorsPart />
       <StreakPart streak={streak} days={state.daySolves} />
       <IqHistory />
       <Badges />

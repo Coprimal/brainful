@@ -1,6 +1,7 @@
 import { Badges } from "../badges/Badges";
 import { DayCard, LongPicks, NextDay, Trio } from "../daily/Picks";
 import { RandomButton } from "../daily/RandomButton";
+import { DoorsCard } from "../doors/Card";
 import {
   Favorites,
   Greeting,
@@ -61,6 +62,7 @@ export function Home() {
               </a>
             </h2>
             <LongPicks levels={levels} />
+            <DoorsCard />
             <HomeCard />
             <div class="home__random">
               {t("home.random")}

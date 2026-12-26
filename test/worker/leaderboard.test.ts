@@ -1,8 +1,10 @@
 import { env as testEnv } from "cloudflare:workers";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { utcDay, weekStart } from "../../src/core/day.ts";
+import { doorId } from "../../src/core/doors.ts";
 import { puzzleOfDay } from "../../src/core/economy/daily.ts";
 import { boardFrom, SCALE } from "../../src/core/iq.ts";
+import { levelOf } from "../../src/worker/doors.ts";
 import { allLevels } from "../../src/worker/levels.ts";
 import {
   get,
@@ -278,6 +280,39 @@ it("ranks IQ by each player's average, the one their own page shows", async () =
     ["Bob", 60],
   ]);
   expect(await own(bob)).toBe(60);
+});
+
+it("ranks opened doors, an equal number by who got there first", async () => {
+  const ann = await player("Ann");
+  const bob = await player("Bob");
+  const cat = await player("Cat");
+  const dan = await player("Dan");
+  // Dan has solved the most, but opened no door.
+  for (const l of [a, b, c]) await play(dan, l);
+  // Ann starts before Bob, and gets to 2 after him.
+  for (const [i, [cookie, n]] of (
+    [
+      [ann, 1],
+      [bob, 1],
+      [bob, 2],
+      [ann, 2],
+      [cat, 1],
+      [cat, 2],
+      [cat, 3],
+    ] as const
+  ).entries()) {
+    vi.setSystemTime(NOW + i * 60_000);
+    const level = levelOf(doorId(n));
+    if (!level) throw new Error(`no door ${n}`);
+    await play(cookie, { ...level, id: doorId(n) });
+  }
+  expect((await board("doors")).map((e) => [e.nickname, e.value])).toEqual([
+    ["Cat", 3],
+    ["Bob", 2],
+    ["Ann", 2],
+  ]);
+  expect(await rank("doors", ann)).toEqual({ rank: 3, value: 2 });
+  expect(await rank("doors", dan)).toEqual({ rank: null, value: null });
 });
 
 it("shares one answer for 30 s, but never a player's own rank", async () => {

@@ -7,6 +7,7 @@
 // `iq-0`, `iq-1`, `iq-2` and `iq-26`: whoever has these names is replaced too.
 import { randomAvatar } from "../src/core/avatar.ts";
 import { utcDay, weekStart } from "../src/core/day.ts";
+import { doorId } from "../src/core/doors.ts";
 import { random } from "../src/core/economy/daily.ts";
 import { type LedgerEntry, solveEarn } from "../src/core/economy/ledger.ts";
 import { earnFor } from "../src/core/economy/stars.ts";
@@ -372,15 +373,20 @@ await withLocalDb(async (db) => {
           )
           .bind(id, e.id, e.kind, e.amount, e.reason, e.levelId, e.day, e.at),
       ),
-      ...earns(fake).map((e) =>
-        db
-          .prepare(
-            `INSERT INTO solves
-             (player_id, level_id, solved_at, duration_ms, hinted, submission)
-             VALUES (?, ?, ?, 60000, 0, 'null')`,
-          )
-          .bind(id, e.levelId, e.at),
-      ),
+      // With every second level, the player's next door.
+      ...earns(fake)
+        .flatMap((e, n) =>
+          n % 2 ? [e, { ...e, levelId: doorId((n + 1) / 2) }] : [e],
+        )
+        .map((e) =>
+          db
+            .prepare(
+              `INSERT INTO solves
+               (player_id, level_id, solved_at, duration_ms, hinted, submission)
+               VALUES (?, ?, ?, 60000, 0, 'null')`,
+            )
+            .bind(id, e.levelId, e.at),
+        ),
       // One in four lost first, not the same ones for everybody.
       ...earns(fake)
         .filter((_, n) => (n + i) % 4 === 0)

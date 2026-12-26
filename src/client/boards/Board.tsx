@@ -14,16 +14,21 @@ addMessages({
     "boards.empty": "Nobody is here yet. Be the first!",
     "boards.you": "You",
     "boards.anonymous": "Anonymous player",
+    "boards.opened": "Doors opened:",
   },
   vi: {
     "boards.empty": "Chưa có ai ở đây. Hãy là người đầu tiên!",
     "boards.you": "Bạn",
     "boards.anonymous": "Người chơi ẩn danh",
+    "boards.opened": "Số cửa đã mở:",
   },
 });
 
-/** The boards of the API: stars, milliseconds for "daily", a percentage for "iq". */
-export type BoardName = "stars-week" | "stars-all" | "daily" | "iq";
+/**
+ * The boards of the API: stars, milliseconds for "daily", a percentage for "iq",
+ * a number of doors for "doors".
+ */
+export type BoardName = "stars-week" | "stars-all" | "daily" | "iq" | "doors";
 /** `nickname` and `avatar` are empty for an anonymous player. */
 export type BoardRow = {
   rank: number;
@@ -58,6 +63,7 @@ export const TABS: Record<string, BoardName> = {
   all: "stars-all",
   daily: "daily",
   iq: "iq",
+  doors: "doors",
 };
 
 /** A page of /leaderboards; `type`: only the stars of that puzzle type. */
@@ -117,7 +123,10 @@ export function useBoard(name: BoardName, type?: string, page = 1) {
   };
 }
 
-/** Stars, a time on the daily board, or a percentage on the one of the IQ test. */
+/**
+ * Stars, a time on the daily board, a percentage on the one of the IQ test, or a
+ * plain number on the one of the doors.
+ */
 export function BoardValue({
   name,
   value,
@@ -125,7 +134,16 @@ export function BoardValue({
   name: BoardName;
   value: number;
 }) {
+  const t = useT();
   if (name === "iq") return <span class="board__time">{value}%</span>;
+  if (name === "doors") {
+    return (
+      <span class="board__time">
+        <span class="sr-only">{t("boards.opened")} </span>
+        {value}
+      </span>
+    );
+  }
   return name === "daily" ? (
     <span class="board__time">{formatClock(value / 1000)}</span>
   ) : (

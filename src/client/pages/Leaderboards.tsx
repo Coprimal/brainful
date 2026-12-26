@@ -20,6 +20,7 @@ addMessages({
     "boards.all": "All time",
     "boards.daily": "Today's puzzle",
     "boards.iq": "IQ test",
+    "boards.doors": "Doors",
     "boards.weekText": "Stars earned since Monday.",
     "boards.allText": "Every star ever earned.",
     "boards.weekTypeText": "{type}: stars earned since Monday.",
@@ -30,6 +31,7 @@ addMessages({
     "boards.iqText":
       "The average of each player's last 3 tests, from the last 12 weeks.",
     "boards.takeIq": "Take the IQ test",
+    "boards.doorsText": "The most doors opened.",
     "boards.guest":
       "You are playing as a guest. Sign in to get your place on the boards.",
     "boards.hidden": 'Others see you as "Anonymous player".',
@@ -44,6 +46,7 @@ addMessages({
     "boards.all": "Mọi lúc",
     "boards.daily": "Câu đố hôm nay",
     "boards.iq": "Kiểm tra IQ",
+    "boards.doors": "Cửa",
     "boards.weekText": "Số sao kiếm được từ thứ Hai.",
     "boards.allText": "Tổng số sao từng kiếm được.",
     "boards.weekTypeText": "{type}: số sao kiếm được từ thứ Hai.",
@@ -54,6 +57,7 @@ addMessages({
     "boards.iqText":
       "Trung bình 3 lượt test gần nhất của mỗi người, trong 12 tuần qua.",
     "boards.takeIq": "Làm bài kiểm tra IQ",
+    "boards.doorsText": "Ai mở được nhiều cửa nhất.",
     "boards.guest":
       "Bạn đang chơi với tư cách khách. Đăng nhập để có tên trên bảng xếp hạng.",
     "boards.hidden": 'Người khác thấy bạn là "Người chơi ẩn danh".',
@@ -65,7 +69,7 @@ addMessages({
 });
 
 /**
- * /leaderboards: four boards, 50 a page, the two of stars also per puzzle type;
+ * /leaderboards: five boards, 50 a page, the two of stars also per puzzle type;
  * the URL keeps the tab, the type and the page.
  */
 export function Leaderboards() {

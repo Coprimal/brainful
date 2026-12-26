@@ -26,6 +26,10 @@ addMessages({
     "doors.none": "There is no such door",
     "doors.failed": "This door did not load",
     "doors.again": "Try again",
+    "doors.reached": "You have reached door {n}",
+    "doors.cardText":
+      "A surprise puzzle behind each door. How far can you get?",
+    "doors.shareText": "I reached door {n} on Brainful",
   },
   vi: {
     "doors.no": "Cửa {n}",
@@ -48,5 +52,9 @@ addMessages({
     "doors.none": "Không có cửa này",
     "doors.failed": "Chưa tải được cửa này",
     "doors.again": "Thử lại",
+    "doors.reached": "Bạn đã tới cửa {n}",
+    "doors.cardText":
+      "Sau mỗi cánh cửa là một câu đố bất ngờ. Bạn đi được bao xa?",
+    "doors.shareText": "Tôi đã tới cửa {n} trên Brainful",
   },
 });
