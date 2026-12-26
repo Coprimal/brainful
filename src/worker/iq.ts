@@ -35,6 +35,9 @@ import type { Call } from "./play.ts";
 /** The network's share, as for the timed plays of attempts.ts. */
 const GRACE_MS = 3000;
 
+/** How long a puzzle's clock may stand while the guide is open, in all. */
+const MAX_PAUSE_MS = 5 * 60_000;
+
 /** Settling can lose to another request: then again, at most twice. */
 const ROUNDS = 3;
 
@@ -66,6 +69,8 @@ type Puzzle = {
   startedAt: number | null;
   outcome: Outcome | null;
   durationMs: number | null;
+  /** How long its clock has stood. */
+  pausedMs: number;
 };
 type Running = Puzzle & { startedAt: number; outcome: null };
 type Closed = Puzzle & { outcome: Outcome; durationMs: number };
@@ -107,16 +112,18 @@ type Found = {
 /**
  * A puzzle whose clock stood goes on first: only an open guide holds it, and a
  * player who asks for anything else has closed that, or left. The end of the
- * test does not wait, so the clock stood no longer than until then.
+ * test does not wait, so the clock stood no longer than until then, and never
+ * for more than MAX_PAUSE_MS.
  */
+const STOOD = `max(0, min(?4 - paused_ms, ?1 - paused_at,
+  (SELECT started_at + ?2 FROM iq_tests WHERE id = test_id) - paused_at))`;
 const resume = ({ env, player }: Call, now: number) =>
   env.DB.prepare(
     `UPDATE iq_puzzles SET paused_at = NULL,
-       started_at = started_at + max(0, min(?1, (SELECT started_at + ?2
-         FROM iq_tests WHERE id = test_id)) - paused_at)
+       started_at = started_at + ${STOOD}, paused_ms = paused_ms + ${STOOD}
      WHERE paused_at IS NOT NULL AND test_id IN (
        SELECT id FROM iq_tests WHERE player_id = ?3 AND finished_at IS NULL)`,
-  ).bind(now, OPEN_MS, player.id);
+  ).bind(now, OPEN_MS, player.id, MAX_PAUSE_MS);
 
 async function read(call: Call, now: number, id?: string): Promise<Found> {
   const { env, player } = call;
@@ -131,7 +138,7 @@ async function read(call: Call, now: number, id?: string): Promise<Found> {
     env.DB.prepare(
       `SELECT test_id AS testId, n, level_id AS levelId, type, label,
          difficulty, seed, limit_s AS limitS, started_at AS startedAt,
-         outcome, duration_ms AS durationMs
+         outcome, duration_ms AS durationMs, paused_ms AS pausedMs
        FROM iq_puzzles WHERE test_id IN (
          SELECT id FROM iq_tests WHERE player_id = ?1 AND (
            finished_at IS NULL OR id = ?2 OR finished_at =
@@ -516,16 +523,16 @@ export async function startPuzzle(call: Call) {
 }
 
 /**
- * `POST /api/iq/:id/pause` `{ n }` → `{ ok: true }`: the guide is open, so the
- * running puzzle's clock stands until the next request. Asked again, it only
- * goes on standing.
+ * `POST /api/iq/:id/pause` `{ n }` → `{ pauseMs }`: the guide is open, so the
+ * running puzzle's clock stands until the next request, but no longer than
+ * `pauseMs`. Asked again, it only goes on standing.
  */
 export async function pausePuzzle(call: Call) {
   const { request, env, id } = call;
   const body = await parseBody(request, Start);
   if (!body) return badRequest();
   const now = Date.now();
-  const { test } = await settled(call, now, id);
+  const { test, puzzles } = await settled(call, now, id);
   if (!test) return notFound();
   await env.DB.prepare(
     `UPDATE iq_puzzles SET paused_at = ?1
@@ -534,7 +541,8 @@ export async function pausePuzzle(call: Call) {
   )
     .bind(now, test.id, body.n)
     .run();
-  return answer({ ok: true });
+  const pausedMs = puzzles.find((p) => p.n === body.n)?.pausedMs ?? 0;
+  return answer({ pauseMs: MAX_PAUSE_MS - pausedMs });
 }
 
 const Answer = z.object({

@@ -42,7 +42,7 @@ export function usePuzzle(
   wasRenewed: boolean,
   /** The state has moved on from this puzzle. */
   isPast: boolean,
-  /** The guide is open: the clock stands, here and on the server. */
+  /** The guide is open: the clock stands, as long as the server lets it. */
   reading: boolean,
   onGone: () => void,
 ) {
@@ -165,8 +165,11 @@ export function usePuzzle(
     return () => clearTimeout(timer);
   }, [phase]);
 
+  /** The clock has stood as long as it may: for this puzzle it runs on. */
+  const [spent, setSpent] = useState(false);
+  const standing = reading && !spent && isOpen(phase);
   const stands = useRef(false);
-  stands.current = reading && isOpen(phase);
+  stands.current = standing;
   const check = async () => {
     // Asking would let the clock go on: closing the guide asks.
     if (!isOpen(now.current) || stands.current) return;
@@ -183,10 +186,18 @@ export function usePuzzle(
   /** One after the other: a pause must not come after what ends it. */
   const asking = useRef(Promise.resolve());
   useEffect(() => {
-    if (!stands.current) return;
+    if (!standing) return;
     const from = Date.now();
-    asking.current = asking.current.then(() => pausePuzzle(asked));
+    let over = false;
+    let timer: ReturnType<typeof setTimeout>;
+    asking.current = asking.current.then(async () => {
+      const left = await pausePuzzle(asked);
+      if (left !== null && !over)
+        timer = setTimeout(() => setSpent(true), left);
+    });
     return () => {
+      over = true;
+      clearTimeout(timer);
       setClock(({ running, key }) => {
         const stood = Date.now() - Math.max(from, running.at);
         return {
@@ -196,7 +207,7 @@ export function usePuzzle(
       });
       asking.current = asking.current.then(check);
     };
-  }, [stands.current]);
+  }, [standing]);
   // Not by a reply this shell waits for: closed in another tab, say.
   useEffect(() => {
     if (isPast) void check();
@@ -212,6 +223,7 @@ export function usePuzzle(
     solvedBefore: sent?.solved ? sent.submission : undefined,
     board,
     clock,
+    standing,
     /** The time is up here: nothing is sent any more. */
     timeUp: () => isOpen(now.current) && wait(true),
     renewed,
