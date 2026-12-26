@@ -368,8 +368,8 @@ const TOGETHER: readonly (Rule & { pair: readonly Mechanic[] })[] = [
   {
     pair: ["wind", "wheel"],
     text: {
-      en: "You can glide over the gaps of a turntable, never into one.",
-      vi: "Lượn qua được chỗ trống của bàn xoay, không đáp xuống được.",
+      en: "Between the arms of a turntable are gaps: you can glide across a gap, but not land in it.",
+      vi: "Giữa các tay đỡ của bàn xoay là chỗ trống: bạn lượn qua được, nhưng không đáp xuống đó được.",
     },
     data: tableWith([".S..", "....", "...."], "2---"),
     hasWays: true,
@@ -377,8 +377,8 @@ const TOGETHER: readonly (Rule & { pair: readonly Mechanic[] })[] = [
   {
     pair: ["spring", "wheel"],
     text: {
-      en: "A spring throws you onto an arm, but never into a gap.",
-      vi: "Lò xo hất bạn lên tay đỡ, không hất vào chỗ trống.",
+      en: "Where a spring points at a turntable, turn an arm in front of its arrow first: into a gap it won't throw you.",
+      vi: "Khi lò xo hướng về bàn xoay, hãy xoay một tay đỡ tới trước mũi tên. Có vậy nó mới hất bạn lên.",
     },
     data: tableWith(["....", "...<", "...S"], "-1--"),
     isEmpty: true,
@@ -387,8 +387,8 @@ const TOGETHER: readonly (Rule & { pair: readonly Mechanic[] })[] = [
   {
     pair: ["spring", "wind"],
     text: {
-      en: "Thrown off a high edge, you drop at once and don't glide.",
-      vi: "Bị hất khỏi mép cao thì bạn rơi ngay, không lượn.",
+      en: "When a spring throws you off a high edge, you fall straight down: you can't glide.",
+      vi: "Khi lò xo hất bạn ra khỏi mép cao, bạn rơi thẳng xuống chứ không lượn được.",
     },
     data: { ground: ["2200"], items: ["S>.."] },
     signs: [{ kind: "go", from: [1.5, 2.4], to: [2.5, 0.2] }],
@@ -396,20 +396,20 @@ const TOGETHER: readonly (Rule & { pair: readonly Mechanic[] })[] = [
   {
     pair: ["wind", "sink"],
     text: {
-      en: "A cell with dots also sinks when you glide off it.",
-      vi: "Ô có chấm cũng lún khi bạn lượn khỏi nó.",
+      en: "A cell with dots sinks each time you leave it, also when you glide away.",
+      vi: "Ô có chấm lún một bậc mỗi khi bạn rời nó, kể cả khi bạn lượn đi.",
     },
     data: { ground: ["1000"], items: ["..S."], soft: ["#..."] },
     signs: [
-      { kind: "move", from: [0.4, 2.3], to: [0.4, 1.3] },
-      { kind: "go", from: [0.9, 2.4], to: [2.2, 1.4] },
+      { kind: "move", from: [0.4, 1.9], to: [0.4, 1.1] },
+      { kind: "go", from: [0.9, 1.6], to: [2.2, 1.2] },
     ],
   },
   {
     pair: ["spring", "rails"],
     text: {
-      en: "Move a block beside a spring to be thrown up onto it.",
-      vi: "Đưa khối tới cạnh lò xo để được hất lên khối.",
+      en: "Move a block in front of the spring's arrow, then step onto the spring: it throws you on top of the block.",
+      vi: "Cho khối chạy tới trước mũi tên của lò xo, rồi bước lên lò xo: nó hất bạn lên nóc khối.",
     },
     data: {
       ground: ["0000"],

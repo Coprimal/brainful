@@ -118,8 +118,13 @@ function Rules(props: {
 }) {
   return (
     <ul class="guide-rules isog-rules">
-      {props.rules.map((rule) => (
-        <RuleRow key={rule.text.en} text={rule.text[props.locale]}>
+      {props.rules.map((rule, i) => (
+        <RuleRow
+          key={rule.text.en}
+          text={rule.text[props.locale]}
+          // Alone in the last row, it has the row for itself.
+          isWide={i % 2 === 0 && i === props.rules.length - 1}
+        >
           <Strip rule={rule} />
         </RuleRow>
       ))}
