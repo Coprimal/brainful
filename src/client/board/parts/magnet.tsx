@@ -43,18 +43,20 @@ export const MAGNET = (
 type Metal = Pick<IsoItem, "via" | "nudge"> & {
   /** It comes to the magnet; the other kind flies away from it. */
   isPulled: boolean;
+  /** Its color, where the usual one is too near to another piece's. */
+  pole?: string;
 };
 
 /** A metal block with its sign on every side. */
 export const metalOn = (
   id: string,
   [x, y, z]: Spot,
-  { isPulled, via, nudge }: Metal,
+  { isPulled, pole = poleOf(isPulled), via, nudge }: Metal,
 ): IsoItem => ({
   id,
   box: cellBox(x, y, z, z + 1, BOX_INSET),
   room: BOX_INSET,
-  color: `color-mix(in oklab, ${poleOf(isPulled)} 78%, var(--board-cell))`,
+  color: `color-mix(in oklab, ${pole} 78%, var(--board-cell))`,
   via,
   nudge,
   deco: (p) =>
@@ -75,13 +77,14 @@ export function arrowOn(
   [x, y, z]: Spot,
   dir: Dir,
   isPulled: boolean,
+  pole = poleOf(isPulled),
 ): IsoItem {
   const [dx, dy] = DELTA[dir];
   return {
     id,
     box: cellBox(x, y, z + HANG, z + HANG + 0.1, IN),
     deco: (at) => (
-      <g class="magnet-way" style={{ stroke: ink(poleOf(isPulled), 18) }}>
+      <g class="magnet-way" style={{ stroke: ink(pole, 18) }}>
         {[-0.22, 0.12].map((off) => {
           const p = (along: number, side: number) =>
             at(

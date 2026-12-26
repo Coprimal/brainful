@@ -354,6 +354,11 @@ const sidesIf = (is: boolean, id: string, place: Spot): IsoItem[] =>
 
 const WIDE = 1 - 2 * BOX_INSET;
 
+/** Metal that is driven away is steel here: its usual color is near to wood. */
+const STEEL =
+  "color-mix(in oklab, var(--board-water) 38%, color-mix(in oklab, var(--board-ink) 66%, var(--board-cell)))";
+const poleOf = (isPulled: boolean) => (isPulled ? undefined : STEEL);
+
 /**
  * The loose boxes: metal, plain crates, and those with a use of their own, which
  * their sign tells. With them the shade of a crate for a bubble, always there,
@@ -386,7 +391,10 @@ function boxesOf(hall: Hall, state: State, look: Look): IsoItem[] {
     const push = pushOf(hall, state, n);
     const hasTop = !isTop && id !== under(hall, state);
 
-    const metal = metalOn(id, place, { isPulled: kind === "+" });
+    const metal = metalOn(id, place, {
+      isPulled: kind === "+",
+      pole: poleOf(kind === "+"),
+    });
     const isMetal = id.startsWith("metal");
     const item: IsoItem = {
       ...(isMetal ? metal : crateOn(id, place)),
@@ -485,7 +493,7 @@ function arrowsOf(hall: Hall, state: State): IsoItem[] {
       const cell = lane[i];
       const place = spot(hall, cell ?? 0, z);
       const to = isIn ? BACK[dir] : dir;
-      const arrow = arrowOn(`fly ${way} ${i}`, place, to, isIn);
+      const arrow = arrowOn(`fly ${way} ${i}`, place, to, isIn, poleOf(isIn));
       if (cell === undefined) return hidden(arrow);
       // A tap on the cell beside the walker is a step.
       return { ...arrow, ghost: isIn && i === lane.length - 1 };
