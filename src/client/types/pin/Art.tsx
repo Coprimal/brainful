@@ -72,19 +72,23 @@ export function PinArt({ size = 48 }: ArtProps) {
   );
 }
 
-/** The shape of the type's badges: a ring pin with a point and a collar (without
-    them it is a magnifying glass), tilted so its rod never runs along a seam. */
+/** The shape of the type's badges: a ring pin, tilted so its rod never runs along
+    a seam. The bar behind the ring and the hole in the tip keep it from looking
+    like a magnifying glass. */
 export const pinMedal: MedalShape = {
   body: (
     <>
       <path
-        d="M0 38L14 30.500H48V45.500H14ZM40 22a4 4 0 0 1 4 -4h2a4 4 0 0 1 4 4V54a4 4 0 0 1 -4 4h-2a4 4 0 0 1 -4 -4Z"
+        d="M4 31H42V24a3 3 0 0 1 3 -3h3a3 3 0 0 1 3 3V52a3 3 0 0 1 -3 3h-3a3 3 0 0 1 -3 -3V45H4a7 7 0 0 1 0 -14Z"
         transform="rotate(-38 48 38)"
       />
-      <circle cx="65" cy="24.700" r="19" />
+      <circle cx="66.500" cy="23.500" r="18.500" />
     </>
   ),
   mark: (
-    <Hole d="M54.500 24.700a10.500 10.500 0 1 0 21 0a10.500 10.500 0 1 0 -21 0Z" />
+    <>
+      <Hole d="M56 23.500a10.500 10.500 0 1 0 21 0a10.500 10.500 0 1 0 -21 0Z" />
+      <Hole d="M15.400 61.600a2.600 2.600 0 1 0 5.200 0a2.600 2.600 0 1 0 -5.200 0Z" />
+    </>
   ),
 };

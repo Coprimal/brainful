@@ -39,6 +39,7 @@ import { mirror } from "./mirror/entry.ts";
 import { nonogram } from "./nonogram/entry.ts";
 import { patch } from "./patch/entry.ts";
 import { pegs } from "./pegs/entry.ts";
+import { pin } from "./pin/entry.ts";
 import { pipes } from "./pipes/entry.ts";
 import { push } from "./push/entry.ts";
 import { pyramid } from "./pyramid/entry.ts";
@@ -220,6 +221,7 @@ export const clientTypes = {
   faces,
   tetra,
   eras,
+  pin,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */
