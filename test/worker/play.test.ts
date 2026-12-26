@@ -121,6 +121,18 @@ describe("attempts", () => {
     expect((await submit(cookie, again, solutionOf(timed))).ok).toBe(true);
   });
 
+  it("leaves out the time the guide was open, for the limit and the solve", async () => {
+    const cookie = await signIn("Reader");
+    const limit = (timed.timeLimit ?? 0) * 1000;
+    const id = await startPlay(cookie, timed.id);
+    setNow(NOW + 5000 + 2 * limit);
+    const guide = { guideMs: 2 * limit };
+    expect(await submit(cookie, id, solutionOf(timed), guide)).toMatchObject({
+      ok: true,
+      durationMs: 5000,
+    });
+  });
+
   it("refuses an unknown level, a bad day and a caller without a session", async () => {
     const cookie = await signIn("Bad");
     const start = async (body: unknown, who = cookie) =>

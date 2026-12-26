@@ -1,7 +1,10 @@
 import { env as testEnv } from "cloudflare:workers";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { utcDay } from "../../src/core/day.ts";
+import { utcDay, weekStart } from "../../src/core/day.ts";
+import { doorId } from "../../src/core/doors.ts";
 import { puzzleOfDay } from "../../src/core/economy/daily.ts";
+import { boardFrom, SCALE } from "../../src/core/iq.ts";
+import { levelOf } from "../../src/worker/doors.ts";
 import { allLevels } from "../../src/worker/levels.ts";
 import {
   get,
@@ -34,6 +37,8 @@ beforeEach(async () => {
       "attempts",
       "fails",
       "daily_times",
+      "iq_tests",
+      "iq_puzzles",
     ].map((table) => testEnv.DB.prepare(`DELETE FROM ${table}`)),
   );
 });
@@ -66,6 +71,21 @@ const names = async (name: string) =>
   (await board(name)).map((e) => e.nickname);
 const rank = async (name: string, cookie: string) =>
   (await get(`/api/boards/${name}/me`, cookie)).json();
+/** A finished IQ test of the player, `at` in epoch ms, `score` not rounded. */
+const finishedIq = async (cookie: string, at: number, score: number) =>
+  testEnv.DB.prepare(
+    `INSERT INTO iq_tests (id, player_id, week, size, created_at, started_at,
+       finished_at, theta, se, model)
+     VALUES (?1, ?2, ?3, 10, ?4, ?4, ?4, ?5, 0.4, 1)`,
+  )
+    .bind(
+      crypto.randomUUID(),
+      await idOf(cookie),
+      weekStart(utcDay(at)),
+      at,
+      SCALE.zero + (score / 100) * (SCALE.full - SCALE.zero),
+    )
+    .run();
 
 it("ranks this week's stars, and all stars with imported ones", async () => {
   const ann = await player("Ann");
@@ -168,6 +188,7 @@ it("ranks the stars of one type on its own board", async () => {
     "stars-all?type=constructor",
     "stars-all?type=",
     `daily${mine}`,
+    `iq${mine}`,
   ]) {
     expect((await get(`/api/boards/${path}`)).status).toBe(404);
   }
@@ -190,9 +211,10 @@ it("keeps an anonymous player's rank, and says nothing else of them", async () =
     const id = await startPlay(cookie, daily.id);
     vi.setSystemTime(NOW + i * 60_000 + (i + 1) * 4000);
     await submit(cookie, id, solutionOf(daily));
+    await finishedIq(cookie, NOW, 60 - 10 * i);
   }
   const id = await idOf(bob);
-  const boards = ["stars-week", "stars-all", "daily"];
+  const boards = ["stars-week", "stars-all", "daily", "iq"];
   const text = async (name: string) =>
     (await get(`/api/boards/${name}`)).text();
   for (const name of boards) {
@@ -215,6 +237,82 @@ it("keeps an anonymous player's rank, and says nothing else of them", async () =
     });
   }
   expect(await (await get("/api/stats")).json()).toEqual({ players: 3 });
+});
+
+it("ranks IQ by each player's average, the one their own page shows", async () => {
+  const ann = await player("Ann");
+  const bob = await player("Bob");
+  const cat = await player("Cat");
+  const dan = await player("Dan");
+  // Alone 60, 60 and 61 %, but their mean is 60.73. The fourth last
+  // would lift it, and is not the first one stored.
+  await finishedIq(ann, NOW - 7 * DAY, 60.4);
+  await finishedIq(ann, NOW - 21 * DAY, 100);
+  await finishedIq(ann, NOW, 61.4);
+  await finishedIq(ann, NOW - 14 * DAY, 60.4);
+  // The mean is 67.6 with the first day that counts.
+  await finishedIq(bob, Date.parse(boardFrom(utcDay(NOW))), 75.2);
+  await finishedIq(bob, NOW, 60);
+  // The same score as Ann, but earlier.
+  await finishedIq(dan, NOW - DAY, 61);
+  // An open test is no result yet.
+  await post("/api/iq", {}, cat);
+
+  const scores = async () =>
+    (await board("iq")).map((e) => [e.nickname, e.value]);
+  const own = async (cookie: string) => {
+    const res = await get("/api/iq", cookie);
+    return ((await res.json()) as { average: { score: number } }).average.score;
+  };
+  expect(await scores()).toEqual([
+    ["Bob", 68],
+    ["Dan", 61],
+    ["Ann", 61],
+  ]);
+  expect([await own(bob), await own(ann)]).toEqual([68, 61]);
+  expect(await rank("iq", ann)).toEqual({ rank: 3, value: 61 });
+  expect(await rank("iq", cat)).toEqual({ rank: null, value: null });
+
+  vi.setSystemTime(NOW + 7 * DAY);
+  expect(await scores()).toEqual([
+    ["Dan", 61],
+    ["Ann", 61],
+    ["Bob", 60],
+  ]);
+  expect(await own(bob)).toBe(60);
+});
+
+it("ranks opened doors, an equal number by who got there first", async () => {
+  const ann = await player("Ann");
+  const bob = await player("Bob");
+  const cat = await player("Cat");
+  const dan = await player("Dan");
+  // Dan has solved the most, but opened no door.
+  for (const l of [a, b, c]) await play(dan, l);
+  // Ann starts before Bob, and gets to 2 after him.
+  for (const [i, [cookie, n]] of (
+    [
+      [ann, 1],
+      [bob, 1],
+      [bob, 2],
+      [ann, 2],
+      [cat, 1],
+      [cat, 2],
+      [cat, 3],
+    ] as const
+  ).entries()) {
+    vi.setSystemTime(NOW + i * 60_000);
+    const level = levelOf(doorId(n));
+    if (!level) throw new Error(`no door ${n}`);
+    await play(cookie, { ...level, id: doorId(n) });
+  }
+  expect((await board("doors")).map((e) => [e.nickname, e.value])).toEqual([
+    ["Cat", 3],
+    ["Bob", 2],
+    ["Ann", 2],
+  ]);
+  expect(await rank("doors", ann)).toEqual({ rank: 3, value: 2 });
+  expect(await rank("doors", dan)).toEqual({ rank: null, value: null });
 });
 
 it("shares one answer for 30 s, but never a player's own rank", async () => {

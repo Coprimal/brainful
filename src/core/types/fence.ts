@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
+import { type Exam, turnRows } from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./fence-sim.ts";
 import { check, levelProblem, MAX_SIZE } from "./fence-sim.ts";
@@ -49,3 +50,8 @@ export function verify(level: Level, submission: unknown): VerifyResult {
 export function solution(data: unknown): FenceSubmission | null {
   return solve(data);
 }
+
+export const exam: Exam = {
+  seconds: [150, 400, 600],
+  vary: (data, turn) => ({ rows: turnRows((data as FenceData).rows, turn) }),
+};

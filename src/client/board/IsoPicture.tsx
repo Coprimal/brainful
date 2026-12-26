@@ -46,6 +46,8 @@ export type IsoItem = {
   via?: readonly Spot[] | undefined;
   /** The gliding item that lifts it: see `Place`. */
   on?: string | undefined;
+  /** The last steps of its way, up or down, after all others: see `Place`. */
+  late?: number | undefined;
   /**
    * Its top is as high as that gliding item is now, never under its own foot:
    * water that rises, a floor that goes up. Its sides show only at the edge of
@@ -135,9 +137,10 @@ const turnId = (id: string) => `turn ${id}`;
 export function useBoxes(
   items: readonly IsoItem[],
   tilts?: readonly number[],
+  viewStep?: number,
 ): [Clock, Box[], Turns] {
   const moving: Record<string, Moving> = {};
-  for (const { id, box, room, via, on, grows, turn } of items) {
+  for (const { id, box, room, via, on, late, grows, turn } of items) {
     if (turn)
       moving[turnId(turn.id)] = {
         x: turn.quarters,
@@ -146,7 +149,7 @@ export function useBoxes(
         room: 0,
         isTurn: true,
       };
-    if (grows) moving[id] = { x: box.x0, y: box.y0, z: box.z1, room: 0 };
+    if (grows) moving[id] = { x: box.x0, y: box.y0, z: box.z1, room: 0, late };
     else if (room !== undefined)
       moving[id] = {
         x: box.x0,
@@ -155,6 +158,7 @@ export function useBoxes(
         room,
         via,
         on,
+        late,
         turn: turn && {
           id: turnId(turn.id),
           x: turn.x - (box.x1 - box.x0) / 2,
@@ -162,7 +166,7 @@ export function useBoxes(
         },
       };
   }
-  const clock = useIsoClock(moving, tilts);
+  const clock = useIsoClock(moving, tilts, viewStep);
   const turns = items.map(({ id, box, room, turn }): Turn | undefined => {
     if (room !== undefined) {
       const ride = clock.spot(id)?.ride;

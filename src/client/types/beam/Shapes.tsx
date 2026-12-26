@@ -102,23 +102,26 @@ type Options = {
   /** Only so many levels, for the guide's small pictures. */
   levels?: number;
   isBare?: boolean;
+  /** The way of the light does not show, only which crystals it lights. */
+  isDark?: boolean;
 };
 
 /** Everything on the board, with the light of `setting`. */
 export function itemsOf(
   board: Board,
   setting: Setting,
-  { spins = [], levels = LEVELS, isBare }: Options = {},
+  { spins = [], levels = LEVELS, isBare, isDark }: Options = {},
 ): IsoItem[] {
   const { n } = board;
   const rays = trace(board, setting);
-  const light = lightIn(rays);
+  const shown = isDark ? [] : rays;
+  const light = lightIn(shown);
   const lit = litOf(board, rays);
   const items: IsoItem[] = isBare ? [] : [lampOf(board)];
   for (let i = 0; i < n * n; i++) {
     const [x, y] = [i % n, Math.floor(i / n)];
     const pillar = board.pillars.findIndex((p) => p.x === x && p.y === y);
-    const isLit = rays.some((r) => r.x === x && r.y === y);
+    const isLit = shown.some((r) => r.x === x && r.y === y);
     items.push({
       id: pillar < 0 ? `floor${i}` : floorOf(pillar),
       box: cellBox(GAP + x, GAP + y, -BASE, 0),

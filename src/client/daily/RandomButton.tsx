@@ -5,7 +5,7 @@ import type { Difficulty, LevelEntry } from "../../core/level.ts";
 import { addMessages, useT } from "../i18n";
 import { useGame } from "../store/game.ts";
 import { usePrefs } from "../store/prefs.ts";
-import { Button } from "../ui/Button";
+import { Button, type TextButton } from "../ui/Button";
 
 addMessages({
   en: { "daily.randomGo": "Surprise me" },
@@ -16,10 +16,11 @@ addMessages({
 export function RandomButton({
   levels,
   difficulty,
+  ...look
 }: {
   levels: readonly LevelEntry[] | undefined;
   difficulty?: Difficulty;
-}) {
+} & Pick<TextButton, "variant" | "size">) {
   const t = useT();
   const { route } = useLocation();
   const { solves } = useGame();
@@ -37,6 +38,7 @@ export function RandomButton({
     <Button
       size="sm"
       icon="shuffle"
+      {...look}
       disabled={!pick("")}
       onClick={() => {
         const level = pick(String(Math.random()));

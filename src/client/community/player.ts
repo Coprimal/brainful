@@ -16,6 +16,7 @@ const Answer = z.object({
         types: z.record(z.string(), count),
       })
       .optional(),
+    doors: count.optional(),
     badges: z.array(z.string()).optional(),
   }),
 });

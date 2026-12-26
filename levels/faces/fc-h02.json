@@ -1,0 +1,44 @@
+{
+  "id": "fc-h02",
+  "type": "faces",
+  "difficulty": "hard",
+  "no": 4,
+  "prompt": {
+    "en": "Turn the layers until every side of the cube has one color.",
+    "vi": "Xoay các lớp cho tới khi mỗi mặt của khối chỉ còn một màu."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Hold on to one corner. Its three colors tell where three sides will be, and the other corners must fit it.",
+      "vi": "Chọn một góc làm mốc. Ba màu của góc đó cho biết ba mặt sẽ nằm ở đâu, các góc khác phải khớp theo."
+    },
+    {
+      "en": "Finish one side first, and see that the squares round its edge match their neighbors too.",
+      "vi": "Làm xong một mặt trước, và để ý các ô quanh mép của mặt đó cũng phải khớp với ô bên cạnh."
+    },
+    {
+      "en": "Then work on the other half. You may break the finished half for a while, as long as you put it back.",
+      "vi": "Sau đó làm nửa còn lại. Bạn có thể tạm phá nửa đã xong, miễn là xoay nó về lại như cũ."
+    }
+  ],
+  "data": {
+    "size": 2,
+    "mix": [
+      "z1+",
+      "x1-",
+      "x0+",
+      "z0-",
+      "y1-",
+      "z0+",
+      "y0+",
+      "x0-",
+      "x0-",
+      "y1+",
+      "z0-"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "te-m01",
+  "type": "tetra",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Turn the corners until every side of the pyramid has one color.",
+    "vi": "Xoay các góc cho tới khi mỗi mặt của kim tự tháp chỉ còn một màu."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Two turns are enough: one at the top corner, one at the front corner. The lowest layers may stay.",
+      "vi": "Chỉ cần xoay hai lần: một lần ở góc trên, một lần ở góc trước. Các lớp dưới cùng cứ để yên."
+    },
+    {
+      "en": "Begin with the row under the top tip. Turned the right way, the side at the back is done: watch the small picture.",
+      "vi": "Bắt đầu từ hàng ngay dưới chóp trên. Xoay đúng chiều thì mặt sau xong: hãy nhìn hình nhỏ."
+    }
+  ],
+  "data": {
+    "mix": [
+      "1r+",
+      "0r-"
+    ]
+  }
+}

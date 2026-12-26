@@ -2,6 +2,7 @@ import type { ComponentChildren } from "preact";
 import { useId } from "preact/hooks";
 import { BASE, cellBox, type Dir, UNIT } from "../../core/iso.ts";
 import { BOX_INSET } from "../../core/room.ts";
+import { line } from "./faces.ts";
 import { type At, type IsoItem, roundness } from "./IsoPicture";
 import { DELTA } from "./steps";
 import "./room-pieces.css";
@@ -53,6 +54,26 @@ export function Planks({ at }: { at: At }) {
   );
 }
 
+/** Flat on the top of a crate: a tap there pushes it this way. */
+export function PushArrow({ at, dir }: { at: At; dir: Dir }) {
+  const [dx, dy] = DELTA[dir];
+  const mid = 0.5 - BOX_INSET;
+  // Along the way, and across it.
+  const points = [
+    [-0.3, -0.08],
+    [0.02, -0.08],
+    [0.02, -0.24],
+    [0.33, 0],
+    [0.02, 0.24],
+    [0.02, 0.08],
+    [-0.3, 0.08],
+  ] as const;
+  const d = line(
+    points.map(([a, b]) => at(mid + dx * a - dy * b, mid + dy * a + dx * b, 1)),
+  );
+  return <path class="room-push" d={`${d}Z`} />;
+}
+
 function Flag({ at, high: tall }: { at: At; high: number }) {
   const mid = (POLE.to - POLE.from) / 2;
   const foot = at(mid, mid, 0);
@@ -83,8 +104,15 @@ export const GemPlaces = (props: {
   taken: number;
   total: number;
   label: string;
+  /** Until the walker is where it takes the last one (ms). */
+  wait?: number;
 }) => (
-  <div class="room-gems" role="img" aria-label={props.label}>
+  <div
+    class="room-gems"
+    role="img"
+    aria-label={props.label}
+    style={{ "--wait": `${Math.round(props.wait ?? 0)}ms` }}
+  >
     {Array.from({ length: props.total }, (_, i) => (
       <svg key={i} viewBox="-12.5 -11.5 25 23" aria-hidden="true">
         <path class="room-gems__place" d="M-11 -4L-6 -10H6L11 -4L0 10Z" />
@@ -214,6 +242,10 @@ function Walker(props: Wear & { at: At }) {
                     r={2}
                   />
                   <path class="room-cross" d="M-2 -2L2 2M2 -2L-2 2" />
+                  <path
+                    class="room-happy"
+                    d="M-2.900 1.500L0 -2.400L2.900 1.500"
+                  />
                 </g>
               ))}
             </g>
@@ -225,7 +257,7 @@ function Walker(props: Wear & { at: At }) {
             d={`M${-r * 1.35} -2a${r * 1.35} ${low * 1.35} 0 0 0 ${2.7 * r} 0`}
           />
         )}
-        {beside}
+        {beside && <g class="room-beside">{beside}</g>}
       </g>
     </g>
   );
@@ -277,3 +309,18 @@ export const walkerOn = ([x, y, z]: Spot, wear: Wear): IsoItem => ({
   isKept: true,
   deco: (at) => <Walker at={at} {...wear} />,
 });
+
+/** How thick the boxes on the sides of a crate are. */
+const THIN = 0.03;
+
+/** Where a tap finds the sides of a crate, and not its top: a thin box on each. */
+export function sidesOf(id: string, [x, y, z]: Spot): IsoItem[] {
+  const all = cellBox(x, y, z, z + 1, BOX_INSET);
+  const boxes = [
+    { ...all, x0: all.x0 - THIN, x1: all.x0 },
+    { ...all, x0: all.x1, x1: all.x1 + THIN },
+    { ...all, y0: all.y0 - THIN, y1: all.y0 },
+    { ...all, y0: all.y1, y1: all.y1 + THIN },
+  ];
+  return boxes.map((box, i) => ({ id: `${id} ${i}`, box }));
+}

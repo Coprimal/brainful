@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef } from "preact/hooks";
 import {
   type Box,
   type Dir,
+  type Point,
   pickBox,
   project,
   screenDir,
@@ -12,8 +13,10 @@ import {
   viewSize,
 } from "../../core/iso.ts";
 import { addMessages, useT } from "../i18n";
+import { setPrefs, usePrefs } from "../store/prefs.ts";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
+import { Cheer } from "./Cheer";
 import { tick } from "./haptic";
 import { Drawing, hiddenOf, type Scene, useBoxes } from "./IsoPicture";
 import { useIsoPointer } from "./isoInput";
@@ -41,6 +44,12 @@ addMessages({
     "iso.step": "Go ({key})",
     "iso.stepTip": "Go this way ({key})",
     "iso.drag": "Drag with the mouse to turn the board",
+    "iso.ways": "Ways",
+    "iso.hideWays": "Hide the ways",
+    "iso.showWays": "Show the ways",
+    "iso.air": "Wind",
+    "iso.hideAir": "Hide the wind",
+    "iso.showAir": "Show the wind",
     "iso.board": "{name} Q, E, R and F turn the board.",
   },
   vi: {
@@ -55,9 +64,23 @@ addMessages({
     "iso.step": "Đi ({key})",
     "iso.stepTip": "Đi hướng này ({key})",
     "iso.drag": "Kéo chuột để xoay bàn",
+    "iso.ways": "Đường đi",
+    "iso.hideWays": "Ẩn đường đi",
+    "iso.showWays": "Hiện đường đi",
+    "iso.air": "Gió",
+    "iso.hideAir": "Ẩn gió",
+    "iso.showAir": "Hiện gió",
     "iso.board": "{name} Phím Q, E, R và F để xoay bàn.",
   },
 });
+
+/** What a type does with a press it took: `by` in board units. */
+export type Grab = {
+  onMove: (by: Point) => void;
+  onDrop: () => void;
+  onCancel: () => void;
+  onTap: () => void;
+};
 
 type Props = Scene & {
   /** The board's label for screen readers, with its own keys (not Q, E, R, F). */
@@ -66,6 +89,8 @@ type Props = Scene & {
   say?: string;
   /** The heights the camera may rest at, from the lowest, when not TILTS. */
   tilts?: readonly number[];
+  /** How far one turn of the view goes, in degrees, when not a quarter. */
+  viewStep?: number;
   /** Changes on a reset: the board turns back to how it stood at the start. */
   resetKey?: number;
   /** Only turning is left. */
@@ -73,6 +98,11 @@ type Props = Scene & {
   onTap?: (id: string) => void;
   /** Shift and a click, the right button, or a finger held still. */
   onBack?: (id: string) => void;
+  /**
+   * For a type that draws its own things with `over`: takes a press on one of
+   * them, at a point of the drawing, or leaves it to turn the board.
+   */
+  onGrab?: (at: Point, view: View) => Grab | null;
   /** An arrow, W, A, S, D (`isRepeat`: held down) or a swipe, on the grid. */
   onStep?: (dir: Dir, isRepeat: boolean, isShift?: boolean) => void;
   /**
@@ -87,13 +117,21 @@ type Props = Scene & {
   hasArrows?: boolean;
   /** Any other key. */
   onKey?: (e: KeyboardEvent) => void;
-  /** The board turns on by so many quarters: see `Clock.turn`. */
+  /** The board turns on by so many turns: see `Clock.turn`. */
   onTurn?: (by: number) => void;
   /** Drawn behind and in front of the boxes, at every angle of a turn. */
   back?: (view: View) => ComponentChildren;
   over?: (view: View) => ComponentChildren;
   /** In the top left corner, over the board. */
   corner?: ComponentChildren;
+  /**
+   * What a switch in the top right corner hides, on every board: the ways of
+   * things, such as a ball, or the air that blows (`hideWays` and `hideAir` in
+   * the preferences, for the type to heed).
+   */
+  hides?: Hides;
+  /** Fireworks: somebody has just got there. */
+  isCheering?: boolean;
   /** Between the turn buttons; beside the board on a wide screen. */
   children?: ComponentChildren;
 };
@@ -189,6 +227,39 @@ function StepButtons(props: { view: View; onStep: (dir: Dir) => void }) {
   );
 }
 
+const HIDES = {
+  ways: { pref: "hideWays", hide: "iso.hideWays", show: "iso.showWays" },
+  air: { pref: "hideAir", hide: "iso.hideAir", show: "iso.showAir" },
+} as const;
+type Hides = keyof typeof HIDES;
+
+/** Shows or hides what a type draws to help; `onDone`: after a click. */
+function HideSwitch({ what, onDone }: { what: Hides; onDone: () => void }) {
+  const t = useT();
+  const { pref, hide, show } = HIDES[what];
+  const isHidden = usePrefs()[pref];
+  return (
+    <button
+      type="button"
+      class="iso__ways"
+      role="switch"
+      aria-checked={!isHidden}
+      aria-label={t(`iso.${what}`)}
+      data-tip={t(isHidden ? show : hide)}
+      // A press there is not one on the board behind it.
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={(e) => {
+        setPrefs({ [pref]: !isHidden });
+        // `detail`: 0 from the keyboard, which stays on the button.
+        if (e.detail > 0) onDone();
+      }}
+    >
+      <Icon name={what} size={18} />
+      <span class="iso__ways-track" />
+    </button>
+  );
+}
+
 /** Degrees for each px of a drag: half the board's width is a quarter turn. */
 const pull = (el: Element | null) => 180 / (el?.clientWidth || BOARD_MAX);
 
@@ -215,7 +286,7 @@ export function IsoBoard(props: Props) {
   const rootRef = useRef<SVGSVGElement>(null) as RefObject<SVGSVGElement>;
   // Takes the pointer for the board, so that a drag may start on the sign too.
   const stageRef = useRef<HTMLDivElement>(null) as RefObject<HTMLDivElement>;
-  const [clock, boxes, turns] = useBoxes(items, tilts);
+  const [clock, boxes, turns] = useBoxes(items, tilts, props.viewStep);
   const view: View = { w, h, top, angle: clock.angle, tilt: clock.tilt };
   const size = viewSize(view, BOARD_MAX);
 
@@ -240,24 +311,52 @@ export function IsoBoard(props: Props) {
     const by = clock.home();
     if (by) props.onTurn?.(by);
   }, [resetKey]); // eslint-disable-line
-  const pick = (x: number, y: number) => {
+  /** A client point in the drawing, and how many of its units a px is. */
+  const place = (x: number, y: number) => {
     const r = rootRef.current?.getBoundingClientRect();
     if (!r || r.width <= 0) return null;
     const scale = size.width / r.width;
+    return {
+      p: { x: size.x + (x - r.left) * scale, y: size.y + (y - r.top) * scale },
+      scale,
+    };
+  };
+  const pick = (x: number, y: number) => {
+    const at = place(x, y);
+    if (!at) return null;
     const solid = items.flatMap((item, i) => (item.ghost ? [] : [i]));
     const hit = pickBox(
       view,
       solid.map((i) => boxes[i] as Box),
-      { x: size.x + (x - r.left) * scale, y: size.y + (y - r.top) * scale },
+      at.p,
       solid.map((i) => turns[i]),
     );
     return (hit && items[solid[hit.box] ?? -1]?.id) ?? null;
   };
-  const { onTap, onBack, onStep, hasCursor } = props;
+  const { onTap, onBack, onStep, onGrab, hasCursor } = props;
   useIsoPointer(stageRef, {
     enabled: !review,
     view: goal,
     pick,
+    grab:
+      onGrab &&
+      ((x, y, kind) => {
+        const at = place(x, y);
+        const held = at && onGrab(at.p, view);
+        if (!held) return null;
+        const by = (dx: number, dy: number) => ({
+          x: dx * at.scale,
+          y: dy * at.scale,
+        });
+        return {
+          ...held,
+          onMove: (dx, dy) => held.onMove(by(dx, dy)),
+          onTap: () => {
+            tick(kind);
+            held.onTap();
+          },
+        };
+      }),
     ...dragTurn(rootRef, clock, props.onTurn),
     onTap:
       onTap &&
@@ -357,9 +456,18 @@ export function IsoBoard(props: Props) {
           {props.over?.(view)}
         </svg>
         {props.corner && <div class="iso__corner">{props.corner}</div>}
-        <span class="iso__drag" data-tip={t("iso.drag")} aria-hidden="true">
-          <Icon name="mouseDrag" size={34} />
-        </span>
+        <div class="iso__tools">
+          {props.hides && (
+            <HideSwitch
+              what={props.hides}
+              onDone={() => rootRef.current?.focus({ preventScroll: true })}
+            />
+          )}
+          <span class="iso__drag" data-tip={t("iso.drag")} aria-hidden="true">
+            <Icon name="mouseDrag" size={34} />
+          </span>
+        </div>
+        {props.isCheering && <Cheer />}
       </div>
       <TurnButtons
         turn={turn}

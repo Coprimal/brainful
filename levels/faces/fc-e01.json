@@ -1,0 +1,30 @@
+{
+  "id": "fc-e01",
+  "type": "faces",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Turn the layers until every side of the cube has one color.",
+    "vi": "Xoay các lớp cho tới khi mỗi mặt của khối chỉ còn một màu."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The left and the right half are each in order. Only how they stand to each other is wrong.",
+      "vi": "Nửa trái và nửa phải đều đã đúng. Chỉ là hai nửa đang đứng lệch nhau."
+    },
+    {
+      "en": "Look at the left half of the top. The right half has the same sign, but on another side.",
+      "vi": "Nhìn nửa trái của mặt trên. Nửa phải cũng có dấu ấy, nhưng đang ở một mặt khác."
+    }
+  ],
+  "data": {
+    "size": 2,
+    "mix": [
+      "x1-"
+    ]
+  }
+}

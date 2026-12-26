@@ -84,6 +84,13 @@
   --royal: #1450aa;
   --azure: #0078b4;
   --clay: #be8282;
+  --citrus: #b4d232;
+  --jade: #468c6e;
+  --mauve: #825a82;
+  --fern: #3c9614;
+  --khaki: #8c9664;
+  --heather: #a06eaa;
+  --umber: #5a3c00;
 
   /* Neutrals */
   --page: #ffffff;
@@ -164,6 +171,13 @@
   --accent-sink: var(--sage);
   --accent-magnet: var(--indigo);
   --accent-bubble: var(--azure);
+  --accent-bounce: var(--citrus);
+  --accent-wind: var(--jade);
+  --accent-rewind: var(--mauve);
+  --accent-lift: var(--fern);
+  --accent-faces: var(--khaki);
+  --accent-tetra: var(--heather);
+  --accent-eras: var(--umber);
   --accent-chess: var(--royal);
   --accent-acorn: var(--clay);
 

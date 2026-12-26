@@ -1,3 +1,4 @@
+import { levelsSolved } from "../../core/doors.ts";
 import { streakNow } from "../account/PlayerBar";
 import { openSettings } from "../account/Settings";
 import { openSignIn } from "../account/SignIn";
@@ -5,7 +6,9 @@ import { useAdminAnswer } from "../admin.ts";
 import { Avatar } from "../avatar/Avatar";
 import { Badges } from "../badges/Badges";
 import { addMessages, useT } from "../i18n";
+import { IqHistory } from "../iq/History";
 import { Cover } from "../profile/Cover";
+import { DoorsPart } from "../profile/DoorsPart";
 import { StreakPart } from "../profile/StreakPart";
 import { useGame, useMe } from "../store/game.ts";
 import { Button } from "../ui/Button";
@@ -48,7 +51,7 @@ export function Profile() {
   const streak = streakNow(state);
   const stats = [
     ["star", "profile.stars", state.balance],
-    ["check", "profile.solved", Object.keys(state.solves).length],
+    ["check", "profile.solved", levelsSolved(state.solves, me !== null)],
     ["flame", "profile.streak", streak.current],
     ["trophy", "profile.best", streak.best],
   ] as const;
@@ -92,7 +95,9 @@ export function Profile() {
           </div>
         ))}
       </dl>
+      <DoorsPart />
       <StreakPart streak={streak} days={state.daySolves} />
+      <IqHistory />
       <Badges />
     </section>
   );

@@ -19,6 +19,8 @@ addMessages({
     "boards.week": "This week",
     "boards.all": "All time",
     "boards.daily": "Today's puzzle",
+    "boards.iq": "IQ test",
+    "boards.doors": "Doors",
     "boards.weekText": "Stars earned since Monday.",
     "boards.allText": "Every star ever earned.",
     "boards.weekTypeText": "{type}: stars earned since Monday.",
@@ -26,6 +28,10 @@ addMessages({
     "boards.types": "Puzzle type",
     "boards.allTypes": "All",
     "boards.dailyText": "The fastest on today's Puzzle of the Day.",
+    "boards.iqText":
+      "The average of each player's last 3 tests, from the last 12 weeks.",
+    "boards.takeIq": "Take the IQ test",
+    "boards.doorsText": "The most doors opened.",
     "boards.guest":
       "You are playing as a guest. Sign in to get your place on the boards.",
     "boards.hidden": 'Others see you as "Anonymous player".',
@@ -39,6 +45,8 @@ addMessages({
     "boards.week": "Tuần này",
     "boards.all": "Mọi lúc",
     "boards.daily": "Câu đố hôm nay",
+    "boards.iq": "Kiểm tra IQ",
+    "boards.doors": "Cửa",
     "boards.weekText": "Số sao kiếm được từ thứ Hai.",
     "boards.allText": "Tổng số sao từng kiếm được.",
     "boards.weekTypeText": "{type}: số sao kiếm được từ thứ Hai.",
@@ -46,6 +54,10 @@ addMessages({
     "boards.types": "Loại trò chơi",
     "boards.allTypes": "Tất cả",
     "boards.dailyText": "Nhanh nhất với Câu đố trong ngày hôm nay.",
+    "boards.iqText":
+      "Trung bình 3 lượt test gần nhất của mỗi người, trong 12 tuần qua.",
+    "boards.takeIq": "Làm bài kiểm tra IQ",
+    "boards.doorsText": "Ai mở được nhiều cửa nhất.",
     "boards.guest":
       "Bạn đang chơi với tư cách khách. Đăng nhập để có tên trên bảng xếp hạng.",
     "boards.hidden": 'Người khác thấy bạn là "Người chơi ẩn danh".',
@@ -57,7 +69,7 @@ addMessages({
 });
 
 /**
- * /leaderboards: three boards, 50 a page, the two of stars also per puzzle type;
+ * /leaderboards: five boards, 50 a page, the two of stars also per puzzle type;
  * the URL keeps the tab, the type and the page.
  */
 export function Leaderboards() {
@@ -68,9 +80,10 @@ export function Leaderboards() {
   const tab = Object.hasOwn(TABS, query.board ?? "") ? query.board : "week";
   const name = TABS[tab];
   const picked = clientType(query.type ?? "") && query.type;
-  // One puzzle a day for everyone: its board has no types, but keeps the picked
-  // one for the way back.
-  const type = name === "daily" ? undefined : picked;
+  // Only the boards of stars have types: the others keep the picked one for the
+  // way back.
+  const typed = name === "stars-week" || name === "stars-all";
+  const type = typed ? picked : undefined;
   const [rank, setRank] = useState<{
     of: string;
     rank: number | null;
@@ -111,13 +124,21 @@ export function Leaderboards() {
           </a>
         ))}
       </nav>
-      {name !== "daily" && <Types tab={tab} type={type} />}
+      {typed && <Types tab={tab} type={type} />}
       <p class="note">
         {type
           ? t(`boards.${tab}TypeText`, {
               type: clientType(type)?.name[locale] ?? "",
             })
           : t(`boards.${tab}Text`)}
+        {name === "iq" && (
+          <>
+            {" "}
+            <a class="boards__take" href="/iq">
+              {t("boards.takeIq")}
+            </a>
+          </>
+        )}
       </p>
       <Mine me={me}>
         {mine?.rank === null && (

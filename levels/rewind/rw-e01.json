@@ -1,0 +1,38 @@
+{
+  "id": "rw-e01",
+  "type": "rewind",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Send a crate back to where its last push took it from, and ride along. Reach the flag.",
+    "vi": "Đưa thùng quay về chỗ trước cú đẩy cuối, và đi nhờ trên nó. Tới được lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The flag's floor is two steps up. A crate under you makes one of them.",
+      "vi": "Lá cờ ở cao hơn bạn hai bậc. Đứng trên thùng thì bạn cao thêm một bậc."
+    },
+    {
+      "en": "Push the crate to the edge of the board. There it can't go further, so you climb it. Now send it back.",
+      "vi": "Đẩy thùng tới mép bàn. Ở đó nó không đi thêm được nên bạn leo lên. Giờ hãy đưa nó quay về."
+    }
+  ],
+  "data": {
+    "ground": [
+      "2222",
+      "2220",
+      "2220",
+      "2200"
+    ],
+    "items": [
+      "....",
+      "..FS",
+      "...B",
+      "...."
+    ]
+  }
+}

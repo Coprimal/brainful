@@ -1,0 +1,123 @@
+/* What a Glide board and its guide draw (Shapes.tsx): colors only from
+   --board-*; units are about 1 px. `--fly`: until the walker has landed. */
+
+.wind-fan,
+.wind-blade,
+.wind-air,
+.wind-gust,
+.wind-wing,
+.wind-ways {
+  pointer-events: none;
+}
+
+.wind-fan {
+  fill: color-mix(in oklab, var(--board-ink) 62%, var(--board-cell));
+}
+
+.wind-blade {
+  fill: var(--board-cell);
+  stroke: color-mix(in oklab, var(--board-ink) 40%, var(--board-cell));
+}
+
+/* A fan that stands still: paler, and no air over it */
+.wind-off .wind-fan {
+  fill: color-mix(in oklab, var(--board-ink) 34%, var(--board-cell));
+}
+
+.wind-off .wind-blade {
+  stroke: color-mix(in oklab, var(--board-ink) 28%, var(--board-cell));
+}
+
+.wind-air {
+  fill: color-mix(in oklab, var(--board-path) 15%, transparent);
+}
+
+.wind-air.is-top {
+  fill: color-mix(in oklab, var(--board-path) 14%, transparent);
+  stroke: color-mix(in oklab, var(--board-path) 50%, var(--board-cell));
+  stroke-dasharray: 4 5;
+}
+
+.wind-gust {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-path) 70%, var(--board-cell));
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  animation: wind-gust 2.4s linear infinite;
+}
+
+@keyframes wind-gust {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  30%,
+  70% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-9px);
+  }
+}
+
+.wind-wing {
+  fill: color-mix(in oklab, var(--board-path) 24%, var(--board-cell));
+  stroke: color-mix(in oklab, var(--board-ink) 24%, var(--board-path));
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  /* It flaps round the shoulder */
+  transform-origin: 13px -12px;
+}
+
+/* The wings open and fold by a scale, round the walker's shoulders */
+.wind-passing {
+  transform-origin: 0 -14px;
+}
+
+/* The ways out of where the walker is, once it is there */
+.wind-ways {
+  animation: fade-in 160ms linear var(--fly) backwards;
+}
+
+.wind-way,
+.wind-head {
+  fill: none;
+  stroke: var(--board-path);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wind-way {
+  stroke-dasharray: 6 7;
+}
+
+.wind-land {
+  fill: color-mix(in oklab, var(--board-path) 24%, transparent);
+  stroke: color-mix(in oklab, var(--board-path) 60%, var(--board-cell));
+  stroke-width: 1.4;
+}
+
+/* Behind a block it still shows, but not as if it were in front of it */
+.wind-ways .is-behind {
+  opacity: 0.35;
+}
+
+/* In the small pictures of How to play the ways stay easy to see */
+.isog-strip .wind-way,
+.isog-strip .wind-head {
+  stroke-width: 5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wind-gust {
+    animation: none;
+  }
+
+  .wind-ways {
+    animation-delay: 0s;
+  }
+}

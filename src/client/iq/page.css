@@ -1,0 +1,339 @@
+/* /iq. Tokens only. */
+.page-body.iq-home {
+  gap: var(--space-6);
+}
+
+/* The brain and what to do now, between four pieces of the logo's puzzle */
+.iq-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--space-5);
+  align-items: center;
+  padding: var(--space-5);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.iq-hero > :not(.iq-hero__piece) {
+  position: relative;
+}
+
+.iq-hero .iq-brain {
+  justify-self: center;
+  width: min(260px, 100%);
+  margin: 0;
+}
+
+.iq-hero__piece {
+  position: absolute;
+  top: -44px;
+  left: -34px;
+  width: 104px;
+  rotate: 14deg;
+}
+
+.iq-hero__piece:nth-of-type(2) {
+  right: -30px;
+  left: auto;
+  rotate: 196deg;
+}
+
+.iq-hero__piece:nth-of-type(3) {
+  top: auto;
+  bottom: -40px;
+  rotate: 78deg;
+}
+
+.iq-hero__piece:nth-of-type(4) {
+  top: auto;
+  right: -34px;
+  bottom: -38px;
+  left: auto;
+  rotate: -20deg;
+}
+
+.iq-hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* As high for the words as for a score, so nothing moves when it is there */
+.iq-hero__say {
+  display: grid;
+  align-content: center;
+  min-height: 72px;
+  text-wrap: balance;
+}
+
+.iq-hero__score {
+  font-size: calc(var(--text-3xl) * 1.5);
+  font-weight: var(--weight-bold);
+  line-height: 1.1;
+}
+
+.iq-hero .iq-page__go {
+  gap: var(--space-2);
+  align-items: flex-start;
+  color: var(--muted);
+  text-align: start;
+}
+
+@media (max-width: 560px) {
+  .iq-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-4);
+    text-align: center;
+  }
+
+  .iq-hero .iq-brain {
+    width: 200px;
+  }
+
+  .iq-hero__piece {
+    scale: 0.8;
+  }
+
+  .iq-hero .iq-page__go {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+.iq-way {
+  --tile: 40px;
+  --rise: 46px;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.iq-way__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.iq-way__head > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.iq-way__head a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The way of a test: a tile per puzzle on three heights, hard on top */
+.iq-path {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.iq-path__labels {
+  display: grid;
+  grid-auto-rows: var(--rise);
+  align-items: center;
+  /* Each in the middle of its line */
+  margin-top: calc((var(--tile) - var(--rise)) / 2);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.iq-path__steps {
+  position: relative;
+}
+
+.iq-path__steps > ol {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  height: calc(var(--tile) + 2 * var(--rise));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iq-path__line {
+  position: absolute;
+  top: calc(var(--tile) / 2);
+  left: 0;
+  width: 100%;
+  height: calc(2 * var(--rise));
+  overflow: visible;
+}
+
+.iq-path__line > path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.iq-path__level {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.iq-path__way {
+  stroke: var(--navy-200);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.iq-step {
+  position: relative;
+  justify-self: center;
+  width: var(--tile);
+  height: var(--tile);
+  margin-top: calc(var(--row) * var(--rise));
+  animation: pop var(--dur-base) var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * var(--stagger));
+}
+
+/* On the page's own color, so the line does not show through a pale one */
+.iq-step__art {
+  display: block;
+  height: 100%;
+  border-radius: 22%;
+  background: var(--surface);
+}
+
+.iq-step__art > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.iq-step__art[data-missed] > svg {
+  opacity: 0.4;
+}
+
+/* Never started, so nobody knows what it was */
+.iq-step__art:empty {
+  border: 2px dashed var(--navy-200);
+}
+
+.iq-step__check {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--success);
+  color: var(--surface);
+}
+
+.iq-step__check > .icon {
+  width: 8px;
+  height: 8px;
+  stroke-width: 4;
+}
+
+/* A sentence, so it wraps; at the edges it starts, or ends, with its tile
+   (`translate` cancels the centring) */
+.iq-step[data-tip]::before {
+  width: max-content;
+  max-width: 170px;
+  text-align: center;
+  white-space: normal;
+}
+
+.iq-step:nth-child(-n + 2)::before {
+  left: 0;
+  translate: 50% 0;
+}
+
+.iq-step:nth-last-child(-n + 2)::before {
+  right: 0;
+  left: auto;
+  translate: 50% 0;
+}
+
+/* As high as the way of the last test with the two lines above it */
+.iq-way__wait {
+  height: calc(var(--tile) + 2 * var(--rise) + 60px);
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 560px) {
+  .iq-way {
+    --tile: 26px;
+    --rise: 38px;
+  }
+
+  .iq-step__check {
+    right: -6px;
+    bottom: -6px;
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.iq-levels {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.iq-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iq-facts > li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: var(--space-4) var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.iq-facts strong {
+  margin-top: var(--space-2);
+  font-weight: var(--weight-semibold);
+}
+
+/* The "?" that opens what there is to know: in the first card's corner, and
+   right after a heading */
+.iq-hero > .iq-hero__help {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  /* Above the text beside it, whose box reaches under this corner */
+  z-index: 1;
+}
+
+.iq-levels__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.iq-about {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iq-step {
+    animation: none;
+  }
+}

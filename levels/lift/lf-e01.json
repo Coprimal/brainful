@@ -1,0 +1,39 @@
+{
+  "id": "lf-e01",
+  "type": "lift",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Keep something on a plate, and the lifts of its sign stay up. Reach the flag.",
+    "vi": "Có vật đè lên tấm nút thì các bệ cùng dấu nâng lên. Tới được lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The flag's floor is two steps up, too high for you. The lift would make a step in between, once something holds its plate down.",
+      "vi": "Sàn có lá cờ cao hơn bạn hai bậc, không bước lên được. Bệ nâng sẽ thành bậc ở giữa, khi có vật đè lên tấm nút của nó."
+    },
+    {
+      "en": "The crate stands right in line with the plate. Get onto the cell on its other side and push it there.",
+      "vi": "Thùng đứng thẳng hàng với tấm nút. Sang ô ở phía bên kia thùng rồi đẩy nó tới đó."
+    }
+  ],
+  "data": {
+    "ground": [
+      "2230",
+      "2230",
+      "0000",
+      "0000"
+    ],
+    "items": [
+      "...p",
+      "F..B",
+      ".PS.",
+      "...."
+    ],
+    "up": 1
+  }
+}

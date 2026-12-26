@@ -284,6 +284,24 @@
   align-self: flex-start;
 }
 
+/* Five tabs side by side on a phone: the spare width is shared out around the
+   labels, so the padding is only the least there is. Where they do not fit on one
+   line, the labels take two. */
+@media (max-width: 520px) {
+  .boards__tabs {
+    align-self: stretch;
+  }
+
+  .boards__tabs .segments__item {
+    flex: auto;
+    justify-content: center;
+    padding: 0 var(--space-1);
+    font-size: var(--text-xs);
+    text-align: center;
+    text-wrap: balance;
+  }
+}
+
 /* Every type as its tile; on a phone one row that scrolls sideways */
 .boards__types {
   position: relative;
@@ -352,6 +370,13 @@
   background: none;
   text-align: start;
   cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Two classes: a link's hover and focus take the underline off */
+.note .boards__take {
+  color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
 }

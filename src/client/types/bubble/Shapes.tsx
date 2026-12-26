@@ -13,9 +13,10 @@ import {
   crateOn,
   flagOn,
   Planks,
+  PushArrow,
+  sidesOf,
   walkerOn,
 } from "../../board/RoomPieces";
-import { DELTA, type Dir } from "../../board/steps.ts";
 import {
   besideOf,
   crateOfLetter,
@@ -30,14 +31,11 @@ import "./shapes.css";
 // crates with a sign on those that a bubble can lift, the bubble round one of
 // them with its shade below, the flag and the walker.
 
-type Spot = readonly [x: number, y: number, z: number];
-
 const WIDE = 1 - 2 * BOX_INSET;
 /** The bubble goes clear round a crate. */
 const ROUND = 0.75 * UNIT;
-/** The half width of the sign on a crate; how thick the boxes on its sides are. */
+/** The half width of the sign on a crate. */
 const SIGN = 0.29;
-const THIN = 0.03;
 /** How far a crate that is held down leans up, in steps. */
 const LEAN = 0.12;
 
@@ -128,38 +126,6 @@ function Signs(props: { at: At; n: number; isUp: boolean; hasTop: boolean }) {
   );
 }
 
-/** Flat on the top of a crate: a tap there pushes it this way. */
-function PushArrow({ at, dir }: { at: At; dir: Dir }) {
-  const [dx, dy] = DELTA[dir];
-  const mid = WIDE / 2;
-  // Along the way, and across it.
-  const points = [
-    [-0.3, -0.08],
-    [0.02, -0.08],
-    [0.02, -0.24],
-    [0.33, 0],
-    [0.02, 0.24],
-    [0.02, 0.08],
-    [-0.3, 0.08],
-  ] as const;
-  const d = line(
-    points.map(([a, b]) => at(mid + dx * a - dy * b, mid + dy * a + dx * b, 1)),
-  );
-  return <path class="bubble-push" d={`${d}Z`} />;
-}
-
-/** Where a tap finds the sides of a crate: a thin box on each. */
-function sidesOf(n: number, [x, y, z]: Spot): IsoItem[] {
-  const all = cellBox(x, y, z, z + 1, BOX_INSET);
-  const boxes = [
-    { ...all, x0: all.x0 - THIN, x1: all.x0 },
-    { ...all, x0: all.x1, x1: all.x1 + THIN },
-    { ...all, y0: all.y0 - THIN, y1: all.y0 },
-    { ...all, y0: all.y1, y1: all.y1 + THIN },
-  ];
-  return boxes.map((box, i) => ({ id: `side ${n} ${i}`, box }));
-}
-
 /** Everything on the board; one of a guide may do without a flag (-1). */
 export function itemsOf(
   loft: Loft,
@@ -234,7 +200,7 @@ export function itemsOf(
   // Beside the walker a tap on the top is a step, and one on a side is not.
   const sides = besides.flatMap((n) => {
     const crate = crates[n];
-    return crate ? sidesOf(n, spot(crate.cell, crate.z)) : [];
+    return crate ? sidesOf(`side ${n}`, spot(crate.cell, crate.z)) : [];
   });
 
   const isStep = bump !== null && asked < 0;

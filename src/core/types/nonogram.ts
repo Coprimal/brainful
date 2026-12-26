@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
+import { type Exam, turnSize } from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./nonogram-sim.ts";
 import { check, levelProblem, MAX_SIZE, MIN_SIZE } from "./nonogram-sim.ts";
@@ -69,3 +70,19 @@ export function solution(data: unknown): NonogramSubmission | null {
   const grid = solve(data);
   return grid ? { grid } : null;
 }
+
+/** Each clue read from its line's other end. */
+const backwards = (clues: readonly number[][]): number[][] =>
+  clues.map((runs) => [...runs].reverse());
+
+export const exam: Exam = {
+  seconds: [170, 460, 800],
+  vary(data, turn) {
+    const d = data as NonogramData;
+    const [w, h] = turnSize(d.w, d.h, turn);
+    let [rows, cols] = turn & 1 ? [d.cols, d.rows] : [d.rows, d.cols];
+    if (turn & 2) [rows, cols] = [backwards(rows), [...cols].reverse()];
+    if (turn & 4) [rows, cols] = [[...rows].reverse(), backwards(cols)];
+    return { w, h, rows, cols };
+  },
+};

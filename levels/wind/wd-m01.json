@@ -1,0 +1,44 @@
+{
+  "id": "wd-m01",
+  "type": "wind",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Glide off high edges and let the fans lift you. Collect every gem, then land on the flag.",
+    "vi": "Lượn từ mép cao và nhờ quạt nâng bạn lên. Lấy hết ngọc rồi đáp xuống lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Both gems lie on blocks two steps high. The fan on the floor lifts you high enough to glide onto the nearer block.",
+      "vi": "Hai viên ngọc đều nằm trên khối cao hai bậc. Chiếc quạt ở dưới sàn nâng bạn đủ cao để lượn lên khối gần nó."
+    },
+    {
+      "en": "From the first gem, walk up to the highest block beside it. From its edge you glide over to the block with the other gem.",
+      "vi": "Từ viên ngọc thứ nhất, đi lên khối cao nhất ngay gần đó. Từ mép khối ấy bạn lượn được sang khối có viên ngọc kia."
+    },
+    {
+      "en": "The flag is in a corner and the high fan stands on the same edge of the board. The low fan beside it lifts you onto it.",
+      "vi": "Lá cờ ở góc bàn, chiếc quạt trên cao đứng cùng mép bàn với nó. Chiếc quạt thấp ngay cạnh sẽ nâng bạn lên đó."
+    }
+  ],
+  "data": {
+    "ground": [
+      "22002",
+      "22000",
+      "00000",
+      "30003",
+      "22003"
+    ],
+    "items": [
+      "....F",
+      ".G...",
+      ".....",
+      "....S",
+      ".G.WW"
+    ]
+  }
+}

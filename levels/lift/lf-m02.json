@@ -1,0 +1,45 @@
+{
+  "id": "lf-m02",
+  "type": "lift",
+  "difficulty": "medium",
+  "no": 4,
+  "prompt": {
+    "en": "Keep something on a plate, and the lifts of its sign stay up. Reach the flag.",
+    "vi": "Có vật đè lên tấm nút thì các bệ cùng dấu nâng lên. Tới được lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The flag stands two steps up, and nothing beside it helps you climb. What in this room could be the step?",
+      "vi": "Lá cờ ở cao hai bậc, bên cạnh không có gì để trèo. Trong phòng này cái gì có thể làm bậc?"
+    },
+    {
+      "en": "Let the crate drop onto the lift in front of it and climb over it onto the plate beside that lift. Now the crate comes up to your height, so you can push it sideways.",
+      "vi": "Đẩy thùng rơi xuống bệ nâng phía trước nó, rồi trèo qua thùng để sang tấm nút cạnh bệ ấy. Thùng được nâng lên ngang bạn, nên bạn đẩy ngang nó được."
+    },
+    {
+      "en": "The other lift helps the same way: stand on its plate, then push the crate to the front edge, until it is beside the block with the flag.",
+      "vi": "Bệ còn lại cũng giúp như vậy: đứng lên tấm nút của nó, rồi đẩy thùng ra mép trước, tới khi nó nằm cạnh khối có lá cờ."
+    }
+  ],
+  "data": {
+    "ground": [
+      "11113",
+      "11113",
+      "00001",
+      "00001",
+      "02001"
+    ],
+    "items": [
+      "..S..",
+      "..pB.",
+      "..PQq",
+      ".....",
+      ".F..."
+    ],
+    "up": 1
+  }
+}

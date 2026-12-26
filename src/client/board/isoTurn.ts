@@ -60,6 +60,9 @@ export function between(a: Spot, b: Spot, f: number, room: number): Spot {
  * where it sets off, each as how far it is from the end. So pieces that go
  * together, one on top of the other, hand in the same. `on`: the piece that
  * lifts it: when only its height changes, it lies on that piece on the way.
+ * `late`: the last part of its way, straight up (under 0: down) by so many
+ * steps, once every piece has made the rest of it: a lift, with what it takes
+ * along.
  *
  * What turns is a piece too: `isTurn`, and x is how many quarters it has gone,
  * each tap one more, so that the fourth goes on and never spins back. `turn`:
@@ -68,6 +71,9 @@ export function between(a: Spot, b: Spot, f: number, room: number): Spot {
 export type Place = Spot & {
   via?: readonly Spot[] | undefined;
   on?: string | undefined;
+  late?: number | undefined;
+  /** In a picture that is only half a move: `late` is still to come. */
+  isHalf?: boolean;
   isTurn?: boolean;
   turn?: (Pivot & { id: string }) | undefined;
 };
@@ -108,6 +114,21 @@ const legsOf = (way: readonly Spot[]) =>
     const a = way[i] as Spot;
     return { a, b, long: Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z) };
   });
+
+/** How long a piece takes for its `via`, the stops as in Place (ms). */
+export const viaMs = (via: readonly Spot[]): number =>
+  Math.max(
+    STEP_MS,
+    WAY_MS *
+      legsOf([...via, { x: 0, y: 0, z: 0 }]).reduce(
+        (sum, l) => sum + l.long,
+        0,
+      ),
+  );
+
+/** How long a move with a part `late` takes, both halves (ms). */
+export const lateMs = (late: number): number =>
+  2 * STEP_MS + RISE_MS * Math.abs(late);
 
 /** Where it is after `f` (0 to 1) of its way: straight on, always as fast. */
 function along(way: readonly Spot[], f: number): Spot {
@@ -151,6 +172,25 @@ function longOf(a: Spot, b: Place): number {
     : STEP_MS + RISE_MS * Math.abs(b.z - a.z);
 }
 
+/** A move up to where the late pieces set off, or null if they don't. */
+function halfOf(from: Places, to: Places): Places | null {
+  const late = Object.entries(to).filter(([, b]) => b.late);
+  // Undone moves go the other way: then all goes at once.
+  const isNow = late.every(([id, { x, y, z, late = 0 }]) => {
+    const a = from[id];
+    // Heights are not whole: a slab lies a little under its floor.
+    const isLow = a && Math.abs(a.z - (z - late)) < 0.001;
+    return a && (a.x !== x || a.y !== y || isLow);
+  });
+  if (!late.length || !isNow) return null;
+  return Object.fromEntries(
+    Object.entries(to).map(([id, b]) => [
+      id,
+      { ...b, z: b.z - (b.late ?? 0), isHalf: true },
+    ]),
+  );
+}
+
 /**
  * Sends the pieces on to new places. One cell away, or by a way with stops,
  * they go there after the steps not finished yet; further (a reset), or with
@@ -167,8 +207,16 @@ export function send(t: Track, to: Places): Track {
   if (pairs.length !== Object.keys(from).length || !pairs.every(isNear))
     return { at: to, todo: [], ms: 0 };
   if (pairs.every(([a, b]) => a !== undefined && same(a, b))) return t;
-  return { ...t, todo: [...t.todo, to] };
+  const half = halfOf(from, to);
+  return { ...t, todo: [...t.todo, ...(half ? [half] : []), to] };
 }
+
+/** How many moves are waiting: two halves are one. */
+const waiting = (todo: readonly Places[]) =>
+  Math.max(
+    1,
+    todo.filter((to) => !Object.values(to).some((b) => b.isHalf)).length,
+  );
 
 /** `ms` later; with more steps waiting they go that much faster. */
 export function advance(t: Track, ms: number): Track {
@@ -180,9 +228,10 @@ export function advance(t: Track, ms: number): Track {
     const long = Math.max(
       ...Object.entries(to).map(([id, b]) => longOf(from[id] ?? b, b)),
     );
-    const left = (long - run) / todo.length;
+    const fast = waiting(todo);
+    const left = (long - run) / fast;
     if (rest < left) {
-      run += rest * todo.length;
+      run += rest * fast;
       break;
     }
     rest -= left;
@@ -217,23 +266,27 @@ export function shown(t: Track, id: string, room: number): Shown | undefined {
   return way ? along(way, f) : between(at, to, easeStep(f), room);
 }
 
-/** A drag past this many degrees goes on to the next quarter. */
+/** How far one turn of the view goes, when a board does not say. */
+const QUARTER = 90;
+/** A drag past this many degrees goes on to the next turn. */
 const NEXT = 30;
 
 /**
- * Where a drag lets the board go: how many quarters from the one it stood at.
- * `off`: how far it is from there, `by`: how far this drag took it (degrees).
+ * Where a drag lets the board go: how many turns from the one it stood at.
+ * `off`: how far it is from there, `by`: how far this drag took it, `step`:
+ * how far one turn goes (degrees).
  */
-export const quartersOf = (off: number, by: number) =>
+export const turnsOf = (off: number, by: number, step = QUARTER) =>
   // `+ 0`: never -0.
   by < 0
-    ? Math.ceil((off - 90 + NEXT) / 90) + 0
-    : Math.floor((off + 90 - NEXT) / 90) + 0;
+    ? Math.ceil((off - step + NEXT) / step) + 0
+    : Math.floor((off + step - NEXT) / step) + 0;
 
-/** The quarters back to the angle a board starts at, the short way round. */
-export const quartersHome = (goal: number) => {
-  const gone = ((((goal - HOME_ANGLE) / 90) % 4) + 4) % 4;
-  return gone === 3 ? 1 : 0 - gone;
+/** The turns back to the angle a board starts at, the short way round. */
+export const turnsHome = (goal: number, step = QUARTER) => {
+  const all = 360 / step;
+  const gone = ((((goal - HOME_ANGLE) / step) % all) + all) % all;
+  return gone > all / 2 ? all - gone : 0 - gone;
 };
 
 /** The one of `tilts` nearest to `tilt`: there a board comes to rest. */
@@ -247,15 +300,15 @@ export type Clock = {
   /** The same for how high the camera stands. */
   tilt: number;
   tiltGoal: number;
-  /** A quarter turn: 1 moves the front of the board to the left, -1 right. */
+  /** One turn, a quarter as a rule: 1 moves the front of the board to the left, -1 right. */
   turn: (by: 1 | -1) => void;
   /** 1 moves the front of the board down, so that more of its top is seen. */
   lean: (by: 1 | -1) => void;
   /** Follows a drag: degrees from where it was grabbed; `down`: see `lean`. */
   drag: (by: number, down: number) => void;
-  /** Let go: it comes to rest at a quarter; how many it went on (`turn`). */
+  /** Let go: it comes to rest at a turn; how many it went on (`turn`). */
   drop: () => number;
-  /** Back to how it stood at the start; how many quarters it went on. */
+  /** Back to how it stood at the start; how many turns it went on. */
   home: () => number;
   isHeld: () => boolean;
   /** Where the piece `id` is drawn now. */
@@ -298,19 +351,22 @@ const pass = (s: State, ms: number) => {
 /**
  * Hand in where every moving piece belongs now; the clock takes it there from
  * where the picture is. With reduced motion it is there at once. `tilts`: the
- * heights the camera may rest at, from the lowest.
+ * heights the camera may rest at, from the lowest; `step`: how far one turn of
+ * the view goes, in degrees.
  */
 export function useIsoClock(
   pieces: Record<string, Moving> = {},
   tilts = TILTS,
+  step = QUARTER,
 ): Clock {
   const [, draw] = useState(0);
   const ref = useRef<State>(undefined);
+  const start = restOf(CAMERA, tilts);
   ref.current ??= {
     goal: HOME_ANGLE,
     from: HOME_ANGLE,
-    tilt: CAMERA,
-    tiltFrom: CAMERA,
+    tilt: start,
+    tiltFrom: start,
     f: 1,
     track: { at: {}, todo: [], ms: 0 },
   };
@@ -345,7 +401,7 @@ export function useIsoClock(
     state.tiltFrom = tiltOf(state, tilts);
     state.tilt = tilt;
     state.held = undefined;
-    state.goal += 90 * by;
+    state.goal += step * by;
     state.f = prefersStill() ? 1 : FRAME_MS / TURN_MS;
     draw((n) => n + 1);
   };
@@ -362,13 +418,13 @@ export function useIsoClock(
   };
   const drop = () => {
     if (!state.held) return 0;
-    const by = quartersOf(angleOf(state) - state.goal, state.held.by);
+    const by = turnsOf(angleOf(state) - state.goal, state.held.by, step);
     go(by, restOf(tiltOf(state, tilts), tilts));
     return by;
   };
   const home = () => {
-    const by = quartersHome(state.goal);
-    go(by, CAMERA);
+    const by = turnsHome(state.goal, step);
+    go(by, start);
     return by;
   };
 

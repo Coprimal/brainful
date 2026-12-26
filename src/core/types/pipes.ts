@@ -1,8 +1,9 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
+import { type Exam, type Turn, turnCell, turnGrid } from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./pipes-sim.ts";
-import { check, levelProblem, MAX_SIZE } from "./pipes-sim.ts";
+import { check, levelProblem, MAX_SIZE, SIDES } from "./pipes-sim.ts";
 import { solve } from "./pipes-solve.ts";
 
 export { unique } from "./pipes-solve.ts";
@@ -53,3 +54,29 @@ export function solution(data: unknown): PipesSubmission | null {
   const rows = solve(data);
   return rows ? { rows } : null;
 }
+
+/** Where side k (up, right, down, left) of a tile points after the turn. */
+function turnSide(k: number, turn: Turn): number {
+  const to = turn & 1 ? 3 - k : k;
+  const flipped = turn & (to % 2 ? 2 : 4);
+  return flipped ? (to + 2) % 4 : to;
+}
+
+/** A tile (a hex digit) with its open sides turned. */
+function turnTile(tile: string, turn: Turn): string {
+  const open = SIDES.filter((k) => Number.parseInt(tile, 16) & (1 << k));
+  const sides = open.map((k) => 1 << turnSide(k, turn));
+  return sides.reduce((a, b) => a | b, 0).toString(16);
+}
+
+export const exam: Exam = {
+  seconds: [80, 200, 490],
+  vary(data, turn) {
+    const { rows, source } = data as PipesData;
+    const tiles = rows.map((row) => [...row].map((t) => turnTile(t, turn)));
+    return {
+      rows: turnGrid(tiles, turn).map((row) => row.join("")),
+      source: turnCell(source, rows[0].length, rows.length, turn),
+    };
+  },
+};

@@ -11,11 +11,14 @@ import { answer } from "./answer/entry.ts";
 import { balance } from "./balance/entry.ts";
 import { beam } from "./beam/entry.ts";
 import { blocks } from "./blocks/entry.ts";
+import { bounce } from "./bounce/entry.ts";
 import { bubble } from "./bubble/entry.ts";
 import { cards } from "./cards/entry.ts";
 import { chess } from "./chess/entry.ts";
 import { climb } from "./climb/entry.ts";
 import { cubes } from "./cubes/entry.ts";
+import { eras } from "./eras/entry.ts";
+import { faces } from "./faces/entry.ts";
 import { fence } from "./fence/entry.ts";
 import { flags } from "./flags/entry.ts";
 import { fleet } from "./fleet/entry.ts";
@@ -25,6 +28,7 @@ import { jump } from "./jump/entry.ts";
 import { knight } from "./knight/entry.ts";
 import { labyrinth } from "./labyrinth/entry.ts";
 import { latin } from "./latin/entry.ts";
+import { lift } from "./lift/entry.ts";
 import { lights } from "./lights/entry.ts";
 import { link } from "./link/entry.ts";
 import { magnet } from "./magnet/entry.ts";
@@ -40,6 +44,7 @@ import { push } from "./push/entry.ts";
 import { pyramid } from "./pyramid/entry.ts";
 import { rails } from "./rails/entry.ts";
 import { recall } from "./recall/entry.ts";
+import { rewind } from "./rewind/entry.ts";
 import { river } from "./river/entry.ts";
 import { robot } from "./robot/entry.ts";
 import { roll } from "./roll/entry.ts";
@@ -55,11 +60,13 @@ import { stroke } from "./stroke/entry.ts";
 import { sudoku6 } from "./sudoku6/entry.ts";
 import { sums } from "./sums/entry.ts";
 import { swap } from "./swap/entry.ts";
+import { tetra } from "./tetra/entry.ts";
 import { trail } from "./trail/entry.ts";
 import { twins } from "./twins/entry.ts";
 import { twist } from "./twist/entry.ts";
 import { water } from "./water/entry.ts";
 import { wheel } from "./wheel/entry.ts";
+import { wind } from "./wind/entry.ts";
 
 // Client side of the puzzle types: one folder per type (`<type>/`), its view
 // and guide loaded lazily so the entry bundle never carries them.
@@ -206,6 +213,13 @@ export const clientTypes = {
   magnet,
   bubble,
   acorn,
+  bounce,
+  wind,
+  rewind,
+  lift,
+  faces,
+  tetra,
+  eras,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

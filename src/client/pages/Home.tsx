@@ -1,6 +1,6 @@
 import { Badges } from "../badges/Badges";
 import { DayCard, LongPicks, NextDay, Trio } from "../daily/Picks";
-import { RandomButton } from "../daily/RandomButton";
+import { DoorsMode } from "../doors/Card";
 import {
   Favorites,
   Greeting,
@@ -9,7 +9,9 @@ import {
   TopFive,
   TypeCards,
 } from "../home/Sections";
+import { Surprise } from "../home/Surprise";
 import { addMessages, useT } from "../i18n";
+import { HomeCard } from "../iq/HomeCard";
 import { LoadFailed } from "../level/LevelList";
 import { useLevels } from "../level/useLevels.ts";
 import { Icon } from "../ui/Icon";
@@ -18,12 +20,10 @@ addMessages({
   en: {
     "home.today": "Today",
     "home.more": "More modes",
-    "home.random": "Can't decide?",
   },
   vi: {
     "home.today": "Hôm nay",
     "home.more": "Các kiểu chơi khác",
-    "home.random": "Chưa biết chơi màn nào?",
   },
 });
 
@@ -59,12 +59,15 @@ export function Home() {
                 <Icon name="next" size={14} />
               </a>
             </h2>
-            <LongPicks levels={levels} />
-            <div class="home__random">
-              {t("home.random")}
-              <RandomButton levels={levels} />
+            <div class="modes">
+              <DoorsMode />
+              <HomeCard />
+            </div>
+            <div class="home__long">
+              <LongPicks levels={levels} />
             </div>
           </section>
+          <Surprise levels={levels} />
         </>
       )}
       <TypeCards levels={levels} />

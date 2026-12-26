@@ -1,0 +1,44 @@
+{
+  "id": "rw-m01",
+  "type": "rewind",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Send a crate back to where its last push took it from, and ride along. Reach the flag.",
+    "vi": "Đưa thùng quay về chỗ trước cú đẩy cuối, và đi nhờ trên nó. Tới được lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Up to the flag's floor it is two steps, too high for you. Use the crate as a step in between, at the foot of the lower block.",
+      "vi": "Sàn có lá cờ cao hơn bạn hai bậc, không bước lên được. Hãy dùng thùng làm bậc ở giữa, ngay dưới chân khối thấp hơn."
+    },
+    {
+      "en": "Where the crate can't be pushed any further, climb it. Send it back then: it carries you along, and you can get down on its other side.",
+      "vi": "Chỗ nào thùng không đẩy thêm được thì bạn leo lên. Khi ấy đưa nó quay về: nó chở bạn theo, và bạn xuống được ở phía bên kia của nó."
+    },
+    {
+      "en": "From its other side push the crate the other way, as far as it goes. Climb it, and send it back once more.",
+      "vi": "Từ phía bên kia, đẩy thùng theo chiều ngược lại tới khi nó dừng. Leo lên rồi đưa nó quay về lần nữa."
+    }
+  ],
+  "data": {
+    "ground": [
+      "22222",
+      "22222",
+      "22222",
+      "02030",
+      "00000"
+    ],
+    "items": [
+      ".....",
+      ".....",
+      "..F..",
+      ".....",
+      ".S.B."
+    ]
+  }
+}

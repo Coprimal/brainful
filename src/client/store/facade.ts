@@ -49,15 +49,15 @@ export function createGame(guest: GameBackend, account: Account): GameBackend {
       plays.set(play.id, play);
       return play.id;
     },
-    async solve(playId, submission, ms) {
+    async solve(playId, submission, ...time) {
       const play = await playOf(playId);
       if (!play) return { ok: false, reason: "unknown-play" };
-      const result = await play.on.solve(play.id, submission, ms);
+      const result = await play.on.solve(play.id, submission, ...time);
       if (result.ok || result.reason !== "signed-out") return result;
       // The session ended with this very solve.
       const again = await playOf(playId);
       return again && again !== play
-        ? again.on.solve(again.id, submission, ms)
+        ? again.on.solve(again.id, submission, ...time)
         : result;
     },
     async fail(playId, submission) {

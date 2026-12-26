@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
+import { type Exam, turnRows } from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./push-sim.ts";
 import {
@@ -69,3 +70,8 @@ export function solution(data: unknown): PushSubmission | null {
   const r = solve(board, startOf(board), SOLVE_BUDGET);
   return r.kind === "found" ? { moves: r.moves } : null;
 }
+
+export const exam: Exam = {
+  seconds: [210, 530, 1060],
+  vary: (data, turn) => ({ rows: turnRows((data as PushData).rows, turn) }),
+};

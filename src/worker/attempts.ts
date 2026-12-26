@@ -1,18 +1,28 @@
 import { z } from "zod";
 import { isDay, utcDay } from "../core/day.ts";
+import { doorNo } from "../core/doors.ts";
 import { puzzleOfDay } from "../core/economy/daily.ts";
 import { timeSpend } from "../core/economy/ledger.ts";
 import { TIME_BONUS_MS } from "../core/economy/rules.ts";
 import { earnedOf, solveEntries } from "../core/economy/solve.ts";
 import { LevelId } from "../core/level.ts";
 import { levelType } from "../core/registry.ts";
-import { badRequest, json, notFound, parseBody, randomToken } from "./api.ts";
+import {
+  badRequest,
+  GuideMs,
+  json,
+  notFound,
+  parseBody,
+  randomToken,
+} from "./api.ts";
+import { levelOf, playableLevel } from "./doors.ts";
 import { addEarns, addSpends, hasRow, readGame } from "./economy.ts";
-import { allLevels, levels } from "./levels.ts";
+import { allLevels } from "./levels.ts";
 import type { Call } from "./play.ts";
 
 // Plays. The clock, the time limit, the check and the stars are all the
-// server's; the client only sends its solution.
+// server's; the client only sends its solution, and how long its clock stood
+// while the guide was open.
 
 /** The network's share of a timed play: the player saw time left. */
 const GRACE_MS = 3000;
@@ -38,53 +48,61 @@ const Start = z.object({
   dailyDay: z.string().refine(isDay).optional(),
 });
 
-/** `POST /api/attempts` `{ levelId, dailyDay? }` → `{ id }`: a fresh clock. */
+/**
+ * `POST /api/attempts` `{ levelId, dailyDay? }` → `{ id }`: a fresh clock. A
+ * locked door is 404, so a play of a door is always of an open one. `dailyDay`
+ * is ignored for a door: that is never opened from the archive.
+ */
 export async function startAttempt({ request, env, player }: Call) {
   const body = await parseBody(request, Start);
   if (!body) return badRequest();
-  const level = levels.get(body.levelId);
+  const { levelId } = body;
+  const level = await playableLevel(env, player.id, levelId);
   if (!level) return notFound();
   const id = randomToken();
   const now = Date.now();
   const deadline = level.timeLimit ? now + level.timeLimit * 1000 : null;
+  const dailyDay = doorNo(levelId) === null ? (body.dailyDay ?? null) : null;
   await env.DB.prepare(
     `INSERT OR REPLACE INTO attempts
      (player_id, level_id, id, started_at, deadline, daily_day)
      VALUES (?, ?, ?, ?, ?, ?)`,
   )
-    .bind(player.id, level.id, id, now, deadline, body.dailyDay ?? null)
+    .bind(player.id, levelId, id, now, deadline, dailyDay)
     .run();
   return json({ id });
 }
 
-const Submit = z.object({ submission: z.unknown() });
+const Submit = z.object({ submission: z.unknown(), guideMs: GuideMs });
 
 /**
- * `POST /api/attempts/:id/submit` `{ submission }` →
+ * `POST /api/attempts/:id/submit` `{ submission, guideMs? }` →
  * `{ ok: true, earned, durationMs }` or `{ ok: false, reason }`. The client also
  * sends what it knows to be lost (a wrong board, or null once the time is up):
- * a refusal is what counts as a fail.
+ * a refusal is what counts as a fail. A door's solve is also one of the level
+ * behind it, which alone earns; until then only the door is named.
  */
 export async function submitAttempt(call: Call) {
   const { request, env, player } = call;
   const body = await parseBody(request, Submit);
   if (!body) return badRequest();
   const attempt = await find(call);
-  const level = attempt && levels.get(attempt.level_id);
+  const level = attempt && levelOf(attempt.level_id);
   if (!attempt || !level) return notFound();
+  const playedId = attempt.level_id; // the door's, at a door
   const at = Date.now();
   const refuse = async (reason: "time-up" | "wrong") => {
     await env.DB.prepare(
       "INSERT OR IGNORE INTO fails (player_id, level_id, at) VALUES (?, ?, ?)",
     )
-      .bind(player.id, level.id, at)
+      .bind(player.id, playedId, at)
       .run();
     return json({ ok: false, reason });
   };
-  if (attempt.deadline !== null && at > attempt.deadline + GRACE_MS) {
+  const { submission, guideMs } = body;
+  if (attempt.deadline !== null && at > attempt.deadline + guideMs + GRACE_MS) {
     return refuse("time-up");
   }
-  const { submission } = body;
   if (!levelType(level.type)?.verify(level, submission).ok) {
     return refuse("wrong");
   }
@@ -92,7 +110,8 @@ export async function submitAttempt(call: Call) {
   const { live, ...game } = await readGame(env, player.id);
   const { ledger } = game;
   const hinted = ledger.some(
-    (e) => e.reason === "hint" && e.levelId === level.id,
+    (e) =>
+      e.reason === "hint" && (e.levelId === playedId || e.levelId === level.id),
   );
   const ownsArchive = ledger.some((e) => e.id === "archive");
   const solve = {
@@ -115,21 +134,23 @@ export async function submitAttempt(call: Call) {
     imported: own.has(row.id) ? (0 as const) : (1 as const),
   }));
   const today = utcDay(at);
-  const durationMs = Math.max(0, at - attempt.started_at);
+  const durationMs = Math.max(0, at - attempt.started_at - guideMs);
   const isDaily = puzzleOfDay(allLevels, today)?.id === level.id;
   await env.DB.batch([
     addEarns(env, player.id, earns),
-    env.DB.prepare(
-      `INSERT OR IGNORE INTO solves
-       (player_id, level_id, solved_at, duration_ms, hinted, submission)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-    ).bind(
-      player.id,
-      level.id,
-      at,
-      durationMs,
-      hinted ? 1 : 0,
-      JSON.stringify(submission),
+    ...[...new Set([playedId, level.id])].map((id) =>
+      env.DB.prepare(
+        `INSERT OR IGNORE INTO solves
+         (player_id, level_id, solved_at, duration_ms, hinted, submission)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+      ).bind(
+        player.id,
+        id,
+        at,
+        durationMs,
+        hinted ? 1 : 0,
+        JSON.stringify(submission),
+      ),
     ),
     env.DB.prepare(
       `INSERT INTO day_solves (player_id, day, level_id) VALUES (?, ?, ?)

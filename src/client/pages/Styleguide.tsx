@@ -14,6 +14,8 @@ import { type PathCell, PathLayer } from "../board/PathLayer";
 import type { RegionMap } from "../board/Regions";
 import { DELTA } from "../board/steps";
 import { addMessages, useLocale, useT } from "../i18n";
+import { ResultCard } from "../iq/Result";
+import type { Done } from "../iq/state.ts";
 import { Celebrate } from "../level/Celebrate";
 import { ReviewBadge, ShellTopBar, TimeUpCard } from "../level/LevelShell";
 import { Timer } from "../level/Timer";
@@ -24,12 +26,13 @@ import { DifficultyChip, LevelNo, ThreeDChip, TimedChip } from "../ui/Chip";
 import { ICON_NAMES, Icon } from "../ui/Icon";
 import { TabTitle } from "../ui/TabTitle";
 import { toast } from "../ui/Toast";
-import { ForcesSpecimen } from "./ForcesSpecimen";
+import "../home/home.css"; // .aside
 import "./pages.css";
 
 addMessages({
   en: {
     "styleguide.title": "Styleguide",
+    "styleguide.contents": "Contents",
     "styleguide.replay": "Replay",
     "styleguide.showToast": "Show toast",
     "styleguide.toastText": "Saved. Nice work!",
@@ -57,10 +60,11 @@ addMessages({
     "styleguide.avatarColors": "The six colors",
     "styleguide.avatarMask": "Anonymous mask",
     "styleguide.iso": "3D board",
-    "styleguide.forces": "Forces",
+    "styleguide.iq": "IQ test result",
   },
   vi: {
     "styleguide.title": "Hướng dẫn kiểu dáng",
+    "styleguide.contents": "Mục lục",
     "styleguide.replay": "Phát lại",
     "styleguide.showToast": "Hiện thông báo",
     "styleguide.toastText": "Đã lưu. Làm tốt lắm!",
@@ -88,7 +92,7 @@ addMessages({
     "styleguide.avatarColors": "Sáu màu nền",
     "styleguide.avatarMask": "Mặt nạ ẩn danh",
     "styleguide.iso": "Bàn chơi 3D",
-    "styleguide.forces": "Các lực",
+    "styleguide.iq": "Kết quả bài kiểm tra IQ",
   },
 });
 
@@ -157,6 +161,13 @@ const ACCENT_HUES = [
   "royal",
   "azure",
   "clay",
+  "citrus",
+  "jade",
+  "mauve",
+  "fern",
+  "khaki",
+  "heather",
+  "umber",
 ];
 const NEUTRALS = [
   "page",
@@ -857,33 +868,127 @@ function BoardThemes() {
   );
 }
 
+/** Any seven types; only the score is the one that was asked for. */
+const IQ_DONE: Done[] = Object.keys(clientTypes)
+  .slice(0, 7)
+  .map((type, i) => ({
+    type,
+    outcome: ([3, 2, 0, 1, 2] as const)[i % 5],
+    ms: 0,
+  }));
+
+/** The result as a test just ended, without having to take one. */
+function IqResult() {
+  const t = useT();
+  const [run, setRun] = useState({ score: 64, n: 0 });
+  return (
+    <Section title={t("styleguide.iq")}>
+      <div class="samples">
+        {[0, 25, 64, 100].map((score) => (
+          <Button
+            key={score}
+            variant="secondary"
+            onClick={() => setRun({ score, n: run.n + 1 })}
+          >
+            {score}%
+          </Button>
+        ))}
+      </div>
+      <ResultCard
+        key={run.n}
+        result={{
+          score: run.score,
+          margin: 11,
+          size: 7,
+          done: IQ_DONE,
+          average: null,
+          trend: null,
+        }}
+      />
+    </Section>
+  );
+}
+
+/** Every part, by its name in the texts and in the address (`#motion`). */
+const PARTS = [
+  ["palette", Palette],
+  ["type", TypeScale],
+  ["buttons", Buttons],
+  ["icons", Icons],
+  ["badges", BadgePictures],
+  ["avatars", Avatars],
+  ["chips", Chips],
+  ["toast", ToastSection],
+  ["modal", ModalSection],
+  ["motion", Motion],
+  ["regions", RegionsSection],
+  ["path", PathSection],
+  ["iso", IsoSection],
+  ["shellBar", ShellBarSection],
+  ["hints", HintsDemo],
+  ["cards", CardsSection],
+  ["iq", IqResult],
+  ["boardThemes", BoardThemes],
+] as const;
+
+/** Under the top bar, with some room: a part whose top is above this is read. */
+const READ_LINE = 120;
+
+/** The part being read: the last one whose top went by, or the page's last. */
+function useReading(): string {
+  const [reading, setReading] = useState<string>(PARTS[0][0]);
+  useEffect(() => {
+    const look = () => {
+      const { scrollHeight } = document.documentElement;
+      const isEnd = innerHeight + scrollY >= scrollHeight - 2;
+      const gone = PARTS.filter(([id]) => {
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        return top !== undefined && (isEnd || top < READ_LINE);
+      });
+      setReading((gone.at(-1) ?? PARTS[0])[0]);
+    };
+    // The page came after the address, so the browser found no part there yet.
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    look();
+    addEventListener("scroll", look, { passive: true });
+    return () => removeEventListener("scroll", look);
+  }, []);
+  return reading;
+}
+
+function Contents() {
+  const t = useT();
+  const reading = useReading();
+  return (
+    <aside class="aside aside--left">
+      <nav class="sg-toc" aria-label={t("styleguide.contents")}>
+        {PARTS.map(([id]) => (
+          <a
+            key={id}
+            class="sg-toc__link"
+            href={`#${id}`}
+            aria-current={id === reading ? "location" : undefined}
+          >
+            {t(`styleguide.${id}`)}
+          </a>
+        ))}
+      </nav>
+    </aside>
+  );
+}
+
 export function Styleguide() {
   const t = useT();
   return (
-    <div class="page-body styleguide">
+    <div class="page-body styleguide has-aside">
       <TabTitle text={t("styleguide.title")} />
       <h1 class="page-title">{t("styleguide.title")}</h1>
-      <Palette />
-      <TypeScale />
-      <Buttons />
-      <Icons />
-      <BadgePictures />
-      <Avatars />
-      <Chips />
-      <ToastSection />
-      <ModalSection />
-      <Motion />
-      <RegionsSection />
-      <PathSection />
-      <Section title={t("styleguide.forces")}>
-        <ForcesSpecimen />
-      </Section>
-
-      <IsoSection />
-      <ShellBarSection />
-      <HintsDemo />
-      <CardsSection />
-      <BoardThemes />
+      <Contents />
+      {PARTS.map(([id, Part]) => (
+        <div key={id} id={id} class="sg-part">
+          <Part />
+        </div>
+      ))}
     </div>
   );
 }

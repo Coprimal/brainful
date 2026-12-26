@@ -12,6 +12,8 @@ import { boardKey, checkLevel, issues } from "./check-level.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
+const DOORS = "src/core/door-order.json";
+
 const USAGE = `Usage:
   pnpm levels:check    check every level
 
@@ -31,11 +33,15 @@ level shows every cell in the first view; no level can be solved without
 what its type is about (an \`idle\` hook); nothing a type's \`flaw\` hook
 finds unfair or unclear; hints (optional) are 1-3 {en, vi}
 of at most 200 characters each; against the base, no level is removed and a
-stamped level keeps its type, \`no\` and \`added\`.
+stamped level keeps its type, \`no\` and \`added\`; no level id starts with
+"door-"; the doors (${DOORS}) are a list of stamped levels, none
+of them twice, that begins with the base's doors, unchanged. A stamped level
+without a door is only a notice (\`pnpm levels:stamp\` adds it), and the
+pacing of the doors is not checked: a difficulty may change later.
 
-Base: the level files of git \${BASE_REF:-HEAD}. When $CI is set, BASE_REF is
+Base: the levels and doors of git \${BASE_REF:-HEAD}. When $CI is set, BASE_REF is
 required (HEAD would compare a PR against itself). No git, an all-zeros ref,
-or a base without levels skips that check with a notice.`;
+or a base without levels or without doors skips that check with a notice.`;
 
 // Untrusted text (JSON keys, file names) must not start a new log line, or CI
 // would read a "::error::" workflow command in it. Every printer goes through here.
@@ -302,6 +308,76 @@ function checkBase(levels: Loaded[]): void {
   }
 }
 
+// ---- doors -----------------------------------------------------------------
+
+function parseDoors(text: string): string[] | null {
+  try {
+    return z.array(z.string()).parse(JSON.parse(text));
+  } catch {
+    return null;
+  }
+}
+
+function checkDoors(levels: Loaded[]): void {
+  for (const { path, level } of levels) {
+    if (level.id.startsWith("door-")) {
+      fail(path, "door-id", 'an id that starts with "door-" is a door\'s');
+    }
+  }
+  if (!existsSync(join(ROOT, DOORS))) {
+    fail(DOORS, "doors", "is missing");
+    return;
+  }
+  const doors = parseDoors(readFileSync(join(ROOT, DOORS), "utf8"));
+  if (doors === null) {
+    fail(DOORS, "doors", "not a JSON list of level ids");
+    return;
+  }
+  const byId = new Map(levels.map((l) => [l.level.id, l.level]));
+  const seen = new Set<string>();
+  for (const [i, id] of doors.entries()) {
+    const door = `door ${i + 1}, "${id}",`;
+    if (seen.has(id)) fail(DOORS, "door-twice", `${door} is there already`);
+    seen.add(id);
+    const level = byId.get(id);
+    if (level === undefined) {
+      fail(DOORS, "door-level", `${door} is not a level (or not a valid one)`);
+    } else if (level.no === undefined) {
+      fail(DOORS, "door-level", `${door} is a level without a number`);
+    }
+  }
+  const without = levels.filter(
+    ({ level }) => level.no !== undefined && !seen.has(level.id),
+  ).length;
+  if (without > 0) {
+    notice(`${without} level(s) without a door: pnpm levels:stamp adds them`);
+  }
+  checkBaseDoors(doors);
+}
+
+function checkBaseDoors(doors: string[]): void {
+  const commit = baseCommit();
+  if (commit === null) return;
+  const file = git(["cat-file", "blob", `${commit}:${DOORS}`]);
+  if (file.status !== 0) {
+    notice(`${baseLabel()} has no ${DOORS}: skipping its check`);
+    return;
+  }
+  const base = parseDoors(file.out.toString("utf8"));
+  if (base === null) {
+    fail(`${baseLabel()}:${DOORS}`, "base", "base doors cannot be read");
+    return;
+  }
+  // Only the first: a door put in or taken out moves every later one.
+  const i = base.findIndex((id, at) => doors[at] !== id);
+  if (i < 0) return;
+  fail(
+    DOORS,
+    "door-changed",
+    `door ${i + 1} was "${base[i]}", now ${i < doors.length ? `"${doors[i]}"` : "missing"} vs ${baseLabel()}: a door never changes, new ones go at the end`,
+  );
+}
+
 // ---- main ------------------------------------------------------------------
 
 let values: { help?: boolean };
@@ -322,6 +398,7 @@ const levels = loadLevels();
 checkIds(levels);
 checkDuplicates(levels);
 checkBase(levels);
+checkDoors(levels);
 
 if (failures.length > 0) {
   console.error(`levels:check: ${failures.length} problem(s):`);

@@ -1,0 +1,40 @@
+{
+  "id": "bn-e01",
+  "type": "bounce",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Set up the spring, then let the ball go. It must bounce into the basket.",
+    "vi": "Đặt lò xo rồi thả bóng, sao cho bóng nảy được vào giỏ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Let the ball go once without a spring and watch where it stops.",
+      "vi": "Thả bóng một lần khi chưa đặt lò xo và xem nó dừng ở đâu."
+    },
+    {
+      "en": "The basket stands in line with the block where the ball stops.",
+      "vi": "Giỏ nằm thẳng hàng với khối mà bóng dừng lại."
+    }
+  ],
+  "data": {
+    "ground": [
+      "1001",
+      "0000",
+      "0000",
+      "0000"
+    ],
+    "items": [
+      "F...",
+      "....",
+      "...S",
+      "...."
+    ],
+    "throw": "U",
+    "springs": 1
+  }
+}

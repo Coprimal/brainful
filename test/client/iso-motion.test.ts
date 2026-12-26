@@ -3,13 +3,13 @@ import {
   advance,
   between,
   type Places,
-  quartersHome,
-  quartersOf,
   type Shown,
   type Spot,
   send,
   shown,
   type Track,
+  turnsHome,
+  turnsOf,
 } from "../../src/client/board/isoTurn.ts";
 
 const at = (x: number, y: number, z: number): Spot => ({ x, y, z });
@@ -109,6 +109,60 @@ describe("a piece that another one lifts", () => {
     };
     for (const p of all(send(rest(from), to)))
       expect(p.swimmer).toBeCloseTo(Math.max(1, p.top));
+  });
+});
+
+describe("a lift that goes once the step is done", () => {
+  // The walker steps onto the plate, and the lift takes a crate up two steps.
+  const crate = at(3.05, 0.05, 0);
+  const from = { walker: at(0.23, 0.23, 0), lift: at(3, 0, 0), crate };
+  const to = {
+    walker: at(1.23, 0.23, 0),
+    lift: { ...at(3, 0, 2), late: 2 },
+    crate: { ...crate, z: 2, late: 2 },
+  };
+
+  it("waits for the walker, and takes the crate along", () => {
+    let t = send(rest(from), to);
+    let ms = 0;
+    for (; t.todo.length > 0; t = advance(t, 8), ms += 8) {
+      const [w, l, c] = ["walker", "lift", "crate"].map((id) =>
+        shown(t, id, 0.05),
+      );
+      expect(c?.z).toBeCloseTo(l?.z ?? 9);
+      if (l && l.z > 0) expect(w?.x).toBe(1.23);
+    }
+    // Two halves are one move: nothing goes faster than it would alone.
+    expect(ms).toBeGreaterThan(400);
+    expect(shown(t, "lift", 0)).toMatchObject(at(3, 0, 2));
+  });
+
+  // Its slab lies a little under the floor, so its heights are no whole numbers.
+  it.each([
+    [0, 1],
+    [0, 2],
+    [1, 2],
+    [1, 3],
+    [2, 1],
+    [1, 0],
+    [2, 0],
+  ])("sets off late from any height: %i to %i", (low, high) => {
+    const thin = 0.16;
+    const lift = { ...at(3, 0, high - thin), late: high - low };
+    const t = send(rest({ ...from, lift: at(3, 0, low - thin) }), {
+      ...from,
+      walker: to.walker,
+      lift,
+    });
+    expect(t.todo).toHaveLength(2);
+  });
+
+  it("is still where it was drawn again, and takes a move back at once", () => {
+    let t = send(rest(from), to);
+    expect(send(t, to)).toBe(t);
+    while (t.todo.length > 0) t = advance(t, 16);
+    expect(send(t, to)).toBe(t);
+    expect(send(t, from).todo).toHaveLength(1);
   });
 });
 
@@ -250,18 +304,30 @@ describe("a part that turns", () => {
 
 describe("a drag that turns a 3D board", () => {
   it("goes on to the next quarter past 30 degrees, else back", () => {
-    const by = (d: number) => quartersOf(d, d);
+    const by = (d: number) => turnsOf(d, d);
     expect([10, 29, 31, 90, 119, 121].map(by)).toEqual([0, 0, 1, 1, 1, 2]);
     expect([-10, -29, -31, -90, -119, -121].map(by)).toEqual([
       0, 0, -1, -1, -1, -2,
     ]);
+  });
+
+  it("goes on by thirds where a board says so", () => {
+    const by = (d: number) => turnsOf(d, d, 120);
+    expect([29, 31, 120, 149, 151].map(by)).toEqual([0, 1, 1, 1, 2]);
+    expect([-29, -31, -149, -151].map(by)).toEqual([0, -1, -1, -2]);
   });
 });
 
 describe("a reset", () => {
   it("turns the board back the short way", () => {
     expect(
-      [-450, -90, 0, 90, 180, 270, 360, 630].map((a) => quartersHome(30 + a)),
+      [-450, -90, 0, 90, 180, 270, 360, 630].map((a) => turnsHome(30 + a)),
     ).toEqual([1, 1, 0, -1, -2, 1, 0, 1]);
+  });
+
+  it("does so by thirds too", () => {
+    expect(
+      [-240, -120, 0, 120, 240, 360].map((a) => turnsHome(30 + a, 120)),
+    ).toEqual([-1, 1, 0, -1, 1, 0]);
   });
 });

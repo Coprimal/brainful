@@ -1,0 +1,46 @@
+{
+  "id": "wd-h01",
+  "type": "wind",
+  "difficulty": "medium",
+  "no": 3,
+  "prompt": {
+    "en": "Glide off high edges and let the fans lift you. Collect every gem, then land on the flag.",
+    "vi": "Lượn từ mép cao và nhờ quạt nâng bạn lên. Lấy hết ngọc rồi đáp xuống lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "One fan stands right beside the high flag. From which cells can you get to that fan?",
+      "vi": "Có một chiếc quạt đứng ngay cạnh lá cờ trên cao. Bạn tới được chiếc quạt ấy từ những ô nào?"
+    },
+    {
+      "en": "The gem on the same edge of the board as that fan is best taken last: from its block you glide along the edge towards the fan.",
+      "vi": "Viên ngọc cùng mép bàn với chiếc quạt ấy nên lấy sau cùng: từ khối của nó bạn lượn dọc mép bàn về phía quạt."
+    },
+    {
+      "en": "The other two gems lie on one high wall. One fan beside the start lifts you onto it, the other one lifts you to the side of the last gem.",
+      "vi": "Hai viên còn lại nằm trên cùng một dải tường cao. Một chiếc quạt cạnh chỗ xuất phát nâng bạn lên đó, chiếc kia đưa bạn sang phía viên ngọc cuối."
+    }
+  ],
+  "data": {
+    "ground": [
+      "333000",
+      "300030",
+      "330033",
+      "003033",
+      "300333",
+      "000033"
+    ],
+    "items": [
+      "..G...",
+      "......",
+      ".G....",
+      ".WS...",
+      "F.W...",
+      "W...G."
+    ]
+  }
+}

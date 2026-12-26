@@ -18,6 +18,8 @@
   --board-path-glow: var(--sky-200);
   /* Water, blue in every theme */
   --board-water: #4aa6e8;
+  /* Bricks, pale terracotta in every theme */
+  --board-brick: #cf9683;
   /* Digit boards (sudoku): given and player digits, clashes, selection */
   --board-given: var(--navy-600);
   --board-user: #2369b8;
@@ -54,6 +56,14 @@
   --board-mark-red: #ee4b57;
   --board-mark-yellow: #f2c230;
   --board-mark-blue: #3c97e3;
+  --board-mark-green: #3aa564;
+  --board-mark-violet: #5a4a8c;
+  /* Solids whose layers turn (faces, tetra): fresh, as on a toy */
+  --board-solid-red: #ff6570;
+  --board-solid-yellow: #ffd440;
+  --board-solid-blue: #4fb1ff;
+  --board-solid-green: #45cf84;
+  --board-solid-violet: #a586f2;
 }
 
 [data-board-theme="mint"] {
@@ -103,6 +113,14 @@
   --board-mark-red: #ee4b57;
   --board-mark-yellow: #f2c230;
   --board-mark-blue: #3c97e3;
+  --board-mark-green: #3aa564;
+  --board-mark-violet: #5a4a8c;
+  /* Solids whose layers turn (faces, tetra): fresh, as on a toy */
+  --board-solid-red: #ff6570;
+  --board-solid-yellow: #ffd440;
+  --board-solid-blue: #4fb1ff;
+  --board-solid-green: #45cf84;
+  --board-solid-violet: #a586f2;
 }
 
 [data-board-theme="peach"] {
@@ -152,6 +170,14 @@
   --board-mark-red: #ee4b57;
   --board-mark-yellow: #f2c230;
   --board-mark-blue: #3c97e3;
+  --board-mark-green: #3aa564;
+  --board-mark-violet: #5a4a8c;
+  /* Solids whose layers turn (faces, tetra): fresh, as on a toy */
+  --board-solid-red: #ff6570;
+  --board-solid-yellow: #ffd440;
+  --board-solid-blue: #4fb1ff;
+  --board-solid-green: #45cf84;
+  --board-solid-violet: #a586f2;
 }
 
 [data-board-theme="lilac"] {
@@ -201,4 +227,12 @@
   --board-mark-red: #ee4b57;
   --board-mark-yellow: #f2c230;
   --board-mark-blue: #3c97e3;
+  --board-mark-green: #3aa564;
+  --board-mark-violet: #5a4a8c;
+  /* Solids whose layers turn (faces, tetra): fresh, as on a toy */
+  --board-solid-red: #ff6570;
+  --board-solid-yellow: #ffd440;
+  --board-solid-blue: #4fb1ff;
+  --board-solid-green: #45cf84;
+  --board-solid-violet: #a586f2;
 }

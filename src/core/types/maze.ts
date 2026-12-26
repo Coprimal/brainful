@@ -1,9 +1,12 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
+import { type Exam, relabel, TURNS, turnRows } from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./maze-sim.ts";
 import {
   check,
+  DOORS,
+  KEYS,
   levelProblem,
   MAX_COLS,
   MAX_MOVES,
@@ -68,3 +71,19 @@ export function solution(data: unknown): MazeSubmission | null {
   const moves = maze && shortestWalk(maze);
   return moves === null ? null : { moves };
 }
+
+export const exam: Exam = {
+  seconds: [45, 45, 50],
+  // A map may be wider than high, so not each one still fits on its side.
+  turns(data) {
+    const { rows } = data as MazeData;
+    const fits = rows.length <= MAX_COLS && rows[0].length <= MAX_ROWS;
+    return TURNS.filter((turn) => fits || !(turn & 1));
+  },
+  vary(data, turn, shuffled) {
+    const keys = shuffled([...KEYS]);
+    const doors = keys.map((k) => k.toUpperCase());
+    const recolor = relabel([...KEYS, ...DOORS], [...keys, ...doors]);
+    return { rows: turnRows((data as MazeData).rows, turn).map(recolor) };
+  },
+};

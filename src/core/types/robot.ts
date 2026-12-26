@@ -1,8 +1,18 @@
 import { z } from "zod";
+import { canonical } from "../canonical.ts";
 import type { Level } from "../level.ts";
+import {
+  type Exam,
+  mirrors,
+  relabel,
+  type Turn,
+  turnCell,
+  turnRows,
+} from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./robot-sim.ts";
 import {
+  COLORS,
   COMMAND,
   check,
   DIRS,
@@ -63,3 +73,41 @@ export function direct(data: unknown): boolean {
   const program = solution(data)?.program;
   return !!program && program.flat().every((c) => /^[FLR]?$/.test(c));
 }
+
+/** Where a direction points after the turn. */
+function turnDir(dir: sim.Dir, turn: Turn): sim.Dir {
+  const k = DIRS.indexOf(dir);
+  const to = turn & 1 ? 3 - k : k;
+  const flipped = turn & (to % 2 ? 2 : 4);
+  return DIRS[flipped ? (to + 2) % 4 : to];
+}
+
+export const exam: Exam = {
+  seconds: [180, 470, 700],
+  // The player never sees the stored program.
+  look(data) {
+    const { solution: _, ...seen } = data as RobotData;
+    return canonical(seen);
+  },
+  vary(data, turn, shuffled) {
+    const { rows, start, slots, solution } = data as RobotData;
+    const colors = shuffled(COLORS);
+    const upper = (list: readonly string[]) => list.map((c) => c.toUpperCase());
+    const repaint = relabel(
+      [...COLORS, ...upper(COLORS)],
+      [...colors, ...upper(colors)],
+    );
+    // A command's color is a small letter; its R is a turn, not a red star.
+    const sides = mirrors(turn) ? ["R", "L"] : ["L", "R"];
+    const recode = relabel([...COLORS, "L", "R"], [...colors, ...sides]);
+    return {
+      rows: turnRows(rows, turn).map(repaint),
+      start: {
+        ...turnCell(start, rows[0].length, rows.length, turn),
+        dir: turnDir(start.dir, turn),
+      },
+      slots,
+      solution: solution.map((code) => code.map(recode)),
+    };
+  },
+};

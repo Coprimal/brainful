@@ -1,0 +1,29 @@
+{
+  "id": "te-e01",
+  "type": "tetra",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Turn the corners until every side of the pyramid has one color.",
+    "vi": "Xoay các góc cho tới khi mỗi mặt của kim tự tháp chỉ còn một màu."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Only the top is out of order: its tip and the row under it. All the rest is done already.",
+      "vi": "Chỉ có phần trên bị lệch: chóp và hàng ngay dưới nó. Phần còn lại đã đúng cả rồi."
+    },
+    {
+      "en": "Turn the row, not the tip: the row takes the tip along. One of the two ways fits at once.",
+      "vi": "Hãy xoay hàng, đừng xoay chóp: hàng sẽ kéo chóp theo. Một trong hai chiều là khớp ngay."
+    }
+  ],
+  "data": {
+    "mix": [
+      "0r-"
+    ]
+  }
+}

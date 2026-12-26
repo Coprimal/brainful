@@ -6,12 +6,15 @@ import * as answer from "./types/answer.ts";
 import * as balance from "./types/balance.ts";
 import * as beam from "./types/beam.ts";
 import * as blocks from "./types/blocks.ts";
+import * as bounce from "./types/bounce.ts";
 import * as bubble from "./types/bubble.ts";
 import * as cards from "./types/cards.ts";
 import * as chess from "./types/chess.ts";
 import * as climb from "./types/climb.ts";
 import type { VerifyResult } from "./types/common.ts";
 import * as cubes from "./types/cubes.ts";
+import * as eras from "./types/eras.ts";
+import * as faces from "./types/faces.ts";
 import * as fence from "./types/fence.ts";
 import * as flags from "./types/flags.ts";
 import * as fleet from "./types/fleet.ts";
@@ -21,6 +24,7 @@ import * as jump from "./types/jump.ts";
 import * as knight from "./types/knight.ts";
 import * as labyrinth from "./types/labyrinth.ts";
 import * as latin from "./types/latin.ts";
+import * as lift from "./types/lift.ts";
 import * as lights from "./types/lights.ts";
 import * as link from "./types/link.ts";
 import * as magnet from "./types/magnet.ts";
@@ -36,6 +40,7 @@ import * as push from "./types/push.ts";
 import * as pyramid from "./types/pyramid.ts";
 import * as rails from "./types/rails.ts";
 import * as recall from "./types/recall.ts";
+import * as rewind from "./types/rewind.ts";
 import * as river from "./types/river.ts";
 import * as robot from "./types/robot.ts";
 import * as roll from "./types/roll.ts";
@@ -51,11 +56,14 @@ import * as stroke from "./types/stroke.ts";
 import * as sudoku6 from "./types/sudoku6.ts";
 import * as sums from "./types/sums.ts";
 import * as swap from "./types/swap.ts";
+import * as tetra from "./types/tetra.ts";
 import * as trail from "./types/trail.ts";
 import * as twins from "./types/twins.ts";
 import * as twist from "./types/twist.ts";
 import * as water from "./types/water.ts";
 import * as wheel from "./types/wheel.ts";
+import * as wind from "./types/wind.ts";
+import type { Exam } from "./vary.ts";
 
 export type LevelType = {
   schema: z.ZodType;
@@ -91,6 +99,8 @@ export type LevelType = {
     data: unknown,
     known: unknown,
   ): "unique" | "unknown" | { submission: unknown };
+  /** Its variants and time limits in the test; a type without it stays out. */
+  exam?: Exam;
 };
 
 /** A new mechanic is one line here (plus its view in src/client). */
@@ -149,6 +159,13 @@ export const registry = {
   magnet,
   bubble,
   acorn,
+  bounce,
+  wind,
+  rewind,
+  lift,
+  faces,
+  tetra,
+  eras,
 } satisfies Record<string, LevelType>;
 
 export type TypeName = keyof typeof registry;

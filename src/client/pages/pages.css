@@ -918,6 +918,48 @@
   gap: var(--space-5);
 }
 
+/* A link to it stops under the top bar */
+.sg-part {
+  min-width: 0;
+  scroll-margin-top: calc(48px + env(safe-area-inset-top) + var(--space-5));
+}
+
+/* The contents: links in rows, or one under the other beside the column */
+.sg-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.sg-toc__link {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.sg-toc__link[aria-current] {
+  background: var(--subtle);
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sg-toc__link:hover {
+    color: var(--ink);
+  }
+}
+
+@media (min-width: 1200px) {
+  .sg-toc {
+    flex-flow: column;
+    gap: 0;
+    /* Between the top bar and the footer, which stay */
+    max-height: calc(100dvh - 48px - 38px - 2 * var(--space-5));
+    overflow-y: auto;
+  }
+}
+
 .sg-section {
   display: flex;
   flex-direction: column;
@@ -1239,6 +1281,13 @@ code {
   gap: var(--space-4);
 }
 
+/* Two boards side by side are wider than a phone */
+@media (max-width: 559px) {
+  .themes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .theme {
   display: flex;
   flex-direction: column;
@@ -1429,6 +1478,10 @@ code {
   color: var(--success);
 }
 
+.stat__flag {
+  color: var(--sky-600);
+}
+
 /* The avatar's button is round, as it is */
 .player .btn:has(> .avatar) {
   border-radius: var(--radius-full);
@@ -1508,6 +1561,21 @@ code {
 /* /player/:id, a player's public page */
 .public__name {
   overflow-wrap: anywhere;
+}
+
+/* Five tiles: the last one fills its row on a phone */
+.public__stats > :last-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 560px) {
+  .public__stats {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .public__stats > :last-child {
+    grid-column: auto;
+  }
 }
 
 /* As high as a tile */

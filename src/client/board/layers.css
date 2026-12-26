@@ -1,0 +1,89 @@
+/* A solid whose layers turn (LayerSolid.tsx): colors from --board-* only. Its
+   stickers are drawn one cell large, so strokes there are shares of a cell. */
+
+.layers {
+  --layers-body: color-mix(in oklab, var(--board-wall) 26%, var(--board-cell));
+}
+
+.layers__body {
+  stroke: color-mix(in oklab, var(--board-wall) 42%, var(--board-cell));
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.layers__sign {
+  fill: color-mix(in oklab, var(--board-ink) 42%, var(--sticker));
+  stroke: none;
+  pointer-events: none;
+}
+
+.layers__sign .is-line {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 42%, var(--sticker));
+  stroke-width: 0.07;
+}
+
+.layers__sticker[data-lit] > path {
+  stroke: var(--board-path);
+  stroke-width: 0.07;
+}
+
+.layers__sticker[data-marked] > path {
+  stroke: var(--board-ink);
+  stroke-width: 0.035;
+}
+
+.layers__disc {
+  fill: var(--board-cell);
+  stroke: var(--board-path);
+  stroke-width: 0.03;
+}
+
+.layers__way {
+  fill: none;
+  stroke: var(--board-path);
+  stroke-width: 0.075;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.layers__arrows {
+  cursor: pointer;
+}
+
+/* The key that turns it, beside an arrow */
+.layers__number {
+  fill: var(--board-ink);
+  stroke: var(--board-cell);
+  stroke-width: 5;
+  paint-order: stroke;
+  font-size: 19px;
+  font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.layers__bent {
+  pointer-events: none;
+}
+
+.layers__bent-edge,
+.layers__bent-line,
+.layers__bent-tip {
+  fill: none;
+  stroke: var(--board-path);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.layers__bent-edge {
+  stroke: var(--board-cell);
+  stroke-width: 9;
+}
+
+.layers__bent-tip {
+  fill: var(--board-path);
+  stroke: var(--board-cell);
+  stroke-width: 2;
+}

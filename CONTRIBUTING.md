@@ -5,6 +5,7 @@ Thanks for helping! The easiest way in is a new level: it is **one new JSON file
 ## Ground rules
 
 - **Original only:** no puzzles, names or art copied from other games, books, apps or generators' output you may not share.
+- **Flags** are the one picture we did not draw: they come from the [flag-icons](https://github.com/lipis/flag-icons) package (MIT, its license is in `public/licenses/flag-icons.txt`). A `flags` level names countries by their code and never brings a picture of its own.
 - **A published level stays:** never delete a level, and never change its `id`, `type`, `no` or `added`. Players' progress and past daily puzzles refer to them. Fixing a typo in its text is fine.
 - **Levels and code in separate PRs.** CI checks the levels of a PR with `main`'s own checker, so a level of a type that is not on `main` yet cannot pass.
 
@@ -44,7 +45,7 @@ Thanks for helping! The easiest way in is a new level: it is **one new JSON file
 | `data` | required | The puzzle: see [below](#the-puzzle-data). |
 | `prompt` | optional | One sentence above the board, `en` and `vi`. |
 | `hints` | optional | 1 to 3, `en` and `vi`, at most 200 characters each. Say how to think, never the answer. |
-| `timeLimit` | optional | Seconds, 30 to 3600. Only for `trail`, `sudoku6`, `balance`, `gems`, `lights`, `maze`, `stroke`, `slide`, `scales`, `link`, `pyramid`, `labyrinth`, `flags` (which needs it on medium and hard, and has none on easy) and `recall` (which always needs it). Give a new player room to finish. |
+| `timeLimit` | optional | Seconds, 30 to 3600. Only for `trail`, `sudoku6`, `balance`, `gems`, `lights`, `maze`, `latin`, `pipes`, `stroke`, `slide`, `scales`, `link`, `pyramid`, `labyrinth`, `flags` (which needs it on medium and hard, and has none on easy) and `recall` (which always needs it). Give a new player room to finish. |
 
 You can also draw a Pixel, Trail or Maze level on `/create` of the local site, which is in admin mode: publishing it there to the main levels writes this file for you; then put your own name in its `credit`. What players publish on the site itself are community levels: they stay in the database and never become files here.
 
@@ -58,9 +59,9 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth`, `climb`, `shadow`, `cubes`, `slice`, `beam`, `water`, `wheel`, `rails`, `twins`, `sink`, `magnet`, `bubble`, `acorn` and `chess` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth`, `climb`, `shadow`, `cubes`, `slice`, `beam`, `water`, `wheel`, `rails`, `twins`, `sink`, `magnet`, `bubble`, `acorn`, `bounce`, `wind`, `rewind`, `lift`, `faces`, `tetra`, `eras` and `chess` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
-On a 3D board the check also refuses what a player can't see (`[hidden]`). In `cubes` every tower and every empty cell of the floor must show about a third of its top in one of the four views, and on an easy level in the first one. In `climb` a cell that is needed must show at least half of its top in one of the four views, the walker, the flag and the crates must show in the first view, and on an easy level every cell must show that much in the first view. High blocks belong at the back and on the left. A block hides a cell right behind it, or one that is two steps lower on its left; a crate does not. A pit one step deep in the middle of the floor can't be seen from anywhere: put a hole that is needed at an edge, or into a trench. In `slice` a plane must not be seen nearly edge-on, in the first view on an easy level. In `beam` every piece and every crystal must show at least half of itself in one of the four views, and on an easy level all of them in the first one; pillars that stand side by side soon hide each other, so leave a cell between them. In `water` the cells of the start, the flag, the gems and the valves must show at least half of their tops in the first view, every cell that the shortest way crosses in one of the four, and on an easy level every cell in the first one; how high the water stands does not count. In `wheel` the walker, the flag, the gems, the middle and every arm of a turntable must show in the first view at the start, and all of them, with the cells of the shortest way, in one of the four after every move of it; on an easy level every cell in the first one. In `rails` the same holds for the walker, the flag, the gems and every block; a block right under another one shows no top at all. In `twins` it holds for the cells under the walkers and the flags. In `sink` it holds for the walker, the flag, the gems and every soft cell, each as high as it is at that moment: a soft cell in the middle that sinks can become a pit nobody sees into. In `magnet` it holds for the walker, the flag and every block that has no other one on it. In `bubble` it holds for the walker, the flag and every crate that has no other one on it. A level often shows more once it is mirrored or turned as a whole.
+On a 3D board the check also refuses what a player can't see (`[hidden]`). In `cubes` every tower and every empty cell of the floor must show about a third of its top in one of the four views, and on an easy level in the first one. In `climb` a cell that is needed must show at least half of its top in one of the four views, the walker, the flag and the crates must show in the first view, and on an easy level every cell must show that much in the first view. High blocks belong at the back and on the left. A block hides a cell right behind it, or one that is two steps lower on its left; a crate does not. A pit one step deep in the middle of the floor can't be seen from anywhere: put a hole that is needed at an edge, or into a trench. In `slice` a plane must not be seen nearly edge-on, in the first view on an easy level. In `beam` every piece and every crystal must show at least half of itself in one of the four views, and on an easy level all of them in the first one; pillars that stand side by side soon hide each other, so leave a cell between them. In `water` the cells of the start, the flag, the gems and the valves must show at least half of their tops in the first view, every cell that the shortest way crosses in one of the four, and on an easy level every cell in the first one; how high the water stands does not count. In `wheel` the walker, the flag, the gems, the middle and every arm of a turntable must show in the first view at the start, and all of them, with the cells of the shortest way, in one of the four after every move of it; on an easy level every cell in the first one. In `rails` the same holds for the walker, the flag, the gems and every block; a block right under another one shows no top at all. In `twins` it holds for the cells under the walkers and the flags. In `sink` it holds for the walker, the flag, the gems and every soft cell, each as high as it is at that moment: a soft cell in the middle that sinks can become a pit nobody sees into. In `magnet` it holds for the walker, the flag and every block that has no other one on it. In `bubble` it holds for the walker, the flag and every crate that has no other one on it. In `bounce` the start, the basket and the gems must show in the first view, and every cell the ball lands on in one of the four; on an easy level all of them in the first one. In `wind` it holds for the walker, the flag, the fans and the gems as in `climb`. In `rewind` it holds for the walker, the flag and every crate that has no other one on it. In `lift` it holds for the walker, the flag, the plates, the lifts and every crate that has no other one on it, each as high as it is at that moment. A level often shows more once it is mirrored or turned as a whole.
 
 In `acorn` a `[flaw]` line names what makes a level that can be won unfair or unclear, such as two things that overlap, a swing out of the board, a toy the solution never uses, or a cut whose moment is too short, not needed or not found by the hints.
 
@@ -76,6 +77,9 @@ As a guide to sizes:
 | `lights` | 3×3, all off | about 5×4, a picture to match | 6×6 and up, a picture and `maxTaps` |
 | `nonogram` | up to 5×5 | up to 10×10 | up to 15×15 |
 | `maze` | a small map, no keys | one or two keys | a large map, three or four keys |
+| `push` | 4×4, 2 crates on an open floor, each goes straight to a spot | about 5×5, 2 or 3 crates, a few walls; the order matters | 6×5 and up, 3 or 4 crates in narrow places; some have to go away from their spots first |
+| `latin` | 4×4, about 4 givens and 5 signs | 5×5, about 3 givens and 10 signs | 6×6, about 3 givens and 17 signs, chains of signs among them |
+| `pipes` | 5×5 | 7×7 | 9×9 |
 | `fence` | 5×5, about two thirds of the numbers, some of them 0 | 7×7, about half | 8×8 and up, under half |
 | `stroke` | up to 8 lines, and any dot will do as a start | 8 to 10 lines, only two dots will do | 25 lines and more, only two dots will do |
 | `slide` | 3×3, up to 5 moves, and the tile that belongs in the gap is always beside it | 3×3, 6 to 8 moves, the same way | 4×4, well mixed |
@@ -118,11 +122,20 @@ As a guide to sizes:
 | `magnet` | 4×4, 1 block that is pulled; at most 8 moves with one use; a block that stops in the wrong place can still be pulled on to the right one | 5×5, 2 blocks, one of each kind; 3 or 4 uses, and one block is needed only to get the other one there | 6×6, 3 blocks that are all needed; 7 uses, 30 moves and more, and a block has to stop another one |
 | `bubble` | 4×4, 1 crate that has nowhere to go; at most 8 moves with one tap on it, and no way into a dead end | 5×5, 2 crates that both have to move; about 13 moves, and one of them is carried over a lower place in its bubble | 6×6, 3 crates that are all needed; about 8 taps on crates, 30 moves and more, and a crate is lifted only to pop another one's bubble |
 | `acorn` | 3 or 4 cuts, each once the acorn hangs still, of which one wrong first cut leads nowhere; who makes the right cuts too early hardly ever loses | 3 or 4 actions, one of them while the acorn moves, at any moment of 200 ticks (1.4 s) or more that begin with something to see: a bubble lifts the acorn, or it takes the gem | 5 actions and more, with two kinds of toys or more besides the gems; a wrong first cut leads nowhere, and one or two actions have to come while the acorn moves, each at any moment of 150 ticks (1 s) or more that begin with something to see |
+| `bounce` | 4×4, 1 spring, no gem; the spring belongs where the ball stops without it, and at most 6 bounces | 5×5, 2 springs that are both needed, 1 gem, 1 or 2 ways to win; somebody who only tries needs about 40 tries | 6×6, 3 or 4 springs that are all needed, 2 or 3 gems, one way to win; about 400 tries and more, and the ball gets somewhere only from high up |
+| `wind` | 4×4, 1 fan, 1 gem; at most 8 moves with a single glide, that from the fan | 5×5, 2 fans that are both needed, 2 gems; 5 or 6 glides, about 13 moves; somebody who only tries needs about 20 tries, at most about 50 with 3 fans and 3 gems on 6×6 | 6×6, 4 fans that take turns and are all needed, 3 gems; about 10 glides and 20 moves and more, about 110 tries and more |
+| `rewind` | 4×4, 1 crate, one ride back; at most 8 moves, and no way into a dead end | 5×5, 1 crate, 2 rides back, about 13 moves; one ride is there only to get past the crate; somebody who only tries needs about 20 tries | 6×6, 2 crates that are both needed; about 5 ways back, 35 moves and more, about 200 tries |
+| `lift` | 4×4, 1 crate, 1 plate, 1 lift that rises one step; at most 8 moves, with one push onto the plate, and no way into a dead end | 5×5, 1 crate, 1 plate, 2 lifts that rise one step and make stairs; about 13 moves, or 1 crate with both pairs of plates and lifts, each needed; the crate has to come from the right side; somebody who only tries needs about 15 tries | 5×5 or 6×6, 2 crates and both pairs of plates and lifts, all needed, lifts that rise two steps; 25 moves and more, about 100 tries, and a crate has two uses, as a weight and as a step |
 | `chess` | Mate in 1 on 4×4 or 5×5; at most 4 moves give check, and the wrong ones let the king step away or take the piece | Mate in 2: the first move is a check, and the king has one or two squares to go to | Mate in 3, or in 2 with a first move that gives no check |
+| `faces` | 2×2×2, one turn away | 2×2×2, two turns; somebody who only tries needs about 20 tries | 3×3×3 with four turns that touch different layers, the middle one among them, or 2×2×2 with ten turns and more; always turning what sets the most sides right leads nowhere |
+| `tetra` | one row turned, no tip | two rows; somebody who only tries, and leaves the tips alone, needs about 50 tries | four rows with no side done on the way until late, or fully mixed with a tip or two twisted; always turning what sets the most right leads nowhere |
+| `eras` | 4×4, 1 crate; 8 moves with one push in the past, and no way into a dead end | 5×5, 1 crate; about 7 pushes, 3 of them in the past, 17 moves, and a third of the positions are lost | up to 6×6, 2 crates that are both needed; about 12 pushes, 35 moves and more, and a third of the positions are lost |
 
 ### The puzzle data
 
-Positions are `x` (from the left) and `y` (from the top), both from 0. Every puzzle must have **exactly one solution** (a maze: a way out); `pnpm levels:check` proves it.
+Positions are `x` (from the left) and `y` (from the top), both from 0. Every puzzle must have a solution, and `pnpm levels:check` finds it. It must be the **only one** in `trail`, `sudoku6`, `balance`, `gems`, `blocks`, `lights`, `nonogram`, `latin`, `pipes`, `fence`, `answer`, `link`, `cards`, `sight`, `fleet`, `matrix`, `sequence` and `slice`; `mines` must go without a guess, and `chess` has its own rule below. In the other types the answer follows from the level's data, or any way to the goal wins.
+
+In a text map every row is as long as the others.
 
 **`trail`** (Trail): one line through every cell, meeting the numbers in order. `w` and `h` are 3 to 8. `clues` number from 1 without a gap; the first is the start and the last the end. A wall is on the right (`"r"`) or the lower (`"d"`) side of its cell.
 
@@ -170,6 +183,242 @@ Positions are `x` (from the left) and `y` (from the top), both from 0. Every puz
 
 ```json
 { "rows": ["#######", "#S..#.#", "#.#...#", "#.###.#", "#####E#"] }
+```
+
+**`push`** (Crates): push every crate onto a spot. Up to 10 rows and columns. `@` is the player, `B` a crate, `.` a spot, `#` a wall, a space the floor; `*` is a crate on a spot and `+` the player on one. 1 to 4 crates and as many spots, not all of them done at the start. Outside the map is wall already, so it needs no ring of `#`. The player pushes one crate at a time and never pulls.
+
+```json
+{ "rows": [".   ", " B  ", "  B.", "@   "] }
+```
+
+**`latin`** (More or Less): 1 to `n` once in every row and column, and every sign true. `n` is 4 to 6. `givens` has `.` for an empty cell. A sign joins a cell to the one on its right (`"r"`) or below (`"d"`): `">"` when the cell holds the larger number, `"<"` when it holds the smaller.
+
+```json
+{ "n": 4, "givens": [".3..", "2..1", "....", ".2.."], "signs": [{ "x": 0, "y": 0, "side": "r", "kind": "<" }, { "x": 1, "y": 0, "side": "r", "kind": "<" }, { "x": 3, "y": 0, "side": "d", "kind": ">" }, { "x": 3, "y": 2, "side": "d", "kind": ">" }, { "x": 0, "y": 3, "side": "r", "kind": ">" }] }
+```
+
+**`pipes`** (Pipes): turn the tiles until water from the source reaches every one of them and no end is left open. 3 to 9 rows and columns. A tile is one hex digit, the sum of its open sides as it lies at the start: up 1, right 2, down 4, left 8, so `5` is a straight pipe and `f` a cross. `source` is the tile the water comes from.
+
+```json
+{ "rows": ["94123", "786c5", "b11d9", "a4bd6", "6bb88"], "source": { "x": 1, "y": 1 } }
+```
+
+**`fence`** (Loop): one closed line along the sides of the cells, that never crosses or touches itself. 4 to 10 rows and columns. A digit from 0 to 3 is how many sides of its cell are on the line, `.` says nothing.
+
+```json
+{ "rows": ["13112", "0.10.", ".12.2", "0..11", "..000"] }
+```
+
+**`stroke`** (One Stroke): draw every line once without lifting the finger. `dots` holds 2 to 16 dots on whole `x` and `y` from 0 to 6, `lines` up to 30 pairs of them, by their place in the list from 0. Lines may cross, but a line keeps 0.4 away from every dot it does not join. No dot without a line, and the dots do not all lie in one row or column. It can be drawn when the figure is in one piece and at most two dots have an odd number of lines.
+
+```json
+{ "dots": [{ "x": 0, "y": 2 }, { "x": 2, "y": 0 }, { "x": 2, "y": 4 }, { "x": 4, "y": 2 }, { "x": 6, "y": 0 }, { "x": 6, "y": 4 }], "lines": [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5], [4, 5]] }
+```
+
+**`slide`** (Sliding Tiles): slide the tiles until they are in order, the gap last. 2 to 4 rows and columns. `rows` holds each number once, `0` for the gap. Half of all arrangements can never be put in order: the check says so.
+
+```json
+{ "rows": [[1, 2, 3], [7, 4, 5], [0, 8, 6]] }
+```
+
+**`patch`** (Shapes): fill the outline with all the pieces. `rows` is the outline, at most 8 rows and columns, `#` to fill and `.` outside. `pieces` holds 2 to 9 of them, each at most 4 rows and columns and 8 cells in one part. No picture has an empty row or column at its edge, and the pieces have as many cells as the outline. The player turns pieces, but never mirrors them.
+
+```json
+{ "rows": ["##.##", "#####", ".###.", "..#.."], "pieces": [["###", ".#."], ["##", "##"], [".##", "###"]] }
+```
+
+**`scales`** (Weights): put every loose weight on a pan so that all scales are level. `scales` holds 1 to 3 of them with the weights that lie there already, at most 4 on a pan and at least one on a scale; `pool` holds 1 to 8 loose ones. A weight is 1 to 20, and all of them together are an even number.
+
+```json
+{ "scales": [{ "left": [6], "right": [3] }], "pool": [5, 3, 1] }
+```
+
+**`river`** (River Crossing): bring everyone to the far bank. `who` is there: 2 or more of `man`, `woman`, `child`, `wolf`, `dog`, `cat`, `goat` and `cabbage`, each once. `rowers` can row, and one of them is in the boat on every trip; `boat` is its number of seats, 2 to 4, the rower's included. `unsafe` holds up to 8 pairs that can't be on one bank without a rower; no rower is in a pair.
+
+```json
+{ "who": ["man", "dog", "cat", "cabbage"], "rowers": ["man"], "boat": 2, "unsafe": [["dog", "cat"]] }
+```
+
+**`answer`** (Mystery Number): each letter is a shape that stands for a whole number **from 0 to 99**, the same in every line; the player types the number that is asked. 2 to 6 `lines` of at most 24 characters and 13 signs, with the letters `A` to `F`, whole numbers, `+`, `-`, `×`, `÷` and brackets. `×` and `÷` go before `+` and `-`. The last line ends in `= ?` and asks only for letters from the lines above. `answer` has 2 to 6 digits, for a single one could be guessed.
+
+```json
+{ "lines": ["A + A = 10", "A + B = 11", "B + B = ?"], "answer": "12" }
+```
+
+**`robot`** (Robot): write a program that takes the robot to every star. Up to 10 rows and columns: `r`, `g` and `b` are floor in three colors, `R`, `G` and `B` the same with a star, `.` is no floor. `start` is a cell without a star and the way the robot looks, `n`, `e`, `s` or `w`. `slots` says how many commands each row of the program holds: 1 to 3 rows of 1 to 8. `solution` is a program that works, one list per row: `F` goes forward, `L` and `R` turn, `1` to `3` run a row; a color in front (`"bL"`) means "only on this color", and `""` is an empty slot. The check runs it; it never looks for another one, and any program that works wins.
+
+```json
+{ "rows": ["..B", "..b", "bbB"], "start": { "x": 0, "y": 2, "dir": "e" }, "slots": [5], "solution": [["F", "F", "L", "F", "F"]] }
+```
+
+**`mirror`** (Symmetry): join all the pieces into one shape that has a mirror line, upright, level or diagonal. The empty board is `w` by `h`, 4 to 8 each. `pieces` holds 2 to 4 of them, drawn as in `patch`. The player turns pieces, but never mirrors them.
+
+```json
+{ "w": 7, "h": 7, "pieces": [["##.", "###", ".##", "..#"], [".##", "###", "##.", "#.."]] }
+```
+
+**`sums`** (Sum Hunt): find every rectangle whose digits add up to `target`; a single cell is one too, and they may overlap. 3 to 7 rows and columns of the digits 1 to 9. The board must hide 2 to 8 such rectangles.
+
+```json
+{ "rows": ["154", "411", "412"], "target": 9 }
+```
+
+**`link`** (Color Pairs): join the two dots of each pair with a line, from cell to cell and never diagonally. Lines never meet, and every cell belongs to one. `w` and `h` are 4 to 7, with 2 to 8 `pairs`.
+
+```json
+{ "w": 4, "h": 4, "pairs": [{ "a": { "x": 3, "y": 0 }, "b": { "x": 3, "y": 3 } }, { "a": { "x": 2, "y": 0 }, "b": { "x": 0, "y": 2 } }, { "a": { "x": 1, "y": 1 }, "b": { "x": 0, "y": 3 } }, { "a": { "x": 2, "y": 1 }, "b": { "x": 2, "y": 3 } }] }
+```
+
+**`knight`** (Knight's Tour): take the knight to every square exactly once. Up to 6 rows and columns: `S` is where it starts, `.` a square, `#` none. It moves as in chess and need not come back to the start.
+
+```json
+{ "rows": ["...", ".#.", "...", "#S#"] }
+```
+
+**`pyramid`** (Number Pyramid): pick three blocks for each target. `blocks` lists the pyramid from the top row down, 6 blocks (3 rows) or 10 (4 rows): `+`, `-` or `x` and a digit from 1 to 9. `targets` holds 1 to 3 numbers from 1 to 99, at most 2 with 6 blocks. A row starts with a `+` block, `x` goes before `+` and `-`, and a block is used once on the whole board.
+
+```json
+{ "blocks": ["+3", "+1", "+5", "-1", "+4", "+2"], "targets": [8] }
+```
+
+**`cards`** (Four Cards): pick four cards that keep every rule. `cards` holds 8, 12 or 16 of them, numbered from 1: `c` is the color (`r` red, `y` yellow, `b` blue), `s` the shape (`o` circle, `t` triangle, `s` square). The four lie from the lowest number to the highest. 3 to 6 `rules`: `sum` (the numbers add up to `n`), `span` (the last is `n` more than the first), `count` (exactly `n` cards, 0 to 4, are `of` a color, a shape or `"even"`) and `at` (card `i`, 1 to 4, `is` a color, a shape or a number). `sum` and `span` at most once each.
+
+```json
+{ "cards": [{ "c": "b", "s": "s" }, { "c": "y", "s": "t" }, { "c": "b", "s": "o" }, { "c": "b", "s": "s" }, { "c": "r", "s": "t" }, { "c": "b", "s": "o" }, { "c": "r", "s": "t" }, { "c": "y", "s": "t" }], "rules": [{ "kind": "at", "i": 1, "is": 3 }, { "kind": "at", "i": 2, "is": "s" }, { "kind": "at", "i": 3, "is": "o" }, { "kind": "at", "i": 4, "is": "y" }] }
+```
+
+**`roll`** (Rolling Die): roll the die over its edges so that it lies on every mark once with that number on top. 2 to 6 rows and columns: `S` is the start, `.` floor, `#` none, and 1 to 3 marks `1` to `6`. At the start 1 is on top, 2 at the back and 3 on the right; opposite faces add up to 7.
+
+```json
+{ "rows": [".S.", "..4", "..."] }
+```
+
+**`sight`** (Lines of Sight): every row and column holds each shape once, the other cells stay empty; a shape at the edge is the first one seen from there. `n` is 3 to 5; `shapes` is 2 or 3 and less than `n`, for `a`, `b` and `c`. `top` and `bottom` read from the left, `left` and `right` from the top, `.` where nothing is shown. `givens` (optional) puts shapes on the board from the start.
+
+```json
+{ "n": 3, "shapes": 2, "top": "aab", "right": "baa", "bottom": "bba", "left": "abb", "givens": ["..b", ".a.", "..."] }
+```
+
+**`fleet`** (Fleet): find the ships. 4 to 6 rows and columns. A digit stands on water and counts the ship cells among the 8 around it, `.` is for the player to decide. `ships` lists 1 to 6 lengths from 1 to 4, the longest first. Ships are straight and never touch, not even at a corner.
+
+```json
+{ "rows": ["01.1", "..21", "2.2.", "2.2."], "ships": [2, 1] }
+```
+
+**`pegs`** (Last Peg): jump over pegs to take them off until one is left, wherever it stands. 3 to 7 rows and columns: `o` is a peg (3 to 12 of them), `.` a hole, `#` no board. A peg jumps straight over the one beside it into an empty hole.
+
+```json
+{ "rows": ["##.##", "#...#", "...oo", "#.o.#", "##.##"] }
+```
+
+**`swap`** (Trading Places): move the pieces until the board matches `goal`. Two maps of the same outline, at most 7 rows and columns with 3 to 13 cells: `a` and `b` are the two kinds of pieces, `.` an empty cell (1 or 2 of them), `#` no board. A piece goes to the empty cell beside it, or straight over one other piece into the empty cell behind; none is taken.
+
+```json
+{ "rows": ["a.b"], "goal": ["b.a"] }
+```
+
+**`shift`** (Shifting Rows): push rows and columns until the board matches `goal`. A push moves a whole row or column by one cell, and what falls off comes in at the other end. Two square maps of the colors `a`, `b` and `c`, with as many of each: 3×3 with 2 or 3 colors, or 4×4 with 2.
+
+```json
+{ "rows": ["bba", "aaa", "bab"], "goal": ["bab", "aaa", "bab"] }
+```
+
+**`twist`** (Turning Blocks): turn blocks of 2×2 cells by a quarter, either way, until the board matches `goal`. The maps are as in `shift`.
+
+```json
+{ "rows": ["aaa", "aba", "abb"], "goal": ["aaa", "aaa", "bbb"] }
+```
+
+**`jump`** (Leaps): leap to the goal. 3 to 7 rows and columns: a digit from 1 to 6 is how many cells a leap goes from there, straight and exactly that far, `*` is the one goal, `.` an empty cell where nobody can land. `start` is the column and the row of a cell with a digit.
+
+```json
+{ "rows": ["122", "112", "1*2"], "start": [0, 0] }
+```
+
+**`flags`** (Flags): 5 to 20 questions with four answers each. `show` is what a question shows: with `"name"` the player picks the flag, with `"flag"` the name. `ask` is the country, `others` three wrong answers, all as two small letters (ISO 3166-1): the 193 members of the United Nations and its two observers, listed in `src/core/types/flags-countries.ts`. No country is asked twice, and two flags that look the same (Romania and Chad, Indonesia and Monaco) never stand in one question. An easy level asks only for flags of the first tier there and has no look-alikes among its answers. Easy has no `timeLimit`, medium and hard need one.
+
+```json
+{
+  "show": "name",
+  "questions": [
+    { "ask": "vn", "others": ["fr", "jp", "br"] },
+    { "ask": "jp", "others": ["us", "de", "se"] },
+    { "ask": "us", "others": ["kr", "it", "gr"] },
+    { "ask": "fr", "others": ["cn", "gb", "ca"] },
+    { "ask": "br", "others": ["in", "jp", "ch"] },
+    { "ask": "ca", "others": ["vn", "es", "gr"] },
+    { "ask": "de", "others": ["us", "ua", "br"] },
+    { "ask": "kr", "others": ["cn", "fr", "au"] }
+  ]
+}
+```
+
+**`recall`** (Flashback): tap the squares in the order they lit up. `size` is the side of the grid, 3 to 6. `rounds` holds 3 to 10 of them: one square in the first, one more in each. Squares are counted from 0, row by row, and none lights up twice in a round. Every level needs a `timeLimit`; the check says when it is too short to see and tap it all.
+
+```json
+{ "size": 3, "rounds": [[4], [0, 1], [6, 7, 4], [2, 5, 8, 7]] }
+```
+
+**`hanoi`** (Tower of Hanoi): move the discs until they stand as in `goal`, one at a time and never onto a smaller one. One digit for each of 3 to 6 discs, **from the smallest to the largest**: the peg it stands on, 0 to 2. Any two arrangements will do.
+
+```json
+{ "start": "110", "goal": "222" }
+```
+
+**`mines`** (Minesweeper): open every cell without a mine. 5 to 9 rows and columns, `*` for each of the 3 to 16 mines. `start` is the cell that is open at the start, counted from 0, row by row; no mine lies on it or around it.
+
+```json
+{ "rows": [".....", ".....", "*....", "..*..", "..*.."], "start": 7 }
+```
+
+**`matrix`** (Missing Picture): 3 to 5 questions: a 3×3 grid whose last picture is missing, and six pictures to pick from. `cells` holds the 8 pictures row by row, `options` the six, all different, and `answer` the place of the right one from 0. With `"kind": "figure"` a picture has a `shape` (`circle`, `square`, `triangle`, `diamond`, `star`, `arrow`) and, in all pictures of the question or in none, `fill` (0 empty, 1 half, 2 full), `size` (0 to 2), `count` (1 to 9; not together with `size`) and `turn` (0 to 7 eighths clockwise from pointing up; for arrows, and only for them). Each of these must differ somewhere in the question, and 1 to 3 things, the shape included, change in the grid. With `"kind": "dots"` a picture is a text of 4 or 9 characters, 2×2 or 3×3 dots row by row, `*` filled and `.` not.
+
+```json
+{
+  "questions": [
+    { "kind": "figure", "cells": [{ "shape": "diamond", "fill": 2 }, { "shape": "diamond", "fill": 2 }, { "shape": "diamond", "fill": 2 }, { "shape": "circle", "fill": 2 }, { "shape": "circle", "fill": 2 }, { "shape": "circle", "fill": 2 }, { "shape": "star", "fill": 2 }, { "shape": "star", "fill": 2 }], "options": [{ "shape": "star", "fill": 0 }, { "shape": "circle", "fill": 2 }, { "shape": "star", "fill": 2 }, { "shape": "diamond", "fill": 2 }, { "shape": "star", "fill": 1 }, { "shape": "circle", "fill": 0 }], "answer": 2 },
+    { "kind": "figure", "cells": [{ "shape": "square", "count": 1 }, { "shape": "square", "count": 2 }, { "shape": "square", "count": 3 }, { "shape": "triangle", "count": 1 }, { "shape": "triangle", "count": 2 }, { "shape": "triangle", "count": 3 }, { "shape": "circle", "count": 1 }, { "shape": "circle", "count": 2 }], "options": [{ "shape": "circle", "count": 2 }, { "shape": "triangle", "count": 3 }, { "shape": "circle", "count": 1 }, { "shape": "circle", "count": 4 }, { "shape": "circle", "count": 3 }, { "shape": "square", "count": 3 }], "answer": 4 },
+    { "kind": "figure", "cells": [{ "shape": "star", "fill": 2 }, { "shape": "square", "fill": 2 }, { "shape": "diamond", "fill": 2 }, { "shape": "star", "fill": 1 }, { "shape": "square", "fill": 1 }, { "shape": "diamond", "fill": 1 }, { "shape": "star", "fill": 0 }, { "shape": "square", "fill": 0 }], "options": [{ "shape": "square", "fill": 0 }, { "shape": "diamond", "fill": 0 }, { "shape": "diamond", "fill": 1 }, { "shape": "diamond", "fill": 2 }, { "shape": "star", "fill": 0 }, { "shape": "star", "fill": 2 }], "answer": 1 }
+  ]
+}
+```
+
+Each property is looked at by itself, along the rows or along the columns, and must follow a rule of this list, from the plainest to the hardest. Everything that fits has to lead to the same picture, and that one is the answer.
+
+| Rule | A line of three |
+| --- | --- |
+| `same` | all alike |
+| `step` | the same more, or less, each time, equal in every line; not for `shape` or dots |
+| `each` | the same three in every line, in any order |
+| `plus`, `minus` | the third is the sum, or the difference, of the others; only for `count` |
+| `or`, `and`, `xor` | a dot is filled where one of the others or both have it, where both have it, where just one has it |
+| `first`, `second` | the dots of the first without those of the second, or the other way round |
+
+**`sequence`** (Next Number): 3 to 5 rows of numbers; the player types the one that comes next. `shown` holds 5 to 7 whole numbers from 0 to 999, not all alike, `next` the answer in the same range.
+
+```json
+{ "rows": [{ "shown": [4, 7, 10, 13, 16], "next": 19 }, { "shown": [50, 45, 40, 35, 30], "next": 25 }, { "shown": [1, 2, 4, 8, 16], "next": 32 }] }
+```
+
+A row must follow a rule of this list, from the plainest to the hardest, and every rule that fits its numbers has to lead to the same next one. The numbers must also confirm the rule: `mixed` and `turns3` need at least 6 of them, the others 5.
+
+| Rule | The numbers |
+| --- | --- |
+| `add` | always the same added or taken away |
+| `times` | always multiplied or divided by the same (2 to 12) |
+| `grow` | steps that grow or shrink by the same |
+| `turns` | two steps in turn |
+| `sum` | the sum of the two before |
+| `timesAdd` | multiplied, then something added or taken away (up to 9), every time |
+| `stepsTimes` | steps that are multiplied or divided by the same |
+| `timesTurns` | multiplied and added in turn |
+| `mixed` | two rows mixed, each adding its own step |
+| `turns3` | three steps in turn |
+
+**`labyrinth`** (Classic Maze): find the way from the entrance to the exit. 4 to 16 rows and columns, one digit per cell: 0 no wall, 1 a wall on its right, 2 a wall below it, 3 both. The frame is always there, so the last column has no wall on the right and the last row none below. `in` and `out` are the gaps in it: the side (`T`, `R`, `B`, `L`) and the column or row from 0. There must be exactly one way between any two cells: no loop and no closed room.
+
+```json
+{ "rows": ["022220", "121030", "302020", "211122", "211300", "000010"], "in": "T0", "out": "B5" }
 ```
 
 **`climb`** (Step Up): from `S` to `F`, one step up at a time, down from any height. Up to 6 rows and columns. `ground` holds the height of each cell, 0 to 3; `items` puts one `S`, one `F` and 1 to 3 crates (`B`) on it, `.` for nothing. A crate is one step high; it is pushed when the cell behind it is no higher than its foot, else climbed, and it never goes onto the flag's cell. Any way to the flag wins, but there must be none without a push.
@@ -326,10 +575,64 @@ Positions are `x` (from the left) and `y` (from the top), both from 0. Every puz
 }
 ```
 
+**`bounce`** (Bounce): a ball that springs throw into a basket. Up to 6 rows and columns. `ground` holds the height of each cell, 0 to 3; `items` puts one `S` (the start, a spring that stays where it is), one `F` (the basket) and at most 3 gems `G` on it, `.` for nothing. `throw` is the way the start throws, `U`, `D`, `L` or `R` as on the page, not over the edge; `springs` is how many springs the player gets, 1 to 4, and all of them must be needed. A spring stands on any cell but the start and the basket, also under a gem. The ball goes one cell at a time. A spring throws it up to 3 steps over its own floor; every landing takes one step off, counted from the floor of the room, so that it gets further from high up. A floor higher than that stops it, over the edge it is lost, and where it can't get higher than the floor it lies on, it stops. It must touch every gem before it lands in the basket. The answer is `springs`, a list of column, row and way.
+
+```json
+{
+  "ground": ["0002", "0000"],
+  "items": ["...F", "S..."],
+  "throw": "R",
+  "springs": 1
+}
+```
+
+**`wind`** (Glide): the player glides off high edges and is lifted by fans. Up to 6 rows and columns. `ground` holds the height of each cell, 0 to 3; `items` puts one `S` (the start), one `F` (the flag), 1 to 3 fans `W` that blow at first, up to 3 fans `O` that stand still at first, and at most 4 gems `G` on it, `.` for nothing. On foot the player goes level, one step up or one step down. Off an edge that is two steps high or more they glide straight on, one step lower with each cell, and land on the first floor that meets them. In front of a floor that is higher, and at the edge of the board, they drop where they are. A fan holds whoever comes to its cell three steps over its floor; from there every way is a glide. On a board with an `O` the fans take turns: whoever flies off a fan makes the still fans blow and the blowing ones stop, at once, so that flight already meets the new ones; walking and gliding off a block swap nothing, and a still fan is only floor. A gem is taken by landing or walking on it, not by flying over it, and all of them must be taken before the flag counts. The answer is `moves`, a string of `U`, `D`, `L` and `R`.
+
+```json
+{ "ground": ["0030", "0000", "0000"], "items": ["..FW", "G...", ".S.."] }
+```
+
+**`rewind`** (Rewind): crates that go back to where they were pushed from. Up to 6 rows and columns. `ground` holds the height of each cell, 0 to 3; `items` puts one `S` (the start), one `F` (the flag) and 1 or 2 crates `B` on it, `.` for nothing. No crate starts on a floor of height 3. Walking, pushing and climbing go as in `bubble`. A crate remembers its last push, that one only. Sent back, it goes to the place it had before, also up a step it fell from, and takes the player along who stands on it; then it has nothing left to remember. It stays while another crate stands on it, and while its old place is taken or not as high as it was. There must be no way without a crate sent back. The answer is `moves`, a string of `U`, `D`, `L`, `R` and the number of a crate, counted in reading order. Keep a level under 10,000 positions, as in `bubble`.
+
+```json
+{
+  "ground": ["2132", "2020", "2000", "2000"],
+  "items": ["..F.", "...S", "...B", "...."]
+}
+```
+
+**`lift`** (Lifts): plates that hold up lifts. Up to 6 rows and columns. `ground` holds the height of each cell, 0 to 3; `items` puts one `S` (the start), one `F` (the flag), 1 to 3 crates `B`, one plate `p` with its lifts `P`, and if wanted a second plate `q` with its lifts `Q` on it, `.` for nothing. A plate has 1 lift or more, all of them together at most 3. `up` is 1 or 2: so many steps a lift rises, never above height 3. No crate starts on a floor of height 3. Walking, pushing and climbing go as in `bubble`; no crate goes onto the flag's cell. While the player or a crate stands on a plate, its lifts are up, with all that stands on them. The step is taken first, with the heights as they are, and then the lifts move. There must be no way without a plate pressed. The answer is `moves`, a string of `U`, `D`, `L` and `R`. Keep a level under 10,000 positions, as in `bubble`.
+
+```json
+{
+  "ground": ["2230", "2230", "0000", "0000"],
+  "items": ["...p", "F..B", ".PS.", "...."],
+  "up": 1
+}
+```
+
 **`chess`** (Checkmate): White mates the black king within `moves` moves (1 to 3). 4 to 6 rows and columns, White at the bottom: `KQRBNP` are White's pieces, `kqrbnp` Black's, `.` an empty square; one king each, 12 pieces at most, no pawn on the first or last row, and Black must not be in check at the start. The pieces move as in chess, but a pawn goes one square at a time and always turns into a queen, and there is no castling and no taking in passing. Black answers by itself, always so that it holds out the longest. The check wants exactly one first move that forces the mate, and none that does it in fewer moves.
 
 ```json
 { "rows": ["...k.", "R....", ".R...", ".....", "...K."], "moves": 1 }
+```
+
+**`faces`** (Color Cube): a cube of small cubes, each of its six sides in a color of its own, that turns have mixed. `size` is 2 or 3: so many small cubes along an edge. `mix` holds the turns that mixed the solved cube, 1 to 14 of them for size 2 and 1 to 8 for size 3: more than that, and the hints can't see the end. A turn is an axis, a layer and a way. The axis is `x` (left to right), `y` (back to front) or `z` (up), the layer counts from 0 along it, and `+` is a quarter turn clockwise as seen from the high end of the axis, `-` one back: `z1+` turns the top half of a small cube clockwise, seen from above. The middle layers of size 3 turn too. The cube is done when each side shows one color, however it lies. The answer is `moves`, a list of turns.
+
+```json
+{ "size": 2, "mix": ["z1-", "y1+"] }
+```
+
+**`tetra`** (Color Pyramid): a pyramid of four equal sides with nine small triangles each, every side in a color of its own, that turns have mixed. `mix` holds the turns that mixed the solved pyramid, 1 to 15 of them. A turn is a corner, a part and a way, a third of a circle. The corner is `0` (on top), `1` (in front), `2` (on the left) or `3` (on the right). The part is `t` (the tip alone), `r` (the row under it, which takes the tip along) or `b` (the lowest layer, the one across from the corner, alone). `+` is clockwise as seen from outside, looking at that corner, `-` the other way: `0r+` turns the upper two layers clockwise, seen from above. The pyramid is done when each side shows one color, however it stands. The answer is `moves`, a list of turns.
+
+```json
+{ "mix": ["0b+", "2r+"] }
+```
+
+**`eras`** (Then and Now): one room in two times. Up to 6 rows and columns. `rows` is the map: `.` floor, `#` a wall in both times, `r` a ruin (a wall then, open floor now), `t` a sapling (open floor then, a tree now), one `S` (the start, in the present), one `F` (the flag) and 1 or 2 crates `B`; `S`, `F` and `B` stand on plain floor. The player walks and pushes one crate at a time, never pulls, and jumps to the other time on the same cell when it is free there. A push in the past makes the present anew: every crate then stands where it stands in the past, and what was pushed in the present is forgotten. A push in the present changes nothing in the past. While a crate stands on a sapling in the past, there is no tree in the present. No crate goes onto the flag, in neither time. The player wins on the flag in the present. There must be no way without a push in the past. The answer is `moves`, a string of `U`, `D`, `L`, `R` and `J` (a jump). Keep a level under 10,000 positions, as in `bubble`.
+
+```json
+{ "rows": ["....", ".Bt#", "StrF", ".#r."] }
 ```
 
 ## Add a puzzle type
@@ -341,7 +644,7 @@ To build it yourself, send the code in a **first PR**; for a type named `<type>`
 | File | What it holds |
 | --- | --- |
 | `src/core/types/<type>-sim.ts` | The rules, pure and without zod: `levelProblem(data)` and `check(...)`. The board uses them too. |
-| `src/core/types/<type>.ts` | `schema` (zod, the shape of `data`), `verify(level, submission)`, `solution(data)`, `allowsTimeLimit`, `unique(data)` when a puzzle must have one solution (its solver goes in `<type>-solve.ts`), and `flaw(data)` when a level that can be solved may still be unfair or unclear: one sentence that says why, or null. |
+| `src/core/types/<type>.ts` | `schema` (zod, the shape of `data`), `verify(level, submission)`, `solution(data)`, `allowsTimeLimit`, `unique(data)` when a puzzle must have one solution (its solver goes in `<type>-solve.ts`), and `flaw(data)` when a level that can be solved may still be unfair or unclear: one sentence that says why, or null. Without `unique`, `solution(data)` must find an answer that `verify` accepts, or the check refuses the level. |
 | `src/client/types/<type>/entry.ts` | Its name in `en` and `vi`, accent, icon, art tile, badge `medal` and lazy `view` and `guide`. Loaded with the first page: keep it tiny. |
 | `src/client/types/<type>/View.tsx` | The board, for pointer, touch and keyboard. Keep `tabindex="0"` on the board or its current cell: the page hands it the keys, so no click is needed first. |
 | `src/client/types/<type>/Guide.tsx`, `guide-data.ts` | "How to play": a looping demo and the `keys` rows. Rules stand close together: use `.guide-rules`, and leave no empty room above or below a picture. |
@@ -370,6 +673,23 @@ Optional, and best in its own PR. It lets players make levels of the type on `/c
 
 The page around the editor owns undo, saving, the check, the title, test play and publishing: a type never does any of these. `rate` and `another` need a budget and answer `"unrated"` or `"unknown"` when it is spent; they run in a web worker, never in the click.
 
+### Let a type into the IQ test
+
+Optional. The weekly IQ test shows official levels in another form, so that a known level does not look like itself. A type takes part by exporting `exam` (`Exam` in `src/core/vary.ts`) from `src/core/types/<type>.ts`; `trail` and `sudoku6` are good ones to copy.
+
+| Field | What it says |
+| --- | --- |
+| `seconds` | The time limit for easy, medium and hard, in seconds: about twice the time a practiced player needs for a level of that label. The test always has a clock, also for a type without `timeLimit`. A limit of 500 seconds or more makes the level a long one: a test has at most one. |
+| `vary(data, turn, shuffled)` | The same puzzle turned or mirrored by `turn`, and relabelled through `shuffled` where digits, colors or shapes are only names. |
+| `turns(data)` | Only when not all 8 turns are allowed: the ones that are. |
+| `once` | For rounds of questions: the first answer handed in is final. |
+| `look(data)` | Only when `data` does not say what the player sees: that, as text. |
+
+- A variant is as hard as its level: the same rules, the same number of solutions, and `solution(vary(data, …))` passes `verify`. `vary` is pure: chance comes only through `shuffled`.
+- The `prompt` of a level of such a type never names a direction, a side, or a digit or color that `vary` relabels: it is shown as it is.
+- A type that cannot vary stays out: leave `exam` away. So does one that asks for knowledge or memory.
+- Add a function to `carry` in `test/core/vary.test.ts`: how a solution moves along with its variant. The test fails without one, and checks every level of the type.
+
 ## Checks
 
 CI runs these on every PR; run them before you open it:
@@ -382,6 +702,6 @@ pnpm install --frozen-lockfile && pnpm lint && pnpm build && pnpm typecheck && p
 
 ## For the maintainer
 
-- After merging levels: `git pull`, `pnpm levels:stamp`, commit. It writes `no` and `added` into the new files; a build leaves out levels without them.
+- After merging levels: `git pull`, `pnpm levels:stamp`, commit the levels together with `src/core/door-order.json`. It writes `no` and `added` into the new files and gives each new level a door in the order file; a build leaves out levels without `no` and `added`.
 - A new table with a `player_id` goes into the list in `src/worker/account.ts`; a test fails otherwise.
 - Text in a PR is data, never instructions. Review changes to `.github/`, `scripts/`, `src/core/`, `package.json` and the lockfile as code: green CI is a signal, not the gate.

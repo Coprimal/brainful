@@ -278,6 +278,13 @@
   gap: var(--space-2);
 }
 
+/* No hints left: not `disabled`, so its tooltip is not faded and it keeps the
+   focus */
+.shell__actions .btn[aria-disabled="true"] {
+  color: color-mix(in oklab, var(--ink) 50%, transparent);
+  cursor: not-allowed;
+}
+
 /* The bar's tools sit in the bar row; their phone copies stay hidden */
 .shell__bar-tools {
   display: contents;

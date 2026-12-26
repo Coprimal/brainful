@@ -1,4 +1,5 @@
 import { utcDay, weekStart } from "../core/day.ts";
+import { BOARD_TESTS, boardFrom, SCALE } from "../core/iq.ts";
 import { levelType } from "../core/registry.ts";
 import { json, NO_STORE, notFound } from "./api.ts";
 import { allLevels } from "./levels.ts";
@@ -6,9 +7,11 @@ import type { Call } from "./play.ts";
 
 // Leaderboards: rank, nickname, avatar and value, never an id. Anonymous
 // players (`hidden`) keep their rank, with an empty nickname and avatar: nothing
-// tells who they are, nor two of them apart. Equal stars go to who got there
-// first. The boards of stars are also there for one puzzle type (`?type=`): the
-// stars of its levels only, so not those of a streak or of the daily three.
+// tells who they are, nor two of them apart. Equal stars, IQ scores or numbers of
+// doors go to who got there first. The boards of stars are also there for one
+// puzzle type (`?type=`): the stars of its levels only, so not those of a streak
+// or of the daily three. The boards of the day's puzzle, of the IQ test and of the
+// doors are not.
 
 const PAGE_SIZE = 50; // the same in src/client/boards/Board.tsx
 const CACHE_SECONDS = 30;
@@ -22,8 +25,9 @@ type Row = {
 };
 
 /**
- * Each board's `player_id, value, reached`; ?1 is its first day. `typed`: it can
- * be of one type, whose level ids are then ?3.
+ * Each board's `player_id, value, reached`; ?1 is its first day (for `iq` the
+ * Monday of its first week). `typed`: it can be of one type, whose level ids are
+ * then ?3.
  */
 const BOARDS: Record<
   string,
@@ -57,6 +61,31 @@ const BOARDS: Record<
     order: "ASC",
     typed: false,
     from: (today) => today,
+  },
+  // `averageOf` of src/core/iq.ts in SQL: the mean theta of the last tests, and
+  // only then `scoreOf`. round() and Math.round agree on all that is above 0.
+  iq: {
+    sql: () => `SELECT player_id, min(100, max(0, round(
+        100 * (avg(theta) - (${SCALE.zero})) / (${SCALE.full} - (${SCALE.zero}))
+      ))) AS value, max(finished_at) AS reached
+      FROM (SELECT player_id, theta, finished_at, row_number() OVER
+          (PARTITION BY player_id ORDER BY finished_at DESC, created_at DESC)
+          AS nth
+        FROM iq_tests WHERE finished_at IS NOT NULL AND week >= ?1)
+      WHERE nth <= ${BOARD_TESTS} GROUP BY player_id`,
+    order: "DESC",
+    typed: false,
+    from: boardFrom,
+  },
+  // Opened doors. The GLOB stays as in the index `solves_doors`, or it is not
+  // used. There is no first day, but every board binds ?1.
+  doors: {
+    sql: () => `SELECT player_id, count(*) AS value, max(solved_at) AS reached
+      FROM solves WHERE level_id GLOB 'door-*' AND ?1 = ''
+      GROUP BY player_id`,
+    order: "DESC",
+    typed: false,
+    from: () => "",
   },
 };
 

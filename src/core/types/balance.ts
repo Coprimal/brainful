@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Level } from "../level.ts";
+import { type Exam, relabel, turnEdge, turnRows } from "../vary.ts";
 import type * as sim from "./balance-sim.ts";
 import { check, levelProblem, MAX_N, MIN_N } from "./balance-sim.ts";
 import { solve } from "./balance-solve.ts";
@@ -72,3 +73,16 @@ export function solution(data: unknown): BalanceSubmission | null {
   const grid = solve(data);
   return grid ? { grid } : null;
 }
+
+export const exam: Exam = {
+  seconds: [100, 310, 510],
+  vary(data, turn, shuffled) {
+    const { n, givens, marks } = data as BalanceData;
+    const swap = relabel(["0", "1"], shuffled(["0", "1"]));
+    return {
+      n,
+      givens: turnRows(givens, turn).map(swap),
+      ...(marks && { marks: marks.map((e) => turnEdge(e, n, n, turn).edge) }),
+    };
+  },
+};
