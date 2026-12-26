@@ -84,13 +84,22 @@ const Slab = ({ at, pair }: { at: At; pair: number }) => (
   <Sign on={upright((u, v) => at(u, v, SLAB))} pair={pair} r={0.3} />
 );
 
-/** On the sides of a crate that holds down the plate of `pair`. */
-export const heldSigns = (at: At, pair: number) => (
+/**
+ * On the sides of a crate that holds down the plate of `pair`; `isAside`: small
+ * in a corner, clear of the crate's own sign.
+ */
+export const heldSigns = (at: At, pair: number, isAside = false) => (
   <g style={{ "--hue": hueOf(pair) }}>
     {facesOf(at, WIDE, 1)
       .slice(0, 2)
       .map((on, i) => (
-        <Sign key={i} on={on} pair={pair} r={0.24} class="lift-held" />
+        <Sign
+          key={i}
+          on={isAside ? (u, v) => on(u - 0.31, v - 0.29) : on}
+          pair={pair}
+          r={isAside ? 0.16 : 0.24}
+          class="lift-held"
+        />
       ))}
   </g>
 );

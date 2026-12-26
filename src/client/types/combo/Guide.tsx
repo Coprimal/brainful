@@ -1,10 +1,12 @@
 import { useMemo } from "preact/hooks";
 import { gameOf } from "../../../core/types/combo-sim.ts";
 import { IsoPicture } from "../../board/IsoPicture";
+import { HANG } from "../../board/parts/magnet";
 import { GuideTabs } from "../../help/GuideTabs";
 import { Hand, RuleRow, SignMark, Stage, useFrame } from "../../help/IsoDemo";
 import type { GuideProps } from "../registry";
 import {
+  type Frame,
   GEMS,
   guideOf,
   type Lesson,
@@ -14,7 +16,7 @@ import {
   TITLE,
 } from "./guide-data";
 import { under } from "./logic.ts";
-import { itemsOf, topOf, Ways } from "./Shapes.tsx";
+import { Beam, itemsOf, topOf, Ways, WaysBack } from "./Shapes.tsx";
 import "./guide.css";
 
 export { KEYS as keys } from "./guide-data";
@@ -22,6 +24,17 @@ export { KEYS as keys } from "./guide-data";
 // The Challenge Rooms guide: a tab for each mechanic of the level, with a small
 // board drawn as in the game, where the hand first does what can't be done, and
 // a picture per rule; below the tabs the rules for two mechanics that meet.
+
+/** Where the finger is in a cell, over the height of the tap. */
+const FINGER: Record<
+  Frame["tap"]["on"],
+  readonly [x: number, y: number, z: number]
+> = {
+  front: [0.75, 0.8, 0],
+  button: [0.5, 0.5, 0],
+  side: [0.5, 1, 0.5],
+  air: [0.5, 0.6, HANG],
+};
 
 function Demo({ lesson: { hall, frames } }: { lesson: Lesson }) {
   const i = useFrame(frames);
@@ -37,6 +50,8 @@ function Demo({ lesson: { hall, frames } }: { lesson: Lesson }) {
   if (!f) return null;
   const { state, dir, bump, came, moves, tap, solved } = f;
   const [x, y, z] = [tap.cell % hall.w, Math.floor(tap.cell / hall.w), tap.z];
+  const [dx, dy, dz] = FINGER[tap.on];
+  const refused = bump ? { letter: bump, n: i } : null;
   return (
     <Stage solved={solved}>
       <IsoPicture
@@ -45,7 +60,7 @@ function Demo({ lesson: { hall, frames } }: { lesson: Lesson }) {
         top={topOf(hall)}
         items={itemsOf(hall, state, {
           dir,
-          bump: bump ? { letter: bump, n: i } : null,
+          bump: refused,
           came,
         })}
         mark={under(hall, state)}
@@ -62,19 +77,15 @@ function Demo({ lesson: { hall, frames } }: { lesson: Lesson }) {
                 view={view}
               />
             )}
+            <WaysBack hall={hall} state={state} came={came} view={view} />
+            <Beam hall={hall} state={state} bump={refused} view={view} />
             {bump && (
               <SignMark
                 sign={{ kind: "no", at: x, z }}
                 at={(a, b, c) => at(a, b + y, c)}
               />
             )}
-            {/* Else on the front of the cell, clear of what stands there. */}
-            <Hand
-              p={
-                tap.isPress ? at(x + 0.5, y + 0.5, z) : at(x + 0.75, y + 0.8, z)
-              }
-              isBack={i === 0}
-            />
+            <Hand p={at(x + dx, y + dy, z + dz)} isBack={i === 0} />
           </>
         )}
       />
@@ -98,12 +109,14 @@ function Strip({ rule }: { rule: Rule }) {
       over={(at, view) => (
         <>
           {hasWays && <Ways hall={wings} state={state} view={view} />}
+          <WaysBack hall={hall} state={state} view={view} />
           {signs.map(({ y = 0, ...sign }, i) => (
             <SignMark
               key={i}
               sign={sign}
               at={(a, b, c) => at(a, b + y, c)}
-              size={1.25}
+              // A deep board is drawn smaller, its marks are not.
+              size={hall.h > 1 && "at" in sign ? 1.8 : 1.25}
             />
           ))}
         </>

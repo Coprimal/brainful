@@ -1,5 +1,6 @@
 import { beside, DIRS, topOf as heightIn } from "../../../core/room.ts";
 import {
+  type Box,
   type ComboData,
   gameOf,
   type Hall,
@@ -13,53 +14,75 @@ import {
 import { stateOf } from "../../board/room.ts";
 import type { Dir } from "../../board/steps.ts";
 import type { DemoText, KeyRow, Sign } from "../../help/script.ts";
-import { type Came, cameOf, cellOf, facingOf } from "./logic.ts";
+import { type Came, cameOf, cellOf, facingOf, forceOf } from "./logic.ts";
 
 // The pure part of the Challenge Rooms guide: for each mechanic a made-up room
 // (not a level) with the play of the hand, and its rules with a small room each;
 // then the rules for two mechanics that meet. No DOM.
 
 /**
- * `came`: the move that led here; `bump`: one that can't be made. `tap`: the
- * cell under the hand and how high it is there; `isPress`: on a button in the
- * middle of it.
+ * Where the hand is on a cell, `z` steps up: at its `front`, clear of what
+ * stands there, on a `button` in its middle, on the `side` of the crate there,
+ * or in the `air`, on an arrow of the magnet.
  */
+type Tap = { cell: number; z: number; on: "front" | "button" | "side" | "air" };
+
+/** `came`: the move that led here; `bump`: one that can't be made. */
 export type Frame = {
   state: State;
   moves: string;
   dir: Dir;
   came: Came | null;
   bump?: string;
-  tap: { cell: number; z: number; isPress: boolean };
+  tap: Tap;
   solved?: boolean;
   ms: number;
 };
 
-/** The item of a thing that has a number, and whether it has a button. */
-const THINGS: Partial<Record<Mechanic, { kind: string; isPress: boolean }>> = {
-  rails: { kind: "block", isPress: false },
-  wheel: { kind: "hub", isPress: true },
+const onTop = (
+  { floor, boxes }: State,
+  cell: number,
+  on: Tap["on"] = "front",
+): Tap => ({ cell, z: heightIn({ ground: [...floor] }, boxes, cell), on });
+
+/** Before it moves: the hand does not go with the crate. */
+const onSide = (_hall: Hall, _now: State, { boxes }: State, n: number): Tap => {
+  const { cell, z } = boxes[n] as Box;
+  return { cell, z, on: "side" };
 };
 
+/** Where thing `n` of a mechanic is tapped. */
+const THINGS: Partial<
+  Record<Mechanic, (hall: Hall, now: State, before: State, n: number) => Tap>
+> = {
+  bubble: onSide,
+  rewind: onSide,
+  rails: (hall, now, _, n) => onTop(now, cellOf(hall, now, `block ${n}`)),
+  wheel: (hall, now, _, n) =>
+    onTop(now, cellOf(hall, now, `hub ${n}`), "button"),
+};
+
+/** On the one piece of metal of a demo; beside the walker on its first arrow. */
+function onMetal(hall: Hall, before: State, from: number, dir: Dir): Tap {
+  const { cell, z } = before.boxes[0] as Box;
+  return beside(hall, from, dir) === cell
+    ? { cell: beside(hall, cell, dir), z, on: "air" }
+    : onTop(before, cell);
+}
+
 /** Where the hand taps for `letter`; `came` is null when it is refused. */
-function tapOf(hall: Hall, state: State, letter: string, came: Came | null) {
-  const from = (came?.before ?? state).walkers[0]?.cell ?? 0;
+function tapOf(hall: Hall, now: State, letter: string, came: Came | null) {
+  const before = came?.before ?? now;
+  const from = before.walkers[0]?.cell ?? 0;
+  const force = forceOf(letter);
+  if (force) return onMetal(hall, before, from, force);
+  if (came?.move.uses.includes("wind"))
+    return onTop(now, now.walkers[0]?.cell ?? 0);
   const dir = DIRS.find((d) => d === letter);
-  const thing = hall.taps.find((tap) => tap.letter === letter);
-  const { kind, isPress } = (thing && THINGS[thing.mechanic]) ?? {
-    kind: "",
-    isPress: false,
-  };
-  const cell = came?.move.uses.includes("wind")
-    ? (state.walkers[0]?.cell ?? 0)
-    : dir
-      ? beside(hall, from, dir)
-      : cellOf(hall, state, `${kind} ${thing?.n}`);
-  return {
-    cell,
-    z: heightIn({ ground: [...state.floor] }, state.boxes, cell),
-    isPress,
-  };
+  if (dir) return onTop(before, beside(hall, from, dir));
+  const { mechanic, n = 0 } = hall.taps.find((t) => t.letter === letter) ?? {};
+  const tap = mechanic && THINGS[mechanic]?.(hall, now, before, n);
+  return tap ?? onTop(now, from);
 }
 
 /** `play`: the letters of the hand, one with `!` before it is refused. */
@@ -67,13 +90,24 @@ function framesOf(hall: Hall, play: string): Frame[] {
   let state = gameOf(hall).start;
   let moves = "";
   const { cell, z } = state.walkers[0] ?? { cell: 0, z: 0 };
-  const start = { cell, z, isPress: false };
+  const start: Tap = { cell, z, on: "front" };
   const out: Frame[] = [
     { state, moves, dir: "D", came: null, tap: start, ms: 900 },
   ];
   for (const press of play.match(/!?./g) ?? []) {
     const letter = press.slice(-1);
     const came = press === letter ? cameOf(hall, state, letter) : null;
+    const tap = tapOf(hall, came?.move.state ?? state, letter, came);
+    // A box that leaves its place waits for the hand to get there.
+    if (came && (forceOf(letter) || tap.on === "side"))
+      out.push({
+        state,
+        moves,
+        dir: facingOf(hall, moves),
+        came: null,
+        tap,
+        ms: 700,
+      });
     if (came) {
       state = came.move.state;
       moves += letter;
@@ -83,7 +117,7 @@ function framesOf(hall: Hall, play: string): Frame[] {
       moves,
       dir: facingOf(hall, moves),
       came,
-      tap: tapOf(hall, state, letter, came),
+      tap,
       ...(came
         ? { ms: came.move.isUse ? 1300 : 900 }
         : { bump: letter, ms: 1500 }),
@@ -98,6 +132,8 @@ function framesOf(hall: Hall, play: string): Frame[] {
 export type Rule = {
   text: DemoText;
   data: ComboData;
+  /** Where its first box is by now, before the `moves`. */
+  box?: Partial<Box>;
   /** What the walker, who starts on `S`, has done. */
   moves?: string;
   /** The walker is left out. */
@@ -109,9 +145,12 @@ export type Rule = {
 };
 
 /** The room of a rule's picture, and where all is in it. */
-export function pictureOf({ data, moves = "" }: Rule) {
+export function pictureOf({ data, box, moves = "" }: Rule) {
   const hall = hallOf(data);
-  return { hall, state: stateOf(gameOf(hall), moves) };
+  const game = gameOf(hall);
+  const boxes = game.start.boxes.map((b, n) => (n > 0 ? b : { ...b, ...box }));
+  const start = { ...game.start, boxes };
+  return { hall, state: stateOf({ ...game, start }, moves) };
 }
 
 /** One tab: a demo of its own and what goes with it. */
@@ -136,6 +175,143 @@ const lesson = ({
   return { ...rest, hall, frames: framesOf(hall, play) };
 };
 
+/** All crates and metal, in the order in which a rule looks for one. */
+const BOXES = "BOC+-";
+const METAL = "+-";
+
+/** The first of some kinds of boxes that a level has. */
+const boxIn = (items: string, kinds: string): string | undefined =>
+  [...kinds].find((kind) => items.includes(kind));
+
+/**
+ * A rule about the boxes of a level: its text says `{box}` for the one of the
+ * kind `box`, its picture has a `B` for it, and an `M` for the level's metal.
+ */
+function withBox(rule: Rule, box: string, metal = box): Rule {
+  const isMetal = METAL.includes(box);
+  const { en, vi } = rule.text;
+  return {
+    ...rule,
+    text: {
+      en: en.replaceAll("{box}", isMetal ? "metal block" : "crate"),
+      vi: vi.replaceAll("{box}", isMetal ? "khối kim loại" : "thùng"),
+    },
+    data: {
+      ...rule.data,
+      items: rule.data.items.map((row) =>
+        row.replaceAll("B", box).replaceAll("M", metal),
+      ),
+    },
+  };
+}
+
+/** What a lesson has to know of a level: all its items, and how far lifts go. */
+type Has = { items: string; up: number };
+
+const PULLED: Rule = {
+  text: {
+    en: "Arrows pointing in: it comes and stops beside you.",
+    vi: "Mũi tên hướng vào: khối bay tới, dừng cạnh bạn.",
+  },
+  data: { ground: ["0000"], items: ["+..S"] },
+};
+const DRIVEN: Rule = {
+  text: {
+    en: "Arrows pointing out: it flies off until something stops it.",
+    vi: "Mũi tên hướng ra: khối bay xa tới khi bị chặn.",
+  },
+  data: { ground: ["0000"], items: ["S-.."] },
+};
+
+/** Metal is pulled or driven away, so the magnet has a demo for each. */
+function magnetLesson({ items }: Has): Lesson {
+  const isPulled = items.includes("+");
+  return lesson({
+    name: { en: "Magnet", vi: "Nam châm" },
+    ...(isPulled
+      ? {
+          // Two steps up: a block has to stand right here.
+          data: { ground: ["0020", "0000"], items: ["..F.", "+.S."] },
+          play: "!URlLU",
+          text: {
+            en: "Arrows in the air? Tap the block and it comes to you.",
+            vi: "Thấy mũi tên trên không thì chạm khối để hút nó lại.",
+          },
+        }
+      : {
+          // The block stands lower at first: out of reach, and no arrows show.
+          data: { ground: ["00002", "10000"], items: ["....F", "S.-.."] },
+          play: "!rRrRRRU",
+          text: {
+            en: "Tap the arrows in the air and the block flies away.",
+            vi: "Chạm mũi tên trên không thì khối bay ra xa.",
+          },
+        }),
+    rules: [
+      ...(isPulled ? [PULLED] : []),
+      ...(items.includes("-") ? [DRIVEN] : []),
+      {
+        text: {
+          en: "The magnet only reaches blocks that stand as high as you.",
+          vi: "Nam châm chỉ với tới khối đứng ngang bậc với bạn.",
+        },
+        data: { ground: ["1110"], items: [isPulled ? "+.S+" : ".-S-"] },
+        signs: [
+          { kind: "yes", at: isPulled ? 0 : 1, z: 2 },
+          { kind: "no", at: 3, z: 1 },
+        ],
+      },
+    ],
+  });
+}
+
+/** How the box of the lift's demo gets onto the plate: pushed, or flown. */
+const HOLDS: Record<string, { items: string; play: string }> = {
+  "+": { items: "+p.S", play: "!ULlLURR" },
+  "-": { items: "p-.S", play: "!ULlLURR" },
+};
+
+/** The plate is pressed by what the level has, and its lifts go as far. */
+function liftLesson({ items, up }: Has): Lesson {
+  const box = boxIn(items, BOXES) ?? "B";
+  const hold = HOLDS[box] ?? { items: `p${box}.S`, play: "!ULLURR" };
+  const rules: Rule[] = [
+    {
+      text: {
+        en: "Step off the plate, and its lifts go down. A {box} keeps them up.",
+        vi: "Rời nút thì bệ hạ xuống. Có {box} đè lên thì bệ ở yên trên cao.",
+      },
+      data: { ground: ["0000"], items: ["SBpP"], up },
+      box: { cell: 2 },
+      moves: "R",
+    },
+    {
+      text: {
+        en: "A lift takes along all that stands on it.",
+        vi: "Bệ nâng mang theo mọi thứ đang đứng trên nó.",
+      },
+      data: { ground: ["0000"], items: ["SpBP"], up },
+      box: { cell: 3 },
+      moves: "R",
+    },
+  ];
+  return lesson({
+    name: { en: "Lifts", vi: "Bệ nâng" },
+    // From the left the lift is one step up, but only while it is raised.
+    data: {
+      ground: [`01${2 - up}3`, "0001"],
+      items: ["..PF", hold.items],
+      up,
+    },
+    play: hold.play,
+    text: {
+      en: "While something stands on a plate, its lifts are up.",
+      vi: "Khi có vật đè lên nút, các bệ của nó nâng lên.",
+    },
+    rules: rules.map((rule) => withBox(rule, box)),
+  });
+}
+
 /** A turntable alone, with arms to the back and to the left. */
 const TABLE = {
   ground: ["...", "...", "..."],
@@ -149,7 +325,85 @@ const tableWith = (items: string[], arms: string): ComboData => ({
 });
 
 /** A mechanic without a lesson has no tab. */
-const LESSONS: Partial<Record<Mechanic, Lesson>> = {
+const LESSONS: Partial<Record<Mechanic, Lesson | ((has: Has) => Lesson)>> = {
+  crate: lesson({
+    name: { en: "Crates", vi: "Thùng" },
+    // Two steps up is too high, which makes the crate a step.
+    data: { ground: ["0002", "0000"], items: ["..SF", "..B."] },
+    play: "!RLDRRU",
+    text: {
+      en: "Push the crates and use them as steps to the flag.",
+      vi: "Đẩy thùng để làm bậc mà leo tới lá cờ.",
+    },
+    rules: [
+      {
+        text: {
+          en: "Pushed over a drop, it falls and fills the hole.",
+          vi: "Đẩy qua chỗ thấp, thùng rơi xuống và lấp hố.",
+        },
+        data: { ground: ["110"], items: ["SB."] },
+        signs: [{ kind: "move", from: [2.1, 1.7], to: [2.55, 0.5] }],
+      },
+    ],
+  }),
+  magnet: magnetLesson,
+  bubble: lesson({
+    name: { en: "Bubble", vi: "Bong bóng" },
+    // Three steps up: the crate has to rise first.
+    data: { ground: ["0003", "0000"], items: ["...F", ".S.O"] },
+    play: "RR!U1U",
+    text: {
+      en: "Tap a crate: a bubble lifts it one step. Tap again: pop.",
+      vi: "Chạm thùng: bong bóng nâng nó một bậc. Chạm nữa: rơi.",
+    },
+    rules: [
+      {
+        text: {
+          en: "Crate beside you: tap its side for the bubble, not its top.",
+          vi: "Thùng ngay cạnh: chạm mặt bên để thổi bong bóng, đừng chạm nóc.",
+        },
+        data: { ground: ["000"], items: ["SO."] },
+      },
+      {
+        text: {
+          en: "In its bubble a crate keeps its height, even over a pit.",
+          vi: "Có bong bóng, thùng giữ nguyên độ cao, qua được hố.",
+        },
+        data: { ground: ["2100"], items: ["SO.."] },
+        moves: "1",
+        signs: [{ kind: "move", from: [2.05, 2.5], to: [2.8, 2.5] }],
+      },
+    ],
+  }),
+  rewind: lesson({
+    name: { en: "Way back", vi: "Tua ngược" },
+    // Two steps up: only the crate can bring the walker high enough.
+    data: { ground: ["0020", "0000"], items: ["..F.", "SC.."] },
+    play: "RR!UR1U",
+    text: {
+      en: "Tap a crate: it goes back to where it was pushed from.",
+      vi: "Chạm thùng: nó quay về chỗ trước khi bị đẩy.",
+    },
+    rules: [
+      {
+        text: {
+          en: "The faint copy is its old place. It goes back one push only.",
+          vi: "Hình mờ là chỗ cũ của thùng. Thùng chỉ lùi được một cú đẩy.",
+        },
+        data: { ground: ["000"], items: ["S.C"] },
+        box: { was: { cell: 1, z: 0 } },
+      },
+      {
+        text: {
+          en: "Crate beside you: tap its side to send it back, not its top.",
+          vi: "Thùng ngay cạnh: chạm mặt bên để tua, đừng chạm nóc.",
+        },
+        data: { ground: ["000"], items: ["SC."] },
+        box: { was: { cell: 2, z: 0 } },
+      },
+    ],
+  }),
+  lift: liftLesson,
   spring: lesson({
     name: { en: "Springs", vi: "Lò xo" },
     // The block is too high to climb: that is what the spring is for.
@@ -361,10 +615,87 @@ const ON_FOOT: Rule = {
   ],
 };
 
+/** The crates that are pushed, and what they are in a level. */
+const PUSHED: readonly (readonly [Mechanic, string])[] = [
+  ["crate", "B"],
+  ["bubble", "O"],
+  ["rewind", "C"],
+];
+
+/** How one pushes: told once, with the first kind of crate. */
+const PUSH: Rule = {
+  text: {
+    en: "Arrow on top: a tap pushes the crate. No arrow: you climb it.",
+    vi: "Nóc có mũi tên: chạm để đẩy thùng. Không có: chạm để leo lên.",
+  },
+  data: { ground: ["0000"], items: [".BSB"] },
+  signs: [
+    { kind: "move", from: [0.95, 0.5], to: [0.2, 0.5] },
+    { kind: "go", from: [2.6, 1.2], to: [3.5, 1.1] },
+  ],
+};
+
+const MAX_RULES = 3;
 const MAX_TOGETHER = 3;
 
-/** What happens where two mechanics meet, the most surprising first. */
-const TOGETHER: readonly (Rule & { pair: readonly Mechanic[] })[] = [
+/**
+ * What happens where two mechanics meet, the most surprising first. `boxes`: it
+ * is about one of these kinds as well, see `withBox`.
+ */
+const TOGETHER: readonly (Rule & {
+  pair: readonly Mechanic[];
+  boxes?: string;
+})[] = [
+  {
+    pair: ["rewind", "lift"],
+    text: {
+      en: "Push the crate past the plate and stand on the lift. Tap the crate: it goes back, and the lift takes you up.",
+      vi: "Đẩy thùng qua khỏi nút rồi đứng lên bệ. Chạm vào thùng: thùng quay về nút, bệ nâng bạn lên.",
+    },
+    data: { ground: ["0000", "0000"], items: ["SCp.", "P..."], up: 1 },
+    moves: "RRLLD",
+  },
+  {
+    pair: ["rewind", "wheel"],
+    text: {
+      en: "When the turntable takes a crate along, the crate forgets its way back. You can't send it back until you push it again.",
+      vi: "Thùng bị bàn xoay chở đi thì quên mất chỗ cũ. Phải đẩy nó thêm lần nữa mới tua lại được.",
+    },
+    data: tableWith(["...C", "....", "...S"], "-00-"),
+    box: { cell: 9, z: 0 },
+    isEmpty: true,
+    signs: [{ kind: "no", at: 3, z: 0.5, y: 1 }],
+  },
+  {
+    pair: ["bubble", "lift"],
+    text: {
+      en: "A crate in its bubble floats above the plate and does not press it. Pop the bubble, and the lifts go up.",
+      vi: "Thùng trong bong bóng lơ lửng trên nút nên không đè được nút. Làm vỡ bong bóng thì bệ mới nâng lên.",
+    },
+    data: { ground: ["0000"], items: ["SOpP"], up: 1 },
+    moves: "R1",
+  },
+  {
+    pair: ["sink"],
+    boxes: BOXES,
+    text: {
+      en: "When a {box} stands on a cell with dots, walk over its top: the cell does not sink.",
+      vi: "Khi có {box} nằm trên ô có chấm, hãy đi qua trên nóc nó: ô đó sẽ không lún.",
+    },
+    // The crate hides the dots of its cell, so the next one shows some too.
+    data: { ground: ["112"], items: ["SB."], soft: [".##"] },
+    signs: [{ kind: "go", from: [0.6, 2.2], to: [1.5, 2.2] }],
+  },
+  {
+    pair: ["bubble", "wind"],
+    text: {
+      en: "Is a crate too low to land on when you glide? Lift it with the bubble, and you can land on its top.",
+      vi: "Thùng thấp quá nên bạn lượn qua mất? Cho bong bóng nâng nó lên là bạn đáp được xuống nóc thùng.",
+    },
+    data: { ground: ["3000"], items: ["SO.."] },
+    moves: "1",
+    signs: [{ kind: "go", from: [0.6, 3.4], to: [1.5, 2.2] }],
+  },
   {
     pair: ["wind", "wheel"],
     text: {
@@ -406,6 +737,72 @@ const TOGETHER: readonly (Rule & { pair: readonly Mechanic[] })[] = [
     ],
   },
   {
+    pair: ["magnet", "wheel"],
+    text: {
+      en: "The magnet does not reach across a gap of the turntable. Turn an arm into the gap first.",
+      vi: "Nam châm không với qua được chỗ trống của bàn xoay. Hãy xoay một tay đỡ vào chỗ trống đó trước.",
+    },
+    data: tableWith(["....", ".S.M", "...."], "0---"),
+    signs: [{ kind: "no", at: 2, z: 0.5, y: 1 }],
+  },
+  {
+    pair: ["magnet"],
+    boxes: "BOC",
+    text: {
+      en: "With a crate between you and the metal block, the magnet can't reach it. Push the crate away first.",
+      vi: "Có thùng chắn giữa bạn và khối kim loại thì nam châm không với tới. Hãy đẩy thùng đi trước.",
+    },
+    data: { ground: ["0000"], items: ["SBM."] },
+    signs: [{ kind: "no", at: 1, z: 1 }],
+  },
+  {
+    pair: ["crate", "bubble"],
+    text: {
+      en: "A crate in its bubble can be pushed on top of another crate. The two make a higher step.",
+      vi: "Thùng đang có bong bóng thì đẩy được lên nóc thùng khác. Hai thùng chồng lên nhau thành bậc cao hơn.",
+    },
+    data: { ground: ["1000"], items: ["SOB."] },
+    moves: "1",
+    signs: [{ kind: "move", from: [1.95, 1.5], to: [2.75, 1.5] }],
+  },
+  {
+    pair: ["wind"],
+    boxes: "BC+-",
+    text: {
+      en: "You can't glide off an edge that is only one step high. Climb onto a {box} there, and you can.",
+      vi: "Mép chỉ cao một bậc thì không lượn được. Leo lên {box} đặt ở đó là bạn lượn được.",
+    },
+    data: { ground: ["1000", "1000"], items: ["B...", "S..."] },
+    moves: "U",
+    hasWays: true,
+  },
+  {
+    pair: ["wheel"],
+    boxes: BOXES,
+    text: {
+      en: "When the turntable turns, it takes along the {box} on its arm. That way you can bring it to another side.",
+      vi: "Khi quay, bàn xoay chở theo {box} nằm trên tay đỡ. Nhờ vậy bạn đưa được nó sang phía khác.",
+    },
+    data: tableWith(["...B", "....", "...S"], "-00-"),
+    box: { cell: 6, z: 0 },
+    isEmpty: true,
+  },
+  {
+    pair: ["rails"],
+    boxes: BOXES,
+    text: {
+      en: "When a block runs along its rail, it takes along the {box} that stands on it.",
+      vi: "Khi chạy trên ray, khối chở theo cả {box} nằm trên nóc nó.",
+    },
+    data: {
+      ground: ["0000"],
+      items: ["S..B"],
+      rails: [{ x: 1, y: 0, z: 0, dir: "R", len: 1 }],
+    },
+    box: { cell: 1, z: 1 },
+    signs: [{ kind: "move", from: [2.05, 1.5], to: [2.75, 1.5] }],
+  },
+  {
     pair: ["spring", "rails"],
     text: {
       en: "Move a block in front of the spring's arrow, then step onto the spring: it throws you on top of the block.",
@@ -417,6 +814,17 @@ const TOGETHER: readonly (Rule & { pair: readonly Mechanic[] })[] = [
       rails: [{ x: 2, y: 0, z: 1, dir: "R", len: 1 }],
     },
     signs: [{ kind: "go", from: [1.4, 0.4], to: [2.4, 2.2] }],
+  },
+  {
+    pair: ["lift"],
+    boxes: "BO",
+    text: {
+      en: "Leave the crate right on the plate. If it slides past, the lifts go down as soon as you step off the plate.",
+      vi: "Hãy để thùng nằm đúng trên nút. Lỡ đẩy quá thì bạn vừa rời nút là bệ hạ xuống.",
+    },
+    data: { ground: ["0000", "0000"], items: ["P...", "SBp."], up: 1 },
+    moves: "RRL",
+    signs: [{ kind: "move", from: [0.5, 1.3], to: [0.5, 0.3] }],
   },
 ];
 
@@ -447,16 +855,34 @@ export function guideOf(data: unknown): {
   const mechanics = level
     ? mechanicsOf(level)
     : MECHANICS.filter((m) => USUAL.includes(m));
-  const lessons = mechanics.flatMap((m) => LESSONS[m] ?? []);
-  const [first, ...rest] = lessons;
+  const has = { items: level?.items.join("") ?? "", up: level?.up ?? 1 };
+  const [pusher, crate = ""] =
+    PUSHED.find(([m]) => mechanics.includes(m)) ?? [];
+  const lessons = mechanics.flatMap((m): Lesson | [] => {
+    const one = LESSONS[m];
+    if (!one) return [];
+    const own = typeof one === "function" ? one(has) : one;
+    return m === pusher
+      ? { ...own, rules: [withBox(PUSH, crate), ...own.rules] }
+      : own;
+  });
+  // Where there is room for it, so that no tab gets long.
+  const walked = mechanics.includes("wind")
+    ? -1
+    : Math.max(
+        0,
+        lessons.findIndex(({ rules }) => rules.length < MAX_RULES),
+      );
   return {
-    lessons:
-      first && !mechanics.includes("wind")
-        ? [{ ...first, rules: [...first.rules, ON_FOOT] }, ...rest]
-        : lessons,
-    together: TOGETHER.filter(({ pair }) =>
-      pair.every((m) => mechanics.includes(m)),
-    ).slice(0, MAX_TOGETHER),
+    lessons: lessons.map((one, n) =>
+      n === walked ? { ...one, rules: [...one.rules, ON_FOOT] } : one,
+    ),
+    together: TOGETHER.flatMap(({ pair, boxes, ...rule }) => {
+      const box = boxes ? boxIn(has.items, boxes) : "B";
+      return box && pair.every((m) => mechanics.includes(m))
+        ? [withBox(rule, box, boxIn(has.items, METAL))]
+        : [];
+    }).slice(0, MAX_TOGETHER),
     hasGems: level?.items.join("").includes("G") ?? true,
   };
 }
@@ -470,6 +896,13 @@ export const KEYS: readonly KeyRow[] = [
   {
     keys: ["W", "A", "S", "D"],
     text: { en: "The same as the arrows", vi: "Giống các phím mũi tên" },
+  },
+  {
+    keys: ["Shift", "←", "↑", "→", "↓"],
+    text: {
+      en: "Use the magnet that way",
+      vi: "Dùng nam châm về hướng đó",
+    },
   },
   {
     keys: ["1", "2", "3"],

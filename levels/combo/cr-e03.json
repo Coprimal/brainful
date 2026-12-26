@@ -1,0 +1,43 @@
+{
+  "id": "cr-e03",
+  "type": "combo",
+  "difficulty": "easy",
+  "no": 6,
+  "prompt": {
+    "en": "Push the crate onto the plate to raise the lift. Take the gem, then reach the flag.",
+    "vi": "Đẩy thùng lên nút để bệ nâng lên. Lấy ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "The gem lies two steps high, too high to climb to. The lift beside it makes a step in between, but only while it is up.",
+      "vi": "Viên ngọc ở độ cao hai bậc, không leo thẳng lên được. Khi bệ ngay cạnh nó nâng lên, bạn có thêm một bậc ở giữa."
+    },
+    {
+      "en": "If you stand on the plate yourself, the lift goes down as soon as you walk off. Let the crate press the plate.",
+      "vi": "Nếu chính bạn đứng trên nút thì vừa bước đi là bệ hạ xuống. Hãy để thùng đè lên nút."
+    },
+    {
+      "en": "Go to the flag's cell first. From there you can push the crate straight onto the plate.",
+      "vi": "Hãy sang ô có lá cờ trước. Từ đó bạn đẩy được thùng đi thẳng tới nút."
+    }
+  ],
+  "data": {
+    "ground": [
+      "2200",
+      "0000",
+      "0000",
+      "0000"
+    ],
+    "items": [
+      ".G.F",
+      ".PSB",
+      "....",
+      "...p"
+    ],
+    "up": 1
+  }
+}

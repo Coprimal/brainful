@@ -1,9 +1,15 @@
 import { describe, expect, it } from "vitest";
 import e01 from "../../levels/combo/cr-e01.json";
 import e02 from "../../levels/combo/cr-e02.json";
+import e03 from "../../levels/combo/cr-e03.json";
+import e04 from "../../levels/combo/cr-e04.json";
 import h01 from "../../levels/combo/cr-h01.json";
+import h02 from "../../levels/combo/cr-h02.json";
+import h03 from "../../levels/combo/cr-h03.json";
 import m01 from "../../levels/combo/cr-m01.json";
 import m02 from "../../levels/combo/cr-m02.json";
+import m03 from "../../levels/combo/cr-m03.json";
+import m04 from "../../levels/combo/cr-m04.json";
 import { createHints, stateOf } from "../../src/client/board/room.ts";
 import { adjacentDir } from "../../src/client/board/steps.ts";
 import { guideOf } from "../../src/client/types/combo/guide-data.ts";
@@ -27,15 +33,32 @@ import {
   type State,
 } from "../../src/core/types/combo-sim.ts";
 
-const LEVELS = [e01, e02, m01, m02, h01];
+const LEVELS = [e01, e02, m01, m02, h01, e03, e04, m03, m04, h02, h03];
 
-/** Each with whether one can get lost in it; the last three are no levels. */
+const ON_WHEEL: ComboData = {
+  ground: ["00132", "30...", "11...", "30..."],
+  items: ["...F.", "S....", ".B...", "....."],
+  wheels: [{ x: 3, y: 2, middle: 2, arms: "111-" }],
+};
+const ON_BLOCK: ComboData = {
+  ground: ["1100", "1000", "1103"],
+  items: ["SB..", "....", "...F"],
+  rails: [{ x: 2, y: 0, z: 0, dir: "D", len: 2 }],
+};
+
+/** Each with whether one can get lost in it; the others are no levels. */
 const ROOMS: readonly [name: string, canLose: boolean, data: ComboData][] = [
   ["cr-e01", false, e01.data],
   ["cr-e02", false, e02.data],
   ["cr-m01", true, m01.data as ComboData],
   ["cr-m02", true, m02.data],
   ["cr-h01", true, h01.data],
+  ["cr-e03", false, e03.data],
+  ["cr-e04", false, e04.data],
+  ["cr-m03", true, m03.data],
+  ["cr-m04", true, m04.data],
+  ["cr-h02", true, h02.data],
+  ["cr-h03", true, h03.data],
   [
     "a rail that goes up and a fan",
     true,
@@ -64,6 +87,26 @@ const ROOMS: readonly [name: string, canLose: boolean, data: ComboData][] = [
       rails: [{ x: 3, y: 3, z: 2, dir: "L", len: 2 }],
     },
   ],
+  ["a crate on a turntable", true, ON_WHEEL],
+  ["a crate carried by a block", true, ON_BLOCK],
+  [
+    "a crate for a bubble, one that goes back, a plate and its lift",
+    true,
+    {
+      ground: ["1311", "3110", "1221"],
+      items: [".F..", ".PSO", ".pC."],
+      up: 2,
+    },
+  ],
+  [
+    "metal of both kinds, a plate and its lift",
+    true,
+    {
+      ground: ["1031", "1202", "1011"],
+      items: [".PF.", ".Sp+", "...-"],
+      up: 2,
+    },
+  ],
 ];
 
 /** Every position, with a play that leads there; none goes on from a won one. */
@@ -85,11 +128,27 @@ function reached(game: ComboGame): [State, string][] {
 const positions = (game: ComboGame) =>
   reached(game).filter(([state]) => !game.isWon(state));
 
-/** Those from which nothing can be won any more. */
-const lostIn = (game: ComboGame) =>
-  positions(game).filter(
-    ([state]) => search(game, state, HINT_BUDGET).kind === "none",
-  );
+/** Those from which nothing can be won any more: one pass back from the wins. */
+function lostIn(game: ComboGame): [State, string][] {
+  const all = reached(game);
+  const before = new Map<string | number, (string | number)[]>();
+  const canWin = new Set<string | number>();
+  for (const [state] of all) {
+    const from = game.key(state);
+    if (game.isWon(state)) {
+      canWin.add(from);
+      continue;
+    }
+    for (const m of game.moves(state)) {
+      const key = game.key(m.state);
+      before.set(key, [...(before.get(key) ?? []), from]);
+    }
+  }
+  // It also goes over those that are added on the way.
+  for (const key of canWin)
+    for (const from of before.get(key) ?? []) canWin.add(from);
+  return all.filter(([state]) => !canWin.has(game.key(state)));
+}
 
 /** Presses Hint from `moves` until verify accepts the play. */
 function follow(game: ComboGame, moves: string) {
@@ -166,8 +225,47 @@ describe("a tap", () => {
   });
 });
 
+describe("a tap on a crate that stands on a block", () => {
+  // Pushed onto it; then the walker goes back, away from both.
+  const tapOn = (kind: string) => {
+    const items = [`S${kind}..`, "....", "...F"];
+    const hall = hallOf({ ...ON_BLOCK, items });
+    const state = stateOf(gameOf(hall), "RL");
+    expect(state.boxes).toMatchObject([
+      { cell: 2, z: 1 },
+      { cell: 2, z: 0 },
+    ]);
+    return ["crate 0", "block 0"].map((id) => letterOn(hall, state, id));
+  };
+
+  it("uses the crate if it has a use, else the block", () => {
+    expect(tapOn("B")).toEqual(["1", "1"]);
+    expect(tapOn("O")).toEqual(["1", "2"]);
+    expect(tapOn("C")).toEqual(["1", "2"]);
+  });
+});
+
 describe("the combo board", () => {
   const look = { dir: "D" } as const;
+
+  it.each([
+    ["turntable", ON_WHEEL, "wheel"],
+    ["block", ON_BLOCK, "rails"],
+  ] as const)("needs a crate that a %s carries", (_name, data, mechanic) => {
+    const hall = hallOf(data);
+    const game = gameOf(hall);
+    const way = search(game, game.start, HINT_BUDGET);
+    const moves = way.kind === "found" ? way.moves : "";
+    expect(checkRoom(game, moves)).toEqual({ ok: true });
+    const isCarried = [...moves].some((letter, n) => {
+      const came = cameOf(hall, stateOf(game, moves.slice(0, n)), letter);
+      const [from, to] = [came?.before, came?.move.state].map((s) => s?.boxes);
+      return (
+        came?.move.uses.includes(mechanic) && from?.[0]?.cell !== to?.[0]?.cell
+      );
+    });
+    expect(isCarried).toBe(true);
+  });
 
   it.each(ROOMS)("%s: is won by taps alone", (_name, _canLose, data) => {
     const hall = hallOf(data);
@@ -250,10 +348,8 @@ describe("the combo guide", () => {
     }
   });
 
-  it("has two tabs for a level with two mechanics", () => {
-    const pairs = ROOMS.filter(([, , data]) => mechanicsOf(data).length === 2);
-    expect(pairs.length).toBeGreaterThan(0);
-    for (const [, , data] of pairs)
-      expect(guideOf(data).lessons).toHaveLength(2);
+  it("has a tab for each mechanic of the level", () => {
+    for (const [, , data] of ROOMS)
+      expect(guideOf(data).lessons).toHaveLength(mechanicsOf(data).length);
   });
 });

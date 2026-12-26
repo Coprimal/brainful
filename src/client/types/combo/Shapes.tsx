@@ -1,15 +1,32 @@
 import type { ComponentChildren } from "preact";
-import { BASE, cellBox, type View } from "../../../core/iso.ts";
-import { topOf as heightIn, WELL } from "../../../core/room.ts";
+import { BASE, cellBox, project, type View } from "../../../core/iso.ts";
 import {
+  BOX_INSET,
+  type Boxed,
+  DIRS,
+  topOf as heightIn,
+  WELL,
+} from "../../../core/room.ts";
+import {
+  type Box,
+  gameOf,
   type Hall,
   heightOf,
   LIFT,
+  type Mechanic,
   type State,
 } from "../../../core/types/combo-sim.ts";
 import { facesOf } from "../../board/faces.ts";
 import type { IsoItem } from "../../board/IsoPicture";
-import { QUARTER_MS, viaMs } from "../../board/isoTurn.ts";
+import {
+  moveMs,
+  QUARTER_MS,
+  type Spot as Shift,
+  viaMs,
+} from "../../board/isoTurn.ts";
+import { bubbleRound, bubbleShadeOn, Signs } from "../../board/parts/bubble";
+import { heldSigns, liftOn, plateOn } from "../../board/parts/lift";
+import { arrowOn, MAGNET, metalOn, Reach } from "../../board/parts/magnet";
 import {
   Flash,
   railBlockOn,
@@ -17,6 +34,7 @@ import {
   railShadeOn,
   targetsOf,
 } from "../../board/parts/rails";
+import { BackArrows, BackSigns, copyOn } from "../../board/parts/rewind";
 import { softOn } from "../../board/parts/sink";
 import { Plate } from "../../board/parts/spring";
 import { wheelOn } from "../../board/parts/wheel";
@@ -28,19 +46,46 @@ import {
   Passing,
   Wings,
 } from "../../board/parts/wind";
-import { blockOn, flagOn, gemOn, walkerOn } from "../../board/RoomPieces";
+import {
+  blockOn,
+  crateOn,
+  flagOn,
+  gemOn,
+  Planks,
+  PushArrow,
+  sidesOf,
+  walkerOn,
+} from "../../board/RoomPieces";
 import { DELTA, type Dir } from "../../board/steps.ts";
 import {
+  aimOf,
+  behindOf,
   blockAt,
+  boxId,
+  boxUnder,
+  boxWay,
   type Came,
+  crateLetter,
+  dirTo,
+  flightsIn,
+  forceOf,
   glidesOf,
+  heldBy,
+  inWay,
   landsOf,
   letterOf,
+  letterOn,
+  liftedBy,
   nextOf,
+  pushOf,
+  railUnder,
+  restOf,
   sentOf,
   stopsOf,
+  topAt,
   under,
   viaOf,
+  walkerWay,
   wheelAt,
 } from "./logic.ts";
 
@@ -50,8 +95,8 @@ import {
 // The names of the items are the same in every position of a room, or the clock
 // would jump there. What comes and goes is always handed in: see `hidden`.
 
-/** How far a block that can't start leans, in cells or steps. */
-const LEAN = 0.16;
+/** How far a thing leans that can't do what it is asked, in cells or steps. */
+const LEAN = { block: 0.16, held: 0.12, back: 0.1, metal: 0.14 };
 /** The room round a spring's plate in its cell, and how high it lies. */
 const PLATE_ROOM = 0.14;
 const PLATE_HIGH = 0.07;
@@ -77,13 +122,23 @@ const hidden = ({ id, box }: IsoItem): IsoItem => ({
 const isOverFan = (hall: Hall, state: State): boolean =>
   state.walkers.some((o) => heightOf(hall, state, o) > o.z);
 
-/** The highest point ever drawn: the walker over a fan, or the flag. */
-export const topOf = ({ floor, wheels, rails, fans }: Hall): number =>
-  Math.max(
+/** The highest point ever drawn: the walker over a fan or on a crate, or the flag. */
+export function topOf(hall: Hall): number {
+  const { floor, wheels, rails, fans, pairs, boxes, taps } = hall;
+  const highest = Math.max(
     ...[...floor, ...wheels.flatMap((w) => w.highs)].filter((z) => z !== WELL),
     ...rails.flatMap(({ stops }) => stops.map(({ z }) => z + 1)),
-    ...fans.map((cell) => (floor[cell] ?? 0) + LIFT),
-  ) + 1.45;
+    ...pairs.flatMap(({ lifts }) =>
+      lifts.map((cell) => (floor[cell] ?? 0) + hall.up),
+    ),
+  );
+  const over = fans.map((cell) => (floor[cell] ?? 0) + LIFT);
+  const top = Math.max(highest, ...over) + 1.45;
+  if (boxes.length === rails.length) return top;
+  // One step up in a bubble it can be pushed onto what is as high.
+  const hasBubble = taps.some(({ mechanic }) => mechanic === "bubble");
+  return Math.max(top, highest + (hasBubble ? 3 : 2));
+}
 
 type Look = {
   /** The way the walker looks. */
@@ -98,41 +153,159 @@ type Look = {
   isAirHidden?: boolean;
 };
 
-/** A block that can't start leans its way; what is on it leans with it. */
-function nudgeOf(hall: Hall, { gone }: State, { bump }: Look, n: number) {
-  if (!bump || letterOf(hall, "rails", n) !== bump.letter) return undefined;
-  const { x, y, z } = nextOf(hall, n, gone[n] === true);
-  const [dx, dy, dz] = [x, y, z].map((v) => LEAN * Math.sign(v)) as [
-    number,
-    number,
-    number,
-  ];
-  return { x: dx, y: dy, z: dz, n: bump.n };
+type Lean = { box: number; by: Shift };
+
+const scaled = (by: number, { x, y, z }: Shift): Shift => ({
+  x: by * x,
+  y: by * y,
+  z: by * z,
+});
+
+/** From one cell to another, both on the board. */
+const between = ({ w }: Hall, from: number, to: number): Shift => ({
+  x: (to % w) - (from % w),
+  y: Math.floor(to / w) - Math.floor(from / w),
+  z: 0,
+});
+
+const toward = (dir: Dir, by: number): Shift =>
+  scaled(by, { x: DELTA[dir][0], y: DELTA[dir][1], z: 0 });
+
+/** What leans when thing `n` of a mechanic can't be used, and how far. */
+const LEANS: Partial<
+  Record<Mechanic, (hall: Hall, state: State, n: number) => Lean>
+> = {
+  rails: (hall, { gone }, n) => {
+    const { x, y, z } = nextOf(hall, n, gone[n] === true);
+    const way = { x: Math.sign(x), y: Math.sign(y), z: Math.sign(z) };
+    return { box: blockAt(hall, n), by: scaled(LEAN.block, way) };
+  },
+  bubble: (_, state, n) => ({
+    box: heldBy(state, n),
+    by: { x: 0, y: 0, z: LEAN.held },
+  }),
+  rewind: (hall, { boxes }, n) => {
+    const { cell, was } = boxes[n] as Box;
+    const way = between(hall, cell, was?.cell ?? cell);
+    return { box: n, by: scaled(LEAN.back, way) };
+  },
+};
+
+/** The box that a refused move makes lean, and how far; null: none. */
+function leanOf(hall: Hall, state: State, letter: string): Lean | null {
+  const tap = hall.taps.find((one) => one.letter === letter);
+  if (tap) return LEANS[tap.mechanic]?.(hall, state, tap.n) ?? null;
+  const { cell: at = 0 } = state.walkers[0] ?? {};
+  // Metal behind another piece leans to the walker, whatever its kind.
+  const behind = behindOf(letter);
+  const back = dirTo(hall.w, state.boxes[behind]?.cell ?? at, at);
+  if (back) return { box: behind, by: toward(back, LEAN.metal) };
+  const force = forceOf(letter);
+  if (!force) return null;
+  const { n: box } = aimOf(hall, state, force);
+  const isPulled = state.boxes[box]?.kind === "+";
+  return { box, by: toward(force, isPulled ? -LEAN.metal : LEAN.metal) };
 }
 
-/** The floor, but for the cells of a turntable. */
+/**
+ * What a piece shares with what is under it: the lean and the way of a block on
+ * a rail, undone as well, and the turn of a turntable. `n`: its index if it is a
+ * box. `on`: only what goes up and down under it.
+ */
+function borneOf(
+  hall: Hall,
+  state: State,
+  { bump }: Look,
+  piece: Boxed,
+  n?: number,
+): Pick<IsoItem, "via" | "on" | "nudge" | "turn"> {
+  const { cell, z } = piece;
+  const [box, rail] = [boxUnder(state, piece), railUnder(hall, state, piece)];
+  const lean = bump && leanOf(hall, state, bump.letter);
+  const leaning = [n ?? box, rail < 0 ? -1 : blockAt(hall, rail)];
+  const isOnLift =
+    z === state.floor[cell] &&
+    hall.pairs.some(({ lifts }) => lifts.includes(cell));
+  const at = wheelAt(hall, cell);
+  const wheel = hall.wheels[at];
+  return {
+    via: rail < 0 ? undefined : [nextOf(hall, rail, state.gone[rail] === true)],
+    on:
+      box >= 0 && box < blockAt(hall, 0)
+        ? boxId(hall, box)
+        : isOnLift
+          ? `lift ${cell}`
+          : undefined,
+    nudge:
+      bump && lean && lean.box >= 0 && leaning.includes(lean.box)
+        ? { ...lean.by, n: bump.n }
+        : undefined,
+    turn: wheel && {
+      id: `wheel ${at}`,
+      x: (wheel.cell % hall.w) + 0.5,
+      y: Math.floor(wheel.cell / hall.w) + 0.5,
+      quarters: state.turns[at] ?? 0,
+    },
+  };
+}
+
+/** The items that keep a block from starting: they flash. */
+function hitsOf(hall: Hall, state: State, { bump }: Look): string[] {
+  const tap = hall.taps.find(({ letter }) => letter === bump?.letter);
+  return tap?.mechanic === "rails" ? inWay(hall, state, tap.n) : [];
+}
+
+/** An item that flashes on its last `faces`, once for each `n`. */
+const flashing = (
+  item: IsoItem,
+  high: number,
+  wide: number,
+  faces: number,
+  n = 0,
+): IsoItem => ({
+  ...item,
+  deco: (at, by) => (
+    <>
+      {item.deco?.(at, by)}
+      <Flash faces={facesOf(at, wide, high).slice(-faces)} n={n} />
+    </>
+  ),
+});
+
+/** The floor with its plates and lifts, but for the cells of a turntable. */
 function floorsOf(hall: Hall, state: State, look: Look): IsoItem[] {
-  const { w, floor, soft, wheels, rails } = hall;
+  const { w, floor, soft, wheels, pairs } = hall;
+  const { came, bump } = look;
   const isUnderWheel = (cell: number) =>
     wheels.some(
       (wheel) =>
         Math.abs((cell % w) - (wheel.cell % w)) < 2 &&
         Math.abs(Math.floor(cell / w) - Math.floor(wheel.cell / w)) < 2,
     );
-  const isStuck = rails.some((_, n) => nudgeOf(hall, state, look, n));
-  return floor.flatMap((_, cell): IsoItem[] => {
+  const hits = hitsOf(hall, state, look);
+  return floor.flatMap((low, cell): IsoItem[] => {
     if (isUnderWheel(cell)) return [];
     const z = state.floor[cell] ?? 0;
+    const plate = pairs.findIndex((pair) => pair.plate === cell);
+    if (plate >= 0)
+      return plateOn(spot(hall, cell, z), {
+        pair: plate,
+        isDown: state.raised[plate] === true,
+        // A turntable has a button too.
+        idOf: (part) => `${part === "button" ? "knob" : part} ${cell}`,
+      });
+    const lift = pairs.findIndex(({ lifts }) => lifts.includes(cell));
+    if (lift >= 0)
+      return liftOn(spot(hall, cell, low), {
+        pair: lift,
+        top: z,
+        late: (came && liftedBy(came, cell)) || undefined,
+        idOf: (part) => `${part} ${cell}`,
+      });
     const on = soft.includes(cell) ? softOn : blockOn;
     const item = on(`cell ${cell}`, spot(hall, cell, z));
-    // Who stands on the way of a block keeps it from starting.
-    if (!isStuck || item.id !== under(hall, state)) return [item];
-    const n = look.bump?.n ?? 0;
     return [
-      {
-        ...item,
-        deco: (at) => <Flash faces={facesOf(at, 1, BASE + z).slice(2)} n={n} />,
-      },
+      hits.includes(item.id) ? flashing(item, BASE + z, 1, 1, bump?.n) : item,
     ];
   });
 }
@@ -152,7 +325,7 @@ function railsOf(hall: Hall, state: State, look: Look): IsoItem[] {
       digit: Number(letterOf(hall, "rails", n)),
       // No two rails share a cell, so no block is ever in the way of another.
       flash: null,
-      nudge: nudgeOf(hall, state, look, n),
+      nudge: borneOf(hall, state, look, { cell, z }, me).nudge,
     });
     const low = floor[cell] ?? 0;
     const from = floor[cell + next.x + next.y * w] ?? low;
@@ -172,6 +345,151 @@ function railsOf(hall: Hall, state: State, look: Look): IsoItem[] {
       block,
       ...all.map((item) => (isSent[n] ? item : hidden(item))),
     ];
+  });
+}
+
+/** The four sides of a crate, which take a tap of their own while they are there. */
+const sidesIf = (is: boolean, id: string, place: Spot): IsoItem[] =>
+  sidesOf(id, place).map((side) => (is ? side : hidden(side)));
+
+const WIDE = 1 - 2 * BOX_INSET;
+
+/**
+ * The loose boxes: metal, plain crates, and those with a use of their own, which
+ * their sign tells. With them the shade of a crate for a bubble, always there,
+ * for a crate that is not in the air covers it; the copy of a crate at its old
+ * place; and the sides that use a crate whose top is a step.
+ */
+function boxesOf(hall: Hall, state: State, look: Look): IsoItem[] {
+  const { bump, came, since } = look;
+  const hits = hitsOf(hall, state, look);
+  const legal = gameOf(hall)
+    .moves(state)
+    .map(({ letter }) => letter);
+  const isStep = (id: string) =>
+    DIRS.some((dir) => dir === letterOn(hall, state, id));
+
+  return state.boxes.slice(0, blockAt(hall, 0)).flatMap((box, n) => {
+    const { kind, cell, z, was } = box;
+    const id = boxId(hall, n);
+    const place = spot(hall, cell, z);
+    const way = came ? boxWay(hall, came, n) : undefined;
+    const borne = borneOf(hall, state, look, box, n);
+    const moved = { ...borne, via: way?.via ?? borne.via, late: way?.late };
+    const isUp = n === state.up;
+    const pair = hall.pairs.findIndex(({ plate }) => plate === cell);
+    const isHeld = pair >= 0 && !isUp && z === state.floor[cell];
+    const letter = crateLetter(hall, n);
+    const digit = Number(letter);
+    const isUsable = letter !== undefined && legal.includes(letter);
+    const isTop = isStep(id);
+    const push = pushOf(hall, state, n);
+    const hasTop = !isTop && id !== under(hall, state);
+
+    const metal = metalOn(id, place, { isPulled: kind === "+" });
+    const isMetal = id.startsWith("metal");
+    const item: IsoItem = {
+      ...(isMetal ? metal : crateOn(id, place)),
+      ...moved,
+      deco: (at, by) => (
+        <>
+          {isMetal ? metal.deco?.(at, by) : <Planks at={at} />}
+          {/* Pale while it can't be used, but always there: it tells the kind. */}
+          {letter && (
+            <g opacity={isUsable ? undefined : 0.65}>
+              {kind === "O" ? (
+                <Signs at={at} digit={digit} isUp={isUp} hasTop={hasTop} />
+              ) : (
+                <BackSigns at={at} digit={digit} hasTop={hasTop} />
+              )}
+            </g>
+          )}
+          {isHeld && heldSigns(at, pair, kind !== "B")}
+          {push && <PushArrow at={at} dir={push} />}
+          {isUp && bubbleRound(at)}
+        </>
+      ),
+    };
+    const drawn = hits.includes(id)
+      ? flashing(item, 1, WIDE, 3, bump?.n)
+      : item;
+    if (letter === undefined) return [drawn];
+
+    const sides = sidesIf(
+      isTop && (kind === "O" || isUsable),
+      `side ${n}`,
+      place,
+    );
+    if (kind === "O") {
+      const rest = restOf(state, n);
+      const landed = came?.move.trace.landed;
+      return [
+        {
+          ...bubbleShadeOn(`fall ${n}`, spot(hall, cell, rest)),
+          via: rest === z ? moved.via : undefined,
+          late: (landed && rest - restOf(landed, n)) || undefined,
+          turn: moved.turn,
+        },
+        drawn,
+        ...sides,
+      ];
+    }
+    const old = was ?? box;
+    const back = spot(hall, old.cell, old.z);
+    const isIn =
+      state.walkers.some((o) => o.cell === old.cell) ||
+      topAt(state, old.cell) !== old.z;
+    const copy = copyOn(`copy ${n}`, back, { isIn, isFree: isUsable });
+    return [
+      was
+        ? {
+            ...copy,
+            // Its name stays, so it comes by itself: a new push is a new copy.
+            onCome: undefined,
+            deco: (at, by) => (
+              <Passing
+                key={`${old.cell} ${old.z}`}
+                way="in"
+                frame={{ opacity: 0 }}
+                ms={160}
+                wait={120}
+                since={since}
+              >
+                {copy.deco?.(at, by)}
+              </Passing>
+            ),
+          }
+        : hidden(copy),
+      drawn,
+      ...sides,
+      ...sidesIf(
+        was !== null && isUsable && isStep(`copy ${n}`),
+        `back ${n}`,
+        back,
+      ),
+    ];
+  });
+}
+
+const BACK = { U: "D", D: "U", L: "R", R: "L" } as const;
+
+/** The arrows of the ways metal can fly now, as many at all times. */
+function arrowsOf(hall: Hall, state: State): IsoItem[] {
+  const flights = flightsIn(gameOf(hall).moves(state));
+  return DIRS.flatMap((dir, way) => {
+    const flight = flights.find((f) => f.dir === dir);
+    const { n = -1, z = 0, lane = [] } = flight ?? {};
+    const isIn = state.boxes[n]?.kind === "+";
+    const long = dir === "L" || dir === "R" ? hall.w : hall.h;
+    return Array.from({ length: long - 1 }, (_, i) => {
+      const cell = lane[i];
+      const place = spot(hall, cell ?? 0, z);
+      const to = isIn ? BACK[dir] : dir;
+      const arrow = arrowOn(`fly ${way} ${i}`, place, to, isIn);
+      if (cell === undefined) return hidden(arrow);
+      // A tap on the cell beside the walker is a step.
+      return { ...arrow, ghost: isIn && i === lane.length - 1 };
+    });
   });
 }
 
@@ -297,21 +615,20 @@ export function itemsOf(hall: Hall, state: State, look: Look): IsoItem[] {
   const { bump, came } = look;
   const me = state.walkers[0] ?? { cell: 0, z: 0 };
   const stops = came ? stopsOf(hall, came) : null;
-  const via = stops ? viaOf(stops) : undefined;
-  const landed = via ? viaMs(via) : 0;
-
-  const rails = railsOf(hall, state, look);
-  // Undone, a rider goes back with its block: the same way, and the same lean.
-  const block = rails.find(({ id }) => id === under(hall, state));
-  const on = wheelAt(hall, me.cell);
-  const wheel = hall.wheels[on];
+  const landed = stops ? viaMs(viaOf(stops)) : 0;
+  const way = came ? walkerWay(hall, came) : undefined;
+  const borne = borneOf(hall, state, look, me);
   const isStep = bump && bump.letter in DELTA;
-  const dir = isStep ? (bump.letter as Dir) : look.dir;
+  const dir = isStep
+    ? (bump.letter as Dir)
+    : (forceOf(bump?.letter ?? "") ?? look.dir);
 
   return [
     ...floorsOf(hall, state, look),
     ...wheelsOf(hall, state),
-    ...rails,
+    ...railsOf(hall, state, look),
+    ...boxesOf(hall, state, look),
+    ...(hall.hasMagnet ? arrowsOf(hall, state) : []),
     ...springsOf(hall, state),
     ...fansOf(hall, state, look),
     ...(hall.fans.length ? landsOn(hall, state) : []),
@@ -325,24 +642,33 @@ export function itemsOf(hall: Hall, state: State, look: Look): IsoItem[] {
         dir,
         bump: isStep ? { dir, n: bump.n } : null,
         behind: wingsOf(hall, state, look, landed),
+        beside: hall.hasMagnet && MAGNET,
         isAloft: isOverFan(hall, state),
       }),
-      via: via ?? block?.via,
-      nudge: block?.nudge,
-      turn: wheel && {
-        id: `wheel ${on}`,
-        x: (wheel.cell % hall.w) + 0.5,
-        y: Math.floor(wheel.cell / hall.w) + 0.5,
-        quarters: state.turns[on] ?? 0,
-      },
+      ...borne,
+      via: way?.via ?? borne.via,
+      late: way?.late,
     },
   ];
 }
 
+/** How long a move takes that is more than a step, or 0 (ms). */
+function msOf(hall: Hall, came: Came): number {
+  const { state, uses } = came.move;
+  const lifts = hall.pairs.flatMap((pair) => pair.lifts);
+  return Math.max(
+    moveMs([
+      walkerWay(hall, came),
+      ...state.boxes.map((_, n) => boxWay(hall, came, n)),
+      ...lifts.map((cell) => ({ late: liftedBy(came, cell) })),
+    ]),
+    uses.includes("wheel") ? QUARTER_MS : 0,
+  );
+}
+
 /**
  * Where each glide from the walker's place would go. They come once the move
- * that led there is over: the walker has landed, the turntable stands still and
- * so does the block.
+ * that led there is over: the walker has landed and all else stands still.
  */
 export function Ways({
   hall,
@@ -355,16 +681,6 @@ export function Ways({
   came?: Came | null;
   view: View;
 }) {
-  const stops = came && stopsOf(hall, came);
-  const isTurned = came?.move.uses.includes("wheel") === true;
-  const sent = hall.rails.findIndex(
-    (_, n) => came?.move.trace.boxes[blockAt(hall, n)],
-  );
-  const wait = Math.max(
-    stops ? viaMs(viaOf(stops)) : 0,
-    isTurned ? QUARTER_MS : 0,
-    sent < 0 ? 0 : viaMs([nextOf(hall, sent, state.gone[sent] === true)]),
-  );
   const ground = [...state.floor];
   const heights = ground.map((_, cell) =>
     heightIn({ ground }, state.boxes, cell),
@@ -374,7 +690,75 @@ export function Ways({
       room={{ ...hall, heights }}
       glides={glidesOf(hall, state)}
       view={view}
-      wait={wait}
+      wait={came ? msOf(hall, came) : 0}
+    />
+  );
+}
+
+/**
+ * The arrows from the crates to their old places, pale while one has to stay.
+ * One comes once the move that led there is over.
+ */
+export function WaysBack(props: {
+  hall: Hall;
+  state: State;
+  came?: Came | null;
+  since?: number;
+  view: View;
+}) {
+  const { hall, state, came, since, view } = props;
+  const legal = gameOf(hall)
+    .moves(state)
+    .map(({ letter }) => letter);
+  return (
+    <>
+      {state.boxes.map(({ cell, z, was }, n) => {
+        if (!was) return null;
+        const key = [n, cell, z, was.cell].join(" ");
+        const isOff = !legal.includes(crateLetter(hall, n) ?? "");
+        return (
+          <Passing
+            key={key}
+            way="in"
+            frame={{ opacity: 0 }}
+            ms={160}
+            wait={came ? msOf(hall, came) : 0}
+            since={since}
+          >
+            <BackArrows
+              w={hall.w}
+              backs={[{ key, from: { cell, z }, to: was, isOff }]}
+              view={view}
+            />
+          </Passing>
+        );
+      })}
+    </>
+  );
+}
+
+/** How far the magnet reached for nothing: a line that fades. */
+export function Beam({
+  hall,
+  state,
+  bump,
+  view,
+}: {
+  hall: Hall;
+  state: State;
+  bump: Look["bump"];
+  view: View;
+}) {
+  const dir = forceOf(bump?.letter ?? "");
+  const me = state.walkers[0];
+  if (!bump || !dir || !me) return null;
+  return (
+    <Reach
+      from={spot(hall, me.cell, me.z)}
+      dir={dir}
+      cells={aimOf(hall, state, dir).cells}
+      n={bump.n}
+      at={(x, y, z) => project(view, x, y, z)}
     />
   );
 }

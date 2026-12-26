@@ -2,7 +2,7 @@ import type { ComponentChildren } from "preact";
 import { useId } from "preact/hooks";
 import { BASE, cellBox, type Dir, UNIT } from "../../core/iso.ts";
 import { BOX_INSET } from "../../core/room.ts";
-import { line } from "./faces.ts";
+import { facesOf, line, type OnFace, xy } from "./faces.ts";
 import { type At, type IsoItem, roundness } from "./IsoPicture";
 import { DELTA } from "./steps";
 import "./room-pieces.css";
@@ -52,6 +52,50 @@ export function Planks({ at }: { at: At }) {
       d={`M${p(a, a)}L${p(b, a)}L${p(b, b)}L${p(a, b)}ZM${p(a, b)}L${p(b, a)}`}
     />
   );
+}
+
+/** The top turned by quarters until what is written on it can be read. */
+function readable(on: OnFace): OnFace {
+  const ways: OnFace[] = [
+    on,
+    (u, v) => on(1 - v, u),
+    (u, v) => on(1 - u, 1 - v),
+    (u, v) => on(v, 1 - u),
+  ];
+  // How far its lines run to the right, and how far its height goes up.
+  const ease = (way: OnFace) => {
+    const o = way(0, 0);
+    return way(1, 0).x - o.x + (o.y - way(0, 1).y);
+  };
+  return ways.reduce((a, b) => (ease(b) > ease(a) + 0.01 ? b : a));
+}
+
+/**
+ * What is printed on every side of a crate, and on its top as well (`hasTop`):
+ * `sign` draws it on a square of 100 by 100.
+ */
+export function printed(
+  at: At,
+  hasTop: boolean,
+  sign: () => ComponentChildren,
+): ComponentChildren {
+  const [left, right, top] = facesOf(at, 1 - 2 * BOX_INSET, 1) as [
+    OnFace,
+    OnFace,
+    OnFace,
+  ];
+  const faces = hasTop ? [left, right, readable(top)] : [left, right];
+  return faces.map((on, i) => {
+    const [o, u, v] = [on(0, 1), on(1, 1), on(0, 0)];
+    const flat = [u.x - o.x, u.y - o.y, v.x - o.x, v.y - o.y]
+      .map((d) => (d / 100).toFixed(4))
+      .join(" ");
+    return (
+      <g key={i} transform={`matrix(${flat} ${xy(o)})`}>
+        {sign()}
+      </g>
+    );
+  });
 }
 
 /** Flat on the top of a crate: a tap there pushes it this way. */

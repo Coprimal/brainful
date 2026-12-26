@@ -3,11 +3,12 @@ import { BOX_INSET, type Boxed } from "../../../core/room.ts";
 import { prefersStill } from "../../help/script.ts";
 import { facesOf, line, xy } from "../faces.ts";
 import type { At, IsoItem } from "../IsoPicture";
-import { Planks } from "../RoomPieces";
+import { Planks, printed } from "../RoomPieces";
 import "./rewind.css";
 
 // The faint copy of a crate at the place its last push took it from, the arrow
-// that leads there and the crate's key, drawn once for every type that has them.
+// that leads there, the crate's key, and the sign of such a crate where there are
+// others too, drawn once for every type that has them.
 
 const WIDE = 1 - 2 * BOX_INSET;
 /** So thin, somebody can stand in it. */
@@ -68,6 +69,26 @@ export function Key({ at, digit }: { at: At; digit: number }) {
     </g>
   );
 }
+
+/**
+ * On every side of a crate that goes back, and on its top while a tap there does
+ * it too: an arrow round to the left. `digit`: its key.
+ */
+export const BackSigns = (props: { at: At; digit: number; hasTop: boolean }) =>
+  printed(props.at, props.hasTop, () => {
+    const ring = "M35.700 29.500A25 25 0 1 1 25.400 54.300";
+    const head = "M23.400 38L30.500 16.900L46 38.700Z";
+    return (
+      <>
+        <path class="rewind-sign is-edge" d={ring + head} />
+        <path class="rewind-sign" d={ring} />
+        <path class="rewind-sign is-head" d={head} />
+        <text class="rewind-sign__key" x={50} y={62}>
+          {props.digit}
+        </text>
+      </>
+    );
+  });
 
 /** From the middle of a crate to the middle of its old place. */
 function Way({ from, to }: { from: Point; to: Point }) {

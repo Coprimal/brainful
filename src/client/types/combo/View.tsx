@@ -1,6 +1,8 @@
 import { useMemo, useRef } from "preact/hooks";
+import { DIRS } from "../../../core/room.ts";
 import {
   type ComboData,
+  FORCE,
   gameOf,
   type Hall,
   hallOf,
@@ -17,12 +19,15 @@ import {
   type Came,
   cameOf,
   cellOf,
+  crateLetter,
   facingOf,
+  forceOf,
   glidden,
   letterOn,
   under,
+  whyNot,
 } from "./logic.ts";
-import { itemsOf, topOf, Ways } from "./Shapes.tsx";
+import { Beam, itemsOf, topOf, Ways, WaysBack } from "./Shapes.tsx";
 
 addMessages({
   en: {
@@ -30,12 +35,33 @@ addMessages({
       "Challenge Rooms board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.",
     "combo.keys":
       "Challenge Rooms board. Arrow keys or W, A, S, D walk one step; {keys} uses the thing with that number; Backspace takes it back.",
+    "combo.shift": "With Shift the arrow keys use the magnet that way.",
     "combo.walk": "Walked.",
+    "combo.push": "Pushed a crate.",
+    "combo.pushed": "Pushed crate {n}.",
     "combo.glide": "Glided, cells: {n}.",
     "combo.thrown": "A spring threw you.",
     "combo.move": "Block {n} moved.",
     "combo.stuck": "Block {n} can't start: something is in its way.",
     "combo.turn": "Turned turntable {n}.",
+    "combo.up": "Crate {n} went up in a bubble.",
+    "combo.pop": "The bubble popped, crate {n} is down.",
+    "combo.back": "Crate {n} went back.",
+    "combo.ride": "Crate {n} went back with you on it.",
+    "combo.pulled": "The block came to you.",
+    "combo.driven": "The block flew away.",
+    "combo.none": "The magnet moves nothing that way.",
+    "combo.0.up": "The lifts with a diamond went up.",
+    "combo.0.down": "The lifts with a diamond went down.",
+    "combo.1.up": "The lifts with a ring went up.",
+    "combo.1.down": "The lifts with a ring went down.",
+    "combo.held": "Something on top holds this crate down.",
+    "combo.last": "The bubble can't pop: something stands on it.",
+    "combo.new": "This crate has no push to go back from.",
+    "combo.taken":
+      "The old place of this crate is not free, or not as high as it was.",
+    "combo.hidden": "Another block is in between.",
+    "combo.land": "There is no place to land that way.",
     "combo.gem": "Took a gem, {n} left.",
     "combo.sank": "The cell you left sank to height {z}.",
     "combo.at": "Row {row}, column {col}, height {z}.",
@@ -47,12 +73,33 @@ addMessages({
       "Bàn Phòng thử thách. Phím mũi tên hoặc W, A, S, D để đi từng bước; Backspace để lùi lại.",
     "combo.keys":
       "Bàn Phòng thử thách. Phím mũi tên hoặc W, A, S, D để đi từng bước; {keys} để dùng thứ mang số đó; Backspace để lùi lại.",
+    "combo.shift": "Giữ thêm Shift để dùng nam châm về hướng phím mũi tên.",
     "combo.walk": "Đã đi.",
+    "combo.push": "Đã đẩy thùng.",
+    "combo.pushed": "Đã đẩy thùng {n}.",
     "combo.glide": "Đã lượn {n} ô.",
     "combo.thrown": "Lò xo đã hất bạn đi.",
     "combo.move": "Khối {n} đã chạy.",
     "combo.stuck": "Khối {n} không chạy được: có thứ chắn đường.",
     "combo.turn": "Đã xoay bàn xoay số {n}.",
+    "combo.up": "Bong bóng đã nâng thùng {n} lên.",
+    "combo.pop": "Bong bóng vỡ, thùng {n} rơi xuống.",
+    "combo.back": "Thùng {n} đã quay về.",
+    "combo.ride": "Thùng {n} đã quay về, chở theo bạn.",
+    "combo.pulled": "Khối đã bay tới cạnh bạn.",
+    "combo.driven": "Khối đã bay ra xa.",
+    "combo.none": "Nam châm không dời được gì về hướng đó.",
+    "combo.0.up": "Các bệ hình thoi đã nâng lên.",
+    "combo.0.down": "Các bệ hình thoi đã hạ xuống.",
+    "combo.1.up": "Các bệ hình vòng tròn đã nâng lên.",
+    "combo.1.down": "Các bệ hình vòng tròn đã hạ xuống.",
+    "combo.held": "Thùng này đang bị thứ khác đè lên.",
+    "combo.last": "Bong bóng chưa vỡ được: có thứ khác đè lên nó.",
+    "combo.new": "Thùng này chưa có cú đẩy nào để quay về.",
+    "combo.taken":
+      "Chỗ cũ của thùng này chưa trống, hoặc không còn cao như trước.",
+    "combo.hidden": "Có khối khác chắn ở giữa.",
+    "combo.land": "Hướng đó không có chỗ nào để đáp xuống.",
     "combo.gem": "Đã lấy ngọc, còn {n}.",
     "combo.sank": "Ô vừa rời đi lún xuống độ cao {z}.",
     "combo.at": "Hàng {row}, cột {col}, độ cao {z}.",
@@ -61,10 +108,23 @@ addMessages({
   },
 });
 
-/** What is said of a thing with a number once it is used, or when it can't be. */
-const WORDS: Partial<Record<Mechanic, { did: string; refused?: string }>> = {
-  wheel: { did: "combo.turn" },
-  rails: { did: "combo.move", refused: "combo.stuck" },
+type Event = (hall: Hall, came: Came) => string | undefined;
+
+/** The box that a move made without a flight: pushed, or gone back. */
+const shifted = ({ before, move }: Came): number =>
+  move.state.boxes.findIndex((b, n) => b.cell !== before.boxes[n]?.cell);
+
+/** What is said of a mechanic that a move used; `{n}` is the letter. */
+const DID: Partial<Record<Mechanic, Event>> = {
+  wheel: () => "combo.turn",
+  rails: () => "combo.move",
+  bubble: (_, { move }) => (move.state.up < 0 ? "combo.pop" : "combo.up"),
+  rewind: (_, { before, move }) =>
+    before.at === move.state.at ? "combo.back" : "combo.ride",
+  magnet: ({ boxes }, { move }) =>
+    boxes[Number(Object.keys(move.trace.boxes)[0])]?.kind === "+"
+      ? "combo.pulled"
+      : "combo.driven",
 };
 
 export default function ComboView(props: ViewProps) {
@@ -80,10 +140,7 @@ function ComboBoard({ play, hall }: { play: ViewProps; hall: Hall }) {
   const t = useT();
   const game = useMemo(() => gameOf(hall), [hall]);
   const { hideAir } = usePrefs();
-  const wordsOf = (letter: string) => {
-    const tap = hall.taps.find((one) => one.letter === letter);
-    return tap && WORDS[tap.mechanic];
-  };
+  const hasBacks = hall.taps.some(({ mechanic }) => mechanic === "rewind");
 
   // Only a move forward is flown: Undo and Reset just set the walker back.
   // `null`: the first picture, of a play that is over already.
@@ -115,9 +172,16 @@ function ComboBoard({ play, hall }: { play: ViewProps; hall: Hall }) {
       State["walkers"][number],
     ];
     const z = heightOf(hall, state, me);
-    const words = wordsOf(letter);
+    const isStep = DIRS.some((dir) => dir === letter);
+    const pushed = isStep ? shifted(came) : -1;
+    const digit = crateLetter(hall, pushed);
     const did = [
-      words && t(words.did, { n: letter }),
+      ...uses.map((mechanic) => {
+        const words = DID[mechanic]?.(hall, came);
+        return words && t(words, { n: letter });
+      }),
+      pushed >= 0 &&
+        (digit ? t("combo.pushed", { n: digit }) : t("combo.push")),
       uses.includes("wind") &&
         t("combo.glide", { n: String(glidden(hall, came)) }),
       uses.includes("spring") && t("combo.thrown"),
@@ -126,6 +190,10 @@ function ComboBoard({ play, hall }: { play: ViewProps; hall: Hall }) {
     ].filter(Boolean);
     return [
       ...(did.length ? did : [t("combo.walk")]),
+      ...state.raised.map(
+        (isUp, n) =>
+          isUp !== before.raised[n] && t(`combo.${n}.${isUp ? "up" : "down"}`),
+      ),
       uses.includes("sink") &&
         t("combo.sank", { z: String(state.floor[was.cell]) }),
       t("combo.at", {
@@ -149,20 +217,31 @@ function ComboBoard({ play, hall }: { play: ViewProps; hall: Hall }) {
       h={hall.h}
       top={topOf(hall)}
       hasAir={hall.fans.length > 0}
-      name={
+      name={[
         keys.length
           ? t("combo.keys", { keys: keys.join(", ") })
-          : t("combo.board")
-      }
+          : t("combo.board"),
+        hall.hasMagnet && t("combo.shift"),
+      ]
+        .filter(Boolean)
+        .join(" ")}
       say={say}
       refused={(letter) => {
-        const { refused } = wordsOf(letter) ?? {};
-        return refused && t(refused, { n: letter });
+        if (forceOf(letter)) return t("combo.none");
+        const tap = hall.taps.find((one) => one.letter === letter);
+        return tap?.mechanic === "rails"
+          ? t("combo.stuck", { n: letter })
+          : undefined;
+      }}
+      why={(letter, state) => {
+        const reason = whyNot(hall, state, letter);
+        return reason && t(`combo.${reason}`);
       }}
       under={(state) => under(hall, state)}
       cellOf={(state, id) => cellOf(hall, state, id)}
       letterOfTap={(state, id) => letterOn(hall, state, id)}
       letterOfKey={(_, e) => (keys.includes(e.key) ? e.key : undefined)}
+      letterOfShift={hall.hasMagnet ? (dir) => FORCE[dir] : undefined}
       items={(look) =>
         itemsOf(hall, look.state, {
           dir: facingOf(hall, look.moves),
@@ -172,16 +251,33 @@ function ComboBoard({ play, hall }: { play: ViewProps; hall: Hall }) {
           isAirHidden: hideAir,
         })
       }
-      over={(view, look) =>
-        game.isWon(look.state) ? null : (
-          <Ways
-            key={look.moves}
-            hall={hall}
-            state={look.state}
-            came={cameBy(look)}
-            view={view}
-          />
-        )
+      over={(view, look) => (
+        <>
+          {!game.isWon(look.state) && (
+            <Ways
+              key={look.moves}
+              hall={hall}
+              state={look.state}
+              came={cameBy(look)}
+              view={view}
+            />
+          )}
+          <Beam hall={hall} state={look.state} bump={look.bump} view={view} />
+        </>
+      )}
+      ways={
+        // Only what goes back has a way that can be hidden: no switch without.
+        hasBacks
+          ? (view, look) => (
+              <WaysBack
+                hall={hall}
+                state={look.state}
+                came={cameBy(look)}
+                since={last.current.since}
+                view={view}
+              />
+            )
+          : undefined
       }
     />
   );

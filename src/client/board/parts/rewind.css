@@ -1,4 +1,4 @@
-/* The copy of a crate at its old place, its key and the way back (rewind.tsx),
+/* The copy of a crate at its old place, its key and sign, the way back (rewind.tsx),
    for every type that has them: colors only from --board-*; units are about
    1 px. */
 
@@ -62,6 +62,37 @@
 
 .isog-strip .rewind-way.is-edge {
   stroke-width: 9;
+}
+
+/* Printed on a crate, 100 units to a side: this one goes back */
+.rewind-sign {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 58%, var(--board-sym-a));
+  stroke-width: 8;
+  stroke-linejoin: round;
+}
+
+.rewind-sign.is-head {
+  fill: color-mix(in oklab, var(--board-ink) 58%, var(--board-sym-a));
+  stroke-width: 2;
+}
+
+.rewind-sign.is-edge {
+  stroke: var(--board-cell);
+  stroke-width: 16;
+}
+
+/* Its key, inside the arrow, once the keys are in use */
+.rewind-sign__key {
+  display: none;
+  fill: var(--board-ink);
+  font-size: 34px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+[data-kbd] .rewind-sign__key {
+  display: block;
 }
 
 /* The key of a crate, once the keys are in use */

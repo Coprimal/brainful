@@ -1,0 +1,54 @@
+{
+  "id": "cr-h03",
+  "type": "combo",
+  "difficulty": "hard",
+  "no": 11,
+  "prompt": {
+    "en": "Push the crates, send one back to its old place, turn the turntable and let the fan lift you. Take both gems, then reach the flag.",
+    "vi": "Đẩy các thùng, cho một thùng quay về chỗ cũ, xoay bàn xoay và nhờ quạt nâng bạn lên. Lấy cả hai viên ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "Don't drop into the two deep pits beside the gems: no way leads out of them.",
+      "vi": "Đừng rơi xuống hai cái hố sâu cạnh các viên ngọc: đã xuống đó thì không còn lối ra."
+    },
+    {
+      "en": "From the turntable and from the lower gem you get back only when a crate lies on the turntable's arm. So bring a crate onto the arm before you go there.",
+      "vi": "Từ bàn xoay và từ viên ngọc thấp hơn, bạn chỉ quay lại được khi có thùng nằm trên tay đỡ. Vì vậy hãy đưa một thùng lên tay đỡ trước khi sang đó."
+    },
+    {
+      "en": "To push a crate onto the arm, you have to stand where the plain crate is at the start. So push the plain crate away first.",
+      "vi": "Muốn đẩy một thùng lên tay đỡ, bạn phải đứng ở ô mà lúc đầu chiếc thùng thường đang nằm. Vì vậy hãy đẩy chiếc thùng thường đi chỗ khác trước."
+    }
+  ],
+  "data": {
+    "ground": [
+      "...23",
+      "...20",
+      "...03",
+      "32223",
+      "32303",
+      "01000"
+    ],
+    "items": [
+      ".....",
+      "...G.",
+      "....G",
+      "..C..",
+      ".B.S.",
+      "F..W."
+    ],
+    "wheels": [
+      {
+        "x": 1,
+        "y": 1,
+        "middle": 2,
+        "arms": "---0"
+      }
+    ]
+  }
+}
