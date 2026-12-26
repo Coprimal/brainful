@@ -92,6 +92,7 @@
   --straw: #bebe6e;
   --umber: #5a3c00;
   --mist: #82b4b4;
+  --bottle: #14503c;
 
   /* Neutrals */
   --page: #ffffff;
@@ -181,6 +182,7 @@
   --accent-combo: var(--straw);
   --accent-eras: var(--umber);
   --accent-echo: var(--mist);
+  --accent-ink: var(--bottle);
   --accent-chess: var(--royal);
 
   /* Spacing */

@@ -1,0 +1,119 @@
+/* The Days Ago guide: what happened to the paper in pictures and words, the
+   board with its drops, and a small paper beside each rule. */
+
+.inkg-idea {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* As large as drawn; smaller on a phone */
+.inkg-story {
+  align-self: center;
+  width: 100%;
+  max-width: 382px;
+}
+
+/* Only the words: the numbers on the drops are in cell units */
+.inkg-story > g > text {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: var(--weight-medium);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* The idea of the game, so it is larger than the rules */
+.inkg-idea dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.inkg-idea dl > div {
+  display: contents;
+}
+
+.inkg-idea dt {
+  font-weight: var(--weight-semibold);
+}
+
+.inkg-idea dd {
+  margin: 0;
+}
+
+/* As large as drawn */
+.inkg .isog {
+  width: 178px;
+}
+
+.inkg-demo {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible; /* the hand reaches below the drops */
+}
+
+/* The hand presses once it is there */
+.inkg-demo.is-down .demo-glove {
+  transform: scale(0.86);
+}
+
+/* As the drops of the game (view.css) */
+.inkg-pick rect {
+  fill: var(--board-cell);
+  stroke: var(--board-line-strong);
+}
+
+.inkg-pick.is-chosen rect {
+  fill: color-mix(in oklab, var(--board-accent) 16%, var(--board-cell));
+  stroke: var(--board-accent);
+  stroke-width: 2.5;
+}
+
+.inkg-pick.is-used rect {
+  fill: none;
+  stroke: none;
+}
+
+/* Rules: as wide as they are drawn (Guide.tsx) */
+.inkg-strip {
+  flex: none;
+  width: 160px;
+}
+
+/* Larger than in play, for the rules are about the numbers */
+.inkg-story .ink-drop,
+.inkg-strip .ink-drop {
+  transform: scale(1.25);
+}
+
+.inkg-arrow,
+.inkg-way,
+.inkg-days path {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* In cell units, on the ink */
+.inkg-way {
+  stroke: var(--board-cell);
+  stroke-width: 0.1;
+}
+
+/* The line under the board, in the colors it has there (view.css) */
+.inkg-days path {
+  stroke: color-mix(in oklab, var(--board-ink) 30%, var(--board-cell));
+}
+
+.inkg-knob {
+  fill: var(--board-cell);
+  stroke: color-mix(in oklab, var(--board-ink) 45%, var(--board-cell));
+  stroke-width: 1.5;
+}

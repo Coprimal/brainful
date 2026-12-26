@@ -1,0 +1,111 @@
+/* The drawings of Days Ago (Shapes.tsx), for the view and the guide. Colors
+   only from --board-* variables; units are cell units (1px is one cell inside
+   the board's SVG). */
+
+.ink-scene,
+.ink-drop {
+  pointer-events: none;
+}
+
+/* Blue or teal in every theme, so walls and errors stay apart from it */
+.ink-scene,
+.ink-drop,
+.ink-days {
+  --ink-color: var(--board-sym-b);
+  --ink-deep: color-mix(in oklab, var(--board-ink) 58%, var(--ink-color));
+}
+
+/* Today's ink. See-through, so that the mark of a hovered cell shows */
+.ink-today {
+  fill: color-mix(in oklab, var(--ink-color) 24%, transparent);
+}
+
+.ink-lines {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 11%, transparent);
+  stroke-width: 0.02;
+}
+
+/* ---- the ink of the drops that are placed ---- */
+
+/* As a whole: the days in it hide each other, and two spots are darker where
+   they overlap */
+.ink-spot {
+  opacity: 0.52;
+}
+
+.ink-spot__day {
+  fill: var(--ink-color);
+  stroke: var(--ink-deep);
+  stroke-width: 0.05;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+  /* A drop just placed: day after day, five in 320 ms */
+  animation: ink-spread var(--dur-press) var(--ease-out)
+    calc(var(--ink-day) * 1.25 * var(--stagger)) backwards;
+}
+
+.ink-spot__day.is-on {
+  opacity: 1;
+}
+
+@keyframes ink-spread {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* On clean paper: pale, only its line is in the color of an error */
+.ink-spill {
+  fill: color-mix(in oklab, var(--board-error-bg) 72%, transparent);
+  stroke: var(--board-error);
+  stroke-width: 0.045;
+  animation: fade-in var(--dur-base) var(--ease-out);
+}
+
+/* ---- drops ---- */
+
+.ink-fallen {
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+/* On the day shown it had not fallen yet */
+.ink-fallen.is-later {
+  opacity: 0.22;
+}
+
+.ink-drop__body {
+  fill: var(--ink-deep);
+  stroke: var(--board-cell);
+  stroke-width: 0.03;
+}
+
+.ink-drop.is-wrong .ink-drop__body {
+  fill: var(--board-error);
+}
+
+.ink-drop__no {
+  fill: var(--board-cell);
+  font-size: 0.34px;
+  font-weight: var(--weight-bold);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* On the line of days: it lies on the paper already */
+.ink-drop.is-used .ink-drop__body {
+  fill: none;
+  stroke: color-mix(in oklab, var(--ink-color) 45%, var(--board-cell));
+  stroke-dasharray: 0.07 0.05;
+}
+
+.ink-drop.is-used .ink-drop__no {
+  fill: color-mix(in oklab, var(--board-ink) 50%, var(--board-cell));
+  font-weight: var(--weight-medium);
+}
+
+.ink-sign {
+  display: block;
+  overflow: visible;
+}

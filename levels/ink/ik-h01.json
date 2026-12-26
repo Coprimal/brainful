@@ -1,0 +1,46 @@
+{
+  "id": "ik-h01",
+  "type": "ink",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Five drops of ink fell, and each spreads by one cell a day. Here is today's ink: find the cell where each drop fell. Ink from two drops can cover the same cell.",
+    "vi": "Có năm giọt mực đã rơi, mỗi ngày mỗi giọt loang thêm một ô. Đây là vệt mực hôm nay: hãy tìm ô mà mỗi giọt đã rơi xuống. Mực của hai giọt có thể phủ lên cùng một ô."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "When you are not sure, think one step ahead: if a drop fell in this cell, could the drops that are left still reach all the other ink? If not, it fell somewhere else.",
+      "vi": "Khi chưa chắc, hãy nghĩ trước một bước: nếu một giọt rơi ở ô này, các giọt còn lại có loang tới hết phần mực còn lại không? Nếu không, giọt đó đã rơi ở ô khác."
+    },
+    {
+      "en": "Two drops fell 1 day ago. One fell just to the right of the first inked cell in the fifth row from the top. The other inked the middle cell of the paper: an older drop would ink clean cells too.",
+      "vi": "Có hai giọt rơi cách đây 1 ngày. Một giọt rơi sát bên phải ô mực đầu tiên của hàng thứ năm từ trên xuống. Giọt kia loang tới ô chính giữa tờ giấy, vì giọt rơi sớm hơn sẽ loang cả ra ô không có mực."
+    },
+    {
+      "en": "So the last inked cell of the second row came from a drop that fell 2 days ago, two cells to its left. The other drop from 2 days ago fell near the bottom right corner, the oldest at the left edge.",
+      "vi": "Vậy ô mực cuối cùng của hàng thứ hai là của một giọt rơi cách đây 2 ngày, ở bên trái ô ấy hai ô. Giọt kia cũng rơi cách đây 2 ngày, gần góc dưới bên phải. Giọt rơi sớm nhất ở mép trái."
+    }
+  ],
+  "data": {
+    "rows": [
+      "oooo...",
+      "ooooo..",
+      "#ooo...",
+      ".oooo..",
+      ".oooo#.",
+      "..oooo#",
+      "....ooo"
+    ],
+    "ages": [
+      3,
+      2,
+      2,
+      1,
+      1
+    ]
+  }
+}

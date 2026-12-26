@@ -25,6 +25,7 @@ import { flags } from "./flags/entry.ts";
 import { fleet } from "./fleet/entry.ts";
 import { gems } from "./gems/entry.ts";
 import { hanoi } from "./hanoi/entry.ts";
+import { ink } from "./ink/entry.ts";
 import { jump } from "./jump/entry.ts";
 import { knight } from "./knight/entry.ts";
 import { labyrinth } from "./labyrinth/entry.ts";
@@ -217,6 +218,7 @@ export const clientTypes = {
   combo,
   eras,
   echo,
+  ink,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

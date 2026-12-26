@@ -1,0 +1,41 @@
+{
+  "id": "ik-e01",
+  "type": "ink",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Here is today's ink. Each day, a drop spreads by one cell up, down, left and right. Find the cell where each drop fell.",
+    "vi": "Đây là vệt mực hôm nay. Mỗi ngày, giọt mực loang thêm một ô lên trên, xuống dưới, sang trái và sang phải. Hãy tìm ô mà mỗi giọt mực đã rơi xuống."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "Look at the tips of today's ink, where it sticks out. Each tip came from a drop close by: 1 cell away if it fell 1 day ago, 2 cells away if it fell 2 days ago.",
+      "vi": "Hãy nhìn những chỗ vệt mực hôm nay nhô ra. Mực ở đó đến từ một giọt gần đấy: cách 1 ô nếu giọt rơi cách đây 1 ngày, cách 2 ô nếu giọt rơi cách đây 2 ngày."
+    },
+    {
+      "en": "The drop that fell 1 day ago has spread by only one cell, so it looks like a small plus sign. The inked cell in the bottom row is the lowest part of that plus.",
+      "vi": "Giọt rơi cách đây 1 ngày chỉ mới loang một ô, nên trông như một dấu cộng nhỏ. Ô có mực ở hàng dưới cùng chính là đầu dưới của dấu cộng đó."
+    },
+    {
+      "en": "So that drop fell right above the inked cell in the bottom row. All other ink came from the drop that fell 2 days ago: it inked the whole top row, 2 cells to its left and 2 cells to its right.",
+      "vi": "Vậy giọt đó rơi ngay phía trên ô có mực ở hàng dưới cùng. Phần mực còn lại là của giọt rơi cách đây 2 ngày: giọt này loang kín hàng trên cùng, 2 ô sang trái và 2 ô sang phải."
+    }
+  ],
+  "data": {
+    "rows": [
+      "ooooo",
+      ".ooo.",
+      ".oo..",
+      "ooo..",
+      ".o..."
+    ],
+    "ages": [
+      2,
+      1
+    ]
+  }
+}
