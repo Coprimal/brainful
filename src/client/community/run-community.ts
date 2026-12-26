@@ -99,7 +99,7 @@ export function communityRun(
       return id;
     },
 
-    async solve(playId, submission) {
+    async solve(playId, submission, _ms, guideMs) {
       state = { ...state, solvedBefore: true };
       for (const listener of [...listeners]) listener();
       const started = starts.get(playId);
@@ -109,7 +109,11 @@ export function communityRun(
       try {
         // Sent twice does no harm: the server keeps the first one.
         const result = await retry(
-          () => call("POST", `${path}/solve`, { submission }),
+          () =>
+            call("POST", `${path}/solve`, {
+              submission,
+              ...(guideMs ? { guideMs } : {}),
+            }),
           { tries: 3, wait },
         );
         const { ok } = Object(result) as { ok?: unknown };
