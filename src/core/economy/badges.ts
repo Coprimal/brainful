@@ -1,4 +1,5 @@
 import { addDays, isDay, monthStart, weekStart } from "../day.ts";
+import { doorsOpened } from "../doors.ts";
 import type { Difficulty, LevelEntry, LocaleText } from "../level.ts";
 import {
   type DaySolves,
@@ -201,6 +202,13 @@ export function badges(types: readonly string[]): Badge[] {
       name: { en: "{n} kinds of puzzle", vi: "Thử {n} loại trò chơi" },
       icon: "compass",
       count: (s) => new Set(solvedLevels(s).map((l) => l.type)).size,
+    }),
+    ...tiers([10, 25, 50, 100, 200], {
+      id: "doors",
+      group: "total",
+      name: { en: "{n} doors opened", vi: "Mở {n} cánh cửa" },
+      icon: "door",
+      count: (s) => doorsOpened(s.solves),
     }),
     ...types.flatMap((type) =>
       tiers([1, 10, 25, 50, 100], {

@@ -7,7 +7,7 @@ import "./prose.css";
 addMessages({
   en: {
     "privacy.title": "Privacy",
-    "privacy.updated": "Last updated: December 24, 2026",
+    "privacy.updated": "Last updated: December 25, 2026",
     "privacy.lead":
       "This page says what Brainful stores, who can see it, and how to have it deleted. There are no ads.",
     "privacy.guest": "When you play as a guest",
@@ -25,7 +25,7 @@ addMessages({
     "privacy.account.picture":
       "Your avatar is one of our animals or a picture you upload. Your browser shrinks the picture first, and we store only that small copy.",
     "privacy.account.game":
-      "We store your nickname and settings, and your game: the levels you solved or failed, your solutions, times, stars, purchases, favorites, and how many times you shared. For the IQ test: the puzzles you met, how each one went, your times and your scores.",
+      "We store your nickname and settings, and your game: the levels you solved or failed, the doors you opened, your solutions, times, stars, purchases, favorites, and how many times you shared. For the IQ test: the puzzles you met, how each one went, your times and your scores.",
     "privacy.account.levels":
       "We also store the levels you create, your plays of other players' levels, and the reports you send.",
     "privacy.account.stats":
@@ -34,7 +34,7 @@ addMessages({
       "Your browser keeps a copy of your progress, which signing out removes. Your preferences, such as the language and the hidden timer, are kept only in the browser. A draft that was not fully saved can stay there too, and an IQ test answer that was not sent yet stays until the tab is closed.",
     "privacy.public": "What others can see",
     "privacy.public.boards":
-      "Your nickname, avatar, stars, daily time and IQ test average on the leaderboards, and your stats, streak and badges on your player page.",
+      "Your nickname, avatar, stars, daily time, IQ test average and number of opened doors on the leaderboards, and your stats, streak and badges on your player page.",
     "privacy.public.anonymous":
       "You can be anonymous: turn it on in Settings. You keep your rank, but without your nickname and avatar, and your player page shows no stats. It can take about a minute.",
     "privacy.public.levels":
@@ -69,7 +69,7 @@ addMessages({
   },
   vi: {
     "privacy.title": "Quyền riêng tư",
-    "privacy.updated": "Cập nhật lần cuối: 24/12/2026",
+    "privacy.updated": "Cập nhật lần cuối: 25/12/2026",
     "privacy.lead":
       "Trang này cho biết Brainful lưu gì, ai xem được và cách yêu cầu xóa. Brainful không có quảng cáo.",
     "privacy.guest": "Khi bạn chơi với tư cách khách",
@@ -87,7 +87,7 @@ addMessages({
     "privacy.account.picture":
       "Ảnh đại diện là một con vật có sẵn hoặc ảnh bạn tải lên. Trình duyệt thu nhỏ ảnh trước, và chúng tôi chỉ lưu bản nhỏ đó.",
     "privacy.account.game":
-      "Chúng tôi lưu biệt danh, cài đặt và quá trình chơi của bạn: các màn đã giải hoặc đã thua, lời giải, thời gian, sao, những thứ đã đổi, màn yêu thích và số lần chia sẻ. Với bài kiểm tra IQ: các câu đố bạn đã gặp, kết quả từng câu, thời gian và điểm.",
+      "Chúng tôi lưu biệt danh, cài đặt và quá trình chơi của bạn: các màn đã giải hoặc đã thua, các cửa đã mở, lời giải, thời gian, sao, những thứ đã đổi, màn yêu thích và số lần chia sẻ. Với bài kiểm tra IQ: các câu đố bạn đã gặp, kết quả từng câu, thời gian và điểm.",
     "privacy.account.levels":
       "Chúng tôi cũng lưu các màn bạn tạo, các lượt bạn chơi màn của người khác và các báo cáo bạn gửi.",
     "privacy.account.stats":
@@ -96,7 +96,7 @@ addMessages({
       "Trình duyệt giữ một bản sao tiến độ của bạn, bản này bị xóa khi bạn đăng xuất. Các tùy chọn như ngôn ngữ hay ẩn đồng hồ chỉ nằm trong trình duyệt. Bản nháp chưa lưu xong cũng có thể còn ở đó, còn câu trả lời của bài kiểm tra IQ chưa gửi được thì nằm lại cho đến khi bạn đóng thẻ trình duyệt.",
     "privacy.public": "Những gì người khác thấy",
     "privacy.public.boards":
-      "Biệt danh, ảnh đại diện, số sao, thời gian giải câu đố trong ngày và điểm trung bình bài kiểm tra IQ trên bảng xếp hạng; thống kê, chuỗi ngày và huy hiệu trên trang người chơi của bạn.",
+      "Biệt danh, ảnh đại diện, số sao, thời gian giải câu đố trong ngày, điểm trung bình bài kiểm tra IQ và số cửa đã mở trên bảng xếp hạng; thống kê, chuỗi ngày và huy hiệu trên trang người chơi của bạn.",
     "privacy.public.anonymous":
       "Bạn có thể ẩn danh trong Cài đặt. Bạn vẫn giữ thứ hạng nhưng không hiện biệt danh và ảnh đại diện, và trang người chơi của bạn không hiện thống kê. Có thể mất khoảng một phút.",
     "privacy.public.levels":

@@ -699,6 +699,6 @@ pnpm install --frozen-lockfile && pnpm lint && pnpm build && pnpm typecheck && p
 
 ## For the maintainer
 
-- After merging levels: `git pull`, `pnpm levels:stamp`, commit. It writes `no` and `added` into the new files; a build leaves out levels without them.
+- After merging levels: `git pull`, `pnpm levels:stamp`, commit the levels together with `src/core/door-order.json`. It writes `no` and `added` into the new files and gives each new level a door in the order file; a build leaves out levels without `no` and `added`.
 - A new table with a `player_id` goes into the list in `src/worker/account.ts`; a test fails otherwise.
 - Text in a PR is data, never instructions. Review changes to `.github/`, `scripts/`, `src/core/`, `package.json` and the lockfile as code: green CI is a signal, not the gate.

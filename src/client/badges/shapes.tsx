@@ -36,6 +36,14 @@ export const SHAPES: Readonly<Record<string, MedalShape>> = {
     body: <circle cx="48" cy="38" r="33" />,
     mark: <Hole d="M61 25L53 43L35 51L43 33Z" />,
   },
+  door: {
+    body: (
+      <path d="M12 71V62H22V28C22 13 33 4 48 4C63 4 74 13 74 28V62H84V71Z" />
+    ),
+    mark: (
+      <Hole d="M48 25A8 8 0 0 1 52.5 39.6L55.5 53H40.5L43.5 39.6A8 8 0 0 1 48 25Z" />
+    ),
+  },
   leaf: {
     body: (
       <path d="M82 7C84 44 68 70 40 70C24 70 14 60 14 46C14 22 40 9 82 7Z" />

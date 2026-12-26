@@ -26,6 +26,8 @@ type Props = {
   balance: number;
   /** Solved or hinted before: there is no no-hint star left to lose. */
   noHintGone: boolean;
+  /** How many hints are left, as a text, when they are limited. */
+  left?: string;
   /** Pays for the hint; false when it could not. */
   onTake(): Promise<boolean>;
   /** `taken`: show the hint now, the sheet is gone. */
@@ -33,7 +35,13 @@ type Props = {
 };
 
 /** Asks before a hint costs a star; without enough stars, says how to earn. */
-export function HintSheet({ balance, noHintGone, onTake, onClose }: Props) {
+export function HintSheet({
+  balance,
+  noHintGone,
+  left,
+  onTake,
+  onClose,
+}: Props) {
   const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   const taken = useRef(false);
@@ -96,6 +104,7 @@ export function HintSheet({ balance, noHintGone, onTake, onClose }: Props) {
           <h2 id="hint-title" class="hint__title">
             {t(enough ? "hint.title" : "hint.noStars")}
           </h2>
+          {left && <p class="note">{left}</p>}
           {enough ? (
             !noHintGone && (
               <p class="note">

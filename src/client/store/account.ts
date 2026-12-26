@@ -1,4 +1,5 @@
 import { isDay, utcDay } from "../../core/day.ts";
+import { doorNo } from "../../core/doors.ts";
 import { balance } from "../../core/economy/ledger.ts";
 import { MAX_FREEZES } from "../../core/economy/rules.ts";
 import { type Earned, earnedOf } from "../../core/economy/solve.ts";
@@ -256,13 +257,20 @@ export function createAccount(deps: {
       // Gone on the second try: the first one was the solve.
       await sync().catch(() => {});
       const { daySolves, solves, ledger } = state;
-      if (!daySolves[utcDay(now())]?.includes(play.levelId)) {
+      // An account's days hold no door. One opened before counts as saved, which
+      // costs nothing: it is practice, and only new rows are shown as earned.
+      const { levelId } = play;
+      const saved =
+        doorNo(levelId) === null
+          ? daySolves[utcDay(now())]?.includes(levelId)
+          : Object.hasOwn(solves, levelId);
+      if (!saved) {
         return { ok: false, reason: "network" };
       }
       const rows = ledger.filter((e) => e.kind === "earn" && !before.has(e.id));
       return {
         ok: true,
-        earned: earnedOf(rows, solves[play.levelId]?.hinted ?? false),
+        earned: earnedOf(rows, solves[levelId]?.hinted ?? false),
       };
     },
 

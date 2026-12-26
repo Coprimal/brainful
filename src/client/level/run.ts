@@ -51,6 +51,11 @@ export type Run = {
   back?: string;
   /** The text of the back link, a message; else only its arrow. */
   backLabel?: string;
+  /**
+   * The path to share, when the level's own must stay unknown: then nothing
+   * leads to the level or its type either.
+   */
+  page?: string;
   card: RunCard;
   /** A new badge's party waits for this solve. */
   badges: boolean;
@@ -73,6 +78,8 @@ export type Run = {
   markPlayed(): void;
   /** How the n-th hint (from 1) is paid. */
   hint: "free" | ((n: number) => Promise<SpendResult>);
+  /** All the hints it ever gives: then none is shown again after a reset. */
+  maxHints?: number;
 
   // Without one of these, its button is not there.
   extendTime?(playId: string): Promise<SpendResult>;

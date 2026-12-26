@@ -20,6 +20,7 @@ addMessages({
     "public.private": "This player keeps their stats private.",
     "public.stars": "Stars earned",
     "public.solved": "Levels solved",
+    "public.doors": "Doors opened",
     "public.streak": "Day streak",
     "public.best": "Best streak",
     "public.levels": "Published levels",
@@ -31,6 +32,7 @@ addMessages({
     "public.private": "Người chơi này không công khai thống kê.",
     "public.stars": "Sao đã kiếm",
     "public.solved": "Màn đã giải",
+    "public.doors": "Cửa đã mở",
     "public.streak": "Chuỗi ngày",
     "public.best": "Chuỗi dài nhất",
     "public.levels": "Màn đã đăng",
@@ -104,8 +106,8 @@ function Totals({ stats }: { stats: Stats | undefined }) {
   const t = useT();
   if (!stats) {
     return (
-      <div class="stats" aria-busy="true">
-        {[1, 2, 3, 4].map((n) => (
+      <div class="stats public__stats" aria-busy="true">
+        {[1, 2, 3, 4, 5].map((n) => (
           <div key={n} class="skel public__wait" />
         ))}
       </div>
@@ -114,7 +116,7 @@ function Totals({ stats }: { stats: Stats | undefined }) {
   if (Object.keys(stats).length === 0) {
     return <p class="note">{t("public.private")}</p>;
   }
-  const { stars, solved, streak } = stats;
+  const { stars, solved, doors, streak } = stats;
   const tiles = [
     ["star", "public.stars", stars],
     [
@@ -122,13 +124,14 @@ function Totals({ stats }: { stats: Stats | undefined }) {
       "public.solved",
       solved && solved.easy + solved.medium + solved.hard,
     ],
+    ["flag", "public.doors", doors],
     ["flame", "public.streak", streak?.current],
     ["trophy", "public.best", streak?.best],
   ] as const;
   const shown = tiles.filter(([, , value]) => value !== undefined);
   if (shown.length === 0) return null; // only other parts
   return (
-    <dl class="stats">
+    <dl class="stats public__stats">
       {shown.map(([icon, label, value]) => (
         <div key={label} class="stats__item">
           <dt>

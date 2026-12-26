@@ -1,6 +1,7 @@
 import { env as testEnv } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { addDays, utcDay } from "../../src/core/day.ts";
+import { doorId } from "../../src/core/doors.ts";
 import { trio } from "../../src/core/economy/daily.ts";
 import {
   freezeSpend,
@@ -9,6 +10,7 @@ import {
 } from "../../src/core/economy/ledger.ts";
 import { SOLVE_STARS, STREAK_STARS } from "../../src/core/economy/rules.ts";
 import type { Level } from "../../src/core/level.ts";
+import { levelOf } from "../../src/worker/doors.ts";
 import { allLevels } from "../../src/worker/levels.ts";
 import {
   giveStars,
@@ -46,6 +48,14 @@ const isImported = async (cookie: string, id: string) =>
   )
     .bind(await idOf(cookie), id)
     .first("imported")) === 1;
+
+const behind = (n: number) => {
+  const level = levelOf(doorId(n));
+  if (!level) throw new Error(`no door ${n}`);
+  return level;
+};
+const doors = (...ns: number[]) =>
+  Object.fromEntries(ns.map((n) => [doorId(n), solve(behind(n))]));
 
 describe("import", () => {
   it("takes the solves that check out and refuses the rest", async () => {
@@ -181,6 +191,45 @@ describe("import", () => {
     const own = await signIn("Own trio");
     for (const l of three) await play(own, l);
     expect(await isImported(own, `trio:${TODAY}`)).toBe(false);
+  });
+
+  it("opens doors in their order and pays each level once", async () => {
+    const cookie = await signIn("Guest doors");
+    const { id } = behind(1);
+    const body = {
+      solves: { ...doors(3, 1, 2), [id]: solve(behind(1)) },
+      daySolves: { [TODAY]: [doorId(1), id, doorId(4)] },
+    };
+    const result = await send(cookie, body);
+    expect(result).toEqual({
+      accepted: [id, doorId(1), doorId(2), doorId(3)],
+      refused: [],
+      droppedSpends: 0,
+    });
+    const now = await progress(cookie);
+    expect(now.balance).toBe(stars(behind(1), behind(2), behind(3)));
+    expect(Object.keys(now.solves)).toHaveLength(6);
+    expect(now.daySolves).toEqual({ [TODAY]: [id] });
+    expect(await send(cookie, body)).toEqual(result);
+    expect(await progress(cookie)).toEqual(now);
+  });
+
+  it("takes the account's next door, also past those of guests", async () => {
+    const cookie = await signIn("Door 4");
+    await send(cookie, { solves: doors(1, 2, 3) });
+    expect(await send(cookie, { solves: doors(4) })).toMatchObject({
+      accepted: [doorId(4)],
+      refused: [],
+    });
+  });
+
+  it("refuses a door past the next one", async () => {
+    const cookie = await signIn("Door too far");
+    expect(await send(cookie, { solves: doors(1, 3) })).toMatchObject({
+      accepted: [doorId(1)],
+      refused: [doorId(3)],
+    });
+    expect((await progress(cookie)).solves).not.toHaveProperty(doorId(3));
   });
 
   it("refuses a body of the wrong shape or over 16 KB", async () => {
