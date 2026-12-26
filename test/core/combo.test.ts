@@ -626,7 +626,7 @@ describe("combo", () => {
     ["not-together", flat(["S1...F"], { ...turntable(), water: 0 })],
     ["lift-without-weight", flat(["SpP>.F"], { up: 1 })],
     ["mechanic-count", flat(["S.B..F"])],
-    ["mechanic-count", flat(["SBOC>F", "W....."])],
+    ["mechanic-count", flat(["SBOC>F", "W....."], soft("......", ".#...."))],
   ])("refuses a room: %s", (reason, data) => {
     expect(levelProblem(data)).toBe(reason);
     expect(schema.safeParse(data).success).toBe(false);
@@ -637,7 +637,9 @@ describe("combo", () => {
       // The water is as high as the floor of the walker.
       flat(["S2B..F"], { ...high("100000"), water: 1 }),
       nine("12...."),
-      // Four mechanics; a crate, a lift and a block as high as they may be.
+      // Five mechanics.
+      flat(["SBOC>F", "W....."]),
+      // A crate, a lift and a block as high as they may be.
       flat(["SPpBCF"], { ...high("010220"), up: 2, ...blocks({ z: 2 }) }),
     ])
       expect(levelProblem(data)).toBeUndefined();

@@ -126,7 +126,7 @@ As a guide to sizes:
 | `chess` | Mate in 1 on 4×4 or 5×5; at most 4 moves give check, and the wrong ones let the king step away or take the piece | Mate in 2: the first move is a check, and the king has one or two squares to go to | Mate in 3, or in 2 with a first move that gives no check |
 | `faces` | 2×2×2, one turn away | 2×2×2, two turns; somebody who only tries needs about 20 tries | 3×3×3 with four turns that touch different layers, the middle one among them, or 2×2×2 with ten turns and more; always turning what sets the most sides right leads nowhere |
 | `tetra` | one row turned, no tip | two rows; somebody who only tries, and leaves the tips alone, needs about 50 tries | four rows with no side done on the way until late, or fully mixed with a tip or two twisted; always turning what sets the most right leads nowhere |
-| `combo` | 4×4 or 5×5, 2 mechanics; at most 10 moves with 3 uses of them, no way into a dead end; somebody who only tries needs 1 to 3 tries | 5×5, at most 6×6, 2 or 3 mechanics; about 13 to 15 moves, 4 to 7 points where one must choose, about 12 to 25 tries | at most 6×6, 3 or 4 mechanics; about 20 moves and more, about 10 points where one must choose and more, about 160 tries and more |
+| `combo` | 4×4 or 5×5, 2 mechanics; at most 10 moves with 3 uses of them, no way into a dead end; somebody who only tries needs 1 to 3 tries | 5×5, at most 6×6, 2 or 3 mechanics; about 13 to 17 moves, 4 to 6 points where one must choose, about 10 to 25 tries | at most 6×6, 3 to 5 mechanics; about 20 to 30 moves, 7 points where one must choose and more, mostly over 150 tries |
 | `eras` | 4×4, 1 crate; 8 moves with one push in the past, and no way into a dead end | 5×5, 1 crate; about 7 pushes, 3 of them in the past, 17 moves, and a third of the positions are lost | up to 6×6, 2 crates that are both needed; about 12 pushes, 35 moves and more, and a third of the positions are lost |
 
 ### The puzzle data
@@ -613,7 +613,7 @@ A row must follow a rule of this list, from the plainest to the hardest, and eve
 { "mix": ["0b+", "2r+"] }
 ```
 
-**`combo`** (Challenge Rooms): 2 to 4 mechanics of the other walking types in one room, all of them needed: there must be no way with any single one left out, or the check refuses the level (`[idle]`). Up to 6 rows and columns. `ground` holds the height of each cell, 0 to 3, and `.` in the 3×3 square of a turntable. `items` has `.` for nothing and:
+**`combo`** (Challenge Rooms): 2 to 5 mechanics of the other walking types in one room, all of them needed: there must be no way with any single one left out, or the check refuses the level (`[idle]`). Up to 6 rows and columns. `ground` holds the height of each cell, 0 to 3, and `.` in the 3×3 square of a turntable. `items` has `.` for nothing and:
 
 - one `S` (the start) and one `F` (the flag), or two of each for two walkers as in `twins`, and at most 3 gems `G`;
 - at most 3 boxes, none on a floor of height 3: `B` a plain crate as in `climb`, `O` a crate for the bubble, `C` a crate that goes back as in `rewind`, `+` and `-` metal blocks as in `magnet`;
@@ -623,6 +623,8 @@ A row must follow a rule of this list, from the plainest to the hardest, and eve
 The other fields are there only when the room has what they are about. `water` (0 to 2) is the level at the start and goes with valves; no walker starts under it. `up` (1 or 2) goes with lifts, and none rises above height 3. `soft` has a `#` for each of at most 8 cells that sink, as in `sink`. `rails` lists at most 4 rails and `wheels` one turntable, written as in `rails` and `wheel`; no block has its foot above height 2 at either end. Soft cells, rails and the turntable never share a cell, no two rails do, and no item stands on any of them. Two walkers don't go with metal or fans, nor valves with a turntable; lifts need a crate, metal or a second walker to press the plate.
 
 One walks level, one step up (also in a room with valves, unlike in `water`), or down from any height, and with a fan in the room glides off edges as in `wind`. Walkers and crates float on water, metal and blocks on rails do not; valves, fans, springs, gems and flags work only dry. No crate and no metal comes onto a flag, a valve, a fan, a spring or a gem that is still there, and a crate that can't be pushed is climbed. What stands on an arm of the turntable or on a block goes along with it, and a `C` that is carried sideways forgets its last push. A plate is pressed by what touches it, so not by a crate in its bubble or afloat. The answer is `moves`: `U`, `D`, `L` and `R` for a step, `u`, `d`, `l` and `r` for the way the magnet points, and a digit for a tap. The digits count from 1: the crates `O` and `C` in reading order, then the rails and the turntable as listed, then the valves in reading order, 9 at most. Keep a level at 2,300 positions or fewer, or hints are slow on a phone: count every position that can be reached, but don't go on from a won one.
+
+To make such a level, start with two mechanics and change the room until both are needed: `[idle]` tells you when one is not. Then add one thing at a time and check again after each. A room for three or more that is made in one go nearly always has a way around one of them. Two walkers together with other things belong on a hard level.
 
 ```json
 {

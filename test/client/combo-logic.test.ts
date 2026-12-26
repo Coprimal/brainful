@@ -5,16 +5,24 @@ import e03 from "../../levels/combo/cr-e03.json";
 import e04 from "../../levels/combo/cr-e04.json";
 import e05 from "../../levels/combo/cr-e05.json";
 import e06 from "../../levels/combo/cr-e06.json";
+import e07 from "../../levels/combo/cr-e07.json";
+import e08 from "../../levels/combo/cr-e08.json";
 import h01 from "../../levels/combo/cr-h01.json";
 import h02 from "../../levels/combo/cr-h02.json";
 import h03 from "../../levels/combo/cr-h03.json";
 import h04 from "../../levels/combo/cr-h04.json";
+import h05 from "../../levels/combo/cr-h05.json";
+import h06 from "../../levels/combo/cr-h06.json";
+import h07 from "../../levels/combo/cr-h07.json";
+import h08 from "../../levels/combo/cr-h08.json";
 import m01 from "../../levels/combo/cr-m01.json";
 import m02 from "../../levels/combo/cr-m02.json";
 import m03 from "../../levels/combo/cr-m03.json";
 import m04 from "../../levels/combo/cr-m04.json";
 import m05 from "../../levels/combo/cr-m05.json";
 import m06 from "../../levels/combo/cr-m06.json";
+import m07 from "../../levels/combo/cr-m07.json";
+import m08 from "../../levels/combo/cr-m08.json";
 import { createHints, stateOf } from "../../src/client/board/room.ts";
 import { adjacentDir } from "../../src/client/board/steps.ts";
 import { guideOf } from "../../src/client/types/combo/guide-data.ts";
@@ -36,6 +44,7 @@ import {
   type Hall,
   hallOf,
   levelProblem,
+  MECHANICS,
   mechanicsOf,
   type State,
 } from "../../src/core/types/combo-sim.ts";
@@ -57,6 +66,14 @@ const LEVELS = [
   m05,
   m06,
   h04,
+  e07,
+  e08,
+  m07,
+  m08,
+  h05,
+  h06,
+  h07,
+  h08,
 ];
 
 const ON_WHEEL: ComboData = {
@@ -83,6 +100,11 @@ const ROOMS: readonly [name: string, canLose: boolean, data: ComboData][] = [
   ["cr-m04", true, m04.data],
   ["cr-h02", true, h02.data],
   ["cr-h03", true, h03.data],
+  ["cr-e08", false, e08.data as ComboData],
+  ["cr-m07", true, m07.data],
+  ["cr-m08", true, m08.data],
+  ["cr-h06", true, h06.data],
+  ["cr-h07", true, h07.data as ComboData],
   [
     "a rail that goes up and a fan",
     true,
@@ -140,6 +162,9 @@ const WATER_ROOMS: typeof ROOMS = [
   ["cr-m05", true, m05.data],
   ["cr-m06", true, m06.data],
   ["cr-h04", true, h04.data as ComboData],
+  ["cr-e07", false, e07.data],
+  ["cr-h05", false, h05.data],
+  ["cr-h08", false, h08.data],
   [
     "water and rails",
     false,
@@ -296,7 +321,7 @@ describe("the combo levels", () => {
   const COUNTS: Record<string, number[]> = {
     easy: [2],
     medium: [2, 3],
-    hard: [3, 4],
+    hard: [3, 4, 5],
   };
 
   it.each(LEVELS)("$id: is as large as its difficulty allows", (level) => {
@@ -306,6 +331,22 @@ describe("the combo levels", () => {
     // More would make the hints slow on a phone.
     expect(reached(game).length).toBeLessThanOrEqual(2_300);
     if (level.difficulty === "easy") expect(lostIn(game)).toEqual([]);
+  });
+
+  it("are a set with some of everything", () => {
+    const sets = LEVELS.map(({ data }) => mechanicsOf(data as ComboData));
+    const names = sets.map((set) => set.join("+"));
+    expect(new Set(names).size).toBe(names.length);
+    for (const mechanic of MECHANICS)
+      expect(
+        sets.filter((set) => set.includes(mechanic)).length,
+        mechanic,
+      ).toBeGreaterThanOrEqual(4);
+    for (const difficulty of Object.keys(COUNTS))
+      expect(
+        LEVELS.filter((level) => level.difficulty === difficulty).length,
+        difficulty,
+      ).toBeGreaterThanOrEqual(8);
   });
 });
 

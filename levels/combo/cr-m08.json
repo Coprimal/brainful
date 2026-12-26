@@ -1,0 +1,59 @@
+{
+  "id": "cr-m08",
+  "type": "combo",
+  "difficulty": "medium",
+  "no": 20,
+  "prompt": {
+    "en": "Lift the crate with a bubble, turn the turntable and let the cell with dots sink. Take the gem, then reach the flag.",
+    "vi": "Dùng bong bóng nâng thùng, xoay bàn xoay và làm ô có chấm lún xuống. Lấy ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "You get to the gem and to the flag only over the high walls, and they stand two steps above the place where you start. What can be a step in between?",
+      "vi": "Phải lên được những bức tường cao mới tới được viên ngọc và lá cờ, mà tường cao hơn chỗ xuất phát hai bậc. Cái gì làm được bậc ở giữa?"
+    },
+    {
+      "en": "Get over the turntable to the crate. Once a bubble has lifted it, its top is only one step below the wall beside it.",
+      "vi": "Hãy qua bàn xoay để sang chỗ chiếc thùng. Khi bong bóng đã nâng thùng lên, nóc thùng chỉ còn thấp hơn bức tường cạnh nó một bậc."
+    },
+    {
+      "en": "You get out of the gem's hole only over the cell with dots, once it has sunk. So go in over that cell: it sinks as you leave it. In the hole while it still has both dots, you are stuck.",
+      "vi": "Chỉ ra khỏi cái hố có viên ngọc được qua ô có chấm, khi ô đó đã lún. Vì vậy hãy đi qua ô đó mà xuống: bạn rời đi là nó lún. Đã ở dưới hố mà ô đó còn đủ hai chấm thì bạn bị kẹt."
+    }
+  ],
+  "data": {
+    "ground": [
+      "32123",
+      "30323",
+      "3...3",
+      "1...0",
+      "1...0"
+    ],
+    "items": [
+      "...F.",
+      ".G...",
+      ".....",
+      "S...O",
+      "....."
+    ],
+    "soft": [
+      ".#...",
+      ".....",
+      ".....",
+      ".....",
+      "....."
+    ],
+    "wheels": [
+      {
+        "x": 2,
+        "y": 3,
+        "middle": 1,
+        "arms": "-301"
+      }
+    ]
+  }
+}

@@ -325,7 +325,7 @@ const oneOf = (ways: readonly Dir[], last: string): Dir | undefined =>
  *
  * With two walkers the cell of one can be a step for the other, so a tap on a
  * walker uses what it stands on. Beside both in different ways a cell means the
- * way of the move before, `last`.
+ * way of the last step, `last`.
  */
 export function letterOn(
   hall: Hall,
@@ -418,15 +418,6 @@ export function sentOf(hall: Hall, state: State): boolean[] {
     );
   });
 }
-
-/** How many flags have a walker on them, dry. */
-export const flagsTaken = ({ flags }: Hall, state: State): number =>
-  flags.filter((flag) =>
-    state.walkers.some(
-      ({ cell, z }) =>
-        cell === flag && z === state.floor[cell] && isDry(state, cell),
-    ),
-  ).length;
 
 // ---- refused moves ------------------------------------------------------
 

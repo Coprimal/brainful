@@ -3,6 +3,7 @@ import { DIRS } from "../../../core/room.ts";
 import {
   type ComboData,
   FORCE,
+  flagged,
   gameOf,
   type Hall,
   hallOf,
@@ -23,7 +24,6 @@ import {
   cellOf,
   crateLetter,
   facingOf,
-  flagsTaken,
   forceOf,
   glidden,
   hasWater,
@@ -239,7 +239,7 @@ function ComboBoard({ play, hall }: { play: ViewProps; hall: Hall }) {
       ...state.walkers.flatMap((me) => placeOf(state, me)),
       state.walkers.length > 1 &&
         t("combo.flags", {
-          n: String(flagsTaken(hall, state)),
+          n: String(flagged(hall, state)),
           all: String(hall.flags.length),
         }),
     ]

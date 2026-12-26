@@ -80,7 +80,7 @@ type Props<State> = {
   /**
    * The move of a tap, before the one to a neighbor cell; null: no move. What
    * moves when tapped must leave a way to step onto it with the mouse alone.
-   * `last`: the letter of the move before, or "".
+   * `last`: the last step in any direction, whatever was tapped since, or "".
    */
   letterOfTap?: (
     state: State,
@@ -233,7 +233,7 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
 
   /** The letter of a tap; one on the walker means what it stands on. */
   const letterAt = (state: State, id: string) => {
-    const last = now.current.slice(-1);
+    const last = now.current.replace(/[^UDLR]/g, "").slice(-1);
     if (id !== "walker") return props.letterOfTap?.(state, id, last);
     const under = props.under(state);
     return typeof under === "string"

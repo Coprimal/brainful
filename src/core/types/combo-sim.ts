@@ -325,7 +325,7 @@ const OFF: Record<Mechanic, (hall: Hall) => Partial<Hall>> = {
 // ---- what a level may have ----------------------------------------------
 
 const MIN_MECHANICS = 2;
-const MAX_MECHANICS = 4;
+const MAX_MECHANICS = 5;
 const MAX_GEMS = 3;
 const MAX_WALKERS = 2;
 /** Loose crates and metal. */
@@ -637,7 +637,7 @@ function taken(s: State): State {
 }
 
 /** How many flags have a walker on them. */
-const flagged = ({ flags }: Hall, s: State): number =>
+export const flagged = ({ flags }: Hall, s: State): number =>
   flags.filter((flag) =>
     s.walkers.some((o) => o.cell === flag && isOnFloor(s, o)),
   ).length;

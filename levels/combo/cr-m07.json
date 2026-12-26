@@ -1,0 +1,45 @@
+{
+  "id": "cr-m07",
+  "type": "combo",
+  "difficulty": "medium",
+  "no": 19,
+  "prompt": {
+    "en": "Push the crate, pull the metal block with your magnet and let the lift go up. Then reach the flag.",
+    "vi": "Đẩy thùng, dùng nam châm hút khối kim loại và cho bệ nâng lên cao. Sau đó tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "The flag stands two steps above the deep ground beside it. You get up there only from the top of the crate, and for that the crate has to lie right beside the flag.",
+      "vi": "Lá cờ cao hơn chỗ trũng ngay cạnh nó hai bậc. Chỉ từ nóc thùng bạn mới lên đó được, và muốn vậy thùng phải nằm ngay cạnh lá cờ."
+    },
+    {
+      "en": "Don't drop into the hole beside the highest corner of the board: no way leads out of it.",
+      "vi": "Đừng nhảy xuống cái hố cạnh góc cao nhất của bàn: đã xuống đó thì không còn lối ra."
+    },
+    {
+      "en": "On its way to the flag, the crate drops onto the lift. You can push it on only while the lift is up, but then you can't stand on the plate yourself. What else can press it?",
+      "vi": "Trên đường tới lá cờ, thùng rơi xuống bệ nâng. Chỉ khi bệ ở trên cao bạn mới đẩy tiếp được, mà lúc đó bạn không thể tự đứng trên nút. Còn vật gì đè lên nút được?"
+    }
+  ],
+  "data": {
+    "ground": [
+      "30222",
+      "22222",
+      "00213",
+      "20012",
+      "22012"
+    ],
+    "items": [
+      ".....",
+      "..p.+",
+      "..B..",
+      "..P..",
+      ".F.S."
+    ],
+    "up": 1
+  }
+}

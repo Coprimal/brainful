@@ -1,0 +1,62 @@
+{
+  "id": "cr-h05",
+  "type": "combo",
+  "difficulty": "hard",
+  "no": 21,
+  "prompt": {
+    "en": "One press moves you both. Climb onto a head, turn the turntable and let the cell with dots sink, then bring each one to a flag.",
+    "vi": "Mỗi lần nhấn, cả hai cùng đi. Leo lên đầu bạn kia, xoay bàn xoay và làm ô có chấm lún xuống, rồi đưa mỗi bạn tới một lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "The higher flag stands three steps high. The only way up there is from the other one's head, while the other one stands at the lower flag.",
+      "vi": "Lá cờ cao hơn ở độ cao ba bậc. Chỉ lên đó được từ trên đầu bạn kia, khi bạn kia đang đứng ở lá cờ thấp hơn."
+    },
+    {
+      "en": "The turntable brings you to the deep ground beside the higher flag. At first, you climb up from there only from the other one's head, so one of you stays behind below.",
+      "vi": "Bàn xoay đưa hai bạn tới chỗ trũng cạnh lá cờ cao hơn. Lúc đầu, chỉ từ trên đầu bạn kia mới leo lên khỏi đó được, nên một bạn phải ở lại bên dưới."
+    },
+    {
+      "en": "The one left below can climb out over the cell with dots, but only once it has sunk two steps. The other one is up there: each time this one walks off the cell, it sinks.",
+      "vi": "Bạn ở dưới leo lên được qua ô có chấm, nhưng chỉ khi ô đó đã lún hai bậc. Bạn kia đang ở trên cao: mỗi lần bạn ấy bước khỏi ô đó, nó lại lún một bậc."
+    }
+  ],
+  "data": {
+    "ground": [
+      "10102",
+      "20102",
+      "22031",
+      "...23",
+      "...03",
+      "...31"
+    ],
+    "items": [
+      "..S..",
+      "....S",
+      ".....",
+      ".....",
+      ".....",
+      "...FF"
+    ],
+    "soft": [
+      ".....",
+      ".....",
+      ".....",
+      ".....",
+      "....#",
+      "....."
+    ],
+    "wheels": [
+      {
+        "x": 1,
+        "y": 4,
+        "middle": 0,
+        "arms": "--0-"
+      }
+    ]
+  }
+}
