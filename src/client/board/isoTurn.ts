@@ -21,7 +21,7 @@ const RISE_MS = 60;
  * takes as long as a step at least. */
 const WAY_MS = 90;
 /** For a part of the board that turns by a quarter. */
-const QUARTER_MS = 280;
+export const QUARTER_MS = 280;
 /** What a press shows at once, before the first frame. */
 const FRAME_MS = 16;
 

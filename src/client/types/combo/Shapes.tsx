@@ -9,7 +9,7 @@ import {
 } from "../../../core/types/combo-sim.ts";
 import { facesOf } from "../../board/faces.ts";
 import type { IsoItem } from "../../board/IsoPicture";
-import { viaMs } from "../../board/isoTurn.ts";
+import { QUARTER_MS, viaMs } from "../../board/isoTurn.ts";
 import {
   Flash,
   railBlockOn,
@@ -339,12 +339,10 @@ export function itemsOf(hall: Hall, state: State, look: Look): IsoItem[] {
   ];
 }
 
-/** Keep equal to QUARTER_MS of isoTurn.ts. */
-const QUARTER_MS = 280;
-
 /**
  * Where each glide from the walker's place would go. They come once the move
- * that led there is over: the walker has landed, the turntable stands still.
+ * that led there is over: the walker has landed, the turntable stands still and
+ * so does the block.
  */
 export function Ways({
   hall,
@@ -359,6 +357,14 @@ export function Ways({
 }) {
   const stops = came && stopsOf(hall, came);
   const isTurned = came?.move.uses.includes("wheel") === true;
+  const sent = hall.rails.findIndex(
+    (_, n) => came?.move.trace.boxes[blockAt(hall, n)],
+  );
+  const wait = Math.max(
+    stops ? viaMs(viaOf(stops)) : 0,
+    isTurned ? QUARTER_MS : 0,
+    sent < 0 ? 0 : viaMs([nextOf(hall, sent, state.gone[sent] === true)]),
+  );
   const ground = [...state.floor];
   const heights = ground.map((_, cell) =>
     heightIn({ ground }, state.boxes, cell),
@@ -368,7 +374,7 @@ export function Ways({
       room={{ ...hall, heights }}
       glides={glidesOf(hall, state)}
       view={view}
-      wait={stops ? viaMs(viaOf(stops)) : isTurned ? QUARTER_MS : 0}
+      wait={wait}
     />
   );
 }

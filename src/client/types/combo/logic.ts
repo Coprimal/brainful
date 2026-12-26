@@ -172,6 +172,13 @@ export function cameOf(hall: Hall, before: State, letter: string): Came | null {
   return move ? { before, move } : null;
 }
 
+/** How many cells the glide of a move goes over, without a throw at its end. */
+export function glidden(hall: Hall, { before, move }: Came): number {
+  const glide = cameOf({ ...hall, springs: {} }, before, move.letter);
+  const stops = glide?.move.trace.walkers[0]?.slice(1) ?? [];
+  return new Set(stops.map(({ cell }) => cell)).size;
+}
+
 const spotOf = (
   { w }: Hall,
   { cell, z }: { cell: number; z: number },

@@ -1,0 +1,53 @@
+{
+  "id": "cr-m01",
+  "type": "combo",
+  "difficulty": "medium",
+  "no": 3,
+  "prompt": {
+    "en": "Move the block along its rail and let the springs throw you up. Take the gem, then reach the flag.",
+    "vi": "Cho khối chạy trên ray và nhờ lò xo hất lên cao. Lấy ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The gem lies three steps high, too high to climb to. The spring beside the start throws you up onto the wall where it lies.",
+      "vi": "Viên ngọc nằm ở độ cao ba bậc, không leo lên được. Lò xo cạnh chỗ xuất phát hất bạn lên dải tường có viên ngọc."
+    },
+    {
+      "en": "Don't drop into the hole between the gem and the flag: no way leads out of it.",
+      "vi": "Đừng nhảy xuống cái hố giữa viên ngọc và lá cờ: đã xuống đó thì không còn lối ra."
+    },
+    {
+      "en": "The other spring throws you to one end of the rail. What has to stand there when you land?",
+      "vi": "Lò xo còn lại hất bạn tới một đầu ray. Khi bạn đáp xuống, ở đó phải có gì?"
+    }
+  ],
+  "data": {
+    "ground": [
+      "33313",
+      "30033",
+      "00003",
+      "22203",
+      "22200"
+    ],
+    "items": [
+      "..F.G",
+      "..v..",
+      ".....",
+      "..S>.",
+      "....."
+    ],
+    "rails": [
+      {
+        "x": 0,
+        "y": 2,
+        "z": 2,
+        "dir": "R",
+        "len": 2
+      }
+    ]
+  }
+}

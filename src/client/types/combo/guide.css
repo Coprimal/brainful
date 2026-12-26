@@ -1,0 +1,25 @@
+/* The guide of Challenge Rooms (Guide.tsx). */
+
+/* Four tabs fit on a phone: each as wide as its name needs */
+.guide-tabs [id^="combog-tab"] {
+  flex: auto;
+}
+
+/* The hand on a cell at the front reaches over the picture */
+#combog-lesson .demo .iso__picture {
+  overflow: visible;
+}
+
+/* The rules for two mechanics that meet, below the tabs */
+.combog-together {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.combog-together h3 {
+  font-size: calc((var(--text-xs) + var(--text-sm)) / 2); /* 13px */
+  font-weight: var(--weight-semibold);
+}

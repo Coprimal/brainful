@@ -1,0 +1,50 @@
+{
+  "id": "cr-e02",
+  "type": "combo",
+  "difficulty": "easy",
+  "no": 2,
+  "prompt": {
+    "en": "Turn the turntable and let the fan lift you. Take the gem, then reach the flag.",
+    "vi": "Xoay bàn xoay và nhờ quạt nâng bạn lên. Lấy ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The gem and the flag stand on a block two steps high. You can get onto it only from the turntable.",
+      "vi": "Viên ngọc và lá cờ nằm trên khối cao hai bậc. Chỉ từ bàn xoay mới sang đó được."
+    },
+    {
+      "en": "The fan beside the start lifts you three steps. From up there you can glide over the gap onto an arm.",
+      "vi": "Chiếc quạt cạnh chỗ xuất phát nâng bạn lên ba bậc. Từ trên đó bạn lượn được qua chỗ trống sang một tay đỡ."
+    },
+    {
+      "en": "The glide from the fan over the gap takes you one step down, so an arm of height 3 is too high for it. Which arm is low enough?",
+      "vi": "Lượn từ quạt qua chỗ trống thì bạn thấp xuống một bậc, nên không đáp được lên tay đỡ cao 3. Tay đỡ nào đủ thấp?"
+    }
+  ],
+  "data": {
+    "ground": [
+      "3...",
+      "3...",
+      "0...",
+      "0022"
+    ],
+    "items": [
+      "....",
+      "....",
+      "W...",
+      "S.FG"
+    ],
+    "wheels": [
+      {
+        "x": 2,
+        "y": 1,
+        "middle": 2,
+        "arms": "32-3"
+      }
+    ]
+  }
+}

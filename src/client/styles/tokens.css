@@ -89,6 +89,7 @@
   --fern: #3c9614;
   --khaki: #8c9664;
   --heather: #a06eaa;
+  --straw: #bebe6e;
 
   /* Neutrals */
   --page: #ffffff;
@@ -175,6 +176,7 @@
   --accent-lift: var(--fern);
   --accent-faces: var(--khaki);
   --accent-tetra: var(--heather);
+  --accent-combo: var(--straw);
   --accent-chess: var(--royal);
 
   /* Spacing */

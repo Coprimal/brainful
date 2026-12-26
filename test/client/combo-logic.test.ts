@@ -1,9 +1,17 @@
 import { describe, expect, it } from "vitest";
+import e01 from "../../levels/combo/cr-e01.json";
+import e02 from "../../levels/combo/cr-e02.json";
+import h01 from "../../levels/combo/cr-h01.json";
+import m01 from "../../levels/combo/cr-m01.json";
+import m02 from "../../levels/combo/cr-m02.json";
 import { createHints, stateOf } from "../../src/client/board/room.ts";
 import { adjacentDir } from "../../src/client/board/steps.ts";
+import { guideOf } from "../../src/client/types/combo/guide-data.ts";
 import {
+  type Came,
   cameOf,
   cellOf,
+  glidden,
   letterOn,
   under,
 } from "../../src/client/types/combo/logic.ts";
@@ -15,40 +23,19 @@ import {
   gameOf,
   hallOf,
   levelProblem,
+  mechanicsOf,
   type State,
 } from "../../src/core/types/combo-sim.ts";
 
-// Rooms written here only, never a real level's.
+const LEVELS = [e01, e02, m01, m02, h01];
 
-/** Each with whether one can get lost in it. */
+/** Each with whether one can get lost in it; the last three are no levels. */
 const ROOMS: readonly [name: string, canLose: boolean, data: ComboData][] = [
-  [
-    "a turntable and a spring",
-    false,
-    {
-      ground: ["1132", "...2", "...0", "...0"],
-      items: ["FSG.", "....", "...^", "...."],
-      wheels: [{ x: 1, y: 2, middle: 0, arms: "---0" }],
-    },
-  ],
-  [
-    "a fan and a turntable",
-    true,
-    {
-      ground: ["3302", "...1", "...0", "...0"],
-      items: ["F...", "...W", "....", "...S"],
-      wheels: [{ x: 1, y: 2, middle: 0, arms: "1-02" }],
-    },
-  ],
-  [
-    "a rail and a spring",
-    true,
-    {
-      ground: ["10020", "30311", "00330", "03313", "00202"],
-      items: [".....", ".....", ".....", "S..G.", "F..>."],
-      rails: [{ x: 2, y: 0, z: 1, dir: "L", len: 1 }],
-    },
-  ],
+  ["cr-e01", false, e01.data],
+  ["cr-e02", false, e02.data],
+  ["cr-m01", true, m01.data as ComboData],
+  ["cr-m02", true, m02.data],
+  ["cr-h01", true, h01.data],
   [
     "a rail that goes up and a fan",
     true,
@@ -59,21 +46,12 @@ const ROOMS: readonly [name: string, canLose: boolean, data: ComboData][] = [
     },
   ],
   [
-    "soft ground and a fan",
+    "soft ground in several places and a fan",
     true,
     {
       ground: ["23002", "30002", "33230", "22313", "13233"],
       items: ["....G", ".....", "W....", "..F.S", "....."],
       soft: [".#...", "....#", ".....", ".#.#.", "....#"],
-    },
-  ],
-  [
-    "a spring, a turntable and a fan",
-    false,
-    {
-      ground: ["11101", "...13", "...31", "...22", "30313"],
-      items: [".WS..", ".....", ".....", ".....", "..G<F"],
-      wheels: [{ x: 1, y: 2, middle: 1, arms: "1-3-" }],
     },
   ],
   [
@@ -88,8 +66,8 @@ const ROOMS: readonly [name: string, canLose: boolean, data: ComboData][] = [
   ],
 ];
 
-/** Every position from which a play goes on, each with one that leads there. */
-function positions(game: ComboGame): [State, string][] {
+/** Every position, with a play that leads there; none goes on from a won one. */
+function reached(game: ComboGame): [State, string][] {
   const all = new Map([
     [game.key(game.start), [game.start, ""] as [State, string]],
   ]);
@@ -100,8 +78,18 @@ function positions(game: ComboGame): [State, string][] {
       if (!all.has(key)) all.set(key, [m.state, moves + m.letter]);
     }
   }
-  return [...all.values()].filter(([state]) => !game.isWon(state));
+  return [...all.values()];
 }
+
+/** Those from which a play goes on. */
+const positions = (game: ComboGame) =>
+  reached(game).filter(([state]) => !game.isWon(state));
+
+/** Those from which nothing can be won any more. */
+const lostIn = (game: ComboGame) =>
+  positions(game).filter(
+    ([state]) => search(game, state, HINT_BUDGET).kind === "none",
+  );
 
 /** Presses Hint from `moves` until verify accepts the play. */
 function follow(game: ComboGame, moves: string) {
@@ -112,15 +100,31 @@ function follow(game: ComboGame, moves: string) {
   return now;
 }
 
+describe("the combo levels", () => {
+  /** How many mechanics a room has, by its difficulty. */
+  const COUNTS: Record<string, number[]> = {
+    easy: [2],
+    medium: [2, 3],
+    hard: [3, 4],
+  };
+
+  it.each(LEVELS)("$id: is as large as its difficulty allows", (level) => {
+    const data = level.data as ComboData;
+    const game = gameOf(hallOf(data));
+    expect(COUNTS[level.difficulty]).toContain(mechanicsOf(data).length);
+    // More would make the hints slow on a phone.
+    expect(reached(game).length).toBeLessThanOrEqual(2_300);
+    if (level.difficulty === "easy") expect(lostIn(game)).toEqual([]);
+  });
+});
+
 describe("combo hints", () => {
   it.each(ROOMS)(
     "%s: win from the start and from lost positions",
     (_name, canLose, data) => {
       expect(levelProblem(data)).toBeUndefined();
       const game = gameOf(hallOf(data));
-      const lost = positions(game).filter(
-        ([state]) => search(game, state, HINT_BUDGET).kind === "none",
-      );
+      const lost = lostIn(game);
       expect(lost.length > 0).toBe(canLose);
       const some = lost.filter((_, n) => n % Math.ceil(lost.length / 8) === 0);
       for (const moves of ["", ...some.map(([, moves]) => moves)])
@@ -139,9 +143,8 @@ describe("a tap", () => {
 
   it("uses a part made for it, and what the walker stands on", () => {
     // On an arm: the middle is beside it, its button still turns.
-    const ids = ["arm 0 3", "hub 0", "button 0", "cell 0"];
-    const [, , wheel] = ROOMS[0] as (typeof ROOMS)[number];
-    expect(taps(wheel, "1D", ids)).toEqual(["1", "D", "1", undefined]);
+    const ids = ["arm 0 2", "hub 0", "button 0", "cell 0"];
+    expect(taps(e01.data, "1U", ids)).toEqual(["1", "R", "1", undefined]);
   });
 
   it("steps onto what is beside the walker, but uses what is too high", () => {
@@ -219,4 +222,38 @@ describe("the combo board", () => {
       }
     },
   );
+});
+
+describe("a glide onto a spring", () => {
+  it("counts its cells without the throw", () => {
+    const hall = hallOf({ ground: ["300000"], items: ["S..>FW"] });
+    const came = cameOf(hall, gameOf(hall).start, "R") as Came;
+    expect(came.move.state.at).toBe(4);
+    expect(came.move.uses).toEqual(["wind", "spring"]);
+    expect(glidden(hall, came)).toBe(3);
+  });
+});
+
+describe("the combo guide", () => {
+  const guides = [undefined, ...ROOMS.map(([, , data]) => data)].map(guideOf);
+
+  it("wins each demo, after one move that is refused", () => {
+    for (const { hall, frames } of guides.flatMap((g) => g.lessons)) {
+      const game = gameOf(hall);
+      const end = frames.at(-1);
+      expect(end?.solved).toBe(true);
+      expect(checkRoom(game, end?.moves ?? "")).toEqual({ ok: true });
+      const refused = frames.filter((f) => f.bump);
+      expect(refused).toHaveLength(1);
+      for (const f of refused)
+        expect(game.moves(f.state).map((m) => m.letter)).not.toContain(f.bump);
+    }
+  });
+
+  it("has two tabs for a level with two mechanics", () => {
+    const pairs = ROOMS.filter(([, , data]) => mechanicsOf(data).length === 2);
+    expect(pairs.length).toBeGreaterThan(0);
+    for (const [, , data] of pairs)
+      expect(guideOf(data).lessons).toHaveLength(2);
+  });
 });

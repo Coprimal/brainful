@@ -18,6 +18,7 @@ import {
   cameOf,
   cellOf,
   facingOf,
+  glidden,
   letterOn,
   under,
 } from "./logic.ts";
@@ -106,19 +107,19 @@ function ComboBoard({ play, hall }: { play: ViewProps; hall: Hall }) {
 
   const say = ({ state, moves, before }: Look<State>) => {
     const letter = moves.slice(-1);
-    const move = before && cameOf(hall, before, letter)?.move;
-    if (!move) return "";
-    const { uses, trace } = move;
+    const came = before && cameOf(hall, before, letter);
+    if (!came) return "";
+    const { uses } = came.move;
     const [was, me] = [before, state].map((s) => s.walkers[0]) as [
       State["walkers"][number],
       State["walkers"][number],
     ];
     const z = heightOf(hall, state, me);
-    const flown = new Set(trace.walkers[0]?.slice(1).map((s) => s.cell));
     const words = wordsOf(letter);
     const did = [
       words && t(words.did, { n: letter }),
-      uses.includes("wind") && t("combo.glide", { n: String(flown.size) }),
+      uses.includes("wind") &&
+        t("combo.glide", { n: String(glidden(hall, came)) }),
       uses.includes("spring") && t("combo.thrown"),
       state.left.length < before.left.length &&
         t("combo.gem", { n: String(state.left.length) }),
