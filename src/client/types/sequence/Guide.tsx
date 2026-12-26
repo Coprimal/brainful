@@ -1,6 +1,7 @@
 import type { ComponentChildren } from "preact";
 import { useContext, useEffect, useState } from "preact/hooks";
 import { stepsOf } from "../../../core/types/sequence-solve.ts";
+import { fitStage } from "../../help/fitStage";
 import { prefersStill } from "../../help/script";
 import { StepsContext } from "../../help/steps";
 import { Glove } from "../../help/TraceDemo";
@@ -49,7 +50,7 @@ function Demo({ locale }: GuideProps) {
   const f = useFrame();
   if (!f) return null;
   return (
-    <div class="demo-stage" aria-hidden="true" inert>
+    <div class="demo-stage" ref={fitStage} aria-hidden="true" inert>
       <div class="sqg">
         <div class={f.right !== null ? "anim-shake" : ""}>
           {DEMO.rows.map((row, i) => (

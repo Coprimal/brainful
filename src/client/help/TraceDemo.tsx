@@ -1,8 +1,16 @@
 import type { ComponentChildren } from "preact";
-import { useContext, useEffect, useMemo, useRef, useState } from "preact/hooks";
+import {
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "preact/hooks";
 import { mixStyle } from "../board/pathStyle.ts";
 import type { Locale } from "../i18n";
 import { Icon } from "../ui/Icon";
+import { fitStage } from "./fitStage";
 import { type DemoText, prefersStill } from "./script";
 import { StepsContext } from "./steps";
 import { cumulative, type Pt, pointAt, reached, runTrace } from "./trace";
@@ -64,6 +72,9 @@ export function TraceDemo({
     () => cells.map(([x, y]): Pt => [x + 0.5, y + 0.5]),
     [cells],
   );
+
+  // Before it is painted, and before the places of the hand are measured
+  useLayoutEffect(() => fitStage(stage.current), []);
 
   useEffect(() => {
     const st = stage.current;

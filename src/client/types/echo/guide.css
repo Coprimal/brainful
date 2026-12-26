@@ -33,11 +33,9 @@
   font-weight: var(--weight-semibold);
 }
 
-/* A little larger than drawn where there is room; smaller on a narrow phone */
+/* As large as drawn */
 .echog .isog {
-  width: 100%;
-  min-width: 0;
-  max-width: 286px;
+  width: 180px;
 }
 
 .echog-demo {
@@ -55,7 +53,7 @@
 /* As over the board of the game (view.css) */
 .echog-round {
   fill: var(--ink);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: var(--weight-semibold);
   dominant-baseline: central;
 }
@@ -89,7 +87,7 @@
 
 .echog-button text {
   fill: var(--ink);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: var(--weight-medium);
   text-anchor: middle;
   dominant-baseline: central;

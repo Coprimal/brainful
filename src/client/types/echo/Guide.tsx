@@ -43,16 +43,16 @@ type Lang = Pick<GuideProps, "locale">;
 /** Room for the frame's line (px). */
 const EDGE = 2;
 
-const DEMO_CELL = 64;
+const DEMO_CELL = 44;
 const DEMO_W = BOARD.w * DEMO_CELL + 2 * EDGE;
-const BUTTON_Y = DEMO_CELL + 2 * EDGE + 12;
-const BUTTON_H = 44;
+const BUTTON_Y = DEMO_CELL + 2 * EDGE + 8;
+const BUTTON_H = 30;
 /** Room over the board for the round. */
-const HEAD_H = 26;
+const HEAD_H = 22;
 /** Each button from its left to its right side; the longer words have more room. */
 const BUTTON_X: Record<Key, readonly [number, number]> = {
-  W: [1, 61],
-  B: [69, DEMO_W - 1],
+  W: [1, 51],
+  B: [57, DEMO_W - 1],
 };
 
 const RULE_CELL = 30;
@@ -167,7 +167,7 @@ function Demo({ locale }: Lang) {
                 y={BUTTON_Y}
                 width={right - left}
                 height={BUTTON_H}
-                rx={8}
+                rx={6}
               />
               <text x={(left + right) / 2} y={BUTTON_Y + BUTTON_H / 2}>
                 {
@@ -179,7 +179,7 @@ function Demo({ locale }: Lang) {
             </g>
           );
         })}
-        {f.stuck && <No x={EDGE + 2 * DEMO_CELL} y={EDGE + 14} size={0.95} />}
+        {f.stuck && <No x={EDGE + 2 * DEMO_CELL} y={EDGE + 10} size={0.7} />}
         <Hand p={finger} isBack={i === 0} />
       </svg>
     </Stage>

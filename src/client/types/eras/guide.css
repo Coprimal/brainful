@@ -1,11 +1,11 @@
 /* The Then and Now guide: the two times side by side with their words above,
    a strip of both beside each rule, and a link to how crates move. */
 
-/* As wide as the drawing at full size; smaller on a narrow phone */
+/* A little smaller than drawn; still smaller on a narrow phone */
 .erasg .isog {
   width: 100%;
   min-width: 0;
-  max-width: 312px;
+  max-width: 264px;
 }
 
 .erasg-demo {
