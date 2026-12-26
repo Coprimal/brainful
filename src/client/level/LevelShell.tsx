@@ -38,7 +38,8 @@ import "./shell.css";
 import "./strings";
 
 type TopBarProps = {
-  typeName: string;
+  /** Undefined: the label alone names the level. */
+  typeName?: string;
   /** The type's art tile, its logo in the bar. */
   art?: ClientType["art"];
   /** The list of this type's levels. */
@@ -146,12 +147,17 @@ export function ShellTopBar(props: TopBarProps) {
         ) : (
           <div class="shell__title">
             <div class="shell__name">
-              <a class="shell__type" href={props.typeHref}>
-                {props.typeName}
-              </a>
+              {props.typeName === undefined ? (
+                <span class="shell__type">{props.label}</span>
+              ) : (
+                <a class="shell__type" href={props.typeHref}>
+                  {props.typeName}
+                </a>
+              )}
               {props.no !== undefined ? (
                 <LevelNo no={props.no} />
               ) : (
+                props.typeName !== undefined &&
                 props.label && <span class="level-no">{props.label}</span>
               )}
             </div>
@@ -607,10 +613,11 @@ export function LevelShell({
   const frozen = timeUp || done || showing;
   // For a payment's late answer: another board, or none that takes a hint.
   hintBoard.current = frozen || hintIdle ? null : resetKey;
-  const name = typeName ? typeName[locale] : level.type;
+  // With a `page` the level is unknown, and its type is not told either.
+  const name = run.page ? undefined : (typeName?.[locale] ?? level.type);
+  const title = name === undefined ? run.label : `${name} ${run.label}`;
 
   const shareLevel = async () => {
-    const what = `${name} ${run.label}`;
     const difficulty = run.difficulty ? t(`difficulty.${run.difficulty}`) : "";
     const noHints = run.card.hints && (past ? !past.hinted : hintsTaken === 0);
     const time = past ? past.ms : seconds * 1000;
@@ -618,13 +625,13 @@ export function LevelShell({
       text: done
         ? [
             "Brainful",
-            what,
+            title,
             ...(difficulty ? [difficulty] : []),
             ...(time === null ? [] : [formatClock(time / 1000)]),
             ...(noHints ? [t("share.noHints")] : []),
           ].join(" · ")
         : t(difficulty ? "share.challenge" : "share.challengePlain", {
-            level: what,
+            level: title,
             difficulty,
           }),
       url: `${location.origin}${run.page ?? `/play/${level.id}`}`,
@@ -674,9 +681,9 @@ export function LevelShell({
         onFeedback={Feedback && (() => setFeedbackOpen(true))}
         feedbackLabel={feedbackLabel}
       />
-      <TabTitle text={`${name} ${run.label}`} />
+      <TabTitle text={title} />
       {/* Levels have no names: the heading is "<Type> #n" (or a draft's title), for screen readers */}
-      <h1 class="sr-only">{`${name} ${run.label}`}</h1>
+      <h1 class="sr-only">{title}</h1>
       {level.prompt && <p class="shell__prompt">{level.prompt[locale]}</p>}
       <div class="shell__stage">
         <div

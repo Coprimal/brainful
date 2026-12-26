@@ -74,7 +74,7 @@
   text-anchor: middle;
 }
 
-.door-art__piece {
+.door-art__sign {
   fill: var(--door-dark);
 }
 
@@ -108,8 +108,23 @@
   display: none;
 }
 
-.pick .door-art__piece {
+.pick .door-art__sign {
   transform: translate(26px, 58px) scale(0.6);
+}
+
+/* The tile in the top bar */
+.door-icon {
+  display: block;
+  border-radius: 22%;
+}
+
+.door-icon__wall {
+  fill: color-mix(in oklab, var(--door) 28%, var(--surface));
+}
+
+.door-icon__frame,
+.door-icon__sign {
+  fill: var(--surface);
 }
 
 /* Turns on its left side: narrower, its free side lower */

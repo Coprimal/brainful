@@ -1,17 +1,17 @@
 import type { ComponentChildren, ComponentType } from "preact";
-import { useEffect, useMemo, useState } from "preact/hooks";
+import { useCallback, useEffect, useMemo, useState } from "preact/hooks";
 import { doorNo, doorsOpened, GUEST_DOORS } from "../../core/doors.ts";
 import type { LevelType } from "../../core/registry.ts";
 import { openSignIn } from "../account/SignIn";
 import { useAdmin } from "../admin.ts";
-import { DoorArt } from "../doors/Art";
+import { DoorArt, DoorIcon } from "../doors/Art";
 import { type DoorResult, loadDoor, type OpenDoor } from "../doors/data.ts";
 import { doorRun } from "../doors/run-door.ts";
 import { shouldAutoOpen } from "../help/seen";
 import { useT } from "../i18n";
 import { LevelShell } from "../level/LevelShell";
 import { useGame, useMe } from "../store/game.ts";
-import type { ClientType, ViewProps } from "../types/registry";
+import type { ArtProps, ClientType, ViewProps } from "../types/registry";
 import { Button } from "../ui/Button";
 import { TabTitle } from "../ui/TabTitle";
 import { LevelSkeleton } from "./LevelSkeleton";
@@ -86,14 +86,14 @@ function DoorBoard({ no, total, level, viewLevel, core, client, View }: Board) {
   const admin = useAdmin();
   // Once: the board and an open dialog depend on it staying the same.
   const run = useMemo(() => doorRun({ no, total, level }), []);
+  const Icon = useCallback((p: ArtProps) => <DoorIcon no={no} {...p} />, []);
   return (
     <LevelShell
       level={level}
       run={run}
       typeName={client?.name}
-      art={client?.art}
+      art={Icon}
       accent={client?.accent}
-      is3d={client?.is3d}
       boardHint={!!client?.boardHint}
       help={
         client && {
