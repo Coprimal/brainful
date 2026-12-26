@@ -1,0 +1,37 @@
+{
+  "id": "ec-e01",
+  "type": "echo",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Reach the flag. In round 1, stand on the plate; in round 2 a copy of you does the same and holds the door open for you.",
+    "vi": "Hãy tới lá cờ. Lượt 1, bạn đứng lên nút; sang lượt 2, bản sao của bạn làm lại y như thế và giữ cửa mở cho bạn."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "Door A lets you in only while somebody stands on plate a. You can't be in both places at once, but you and your copy can.",
+      "vi": "Cửa A chỉ cho qua khi có ai đó đứng trên nút a. Một mình bạn không thể ở cả hai chỗ, nhưng bạn và bản sao của bạn thì được."
+    },
+    {
+      "en": "Walk to plate a in the top left corner. Stay on it and start round 2.",
+      "vi": "Đi tới nút a ở góc trên bên trái. Đứng yên trên đó rồi sang lượt 2."
+    },
+    {
+      "en": "Your copy now walks to the plate again. Meanwhile, go left and down to door A, through it, and right to the flag.",
+      "vi": "Giờ bản sao của bạn lại đi tới nút a. Trong lúc đó, bạn đi sang trái rồi xuống cửa A, qua cửa, rồi sang phải tới lá cờ."
+    }
+  ],
+  "data": {
+    "rows": [
+      "a...",
+      "...S",
+      ".###",
+      "A..F"
+    ],
+    "selves": 2
+  }
+}

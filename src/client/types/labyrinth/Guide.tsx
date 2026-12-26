@@ -1,6 +1,7 @@
 import type { ComponentChildren } from "preact";
 import { useContext, useEffect, useMemo, useState } from "preact/hooks";
 import { PathLayer } from "../../board/PathLayer";
+import { fitStage } from "../../help/fitStage";
 import { prefersStill } from "../../help/script";
 import { StepsContext } from "../../help/steps";
 import { Glove } from "../../help/TraceDemo";
@@ -54,7 +55,7 @@ function Demo() {
   const wide = b.w + 2 * PAD;
   const high = b.h + 2 * PAD;
   return (
-    <div class="demo-stage" aria-hidden="true" inert>
+    <div class="demo-stage" ref={fitStage} aria-hidden="true" inert>
       <div class="lbg" style={{ "--step": `${STEP_MS}ms` }}>
         <svg
           class="bf-grid"

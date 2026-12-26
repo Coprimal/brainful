@@ -2,6 +2,7 @@ import type { ComponentChildren } from "preact";
 import { useContext, useEffect, useState } from "preact/hooks";
 import { countsOf, widthOf } from "../../../core/types/mines-sim.ts";
 import { Grid } from "../../board/Grid";
+import { fitStage } from "../../help/fitStage";
 import { prefersStill } from "../../help/script";
 import { StepsContext } from "../../help/steps";
 import { Glove } from "../../help/TraceDemo";
@@ -43,7 +44,7 @@ function Demo() {
   if (!f) return null;
   const hand = `translate(calc(var(--c) * ${(f.at % W) + 0.5}), calc(var(--c) * ${Math.floor(f.at / W) + 0.6}))`;
   return (
-    <div class="demo-stage" aria-hidden="true" inert>
+    <div class="demo-stage" ref={fitStage} aria-hidden="true" inert>
       <div class={f.hit >= 0 ? "mng-board anim-shake" : "mng-board"}>
         <Grid
           w={W}

@@ -1,6 +1,7 @@
 import type { ComponentChildren } from "preact";
 import { useContext, useEffect, useState } from "preact/hooks";
 import type { Picture as PictureData } from "../../../core/types/matrix-sim.ts";
+import { fitStage } from "../../help/fitStage";
 import { prefersStill } from "../../help/script";
 import { StepsContext } from "../../help/steps";
 import { Glove } from "../../help/TraceDemo";
@@ -54,7 +55,7 @@ function Demo({ locale }: GuideProps) {
   const mine = f.picks[f.at];
   const [col, row] = [f.hand % 3, Math.floor(f.hand / 3)];
   return (
-    <div class="demo-stage" aria-hidden="true" inert>
+    <div class="demo-stage" ref={fitStage} aria-hidden="true" inert>
       <div class="mxg">
         <div class="mxg-top">
           <Marks on={f.picks.map((p) => p !== null)} at={f.at} />

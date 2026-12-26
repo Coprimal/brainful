@@ -168,6 +168,7 @@ const ACCENT_HUES = [
   "heather",
   "straw",
   "umber",
+  "mist",
 ];
 const NEUTRALS = [
   "page",

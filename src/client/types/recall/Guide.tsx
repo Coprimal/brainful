@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from "preact/hooks";
 import { Grid } from "../../board/Grid";
+import { fitStage } from "../../help/fitStage";
 import { prefersStill } from "../../help/script";
 import { StepsContext } from "../../help/steps";
 import { Glove } from "../../help/TraceDemo";
@@ -47,7 +48,7 @@ function Demo() {
       : { x: (at % size) + 0.5, y: Math.floor(at / size) + 0.55 };
   return (
     <div class="demo">
-      <div class="demo-stage" aria-hidden="true" inert>
+      <div class="demo-stage" ref={fitStage} aria-hidden="true" inert>
         <div class="recallg">
           <span class="recallg-dots">
             {orderOf(DEMO, play).map((square, i) => (

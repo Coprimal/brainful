@@ -17,6 +17,7 @@ import { chess } from "./chess/entry.ts";
 import { climb } from "./climb/entry.ts";
 import { combo } from "./combo/entry.ts";
 import { cubes } from "./cubes/entry.ts";
+import { echo } from "./echo/entry.ts";
 import { eras } from "./eras/entry.ts";
 import { faces } from "./faces/entry.ts";
 import { fence } from "./fence/entry.ts";
@@ -215,6 +216,7 @@ export const clientTypes = {
   tetra,
   combo,
   eras,
+  echo,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

@@ -3,6 +3,7 @@ import { useContext, useEffect, useState } from "preact/hooks";
 import type { Point } from "../../core/iso.ts";
 import type { At } from "../board/IsoPicture";
 import { Icon } from "../ui/Icon";
+import { fitStage } from "./fitStage";
 import { prefersStill, type Sign } from "./script";
 import { StepsContext } from "./steps";
 import { Glove } from "./TraceDemo";
@@ -86,7 +87,7 @@ export const Stage = (props: {
   solved?: boolean;
   children: ComponentChildren;
 }) => (
-  <div class="demo-stage" aria-hidden="true" inert>
+  <div class="demo-stage" ref={fitStage} aria-hidden="true" inert>
     <div class="isog">
       {props.children}
       <span class={props.solved ? "demo-check is-on" : "demo-check"}>
