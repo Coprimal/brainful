@@ -149,11 +149,11 @@
 }
 
 .eras-bricks {
-  fill: color-mix(in oklab, var(--board-wall) 58%, var(--board-cell));
+  fill: var(--board-brick);
 }
 
 .eras-bricks__joints {
-  fill: color-mix(in oklab, var(--board-wall) 20%, var(--board-cell));
+  fill: color-mix(in oklab, var(--board-brick) 32%, var(--board-cell));
 }
 
 /* A push that a crate refused, or a jump that the ring did */

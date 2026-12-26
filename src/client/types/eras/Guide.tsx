@@ -210,6 +210,9 @@ function Strip({ rule }: { rule: Rule }) {
           cols={SHOWN}
         />
       ))}
+      {rule.refused && (
+        <No x={EDGE + RULE_W + RULE_GAP + RULE_CELL} y={h / 2} size={0.6} />
+      )}
       <path
         class="erasg-arrow"
         d="M-4.500 0H4.500M1 -3.500L4.500 0L1 3.500"

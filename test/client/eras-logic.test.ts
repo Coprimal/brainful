@@ -161,9 +161,15 @@ describe("eras guide data", () => {
     expect(pushedThen?.now).toEqual(pushedThen?.then);
     const trees = only("t").map((r) => {
       const { place, state } = pictureOf(r);
-      return isTree(place, state.then, r.from);
+      return isTree(place, state.then, r.row.indexOf("t"));
     });
-    expect(trees).toEqual([true, false]);
+    expect(trees).toEqual([true, true, false]);
+    for (const r of RULES.filter((r) => r.refused)) {
+      const { place, state } = pictureOf(r);
+      expect([state.era, state.at]).toEqual(["now", r.from]);
+      const can = gameOf(place).moves(state);
+      expect(can.map((m) => m.letter)).not.toContain(r.refused);
+    }
     for (const r of only("r")) {
       const { place } = pictureOf(r);
       expect(isBlocked(place, "then", [], r.from)).toBe(true);

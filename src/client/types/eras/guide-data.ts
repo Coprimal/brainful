@@ -85,8 +85,16 @@ export function pictureOf({ row, moves }: Picture): {
 /** How many cells a rule shows of its row, from its `from` on. */
 export const SHOWN = 2;
 
-/** `of`: only for a level with this character. */
-export type Rule = Picture & { text: DemoText; from: number; of?: "t" | "r" };
+/**
+ * `of`: only for a level with this character; `refused`: the way the walker, on
+ * the first cell shown, can't go in the present.
+ */
+export type Rule = Picture & {
+  text: DemoText;
+  from: number;
+  of?: "t" | "r";
+  refused?: Dir;
+};
 
 const RULES: readonly Rule[] = [
   {
@@ -119,18 +127,30 @@ const RULES: readonly Rule[] = [
   },
   {
     text: {
-      en: "A sapling then is a tree now.",
-      vi: "Mầm cây ngày xưa, ngày nay đã thành cây.",
+      en: "A sapling then is a tree now: it stops you and crates.",
+      vi: "Mầm cây nay đã thành cây: chặn cả bạn lẫn thùng.",
     },
-    row: "SBt.",
+    row: "St",
     moves: "",
-    from: 2,
+    from: 0,
+    of: "t",
+    refused: "R",
+  },
+  {
+    text: {
+      en: "The sapling itself stops nothing: walk or push over it.",
+      vi: "Còn mầm cây thì không cản: đi hay đẩy thùng qua được.",
+    },
+    // Past it, where the tree lets nobody through now.
+    row: "St.",
+    moves: "JRR",
+    from: 1,
     of: "t",
   },
   {
     text: {
-      en: "With a crate on the sapling then, no tree stands now.",
-      vi: "Có thùng đè lên mầm cây thì ngày nay không có cây.",
+      en: "A crate left on the sapling then keeps the tree away.",
+      vi: "Để thùng đè lên mầm cây thì ngày nay không có cây.",
     },
     // Pushed on and left again, to show the cell without the tree.
     row: "SBt.",
