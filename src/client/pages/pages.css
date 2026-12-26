@@ -163,6 +163,19 @@
   }
 }
 
+/* Six names in Vietnamese: small, and each as wide as it needs */
+@media (max-width: 400px) {
+  .nav {
+    gap: 0;
+  }
+
+  .nav__link {
+    flex-basis: auto;
+    font-size: 0.6875rem;
+    letter-spacing: -0.01em;
+  }
+}
+
 /* The footer is at the bottom of a short page too */
 #app {
   display: flex;
