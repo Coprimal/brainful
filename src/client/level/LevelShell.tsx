@@ -29,6 +29,7 @@ import { toast } from "../ui/Toast";
 import { Celebrate } from "./Celebrate";
 import { HintSheet, Stars } from "./Hints";
 import { usePageKeys, useUndoKey } from "./page-keys.ts";
+import { dropHint, keepHint, keptHint } from "./paid-hint.ts";
 import { ResetDialog } from "./ResetDialog";
 import type { PastSolve, Run, RunState } from "./run.ts";
 import { type ShareData, ShareSheet, systemShare } from "./Share";
@@ -358,7 +359,9 @@ export function LevelShell({
   // On this board, since the last reset; with `maxHints` a reset leaves it.
   const hintsUsed = useRef(0);
   const unshown = useRef(0); // with `maxHints`: the hint paid but not shown yet
-  const lost = useRef(0); // with `maxHints`: the hint whose answer never came
+  // With `maxHints`: the hint whose answer never came, also before a reload.
+  const [kept] = useState(() => (run.maxHints ? keptHint(level.id) : 0));
+  const lost = useRef(kept);
   const hintBoard = useRef<number | null>(null);
   const [solved, setSolved] = useState<unknown>(past?.submission);
   const [done, setDone] = useState(!!past);
@@ -477,7 +480,9 @@ export function LevelShell({
     const now = Date.now();
     const again = now - lastAsk.current < AGAIN_MS;
     lastAsk.current = now;
-    if (payingNow.current || hintsLeft === 0) return;
+    if (payingNow.current) return;
+    // Said here too: a phone has no tooltip.
+    if (hintsLeft === 0) return toast(t("hint.none"));
     const paid =
       run.maxHints === undefined ? hintsUsed.current < hintsTaken : owed() > 0;
     if (hintIdle) setHintKey((k) => k + 1);
@@ -490,6 +495,7 @@ export function LevelShell({
     hintsUsed.current = owed() || hintsUsed.current + 1;
     unshown.current = 0;
     lost.current = 0;
+    if (run.maxHints !== undefined) dropHint();
     setHintKey((k) => k + 1);
   };
   const takeHint = async () => {
@@ -502,11 +508,13 @@ export function LevelShell({
       toast(t("hint.none"));
       return false;
     }
+    if (run.maxHints !== undefined) keepHint(level.id, n);
     const result = await run.hint(n);
     if (!result.ok) toast(t("common.failed"));
     if (run.maxHints !== undefined) {
       if (result.ok) unshown.current = n;
       else if (result.reason === "network") lost.current = n;
+      else dropHint();
     }
     return result.ok;
   };
