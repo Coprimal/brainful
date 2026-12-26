@@ -20,7 +20,13 @@ import {
   withdrawCreation,
 } from "./creations.ts";
 import { importProgress } from "./import.ts";
-import { answerPuzzle, getIq, openTest, startPuzzle } from "./iq.ts";
+import {
+  answerPuzzle,
+  getIq,
+  openTest,
+  pausePuzzle,
+  startPuzzle,
+} from "./iq.ts";
 import { myRank } from "./leaderboard.ts";
 import {
   addPasskey,
@@ -96,6 +102,7 @@ const ROUTES: Routes = {
   "/api/creations/*/withdraw": { POST: withdrawCreation },
   "/api/iq": { GET: getIq, POST: openTest },
   "/api/iq/*/start": { POST: startPuzzle },
+  "/api/iq/*/pause": { POST: pausePuzzle },
   "/api/iq/*/answer": { POST: answerPuzzle },
   "/api/community/*/start": { POST: startCommunity },
   "/api/community/*/solve": { POST: solveCommunity },

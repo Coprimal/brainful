@@ -28,8 +28,6 @@ type Props = {
   data?: unknown;
   /** The guide has steps: Back and Next show. */
   complex?: boolean;
-  /** A countdown runs while the guide is open: say so in one line. */
-  clockRuns?: boolean;
   onClose(): void;
 };
 
@@ -39,7 +37,6 @@ export function HelpDialog({
   level,
   data,
   complex,
-  clockRuns,
   onClose,
 }: Props) {
   const t = useT();
@@ -118,7 +115,6 @@ export function HelpDialog({
               </span>
             </div>
           )}
-          {clockRuns && <p class="help-note">{t("help.clockRuns")}</p>}
         </div>
         <div class="dialog__footer">
           <div class="help-tools">

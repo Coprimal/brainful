@@ -177,6 +177,11 @@
   opacity: 0.55;
 }
 
+/* The guide is open and the clock stands: no thinking for free */
+.iq .shell__board[data-hidden] {
+  visibility: hidden;
+}
+
 /* A round that was handed in looks the same, right or wrong */
 .iq__once {
   --board-ok: var(--board-accent);
