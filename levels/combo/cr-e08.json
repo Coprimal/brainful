@@ -1,0 +1,51 @@
+{
+  "id": "cr-e08",
+  "type": "combo",
+  "difficulty": "easy",
+  "no": 18,
+  "prompt": {
+    "en": "Send the block along its rail and push the crate. Take the gem, then reach the flag.",
+    "vi": "Cho khối chạy trên ray và đẩy thùng. Lấy ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "The gem lies two steps high, too high to climb to from the floor. Only the crate can be the step in between.",
+      "vi": "Viên ngọc ở độ cao hai bậc, đứng dưới sàn không leo lên được. Chỉ có chiếc thùng làm được bậc ở giữa."
+    },
+    {
+      "en": "At the start you can't push the crate: the block hangs over the cell next to it, and nothing fits under the block. So send the block along its rail first.",
+      "vi": "Lúc đầu bạn không đẩy được thùng: khối treo ngay trên ô bên cạnh, mà dưới khối thì không gì lọt vào được. Vì vậy hãy cho khối chạy đi trước."
+    },
+    {
+      "en": "Where the crate stands at the start, the wall beside it is still two steps above its top. Push it one cell further, and the high ground beside it is only one step above its top.",
+      "vi": "Ở chỗ ban đầu, bức tường cạnh thùng vẫn cao hơn nóc thùng hai bậc. Đẩy thùng đi một ô thì chỗ cao ngay cạnh nó chỉ còn hơn nóc thùng một bậc."
+    }
+  ],
+  "data": {
+    "ground": [
+      "2322",
+      "2322",
+      "0000",
+      "0000"
+    ],
+    "items": [
+      "...G",
+      "....",
+      "SB.F",
+      "...."
+    ],
+    "rails": [
+      {
+        "x": 2,
+        "y": 2,
+        "z": 2,
+        "dir": "U",
+        "len": 2
+      }
+    ]
+  }
+}

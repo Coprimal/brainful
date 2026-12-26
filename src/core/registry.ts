@@ -10,6 +10,7 @@ import * as bubble from "./types/bubble.ts";
 import * as cards from "./types/cards.ts";
 import * as chess from "./types/chess.ts";
 import * as climb from "./types/climb.ts";
+import * as combo from "./types/combo.ts";
 import type { VerifyResult } from "./types/common.ts";
 import * as cubes from "./types/cubes.ts";
 import * as eras from "./types/eras.ts";
@@ -161,6 +162,7 @@ export const registry = {
   lift,
   faces,
   tetra,
+  combo,
   eras,
 } satisfies Record<string, LevelType>;
 

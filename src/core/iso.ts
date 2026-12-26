@@ -220,7 +220,11 @@ export function extent(view: View, b: Box) {
 }
 
 /** `orderBoxes` for boxes that all lie along the grid. */
-function orderAligned(view: View, boxes: readonly Box[]): number[] {
+function orderAligned(
+  view: View,
+  boxes: readonly Box[],
+  drawn = boxes,
+): number[] {
   const sin = Math.sin(rad(view.angle));
   const cos = Math.cos(rad(view.angle));
   const isBelow = isFromBelow(view);
@@ -229,7 +233,7 @@ function orderAligned(view: View, boxes: readonly Box[]): number[] {
     (isBelow ? b.z1 <= a.z0 + EPS : a.z1 <= b.z0 + EPS) ||
     (sin >= 0 ? a.x1 <= b.x0 + EPS : b.x1 <= a.x0 + EPS) ||
     (cos >= 0 ? a.y1 <= b.y0 + EPS : b.y1 <= a.y0 + EPS);
-  const seen = boxes.map((b) => extent(view, b));
+  const seen = drawn.map((b) => extent(view, b));
   const meet = (i: number, j: number) => {
     const [a, b] = [seen[i], seen[j]];
     return (
@@ -265,13 +269,17 @@ function orderAligned(view: View, boxes: readonly Box[]): number[] {
  * one stay inside their square of 3x3 cells, so they take their place among
  * the others as one box of that size, and their own order is that of the grid
  * they turn with. For that each has to end a little inside its cell.
+ *
+ * `drawn`: what the boxes take up, where that is more than their place in the
+ * order; only while none turns.
  */
 export function orderBoxes(
   view: View,
   boxes: readonly Box[],
   turns: Turns = [],
+  drawn = boxes,
 ): number[] {
-  if (!turns.some(Boolean)) return orderAligned(view, boxes);
+  if (!turns.some(Boolean)) return orderAligned(view, boxes, drawn);
   const all: { box: Box; parts: number[] }[] = [];
   const groups = new Map<string, number[]>();
   boxes.forEach((box, i) => {

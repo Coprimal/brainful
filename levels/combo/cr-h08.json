@@ -1,0 +1,52 @@
+{
+  "id": "cr-h08",
+  "type": "combo",
+  "difficulty": "hard",
+  "no": 24,
+  "prompt": {
+    "en": "One press moves you both. Climb onto a head, turn the turntable and lift the crate with a bubble. Take the gem, then bring each one to a flag.",
+    "vi": "Mỗi lần nhấn, cả hai cùng đi. Leo lên đầu bạn kia, xoay bàn xoay và dùng bong bóng nâng thùng. Lấy ngọc rồi đưa mỗi bạn tới một lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "The gem lies three steps high. The way up there begins only on the other one's head, while the other one stands at the lower flag. So bring both of you there first.",
+      "vi": "Viên ngọc ở độ cao ba bậc. Đường lên đó chỉ bắt đầu từ trên đầu bạn kia, khi bạn kia đang đứng ở lá cờ thấp hơn. Vì vậy hãy đưa cả hai tới đó trước."
+    },
+    {
+      "en": "The first time, you get up to the higher flag only from the other one's head as well. But nobody can stay up there while the other one goes all the way to the lower flag.",
+      "vi": "Lần đầu, cũng chỉ từ trên đầu bạn kia mới lên được lá cờ cao hơn. Nhưng không ai đứng yên trên đó được trong lúc bạn kia đi hết đường tới lá cờ thấp hơn."
+    },
+    {
+      "en": "From the higher flag, one of you can drop onto the crate. Later, with this one on top, lift the crate with a bubble: then the flag is only one step up.",
+      "vi": "Từ lá cờ cao hơn, một bạn có thể nhảy xuống nóc thùng. Về sau, khi bạn ấy đang đứng trên đó, hãy cho bong bóng nâng thùng lên: khi ấy lá cờ chỉ còn cao hơn một bậc."
+    }
+  ],
+  "data": {
+    "ground": [
+      "23031",
+      "0...1",
+      "0...1",
+      "0...3",
+      "00300"
+    ],
+    "items": [
+      ".G...",
+      "F...S",
+      ".....",
+      "S...F",
+      "....O"
+    ],
+    "wheels": [
+      {
+        "x": 2,
+        "y": 2,
+        "middle": 1,
+        "arms": "--0-"
+      }
+    ]
+  }
+}

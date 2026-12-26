@@ -1,0 +1,43 @@
+{
+  "id": "cr-e07",
+  "type": "combo",
+  "difficulty": "easy",
+  "no": 17,
+  "prompt": {
+    "en": "Let the water in and pull the metal block with your magnet, then reach the flag.",
+    "vi": "Cho nước dâng lên, dùng nam châm hút khối kim loại rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "The flag stands three steps high, and you get up there only from the step beside it. But the metal block lies on that step, so it has to go.",
+      "vi": "Lá cờ ở độ cao ba bậc, chỉ lên được từ bậc ngay cạnh nó. Nhưng khối kim loại đang nằm trên bậc đó, nên phải đưa nó đi chỗ khác."
+    },
+    {
+      "en": "The magnet only reaches blocks that stand as high as you. There is only one place from which you can pull this block: the high corner across from it.",
+      "vi": "Nam châm chỉ với tới khối đứng ngang bậc với bạn. Chỉ có một chỗ hút được khối này: góc bàn cao ở phía đối diện nó."
+    },
+    {
+      "en": "From the floor, that corner is two steps up, too high to climb to. Go to the valve: with its 1 the water rises, and you swim one step higher.",
+      "vi": "Từ dưới sàn lên góc đó là hai bậc, không leo lên được. Hãy tới chiếc van: van số 1 cho nước dâng lên, và bạn bơi ở chỗ cao hơn một bậc."
+    }
+  ],
+  "data": {
+    "ground": [
+      "3202",
+      "1100",
+      "1100",
+      "1100"
+    ],
+    "items": [
+      "F+..",
+      "....",
+      "...1",
+      ".S.."
+    ],
+    "water": 0
+  }
+}

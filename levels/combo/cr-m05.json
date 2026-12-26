@@ -1,0 +1,45 @@
+{
+  "id": "cr-m05",
+  "type": "combo",
+  "difficulty": "medium",
+  "no": 14,
+  "prompt": {
+    "en": "Let the water out and in again, push the crate and send it back to its old place. Take the gem, then reach the flag.",
+    "vi": "Cho nước rút rồi dâng lại, đẩy thùng và cho nó quay về chỗ cũ. Lấy ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "You can take the gem only while the water is at 0. From down there you get up to the flag only when the water is at 2 again. So you need both valves.",
+      "vi": "Chỉ khi nước ở mức 0 mới lấy được ngọc. Từ dưới đó, chỉ khi nước lại ở mức 2 mới lên chỗ lá cờ được. Vì vậy bạn cần cả hai van."
+    },
+    {
+      "en": "Without water the gem lies in a deep trench, and only the crate gets you out of it. Don't push the crate while it floats: once the water is gone, it can't go back from that push.",
+      "vi": "Khi hết nước, viên ngọc nằm dưới rãnh sâu, chỉ nhờ chiếc thùng bạn mới ra được. Đừng đẩy thùng lúc nó đang nổi: nước rút rồi thì nó không quay về chỗ trước cú đẩy đó được."
+    },
+    {
+      "en": "Without water, you can climb onto the crate at the end of the trench away from the gem, but the wall beside it is too high there. What happens if you send the crate back while you stand on it?",
+      "vi": "Khi hết nước, bạn leo lên được chiếc thùng ở đầu rãnh phía xa viên ngọc, nhưng bức tường cạnh đó lại quá cao. Nếu cho thùng quay về khi bạn đang đứng trên nó thì sao?"
+    }
+  ],
+  "data": {
+    "ground": [
+      "00030",
+      "00020",
+      "00020",
+      "22200",
+      "22200"
+    ],
+    "items": [
+      ".....",
+      "2....",
+      "...0C",
+      "F.S.G",
+      "....."
+    ],
+    "water": 2
+  }
+}

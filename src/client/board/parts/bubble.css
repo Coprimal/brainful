@@ -1,5 +1,5 @@
-/* What a Bubbles board and its guide draw (Shapes.tsx): colors only from
-   --board-*; units are about 1 px. */
+/* The bubble round a crate, its signs and its shade (bubble.tsx), for every type
+   that has them: colors only from --board-*; units are about 1 px. */
 
 .bubble-skin {
   fill: color-mix(in oklab, var(--board-path) 9%, transparent);

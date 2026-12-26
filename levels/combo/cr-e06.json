@@ -1,0 +1,42 @@
+{
+  "id": "cr-e06",
+  "type": "combo",
+  "difficulty": "easy",
+  "no": 13,
+  "prompt": {
+    "en": "One press moves you both. Climb onto a head and use the spring to take the gem, then bring each one to a flag.",
+    "vi": "Mỗi lần nhấn, cả hai cùng đi. Leo lên đầu bạn kia và nhờ lò xo để lấy ngọc, rồi đưa mỗi bạn tới một lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "The gem lies three steps high, but you climb only one step at a time. One of you has to get up there from the other's head.",
+      "vi": "Viên ngọc ở độ cao ba bậc, mà mỗi lần bạn chỉ leo được một bậc. Một bạn phải đứng trên đầu bạn kia mới lên đó được."
+    },
+    {
+      "en": "At the edge of the board, or in front of a wall, one of you has to stop, while the other can still walk on. That is how one catches up and climbs onto the other's head.",
+      "vi": "Ở mép bàn hoặc trước bức tường, một bạn phải đứng lại, còn bạn kia vẫn đi tiếp được. Nhờ vậy bạn kia đuổi kịp rồi leo lên đầu được."
+    },
+    {
+      "en": "When the lower one stands on the floor, the top of the wall is still two steps above the head: too high. Where can the lower one stand one step higher?",
+      "vi": "Nếu bạn ở dưới đứng trên sàn thì từ đầu bạn ấy lên mặt tường vẫn còn hai bậc, cao quá. Bạn ở dưới đứng ở đâu thì cao thêm được một bậc?"
+    }
+  ],
+  "data": {
+    "ground": [
+      "3333",
+      "3333",
+      "0100",
+      "0000"
+    ],
+    "items": [
+      "....",
+      ".>.G",
+      "S.FS",
+      ".F.."
+    ]
+  }
+}

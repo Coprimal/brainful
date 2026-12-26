@@ -1,6 +1,7 @@
 import { useMemo } from "preact/hooks";
 import { parseHall } from "../../../core/types/magnet-sim.ts";
 import { IsoPicture } from "../../board/IsoPicture";
+import { HANG } from "../../board/parts/magnet";
 import { GuideTabs } from "../../help/GuideTabs";
 import {
   Hand,
@@ -18,7 +19,7 @@ import {
   type Rule,
   TURN_BOARD,
 } from "./guide-data";
-import { Beam, HANG, itemsOf, topOf, under } from "./Shapes.tsx";
+import { Beam, itemsOf, topOf, under } from "./Shapes.tsx";
 
 export { KEYS as keys } from "./guide-data";
 

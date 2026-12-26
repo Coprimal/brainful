@@ -1,0 +1,50 @@
+{
+  "id": "cr-e01",
+  "type": "combo",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Turn the turntable and let the spring throw you up. Take the gem, then reach the flag.",
+    "vi": "Xoay bàn xoay và nhờ lò xo hất lên cao. Lấy ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The gem and the flag stand two steps high, too high to climb to. Only the spring gets you up there.",
+      "vi": "Viên ngọc và lá cờ ở độ cao hai bậc, không leo lên được. Chỉ có lò xo đưa bạn lên đó."
+    },
+    {
+      "en": "The spring can throw you only onto an arm of the turntable. At the start its arrow points at a gap.",
+      "vi": "Lò xo chỉ hất được bạn lên một tay đỡ của bàn xoay. Lúc đầu, mũi tên của nó chỉ vào chỗ trống."
+    },
+    {
+      "en": "Turn while you stand on that arm: it carries you to the flag's side.",
+      "vi": "Đứng trên tay đỡ đó rồi xoay: nó chở bạn sang cạnh lá cờ."
+    }
+  ],
+  "data": {
+    "ground": [
+      "2222",
+      "2...",
+      "0...",
+      "0..."
+    ],
+    "items": [
+      "G.F.",
+      "....",
+      ">...",
+      "S..."
+    ],
+    "wheels": [
+      {
+        "x": 2,
+        "y": 2,
+        "middle": 2,
+        "arms": "2-2-"
+      }
+    ]
+  }
+}
