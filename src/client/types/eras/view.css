@@ -1,0 +1,190 @@
+/* The board of Then and Now: one room in two times, side by side where there is
+   room for it, else one under the other. The drawings are in shapes.css. */
+
+.eras {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  container-type: inline-size;
+}
+
+/* The focusable part (role application) holds both boards */
+.eras__times {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+  width: 100%;
+}
+
+/* As wide as its board: --eras-narrow and --eras-wide are set inline */
+.eras__time {
+  width: var(--eras-narrow);
+  min-width: 0;
+  max-width: 100%;
+}
+
+@container (min-width: 640px) {
+  .eras__times {
+    flex-direction: row;
+    gap: var(--space-5);
+    justify-content: center;
+  }
+
+  .eras__time {
+    width: var(--eras-wide);
+  }
+}
+
+.eras__time .bf-grid {
+  -webkit-touch-callout: none;
+}
+
+.eras__label {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  margin: 0 0 var(--space-1);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.eras__time[data-here] .eras__label {
+  color: var(--ink);
+}
+
+/* Takes the room of its bold self, so nothing moves when the time changes */
+.eras__word {
+  display: inline-grid;
+  font-weight: var(--weight-regular);
+}
+
+.eras__word::after {
+  content: attr(data-word) / "";
+  height: 0;
+  overflow: hidden;
+  font-weight: var(--weight-bold);
+  visibility: hidden;
+}
+
+.eras__time[data-here] .eras__word {
+  font-weight: var(--weight-bold);
+}
+
+.eras__here {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.eras__here::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--board-path);
+}
+
+/* Shown in one of the two times: the walker and its mark in the time one is
+   in, the ring in the other */
+.eras__here,
+.eras-shown {
+  opacity: 0;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.eras-shown {
+  transform: scale(0.9);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.eras__time[data-here] .eras__here,
+.eras-shown.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.eras-under .bf-blocks {
+  fill: var(--board-cell);
+}
+
+/* The other time is paler, its floor and lines stay */
+.eras-room {
+  opacity: 0.58;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.eras__time[data-here] .eras-room {
+  opacity: 1;
+}
+
+/* A push in the past sends the crates of the present farther than one cell */
+.eras__time:not([data-here]) .eras-room .eras-at {
+  transition-duration: var(--dur-base);
+}
+
+/* A tap anywhere on the other time's board jumps: no single cell is meant */
+.eras__time:not([data-here]) .bf-grid {
+  --bf-hover: transparent;
+}
+
+.eras__times:not([data-still]) .eras__time:not([data-here]) .bf-grid {
+  cursor: pointer;
+}
+
+/* A push that a crate refused: the walker leans on it and springs back */
+.eras-lean {
+  animation: eras-lean var(--dur-fast) var(--ease-out);
+}
+
+@keyframes eras-lean {
+  40% {
+    transform: translate(
+      calc(var(--nx, 0) * 0.12px),
+      calc(var(--ny, 0) * 0.12px)
+    );
+  }
+}
+
+.eras__jump {
+  height: 40px;
+  margin-top: var(--space-3);
+}
+
+/* Both texts lie on each other, so the button keeps its width */
+.eras__jump-text {
+  display: grid;
+  justify-items: center;
+}
+
+.eras__jump-text > span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.eras__jump-text > .is-on {
+  visibility: visible;
+}
+
+/* Less motion: nothing moves or changes size, only fades stay */
+@media (prefers-reduced-motion: reduce) {
+  .eras-shown {
+    transform: none;
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .eras__time:not([data-here]) .eras-room .eras-at {
+    transition: none;
+  }
+
+  .eras-lean {
+    animation: none;
+  }
+}
