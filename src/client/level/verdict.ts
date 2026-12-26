@@ -5,7 +5,7 @@ import { api } from "../api.ts";
 // How hard a level is to the admin, kept in the repository (scripts/verdicts.ts):
 // only the dev server can write it.
 
-/** A dev server for a blind test (vite.config.ts): a level's page hides its difficulty. */
+/** A dev server for a blind test (vite.config.ts): no difficulty is shown. */
 export const BLIND = import.meta.env.DEV && !!import.meta.env.VITE_BLIND;
 
 /** Whether this is the local site, where the admin judges levels. */
