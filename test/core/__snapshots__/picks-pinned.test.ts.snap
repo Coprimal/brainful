@@ -1,0 +1,86 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the picks of the days gone by never change 1`] = `
+{
+  "2026-12-20": {
+    "daily": "b-m01",
+    "month": "t-h01",
+    "trio": [
+      "b-e01",
+      "t-m01",
+      "s-h01",
+    ],
+    "week": "s-h01",
+  },
+  "2026-12-21": {
+    "daily": "s-m01",
+    "month": "t-h01",
+    "trio": [
+      "s-e01",
+      "t-m01",
+      "b-h01",
+    ],
+    "week": "t-h01",
+  },
+  "2026-12-22": {
+    "daily": "k-h01",
+    "month": "t-h01",
+    "trio": [
+      "k-e01",
+      "m-m01",
+      "s-h01",
+    ],
+    "week": "t-h01",
+  },
+  "2026-12-23": {
+    "daily": "a-m01",
+    "month": "t-h01",
+    "trio": [
+      "q-e01",
+      "p-m01",
+      "b-h01",
+    ],
+    "week": "t-h01",
+  },
+  "2026-12-24": {
+    "daily": "fg-e02",
+    "month": "t-h01",
+    "trio": [
+      "j-e01",
+      "mx-m01",
+      "mn-h01",
+    ],
+    "week": "t-h01",
+  },
+  "2026-12-25": {
+    "daily": "h-h01",
+    "month": "t-h01",
+    "trio": [
+      "a-e01",
+      "w-m01",
+      "t-h01",
+    ],
+    "week": "t-h01",
+  },
+  "2026-12-26": {
+    "daily": "q-m01",
+    "month": "t-h01",
+    "trio": [
+      "wh-e01",
+      "n-m01",
+      "l-h01",
+    ],
+    "week": "t-h01",
+  },
+  "2026-12-27": {
+    "daily": "er-h01",
+    "month": "t-h01",
+    "trio": [
+      "y-e01",
+      "t-m01",
+      "bm-h01",
+    ],
+    "week": "t-h01",
+  },
+}
+`;
