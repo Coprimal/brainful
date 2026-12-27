@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { z } from "zod";
 import { type LevelFile, LevelSource } from "../src/core/level.ts";
+import { GENERATED_FROM, isGenerated } from "../src/core/level-id.ts";
 import { levelType } from "../src/core/registry.ts";
 import { boardKey, checkLevel, issues } from "./check-level.ts";
 import { withBands } from "./level-files.ts";
@@ -26,8 +27,9 @@ unique IDs; \`no\` and \`added\` both there or both missing (a new level leaves
 them out, \`pnpm levels:stamp\` writes them when it is published); a level
 with a \`no\` has a \`difficulty\` (a new one may leave it out: it is checked
 with the one its \`effort\` gives it, which \`pnpm levels:stamp\` writes
-together with \`no\`); each \`no\` unique within its type; no two levels of a
-type with the same board;
+together with \`no\`); each \`no\` unique within its type and at most ${GENERATED_FROM - 1},
+and no level id starts with "gen-" (generated levels have those, and they are
+not files); no two levels of a type with the same board;
 \`timeLimit\` only on a type that allows it, and where a type lists its
 \`timed\` difficulties on exactly those, never under its \`minSeconds\`; a type
 with a \`unique\` hook needs exactly one solution, any other type a
@@ -155,6 +157,13 @@ function checkIds(levels: Loaded[]): void {
     } else {
       byId.set(level.id, path);
     }
+    if (isGenerated(level.id)) {
+      fail(
+        path,
+        "generated-id",
+        'an id that starts with "gen-" is a generated level\'s',
+      );
+    }
   }
   const byNo = new Map<string, string>();
   let unstamped = 0;
@@ -171,6 +180,13 @@ function checkIds(levels: Loaded[]): void {
         path,
         "stamp",
         "a level with a no needs a difficulty: pnpm levels:stamp writes both together",
+      );
+    }
+    if (level.no >= GENERATED_FROM) {
+      fail(
+        path,
+        "no-range",
+        `no ${level.no} is a generated level's: a file's is at most ${GENERATED_FROM - 1}`,
       );
     }
     const key = `${level.type}#${level.no}`;

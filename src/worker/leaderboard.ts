@@ -2,7 +2,7 @@ import { utcDay, weekStart } from "../core/day.ts";
 import { BOARD_TESTS, boardFrom, SCALE } from "../core/iq.ts";
 import { levelType } from "../core/registry.ts";
 import { json, NO_STORE, notFound } from "./api.ts";
-import { allLevels } from "./levels.ts";
+import { catalogue } from "./catalogue.ts";
 import type { Call } from "./play.ts";
 
 // Leaderboards: rank, nickname, avatar and value, never an id. Anonymous
@@ -29,15 +29,14 @@ type Row = {
  * Monday of its first week). `typed`: it can be of one type, whose level ids are
  * then ?3.
  */
-const BOARDS: Record<
-  string,
-  {
-    sql(only: string): string;
-    order: "ASC" | "DESC";
-    typed: boolean;
-    from(today: string): string;
-  }
-> = {
+type Board = {
+  sql(only: string): string;
+  order: "ASC" | "DESC";
+  typed: boolean;
+  from(today: string): string;
+};
+
+const BOARDS: Record<string, Board> = {
   "stars-week": {
     sql: (only) => `SELECT player_id, sum(amount) AS value, max(at) AS reached
       FROM ledger WHERE kind = 'earn' AND imported = 0 AND day >= ?1 ${only}
@@ -94,19 +93,25 @@ const typeOf = (request: Request) =>
   new URL(request.url).searchParams.get("type");
 
 /** Null for a board that is not there. */
+function boardOf(name: string, type: string | null): Board | null {
+  const board = Object.hasOwn(BOARDS, name) ? BOARDS[name] : undefined;
+  if (!board) return null;
+  return type === null || (board.typed && levelType(type)) ? board : null;
+}
+
+const idsOf = async (env: Env, type: string) =>
+  (await catalogue(env)).ofType(type).map((l) => l.id);
+
+/** `ids`: the levels that count; null for all of them. */
 function ranked(
   env: Env,
-  name: string,
-  type: string | null,
+  board: Board,
+  ids: readonly string[] | null,
   where: string,
   value: string | number,
 ) {
-  const board = Object.hasOwn(BOARDS, name) ? BOARDS[name] : undefined;
-  if (!board) return null;
-  if (type !== null && !(board.typed && levelType(type))) return null;
   const only =
-    type === null ? "" : "AND level_id IN (SELECT value FROM json_each(?3))";
-  const ids = allLevels.filter((l) => l.type === type).map((l) => l.id);
+    ids === null ? "" : "AND level_id IN (SELECT value FROM json_each(?3))";
   return env.DB.prepare(
     `SELECT rank, nickname, avatar, value, total FROM (
        SELECT b.player_id, iif(p.hidden, '', p.nickname) AS nickname,
@@ -118,7 +123,7 @@ function ranked(
   ).bind(
     board.from(utcDay(Date.now())),
     value,
-    ...(type === null ? [] : [JSON.stringify(ids)]),
+    ...(ids === null ? [] : [JSON.stringify(ids)]),
   );
 }
 
@@ -154,18 +159,18 @@ export async function board(
   const asked = new URL(request.url).searchParams.get("page") ?? "";
   const page = /^[1-9]\d{0,3}$/.test(asked) ? Number(asked) : 1;
   const type = typeOf(request);
-  const query = ranked(
-    env,
-    name,
-    type,
-    `(rank - 1) / ${PAGE_SIZE} = min(?2, (total - 1) / ${PAGE_SIZE})`,
-    page - 1,
-  );
-  if (!query) return notFound();
+  const known = boardOf(name, type);
+  if (!known) return notFound();
   return shared(
     request,
     async () => {
-      const { results } = await query.all<Row>();
+      const { results } = await ranked(
+        env,
+        known,
+        type === null ? null : await idsOf(env, type),
+        `(rank - 1) / ${PAGE_SIZE} = min(?2, (total - 1) / ${PAGE_SIZE})`,
+        page - 1,
+      ).all<Row>();
       return {
         entries: results.map(({ total: _, ...entry }) => entry),
         total: results[0]?.total ?? 0,
@@ -183,9 +188,13 @@ export async function myRank({
   id,
 }: Call): Promise<Response> {
   const type = typeOf(request);
-  const query = ranked(env, id, type, "player_id = ?2", player.id);
-  if (!query) return notFound();
-  const row = await query.first<{ rank: number; value: number }>();
+  const known = boardOf(id, type);
+  if (!known) return notFound();
+  const ids = type === null ? null : await idsOf(env, type);
+  const row = await ranked(env, known, ids, "player_id = ?2", player.id).first<{
+    rank: number;
+    value: number;
+  }>();
   const { rank = null, value = null } = row ?? {};
   return json({ rank, value }, 200, NO_STORE);
 }
@@ -204,16 +213,16 @@ const PLAYED = `SELECT player_id, level_id FROM solves
 export async function typeStats(request: Request, env: Env): Promise<Response> {
   const type = typeOf(request);
   if (type === null || !levelType(type)) return notFound();
-  const ids = allLevels.filter((l) => l.type === type).map((l) => l.id);
-  const most = (rows: string) =>
-    env.DB.prepare(
-      `SELECT level_id AS id, count(*) AS players FROM (${rows})
-       WHERE level_id IN (SELECT value FROM json_each(?))
-       GROUP BY level_id ORDER BY players DESC, level_id LIMIT ${MOST}`,
-    ).bind(JSON.stringify(ids));
   return shared(
     request,
     async () => {
+      const ids = JSON.stringify(await idsOf(env, type));
+      const most = (rows: string) =>
+        env.DB.prepare(
+          `SELECT level_id AS id, count(*) AS players FROM (${rows})
+           WHERE level_id IN (SELECT value FROM json_each(?))
+           GROUP BY level_id ORDER BY players DESC, level_id LIMIT ${MOST}`,
+        ).bind(ids);
       const [played, failed] = await env.DB.batch([
         most(PLAYED),
         most("SELECT player_id, level_id FROM fails"),

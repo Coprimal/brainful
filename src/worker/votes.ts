@@ -2,7 +2,7 @@ import { z } from "zod";
 import { utcDay } from "../core/day.ts";
 import { ANSWERS, type Answer, VOTES } from "../core/vote.ts";
 import { badRequest, json, parseBody } from "./api.ts";
-import { levels } from "./levels.ts";
+import { catalogue } from "./catalogue.ts";
 import { counted, LEFT, spend } from "./visits.ts";
 
 const Body = z.object({
@@ -27,7 +27,7 @@ const COLUMNS: Readonly<Record<Answer, string>> = {
  */
 export async function voteLevel(request: Request, env: Env): Promise<Response> {
   const body = await parseBody(request, Body);
-  const level = body && levels.get(body.levelId);
+  const level = body && (await catalogue(env)).byId.get(body.levelId);
   if (!level) return badRequest();
   const offered: readonly Answer[] = body.solved
     ? ANSWERS

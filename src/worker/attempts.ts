@@ -15,9 +15,9 @@ import {
   parseBody,
   randomToken,
 } from "./api.ts";
-import { levelOf, playableLevel } from "./doors.ts";
+import { catalogue } from "./catalogue.ts";
+import { playableLevel, playedLevel } from "./doors.ts";
 import { addEarns, addSpends, hasRow, readGame } from "./economy.ts";
-import { allLevels } from "./levels.ts";
 import type { Call } from "./play.ts";
 
 // Plays. The clock, the time limit, the check and the stars are all the
@@ -87,7 +87,7 @@ export async function submitAttempt(call: Call) {
   const body = await parseBody(request, Submit);
   if (!body) return badRequest();
   const attempt = await find(call);
-  const level = attempt && levelOf(attempt.level_id);
+  const level = attempt && (await playedLevel(env, attempt.level_id));
   if (!attempt || !level) return notFound();
   const playedId = attempt.level_id; // the door's, at a door
   const at = Date.now();
@@ -107,7 +107,10 @@ export async function submitAttempt(call: Call) {
     return refuse("wrong");
   }
 
-  const { live, ...game } = await readGame(env, player.id);
+  const [{ live, ...game }, { all }] = await Promise.all([
+    readGame(env, player.id),
+    catalogue(env),
+  ]);
   const { ledger } = game;
   const hinted = ledger.some(
     (e) =>
@@ -121,13 +124,11 @@ export async function submitAttempt(call: Call) {
     dailyDay: ownsArchive ? (attempt.daily_day ?? undefined) : undefined,
   };
   const solved = ledger.some((e) => e.id === `earn:${level.id}`);
-  const rows = solveEntries(solve, { levels: allLevels, solved, ...game });
+  const rows = solveEntries(solve, { levels: all, solved, ...game });
   // A trio or streak that needs imported solves or freezes pays, but not on
   // the weekly board: it is not there without them.
   const own = new Set(
-    solveEntries(solve, { levels: allLevels, solved, ...live }).map(
-      (e) => e.id,
-    ),
+    solveEntries(solve, { levels: all, solved, ...live }).map((e) => e.id),
   );
   const earns = rows.map((row) => ({
     ...row,
@@ -135,7 +136,7 @@ export async function submitAttempt(call: Call) {
   }));
   const today = utcDay(at);
   const durationMs = Math.max(0, at - attempt.started_at - guideMs);
-  const isDaily = puzzleOfDay(allLevels, today)?.id === level.id;
+  const isDaily = puzzleOfDay(all, today)?.id === level.id;
   await env.DB.batch([
     addEarns(env, player.id, earns),
     ...[...new Set([playedId, level.id])].map((id) =>

@@ -6,9 +6,9 @@ import { earnFor } from "../core/economy/stars.ts";
 import { LevelId } from "../core/level.ts";
 import { levelType } from "../core/registry.ts";
 import { badRequest, json, parseBody } from "./api.ts";
-import { levelOf, openedDoors } from "./doors.ts";
+import { catalogue, levelsOf } from "./catalogue.ts";
+import { levelIdOf, openedDoors } from "./doors.ts";
 import { addEarns, addSpends, readGame } from "./economy.ts";
-import { levels } from "./levels.ts";
 import type { Call } from "./play.ts";
 
 // A guest's progress, taken into the account they sign in to. Everything here
@@ -50,6 +50,7 @@ const PastHints = z.object({
 export async function importProgress({ request, env, player }: Call) {
   const body = await parseBody(request, Import);
   if (!body) return badRequest();
+  const { byId } = await catalogue(env);
   const now = Date.now();
   const today = utcDay(now);
   const { ledger } = await readGame(env, player.id);
@@ -66,9 +67,13 @@ export async function importProgress({ request, env, player }: Call) {
   const sent = Object.entries(body.solves).sort(
     ([x], [y]) => (doorNo(x) ?? 0) - (doorNo(y) ?? 0),
   );
+  const boards = await levelsOf(
+    env,
+    sent.map(([id]) => levelIdOf(id)),
+  );
   for (const [id, solve] of sent) {
     const no = doorNo(id);
-    const level = levelOf(id);
+    const level = boards.get(levelIdOf(id));
     if (no === null ? solved.has(id) : no <= opened) {
       accepted.push(id); // the account's own solve stays
     } else if (
@@ -116,7 +121,7 @@ export async function importProgress({ request, env, player }: Call) {
   const days = Object.entries(body.daySolves).flatMap(([day, ids]) =>
     ids.flatMap((sentId) => {
       if ((doorNo(sentId) ?? 0) > opened) return [];
-      const { id = "", added = "" } = levelOf(sentId) ?? {};
+      const { id = "", added = "" } = byId.get(levelIdOf(sentId)) ?? {};
       return solved.has(id) && added <= day && day <= today
         ? [{ day, id }]
         : [];
@@ -145,7 +150,7 @@ export async function importProgress({ request, env, player }: Call) {
        SELECT ?1, value, ?3 + key FROM json_each(?2)`,
     ).bind(
       player.id,
-      JSON.stringify(body.hearts.filter((id) => levels.has(id))),
+      JSON.stringify(body.hearts.filter((id) => byId.has(id))),
       now,
     ),
     env.DB.prepare(

@@ -2,7 +2,7 @@ import order from "../core/door-order.json";
 import { doorNo, doorsOpened, GUEST_DOORS } from "../core/doors.ts";
 import type { Level } from "../core/level.ts";
 import { json, NO_STORE } from "./api.ts";
-import { levels } from "./levels.ts";
+import { handMade, levelOf as publishedLevel } from "./catalogue.ts";
 import { sessionPlayer } from "./session.ts";
 
 // The doors. Which level is behind one is known here only: until it is solved,
@@ -10,11 +10,19 @@ import { sessionPlayer } from "./session.ts";
 
 const answer = (body: unknown, status = 200) => json(body, status, NO_STORE);
 
-/** The level a player means by `id`: a door's or its own. */
-export function levelOf(id: string): Level | undefined {
+/** The id of the level behind a door, or the id itself: never to be answered. */
+export function levelIdOf(id: string): string {
   const no = doorNo(id);
-  return levels.get(no === null ? id : (order[no - 1] ?? ""));
+  return no === null ? id : (order[no - 1] ?? "");
 }
+
+/** The hand-made level a player means by `id`: a door's or its own. */
+export const levelOf = (id: string): Level | undefined =>
+  handMade(levelIdOf(id));
+
+/** The published level a player means by `id`: a door's or its own. */
+export const playedLevel = (env: Env, id: string): Promise<Level | undefined> =>
+  publishedLevel(env, levelIdOf(id));
 
 /** How many doors the player has opened; they may play one more. */
 export async function openedDoors(env: Env, playerId: string): Promise<number> {
@@ -27,9 +35,9 @@ export async function openedDoors(env: Env, playerId: string): Promise<number> {
   return doorsOpened(solves);
 }
 
-/** `levelOf`, but undefined for a door that is still locked. */
+/** `playedLevel`, but undefined for a door that is still locked. */
 export async function playableLevel(env: Env, playerId: string, id: string) {
-  const level = levelOf(id);
+  const level = await playedLevel(env, id);
   const no = doorNo(id);
   if (!level || no === null) return level;
   return no <= (await openedDoors(env, playerId)) + 1 ? level : undefined;

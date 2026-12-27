@@ -1,8 +1,8 @@
 import { levelType } from "../core/registry.ts";
 import { fitLevels } from "../core/skill.ts";
 import { notFound } from "./api.ts";
+import { catalogue } from "./catalogue.ts";
 import { shared } from "./leaderboard.ts";
-import { allLevels } from "./levels.ts";
 
 // The living difficulty: how hard each official level is, worked out from the
 // totals of its starts and solves (`fitLevels`). All types are fitted at once,
@@ -31,9 +31,10 @@ async function refit(env: Env, now: number): Promise<Map<string, Fitted[]>> {
     `SELECT level_id AS id, sum(starts) AS starts, sum(solves) AS solves
      FROM level_counts GROUP BY level_id`,
   ).all<{ id: string; starts: number; solves: number }>();
-  const found = fitLevels(allLevels, results);
+  const { all } = await catalogue(env);
+  const found = fitLevels(all, results);
   const types = new Map<string, Fitted[]>();
-  for (const { id, type } of allLevels) {
+  for (const { id, type } of all) {
     const { d, n } = found.get(id) ?? { d: 0, n: 0 };
     const ofType = types.get(type) ?? [];
     ofType.push({ id, d: Math.round(d * 1000) / 1000, n });

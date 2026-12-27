@@ -4,7 +4,7 @@ import { levelType } from "../core/registry.ts";
 import { mismatch } from "../core/vote.ts";
 import { isAdmin } from "./admin.ts";
 import { badRequest, json, NO_STORE, parseBody } from "./api.ts";
-import { levels } from "./levels.ts";
+import { catalogue } from "./catalogue.ts";
 
 // Visit statistics: what the browser reports is added to totals of the UTC
 // day. No cookie and no ID; the IP address and the User-Agent are never
@@ -148,7 +148,9 @@ export async function countPlay(request: Request, env: Env): Promise<Response> {
   if (!(await counted(request, env))) return json({ ok: true });
 
   const day = utcDay(Date.now());
-  const level = levels.get(body.levelId ?? "");
+  const level = body.levelId
+    ? (await catalogue(env)).byId.get(body.levelId)
+    : undefined;
   const forLevel =
     level?.type === body.type && (body.started || body.solved)
       ? [
@@ -203,12 +205,13 @@ type LevelRow = {
 };
 
 /** What players say about the levels, the ones to look at first. */
-function levelRows(rows: LevelRow[]) {
+async function levelRows(env: Env, rows: LevelRow[]) {
+  const { byId } = await catalogue(env);
   const against = (r: LevelRow) =>
     r.tooEasy + r.tooHard + r.saidEasy + r.saidHard;
   return rows
     .flatMap((row) => {
-      const level = levels.get(row.id);
+      const level = byId.get(row.id);
       // Said while it had another difficulty: that is settled.
       if (level?.difficulty !== row.difficulty) return [];
       const { type, no } = level;
@@ -284,7 +287,7 @@ export async function listVisits(
     counts: counts?.results,
     plays: plays?.results,
     full: full?.results.map((row) => row.day),
-    levels: levelRows((byLevel?.results ?? []) as LevelRow[]),
+    levels: await levelRows(env, (byLevel?.results ?? []) as LevelRow[]),
   };
   return json(body, 200, NO_STORE);
 }

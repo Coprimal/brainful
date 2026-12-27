@@ -5,9 +5,9 @@ import { freezeDays, streakOf } from "../core/economy/streak.ts";
 import type { Difficulty } from "../core/level.ts";
 import { registry } from "../core/registry.ts";
 import { json, NO_STORE, notFound } from "./api.ts";
+import { catalogue } from "./catalogue.ts";
 import { readGame } from "./economy.ts";
 import { shared } from "./leaderboard.ts";
-import { allLevels, levels } from "./levels.ts";
 
 // A player's public page. Their published levels are a list of their own:
 // `GET /api/community?player=`.
@@ -25,8 +25,9 @@ type Stats = {
 };
 
 async function statsOf(env: Env, id: string): Promise<Stats> {
-  const [game, rest] = await Promise.all([
+  const [game, published, rest] = await Promise.all([
     readGame(env, id),
+    catalogue(env),
     env.DB.batch([
       env.DB.prepare(
         "SELECT level_id, duration_ms, hinted FROM solves WHERE player_id = ?",
@@ -46,7 +47,7 @@ async function statsOf(env: Env, id: string): Promise<Stats> {
   const today = utcDay(Date.now());
   const solved: Stats["solved"] = { easy: 0, medium: 0, hard: 0, types: {} };
   for (const { level_id } of solves) {
-    const level = levels.get(level_id);
+    const level = published.byId.get(level_id);
     if (!level) continue;
     solved[level.difficulty]++;
     solved.types[level.type] = (solved.types[level.type] ?? 0) + 1;
@@ -74,7 +75,7 @@ async function statsOf(env: Env, id: string): Promise<Stats> {
         ledger,
         hearts: hearts.map((h) => h.level_id),
         shares: me[0]?.shares ?? 0,
-        levels: allLevels,
+        levels: published.all,
         today,
       },
       Object.keys(registry),

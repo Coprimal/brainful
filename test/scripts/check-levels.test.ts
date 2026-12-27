@@ -332,6 +332,26 @@ export const idle = (data: unknown) =>
     );
   });
 
+  it("fails a file with the id of a generated level", () => {
+    const dir = fixture();
+    trail(dir, "gen-trail-0001", { no: undefined, added: undefined });
+    const r = check(dir);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain(
+      "levels/trail/gen-trail-0001.json: [generated-id]",
+    );
+  });
+
+  it("fails a file with the number of a generated level", () => {
+    const dir = fixture();
+    trail(dir, "t-new1", { no: 100 });
+    trail(dir, "t-new2", { no: 101 });
+    const r = check(dir);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("levels/trail/t-new2.json: [no-range] no 101");
+    expect(r.stderr).not.toContain("t-new1");
+  });
+
   it("fails two levels of one type with the same board", () => {
     const dir = fixture();
     const { data } = JSON.parse(readFileSync(file(dir, "t-e01"), "utf8"));

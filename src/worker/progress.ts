@@ -4,8 +4,8 @@ import { balance } from "../core/economy/ledger.ts";
 import { THEMES } from "../core/economy/rules.ts";
 import { cleanNickname } from "../core/nickname.ts";
 import { badRequest, json, NO_STORE, notFound, parseBody } from "./api.ts";
+import { catalogue } from "./catalogue.ts";
 import { readGame } from "./economy.ts";
-import { levels } from "./levels.ts";
 import type { Call } from "./play.ts";
 import { chooseTheme } from "./shop.ts";
 
@@ -116,7 +116,7 @@ export async function editMe(call: Call) {
 
 /** `PUT /api/favorites/:levelId` */
 export async function addFavorite({ env, player, id }: Call) {
-  if (!levels.has(id)) return notFound();
+  if (!(await catalogue(env)).byId.has(id)) return notFound();
   await env.DB.prepare(
     "INSERT OR IGNORE INTO favorites (player_id, level_id, at) VALUES (?, ?, ?)",
   )
