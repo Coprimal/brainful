@@ -1,0 +1,278 @@
+/* The board of Days Ago: the paper, a line of words, and the days from the
+   oldest drop to today with the drops above them and a knob on them. The
+   drawings are in shapes.css. */
+
+.ink-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* A drop dragged off the paper lies over what is below */
+.ink-view__board {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.ink-view__board .bf-grid {
+  -webkit-touch-callout: none;
+}
+
+/* The cell the keys are on; only while they play the board (markKeys) */
+.ink-mark {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.bf-grid[data-kbd]:focus-within .ink-mark {
+  visibility: visible;
+}
+
+.ink-view .bf-grid[data-kbd] .bf-cell:focus-visible .bf-hit {
+  stroke: none;
+}
+
+/* Where the drop in the air would fall */
+.ink-target {
+  fill: color-mix(in oklab, var(--board-accent) 14%, transparent);
+  stroke: var(--board-accent);
+  stroke-width: 0.05;
+  pointer-events: none;
+}
+
+/* Room for the largest picture, so that nothing below moves */
+.ink-view__say {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  max-width: 342px;
+  min-height: 84px;
+  margin: var(--space-3) 0 var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* How far the chosen drop's ink went */
+.ink-view__reach {
+  flex: none;
+  width: 84px;
+}
+
+.ink-view__say:has(.ink-view__reach) {
+  text-align: left;
+}
+
+/* ---- the drops, each above its day ---- */
+
+.ink-days {
+  width: 100%;
+  max-width: 342px;
+}
+
+.ink-days__drops {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Two side by side in a fifth of a narrow phone: they stand on each other */
+.ink-days__day {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  width: var(--ink-slot);
+}
+
+.ink-pick {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--board-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--board-cell);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-press) ease,
+    box-shadow var(--dur-press) var(--ease-out);
+}
+
+/* 44px to touch */
+.ink-pick::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+
+.ink-pick:disabled {
+  cursor: default;
+}
+
+.ink-pick .ink-sign {
+  width: 25px;
+}
+
+.ink-pick.is-chosen {
+  border-color: var(--board-accent);
+  background: color-mix(in oklab, var(--board-accent) 16%, var(--board-cell));
+  box-shadow: 0 0 0 1.5px var(--board-accent);
+}
+
+.ink-pick.is-used {
+  border-color: transparent;
+  background: none;
+}
+
+.ink-pick:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ink-pick.is-open:hover:not(:disabled),
+  .ink-pick.is-used:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--board-ink) 6%, var(--board-cell));
+  }
+}
+
+/* ---- the line of days ---- */
+
+.ink-line {
+  position: relative;
+  display: flex;
+  margin-top: var(--space-1);
+  padding-top: 32px;
+  cursor: pointer;
+  /* A finger that goes up or down scrolls the page */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.ink-line[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* From the middle of the first day to the middle of the last */
+.ink-line__rail {
+  position: absolute;
+  top: 14px;
+  inset-inline: calc(var(--ink-slot) / 2);
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--board-line-strong);
+}
+
+.ink-line__run {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: color-mix(in oklab, var(--ink-color) 70%, var(--board-cell));
+  transform-origin: 0 50%;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.ink-line__at {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--ink-slot);
+  height: 26px;
+  pointer-events: none;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+/* Under a finger the knob goes along with it */
+.ink-line[data-held] .ink-line__at,
+.ink-line[data-held] .ink-line__run {
+  transition: none;
+}
+
+/* A plain handle with two grooves: nothing like a drop */
+.ink-line__knob {
+  width: 22px;
+  height: 26px;
+  border: 1.5px solid
+    color-mix(in oklab, var(--board-ink) 45%, var(--board-cell));
+  border-radius: 7px;
+  background:
+    linear-gradient(var(--board-line-strong) 0 0) 6px 50% / 2px 10px no-repeat,
+    linear-gradient(var(--board-line-strong) 0 0) 11px 50% / 2px 10px no-repeat,
+    var(--board-cell);
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.ink-line[data-held] .ink-line__knob {
+  cursor: grabbing;
+}
+
+/* The tooltip stands above: the word for the day is below. It starts at the
+   knob on the first day and ends at it today, or it would widen a phone. */
+.ink-line .ink-line__knob::before {
+  top: auto;
+  bottom: calc(100% + 4px);
+  left: calc(100% * var(--ink-part));
+  transform: translateX(calc(-100% * var(--ink-part)));
+}
+
+.ink-line[data-held] .ink-line__knob::before {
+  opacity: 0;
+}
+
+.ink-line[aria-disabled="true"] .ink-line__knob {
+  cursor: default;
+}
+
+/* A tick on the line over its words */
+.ink-line__day {
+  position: relative;
+  flex: none;
+  width: var(--ink-slot);
+  padding: var(--space-1) 2px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.ink-line__day::before {
+  content: "";
+  position: absolute;
+  top: -21px;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 10px;
+  border-radius: 1px;
+  background: var(--board-line-strong);
+}
+
+.ink-line__day.is-shown {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-pick:active:not(:disabled) {
+    transform: none;
+  }
+}

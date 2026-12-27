@@ -171,6 +171,7 @@ const ACCENT_HUES = [
   "umber",
   "mist",
   "wisteria",
+  "bottle",
   "dusk",
 ];
 const NEUTRALS = [

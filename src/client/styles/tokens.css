@@ -94,6 +94,7 @@
   --umber: #5a3c00;
   --mist: #82b4b4;
   --wisteria: #aaa0be;
+  --bottle: #14503c;
   --dusk: #6e78b4;
 
   /* Neutrals */
@@ -184,6 +185,7 @@
   --accent-combo: var(--straw);
   --accent-eras: var(--umber);
   --accent-echo: var(--mist);
+  --accent-ink: var(--bottle);
   --accent-chess: var(--royal);
   --accent-acorn: var(--clay);
   --accent-pin: var(--wisteria);

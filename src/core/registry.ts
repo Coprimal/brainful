@@ -23,6 +23,7 @@ import * as fleet from "./types/fleet.ts";
 import * as gears from "./types/gears.ts";
 import * as gems from "./types/gems.ts";
 import * as hanoi from "./types/hanoi.ts";
+import * as ink from "./types/ink.ts";
 import * as jump from "./types/jump.ts";
 import * as knight from "./types/knight.ts";
 import * as labyrinth from "./types/labyrinth.ts";
@@ -173,6 +174,7 @@ export const registry = {
   eras,
   echo,
   pin,
+  ink,
   gears,
 } satisfies Record<string, LevelType>;
 

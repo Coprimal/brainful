@@ -27,6 +27,7 @@ import { fleet } from "./fleet/entry.ts";
 import { gears } from "./gears/entry.ts";
 import { gems } from "./gems/entry.ts";
 import { hanoi } from "./hanoi/entry.ts";
+import { ink } from "./ink/entry.ts";
 import { jump } from "./jump/entry.ts";
 import { knight } from "./knight/entry.ts";
 import { labyrinth } from "./labyrinth/entry.ts";
@@ -227,6 +228,7 @@ export const clientTypes = {
   eras,
   echo,
   pin,
+  ink,
   gears,
 } satisfies Record<string, ClientType>;
 

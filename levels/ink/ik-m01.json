@@ -1,0 +1,43 @@
+{
+  "id": "ik-m01",
+  "type": "ink",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Here is today's ink. Each day, a drop spreads by one cell in all four directions, but never through a wall. Find the cell where each of the three drops fell.",
+    "vi": "Đây là vệt mực hôm nay. Mỗi ngày, giọt mực loang thêm một ô về cả bốn phía, nhưng không xuyên qua tường. Hãy tìm ô mà mỗi giọt trong ba giọt mực đã rơi xuống."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "Ink from two drops can cover the same cell, so don't try to cut the ink into separate pieces. Start with a cell at the edge of the ink that only one drop can have reached.",
+      "vi": "Mực của hai giọt có thể phủ lên cùng một ô, nên đừng chia vệt mực thành từng phần riêng. Hãy bắt đầu từ một ô ở rìa vệt mực mà chỉ một giọt loang tới được."
+    },
+    {
+      "en": "Look at the first cell of the third row from the top. A drop from 3 days ago can't reach it without inking clean cells too. So its ink is from the drop that fell 2 days ago, two cells straight below.",
+      "vi": "Nhìn ô đầu tiên của hàng thứ ba từ trên xuống. Giọt rơi cách đây 3 ngày mà loang tới đó thì sẽ loang cả ra ô không có mực. Vậy đó là mực của giọt rơi cách đây 2 ngày, thẳng xuống dưới hai ô."
+    },
+    {
+      "en": "The other two drops fell 3 days ago, so each has spread by 3 cells at most. One of them inked the whole column on the far right, the other one the whole fourth row from the top.",
+      "vi": "Hai giọt còn lại rơi cách đây 3 ngày, nên mỗi giọt loang xa nhất là 3 ô. Một giọt loang kín cột ngoài cùng bên phải, giọt kia loang kín hàng thứ tư từ trên xuống."
+    }
+  ],
+  "data": {
+    "rows": [
+      "....oo",
+      "...#oo",
+      "oo#ooo",
+      "oooooo",
+      "ooo##o",
+      "ooo..o"
+    ],
+    "ages": [
+      3,
+      3,
+      2
+    ]
+  }
+}
