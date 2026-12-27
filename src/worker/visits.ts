@@ -17,6 +17,13 @@ import { levels } from "./levels.ts";
 const MAX_WRITES = 40_000;
 const MAX_DOMAINS = 50; // new referrers a day
 const MAX_SECONDS = 1800; // a report
+/**
+ * Reports a level takes a day, from all browsers together. It bounds how far a
+ * flood moves a level's difficulty in a day, but one browser can still send
+ * them all. A report past the cap loses its start and its solve alike; only a
+ * play sent in two reports can lose its solve alone.
+ */
+const DAY_CAP = 40;
 const KEEP_DAYS = 396; // 13 months
 const SHOWN_DAYS = 30;
 const SHOWN_LEVELS = 50;
@@ -132,7 +139,8 @@ const Play = z.object({
 
 /**
  * `POST /api/plays` `{ type, seconds, started, solved, levelId? }` →
- * `{ ok: true }`. An official level's starts and solves are added up too.
+ * `{ ok: true }`. An official level's starts and solves are added up too, up
+ * to `DAY_CAP` reports a day.
  */
 export async function countPlay(request: Request, env: Env): Promise<Response> {
   const body = await parseBody(request, Play);
@@ -145,10 +153,14 @@ export async function countPlay(request: Request, env: Env): Promise<Response> {
     level?.type === body.type && (body.started || body.solved)
       ? [
           env.DB.prepare(
-            `INSERT INTO level_counts (level_id, difficulty, starts, solves)
-             SELECT ?2, ?3, ?4, ?5 WHERE ${LEFT}
+            `INSERT INTO level_counts
+               (level_id, difficulty, starts, solves, day, day_n)
+             SELECT ?2, ?3, ?4, ?5, ?1, 1 WHERE ${LEFT}
              ON CONFLICT DO UPDATE SET starts = starts + excluded.starts,
-               solves = solves + excluded.solves`,
+               solves = solves + excluded.solves,
+               day_n = iif(day = excluded.day, day_n, 0) + 1,
+               day = excluded.day
+             WHERE day <> excluded.day OR day_n < ${DAY_CAP}`,
           ).bind(
             day,
             level.id,
@@ -256,7 +268,9 @@ export async function listVisits(
          sum(about_right) AS aboutRight, sum(too_hard) AS tooHard,
          sum(said_easy) AS saidEasy, sum(said_hard) AS saidHard
        FROM (
-         SELECT *, 0 AS said_easy, 0 AS said_hard FROM level_counts
+         SELECT level_id, difficulty, starts, solves, too_easy, about_right,
+           too_hard, 0 AS said_easy, 0 AS said_hard
+         FROM level_counts
          UNION ALL
          SELECT level_id, difficulty, 0, 0, 0, 0, 0,
            iif(vote = 'too-easy', n, 0), iif(vote = 'too-hard', n, 0)

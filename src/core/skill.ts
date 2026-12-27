@@ -85,6 +85,126 @@ export function guesses(levels: readonly Guessable[]): Map<string, number> {
   );
 }
 
+/** What players did with a level, or with several together. */
+type Plays = { starts: number; solves: number };
+
+/** A site without plays has this solve rate. */
+const FIRST_RATE = 0.6;
+/** How many starts the rate it is pulled toward counts as, for a site or type. */
+const RATE_WEIGHT = 20;
+/** The same for a level, pulled toward the rate its guess stands for. */
+const GUESS_WEIGHT = 10;
+/**
+ * Few plays pull all levels together, so a fit is spread out again: this many
+ * times as wide as the guesses.
+ */
+const WIDER = 1.5;
+/** Starts per level at which half of that spreading is done. */
+const FADE = 5;
+/** A level's solve rate is never 0 or 1: their logit is infinite. */
+const MIN_RATE = 0.001;
+
+const logistic = (x: number) => 1 / (1 + Math.exp(-x));
+const logit = (p: number) => Math.log(p / (1 - p));
+const mean = (xs: number[]) => xs.reduce((sum, x) => sum + x, 0) / xs.length;
+
+/** Standard deviation. */
+function spread(xs: number[]): number {
+  const middle = mean(xs);
+  return Math.sqrt(mean(xs.map((x) => (x - middle) ** 2)));
+}
+
+/** How far the guesses of `count` levels with different efforts spread. */
+const guessSpread = (count: number) =>
+  SPREAD *
+  spread(Array.from({ length: count }, (_, r) => invNorm((r + 0.5) / count)));
+
+const total = (plays: readonly Plays[]): Plays => ({
+  starts: plays.reduce((sum, p) => sum + p.starts, 0),
+  solves: plays.reduce((sum, p) => sum + p.solves, 0),
+});
+
+/** The solve rate, pulled toward another one while there are few plays. */
+const rate = ({ starts, solves }: Plays, toward: number, weight: number) =>
+  (solves + weight * toward) / (starts + weight);
+
+/** How hard the levels of one type are, around the mean of their guesses. */
+function fitType(
+  levels: readonly (Plays & { guess: number })[],
+  typeRate: number,
+): number[] {
+  const middle = mean(levels.map((l) => l.guess));
+  const raw = levels.map((level) => {
+    const expected = logistic(logit(typeRate) - (level.guess - middle));
+    const found = rate(level, expected, GUESS_WEIGHT);
+    const kept = Math.min(1 - MIN_RATE, Math.max(MIN_RATE, found));
+    return logit(typeRate) - logit(kept);
+  });
+  const starts = total(levels).starts / levels.length;
+  const sd = spread(raw);
+  // Fades in with the plays: at once, the first report in a type of equal
+  // guesses would throw its level to the end of the scale.
+  const scale =
+    sd > 1e-9
+      ? ((WIDER * guessSpread(levels.length)) / sd) **
+        (starts / (starts + FADE))
+      : 1;
+  const rawMiddle = mean(raw);
+  return raw.map((x) => middle + scale * (x - rawMiddle));
+}
+
+/**
+ * How hard each level is (`d`), by ID, as its plays tell: its guess without
+ * any, then more and more its solve rate against the others of its type. `n`
+ * is how many starts that rests on. Only totals go in, because nothing is
+ * stored about who played.
+ */
+export function fitLevels(
+  levels: readonly Guessable[],
+  totals: readonly (Plays & { id: string })[],
+): Map<string, { d: number; n: number }> {
+  const guess = guesses(levels);
+  const playsOf = new Map(totals.map((plays) => [plays.id, plays]));
+  const types = new Map<string, (Plays & { id: string; guess: number })[]>();
+  for (const { id, type } of levels) {
+    const { starts, solves } = playsOf.get(id) ?? { starts: 0, solves: 0 };
+    const ofType = types.get(type) ?? [];
+    // A solve can be counted without its start: they are separate reports.
+    ofType.push({
+      id,
+      guess: guess.get(id) ?? 0,
+      starts,
+      solves: Math.min(solves, starts),
+    });
+    types.set(type, ofType);
+  }
+
+  const siteRate = rate(
+    total([...types.values()].flat()),
+    FIRST_RATE,
+    RATE_WEIGHT,
+  );
+  const fitted = [...types.values()].map((ofType) => {
+    const typeRate = rate(total(ofType), siteRate, RATE_WEIGHT);
+    return {
+      ofType,
+      d: fitType(ofType, typeRate),
+      // How much harder the type is than the site.
+      offset: logit(siteRate) - logit(typeRate),
+    };
+  });
+  // Centred, so that the types as a whole stay where their guesses put them.
+  const middle = mean(fitted.map((type) => type.offset));
+  return new Map(
+    fitted.flatMap(({ ofType, d, offset }) =>
+      ofType.map(({ id, starts }, i) => [
+        id,
+        { d: d[i] + offset - middle, n: starts },
+      ]),
+    ),
+  );
+}
+
 export function bandOf(guess: number): Difficulty {
   if (guess < -EDGE) return "easy";
   return guess > EDGE ? "hard" : "medium";

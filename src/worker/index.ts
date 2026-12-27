@@ -10,6 +10,7 @@ import {
 } from "./api.ts";
 import { callback, devLogin, providers, start } from "./auth.ts";
 import { getCommunity, listCommunity } from "./community.ts";
+import { difficulty } from "./difficulty.ts";
 import { getDoor } from "./doors.ts";
 import { board, stats, typeStats } from "./leaderboard.ts";
 import { listReports, moderate } from "./moderation.ts";
@@ -50,6 +51,9 @@ const route = async (request: Request, env: Env): Promise<Response> => {
   }
   if (pathname === "/api/type-stats") {
     return method === "GET" ? typeStats(request, env) : wrongMethod("GET");
+  }
+  if (pathname === "/api/difficulty") {
+    return method === "GET" ? difficulty(request, env) : wrongMethod("GET");
   }
   const boardName = /^\/api\/boards\/([a-z-]+)$/.exec(pathname)?.[1];
   if (boardName) {

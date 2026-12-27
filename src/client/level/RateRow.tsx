@@ -77,7 +77,7 @@ export function RateRow({ level, first }: { level: Level; first: boolean }) {
           ? DIFFICULTIES.map((d) =>
               choice(d, `difficulty.${d}`, () => sendVerdict(level, d)),
             )
-          : ANSWERS[level.difficulty].map((vote) =>
+          : ANSWERS.map((vote) =>
               choice(vote, `rate.${vote}`, () =>
                 api("POST", "/api/votes", {
                   levelId: level.id,

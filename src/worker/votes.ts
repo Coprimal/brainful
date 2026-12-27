@@ -20,17 +20,19 @@ const COLUMNS: Readonly<Record<Answer, string>> = {
 
 /**
  * `POST /api/votes` `{ levelId, vote, solved? }` → `{ ok: true }`: an official
- * level is too hard or too easy for its difficulty. Guests vote too, so it only
- * adds to a total, within the statistics' budget of writes. The button also
- * counts the admin, the question after a solve does not.
+ * level is too hard or too easy for its difficulty, or, after a solve, for the
+ * player. Guests vote too, so it only adds to a total, within the statistics'
+ * budget of writes. The button also counts the admin, the question after a
+ * solve does not.
  */
 export async function voteLevel(request: Request, env: Env): Promise<Response> {
   const body = await parseBody(request, Body);
   const level = body && levels.get(body.levelId);
-  const offered: readonly Answer[] = level
-    ? (body.solved ? ANSWERS : VOTES)[level.difficulty]
-    : [];
-  if (!level || !offered.includes(body.vote)) return badRequest();
+  if (!level) return badRequest();
+  const offered: readonly Answer[] = body.solved
+    ? ANSWERS
+    : VOTES[level.difficulty];
+  if (!offered.includes(body.vote)) return badRequest();
   if (body.solved && !(await counted(request, env))) return json({ ok: true });
 
   const day = utcDay(Date.now());

@@ -53,12 +53,20 @@ it("keeps the answers after a solve apart from the button's votes", async () => 
     expect(await answer(id, say)).toBe(200);
   }
   expect(await vote(id, "about-right")).toBe(400); // only when asked
-  expect(await answer(idOf("easy"), "too-easy")).toBe(400);
-  expect(await answer(idOf("hard"), "too-hard")).toBe(400);
+  // Any answer at any difficulty, unlike the button's votes.
+  expect(await answer(idOf("easy"), "too-easy")).toBe(200);
+  expect(await answer(idOf("hard"), "too-hard")).toBe(200);
   expect(await stored()).toEqual([]);
-  expect(await rows("level_counts")).toMatchObject([
-    { level_id: id, starts: 0, too_easy: 1, about_right: 1, too_hard: 2 },
-  ]);
+  const counts = await rows("level_counts");
+  const said = (levelId: string) => counts.find((r) => r.level_id === levelId);
+  expect(said(id)).toMatchObject({
+    starts: 0,
+    too_easy: 1,
+    about_right: 1,
+    too_hard: 2,
+  });
+  expect(said(idOf("easy"))).toMatchObject({ too_easy: 1, too_hard: 0 });
+  expect(said(idOf("hard"))).toMatchObject({ too_easy: 0, too_hard: 1 });
 });
 
 it("says so when the day's writes are spent", async () => {

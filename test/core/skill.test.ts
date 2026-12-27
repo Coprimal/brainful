@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { bandOf, guesses } from "../../src/core/skill.ts";
+import { bandOf, fitLevels, guesses } from "../../src/core/skill.ts";
 
 const byEffort = (efforts: number[], type = "maze") =>
   efforts.map((effort, i) => ({ id: `${type}-${i}`, type, effort }));
@@ -38,4 +38,55 @@ test("a level without an effort gets the middle of its band", () => {
     { id: "e", type: "maze", effort: 3 }, // ranked without the others
   ]);
   expect([...found.values()]).toEqual([-0.68, 0, 0.68, 0, 0]);
+});
+
+const plays = (id: string, starts: number, solves: number) => ({
+  id,
+  starts,
+  solves,
+});
+
+test("without plays a level is as hard as its guess", () => {
+  const levels = [
+    ...byEffort([900, 5, 40]),
+    { id: "a", type: "trail", difficulty: "easy" as const },
+    { id: "b", type: "trail", difficulty: "medium" as const },
+  ];
+  const found = fitLevels(levels, []);
+  for (const [id, guess] of guesses(levels)) {
+    expect(found.get(id)?.d).toBeCloseTo(guess, 9);
+    expect(found.get(id)?.n).toBe(0);
+  }
+});
+
+test("a level abandoned more than its neighbours moves up", () => {
+  const levels = byEffort([1, 2, 3]);
+  const found = fitLevels(levels, [
+    plays("maze-0", 40, 32),
+    plays("maze-1", 40, 8), // guessed in the middle
+    plays("maze-2", 40, 30),
+  ]);
+  const d = levels.map(({ id }) => found.get(id)?.d ?? 0);
+  expect(d[1]).toBeGreaterThan(d[2]);
+  expect(d[2]).toBeGreaterThan(d[0]);
+  expect(found.get("maze-1")?.n).toBe(40);
+});
+
+test("a type solved less than the site sits higher", () => {
+  const levels = [...byEffort([1, 2]), ...byEffort([1, 2], "trail")];
+  const found = fitLevels(levels, [
+    ...["maze-0", "maze-1"].map((id) => plays(id, 40, 10)),
+    ...["trail-0", "trail-1"].map((id) => plays(id, 40, 30)),
+  ]);
+  const middle = (type: string) =>
+    ((found.get(`${type}-0`)?.d ?? 0) + (found.get(`${type}-1`)?.d ?? 0)) / 2;
+  expect(middle("maze")).toBeGreaterThan(0.5);
+  expect(middle("trail")).toBeLessThan(-0.5);
+});
+
+test("the first report among equal guesses moves its level a little", () => {
+  const levels = byEffort([7, 7, 7, 7]);
+  const d = fitLevels(levels, [plays("maze-0", 1, 0)]).get("maze-0")?.d;
+  expect(d).toBeGreaterThan(0);
+  expect(d).toBeLessThan(1);
 });

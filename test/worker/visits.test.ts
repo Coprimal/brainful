@@ -224,6 +224,20 @@ it("adds up a level's plays, and takes no other level's name for it", async () =
   expect(plays).toMatchObject([{ type, starts: 3, solves: 1 }]);
 });
 
+it("takes 40 reports a day for a level", async () => {
+  const both = { levelId: board.id, solved: true };
+  const counts = async () => (await totals()).levels;
+  for (let i = 0; i < 41; i++) expect(await played(both)).toBe(200);
+  expect(await counts()).toMatchObject([{ starts: 40, solves: 40 }]);
+
+  await testEnv.DB.prepare("UPDATE level_counts SET day = ?")
+    .bind(addDays(TODAY, -1))
+    .run();
+  // A new day, which has a count of its own.
+  for (let i = 0; i < 41; i++) await played(both);
+  expect(await counts()).toMatchObject([{ starts: 80, solves: 80 }]);
+});
+
 it("proposes a level once 20 were asked and half of them disagree", async () => {
   const add = (hard: number, right: number) =>
     testEnv.DB.prepare(
