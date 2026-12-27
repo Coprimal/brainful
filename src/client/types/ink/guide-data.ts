@@ -173,24 +173,35 @@ export type Rule = {
   of?: "walls" | "overlap";
 };
 
-/** How far ink goes: what one needs to find a cell, so it is larger. */
-export const REACH: DemoText = {
-  en: "Drop 3 fell 3 days ago, so its ink went 3 cells.",
-  vi: "Giọt số 3 rơi cách đây 3 ngày, loang xa 3 ô.",
-};
 export const REACH_AGES = [1, 2, 3];
 
-const daysAgo = (n: number): DemoText => ({
-  en: n > 1 ? `${n} days ago` : "1 day ago",
-  vi: `${n} ngày trước`,
-});
+/** How far the ink of each of these drops goes: what one needs to find a cell. */
+export const REACH: readonly DemoText[] = REACH_AGES.map((n) => ({
+  en:
+    n > 1
+      ? `Drop ${n} fell ${n} days ago, so its ink went ${n} cells.`
+      : "Drop 1 fell 1 day ago, so its ink went 1 cell.",
+  vi: `Giọt số ${n} rơi cách đây ${n} ngày, loang xa ${n} ô.`,
+}));
 
-/** The days from the oldest of these drops to today, which rests. */
-export const REACH_DAYS: readonly { ago: number; day: DemoText; ms: number }[] =
-  [
-    ...[3, 2, 1].map((ago) => ({ ago, day: daysAgo(ago), ms: 1200 })),
-    { ago: 0, day: { en: "Today", vi: "Hôm nay" }, ms: 3200 },
-  ];
+const after = (days: number): DemoText =>
+  days === 0
+    ? { en: "It falls", vi: "Giọt rơi" }
+    : {
+        en: days > 1 ? `After ${days} days` : "After 1 day",
+        vi: `Sau ${days} ngày`,
+      };
+
+/** One drop after the other: drop `k` falls, then its ink goes day by day. */
+export const REACH_SHOTS = REACH_AGES.flatMap((age, k) =>
+  Array.from({ length: age + 1 }, (_, days) => ({
+    k,
+    days,
+    text: after(days),
+    // A look at each that is done, a long one at all of them.
+    ms: days < age ? 700 : k < REACH_AGES.length - 1 ? 1200 : 3200,
+  })),
+);
 
 const RULES: readonly Rule[] = [
   {
