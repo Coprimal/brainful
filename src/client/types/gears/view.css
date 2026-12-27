@@ -1,0 +1,282 @@
+/* The Gears board and the line under it. The drawings are in the board's units
+   (360 wide, Shapes.tsx) and shared with the guide. */
+
+.gears {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.gears__stage {
+  width: 100%;
+  max-width: 380px; /* BOARD_MAX */
+}
+
+.gears .gears__svg {
+  border-radius: 12px;
+  box-shadow: 0 0 0 1.5px var(--gear-line);
+  overflow: hidden;
+  -webkit-touch-callout: none;
+}
+
+/* Two lines high at all times on a phone, so nothing moves when it speaks */
+.gears__line {
+  width: 100%;
+  max-width: 380px;
+  min-height: calc(var(--text-sm) * 3);
+  margin: 0;
+  color: var(--board-ink);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.gears__line span {
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+/* ---- The drawings ---- */
+
+/* The gears are the same metal and paint in every theme */
+.gears-scene {
+  /* As a board's frame: the plain line is lost on the field */
+  --gear-line: color-mix(
+    in oklab,
+    var(--board-line-strong) 70%,
+    var(--board-cell)
+  );
+  --gear-steel: #9aabc0;
+  --gear-steel-dark: #7f91a8;
+  --gear-hub: #5d6e85;
+  --gear-hole: #fff;
+  --gear-motor: #5b8fc9;
+  --gear-motor-dark: #3f70a8;
+  --gear-bell: #eebd3e;
+  --gear-bell-dark: #c9962a;
+  --gear-bell-face: #fff7df;
+  --gear-sleep: #b9a7cf;
+  --gear-sleep-dark: #9583b0;
+  --gear-sleep-face: #f3eefa;
+  --gear-sleep-ink: #5f4d7b;
+  --gear-ink: #22344f;
+  --gear-good: #5aa884;
+  --gear-bad: #d9775f;
+}
+
+.gears-tray {
+  fill: var(--board-cell);
+}
+
+.gears-field {
+  fill: var(--board-highlight);
+}
+
+.gears-floor {
+  stroke: var(--gear-line);
+  stroke-width: 1.5;
+}
+
+.gears-spot {
+  fill: var(--gear-line);
+}
+
+.gears-cog__body {
+  fill: var(--gear);
+  stroke: var(--gear-dark);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.gears-cog.is-mine {
+  --gear: var(--gear-steel);
+  --gear-dark: var(--gear-steel-dark);
+}
+
+.gears-cog.is-motor {
+  --gear: var(--gear-motor);
+  --gear-dark: var(--gear-motor-dark);
+}
+
+.gears-cog.is-bell {
+  --gear: var(--gear-bell);
+  --gear-dark: var(--gear-bell-dark);
+}
+
+.gears-cog.is-still {
+  --gear: var(--gear-sleep);
+  --gear-dark: var(--gear-sleep-dark);
+}
+
+.gears-cog__hole {
+  fill: var(--gear-hole);
+  stroke: var(--gear-dark);
+}
+
+.gears-cog__hub {
+  fill: var(--gear-hub);
+}
+
+/* Under the arrow of a gear that would turn */
+.gears-cog__cover {
+  fill: var(--gear);
+}
+
+.gears-turn {
+  color: var(--gear-ink);
+}
+
+.is-motor .gears-turn {
+  color: #fff;
+}
+
+.is-right .gears-turn {
+  color: var(--gear-good);
+}
+
+.is-wrong .gears-turn {
+  color: var(--gear-bad);
+}
+
+.gears-turn__line {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+}
+
+.gears-turn__head {
+  fill: currentcolor;
+  stroke: currentcolor;
+  stroke-linejoin: round;
+}
+
+.gears-bolt {
+  fill: #fff;
+}
+
+.gears-bell__face {
+  fill: var(--gear-bell-face);
+}
+
+.gears-bell__sway {
+  fill: var(--gear-bell-dark);
+}
+
+.gears-face__skin {
+  fill: var(--gear-sleep-face);
+}
+
+.gears-face__eye {
+  fill: #fff;
+  stroke: var(--gear-sleep-ink);
+  stroke-width: 1.6;
+}
+
+.gears-face__dot {
+  fill: var(--gear-sleep-ink);
+}
+
+.gears-face__line {
+  fill: none;
+  stroke: var(--gear-sleep-ink);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+
+.gears-face__z {
+  fill: var(--gear-sleep-dark);
+  stroke: var(--board-highlight);
+  stroke-width: 3;
+  paint-order: stroke;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* ---- Pegs, and where the chosen gear fits ---- */
+
+.gears-peg__base {
+  fill: #fff;
+  stroke: var(--gear-steel-dark);
+  stroke-width: 2.2;
+}
+
+.gears-peg__dot {
+  fill: var(--gear-steel-dark);
+}
+
+.gears-peg.is-free .gears-peg__base {
+  stroke: var(--gear-motor);
+}
+
+.gears-peg__ghost {
+  fill: color-mix(in oklab, var(--gear-motor) 12%, transparent);
+  stroke: var(--gear-motor);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.is-over .gears-peg__ghost {
+  fill: color-mix(in oklab, var(--gear-motor) 40%, transparent);
+}
+
+.gears-jam circle {
+  fill: #fff;
+  stroke: var(--gear-bad);
+  stroke-width: 2;
+}
+
+.gears-jam path {
+  stroke: var(--gear-bad);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+/* ---- The gears of the tray ---- */
+
+/* Let go, put away or shown by a hint, it glides; a transition, so that the
+   next move turns it round. Never under the keys. */
+.gears-one {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.gears-one.is-held,
+[data-kbd] .gears-one {
+  transition: none;
+}
+
+.gears-ring {
+  fill: none;
+  stroke: var(--gear-motor);
+  stroke-width: 2.5;
+}
+
+/* The keyboard's choice, only when played by keys */
+.gears-pick {
+  display: none;
+  stroke: var(--board-accent);
+}
+
+[data-kbd] .gears-pick {
+  display: inline;
+}
+
+[data-state="play"] .gears-one {
+  cursor: grab;
+}
+
+[data-state="play"] .gears-peg.is-free {
+  cursor: pointer;
+}
+
+[data-state="drag"] {
+  cursor: grabbing;
+}
+
+/* Short phones: the line stays above the toolbar */
+@media (max-height: 700px) {
+  .gears__stage {
+    max-width: 300px;
+  }
+}
