@@ -33,7 +33,7 @@ import {
   whyNot,
   without,
 } from "./logic.ts";
-import { Drop, DropSign, Scene } from "./Shapes.tsx";
+import { Drop, DropSign, Reach, Scene } from "./Shapes.tsx";
 import "./view.css";
 
 addMessages({
@@ -57,7 +57,8 @@ addMessages({
       "Drop that fell {when}, placed in row {row}, column {col}. Press to take it back.",
     "ink.days": "Day shown",
     "ink.pull": "Pull to see earlier days",
-    "ink.say.place": "The chosen drop fell {when}. Tap the cell where it fell.",
+    "ink.say.place":
+      "This drop fell {when}: its ink went {far} each way. Tap the cell where it fell.",
     "ink.say.spill":
       "Ink runs onto clean paper, so that drop is in the wrong cell.",
     "ink.say.pale":
@@ -91,7 +92,7 @@ addMessages({
     "ink.days": "Ngày đang xem",
     "ink.pull": "Kéo để xem những ngày trước",
     "ink.say.place":
-      "Giọt đang chọn rơi cách đây {n} ngày. Hãy chạm vào ô nó đã rơi xuống.",
+      "Giọt này rơi cách đây {n} ngày nên mực loang xa {n} ô. Hãy chạm vào ô nó đã rơi xuống.",
     "ink.say.spill": "Mực loang ra giấy sạch, vậy giọt đó đang ở sai ô.",
     "ink.say.pale":
       "Phần mực còn nhạt chưa có giọt nào loang tới, vậy có giọt đang ở sai ô.",
@@ -117,6 +118,7 @@ const LIFT = 0.8;
 const ago = (t: Translate, n: number) => ({
   when: t(n > 1 ? "ink.day.n" : `ink.day.${n}`, { n: String(n) }),
   n: String(n),
+  far: n > 1 ? `${n} cells` : "1 cell",
 });
 
 /** A press on drop `k`; `hold`: from the pointer to the middle of the drop. */
@@ -432,7 +434,24 @@ function InkBoard(props: ViewProps & { paper: Paper }) {
     if (review) return "";
     if (pulled > 0) return t("ink.say.past", ago(t, pulled));
     if (spill.length > 0) return t("ink.say.spill");
-    if (chosen >= 0) return t("ink.say.place", ago(t, ages[chosen] as number));
+    if (chosen >= 0) {
+      const age = ages[chosen] as number;
+      // In the room of the largest, so that they compare and nothing moves.
+      const side = 2 * oldest + 1;
+      const from = age - oldest;
+      return (
+        <>
+          <svg
+            class="ink-view__reach"
+            viewBox={`${from} ${from} ${side} ${side}`}
+            aria-hidden="true"
+          >
+            <Reach age={age} />
+          </svg>
+          <span>{t("ink.say.place", ago(t, age))}</span>
+        </>
+      );
+    }
     return missing.length > 0 ? t("ink.say.pale") : "";
   };
 

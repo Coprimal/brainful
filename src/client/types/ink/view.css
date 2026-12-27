@@ -45,18 +45,30 @@
   pointer-events: none;
 }
 
-/* Room for two lines, so that nothing below moves */
+/* Room for the largest picture, so that nothing below moves */
 .ink-view__say {
-  display: grid;
-  place-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
   max-width: 342px;
-  min-height: calc(2 * 1.4 * var(--text-sm));
+  min-height: 84px;
   margin: var(--space-3) 0 var(--space-2);
   color: var(--muted);
   font-size: var(--text-sm);
   line-height: 1.4;
   text-align: center;
   text-wrap: balance;
+}
+
+/* How far the chosen drop's ink went */
+.ink-view__reach {
+  flex: none;
+  width: 84px;
+}
+
+.ink-view__say:has(.ink-view__reach) {
+  text-align: left;
 }
 
 /* ---- the drops, each above its day ---- */

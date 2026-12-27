@@ -85,6 +85,40 @@ export const DropSign = (props: { age: number; kind?: "wrong" | "used" }) => (
 );
 
 /**
+ * How far a drop that fell `age` days ago has gone where nothing holds it: its
+ * cells, and on the way to the right the steps to count.
+ */
+export function Reach({ age }: { age: number }) {
+  const w = 2 * age + 1;
+  const open = { w, h: w, cells: Array<string>(w * w).fill(".") };
+  const cells = spread(open, age * w + age, age);
+  // Each cell on its own, as it is the cells one counts.
+  return (
+    <g class="ink-reach">
+      {cells.map((cell) => (
+        <rect
+          key={cell}
+          x={(cell % w) + 0.04}
+          y={Math.floor(cell / w) + 0.04}
+          width={0.92}
+          height={0.92}
+          rx={0.14}
+        />
+      ))}
+      {Array.from({ length: age }, (_, i) => (
+        <text key={i} x={age + 1.5 + i} y={age + 0.54}>
+          {i + 1}
+        </text>
+      ))}
+      {/* Larger than its cell: these are small pictures */}
+      <g transform={`translate(${age + 0.5} ${age + 0.4}) scale(1.75)`}>
+        <Drop age={age} />
+      </g>
+    </g>
+  );
+}
+
+/**
  * The ink of drop `k`: a shape for each day, the later ones over the earlier,
  * so that a day more or less only fades one in or out. Its edge lies a little
  * more inside than that of the drop before, to be seen beside it.

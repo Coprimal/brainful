@@ -33,24 +33,28 @@ export const STORY: readonly { day: DemoText; picture: Picture }[] = [
   {
     day: { en: "2 days ago", vi: "2 ngày trước" },
     picture: {
-      rows: [".....", "..o..", "....."],
+      rows: [".....", ".....", "..o..", ".....", "....."],
       ages: [2],
-      setup: [7],
+      setup: [12],
       ago: 2,
     },
   },
   {
     day: { en: "1 day ago", vi: "1 ngày trước" },
     picture: {
-      rows: ["..o..", ".ooo.", "..o.."],
+      rows: [".....", "..o..", ".ooo.", "..o..", "....."],
       ages: [2],
-      setup: [7],
+      setup: [12],
       ago: 1,
     },
   },
   {
     day: { en: "Today", vi: "Hôm nay" },
-    picture: { rows: [".ooo.", "ooooo", ".ooo."], ages: [2], setup: [null] },
+    picture: {
+      rows: ["..o..", ".ooo.", "ooooo", ".ooo.", "..o.."],
+      ages: [2],
+      setup: [null],
+    },
   },
 ];
 
@@ -59,8 +63,8 @@ export const IDEA: readonly { name: DemoText; text: DemoText }[] = [
   {
     name: { en: "Days ago", vi: "Mấy ngày trước" },
     text: {
-      en: "A drop of ink fell and spread by one cell each day.",
-      vi: "Giọt mực rơi xuống giấy, mỗi ngày loang thêm một ô.",
+      en: "Each day, a drop's ink goes one cell farther each way.",
+      vi: "Giọt mực rơi, mỗi ngày loang thêm 1 ô về bốn phía.",
     },
   },
   {
@@ -163,14 +167,14 @@ export type Rule = {
   of?: "walls" | "overlap";
 };
 
+/** How far ink goes: what one needs to find a cell, so it is larger. */
+export const REACH: DemoText = {
+  en: "Drop 3 fell 3 days ago, so its ink went 3 cells.",
+  vi: "Giọt số 3 rơi cách đây 3 ngày, loang xa 3 ô.",
+};
+export const REACH_AGES = [1, 2, 3];
+
 const RULES: readonly Rule[] = [
-  {
-    text: {
-      en: "The number on a drop: how many days ago it fell.",
-      vi: "Số trên giọt cho biết giọt rơi cách đây mấy ngày.",
-    },
-    pictures: [{ rows: ["ooooo"], ages: [2], setup: [2] }],
-  },
   {
     text: {
       en: "Ink spreads up, down, left and right, never diagonally.",

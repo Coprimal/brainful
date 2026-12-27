@@ -7,6 +7,8 @@ import {
   IDEA,
   type Picture,
   pictureOf,
+  REACH,
+  REACH_AGES,
   type Rule,
   rulesOf,
   SHOTS,
@@ -14,7 +16,7 @@ import {
   TEXT,
 } from "./guide-data";
 import type { Setup } from "./logic.ts";
-import { Drop, Scene } from "./Shapes.tsx";
+import { Drop, Reach, Scene } from "./Shapes.tsx";
 import "./guide.css";
 
 export { KEYS as keys } from "./guide-data";
@@ -82,9 +84,10 @@ const Arrow = ({ x, y }: { x: number; y: number }) => (
 );
 
 const STORY_CELLS = STORY.map(({ picture }) => pictureOf(picture));
-const STORY_STEP = 5 * CELL + 2 * EDGE + GAP;
+const STORY_CELL = 16;
+const STORY_STEP = 5 * STORY_CELL + 2 * EDGE + GAP;
 const STORY_W = STORY.length * STORY_STEP - GAP;
-const STORY_H = 3 * CELL + 2 * EDGE;
+const STORY_H = 5 * STORY_CELL + 2 * EDGE;
 
 /** What happened, day by day, and in words with the task and the win. */
 const Idea = ({ locale }: Lang) => (
@@ -96,7 +99,11 @@ const Idea = ({ locale }: Lang) => (
     >
       {STORY.map(({ day, picture }, i) => (
         <g key={day.en} transform={`translate(${i * STORY_STEP} 0)`}>
-          <Sheet {...picture} paper={STORY_CELLS[i] as Paper} />
+          <Sheet
+            {...picture}
+            paper={STORY_CELLS[i] as Paper}
+            cell={STORY_CELL}
+          />
           <text x={(STORY_STEP - GAP) / 2} y={STORY_H + WORD_H / 2 + 1}>
             {day[locale]}
           </text>
@@ -114,6 +121,37 @@ const Idea = ({ locale }: Lang) => (
     </dl>
   </div>
 );
+
+const REACH_CELL = 16;
+const REACH_H = (2 * Math.max(...REACH_AGES) + 1) * REACH_CELL;
+const REACH_GAP = 24;
+const REACH_W = REACH_AGES.reduce(
+  (sum, age) => sum + (2 * age + 1) * REACH_CELL + REACH_GAP,
+  -REACH_GAP,
+);
+
+/** A drop of each age with the cells its ink went to, to count. */
+const Far = ({ locale }: Lang) => {
+  let x = -REACH_GAP;
+  return (
+    <div class="inkg-far">
+      <svg viewBox={`0 0 ${REACH_W} ${REACH_H}`} aria-hidden="true">
+        {REACH_AGES.map((age) => {
+          const side = (2 * age + 1) * REACH_CELL;
+          x += REACH_GAP;
+          const at = `translate(${x} ${(REACH_H - side) / 2}) scale(${REACH_CELL})`;
+          x += side;
+          return (
+            <g key={age} transform={at}>
+              <Reach age={age} />
+            </g>
+          );
+        })}
+      </svg>
+      <p>{REACH[locale]}</p>
+    </div>
+  );
+};
 
 function Demo() {
   const i = useFrame(SHOTS);
@@ -231,6 +269,7 @@ export default function InkGuide({ locale, data }: GuideProps) {
   return (
     <>
       <Idea locale={locale} />
+      <Far locale={locale} />
       <div class="demo inkg">
         <Demo />
         <p class="demo-text">{TEXT[locale]}</p>

@@ -4,8 +4,8 @@
   "difficulty": "hard",
   "no": 3,
   "prompt": {
-    "en": "Five drops of ink fell, and each spreads by one cell a day. Here is today's ink: find the cell where each drop fell. Ink from two drops can cover the same cell.",
-    "vi": "Có năm giọt mực đã rơi, mỗi ngày mỗi giọt loang thêm một ô. Đây là vệt mực hôm nay: hãy tìm ô mà mỗi giọt đã rơi xuống. Mực của hai giọt có thể phủ lên cùng một ô."
+    "en": "Five drops of ink fell, and each spreads by one cell a day in all four directions. Here is today's ink: find the cell where each drop fell. Ink from two drops can cover the same cell.",
+    "vi": "Có năm giọt mực đã rơi, mỗi ngày mỗi giọt loang thêm một ô về cả bốn phía. Đây là vệt mực hôm nay: hãy tìm ô mà mỗi giọt đã rơi xuống. Mực của hai giọt có thể phủ lên cùng một ô."
   },
   "credit": {
     "name": "Brainful"

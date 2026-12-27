@@ -64,6 +64,25 @@
   animation: fade-in var(--dur-base) var(--ease-out);
 }
 
+/* ---- how far a drop goes ---- */
+
+.ink-reach {
+  --ink-color: var(--board-sym-b);
+  pointer-events: none;
+}
+
+.ink-reach rect {
+  fill: color-mix(in oklab, var(--ink-color) 60%, var(--board-cell));
+}
+
+.ink-reach > text {
+  fill: var(--board-ink);
+  font-size: 0.68px;
+  font-weight: var(--weight-bold);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
 /* ---- drops ---- */
 
 .ink-fallen {
