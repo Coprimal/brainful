@@ -27,7 +27,11 @@ const HEARTED: GameState = { ...EMPTY, hearts: ["gems-1"] };
 function watch(start = EMPTY) {
   let state = start;
   let listener = () => {};
-  const at = { player: undefined as string | undefined, hidden: false };
+  const at = {
+    player: "p1" as string | undefined,
+    admin: false,
+    hidden: false,
+  };
   const shown: string[][] = [];
   watchBadges({
     game: {
@@ -38,6 +42,7 @@ function watch(start = EMPTY) {
       },
     },
     player: () => at.player,
+    admin: () => at.admin,
     levels: () => Promise.resolve(LEVELS),
     types: ["gems"],
     now: () => T,
@@ -85,10 +90,23 @@ describe("unlocked badges", () => {
 
   it("does not celebrate a sign-in: that game was played before", async () => {
     const { at, shown, change } = watch();
-    at.player = "p1";
+    at.player = "p2";
     await change(HEARTED);
     expect(shown).toEqual([]);
     await change({ ...HEARTED, shares: 1 });
     expect(shown).toEqual([["first-share"]]);
+  });
+
+  it("celebrates neither for a guest nor in admin mode", async () => {
+    const guest = watch();
+    guest.at.player = undefined;
+    await guest.change({ ...EMPTY });
+    await guest.change(HEARTED);
+    expect(guest.shown).toEqual([]);
+
+    const admin = watch();
+    admin.at.admin = true;
+    await admin.change(HEARTED);
+    expect(admin.shown).toEqual([]);
   });
 });

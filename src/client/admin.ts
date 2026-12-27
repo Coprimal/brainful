@@ -16,6 +16,8 @@ let asked = false;
 /** The local site: always in admin mode, so there is no way out of it. */
 let local = false;
 export const isLocalAdmin = () => local;
+/** Surely not in admin mode: false too while the worker is being asked. */
+export const isNoAdmin = () => admin === false;
 const listeners = new Set<(admin: boolean) => void>();
 
 function setAdmin(on: boolean): void {

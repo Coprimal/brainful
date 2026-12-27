@@ -3,11 +3,12 @@ import { useEffect, useMemo, useState } from "preact/hooks";
 import { utcDay } from "../../core/day.ts";
 import { type Badge, badgeCounts } from "../../core/economy/badges.ts";
 import { byLatest } from "../../core/economy/latest.ts";
-import { useAdmin } from "../admin.ts";
+import { openSignIn } from "../account/SignIn";
+import { useAdmin, useAdminAnswer } from "../admin.ts";
 import { addMessages, useLocale, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import { useLevels } from "../level/useLevels.ts";
-import { useGame } from "../store/game.ts";
+import { useGame, useMe } from "../store/game.ts";
 import { clientType, clientTypes } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
@@ -22,6 +23,7 @@ addMessages({
     "badges.earned": "Earned",
     "badges.all": "All badges",
     "badges.showAll": "Show all badges",
+    "badges.guest": "Sign in to collect badges as you play.",
   },
   vi: {
     "badges.title": "Huy hiệu",
@@ -29,6 +31,7 @@ addMessages({
     "badges.earned": "Đã đạt",
     "badges.all": "Mọi huy hiệu",
     "badges.showAll": "Xem tất cả huy hiệu",
+    "badges.guest": "Đăng nhập để sưu tầm huy hiệu khi chơi.",
   },
 });
 
@@ -39,13 +42,54 @@ const series = (badge: Badge) => badge.id.replace(/-\d+$/, "");
 const LATEST = 10;
 
 /**
+ * The badges of a signed-in player, or of admin mode. A guest sees only that
+ * there are some, and how to get them.
+ */
+export function Badges({ few }: { few?: number }) {
+  const me = useMe();
+  const admin = useAdminAnswer();
+  if (me || admin) return <OwnBadges few={few} />;
+  // Not known yet: the invitation must not flash in admin mode.
+  return <LockedBadges few={few} invite={admin === false} />;
+}
+
+/** Gray medals without a name or a count, and the way to sign in. */
+function LockedBadges({ few, invite }: { few?: number; invite: boolean }) {
+  const t = useT();
+  return (
+    <section class="profile__part">
+      <h2 class="section-title">{t("badges.title")}</h2>
+      <MedalColors />
+      <ul class="badges" data-few={few ? "" : undefined} aria-hidden="true">
+        {Object.entries(SHAPES)
+          .slice(0, few ?? LATEST)
+          .map(([name, shape]) => (
+            <li key={name} class="badges__item">
+              <Medal shape={shape} share={0} />
+              <span class="badges__blank" />
+            </li>
+          ))}
+      </ul>
+      {invite && (
+        <div class="badges__guest">
+          <p class="note">{t("badges.guest")}</p>
+          <Button size="sm" onClick={openSignIn}>
+            {t("signIn.button")}
+          </Button>
+        </div>
+      )}
+    </section>
+  );
+}
+
+/**
  * The latest badges earned, then the closest ones while there are few, and a
  * dialog with all of them: the earned, then the next one of each kind. With
  * `few`, only that many of the closest ones and a link to the profile. Admin
  * mode shows every one in full color, to look at; the counts stay the
  * player's own.
  */
-export function Badges({ few }: { few?: number }) {
+function OwnBadges({ few }: { few?: number }) {
   const t = useT();
   const state = useGame();
   const { levels, failed, retry } = useLevels();

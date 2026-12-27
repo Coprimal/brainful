@@ -11,7 +11,8 @@ in English and Vietnamese.
 - A weekly IQ test: seven puzzles that get harder or easier as you go, a score of
   its own from 0 to 100 %, its history and a leaderboard.
 - Stars, streaks with freezes, badges, board themes, favorites, sharing.
-- Play as a guest, or sign in to keep your progress and join the leaderboards.
+- Play as a guest, or sign in to keep your progress, collect badges and join the
+  leaderboards.
 - Make your own Pixel, Trail and Maze levels, publish them, and play what other
   players made.
 

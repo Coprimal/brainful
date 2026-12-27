@@ -1,5 +1,6 @@
 import { render } from "preact";
 import { startSession } from "./account/start.ts";
+import { isNoAdmin } from "./admin.ts";
 import { App } from "./app";
 import { celebrate, watchBadges } from "./badges/unlock.ts";
 import { countVisit } from "./count.ts";
@@ -20,6 +21,7 @@ startSession().finally(() =>
   watchBadges({
     game,
     player: () => account.me()?.id,
+    admin: () => !isNoAdmin(),
     levels: allLevels,
     types: Object.keys(clientTypes),
     now: Date.now,

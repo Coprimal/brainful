@@ -8,7 +8,8 @@ import type { LevelEntry } from "../../core/level.ts";
 import type { GameState } from "../store/game.ts";
 
 // Which badges a change of the game unlocked, and when to celebrate them:
-// never over a running puzzle.
+// never over a running puzzle, and only for a signed-in player. A guest has to
+// sign in for badges, and admin mode only looks at them.
 
 /** The solved board and its sheen come first. */
 const DELAY_MS = 900;
@@ -17,6 +18,8 @@ type Deps = {
   game: { state(): GameState; subscribe(listener: () => void): () => void };
   /** Whose game it is; undefined for a guest. */
   player(): string | undefined;
+  /** In admin mode, or it is not known yet. */
+  admin(): boolean;
   levels(): Promise<readonly LevelEntry[]>;
   types: readonly string[];
   now(): number;
@@ -27,7 +30,7 @@ type Deps = {
 
 /** From now on, calls `show` with the badges each change unlocks. */
 export function watchBadges(deps: Deps): () => void {
-  const { game, player, levels, types, now, hidden, show } = deps;
+  const { game, player, admin, levels, types, now, hidden, show } = deps;
   let before = game.state();
   let owner = player();
   /** Once each: a favorite taken back and given again is no news. */
@@ -62,7 +65,7 @@ export function watchBadges(deps: Deps): () => void {
       shown.clear();
       return;
     }
-    if (from === to || hidden()) return;
+    if (from === to || hidden() || !owner || admin()) return;
     // Also keeps the count out of the click that made the change.
     setTimeout(() => {
       compare(from, to, owner).catch(() => {}); // no level list: no party
