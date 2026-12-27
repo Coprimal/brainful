@@ -1,0 +1,42 @@
+{
+  "id": "cr-e04",
+  "type": "combo",
+  "difficulty": "easy",
+  "no": 7,
+  "prompt": {
+    "en": "Let the fan lift you, and lift the crate with a bubble. Take the gem, then reach the flag.",
+    "vi": "Nhờ quạt nâng bạn lên và dùng bong bóng nâng thùng. Lấy ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "You start in a pit. Only the fan beside you lifts you out of it.",
+      "vi": "Bạn xuất phát ở dưới hố. Chỉ có chiếc quạt ngay cạnh đưa bạn lên khỏi đó."
+    },
+    {
+      "en": "The gem lies three steps high, and the crate beside it is only one step. What happens when a bubble lifts the crate while you stand on it?",
+      "vi": "Viên ngọc ở độ cao ba bậc, còn chiếc thùng cạnh nó chỉ cao một bậc. Nếu bong bóng nâng thùng lên khi bạn đang đứng trên nó thì sao?"
+    },
+    {
+      "en": "When you glide from the gem towards the flag, you fly over it. Land on the next cell, then walk back one step.",
+      "vi": "Từ chỗ viên ngọc lượn về phía lá cờ, bạn sẽ bay vượt qua nó. Cứ đáp xuống ô kế tiếp rồi đi ngược lại một ô."
+    }
+  ],
+  "data": {
+    "ground": [
+      "3123",
+      "0123",
+      "0120",
+      "0120"
+    ],
+    "items": [
+      "GF..",
+      "O...",
+      "...S",
+      "...W"
+    ]
+  }
+}

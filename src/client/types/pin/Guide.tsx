@@ -1,6 +1,7 @@
 import type { ComponentChildren } from "preact";
 import { useContext, useEffect, useRef, useState } from "preact/hooks";
 import type { PinData } from "../../../core/types/pin-sim.ts";
+import { fitStage } from "../../help/fitStage";
 import { Arrow, RuleRow } from "../../help/IsoDemo";
 import { prefersStill } from "../../help/script";
 import { StepsContext } from "../../help/steps";
@@ -103,7 +104,7 @@ function Demo({ locale }: Pick<GuideProps, "locale">) {
 
   return (
     <div class={`demo${calm ? " is-still" : ""}`}>
-      <div class="demo-stage" aria-hidden="true" inert>
+      <div class="demo-stage" ref={fitStage} aria-hidden="true" inert>
         <div class="ping" style={{ width: `${DEMO_PX}px` }}>
           <svg
             ref={svg}

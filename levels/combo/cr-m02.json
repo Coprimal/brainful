@@ -1,0 +1,51 @@
+{
+  "id": "cr-m02",
+  "type": "combo",
+  "difficulty": "medium",
+  "no": 4,
+  "prompt": {
+    "en": "The cell with dots sinks a step each time you leave it, and the fan lifts you. Take both gems, then reach the flag.",
+    "vi": "Ô có chấm lún một bậc mỗi lần bạn rời đi, còn quạt nâng bạn lên. Lấy cả hai viên ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "The flag and one gem stand three steps high. Only the fan takes you up there.",
+      "vi": "Lá cờ và một viên ngọc ở độ cao ba bậc. Chỉ có quạt đưa bạn lên đó."
+    },
+    {
+      "en": "The other gem lies in a pit two steps deep. The only way back up leads over the cell with dots, once it has sunk.",
+      "vi": "Viên ngọc kia nằm dưới hố sâu hai bậc. Lối lên duy nhất là qua ô có chấm, khi ô đó đã lún."
+    },
+    {
+      "en": "If that cell still has both dots when you stand in the pit, you are stuck. Look at the dots before you go down.",
+      "vi": "Nếu bạn đã ở dưới hố mà ô đó vẫn còn đủ hai chấm thì bạn bị kẹt. Hãy nhìn số chấm trước khi xuống."
+    }
+  ],
+  "data": {
+    "ground": [
+      "22133",
+      "11311",
+      "11102",
+      "00020",
+      "00120"
+    ],
+    "items": [
+      "....F",
+      "..GW.",
+      "S....",
+      "....G",
+      "....."
+    ],
+    "soft": [
+      ".....",
+      ".....",
+      ".....",
+      ".....",
+      "...#."
+    ]
+  }
+}

@@ -1,0 +1,257 @@
+/* The drawings of Past Self (Shapes.tsx), for the view and the guide. Colors
+   only from --board-* variables; units are cell units (1px is one cell inside
+   the board's SVG). */
+
+.echo-k-a {
+  --echo-key: var(--board-key-1);
+}
+
+.echo-k-b {
+  --echo-key: var(--board-key-2);
+}
+
+.echo-k-c {
+  --echo-key: var(--board-key-3);
+}
+
+.echo-at,
+.echo-plate,
+.echo-door,
+.echo-start,
+.echo-flag {
+  pointer-events: none;
+}
+
+.echo-plate,
+.echo-door {
+  --echo-edge: color-mix(in oklab, var(--board-ink) 34%, var(--echo-key));
+}
+
+/* ---- letters ---- */
+
+.echo-letter {
+  transform: translate(0.5px, 0.46px);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.echo-door .echo-letter {
+  transform: translate(0.5px, 0.5px);
+}
+
+.echo-letter.is-aside,
+.echo-door .echo-letter.is-aside {
+  transform: translate(0.21px, 0.21px) scale(0.72);
+}
+
+.echo-letter circle {
+  fill: var(--board-cell);
+  stroke: var(--echo-edge);
+  stroke-width: 0.03;
+}
+
+.echo-letter text,
+.echo-self__no {
+  font-weight: var(--weight-bold);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.echo-letter text {
+  fill: color-mix(in oklab, var(--board-ink) 62%, var(--echo-key));
+  font-size: 0.36px;
+}
+
+/* ---- plates ---- */
+
+.echo-plate__rim {
+  fill: var(--echo-edge);
+  transition: fill var(--dur-press) var(--ease-out);
+}
+
+.echo-plate__top {
+  fill: var(--echo-key);
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    fill var(--dur-press) var(--ease-out);
+}
+
+/* Pressed: the top sinks into the rim, which stays as a ring round whoever
+   stands there */
+.echo-plate.is-down .echo-plate__rim {
+  fill: var(--echo-key);
+}
+
+.echo-plate.is-down .echo-plate__top {
+  fill: color-mix(in oklab, var(--echo-key) 30%, var(--board-cell));
+  transform: translateY(0.06px) scale(0.92);
+  transform-origin: 0.5px 0.46px;
+}
+
+/* ---- doors ---- */
+
+.echo-door__sill {
+  fill: color-mix(in oklab, var(--echo-key) 16%, var(--board-cell));
+}
+
+.echo-door__leaf {
+  fill: var(--echo-key);
+  stroke: var(--echo-edge);
+  stroke-width: 0.04;
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.echo-door__leaf.is-right {
+  transform-origin: 100% 50%;
+}
+
+.echo-door.is-open .echo-door__leaf {
+  transform: scaleX(0.2);
+}
+
+/* ---- start and flag ---- */
+
+.echo-start {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-path) 60%, var(--board-cell));
+  stroke-width: 0.05;
+  stroke-dasharray: 0.1 0.0937;
+}
+
+.echo-flag {
+  fill: none;
+  stroke: var(--board-accent);
+  stroke-width: 0.06;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.echo-flag__disc {
+  fill: color-mix(in oklab, var(--board-accent) 16%, var(--board-cell));
+  stroke: none;
+}
+
+.echo-flag__cloth {
+  fill: var(--board-accent);
+  stroke-width: 0.03;
+}
+
+/* ---- the selves ---- */
+
+/* All selves glide together; a held arrow retargets the transition at once and
+   never queues behind */
+.echo-at {
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.echo-at.is-unborn {
+  opacity: 0;
+}
+
+.echo-self__body {
+  fill: var(--board-path);
+  stroke: color-mix(in oklab, var(--board-ink) 32%, var(--board-path));
+  stroke-width: 0.04;
+  transition: fill var(--dur-fast) var(--ease-out);
+}
+
+.echo-self.is-past .echo-self__body {
+  fill: color-mix(in oklab, var(--board-path) 30%, var(--board-cell));
+}
+
+.echo-self__eyes {
+  fill: var(--board-cell);
+}
+
+.echo-self__eyes > g {
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.echo-self__no {
+  fill: color-mix(in oklab, var(--board-ink) 62%, var(--board-path));
+  font-size: 0.42px;
+}
+
+.echo-self__eyes,
+.echo-self__no {
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.echo-self.is-past .echo-self__eyes,
+.echo-self:not(.is-past) .echo-self__no {
+  opacity: 0;
+}
+
+/* Round the self that a hint made the current one again */
+.echo-marked {
+  fill: none;
+  stroke: var(--board-path);
+  stroke-width: 0.06;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.echo-marked.is-on {
+  opacity: 1;
+}
+
+/* A refused step: the self leans that way and springs back, and a shut door
+   shakes */
+.echo-lean {
+  animation: echo-lean var(--dur-base) var(--ease-out);
+}
+
+@keyframes echo-lean {
+  35% {
+    transform: translate(
+      calc(var(--nx, 0) * 0.13px),
+      calc(var(--ny, 0) * 0.13px)
+    );
+  }
+
+  70% {
+    transform: translate(
+      calc(var(--nx, 0) * -0.04px),
+      calc(var(--ny, 0) * -0.04px)
+    );
+  }
+}
+
+.echo-shake {
+  animation: echo-shake var(--dur-base) var(--ease-out);
+}
+
+@keyframes echo-shake {
+  25% {
+    transform: translateX(-0.06px);
+  }
+
+  50% {
+    transform: translateX(0.06px);
+  }
+
+  75% {
+    transform: translateX(-0.03px);
+  }
+}
+
+/* Less motion: things are at their new place at once, only fades stay */
+@media (prefers-reduced-motion: reduce) {
+  .echo-letter,
+  .echo-self__eyes > g,
+  .echo-door__leaf {
+    transition: none;
+  }
+
+  .echo-at {
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .echo-shake,
+  .echo-lean {
+    animation: none;
+  }
+}

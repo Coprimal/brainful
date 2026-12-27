@@ -103,8 +103,9 @@ pnpm build
 | `faces` | Color Cube | A cube whose layers turn until each side has one color |
 | `tetra` | Color Pyramid | The same with a pyramid |
 | `chess` | Checkmate | Mate in one to three moves |
+| `combo` | Challenge Rooms | Two to five mechanics of the other 3D types in one room, all needed |
 
-`climb` to `tetra` are played in 3D (`src/client/board/`).
+`climb` to `tetra` and `combo` are played in 3D (`src/client/board/`).
 
 Each type lives in `src/client/types/<type>/` and `src/core/types/<type>.ts`,
 and is named only there and in the two registries

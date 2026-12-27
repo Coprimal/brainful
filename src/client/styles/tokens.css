@@ -90,8 +90,10 @@
   --fern: #3c9614;
   --khaki: #8c9664;
   --heather: #a06eaa;
+  --straw: #bebe6e;
   --umber: #5a3c00;
-  --lagoon: #7db4b4;
+  --mist: #82b4b4;
+  --wisteria: #aaa0be;
 
   /* Neutrals */
   --page: #ffffff;
@@ -178,10 +180,12 @@
   --accent-lift: var(--fern);
   --accent-faces: var(--khaki);
   --accent-tetra: var(--heather);
+  --accent-combo: var(--straw);
   --accent-eras: var(--umber);
+  --accent-echo: var(--mist);
   --accent-chess: var(--royal);
   --accent-acorn: var(--clay);
-  --accent-pin: var(--lagoon);
+  --accent-pin: var(--wisteria);
 
   /* Spacing */
   --space-1: 4px;

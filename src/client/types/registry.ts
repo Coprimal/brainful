@@ -16,7 +16,9 @@ import { bubble } from "./bubble/entry.ts";
 import { cards } from "./cards/entry.ts";
 import { chess } from "./chess/entry.ts";
 import { climb } from "./climb/entry.ts";
+import { combo } from "./combo/entry.ts";
 import { cubes } from "./cubes/entry.ts";
+import { echo } from "./echo/entry.ts";
 import { eras } from "./eras/entry.ts";
 import { faces } from "./faces/entry.ts";
 import { fence } from "./fence/entry.ts";
@@ -128,10 +130,10 @@ export type ArtProps = { size?: number };
 
 export type ViewModule = { default: ComponentType<ViewProps> };
 /** `keys`: the type's keyboard help rows, shown on computers only (empty for
- * a type with no keyboard play). */
+ * a type with no keyboard play); a function where they depend on the level. */
 export type GuideModule = {
   default: ComponentType<GuideProps>;
-  keys: readonly KeyRow[];
+  keys: readonly KeyRow[] | ((data: unknown) => readonly KeyRow[]);
 };
 
 export type ClientType = {
@@ -220,7 +222,9 @@ export const clientTypes = {
   lift,
   faces,
   tetra,
+  combo,
   eras,
+  echo,
   pin,
 } satisfies Record<string, ClientType>;
 

@@ -1,7 +1,14 @@
 import type { ComponentChildren } from "preact";
-import { useContext, useEffect, useRef, useState } from "preact/hooks";
+import {
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "preact/hooks";
 import type { Locale } from "../i18n";
 import { Icon } from "../ui/Icon";
+import { fitStage } from "./fitStage";
 import { type DemoText, prefersStill } from "./script";
 import { StepsContext } from "./steps";
 import { Glove } from "./TraceDemo";
@@ -48,6 +55,9 @@ export function TapDemo({
   const glove = useRef<HTMLSpanElement>(null);
   const ripple = useRef<HTMLSpanElement>(null);
   const check = useRef<HTMLSpanElement>(null);
+
+  // Before it is painted, and before the places of the hand are measured
+  useLayoutEffect(() => fitStage(stage.current), []);
 
   useEffect(() => {
     const st = stage.current;

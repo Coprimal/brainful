@@ -1,0 +1,53 @@
+{
+  "id": "cr-h02",
+  "type": "combo",
+  "difficulty": "hard",
+  "no": 10,
+  "prompt": {
+    "en": "Pull the metal block with your magnet, turn the turntable and let the lift go up. Take the gem, then reach the flag.",
+    "vi": "Dùng nam châm hút khối kim loại, xoay bàn xoay và cho bệ nâng lên cao. Lấy ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "The flag stands three steps high, and only the raised lift takes you there. When you walk off the plate, the lift goes down, unless the metal block lies on the plate.",
+      "vi": "Lá cờ ở độ cao ba bậc, chỉ có bệ nâng đang ở trên cao mới đưa bạn tới đó. Bạn rời nút là bệ hạ xuống, trừ khi khối kim loại nằm trên nút."
+    },
+    {
+      "en": "From the floor, the raised lift is too high to climb onto. Step onto it from the high arm of the turntable.",
+      "vi": "Khi bệ đã nâng lên, đứng dưới sàn không leo lên được. Hãy bước sang bệ từ tay đỡ cao của bàn xoay."
+    },
+    {
+      "en": "On the plate, the metal block is also a step: from its top you can climb onto the high arm. Then let the turntable carry you to the lift.",
+      "vi": "Khi nằm trên nút, khối kim loại còn là một bậc: từ nóc khối, bạn leo được sang tay đỡ cao. Sau đó hãy để bàn xoay chở bạn tới bệ nâng."
+    }
+  ],
+  "data": {
+    "ground": [
+      "30002",
+      "00000",
+      "33...",
+      "00...",
+      "00..."
+    ],
+    "items": [
+      "..G..",
+      "..+p.",
+      "F....",
+      ".P...",
+      "S...."
+    ],
+    "up": 2,
+    "wheels": [
+      {
+        "x": 3,
+        "y": 3,
+        "middle": 0,
+        "arms": "0002"
+      }
+    ]
+  }
+}

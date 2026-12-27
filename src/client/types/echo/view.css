@@ -1,0 +1,241 @@
+/* The board of Past Self: which self one is and the clock, the room, a strip
+   for each self, and the two buttons. The drawings are in shapes.css. */
+
+@property --echo-tick {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.echo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.echo__board {
+  width: 100%;
+}
+
+.echo__board .bf-grid {
+  -webkit-touch-callout: none;
+}
+
+/* As wide as the widest board */
+.echo__state,
+.echo-strips,
+.echo__buttons {
+  width: 100%;
+  max-width: 342px;
+}
+
+.echo__state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.echo__self {
+  color: var(--ink);
+  font-weight: var(--weight-semibold);
+}
+
+.echo__clock {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+/* A counter, so that the clock can run back to 0 */
+.echo__tick {
+  min-width: 2ch;
+  color: var(--ink);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  counter-reset: echo-tick var(--echo-tick);
+}
+
+.echo__tick::before {
+  content: counter(echo-tick);
+}
+
+/* Back to the start of time: everybody glides to the start, the clock and the
+   mark for now run back */
+.echo[data-back] .echo__tick {
+  transition: --echo-tick var(--dur-slow) var(--ease-out);
+}
+
+.echo[data-back] .echo-at {
+  transition-duration: var(--dur-slow);
+}
+
+/* ---- the strips ---- */
+
+.echo-strips {
+  --echo-label: 26px;
+  position: relative;
+  display: grid;
+  gap: 5px;
+  margin-top: var(--space-3);
+}
+
+.echo-strip {
+  display: grid;
+  grid-template-columns: var(--echo-label) minmax(0, 1fr);
+  align-items: center;
+}
+
+/* As the figures: past ones pale, the current one in full color */
+.echo-strip__no {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid
+    color-mix(in oklab, var(--board-ink) 32%, var(--board-path));
+  border-radius: var(--radius-full);
+  background: color-mix(in oklab, var(--board-path) 30%, var(--board-cell));
+  color: color-mix(in oklab, var(--board-ink) 62%, var(--board-path));
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.echo-strip.is-now .echo-strip__no {
+  background: var(--board-path);
+  color: var(--board-cell);
+}
+
+.echo-strip.is-later .echo-strip__no {
+  border-color: var(--board-line-strong);
+  border-style: dashed;
+  background: none;
+  color: var(--muted);
+}
+
+.echo-strip__no.is-marked {
+  box-shadow:
+    0 0 0 2px var(--board-cell),
+    0 0 0 4px var(--board-path);
+}
+
+.echo-strip__track {
+  position: relative;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--board-line) 40%, var(--board-cell));
+}
+
+.echo-strip.is-later .echo-strip__track {
+  opacity: 0.5;
+}
+
+.echo-strip__walk {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: color-mix(in oklab, var(--board-path) 42%, var(--board-cell));
+}
+
+/* The ticks, to count them */
+.echo-strip__track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0 calc(var(--echo-slot) - 1px),
+    var(--board-cell) calc(var(--echo-slot) - 1px) var(--echo-slot)
+  );
+  opacity: 0.55;
+}
+
+.echo-stand > span {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+}
+
+.echo-stand__bar {
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--echo-key) 62%, var(--board-cell));
+}
+
+/* It stands there for ever: paler from where its walk has ended */
+.echo-stand__bar.is-on {
+  background: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--echo-key) 62%, var(--board-cell)) var(--echo-done),
+    color-mix(in oklab, var(--echo-key) 24%, var(--board-cell)) 0
+  );
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* On the first tick there: in the middle the mark for now would cut it */
+.echo-stand__letter {
+  display: flex;
+  justify-content: center;
+  color: color-mix(in oklab, var(--board-ink) 78%, var(--echo-key));
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+  line-height: 16px;
+}
+
+.echo-strips__now {
+  position: absolute;
+  z-index: 2;
+  inset: -3px 0 -3px var(--echo-label);
+  pointer-events: none;
+}
+
+.echo-strips__now > span {
+  display: block;
+  width: var(--echo-slot);
+  height: 100%;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.echo[data-back] .echo-strips__now > span {
+  transition-duration: var(--dur-slow);
+}
+
+.echo-strips__now > span::before {
+  content: "";
+  display: block;
+  height: 100%;
+  margin-inline: -1.5px;
+  border: 2px solid color-mix(in oklab, var(--board-ink) 32%, var(--board-path));
+  border-radius: 5px;
+}
+
+/* ---- the buttons ---- */
+
+.echo__buttons {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* Both as large as there is room */
+.echo__buttons .btn {
+  flex: auto;
+  height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .echo-strips__now > span,
+  .echo[data-back] .echo__tick {
+    transition: none;
+  }
+}

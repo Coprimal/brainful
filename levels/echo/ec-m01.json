@@ -1,0 +1,38 @@
+{
+  "id": "ec-m01",
+  "type": "echo",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Reach the flag in round 2. Your copy can stand on only one plate at a time.",
+    "vi": "Hãy tới lá cờ ở lượt 2. Mỗi lúc, bản sao của bạn chỉ đứng được trên một nút."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "Your way to the flag leads through door B, then door A, then the other door B. So your copy has to change plates while you walk.",
+      "vi": "Đường tới lá cờ đi qua cửa B, rồi cửa A, rồi cửa B còn lại. Vậy bản sao của bạn phải đổi nút trong lúc bạn đi."
+    },
+    {
+      "en": "In round 1, go to plate b first, then up to plate a, then back down to plate b. Stay there and start round 2.",
+      "vi": "Ở lượt 1, bạn tới nút b trước, rồi lên nút a, rồi lại xuống nút b. Đứng luôn ở đó và sang lượt 2."
+    },
+    {
+      "en": "Your copy never waits for you, so in round 1 wait a little on the first two plates. In round 2 it must still be on plate a when you stand between the first door B and door A.",
+      "vi": "Bản sao không đợi bạn đâu, nên ở lượt 1 hãy đợi một chút ở hai nút đầu. Sang lượt 2, khi bạn đứng giữa cửa B đầu tiên và cửa A, bản sao phải còn ở trên nút a."
+    }
+  ],
+  "data": {
+    "rows": [
+      ".B.A.",
+      "Sa##.",
+      ".b##.",
+      "####B",
+      "F...."
+    ],
+    "selves": 2
+  }
+}

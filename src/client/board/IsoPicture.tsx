@@ -44,8 +44,8 @@ export type IsoItem = {
   room?: number;
   /** The stops on its way there, for more than one cell: see `Place`. */
   via?: readonly Spot[] | undefined;
-  /** The gliding item that lifts it: see `Place`. */
-  on?: string | undefined;
+  /** The gliding items that lift it: see `Place`. */
+  on?: string | readonly string[] | undefined;
   /** The last steps of its way, up or down, after all others: see `Place`. */
   late?: number | undefined;
   /**
@@ -55,6 +55,14 @@ export type IsoItem = {
    * its top.
    */
   upTo?: string;
+  /**
+   * Only with `upTo`: it is water, and covers all that is sunk in its cell. These
+   * gliding items it does not cover while they reach up to its top or over it.
+   */
+  above?: readonly string[];
+  /** Only its part under, or over, the height of that gliding item: a post in
+   * water is two items. */
+  cut?: { at: string; isOver: boolean };
   /** Its top glides to a new height; its decoration counts from there. */
   grows?: boolean;
   /**
@@ -133,6 +141,26 @@ function Mark({ view, box }: { view: View; box: Box }) {
 /** The clock's name of what turns. */
 const turnId = (id: string) => `turn ${id}`;
 
+/** Whether the middle of a box is in the cell of `cell`. */
+const isIn = (cell: Box, b: Box) =>
+  Math.abs(b.x0 + b.x1 - cell.x0 - cell.x1) < 1 &&
+  Math.abs(b.y0 + b.y1 - cell.y0 - cell.y1) < 1;
+
+/** Heights that are sums of parts of a step are equal below it. */
+const NEAR = 0.001;
+
+/**
+ * Where water is in the order, as if it were flat: its top is over all that is
+ * sunk in its cell, but behind what looks out of it there.
+ */
+function levelOf(water: Box, above: readonly Box[]): Box {
+  const sunk = above.filter((b) => b.z0 < water.z1 - NEAR && isIn(water, b));
+  const [first] = sunk.sort((a, b) => b.z1 - a.z1);
+  const isOut = first && first.z1 > water.z1 - NEAR;
+  const z = isOut ? first.z0 : water.z1;
+  return { ...water, z0: z, z1: z };
+}
+
 /** The clock of a scene, and where its boxes are now. */
 export function useBoxes(
   items: readonly IsoItem[],
@@ -184,7 +212,7 @@ export function useBoxes(
     const by = 90 * ((clock.spot(key)?.x ?? quarters) - quarters);
     return by ? { id: key, x, y, by } : undefined;
   });
-  const boxes = items.map(({ id, box: b, upTo, grows }) => {
+  const whole = items.map(({ id, box: b, upTo, grows }) => {
     if (upTo !== undefined) {
       const top = clock.spot(upTo)?.z ?? b.z1;
       return { ...b, z1: Math.max(b.z0, top) };
@@ -201,13 +229,21 @@ export function useBoxes(
       z1: s.z + b.z1 - b.z0,
     };
   });
+  const boxes = whole.map((b, i) => {
+    const { cut } = items[i] as IsoItem;
+    const z = cut && clock.spot(cut.at)?.z;
+    if (!cut || z === undefined) return b;
+    return cut.isOver
+      ? { ...b, z0: Math.min(b.z1, Math.max(b.z0, z)) }
+      : { ...b, z1: Math.max(b.z0, Math.min(b.z1, z)) };
+  });
   return [clock, boxes, turns];
 }
 
 /** The faces to draw; of an item with `upTo` see there. */
 function facesOn(view: View, item: IsoItem, box: Box): Face[] {
   const faces = facesOf(view, box);
-  if (item.upTo === undefined) return faces;
+  if (item.upTo === undefined) return item.cut && box.z1 <= box.z0 ? [] : faces;
   if (box.z1 <= box.z0) return [];
   // The sides that look at the viewer: `facesOf` takes the same ones.
   const isRight = Math.sin((view.angle * Math.PI) / 180) > 0;
@@ -238,9 +274,19 @@ export function Drawing({
   turns?: Turns;
 }) {
   const marks = typeof mark === "string" ? [mark] : mark;
+  const byId = new Map(items.map(({ id }, i) => [id, boxes[i] as Box]));
+  const flat = boxes.map((b, i) => {
+    const { above } = items[i] as IsoItem;
+    return above
+      ? levelOf(
+          b,
+          above.flatMap((id) => byId.get(id) ?? []),
+        )
+      : b;
+  });
   return (
     <>
-      {orderBoxes(view, boxes, turns).map((i) => {
+      {orderBoxes(view, flat, turns, boxes).map((i) => {
         const item = items[i] as IsoItem;
         const box = boxes[i] as Box;
         const own = turnedView(view, turns[i]);

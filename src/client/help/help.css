@@ -27,6 +27,13 @@
   color: var(--muted);
 }
 
+.help-note {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--sun-50);
+  font-size: var(--text-sm);
+}
+
 /* Keyboard help: computers only (hover and a fine pointer), so phones and
    tablets never see it. Caps in one column, what they do in the next. */
 .help-keys {

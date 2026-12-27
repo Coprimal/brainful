@@ -1,0 +1,54 @@
+{
+  "id": "cr-h01",
+  "type": "combo",
+  "difficulty": "hard",
+  "no": 5,
+  "prompt": {
+    "en": "Turn the turntable, and let the spring and the fans take you up. Take both gems, then reach the flag.",
+    "vi": "Xoay bàn xoay, nhờ lò xo và quạt đưa bạn lên cao. Lấy cả hai viên ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Go down to the flag last: once you stand there, no way leads back up.",
+      "vi": "Hãy xuống chỗ lá cờ sau cùng: đã xuống đó thì không còn lối quay lên."
+    },
+    {
+      "en": "The gem at the edge of the board can be reached only from the fan beside the flag.",
+      "vi": "Viên ngọc ở mép bàn chỉ tới được từ chiếc quạt ngay cạnh lá cờ."
+    },
+    {
+      "en": "Only the highest arm of the turntable leads to that fan. When the spring's arrow points at this arm, the spring throws you up onto it.",
+      "vi": "Chỉ có tay đỡ cao nhất của bàn xoay dẫn sang chiếc quạt đó. Khi mũi tên của lò xo chỉ vào tay đỡ này, lò xo hất bạn lên đó."
+    }
+  ],
+  "data": {
+    "ground": [
+      "220033",
+      "220200",
+      "203113",
+      "12...3",
+      "31...3",
+      "31...1"
+    ],
+    "items": [
+      "....G.",
+      "...G..",
+      "W..v..",
+      "......",
+      "S....W",
+      ".....F"
+    ],
+    "wheels": [
+      {
+        "x": 3,
+        "y": 4,
+        "middle": 1,
+        "arms": "-311"
+      }
+    ]
+  }
+}

@@ -15,7 +15,7 @@ import { useCheer } from "./Cheer";
 import { DeadLine } from "./DeadLine";
 import { IsoBoard } from "./IsoBoard";
 import type { IsoItem } from "./IsoPicture";
-import { lateMs, viaMs } from "./isoTurn.ts";
+import { moveMs } from "./isoTurn.ts";
 import { GemPlaces } from "./RoomPieces";
 import { useReplay } from "./replay";
 import { createHints, reviewMoves, stateOf } from "./room.ts";
@@ -80,7 +80,7 @@ type Props<State> = {
   /**
    * The move of a tap, before the one to a neighbor cell; null: no move. What
    * moves when tapped must leave a way to step onto it with the mouse alone.
-   * `last`: the letter of the move before, or "".
+   * `last`: the last step in any direction, whatever was tapped since, or "".
    */
   letterOfTap?: (
     state: State,
@@ -95,7 +95,8 @@ type Props<State> = {
   over?: (view: View, look: Look<State>) => ComponentChildren;
   /** The same for the ways things would go, which the player can hide. */
   ways?: (view: View, look: Look<State>) => ComponentChildren;
-  /** The items have air that blows, which the player can hide. */
+  /** The items have air that blows, which the player can hide; with `ways` one
+   * switch hides both. */
   hasAir?: boolean;
   /** For a mouse: a button for each step, see IsoBoard. */
   hasArrows?: boolean;
@@ -110,7 +111,11 @@ type Props<State> = {
  */
 type Walk =
   | { at: number; left?: readonly unknown[] }
-  | { walkers: readonly unknown[]; at?: undefined; left?: undefined };
+  | {
+      walkers: readonly unknown[];
+      at?: undefined;
+      left?: readonly unknown[];
+    };
 
 export function RoomBoard<State extends Walk>(props: Props<State>) {
   const { game, w, h } = props;
@@ -228,7 +233,7 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
 
   /** The letter of a tap; one on the walker means what it stands on. */
   const letterAt = (state: State, id: string) => {
-    const last = now.current.slice(-1);
+    const last = now.current.replace(/[^UDLR]/g, "").slice(-1);
     if (id !== "walker") return props.letterOfTap?.(state, id, last);
     const under = props.under(state);
     return typeof under === "string"
@@ -243,11 +248,10 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
       isTapped && item.id === "walker" ? { ...item, ghost: false } : item,
     );
 
-  /** How long the last move flies: any piece at most, and the walker. */
-  const flightOf = ({ via, late }: IsoItem) =>
-    via ? viaMs(via) : late ? lateMs(late) : 0;
-  const flight = Math.max(0, ...items.map(flightOf));
-  const walker = items.find(({ id }) => id === "walker");
+  /** How long the last move flies: all of it, and the slowest walker. */
+  const flight = moveMs(items);
+  const walkers = items.filter(({ id }) => id.split(" ")[0] === "walker");
+  const landing = Math.max(0, ...walkers.map((item) => moveMs([item])));
   // A step without a flight takes a moment as well.
   const cheer = useCheer(isWon && left === 0, Math.max(DEAD_MS, flight));
 
@@ -291,7 +295,7 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
             <GemPlaces
               taken={taken}
               total={total}
-              wait={walker ? flightOf(walker) : 0}
+              wait={landing}
               label={t("room.gems", { n: String(taken), all: String(total) })}
             />
           )
@@ -302,7 +306,15 @@ export function RoomBoard<State extends Walk>(props: Props<State>) {
             {!hideWays && props.ways?.(view, look)}
           </>
         )}
-        hides={props.ways ? "ways" : props.hasAir ? "air" : undefined}
+        hides={
+          props.ways && props.hasAir
+            ? "both"
+            : props.ways
+              ? "ways"
+              : props.hasAir
+                ? "air"
+                : undefined
+        }
         isCheering={cheer === "now"}
         onStep={(dir, isRepeat, isShift) => {
           if (!isShift || !props.letterOfShift) go(dir, isRepeat);

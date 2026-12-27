@@ -83,7 +83,7 @@ function Demo({ index, locale }: { index: number; locale: Locale }) {
     <Stage solved={f.solved}>
       <p class="cubesg-question">{questionOf(row)[locale]}</p>
       <div class="cubesg-play">
-        <Building row={row} stage={f.stage} width={150} locale={locale} />
+        <Building row={row} stage={f.stage} width={120} locale={locale} />
         <div class="cubesg-side">
           <span
             class={`cubesg-box ${f.isWrong ? "is-wrong anim-shake" : ""} ${f.solved ? "is-right" : ""}`}

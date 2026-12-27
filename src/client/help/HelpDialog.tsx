@@ -3,12 +3,12 @@ import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { useLocale, useT } from "../i18n";
 import { guideUrl } from "../level/feedback.ts";
 import { useModal } from "../modal";
-import type { ClientType, GuideProps } from "../types/registry";
+import type { ClientType, GuideModule, GuideProps } from "../types/registry";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
 import { GuideFeedback } from "./GuideFeedback";
 import { KeysPopover } from "./KeysPopover";
-import { type KeyRow, prefersStill } from "./script";
+import { prefersStill } from "./script";
 import { StepsContext } from "./steps";
 import "./help.css";
 import "../level/strings";
@@ -28,6 +28,8 @@ type Props = {
   data?: unknown;
   /** The guide has steps: Back and Next show. */
   complex?: boolean;
+  /** A countdown runs while the guide is open: say so in one line. */
+  clockRuns?: boolean;
   onClose(): void;
 };
 
@@ -37,13 +39,14 @@ export function HelpDialog({
   level,
   data,
   complex,
+  clockRuns,
   onClose,
 }: Props) {
   const t = useT();
   const locale = useLocale();
   const ref = useRef<HTMLDivElement>(null);
   const [Guide, setGuide] = useState<ComponentType<GuideProps> | null>(null);
-  const [keys, setKeys] = useState<readonly KeyRow[]>([]);
+  const [keys, setKeys] = useState<GuideModule["keys"]>([]);
   const [failed, setFailed] = useState(false);
   const [step, setStep] = useState(0);
   const [count, setCount] = useState(1);
@@ -57,7 +60,7 @@ export function HelpDialog({
       (m) => {
         if (!live) return;
         setGuide(() => m.default);
-        setKeys(m.keys);
+        setKeys(() => m.keys);
       },
       () => live && setFailed(true),
     );
@@ -67,6 +70,7 @@ export function HelpDialog({
   }, [guide]);
 
   const steps = useMemo(() => ({ step, replay, setCount }), [step, replay]);
+  const rows = typeof keys === "function" ? keys(data) : keys;
   const last = step >= count - 1;
   return (
     <div class="help-backdrop">
@@ -115,12 +119,13 @@ export function HelpDialog({
               </span>
             </div>
           )}
+          {clockRuns && <p class="help-note">{t("help.clockRuns")}</p>}
         </div>
         <div class="dialog__footer">
           <div class="help-tools">
-            {Guide && keys.length > 0 && (
+            {Guide && rows.length > 0 && (
               // Shown on computers only (help.css): hover and a fine pointer.
-              <KeysPopover rows={keys} label={t("help.keys")} locale={locale} />
+              <KeysPopover rows={rows} label={t("help.keys")} locale={locale} />
             )}
             {Guide && !calm && (
               <Button

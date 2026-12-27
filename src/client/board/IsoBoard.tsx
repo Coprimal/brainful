@@ -50,6 +50,9 @@ addMessages({
     "iso.air": "Wind",
     "iso.hideAir": "Hide the wind",
     "iso.showAir": "Show the wind",
+    "iso.both": "Wind and ways",
+    "iso.hideBoth": "Hide the wind and the ways",
+    "iso.showBoth": "Show the wind and the ways",
     "iso.board": "{name} Q, E, R and F turn the board.",
   },
   vi: {
@@ -70,6 +73,9 @@ addMessages({
     "iso.air": "Gió",
     "iso.hideAir": "Ẩn gió",
     "iso.showAir": "Hiện gió",
+    "iso.both": "Gió và đường đi",
+    "iso.hideBoth": "Ẩn gió và đường đi",
+    "iso.showBoth": "Hiện gió và đường đi",
     "iso.board": "{name} Phím Q, E, R và F để xoay bàn.",
   },
 });
@@ -126,8 +132,8 @@ type Props = Scene & {
   corner?: ComponentChildren;
   /**
    * What a switch in the top right corner hides, on every board: the ways of
-   * things, such as a ball, or the air that blows (`hideWays` and `hideAir` in
-   * the preferences, for the type to heed).
+   * things, such as a ball, the air that blows, or both (`hideWays` and
+   * `hideAir` in the preferences, for the type to heed).
    */
   hides?: Hides;
   /** Fireworks: somebody has just got there. */
@@ -228,16 +234,34 @@ function StepButtons(props: { view: View; onStep: (dir: Dir) => void }) {
 }
 
 const HIDES = {
-  ways: { pref: "hideWays", hide: "iso.hideWays", show: "iso.showWays" },
-  air: { pref: "hideAir", hide: "iso.hideAir", show: "iso.showAir" },
+  ways: {
+    prefs: ["hideWays"],
+    icon: "ways",
+    hide: "iso.hideWays",
+    show: "iso.showWays",
+  },
+  air: {
+    prefs: ["hideAir"],
+    icon: "air",
+    hide: "iso.hideAir",
+    show: "iso.showAir",
+  },
+  both: {
+    prefs: ["hideAir", "hideWays"],
+    icon: "air",
+    hide: "iso.hideBoth",
+    show: "iso.showBoth",
+  },
 } as const;
 type Hides = keyof typeof HIDES;
 
 /** Shows or hides what a type draws to help; `onDone`: after a click. */
 function HideSwitch({ what, onDone }: { what: Hides; onDone: () => void }) {
   const t = useT();
-  const { pref, hide, show } = HIDES[what];
-  const isHidden = usePrefs()[pref];
+  const { prefs, icon, hide, show } = HIDES[what];
+  const now = usePrefs();
+  // Of two that differ, set in rooms with one of them, the shown one counts.
+  const isHidden = prefs.every((pref) => now[pref]);
   return (
     <button
       type="button"
@@ -249,12 +273,12 @@ function HideSwitch({ what, onDone }: { what: Hides; onDone: () => void }) {
       // A press there is not one on the board behind it.
       onPointerDown={(e) => e.stopPropagation()}
       onClick={(e) => {
-        setPrefs({ [pref]: !isHidden });
+        setPrefs(Object.fromEntries(prefs.map((pref) => [pref, !isHidden])));
         // `detail`: 0 from the keyboard, which stays on the button.
         if (e.detail > 0) onDone();
       }}
     >
-      <Icon name={what} size={18} />
+      <Icon name={icon} size={18} />
       <span class="iso__ways-track" />
     </button>
   );

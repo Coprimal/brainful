@@ -1,0 +1,32 @@
+/* A spring with its arrow (spring.tsx), for every type that has one: colors
+   only from --board-*; units are about 1 px. */
+
+.bounce-plate {
+  fill: color-mix(in oklab, var(--board-key-3) 78%, var(--board-cell));
+  stroke: color-mix(in oklab, var(--board-ink) 34%, var(--board-key-3));
+}
+
+.bounce-plate.is-edge {
+  fill: color-mix(in oklab, var(--board-ink) 24%, var(--board-key-3));
+}
+
+.bounce-coil {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-ink) 55%, var(--board-cell));
+  stroke-width: 2.6;
+}
+
+.bounce-arrow {
+  fill: color-mix(in oklab, var(--board-ink) 72%, var(--board-key-3));
+  stroke-linejoin: round;
+}
+
+/* One that can't be moved */
+.is-fixed .bounce-plate {
+  fill: color-mix(in oklab, var(--board-ink) 16%, var(--board-cell));
+  stroke: color-mix(in oklab, var(--board-ink) 45%, var(--board-cell));
+}
+
+.is-fixed .bounce-plate.is-edge {
+  fill: color-mix(in oklab, var(--board-ink) 40%, var(--board-cell));
+}

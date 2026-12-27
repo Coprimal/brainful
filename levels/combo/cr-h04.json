@@ -1,0 +1,61 @@
+{
+  "id": "cr-h04",
+  "type": "combo",
+  "difficulty": "hard",
+  "no": 16,
+  "prompt": {
+    "en": "Let the water out and in again, drive the metal block away with your magnet, and use the blocks on rails and the springs. Take both gems, then reach the flag.",
+    "vi": "Cho nước rút rồi dâng lại, dùng nam châm đẩy khối kim loại ra xa, rồi dùng cả các khối trên ray và lò xo. Lấy cả hai viên ngọc rồi tới lá cờ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "You can take the gems only while the water is at 0. You reach the flag only by swimming, while the water is at 2: the spring beside the flag always throws you away from it.",
+      "vi": "Chỉ khi nước ở mức 0 mới lấy được ngọc. Còn lá cờ thì chỉ bơi tới được, khi nước ở mức 2: lò xo cạnh lá cờ luôn hất bạn ra xa nó."
+    },
+    {
+      "en": "Before you let the water out, drive the metal block into the corner beside the valve with the 0. Without water, it is your only way from there to the gems; if it is missing, that corner is a trap.",
+      "vi": "Trước khi cho nước rút, hãy đẩy khối kim loại vào góc cạnh van số 0. Khi hết nước, từ đó chỉ có thể đi qua nóc khối để tới các viên ngọc. Thiếu khối, góc ấy là cái bẫy."
+    },
+    {
+      "en": "Without water, the block that goes sideways is your bridge to the gem beside the other block. Only that other block takes you up again from there: stand on it first, then let it rise.",
+      "vi": "Khi hết nước, khối chạy ngang là cây cầu dẫn tới viên ngọc cạnh khối kia. Từ đó, chỉ có khối kia đưa bạn lên lại: hãy đứng lên nó trước, rồi mới cho nó nâng lên."
+    }
+  ],
+  "data": {
+    "ground": [
+      "030002",
+      "200002",
+      "030030",
+      "030230",
+      "210030"
+    ],
+    "items": [
+      ".0....",
+      "-.2...",
+      ">....G",
+      "GS..^.",
+      "....F."
+    ],
+    "water": 2,
+    "rails": [
+      {
+        "x": 2,
+        "y": 4,
+        "z": 2,
+        "dir": "U",
+        "len": 1
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "z": 0,
+        "dir": "^",
+        "len": 1
+      }
+    ]
+  }
+}

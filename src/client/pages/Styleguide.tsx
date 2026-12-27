@@ -167,8 +167,10 @@ const ACCENT_HUES = [
   "fern",
   "khaki",
   "heather",
+  "straw",
   "umber",
-  "lagoon",
+  "mist",
+  "wisteria",
 ];
 const NEUTRALS = [
   "page",
