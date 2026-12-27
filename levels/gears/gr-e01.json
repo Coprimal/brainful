@@ -1,0 +1,68 @@
+{
+  "id": "gr-e01",
+  "type": "gears",
+  "difficulty": "easy",
+  "no": 1,
+  "prompt": {
+    "en": "Put the gears on the pegs so that the bell turns the way its arrow points.",
+    "vi": "Đặt các bánh răng lên trục để chuông quay đúng chiều mũi tên."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-27",
+  "hints": [
+    {
+      "en": "Each gear turns the other way round than the one it touches. Here the motor and the bell have to turn the same way.",
+      "vi": "Bánh răng nào cũng quay ngược chiều với bánh chạm vào nó. Ở đây động cơ và chuông phải quay cùng chiều."
+    },
+    {
+      "en": "So an odd number of gears has to stand between the motor and the bell. One alone does not reach: use all three.",
+      "vi": "Vậy giữa động cơ và chuông phải có số lẻ bánh răng. Một bánh thì không với tới: hãy dùng cả ba."
+    }
+  ],
+  "data": {
+    "motor": [
+      21,
+      6,
+      3,
+      -1
+    ],
+    "bells": [
+      [
+        19,
+        19,
+        3,
+        -1
+      ]
+    ],
+    "still": [],
+    "pegs": [
+      [
+        17,
+        9
+      ],
+      [
+        25,
+        9
+      ],
+      [
+        20,
+        13
+      ],
+      [
+        25,
+        13
+      ],
+      [
+        19,
+        24
+      ]
+    ],
+    "tray": [
+      2,
+      2,
+      3
+    ]
+  }
+}

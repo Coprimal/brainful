@@ -172,6 +172,7 @@ const ACCENT_HUES = [
   "mist",
   "wisteria",
   "bottle",
+  "dusk",
 ];
 const NEUTRALS = [
   "page",

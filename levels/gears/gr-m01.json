@@ -1,0 +1,87 @@
+{
+  "id": "gr-m01",
+  "type": "gears",
+  "difficulty": "medium",
+  "no": 2,
+  "prompt": {
+    "en": "Put the gears on the pegs so that the bell turns the way its arrow points. Let the sleeping gear sleep.",
+    "vi": "Đặt các bánh răng lên trục để chuông quay đúng chiều mũi tên. Đừng đánh thức bánh răng đang ngủ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-27",
+  "hints": [
+    {
+      "en": "The motor and the bell have to turn opposite ways, so an even number of gears stands between them.",
+      "vi": "Động cơ và chuông phải quay ngược chiều nhau, nên giữa chúng phải có số chẵn bánh răng."
+    },
+    {
+      "en": "A large gear on the peg under the bell also touches the sleeping gear. Come to the bell from the left.",
+      "vi": "Bánh lớn đặt ở trục ngay dưới chuông sẽ chạm cả bánh đang ngủ. Hãy đi tới chuông từ bên trái."
+    },
+    {
+      "en": "The small gear goes right beside the motor, at the very bottom.",
+      "vi": "Bánh nhỏ nằm ngay cạnh động cơ, ở trục dưới cùng."
+    }
+  ],
+  "data": {
+    "motor": [
+      5,
+      21,
+      3,
+      -1
+    ],
+    "bells": [
+      [
+        18,
+        9,
+        3,
+        1
+      ]
+    ],
+    "still": [
+      [
+        24,
+        15,
+        3
+      ]
+    ],
+    "pegs": [
+      [
+        7,
+        9
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        6,
+        15
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        18,
+        15
+      ],
+      [
+        13,
+        21
+      ],
+      [
+        9,
+        24
+      ]
+    ],
+    "tray": [
+      2,
+      3,
+      3,
+      3
+    ]
+  }
+}
