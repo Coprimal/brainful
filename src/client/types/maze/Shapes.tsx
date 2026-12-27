@@ -1,4 +1,9 @@
+import type { JSX } from "preact";
+import { useEffect, useState } from "preact/hooks";
 import type { Maze } from "../../../core/types/maze-sim.ts";
+import { DELTA, type Dir } from "../../board/steps";
+import { prefersStill } from "../../help/script";
+import { type Gate, gateAt } from "./logic.ts";
 import "./shapes.css";
 
 // The maze board's drawings, shared by the view and the guide, in cell
@@ -8,6 +13,9 @@ import "./shapes.css";
 // bow and on its door, so a key and its door match without the colour.
 // A picked key fades out; an open door fades from a solid tile to a dashed
 // outline. Both stay mounted so the change is a transition.
+// With a clock there are gates (a wooden frame, metal bars in it while shut)
+// and hourglasses. Their numbers are drawn apart (ClockMarks), over the path
+// and the walker.
 
 /** Key colour `k`'s shape, centred on (cx, cy), `r` from centre to tip. */
 export function KeyMark({
@@ -120,22 +128,214 @@ export function ExitFlag({ solved }: { solved?: boolean }) {
   );
 }
 
+/** How tall the digits are, as a share of the font size. */
+const CAP = 0.74;
+
+/** A number or a gate's label, its middle on (x, y). */
+const Num = (props: { x: number; y: number; size: number; text: string }) => (
+  <text
+    class="maze-num"
+    x={props.x}
+    y={props.y + (CAP / 2) * props.size}
+    font-size={props.size}
+  >
+    {props.text}
+  </text>
+);
+
+/** The round face of the clock, also on an hourglass: `n` is what it shows. */
+export function Face(props: { cx: number; cy: number; r: number; n: number }) {
+  const { cx, cy, r, n } = props;
+  return (
+    <g class="maze-face">
+      <circle class="maze-face__ring" cx={cx} cy={cy} r={r * 0.93} />
+      <circle
+        class="maze-face__marks"
+        cx={cx}
+        cy={cy}
+        r={r * 0.8}
+        pathLength={r > 0.4 ? 12 : 4}
+      />
+      <Num x={cx} y={cy} size={r * (n > 99 ? 0.8 : 1.15)} text={String(n)} />
+    </g>
+  );
+}
+
+/** What the clock shows on its way to `n`: it runs there when that is far. */
+function useRun(n: number): number {
+  const [shown, setShown] = useState(n);
+  const isNear = Math.abs(n - shown) <= 1 || prefersStill();
+  useEffect(() => {
+    if (isNear) return setShown(n);
+    // Slower toward the end.
+    const by = Math.ceil(Math.abs(n - shown) / 4) * Math.sign(n - shown);
+    const timer = setTimeout(() => setShown(shown + by), 30);
+    return () => clearTimeout(timer);
+  }, [n, shown, isNear]);
+  return isNear ? n : shown;
+}
+
+/** The clock beside a board. */
+export function Clock({ n }: { n: number }) {
+  return (
+    <svg
+      class="maze-clock"
+      viewBox="0 0 1 1"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <Face cx={0.5} cy={0.5} r={0.49} n={useRun(n)} />
+    </svg>
+  );
+}
+
+/** A gate without its numbers: bars fill it while it is shut. */
+export function GateTile({ isOpen }: { isOpen: boolean }) {
+  return (
+    <g class={isOpen ? "maze-gate is-open" : "maze-gate"}>
+      <g class="maze-gate__bars">
+        <rect x={0.08} y={0.08} width={0.84} height={0.84} />
+        <path d="M0.24 0.08V0.92M0.41 0.08V0.92M0.59 0.08V0.92M0.76 0.08V0.92M0.08 0.3H0.92M0.08 0.56H0.92" />
+      </g>
+      <rect
+        class="maze-gate__frame"
+        x={0.07}
+        y={0.07}
+        width={0.86}
+        height={0.86}
+        rx={0.1}
+      />
+    </g>
+  );
+}
+
+/** On a gate: when it is open, and in the corner the steps until it changes. */
+export function GateMarks({ gate }: { gate: Gate }) {
+  const { label, left } = gate;
+  const w = Math.min(0.96, 0.12 + 0.23 * label.length);
+  const badge = (left ?? 0) > 9 ? 0.56 : 0.38;
+  return (
+    <g class="maze-gate-marks">
+      <rect
+        class="maze-gate__plate"
+        x={0.5 - w / 2}
+        y={0.63}
+        width={w}
+        height={0.35}
+        rx={0.07}
+      />
+      <Num x={0.5} y={0.805} size={0.33} text={label} />
+      {left !== null && (
+        <g class="maze-gate__left">
+          <rect
+            x={0.99 - badge}
+            y={0.01}
+            width={badge}
+            height={0.38}
+            rx={0.19}
+          />
+          <Num x={0.99 - badge / 2} y={0.2} size={0.31} text={String(left)} />
+        </g>
+      )}
+    </g>
+  );
+}
+
+/** An hourglass without its number, at the left of its cell. */
+export function Glass() {
+  return (
+    <g class="maze-glass">
+      <path
+        class="maze-glass__bulbs"
+        d="M-0.14 -0.29C-0.14 -0.1 -0.03 -0.08 -0.03 0S-0.14 0.1 -0.14 0.29H0.14C0.14 0.1 0.03 0.08 0.03 0S0.14 -0.1 0.14 -0.29Z"
+      />
+      <path
+        class="maze-glass__sand"
+        d="M-0.09 -0.14H0.09L0 -0.02ZM-0.12 0.27C-0.1 0.1 0.1 0.1 0.12 0.27Z"
+      />
+      <path class="maze-glass__caps" d="M-0.18 -0.31H0.18M-0.18 0.31H0.18" />
+    </g>
+  );
+}
+
+/** Where an hourglass and the number on it stand in their cell. */
+const GLASS_X = 0.24;
+const GLASS_FACE = { cx: 0.7, cy: 0.5, r: 0.28 };
+
+/** The number an hourglass sets, on the clock's own face. */
+export const GlassMark = ({ n }: { n: number }) => (
+  <Face {...GLASS_FACE} n={n} />
+);
+
+/** An hourglass in its cell; turned over anew for each `turn`, 0 for none. */
+export const GlassTile = ({ turn = 0 }: { turn?: number }) => (
+  <g transform={`translate(${GLASS_X} 0.5)`}>
+    <g key={turn} class={turn > 0 ? "maze-turn is-on" : "maze-turn"}>
+      <Glass />
+    </g>
+  </g>
+);
+
+/** The numbers of the clock's pieces, over all else on the board. */
+export function ClockMarks({ maze, clock }: { maze: Maze; clock: number }) {
+  return (
+    <g class="maze-marks">
+      {maze.set.map((n, i) => {
+        const gate = gateAt(maze, i, clock);
+        if (!gate && n < 0) return null;
+        return (
+          <g key={i} transform={at(maze, i)}>
+            {gate ? <GateMarks gate={gate} /> : <GlassMark n={n} />}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+/** A refused step: toward `dir` into cell `i`; `n` counts them. */
+export type Bump = { i: number; n: number; dir: Dir };
+
+/** The walker; it leans toward what refused it and springs back. */
+export function Walker(props: { w: number; at: number; bump?: Bump | null }) {
+  const { w, at, bump } = props;
+  const [nx, ny] = bump ? DELTA[bump.dir] : [0, 0];
+  const [x, y] = [(at % w) + 0.5, Math.floor(at / w) + 0.5];
+  return (
+    <g class="maze-walker" style={{ transform: `translate(${x}px, ${y}px)` }}>
+      <g
+        key={bump?.n ?? 0}
+        class={bump ? "maze-walker__nudge is-on" : "maze-walker__nudge"}
+        style={{ "--nx": String(nx), "--ny": String(ny) }}
+      >
+        <circle class="maze-walker__halo" r={0.42} />
+        <circle class="maze-walker__dot" r={0.28} />
+      </g>
+    </g>
+  );
+}
+
 const at = (maze: Maze, i: number) =>
   `translate(${i % maze.w} ${Math.floor(i / maze.w)})`;
 
 /**
  * Everything on the open cells but the walker: start, exit, doors (open
- * while `held` has their key) and keys (faded once held). `shake` is a
- * door cell to shake (keyed by `n`, so each bump shakes anew).
+ * while `held` has their key), keys (faded once held), gates as they are at
+ * `clock`, and hourglasses. `shake` is a door or gate cell to shake, `turned`
+ * the hourglass stepped onto (keyed by `n`, so each time anew).
  */
 export function Pieces({
   maze,
   held,
+  clock = 0,
+  turned,
   shake,
   solved,
 }: {
   maze: Maze;
   held: number;
+  clock?: number;
+  turned?: { i: number; n: number } | null;
   shake?: { i: number; n: number } | null;
   solved?: boolean;
 }) {
@@ -147,6 +347,14 @@ export function Pieces({
   maze.key.forEach((k, i) => {
     if (k >= 0) keys.push(i);
   });
+  const shaker = (i: number, tile: JSX.Element) => (
+    <g
+      key={shake?.i === i ? shake.n : 0}
+      class={shake?.i === i ? "maze-shake is-on" : "maze-shake"}
+    >
+      {tile}
+    </g>
+  );
   const has = (k: number) => (held & (1 << k)) !== 0;
   return (
     <g class="maze-pieces">
@@ -160,12 +368,20 @@ export function Pieces({
         const k = maze.door[i] ?? 0;
         return (
           <g key={`d${i}`} transform={at(maze, i)}>
-            <g
-              key={shake?.i === i ? shake.n : 0}
-              class={shake?.i === i ? "maze-shake is-on" : "maze-shake"}
-            >
-              <DoorTile k={k} open={has(k)} />
-            </g>
+            {shaker(i, <DoorTile k={k} open={has(k)} />)}
+          </g>
+        );
+      })}
+      {maze.set.map((n, i) => {
+        const gate = gateAt(maze, i, clock);
+        if (!gate && n < 0) return null;
+        return (
+          <g key={`c${i}`} transform={at(maze, i)}>
+            {gate ? (
+              shaker(i, <GateTile isOpen={gate.isOpen} />)
+            ) : (
+              <GlassTile turn={turned?.i === i ? turned.n : 0} />
+            )}
           </g>
         );
       })}

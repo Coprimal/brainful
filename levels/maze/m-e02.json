@@ -1,0 +1,41 @@
+{
+  "id": "m-e02",
+  "type": "maze",
+  "difficulty": "easy",
+  "no": 4,
+  "prompt": {
+    "en": "Walk from the start to the exit. The clock counts your steps, and the gate is open only while the clock shows 0 to 4. An hourglass sets the clock back to 0, so the gate opens again.",
+    "vi": "Hãy đi từ điểm xuất phát tới lối ra. Đồng hồ đếm số bước bạn đi, và cổng chỉ mở khi đồng hồ chỉ từ 0 đến 4. Bước lên đồng hồ cát thì đồng hồ trở về 0, nên cổng lại mở."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-27",
+  "hints": [
+    {
+      "en": "Compare the way to the gate with the steps for which it stays open: it is too far away to get there in time straight from the start.",
+      "vi": "Hãy so quãng đường tới cổng với số bước mà cổng còn mở: cổng ở quá xa nên đi thẳng từ điểm xuất phát thì không kịp."
+    },
+    {
+      "en": "A gate that has shut is not lost: an hourglass opens it again. Which is nearer to the gate, the start or the hourglass?",
+      "vi": "Cổng đóng rồi vẫn mở lại được nhờ đồng hồ cát. Điểm xuất phát và đồng hồ cát, chỗ nào gần cổng hơn?"
+    }
+  ],
+  "data": {
+    "rows": [
+      ".1..2.",
+      ".#.##E",
+      ".#.#S#",
+      ".#...#",
+      "...#.#"
+    ],
+    "clock": [
+      {
+        "set": 0
+      },
+      {
+        "until": 5
+      }
+    ]
+  }
+}

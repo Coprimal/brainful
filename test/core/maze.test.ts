@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
+import e01 from "../../levels/maze/m-e01.json";
+import h01 from "../../levels/maze/m-h01.json";
+import m01 from "../../levels/maze/m-m01.json";
+import { canonical } from "../../src/core/canonical.ts";
 import type { Level } from "../../src/core/level.ts";
-import { schema, verify } from "../../src/core/types/maze.ts";
+import {
+  idle,
+  rate,
+  schema,
+  solution,
+  verify,
+} from "../../src/core/types/maze.ts";
 import { levelProblem, parseMaze } from "../../src/core/types/maze-sim.ts";
 
 // Maps written here only, never a real level's.
@@ -95,5 +105,84 @@ describe("maze levelProblem", () => {
 
   it("schema rejects an unknown key", () => {
     expect(schema.safeParse({ rows: KEYED, extra: 1 }).success).toBe(false);
+  });
+});
+
+// Stored boards, hashes and solutions hang on these: they never change.
+describe("a maze without a clock", () => {
+  it.each([
+    [e01, "RRDRRDD"],
+    [m01, "RDDLDDDDRRUUDDLLUUUURRRRUURRLLDDRRRRDDDD"],
+    [
+      h01,
+      "RDDRRRUUDDLDDRRRUUUURRDDRRUURRRLLLDDDDRRUUDDLLUULLUULLDDDDLLLDLLDDRRDDRLUULLUURURRRRUUUURRDDRRDDRRDDDLDDLLUULLLDD",
+    ],
+  ])("keeps the solution and the stored text of $id", ({ data }, moves) => {
+    expect(solution(data)).toEqual({ moves });
+    expect(canonical(schema.parse(data))).toBe(canonical(data));
+  });
+});
+
+describe("a maze with a clock", () => {
+  // The gate `1` shuts after step 7 and is 8 steps away; the hourglass `2` is
+  // 7 steps away and sets the clock back to 3.
+  const GLASS = {
+    rows: ["###.#.", "...S##", "..##..", ".#E...", "..1.#.", "2#...#"],
+    clock: [{ until: 7 }, { set: 3 }],
+  };
+
+  it("judges a step onto a gate by the number of that step", () => {
+    // The gate is two steps from the start; the way below goes around it.
+    const enter = (gate: object) =>
+      verify(makeLevel({ rows: ["S.1E", "...."], clock: [gate] }), {
+        moves: "RRR",
+      });
+    const shut = { ok: false, reason: "gate-shut" };
+    expect(enter({ until: 2 })).toEqual({ ok: true });
+    expect(enter({ until: 1 })).toEqual(shut);
+    expect(enter({ from: 2 })).toEqual({ ok: true });
+    expect(enter({ from: 3 })).toEqual(shut);
+  });
+
+  it("opens the gate again with the hourglass", () => {
+    const level = makeLevel(GLASS);
+    expect(verify(level, { moves: "LLDLDDRRU" })).toEqual({
+      ok: false,
+      reason: "gate-shut",
+    });
+    expect(solution(GLASS)).toEqual({ moves: "LLDLDDDURRU" });
+    expect(verify(level, solution(GLASS))).toEqual({ ok: true });
+    expect(rate(GLASS)).toBe("unrated");
+  });
+
+  it("is idle when no hourglass is needed", () => {
+    expect(idle(GLASS)).toBe(false);
+    expect(idle({ ...GLASS, clock: [{ until: 8 }, { set: 3 }] })).toBe(true);
+    expect(idle({ rows: KEYED })).toBe(false);
+  });
+
+  it("names each problem of the clock", () => {
+    const cases: [string, unknown, string][] = [
+      ["S1E", undefined, "digit-without-entry"],
+      ["S12E", [{ until: 9 }], "digit-without-entry"],
+      ["S1E", [{ until: 9 }, { set: 0 }], "entry-without-cell"],
+      ["S.E", [], "clock"],
+      ["S1E", [{ until: 9 }, ...new Array(9).fill({ set: 1 })], "clock"],
+      ["S1E", { 0: { until: 9 } }, "clock"],
+      ["S1E", new Array(1), "clock-entry"],
+      ["S1E", [null], "clock-entry"],
+      ["S1E", [{}], "clock-entry"],
+      ["S1E", [{ until: 9, from: 1 }], "clock-entry"],
+      ["S1E", [{ until: 0 }], "clock-entry"],
+      ["S1E", [{ until: 41 }], "clock-entry"],
+      ["S1E", [{ until: 1.5 }], "clock-entry"],
+      ["S1E", [{ until: "9" }], "clock-entry"],
+      ["S1E", [{ from: 2 }], "unreachable"],
+    ];
+    for (const [row, clock, problem] of cases) {
+      const data = { rows: [row], clock };
+      expect(levelProblem(data), JSON.stringify(data)).toBe(problem);
+      expect(schema.safeParse(data).success).toBe(false);
+    }
   });
 });
