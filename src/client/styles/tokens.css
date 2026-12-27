@@ -94,6 +94,7 @@
   --umber: #5a3c00;
   --mist: #82b4b4;
   --wisteria: #aaa0be;
+  --dusk: #6e78b4;
 
   /* Neutrals */
   --page: #ffffff;
@@ -186,6 +187,7 @@
   --accent-chess: var(--royal);
   --accent-acorn: var(--clay);
   --accent-pin: var(--wisteria);
+  --accent-gears: var(--dusk);
 
   /* Spacing */
   --space-1: 4px;
