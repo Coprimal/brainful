@@ -1,0 +1,43 @@
+/* The Gears guide: the demo's board and the rules' pictures. The drawings are
+   the board's own (view.css). */
+
+.gearsg {
+  position: relative;
+}
+
+.gearsg__board {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Along with the hand (help/iso-demo.css) */
+.gearsg .gears-one,
+.gearsg .gears-one.is-held {
+  transition: transform 400ms var(--ease-in-out);
+}
+
+/* An outline: the board is as white as the glove */
+.gearsg .isog-finger svg {
+  filter: drop-shadow(0 0 0.6px var(--navy-600))
+    drop-shadow(0 0 0.6px var(--navy-600));
+}
+
+/* Over the tray, where the large gear lay: the bell stays in sight */
+.gearsg .demo-check {
+  inset: 0 0 42% 67%;
+}
+
+.gearsg .is-wrong .demo-check__badge {
+  background: var(--board-error);
+}
+
+.isog-strip .gears-jam {
+  transform: scale(1.5);
+}
+
+/* The motor is outside the picture */
+.gearsg-driven .is-motor {
+  display: none;
+}

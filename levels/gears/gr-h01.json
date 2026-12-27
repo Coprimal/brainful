@@ -1,0 +1,108 @@
+{
+  "id": "gr-h01",
+  "type": "gears",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Put the gears on the pegs so that both bells turn the way their arrows point. Let the sleeping gear sleep.",
+    "vi": "Đặt các bánh răng lên trục để cả hai chuông quay đúng chiều mũi tên. Đừng đánh thức bánh răng đang ngủ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-27",
+  "hints": [
+    {
+      "en": "The large bell turns the same way as the motor, the small one the other way round. Count the gears in between: odd for the large bell, even for the small one.",
+      "vi": "Chuông lớn quay cùng chiều động cơ, chuông nhỏ quay ngược chiều. Hãy đếm số bánh ở giữa: số lẻ cho chuông lớn, số chẵn cho chuông nhỏ."
+    },
+    {
+      "en": "A gear on the peg right beside the motor touches the sleeping gear. Leave that peg free.",
+      "vi": "Bánh đặt ở trục ngay bên phải động cơ sẽ chạm vào bánh đang ngủ. Hãy để trống trục đó."
+    },
+    {
+      "en": "The large gear goes above the motor. From there the way runs along the top.",
+      "vi": "Bánh lớn nằm ngay trên động cơ. Từ đó, đường truyền chạy dọc hàng trên cùng."
+    }
+  ],
+  "data": {
+    "height": 21,
+    "motor": [
+      5,
+      11,
+      2,
+      1
+    ],
+    "bells": [
+      [
+        21,
+        11,
+        2,
+        -1
+      ],
+      [
+        13,
+        8,
+        3,
+        1
+      ]
+    ],
+    "still": [
+      [
+        9,
+        16,
+        3
+      ]
+    ],
+    "pegs": [
+      [
+        9,
+        3
+      ],
+      [
+        13,
+        3
+      ],
+      [
+        17,
+        3
+      ],
+      [
+        21,
+        3
+      ],
+      [
+        25,
+        3
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        21,
+        7
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        17,
+        11
+      ],
+      [
+        25,
+        11
+      ]
+    ],
+    "tray": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      3
+    ]
+  }
+}
