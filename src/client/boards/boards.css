@@ -316,8 +316,7 @@
   place-items: center;
   min-width: 40px;
   height: 40px;
-  border: 2px solid transparent;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   color: var(--muted);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
@@ -328,12 +327,17 @@
 }
 
 .boards__type[aria-current] {
-  border-color: var(--navy);
+  background: var(--sky-200);
   color: var(--ink);
 }
 
+/* No tile covers it: the same blue would be heavy */
+.boards__type--all[aria-current] {
+  background: var(--sky-100);
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .boards__type:hover {
+  .boards__type:not([aria-current]):hover {
     background: var(--subtle);
     color: var(--ink);
   }
