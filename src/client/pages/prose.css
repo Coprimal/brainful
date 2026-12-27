@@ -1,7 +1,6 @@
 /* Pages of text: /about and /privacy. Tokens only. */
 .prose {
   gap: var(--space-5);
-  max-width: 68ch;
   font-size: var(--text-base);
 }
 

@@ -18,6 +18,7 @@ import { TypeStats } from "../level/TypeStats";
 import { BLIND } from "../level/verdict.ts";
 import { useGame } from "../store/game.ts";
 import { usePrefs } from "../store/prefs.ts";
+import { next, openType, useSkill } from "../store/skill.ts";
 import { type ClientType, clientType } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { ThreeDChip } from "../ui/Chip";
@@ -30,6 +31,7 @@ addMessages({
     "levels.count": "{solved} of {total} solved",
     "levels.filter": "Difficulty",
     "levels.all": "All",
+    "levels.play": "Play",
     "levels.random": "Random unsolved",
     "levels.none": "No levels here yet.",
     "levels.noneShown": "No levels of the shown difficulties yet.",
@@ -47,6 +49,7 @@ addMessages({
     "levels.count": "Đã giải {solved} trên {total} màn",
     "levels.filter": "Độ khó",
     "levels.all": "Tất cả",
+    "levels.play": "Chơi",
     "levels.random": "Màn ngẫu nhiên chưa giải",
     "levels.none": "Chưa có màn nào.",
     "levels.noneShown": "Chưa có màn nào ở các độ khó đang hiện.",
@@ -122,6 +125,14 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
     const level = randomUnsolved(shown, solved, String(Math.random()));
     if (level) route(`/play/${level.id}`);
   };
+  // The level left open, else the one that suits the player.
+  const { open } = useSkill().get(type) ?? {};
+  useEffect(() => {
+    if (levels) openType(type, levels, solves);
+  }, [levels, solves]);
+  const playId = levels?.some((l) => l.id === open && !solved.has(l.id))
+    ? open
+    : next(type, levels ?? [], solves, difficulties);
   const Art = client.art;
 
   return (
@@ -216,15 +227,23 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
             ))}
           </nav>
         ) : (
-          <Button
-            variant="secondary"
-            size="sm"
-            icon="shuffle"
-            disabled={!left}
-            onClick={random}
-          >
-            {t("levels.random")}
-          </Button>
+          <div class="levels__go">
+            {playId && (
+              <a class="btn btn--primary btn--sm" href={`/play/${playId}`}>
+                <Icon name="play" size={16} />
+                {t("levels.play")}
+              </a>
+            )}
+            <Button
+              variant="secondary"
+              size="sm"
+              icon="shuffle"
+              disabled={!left}
+              onClick={random}
+            >
+              {t("levels.random")}
+            </Button>
+          </div>
         )}
       </div>
       {tab ? (

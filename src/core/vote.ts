@@ -2,7 +2,7 @@ import type { Difficulty } from "./level.ts";
 
 export type Vote = "too-hard" | "too-easy";
 
-/** What can be said about a level: nothing is too easy for easy, nor too hard for hard. */
+/** What the Feedback button can say about a level: nothing is too easy for easy, nor too hard for hard. */
 export const VOTES: Readonly<Record<Difficulty, readonly Vote[]>> = {
   easy: ["too-hard"],
   medium: ["too-hard", "too-easy"],
@@ -12,11 +12,12 @@ export const VOTES: Readonly<Record<Difficulty, readonly Vote[]>> = {
 /** The answers to the question after a solve. */
 export type Answer = Vote | "about-right";
 
-export const ANSWERS: Readonly<Record<Difficulty, readonly Answer[]>> = {
-  easy: ["about-right", "too-hard"],
-  medium: ["too-easy", "about-right", "too-hard"],
-  hard: ["too-easy", "about-right"],
-};
+/** All of them at every difficulty: an easy level can be too easy for a player. */
+export const ANSWERS: readonly Answer[] = [
+  "too-easy",
+  "about-right",
+  "too-hard",
+];
 
 const ENOUGH = 20;
 

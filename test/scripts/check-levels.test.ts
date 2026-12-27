@@ -414,9 +414,22 @@ describe("unstamped levels", () => {
     expect(r.stderr).toContain("levels/trail/t-new1.json: [stamp]");
   });
 
+  it("passes a new level without a difficulty, until it has a no", () => {
+    const dir = fixture();
+    trail(dir, "t-new1", { ...fresh, difficulty: undefined, effort: 3 });
+    const r = check(dir);
+    expect(r.status, r.stderr).toBe(0);
+
+    edit(dir, "t-new1", { no: 50, added: "2026-12-01" });
+    expect(check(dir).stderr).toContain(
+      "levels/trail/t-new1.json: [stamp] a level with a no needs a difficulty",
+    );
+  });
+
   it("levels:stamp numbers only the new ones, once", () => {
     const dir = fixture();
-    trail(dir, "t-new2", fresh);
+    // The only level of its type with an effort: in the middle, so medium.
+    trail(dir, "t-new2", { ...fresh, difficulty: undefined, effort: 3 });
     trail(dir, "t-new1", fresh);
     const before = readFileSync(file(dir, "t-e01"), "utf8");
     const r = stampLevels(dir);
@@ -427,12 +440,15 @@ describe("unstamped levels", () => {
     const two = JSON.parse(readFileSync(file(dir, "t-new2"), "utf8"));
     expect([one.no, two.no]).toEqual([4, 5]);
     expect(one.added).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(Object.keys(one).slice(0, 4)).toEqual([
-      "id",
-      "type",
-      "difficulty",
-      "no",
-    ]);
+    expect([one.difficulty, two.difficulty]).toEqual(["easy", "medium"]);
+    for (const level of [one, two]) {
+      expect(Object.keys(level).slice(0, 4)).toEqual([
+        "id",
+        "type",
+        "difficulty",
+        "no",
+      ]);
+    }
     expect(readFileSync(file(dir, "t-e01"), "utf8")).toBe(before);
     expect(check(dir).status).toBe(0);
     expect(stampLevels(dir).stdout).toContain("0 level(s) stamped");
@@ -451,16 +467,19 @@ describe("levels:check base", () => {
     expect(r.stderr).toContain('[base-removed] level "t-h01" was removed');
   });
 
-  it("fails a published level whose number or date changes", () => {
+  it("fails a published level whose number, date or difficulty changes", () => {
     const dir = fixture();
     commitBase(dir);
     edit(dir, "t-e01", { no: 9 });
-    edit(dir, "t-m01", { added: "2020-01-01" });
+    edit(dir, "t-m01", { added: "2020-01-01", difficulty: "hard" });
     edit(dir, "t-h01", { credit: { name: "Someone" } }); // allowed
     const r = check(dir, { BASE_REF: "HEAD" });
     expect(r.status).toBe(1);
     expect(r.stderr).toContain("t-e01.json: [base-changed] no was 1, now 9");
     expect(r.stderr).toContain("t-m01.json: [base-changed] added was");
+    expect(r.stderr).toContain(
+      "t-m01.json: [base-changed] difficulty was medium, now hard",
+    );
     expect(r.stderr).not.toContain("t-h01");
   });
 

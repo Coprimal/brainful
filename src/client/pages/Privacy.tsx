@@ -7,7 +7,7 @@ import "./prose.css";
 addMessages({
   en: {
     "privacy.title": "Privacy",
-    "privacy.updated": "Last updated: December 25, 2026",
+    "privacy.updated": "Last updated: December 27, 2026",
     "privacy.lead":
       "This page says what Brainful stores, who can see it, and how to have it deleted. There are no ads.",
     "privacy.guest": "When you play as a guest",
@@ -32,6 +32,11 @@ addMessages({
       "From this we work out statistics, such as how many players there are and which levels are played or failed the most. The ones we show name nobody.",
     "privacy.account.copy":
       "Your browser keeps a copy of your progress, which signing out removes. Your preferences, such as the language and the hidden timer, are kept only in the browser. A draft that was not fully saved can stay there too, and an IQ test answer that was not sent yet stays until the tab is closed.",
+    "privacy.skill": "Which level comes next",
+    "privacy.skill.what":
+      "To offer you a level that suits you, your browser keeps a few things for each kind of puzzle: a number for how hard the next level should be, how many plays it rests on, the levels you left unsolved, and the one you are trying.",
+    "privacy.skill.where":
+      "This is the same for guests and signed-in players. It stays in this browser and is never sent to us, so signing out or deleting your account does not remove it. Clearing this site's data in your browser does.",
     "privacy.public": "What others can see",
     "privacy.public.boards":
       "Your nickname, avatar, stars, daily time, IQ test average and number of opened doors on the leaderboards, and your stats, streak and badges on your player page.",
@@ -43,13 +48,15 @@ addMessages({
     "privacy.visits.what":
       "When you come to Brainful from outside, we add one to that day's totals for: the site that sent you (only its address name, such as blog.example.com, never which page), the kind of browser, the kind of device, the country, and whether you are signed in. This includes guests.",
     "privacy.visits.plays":
-      "For each kind of puzzle we add up how often it was started and solved, and how long it was played. For each of our own levels we add up how often it was started and solved, until your first solve.",
+      "For each kind of puzzle we add up how often it was started and solved, and how long it was played. For each of our own levels we add up how often it was started and solved, until your first solve. We also keep the last day we counted this for the level, and how many reports we counted that day.",
+    "privacy.visits.difficulty":
+      "From how often a level was started and solved, we work out how hard it is. We send that number, and how many starts we counted, to every browser. It says nothing about you.",
     "privacy.visits.votes":
       "When you tell us how hard a level is, after solving it or with the Feedback button, we add one to that level's total. We do not store who said it. The totals of a level are not deleted.",
     "privacy.visits.how":
       "The kind of browser and device come from what your browser sends with every request, and Cloudflare works out the country from your IP address. We store neither the IP address nor the browser's full description.",
     "privacy.visits.keep":
-      "None of these totals hold an account or an ID, and we set no cookie for them. Only we see them. The totals of a day are deleted after 13 months.",
+      "None of these totals are about one person: they hold no account and no ID, and we set no cookie for them. Apart from the two numbers per level named above, only we see them. The totals of a day are deleted after 13 months.",
     "privacy.cookies": "Cookies",
     "privacy.cookies.text":
       "Only signing in uses cookies: one keeps you signed in for up to 30 days after your last visit, and one lasts at most 10 minutes while you sign in with Google or GitHub or link one of them. Guests get none.",
@@ -69,7 +76,7 @@ addMessages({
   },
   vi: {
     "privacy.title": "Quyền riêng tư",
-    "privacy.updated": "Cập nhật lần cuối: 25/12/2026",
+    "privacy.updated": "Cập nhật lần cuối: 27/12/2026",
     "privacy.lead":
       "Trang này cho biết Brainful lưu gì, ai xem được và cách yêu cầu xóa. Brainful không có quảng cáo.",
     "privacy.guest": "Khi bạn chơi với tư cách khách",
@@ -94,6 +101,11 @@ addMessages({
       "Từ đó chúng tôi tính các số liệu thống kê, như có bao nhiêu người chơi, màn nào được chơi hay bị thua nhiều nhất. Số liệu được hiển thị không nêu tên ai.",
     "privacy.account.copy":
       "Trình duyệt giữ một bản sao tiến độ của bạn, bản này bị xóa khi bạn đăng xuất. Các tùy chọn như ngôn ngữ hay ẩn đồng hồ chỉ nằm trong trình duyệt. Bản nháp chưa lưu xong cũng có thể còn ở đó, còn câu trả lời của bài kiểm tra IQ chưa gửi được thì nằm lại cho đến khi bạn đóng thẻ trình duyệt.",
+    "privacy.skill": "Màn tiếp theo được chọn thế nào",
+    "privacy.skill.what":
+      "Để mời bạn chơi màn vừa sức, trình duyệt lưu vài thông tin cho mỗi loại câu đố: một con số cho biết màn tiếp theo nên khó đến mức nào, số lượt chơi đã dùng để tính con số đó, các màn bạn bỏ dở và màn bạn đang chơi.",
+    "privacy.skill.where":
+      "Khách và người đã đăng nhập đều như nhau. Các thông tin này chỉ nằm trong trình duyệt này và không bao giờ được gửi cho chúng tôi, nên đăng xuất hay xóa tài khoản không làm chúng mất đi. Muốn xóa, bạn hãy xóa dữ liệu của trang này trong trình duyệt.",
     "privacy.public": "Những gì người khác thấy",
     "privacy.public.boards":
       "Biệt danh, ảnh đại diện, số sao, thời gian giải câu đố trong ngày, điểm trung bình bài kiểm tra IQ và số cửa đã mở trên bảng xếp hạng; thống kê, chuỗi ngày và huy hiệu trên trang người chơi của bạn.",
@@ -105,13 +117,15 @@ addMessages({
     "privacy.visits.what":
       "Khi bạn vào Brainful từ bên ngoài, chúng tôi cộng thêm một vào tổng của ngày hôm đó cho: trang đã dẫn bạn tới (chỉ tên miền, kể cả tên miền phụ, ví dụ blog.example.com, không lưu trang cụ thể), loại trình duyệt, loại thiết bị, quốc gia, và bạn có đang đăng nhập hay không. Khách cũng được tính.",
     "privacy.visits.plays":
-      "Với mỗi loại câu đố, chúng tôi cộng dồn số lần bắt đầu, số lần giải xong và thời gian chơi. Với mỗi màn do chúng tôi làm, chúng tôi cộng dồn số lần bắt đầu và giải xong, cho đến khi bạn giải được màn đó lần đầu.",
+      "Với mỗi loại câu đố, chúng tôi cộng dồn số lần bắt đầu, số lần giải xong và thời gian chơi. Với mỗi màn do chúng tôi làm, chúng tôi cộng dồn số lần bắt đầu và giải xong, cho đến khi bạn giải được màn đó lần đầu. Chúng tôi cũng lưu ngày gần nhất có lượt chơi được tính cho màn đó và số lượt báo về được tính trong ngày ấy.",
+    "privacy.visits.difficulty":
+      "Từ số lần một màn được bắt đầu và giải xong, chúng tôi tính ra màn đó khó đến mức nào. Con số này, cùng số lần bắt đầu đã đếm, được gửi tới mọi trình duyệt. Chúng không cho biết gì về bạn.",
     "privacy.visits.votes":
       "Khi bạn cho biết một màn khó hay dễ, sau khi giải xong hoặc qua nút Góp ý, chúng tôi cộng thêm một vào tổng của màn đó, không lưu ai đã trả lời. Các tổng của từng màn không bị xóa.",
     "privacy.visits.how":
       "Loại trình duyệt và thiết bị được suy ra từ thông tin trình duyệt gửi kèm mọi yêu cầu, còn Cloudflare suy ra quốc gia từ địa chỉ IP. Chúng tôi không lưu địa chỉ IP, cũng không lưu nguyên văn thông tin trình duyệt.",
     "privacy.visits.keep":
-      "Các con số này không gắn với tài khoản hay mã định danh nào, và chúng tôi không đặt cookie để đếm. Chỉ chúng tôi xem được. Các tổng theo ngày bị xóa sau 13 tháng.",
+      "Không có tổng nào là của riêng một người: chúng không gắn với tài khoản hay mã định danh nào, và chúng tôi không đặt cookie để đếm. Ngoài hai con số của mỗi màn nêu trên, chỉ chúng tôi xem được các tổng này. Các tổng theo ngày bị xóa sau 13 tháng.",
     "privacy.cookies": "Cookie",
     "privacy.cookies.text":
       "Chỉ việc đăng nhập mới dùng cookie: một cookie giữ bạn đăng nhập tối đa 30 ngày kể từ lần ghé gần nhất, và một cookie tồn tại tối đa 10 phút trong lúc bạn đăng nhập hoặc liên kết bằng Google hay GitHub. Khách thì không có cookie nào.",
@@ -134,8 +148,9 @@ addMessages({
 const PARTS: [part: string, points: string[]][] = [
   ["guest", ["local", "clear", "move"]],
   ["account", ["id", "passkey", "picture", "game", "levels", "stats", "copy"]],
+  ["skill", ["what", "where"]],
   ["public", ["boards", "anonymous", "levels"]],
-  ["visits", ["what", "plays", "votes", "how", "keep"]],
+  ["visits", ["what", "plays", "difficulty", "votes", "how", "keep"]],
   ["cookies", ["text"]],
   ["others", ["host", "share"]],
   ["delete", ["text", "levels", "write"]],

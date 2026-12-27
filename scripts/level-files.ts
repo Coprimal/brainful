@@ -4,19 +4,62 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   DIFFICULTY_ORDER,
+  type Difficulty,
   type Level,
   type LevelBody,
   type LevelEntry,
-  LevelFile,
+  type LevelFile,
+  LevelSource,
 } from "../src/core/level.ts";
-import { registry } from "../src/core/registry.ts";
+import { levelType, registry } from "../src/core/registry.ts";
+import { bandOf, guesses } from "../src/core/skill.ts";
 
-/** Every levels/<type>/<id>.json under `root`; throws naming a bad file. */
+/** Each band, then the others from the nearest on, the harder one first. */
+const NEAREST: Readonly<Record<Difficulty, readonly Difficulty[]>> = {
+  easy: ["easy", "medium", "hard"],
+  medium: ["medium", "hard", "easy"],
+  hard: ["hard", "medium", "easy"],
+};
+
+/**
+ * The band nearest to `first` that `checkLevel` accepts for this level. When
+ * there is none it is `first`, and `pnpm levels:check` says what is wrong.
+ */
+function allowedBand(file: LevelSource, first: Difficulty): Difficulty {
+  const lt = levelType(file.type);
+  const data = lt?.schema.safeParse(file.data);
+  if (!lt || !data?.success) return first;
+  const limited = file.timeLimit !== undefined;
+  const passes = (band: Difficulty) =>
+    (lt.timed === undefined || lt.timed.includes(band) === limited) &&
+    (band !== "easy" ||
+      (lt.direct?.(data.data) !== false && lt.seen?.(data.data) !== "turned"));
+  return NEAREST[first].find(passes) ?? first;
+}
+
+/**
+ * The files in the same order, each with a band: its own, else the one its
+ * `effort` gives it among all levels of its type. So `files` must be all of
+ * them, the stamped ones too.
+ */
+export function withBands(files: readonly LevelSource[]): LevelFile[] {
+  const guess = guesses(files);
+  return files.map((file) => ({
+    ...file,
+    difficulty:
+      file.difficulty ?? allowedBand(file, bandOf(guess.get(file.id) ?? 0)),
+  }));
+}
+
+/**
+ * Every levels/<type>/<id>.json under `root`, with its band filled in; throws
+ * naming a bad file.
+ */
 export function readLevelFiles(
   root: string,
 ): { path: string; file: LevelFile }[] {
   const dir = join(root, "levels");
-  return readdirSync(dir, { withFileTypes: true })
+  const found = readdirSync(dir, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .flatMap((d) => readdirSync(join(dir, d.name)).map((f) => [d.name, f]))
     .filter(([, name]) => name.endsWith(".json"))
@@ -24,11 +67,13 @@ export function readLevelFiles(
       const path = join(dir, type, name);
       try {
         const raw: unknown = JSON.parse(readFileSync(path, "utf8"));
-        return { path, file: LevelFile.parse(raw) };
+        return { path, file: LevelSource.parse(raw) };
       } catch (e) {
         throw new Error(`levels/${type}/${name}: ${(e as Error).message}`);
       }
     });
+  const files = withBands(found.map((f) => f.file));
+  return found.map(({ path }, i) => ({ path, file: files[i] }));
 }
 
 const TYPES = Object.keys(registry);
@@ -78,10 +123,12 @@ export function stamp(files: readonly LevelFile[], today: string): Level[] {
 export function dataFiles(levels: readonly Level[]): Map<string, string> {
   const out = new Map<string, string>();
   const byType = new Map<string, LevelEntry[]>(TYPES.map((t) => [t, []]));
+  const guessOf = guesses(levels);
   for (const { id, type, no, difficulty, added, timeLimit } of levels) {
     // A dev server started before a type was added still lists its levels.
     const entries = byType.get(type) ?? [];
-    entries.push({ id, type, no, difficulty, added, timeLimit });
+    const guess = Math.round((guessOf.get(id) ?? 0) * 100) / 100;
+    entries.push({ id, type, no, difficulty, added, timeLimit, guess });
     byType.set(type, entries);
   }
   for (const level of levels) {

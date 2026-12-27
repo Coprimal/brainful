@@ -116,14 +116,29 @@ this.
 
 One file per level: `levels/<type>/<id>.json`. A new level is that one file,
 without `no` and `added`; `pnpm levels:stamp` writes them, once, after the
-merge. It also gives each new level a door in `src/core/door-order.json` (see
-[Doors](#doors)): commit that file together with the levels. `pnpm dev` shows unstamped levels too; a build leaves them out.
+merge. A level may also come without a `difficulty`: the same command writes one,
+from the level's rank by `effort` (a program's guess of how hard it is) within
+its type. A published level's difficulty never changes. The command also gives
+each new level a door in `src/core/door-order.json` (see [Doors](#doors)): commit
+that file together with the levels. `pnpm dev` shows unstamped levels too; a
+build leaves them out.
 [CONTRIBUTING.md](./CONTRIBUTING.md) describes the file and each type's data.
 
 The client never loads the whole catalog: `scripts/level-data.ts` splits it
 into `/data/types/<type>.json` (a light list) and `/data/levels/<id>.json`.
 
 ### How hard a level feels
+
+A level's stars follow its fixed `difficulty`; the level a player is offered
+follows two numbers that move with the plays. How hard a level is starts as the
+machine's first guess and is worked out again, at most once an hour, from how
+often the level was started and solved (`src/worker/difficulty.ts`). The
+player's skill, one number per type, is kept only in the browser
+(`src/client/store/skill.ts`): a solve raises it, a level left unsolved for
+another one lowers it, and the answer after a solve ("Too easy", "Too hard")
+moves it too. "Play" and "Next level" offer the unsolved level the player has
+about a 75% chance to solve; a new player starts with the easiest one. The
+formulas are in `src/core/skill.ts`.
 
 On the local site, "Feedback" on a level asks the admin how hard it is, with an
 optional note. The answer goes into `verdicts/<type>.json` (commit it), together
@@ -222,12 +237,21 @@ easy for its difficulty (`src/worker/votes.ts`). The table `level_votes` keeps a
 total per level, with nothing about who voted. The votes use the same daily
 limit; an admin's votes count.
 
-After the first solve of an official level the player is asked how hard it was.
-The table `level_counts` adds up the answers, and the level's starts and solves
-until that first solve (an admin's do not count). `/admin` lists up to 50
-levels, first those that at least half of 20 or more answers call too easy or
-too hard. After the release, a level that gets another board needs a migration
-that deletes its rows in both tables; one that gets another difficulty does not.
+After the first solve of an official level the player is asked how hard it was:
+too easy, about right or too hard, whatever its difficulty. The table
+`level_counts` adds up the answers, and the level's starts and solves until that
+first solve (an admin's do not count). A level takes at most 40 reports of
+starts and solves a day (UTC), which bounds what a flood from one browser can
+do. `/admin` lists up to 50 levels, first those that at least half of 20 or more
+answers call too easy or too hard. After the release, a level that gets another
+board needs a migration that deletes its rows in both tables.
+
+From the starts and solves the worker works out how hard each level is
+(`fitLevels` in `src/core/skill.ts`); the answers do not count there. Anyone can
+read it: `GET /api/difficulty?type=<type>` gives for each level of the type `d`
+(0 is the middle, more is harder) and `n`, the starts counted. The first request
+after an hour fits all levels again and keeps them in the table `level_fits`,
+one row per type. Those rows are not part of the 40,000.
 
 An admin's own visits do not count, so nothing done on the local site does. To
 try it, open a second one as a player and look at `/admin` on the first:

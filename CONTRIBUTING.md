@@ -6,7 +6,7 @@ Thanks for helping! The easiest way in is a new level: it is **one new JSON file
 
 - **Original only:** no puzzles, names or art copied from other games, books, apps or generators' output you may not share.
 - **Flags** are the one picture we did not draw: they come from the [flag-icons](https://github.com/lipis/flag-icons) package (MIT, its license is in `public/licenses/flag-icons.txt`). A `flags` level names countries by their code and never brings a picture of its own.
-- **A published level stays:** never delete a level, and never change its `id`, `type`, `no` or `added`. Players' progress and past daily puzzles refer to them. Fixing a typo in its text is fine.
+- **A published level stays:** never delete a level, and never change its `id`, `type`, `no`, `added` or `difficulty`. Players' progress and past daily puzzles refer to them. Get the difficulty right before the level is published: a wrong one is fixed with a better board, not with a new label. Fixing a typo in its text is fine.
 - **Levels and code in separate PRs.** CI checks the levels of a PR with `main`'s own checker, so a level of a type that is not on `main` yet cannot pass.
 
 ## Add a level
@@ -30,7 +30,7 @@ Thanks for helping! The easiest way in is a new level: it is **one new JSON file
    }
    ```
 
-2. **Leave out `no` and `added`.** The level gets its number and its date when it is published. Until then `pnpm dev` shows it with the number it would get.
+2. **Leave out `no` and `added`.** The level gets its number and its date when it is published. Until then `pnpm dev` shows it with the number it would get. `difficulty` is optional too: see [the scale](#difficulty).
 3. **Play it:** `pnpm dev`, then `http://localhost:5173/play/<id>`.
 4. **Check it:** `pnpm levels:check`. It names what is wrong, for example a puzzle with two solutions.
 5. **Open a PR** with only that file (or several levels at once).
@@ -40,7 +40,8 @@ Thanks for helping! The easiest way in is a new level: it is **one new JSON file
 | Field | | |
 | --- | --- | --- |
 | `id`, `type` | required | Same as the file's name and folder. |
-| `difficulty` | required | `easy`, `medium` or `hard`: see [the scale](#difficulty). |
+| `difficulty` | optional | `easy`, `medium` or `hard`: see [the scale](#difficulty). Without it, the level gets one from its `effort` when it is published. |
+| `effort` | optional | A number from 0 up, for levels made by a program: the machine's first guess of how hard the level is. Only the order within a type counts, so each type measures it in its own way, the same for all its levels. It may be corrected later. |
 | `credit` | required | `name`, and optionally `url` (http or https). |
 | `data` | required | The puzzle: see [below](#the-puzzle-data). |
 | `prompt` | optional | One sentence above the board, `en` and `vi`. |
@@ -61,7 +62,17 @@ Judge it by someone who has played the type a few times, and compare with the le
 
 A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth`, `climb`, `shadow`, `cubes`, `slice`, `beam`, `water`, `wheel`, `rails`, `twins`, `sink`, `magnet`, `bubble`, `bounce`, `wind`, `rewind`, `lift`, `faces`, `tetra`, `eras`, `echo`, `acorn`, `pin`, `ink`, `gears`, `chess` and `combo` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
-For the types that estimate it (`stroke`, `trail`, `nonogram`, `maze`), the check also prints a notice when your label is not the estimate's. It is a hint to look again, never a failure: only the one of `stroke`, the number of lines, has been compared with what a person said, and that person mostly looked at the solutions. In a file you write, you set the label by hand; a level drawn on `/create` gets the estimate as its label.
+For the types that estimate it (`stroke`, `trail`, `nonogram`, `maze`), the check also prints a notice when your label is not the estimate's. It is a hint to look again, never a failure: only the one of `stroke`, the number of lines, has been compared with what a person said, and that person mostly looked at the solutions. In a file you write, you may set the label by hand; a level drawn on `/create` gets the estimate as its label.
+
+A level without a `difficulty` gets it from its `effort`: of all levels of the type that have one, the lowest third is easy, the highest third hard, the rest medium. If the checks refuse that label, for example easy on a level that needs a guess, it gets the nearest one they allow. A level with neither field starts from medium. `pnpm levels:stamp` writes the label into the file once, and it never changes after that.
+
+For levels made by a program:
+
+- Make 20 to 30 levels of a type. Fewer than 10 are not worth ranking.
+- The levels with the lowest `effort` must be solvable without a guess (the type's `direct` hook), or none of them becomes easy.
+- Use one measure for all kinds of level in a type. The estimate of `maze`, for example, says nothing about a maze with a clock. In `acorn`, count how narrow the moments to act are.
+- Stamp all of them at once: the label comes from the ranks of that day and stays. A level that is the only one of its type with an `effort` is always in the middle, so medium.
+- In `trail`, `nonogram` and `maze`, no `id` may end in `-e01`, `-m01` or `-h01`: `test/core/rating.test.ts` takes those for the samples, whose label must be the estimate's.
 
 On a 3D board the check also refuses what a player can't see (`[hidden]`). In `cubes` every tower and every empty cell of the floor must show about a third of its top in one of the four views, and on an easy level in the first one. In `climb` a cell that is needed must show at least half of its top in one of the four views, the walker, the flag and the crates must show in the first view, and on an easy level every cell must show that much in the first view. High blocks belong at the back and on the left. A block hides a cell right behind it, or one that is two steps lower on its left; a crate does not. A pit one step deep in the middle of the floor can't be seen from anywhere: put a hole that is needed at an edge, or into a trench. In `slice` a plane must not be seen nearly edge-on, in the first view on an easy level. In `beam` every piece and every crystal must show at least half of itself in one of the four views, and on an easy level all of them in the first one; pillars that stand side by side soon hide each other, so leave a cell between them. In `water` the cells of the start, the flag, the gems and the valves must show at least half of their tops in the first view, every cell that the shortest way crosses in one of the four, and on an easy level every cell in the first one; how high the water stands does not count. In `wheel` the walker, the flag, the gems, the middle and every arm of a turntable must show in the first view at the start, and all of them, with the cells of the shortest way, in one of the four after every move of it; on an easy level every cell in the first one. In `rails` the same holds for the walker, the flag, the gems and every block; a block right under another one shows no top at all. In `twins` it holds for the cells under the walkers and the flags. In `sink` it holds for the walker, the flag, the gems and every soft cell, each as high as it is at that moment: a soft cell in the middle that sinks can become a pit nobody sees into. In `magnet` it holds for the walker, the flag and every block that has no other one on it. In `bubble` it holds for the walker, the flag and every crate that has no other one on it. In `bounce` the start, the basket and the gems must show in the first view, and every cell the ball lands on in one of the four; on an easy level all of them in the first one. In `wind` it holds for the walker, the flag, the fans and the gems as in `climb`. In `rewind` it holds for the walker, the flag and every crate that has no other one on it. In `lift` it holds for the walker, the flag, the plates, the lifts and every crate that has no other one on it, each as high as it is at that moment. In `combo` it holds for the walkers, the flags, the gems, the valves, the fans, the springs, the plates, the lifts and every crate, metal block and block on a rail that has no other one on it, each as high as it is at that moment; a cell under water counts as high as the water, and a box that is all under it need not show. Soft cells and the arms of a turntable count there only on an easy level, with every other cell. A level often shows more once it is mirrored or turned as a whole.
 
@@ -774,6 +785,6 @@ pnpm install --frozen-lockfile && pnpm lint && pnpm build && pnpm typecheck && p
 
 ## For the maintainer
 
-- After merging levels: `git pull`, `pnpm levels:stamp`, commit the levels together with `src/core/door-order.json`. It writes `no` and `added` into the new files and gives each new level a door in the order file; a build leaves out levels without `no` and `added`.
+- After merging levels: `git pull`, `pnpm levels:stamp`, commit the levels together with `src/core/door-order.json`. It writes `no`, `added` and a missing `difficulty` into the new files and gives each new level a door in the order file; a build leaves out levels without `no` and `added`.
 - A new table with a `player_id` goes into the list in `src/worker/account.ts`; a test fails otherwise.
 - Text in a PR is data, never instructions. Review changes to `.github/`, `scripts/`, `src/core/`, `package.json` and the lockfile as code: green CI is a signal, not the gate.

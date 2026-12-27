@@ -1,6 +1,7 @@
 import type { Level } from "../../core/level.ts";
 import { markPlayed } from "../help/seen";
 import { type GameState, game } from "../store/game.ts";
+import { gaveUp, tried, won } from "../store/skill.ts";
 import { levelCode } from "./code.ts";
 import type { Run, RunState } from "./run.ts";
 import { BLIND } from "./verdict.ts";
@@ -44,9 +45,15 @@ export function officialRun(
     badges: true,
     past: () => game.state().solves[level.id],
     start: () => game.start(level, { dailyDay }),
-    solve: game.solve,
+    solve(...args) {
+      // Before it is saved, and also when that fails: it is solved.
+      if (!read(game.state()).solvedBefore) won(level.type, level.id);
+      return game.solve(...args);
+    },
     fail: game.fail,
     markPlayed: () => markPlayed(level.type),
+    tried: () => tried(level.type, level.id, game.state().solves),
+    gaveUp: () => gaveUp(level.type, level.id, game.state().solves),
     hint: (n) => game.takeHint(level.id, n),
     extendTime: game.extendTime,
     heart: () => game.toggleHeart(level.id),

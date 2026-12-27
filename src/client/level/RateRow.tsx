@@ -1,10 +1,11 @@
-import { useState } from "preact/hooks";
+import { useRef, useState } from "preact/hooks";
 import type { Difficulty, Level } from "../../core/level.ts";
 import { ANSWERS, type Answer } from "../../core/vote.ts";
 import { useAdmin } from "../admin.ts";
 import { api } from "../api.ts";
 import { addMessages, useT } from "../i18n";
 import { DIFFICULTIES } from "../store/prefs.ts";
+import { said } from "../store/skill.ts";
 import { Button } from "../ui/Button";
 import { toast } from "../ui/Toast";
 import "./strings";
@@ -35,6 +36,7 @@ export function RateRow({ level, first }: { level: Level; first: boolean }) {
   const judge = useJudge();
   const [picked, setPicked] = useState<Answer | Difficulty>();
   const [kept, setKept] = useState(false);
+  const told = useRef(false); // the skill moves once, also when sent again
   if (!judge && (admin || !first)) return null;
 
   const pick = async (
@@ -77,14 +79,16 @@ export function RateRow({ level, first }: { level: Level; first: boolean }) {
           ? DIFFICULTIES.map((d) =>
               choice(d, `difficulty.${d}`, () => sendVerdict(level, d)),
             )
-          : ANSWERS[level.difficulty].map((vote) =>
-              choice(vote, `rate.${vote}`, () =>
-                api("POST", "/api/votes", {
+          : ANSWERS.map((vote) =>
+              choice(vote, `rate.${vote}`, () => {
+                if (!told.current) said(level.type, vote);
+                told.current = true;
+                return api("POST", "/api/votes", {
                   levelId: level.id,
                   vote,
                   solved: true,
-                }),
-              ),
+                });
+              }),
             )}
       </div>
     </section>

@@ -80,6 +80,8 @@ export type Run = {
   fail(playId: string, submission: unknown): Promise<void>;
   /** The type counts as played: its guide no longer opens by itself. */
   markPlayed(): void;
+  /** The player's first move, once per page: from now on it can be lost. */
+  tried?(): void;
   /** How the n-th hint (from 1) is paid. */
   hint: "free" | ((n: number) => Promise<SpendResult>);
   /** All the hints it ever gives: then none is shown again after a reset. */
@@ -91,5 +93,7 @@ export type Run = {
   heart?(): Promise<void>;
   /** Counts one share. */
   share?(): Promise<void>;
+  /** The player gives the level up for an easier one. */
+  gaveUp?(): void;
   feedback?: ComponentType<{ onClose(): void }>;
 };
