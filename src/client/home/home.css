@@ -180,20 +180,19 @@
    The column itself keeps its place, under the top bar's. */
 @media (min-width: 1200px) {
   .has-aside {
-    /* Wider windows push them further out, up to 72px: half the window less
-       half the column, their width and 32px for the edge and a scrollbar */
-    --aside-gap: clamp(var(--space-5), calc(50vw - 344px - 200px - 32px), 72px);
+    --aside-gap: var(--space-5);
     position: relative;
     /* A page with few levels still ends below its two boards of 5 */
-    min-height: 368px;
+    min-height: 412px;
   }
 
   .aside {
     position: absolute;
     inset-block: 0;
     left: calc(100% + var(--aside-gap));
-    /* What fits beside the 688px column in the narrowest such window */
-    width: 200px;
+    /* What fits beside the 688px column: half the window less half the column,
+       the gap and 32px for the edge and a scrollbar */
+    width: clamp(200px, calc(50vw - 344px - var(--aside-gap) - 32px), 232px);
   }
 
   .aside--left {
@@ -415,11 +414,15 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Beside the column: small, quiet lines without boxes, so that the page itself
-   stays the main thing */
+/* Beside the column: small, quiet lines in one card per list, so that the page
+   itself stays the main thing */
 @media (min-width: 1200px) {
   .aside .home__part {
     gap: var(--space-1);
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
   }
 
   .aside .section-title {
