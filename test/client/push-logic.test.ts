@@ -106,7 +106,9 @@ function firstOther(
 
 describe("push dead ends", () => {
   it("are told for a crate in a corner, never while a way is left", () => {
-    const board = boardOf(m01);
+    const board = boardOf({
+      data: { rows: ["@ .  ", "..  #", "  BB ", "# B  ", "  #  "] },
+    });
     // The top right corner, above a wall, as a player got it.
     const dead = { at: 3, crates: [4, 11, 17] };
     expect(isDead(board, dead)).toBe(true);

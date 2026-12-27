@@ -13,8 +13,8 @@
   "added": "2026-12-22",
   "hints": [
     {
-      "en": "Where you start matters. Look at the two bottom corners.",
-      "vi": "Bắt đầu từ đâu rất quan trọng. Hãy nhìn hai góc dưới."
+      "en": "Where you start matters. Look at the two dots at the top.",
+      "vi": "Bắt đầu từ đâu rất quan trọng. Hãy nhìn hai chấm ở trên cùng."
     },
     {
       "en": "A dot with an odd number of lines must be the start or the end.",
@@ -24,20 +24,28 @@
   "data": {
     "dots": [
       {
-        "x": 2,
+        "x": 6,
         "y": 0
       },
       {
         "x": 0,
-        "y": 2
+        "y": 4
       },
       {
         "x": 4,
-        "y": 2
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 4
       },
       {
         "x": 0,
         "y": 6
+      },
+      {
+        "x": 2,
+        "y": 0
       },
       {
         "x": 4,
@@ -46,12 +54,12 @@
     ],
     "lines": [
       [
-        0,
-        1
+        2,
+        6
       ],
       [
-        0,
-        2
+        1,
+        6
       ],
       [
         1,
@@ -59,15 +67,27 @@
       ],
       [
         1,
-        3
+        5
+      ],
+      [
+        0,
+        2
       ],
       [
         2,
         4
       ],
       [
-        3,
-        4
+        0,
+        5
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        0,
+        3
       ],
       [
         1,
