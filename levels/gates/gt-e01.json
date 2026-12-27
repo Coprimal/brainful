@@ -1,8 +1,8 @@
 {
-  "id": "m-e02",
-  "type": "maze",
+  "id": "gt-e01",
+  "type": "gates",
   "difficulty": "easy",
-  "no": 4,
+  "no": 1,
   "prompt": {
     "en": "Walk from the start to the exit. The clock counts your steps, and the gate is open only while the clock shows 0 to 4. An hourglass sets the clock back to 0, so the gate opens again.",
     "vi": "Hãy đi từ điểm xuất phát tới lối ra. Đồng hồ đếm số bước bạn đi, và cổng chỉ mở khi đồng hồ chỉ từ 0 đến 4. Bước lên đồng hồ cát thì đồng hồ trở về 0, nên cổng lại mở."

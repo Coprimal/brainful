@@ -11,6 +11,12 @@ import {
 import { type CellAttrs, Grid } from "../../board/Grid";
 import { tick } from "../../board/haptic";
 import { useBoardKeys } from "../../board/keys";
+import {
+  DoorTile,
+  ExitFlag,
+  KeyToken,
+  StartRing,
+} from "../../board/MazePieces";
 import { type Cell, useBoardPointer } from "../../board/pointer";
 import { BOARD_MAX, GRID_PAD } from "../../board/size";
 import { WallBlocks } from "../../board/WallBlocks";
@@ -30,8 +36,7 @@ import {
   type Tool,
   wayOut,
 } from "./edit.ts";
-import { DoorTile, ExitFlag, KeyToken, StartRing } from "./Shapes.tsx";
-import "./view.css";
+import "../../board/maze.css";
 import "./editor.css";
 
 export { blank, read, toData } from "./edit.ts";

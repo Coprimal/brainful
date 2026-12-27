@@ -103,6 +103,7 @@ pnpm build
 | `faces` | Color Cube | A cube whose layers turn until each side has one color |
 | `tetra` | Color Pyramid | The same with a pyramid |
 | `chess` | Checkmate | Mate in one to three moves |
+| `gates` | Timed Gates | A way out through gates that shut or open as a clock counts the steps |
 | `combo` | Challenge Rooms | Two to five mechanics of the other 3D types in one room, all needed |
 
 `climb` to `tetra` and `combo` are played in 3D (`src/client/board/`).

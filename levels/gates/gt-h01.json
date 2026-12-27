@@ -1,8 +1,8 @@
 {
-  "id": "m-h02",
-  "type": "maze",
+  "id": "gt-h01",
+  "type": "gates",
   "difficulty": "hard",
-  "no": 6,
+  "no": 3,
   "prompt": {
     "en": "Get the key and walk to the exit. The clock counts your steps: some gates shut after a number of steps, others open only after a number of steps. An hourglass sets the clock to the number on it, which does not always help.",
     "vi": "Hãy lấy chìa khóa rồi đi tới lối ra. Có cổng đóng lại sau một số bước, có cổng phải đủ số bước mới mở. Đồng hồ cát chỉnh đồng hồ đếm số bước thành số ghi trên đó, nhưng không phải lúc nào cũng có lợi."

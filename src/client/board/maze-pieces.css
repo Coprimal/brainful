@@ -1,6 +1,6 @@
-/* The maze's start, exit, keys, doors, walker, clock, gates and hourglasses
-   (Shapes.tsx), for the view and the guide. Colors only from --board-* variables; units are cell
-   units (1px is one cell inside the board's SVG). */
+/* The maze's start, exit, keys, doors and walker (MazePieces.tsx), for the
+   views, the guides and the editor. Colors only from --board-* variables; units
+   are cell units (1px is one cell inside the board's SVG). */
 
 /* One colour per key letter (a to d), with its shape for colour-blind
    players; a darker edge of the same colour keeps it readable on any cell */
@@ -147,7 +147,7 @@
   opacity: 0;
 }
 
-/* A bump into a locked door: the door shakes softly, in cell units */
+/* A bump into a locked door or a shut gate: it shakes softly, in cell units */
 .maze-shake.is-on {
   animation: maze-door-shake var(--dur-base) var(--ease-out);
 }
@@ -198,137 +198,13 @@
   }
 }
 
-/* ---- the clock, gates and hourglasses ---- */
-
-/* Wood and metal, alike in every theme */
-.maze-pieces,
-.maze-marks,
-.maze-clock {
-  --maze-wood: color-mix(
-    in oklab,
-    var(--board-ink) 30%,
-    color-mix(in oklab, var(--board-key-2) 50%, var(--board-brick))
-  );
-  --maze-metal: color-mix(in oklab, var(--board-ink) 52%, var(--board-cell));
-}
-
-.maze-num {
-  fill: var(--board-ink);
-  font-weight: var(--weight-semibold);
-  text-anchor: middle;
-}
-
-.maze-clock {
-  display: block;
-  flex: none;
-  aspect-ratio: 1;
-}
-
-.maze-face__ring {
-  fill: var(--board-cell);
-  stroke: var(--maze-metal);
-  stroke-width: 0.045;
-}
-
-.maze-face__marks {
-  fill: none;
-  stroke: var(--maze-metal);
-  stroke-width: 0.03;
-  stroke-dasharray: 0.12 0.88;
-  stroke-dashoffset: 0.06;
-}
-
-.maze-gate__frame {
-  fill: none;
-  stroke: var(--maze-wood);
-  stroke-width: 0.11;
-}
-
-/* Up from the ground while shut, down in it while open */
-.maze-gate__bars {
-  transform-box: fill-box;
-  transform-origin: bottom;
-  transition:
-    opacity var(--dur-base) var(--ease-out),
-    transform var(--dur-base) var(--ease-out);
-}
-
-.maze-gate.is-open .maze-gate__bars {
-  opacity: 0;
-  transform: scaleY(0.1);
-}
-
-.maze-gate__bars rect {
-  fill: color-mix(in oklab, var(--board-ink) 14%, var(--board-cell));
-}
-
-.maze-gate__bars path {
-  fill: none;
-  stroke: var(--maze-metal);
-  stroke-width: 0.065;
-}
-
-.maze-gate__plate {
-  fill: var(--board-cell);
-  stroke: var(--maze-wood);
-  stroke-width: 0.03;
-}
-
-/* Dark, so that it is never taken for the face of a clock; blue, green or
-   violet in every theme, so apart from the wood */
-.maze-gate__left rect {
-  fill: color-mix(in oklab, var(--board-ink) 35%, var(--board-sym-b));
-}
-
-.maze-gate__left .maze-num {
-  fill: var(--board-cell);
-}
-
-.maze-glass__bulbs {
-  fill: color-mix(in oklab, var(--board-water) 14%, var(--board-cell));
-  stroke: var(--maze-metal);
-  stroke-width: 0.035;
-}
-
-.maze-glass__sand {
-  fill: var(--board-key-2);
-}
-
-.maze-glass__caps {
-  fill: none;
-  stroke: var(--maze-wood);
-  stroke-width: 0.075;
-  stroke-linecap: round;
-}
-
-/* Stepped onto: it turns over, and stands as before */
-.maze-turn {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.maze-turn.is-on {
-  animation: maze-turn var(--dur-slow) var(--ease-in-out);
-}
-
-@keyframes maze-turn {
-  from {
-    transform: rotate(-180deg);
-  }
-}
-
-/* Less motion: no glide, shake, settle, turn or pop; the fades stay */
+/* Less motion: no glide, shake, settle or pop; the fades stay */
 @media (prefers-reduced-motion: reduce) {
   .maze-walker {
     transition: none;
   }
 
-  .maze-gate__bars {
-    transition: opacity var(--dur-base) var(--ease-out);
-  }
-
   .maze-walker__nudge.is-on,
-  .maze-turn.is-on,
   .maze-shake.is-on,
   .maze-exit.is-solved {
     animation: none;

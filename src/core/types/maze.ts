@@ -8,9 +8,7 @@ import {
   DOORS,
   KEYS,
   levelProblem,
-  MAX_CLOCK,
   MAX_COLS,
-  MAX_ENTRIES,
   MAX_MOVES,
   MAX_ROWS,
   parseMaze,
@@ -27,23 +25,9 @@ export { rate } from "./maze-rate.ts";
 
 export { KEYS, MAX_COLS, MAX_MOVES, MAX_ROWS } from "./maze-sim.ts";
 
-const stepNo = z.number().int().min(1).max(MAX_CLOCK);
-
 export const schema = z
   .strictObject({
     rows: z.array(z.string().max(MAX_COLS)).min(1).max(MAX_ROWS),
-    // No default: the stored text of a level without a clock must not change.
-    clock: z
-      .array(
-        z.union([
-          z.strictObject({ until: stepNo }),
-          z.strictObject({ from: stepNo }),
-          z.strictObject({ set: z.number().int().min(0).max(MAX_CLOCK) }),
-        ]),
-      )
-      .min(1)
-      .max(MAX_ENTRIES)
-      .optional(),
   })
   .superRefine((d, ctx) => {
     const problem = levelProblem(d);
@@ -73,7 +57,7 @@ export function verify(level: Level, submission: unknown): VerifyResult {
   const data = schema.safeParse(level.data);
   if (!data.success) return { ok: false, reason: "invalid-level" };
   // The schema has already run the guard; parseMaze runs it once more
-  // (a few thousand states, more with a clock) and builds the maze.
+  // (a few thousand states at most) and builds the maze.
   const maze = parseMaze(data.data);
   if (!maze) return { ok: false, reason: "invalid-level" };
   const sub = submissionSchema.safeParse(submission);
@@ -88,20 +72,11 @@ export function solution(data: unknown): MazeSubmission | null {
   return moves === null ? null : { moves };
 }
 
-/** Whether a level with a clock can be solved without its hourglasses. */
-export function idle(data: unknown): boolean {
-  const maze = parseMaze(data);
-  if (!maze || !(data as MazeData).clock) return false;
-  return shortestWalk({ ...maze, set: maze.set.map(() => -1) }) !== null;
-}
-
 export const exam: Exam = {
   seconds: [45, 45, 50],
   // A map may be wider than high, so not each one still fits on its side.
-  // One with a clock has no turns, so no test has it: its seconds are unknown.
   turns(data) {
-    const { rows, clock } = data as MazeData;
-    if (clock) return [];
+    const { rows } = data as MazeData;
     const fits = rows.length <= MAX_COLS && rows[0].length <= MAX_ROWS;
     return TURNS.filter((turn) => fits || !(turn & 1));
   },
@@ -109,7 +84,6 @@ export const exam: Exam = {
     const keys = shuffled([...KEYS]);
     const doors = keys.map((k) => k.toUpperCase());
     const recolor = relabel([...KEYS, ...DOORS], [...keys, ...doors]);
-    const maze = data as MazeData;
-    return { ...maze, rows: turnRows(maze.rows, turn).map(recolor) };
+    return { rows: turnRows((data as MazeData).rows, turn).map(recolor) };
   },
 };

@@ -60,7 +60,7 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth`, `climb`, `shadow`, `cubes`, `slice`, `beam`, `water`, `wheel`, `rails`, `twins`, `sink`, `magnet`, `bubble`, `bounce`, `wind`, `rewind`, `lift`, `faces`, `tetra`, `eras`, `echo`, `acorn`, `pin`, `ink`, `gears`, `chess` and `combo` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth`, `climb`, `shadow`, `cubes`, `slice`, `beam`, `water`, `wheel`, `rails`, `twins`, `sink`, `magnet`, `bubble`, `bounce`, `wind`, `rewind`, `lift`, `faces`, `tetra`, `eras`, `echo`, `acorn`, `pin`, `ink`, `gears`, `gates`, `chess` and `combo` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
 For the types that estimate it (`stroke`, `trail`, `nonogram`, `maze`), the check also prints a notice when your label is not the estimate's. It is a hint to look again, never a failure: only the one of `stroke`, the number of lines, has been compared with what a person said, and that person mostly looked at the solutions. In a file you write, you may set the label by hand; a level drawn on `/create` gets the estimate as its label.
 
@@ -70,7 +70,7 @@ For levels made by a program:
 
 - Make 20 to 30 levels of a type. Fewer than 10 are not worth ranking.
 - The levels with the lowest `effort` must be solvable without a guess (the type's `direct` hook), or none of them becomes easy.
-- Use one measure for all kinds of level in a type. The estimate of `maze`, for example, says nothing about a maze with a clock. In `acorn`, count how narrow the moments to act are.
+- Use one measure for all kinds of level in a type. In `acorn`, count how narrow the moments to act are.
 - Stamp all of them at once: the label comes from the ranks of that day and stays. A level that is the only one of its type with an `effort` is always in the middle, so medium.
 - In `trail`, `nonogram` and `maze`, no `id` may end in `-e01`, `-m01` or `-h01`: `test/core/rating.test.ts` takes those for the samples, whose label must be the estimate's.
 
@@ -89,7 +89,7 @@ As a guide to sizes:
 | `blocks` | 4×4 or 5×5 | 6×6 or 7×7 | 8×8 to 10×10 |
 | `lights` | 3×3, all off | about 5×4, a picture to match | 6×6 and up, a picture and `maxTaps` |
 | `nonogram` | up to 5×5 | up to 10×10 | up to 15×15 |
-| `maze` | a small map, no keys; with a clock, one gate and one hourglass | one or two keys, or three gates and two hourglasses | a large map, three or four keys, or five gates, three hourglasses and a key |
+| `maze` | a small map, no keys | one or two keys | a large map, three or four keys |
 | `push` | 4×4, 2 crates on an open floor, each goes straight to a spot | about 5×5, 2 or 3 crates, a few walls; the order matters | 6×5 and up, 3 or 4 crates in narrow places; some have to go away from their spots first |
 | `latin` | 4×4, about 4 givens and 5 signs | 5×5, about 3 givens and 10 signs | 6×6, about 3 givens and 17 signs, chains of signs among them |
 | `pipes` | 5×5 | 7×7 | 9×9 |
@@ -148,6 +148,7 @@ As a guide to sizes:
 | `pin` | 4 pins; who never makes a pull that loses at once always wins, and at least 10 % of all random orders of pulls win | 5 to 7 pins; 1 to 5 % of all random orders win | 8 to 10 pins, 7 pulls and more; less than 1 % of all random orders win |
 | `ink` | 5×5, 2 drops, no walls, spots that do not overlap | 6×6, 3 drops, a few walls that turn the ink, and spots that overlap; at every step some ink can still come from one drop only | 7×7 or 8×8, 4 or 5 drops of three ages; once no ink can come from one drop only, 2 or more drops are left, and one must think ahead |
 | `gears` | 3 gears in the tray, up to 5 pegs, 1 bell, no sleeping gear; at most 2 ways to join the motor and the bell, whichever way the bell turns then | 4 gears in the tray, 7 pegs, 1 bell, a sleeping gear | 6 gears in the tray, 9 or 10 pegs, 2 bells |
+| `gates` | at most one gate and one hourglass, 12 steps, and no way to shut oneself in | three gates and two hourglasses, about 20 steps | five gates, three hourglasses and a key, about 30 steps |
 
 ### The puzzle data
 
@@ -201,15 +202,6 @@ In a text map every row is as long as the others.
 
 ```json
 { "rows": ["#######", "#S..#.#", "#.#...#", "#.###.#", "#####E#"] }
-```
-
-With `clock` the map also has gates and hourglasses, and a clock counts the steps. The digit `d` on the map (`1` to `9`) is entry `d` of the list; one digit may stand on several cells. `{ "until": n }` is a gate that lets in steps 1 to `n` and is shut after that, `{ "from": n }` one that lets in step `n` and all later ones, `{ "set": n }` an hourglass: stepping onto it makes the clock `n`, as often as one likes, and the next step is `n` + 1. Only entering a gate counts: nothing happens to who stands in one that shuts. `until` and `from` are 1 to 40, `set` is 0 to 40. 1 to 9 entries, each on the map at least once, and no digit without an entry; leave `clock` out when there is none. A level with a clock that can be solved without its hourglasses is refused. Keep the numbers small, let every gate and hourglass change the shortest way, and leave a step to spare at a gate that shuts; there is no waiting, so no level should need walking to and fro. On an easy level the player can always get back to the hourglass.
-
-```json
-{
-  "rows": [".1..2.", ".#.##E", ".#.#S#", ".#...#", "...#.#"],
-  "clock": [{ "set": 0 }, { "until": 5 }]
-}
 ```
 
 **`push`** (Crates): push every crate onto a spot. Up to 10 rows and columns. `@` is the player, `B` a crate, `.` a spot, `#` a wall, a space the floor; `*` is a crate on a spot and `+` the player on one. 1 to 4 crates and as many spots, not all of them done at the start. Outside the map is wall already, so it needs no ring of `#`. The player pushes one crate at a time and never pulls.
@@ -621,6 +613,15 @@ A row must follow a rule of this list, from the plainest to the hardest, and eve
   "still": [],
   "pegs": [[17, 9], [25, 9], [20, 13], [25, 13], [19, 24]],
   "tray": [2, 2, 3]
+}
+```
+
+**`gates`** (Timed Gates): a map as in `maze`, keys and doors included, with gates and hourglasses on it, and a clock that counts the steps. The digit `d` on the map (`1` to `9`) is entry `d` of `clock`; one digit may stand on several cells. `{ "until": n }` is a gate that lets in steps 1 to `n` and is shut after that, `{ "from": n }` one that lets in step `n` and all later ones, `{ "set": n }` an hourglass: stepping onto it makes the clock `n`, as often as one likes, and the next step is `n` + 1. Only entering a gate counts: nothing happens to who stands in one that shuts. `until` and `from` are 1 to 40, `set` is 0 to 40. 1 to 9 entries, each on the map at least once, and no digit without an entry. A level that can be solved without its hourglasses is refused. Keep the numbers small, let every gate and hourglass change the shortest way, and leave a step to spare at a gate that shuts; there is no waiting, so no level should need walking to and fro. An easy level has at most one gate and one hourglass, its shortest way takes at most 12 steps, and from everywhere the player can get to there is still a way out.
+
+```json
+{
+  "rows": [".1..2.", ".#.##E", ".#.#S#", ".#...#", "...#.#"],
+  "clock": [{ "set": 0 }, { "until": 5 }]
 }
 ```
 

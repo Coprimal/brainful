@@ -1,9 +1,9 @@
 import type { VerifyResult } from "./common.ts";
 
-// The maze rules without zod (Maze): the map parser, the level guard
-// (with its reachability search), one step and the replay, for both
-// `maze.ts` (after its schema parse) and the client's maze view, whose lazy
-// chunk must not carry zod. So "the view does not move" and "verify
+// The maze rules without zod (Maze and Timed Gates): the map parser, the level
+// guard (with its reachability search), one step and the replay, for `maze.ts`
+// and `gates.ts` (after their schema parse) and for the client's maze board,
+// whose lazy chunk must not carry zod. So "the view does not move" and "verify
 // rejects" are the same function, `step`.
 //
 // A level is a text map, one string per row (all rows the same length):
@@ -15,9 +15,9 @@ import type { VerifyResult } from "./common.ts";
 // (so at once, everywhere), closed otherwise. Outside the map is never
 // walkable. Start, exit and picked keys are path.
 //
-// A level may have a clock, which counts the steps: digit `d` on the map is
-// then `clock[d - 1]`, a gate or an hourglass. The step now taken has the
-// number clock + 1; a gate `{ until: n }` lets in steps up to n, a gate
+// A level of Timed Gates also has a clock, which counts the steps: digit `d`
+// on the map is then `clock[d - 1]`, a gate or an hourglass. The step now taken
+// has the number clock + 1; a gate `{ until: n }` lets in steps up to n, a gate
 // `{ from: n }` steps from n on. Only entering counts: nothing happens to who
 // stands in a gate that shuts. Stepping onto an hourglass `{ set: n }` makes
 // the clock n, as often as one likes.
@@ -46,7 +46,9 @@ export type Dir = (typeof DIRS)[number];
 export type ClockEntry = { until: number } | { from: number } | { set: number };
 
 /** A level's `data` once it has passed `maze.ts`'s schema. */
-export type MazeData = { rows: string[]; clock?: ClockEntry[] | undefined };
+export type MazeData = { rows: string[] };
+/** The same after `gates.ts`'s schema. */
+export type GatesData = MazeData & { clock: ClockEntry[] };
 
 /**
  * The fixed part of a maze: cell i is (i % w, floor(i / w)). `key[i]` and
@@ -96,7 +98,7 @@ export function beside(w: number, h: number, at: number, dir: Dir): number {
 }
 
 /** The maze of data already known to be sound, but for a way to the exit. */
-function build({ rows, clock = [] }: MazeData): Maze {
+function build({ rows, clock = [] }: MazeData & Partial<GatesData>): Maze {
   const cells = [...rows.join("")];
   const entries = cells.map((c) => clock[Number(c) - 1]);
   return {

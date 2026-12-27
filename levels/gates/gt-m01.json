@@ -1,8 +1,8 @@
 {
-  "id": "m-m02",
-  "type": "maze",
+  "id": "gt-m01",
+  "type": "gates",
   "difficulty": "medium",
-  "no": 5,
+  "no": 2,
   "prompt": {
     "en": "Walk to the exit. The clock counts your steps: some gates shut after a number of steps, another one opens only after a number of steps. An hourglass sets the clock to the number on it.",
     "vi": "Hãy đi tới lối ra. Đồng hồ đếm số bước bạn đi: có cổng đóng lại sau một số bước, có cổng phải đủ số bước mới mở. Bước lên đồng hồ cát thì đồng hồ chuyển thành số ghi trên đó."

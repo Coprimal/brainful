@@ -1,12 +1,5 @@
 import { type Rating, rateBy } from "../rating.ts";
-import {
-  beside,
-  DIRS,
-  type Dir,
-  type MazeData,
-  parseMaze,
-  shortestWalk,
-} from "./maze-sim.ts";
+import { beside, DIRS, type Dir, parseMaze, shortestWalk } from "./maze-sim.ts";
 
 // How hard a maze level is (Maze), for the level editor: what the shortest
 // walk to the exit asks of the walker. No budget: the search behind it is
@@ -28,12 +21,11 @@ const plural = (n: number, one: string) =>
 
 /**
  * An estimate of how hard the maze is. "unrated" for invalid data (a maze
- * with no way out too) and for a maze with a clock: nobody knows yet what gates
- * and hourglasses are worth. Never throws.
+ * with no way out too). Never throws.
  */
 export function rate(data: unknown): Rating | "unrated" {
   const maze = parseMaze(data);
-  if (!maze || (data as MazeData).clock) return "unrated";
+  if (!maze) return "unrated";
   // parseMaze takes only a maze with a way out.
   const moves = shortestWalk(maze) as string;
   const { w, h, walls, door, key } = maze;
