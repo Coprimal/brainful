@@ -96,6 +96,7 @@
   --wisteria: #aaa0be;
   --bottle: #14503c;
   --dusk: #6e78b4;
+  --walnut: #826e46;
 
   /* Neutrals */
   --page: #ffffff;
@@ -190,6 +191,7 @@
   --accent-acorn: var(--clay);
   --accent-pin: var(--wisteria);
   --accent-gears: var(--dusk);
+  --accent-gates: var(--walnut);
 
   /* Spacing */
   --space-1: 4px;

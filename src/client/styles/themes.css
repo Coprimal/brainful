@@ -46,7 +46,7 @@
   /* Lantern boards (lights): a lit lantern and its soft glow */
   --board-lit: #f6a823;
   --board-lit-glow: #fde3a6;
-  /* Maze boards (maze): the four key colours, a to d, each also drawn with
+  /* Maze boards (maze, gates): the four key colours, a to d, each also drawn with
      its own shape; soft, apart from the path and accent hues */
   --board-key-1: #ec7d93;
   --board-key-2: #e8a93a;

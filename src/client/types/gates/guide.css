@@ -1,0 +1,110 @@
+/* The Timed Gates guide: its boards, gates and clocks */
+
+/* The idea of the game, so it is larger than the rules */
+.gtg-ideas {
+  display: grid;
+  grid-template-columns: 24px max-content 1fr;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  list-style: none;
+}
+
+.gtg-ideas li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+.gtg-ideas svg {
+  width: 24px;
+}
+
+.gtg-ideas strong {
+  font-weight: var(--weight-semibold);
+}
+
+/* A board and its clock */
+.gtg-scene {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: center;
+}
+
+.gtg-scene .gates-clock {
+  width: 44px;
+}
+
+/* Slower than in play, to see each step; at once to the start of a new round */
+:is(.gtg-scene, .gtg-lane) .maze-walker {
+  transition-duration: var(--dur-slow);
+}
+
+:is(.gtg-scene, .gtg-lane).is-back .maze-walker {
+  transition: none;
+}
+
+/* What happens, and in words below */
+.gtg-show {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+}
+
+.gtg-show p {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.gtg-row {
+  display: flex;
+  gap: var(--space-5);
+}
+
+/* Its name right above each picture */
+.gtg-row figure {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  margin: 0;
+}
+
+.gtg-row figcaption {
+  font-size: 13px;
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+}
+
+.gtg-row :is(.gates-clock, .gtg-cell) {
+  width: 54px;
+}
+
+.gtg-lane {
+  width: 184px;
+}
+
+.gtg-floor {
+  fill: var(--board-cell);
+  stroke: var(--board-line);
+  stroke-width: 0.02;
+}
+
+/* Rules: the pictures large enough for their numbers */
+.gtg-strip {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  justify-content: center;
+  width: 120px;
+}
+
+.gtg-strip :is(.gates-clock, .gtg-cell) {
+  width: 36px;
+}
