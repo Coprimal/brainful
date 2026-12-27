@@ -78,7 +78,7 @@ As a guide to sizes:
 | `blocks` | 4×4 or 5×5 | 6×6 or 7×7 | 8×8 to 10×10 |
 | `lights` | 3×3, all off | about 5×4, a picture to match | 6×6 and up, a picture and `maxTaps` |
 | `nonogram` | up to 5×5 | up to 10×10 | up to 15×15 |
-| `maze` | a small map, no keys | one or two keys | a large map, three or four keys |
+| `maze` | a small map, no keys; with a clock, one gate and one hourglass | one or two keys, or three gates and two hourglasses | a large map, three or four keys, or five gates, three hourglasses and a key |
 | `push` | 4×4, 2 crates on an open floor, each goes straight to a spot | about 5×5, 2 or 3 crates, a few walls; the order matters | 6×5 and up, 3 or 4 crates in narrow places; some have to go away from their spots first |
 | `latin` | 4×4, about 4 givens and 5 signs | 5×5, about 3 givens and 10 signs | 6×6, about 3 givens and 17 signs, chains of signs among them |
 | `pipes` | 5×5 | 7×7 | 9×9 |
@@ -189,6 +189,15 @@ In a text map every row is as long as the others.
 
 ```json
 { "rows": ["#######", "#S..#.#", "#.#...#", "#.###.#", "#####E#"] }
+```
+
+With `clock` the map also has gates and hourglasses, and a clock counts the steps. The digit `d` on the map (`1` to `9`) is entry `d` of the list; one digit may stand on several cells. `{ "until": n }` is a gate that lets in steps 1 to `n` and is shut after that, `{ "from": n }` one that lets in step `n` and all later ones, `{ "set": n }` an hourglass: stepping onto it makes the clock `n`, as often as one likes, and the next step is `n` + 1. Only entering a gate counts: nothing happens to who stands in one that shuts. `until` and `from` are 1 to 40, `set` is 0 to 40. 1 to 9 entries, each on the map at least once, and no digit without an entry; leave `clock` out when there is none. A level with a clock that can be solved without its hourglasses is refused. Keep the numbers small, let every gate and hourglass change the shortest way, and leave a step to spare at a gate that shuts; there is no waiting, so no level should need walking to and fro. On an easy level the player can always get back to the hourglass.
+
+```json
+{
+  "rows": [".1..2.", ".#.##E", ".#.#S#", ".#...#", "...#.#"],
+  "clock": [{ "set": 0 }, { "until": 5 }]
+}
 ```
 
 **`push`** (Crates): push every crate onto a spot. Up to 10 rows and columns. `@` is the player, `B` a crate, `.` a spot, `#` a wall, a space the floor; `*` is a crate on a spot and `+` the player on one. 1 to 4 crates and as many spots, not all of them done at the start. Outside the map is wall already, so it needs no ring of `#`. The player pushes one crate at a time and never pulls.

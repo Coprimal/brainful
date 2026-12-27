@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { readLevelFiles, stamp } from "../../scripts/level-files.ts";
 import { random } from "../../src/core/economy/daily.ts";
+import type { Level } from "../../src/core/level.ts";
 import { type PieceSet, type Placed, turned } from "../../src/core/pieces.ts";
 import { type Rect, rectOf } from "../../src/core/rect.ts";
 import { levelType, registry, type TypeName } from "../../src/core/registry.ts";
@@ -265,4 +266,17 @@ describe("variants", () => {
       }
     },
   );
+});
+
+it("a maze with a clock stays out of the test, but keeps its clock", () => {
+  const exam = levelType("maze")?.exam;
+  if (!exam) throw new Error("no exam");
+  const data = { rows: ["S.1E", "2..."], clock: [{ until: 1 }, { set: 0 }] };
+  const level = { type: "maze", data } as unknown as Level;
+  expect(exam.turns?.(data)).toEqual([]);
+  expect(varies(exam, level)).toBe(false);
+  expect(exam.vary(data, 2, shuffler(random("clock")))).toEqual({
+    rows: ["E1.S", "...2"],
+    clock: data.clock,
+  });
 });

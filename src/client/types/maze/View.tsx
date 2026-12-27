@@ -1,25 +1,38 @@
 import type { RefObject } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import { type Maze, parseMaze } from "../../../core/types/maze-sim.ts";
+import { type Maze, parseMaze, startOf } from "../../../core/types/maze-sim.ts";
+import { DeadLine } from "../../board/DeadLine";
 import { Grid } from "../../board/Grid";
 import { tick } from "../../board/haptic";
 import { PathLayer } from "../../board/PathLayer";
 import { boardSize } from "../../board/size";
-import { DELTA, type Dir, dirOfKey, target } from "../../board/steps";
+import { type Dir, dirOfKey, target } from "../../board/steps";
 import { WallBlocks } from "../../board/WallBlocks";
 import { type StepResult, useWalk } from "../../board/walk";
 import { addMessages, useT } from "../../i18n";
+import { toast } from "../../ui/Toast";
 import type { ViewProps } from "../registry";
 import {
   displayPath,
-  nextStep,
+  gateAt,
+  hasClock,
+  lostFrom,
+  nextHint,
   reviewMoves,
   type State,
   stateOf,
   walk,
   walkPoints,
 } from "./logic.ts";
-import { KeyToken, keyClass, Pieces } from "./Shapes.tsx";
+import {
+  type Bump,
+  Clock,
+  ClockMarks,
+  KeyToken,
+  keyClass,
+  Pieces,
+  Walker,
+} from "./Shapes.tsx";
 import "./view.css";
 
 addMessages({
@@ -28,18 +41,38 @@ addMessages({
       "Maze board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.",
     "maze.keys": "Keys",
     "maze.held": "{n} of {total} keys held",
+    "maze.clock": "Clock",
+    "maze.clock.at": "The clock shows {n}",
+    "maze.gate.open": "Gate {label}: open",
+    "maze.gate.shut": "Gate {label}: shut",
+    "maze.gate.shuts": "Gate {label}: open, steps until it shuts: {n}",
+    "maze.gate.opens": "Gate {label}: shut, steps until it opens: {n}",
+    "maze.glass": "Hourglass: sets the clock to {n}",
+    "maze.back": "No way out from there, so the hint went back a little.",
+    "maze.dead": "No way to the exit from here. Undo or reset.",
   },
   vi: {
     "maze.board":
       "Bàn Mê cung. Phím mũi tên hoặc W, A, S, D để đi từng bước; Backspace để lùi lại.",
     "maze.keys": "Chìa khóa",
     "maze.held": "Đã lấy {n} trên {total} chìa khóa",
+    "maze.clock": "Đồng hồ",
+    "maze.clock.at": "Đồng hồ chỉ {n}",
+    "maze.gate.open": "Cổng {label}: đang mở",
+    "maze.gate.shut": "Cổng {label}: đang đóng",
+    "maze.gate.shuts": "Cổng {label}: đang mở, còn {n} bước nữa thì đóng",
+    "maze.gate.opens": "Cổng {label}: đang đóng, còn {n} bước nữa thì mở",
+    "maze.glass": "Đồng hồ cát: chuyển đồng hồ thành {n}",
+    "maze.back": "Từ chỗ đó hết đường ra, nên gợi ý đã lùi lại một chút.",
+    "maze.dead": "Hết đường tới lối ra rồi. Hãy hoàn tác hoặc làm lại.",
   },
 });
 
-// Keyed one-shot animations: the hint pulse, a bump into a locked door.
+/** The hint's pulse, a one-shot animation keyed by `n`. */
 type Shot = { i: number; n: number };
-type Bump = Shot & { dir: Dir };
+
+/** Whether there is still a way out is looked for so long after a move (ms). */
+const DEAD_MS = 300;
 
 export default function MazeView(props: ViewProps) {
   const maze = useMemo(() => parseMaze(props.level.data), [props.level.data]);
@@ -61,6 +94,9 @@ function MazeBoard(props: ViewProps & { maze: Maze }) {
   const solvedRef = useRef(false);
   const [hinted, setHinted] = useState<Shot | null>(null);
   const [bumped, setBumped] = useState<Bump | null>(null);
+  // The play after which no way leads out; every longer one is lost too.
+  const [lost, setLost] = useState<string | null>(null);
+  const isTimed = useMemo(() => hasClock(maze), [maze]);
   const count = useRef(0);
   const rootRef = useRef<SVGSVGElement>(null) as RefObject<SVGSVGElement>;
 
@@ -74,11 +110,14 @@ function MazeBoard(props: ViewProps & { maze: Maze }) {
     setSolved(on);
   };
 
-  /** One step: walked, refused by a locked door, or refused (wall, edge). */
+  /** One step: walked, refused by a door or gate, or refused (wall, edge). */
   const apply = (dir: Dir): StepResult => {
     if (review || solvedRef.current) return "no";
     const r = walk(maze, movesRef.current, stateRef.current, dir);
-    if (!("moves" in r)) return r.reason === "door-locked" ? "bump" : "no";
+    if (!("moves" in r))
+      return r.reason === "door-locked" || r.reason === "gate-shut"
+        ? "bump"
+        : "no";
     show(r.moves, r.state);
     setHinted(null);
     if (r.state.at === maze.exit) {
@@ -89,7 +128,7 @@ function MazeBoard(props: ViewProps & { maze: Maze }) {
     return "moved";
   };
 
-  /** The walker leans toward a locked door and springs back; it shakes. */
+  /** The walker leans toward a shut door or gate and springs back; it shakes. */
   const bump = (dir: Dir, kind: string) => {
     const i = target(w, h, stateRef.current.at, dir);
     setBumped({ i, dir, n: ++count.current });
@@ -130,16 +169,32 @@ function MazeBoard(props: ViewProps & { maze: Maze }) {
     undo();
   }, [undoKey]); // eslint-disable-line
 
-  // Each Hint press takes one step of a shortest way out and marks the cell.
+  // Each Hint press takes one step of a shortest way out and marks the cell, or
+  // goes back to where there still is one.
   const lastHint = useRef(hintKey);
   useEffect(() => {
     if (hintKey === lastHint.current) return;
     lastHint.current = hintKey;
     if (review || solvedRef.current) return;
-    const dir = nextStep(maze, stateRef.current);
-    if (!dir || apply(dir) !== "moved") return;
+    const hint = nextHint(maze, movesRef.current);
+    if (!hint) return;
+    if ("back" in hint) {
+      show(hint.back);
+      setHinted(null);
+      toast(t("maze.back"));
+      return;
+    }
+    if (apply(hint.dir) !== "moved") return;
     setHinted({ i: stateRef.current.at, n: ++count.current });
   }, [hintKey]); // eslint-disable-line
+
+  // Looked for once the player rests, never in a press.
+  const isDead = !review && lost !== null && moves.startsWith(lost);
+  useEffect(() => {
+    if (!isTimed || review || isDead || moves === "") return;
+    const timer = setTimeout(() => setLost(lostFrom(maze, moves)), DEAD_MS);
+    return () => clearTimeout(timer);
+  }, [maze, isTimed, review, isDead, moves]);
 
   useEffect(() => {
     onCanUndo(!review && moves.length > 0);
@@ -165,11 +220,13 @@ function MazeBoard(props: ViewProps & { maze: Maze }) {
     const dir = dirOfKey(e.key);
     if (!dir) return;
     e.preventDefault();
-    // A held arrow into a locked door bumps once, not at every repeat.
+    // A held arrow into a shut door or gate bumps once, not at every repeat.
     if (apply(dir) === "bump" && !e.repeat) bump(dir, "");
   };
 
   const state = useMemo(() => stateOf(maze, moves), [maze, moves]);
+  // A solution is drawn as a line on the board as it is before the walk.
+  const shown = props.revealed ? startOf(maze) : state;
   const path = useMemo(() => displayPath(maze, moves), [maze, moves]);
   const open = useMemo(() => maze.walls.filter((x) => !x).length, [maze]);
   const keys = useMemo(
@@ -180,9 +237,38 @@ function MazeBoard(props: ViewProps & { maze: Maze }) {
 
   const { cell } = boardSize(w, h, Number.POSITIVE_INFINITY);
   const boardW = Math.round((w + 0.1) * cell);
-  const wx = (state.at % w) + 0.5;
-  const wy = Math.floor(state.at / w) + 0.5;
-  const [nx, ny] = bumped ? DELTA[bumped.dir] : [0, 0];
+
+  const gates = maze.until.flatMap(
+    (_, i) => gateAt(maze, i, shown.clock) ?? [],
+  );
+  const glasses = maze.set.filter((n) => n >= 0);
+
+  const slots = keys.length > 0 && (
+    <div class="maze__held">
+      <span class="maze__held-label" aria-hidden="true">
+        {t("maze.keys")}
+      </span>
+      <span class="maze__sr" aria-live="polite">
+        {t("maze.held", { n: String(held), total: String(keys.length) })}
+      </span>
+      {keys.map((k) => (
+        <span key={k} class={`maze__slot ${keyClass(k)}`} aria-hidden="true">
+          <svg viewBox="0 0 1 1" aria-hidden="true" focusable="false">
+            <circle class="maze__slot-empty" cx={0.5} cy={0.5} r={0.4} />
+            <g
+              class={
+                state.held & (1 << k)
+                  ? "maze__slot-key is-held"
+                  : "maze__slot-key"
+              }
+            >
+              <KeyToken k={k} />
+            </g>
+          </svg>
+        </span>
+      ))}
+    </div>
+  );
 
   return (
     <div
@@ -204,7 +290,9 @@ function MazeBoard(props: ViewProps & { maze: Maze }) {
           <WallBlocks board={maze} />
           <Pieces
             maze={maze}
-            held={props.revealed ? 0 : state.held}
+            held={shown.held}
+            clock={shown.clock}
+            turned={{ i: shown.at, n: moves.length }}
             shake={bumped}
             solved={solved}
           />
@@ -226,50 +314,41 @@ function MazeBoard(props: ViewProps & { maze: Maze }) {
               r={0.42}
             />
           )}
-          <g
-            class="maze-walker"
-            style={{ transform: `translate(${wx}px, ${wy}px)` }}
-          >
-            <g
-              key={bumped?.n ?? 0}
-              class={bumped ? "maze-walker__nudge is-on" : "maze-walker__nudge"}
-              style={{ "--nx": String(nx), "--ny": String(ny) }}
-            >
-              <circle class="maze-walker__halo" r={0.42} />
-              <circle class="maze-walker__dot" r={0.28} />
-            </g>
-          </g>
+          <Walker w={w} at={state.at} bump={bumped} />
+          {isTimed && <ClockMarks maze={maze} clock={shown.clock} />}
         </Grid>
       </div>
-      {keys.length > 0 && (
-        <div class="maze__held">
-          <span class="maze__held-label" aria-hidden="true">
-            {t("maze.keys")}
-          </span>
-          <span class="maze__sr" aria-live="polite">
-            {t("maze.held", { n: String(held), total: String(keys.length) })}
-          </span>
-          {keys.map((k) => (
-            <span
-              key={k}
-              class={`maze__slot ${keyClass(k)}`}
-              aria-hidden="true"
-            >
-              <svg viewBox="0 0 1 1" aria-hidden="true" focusable="false">
-                <circle class="maze__slot-empty" cx={0.5} cy={0.5} r={0.4} />
-                <g
-                  class={
-                    state.held & (1 << k)
-                      ? "maze__slot-key is-held"
-                      : "maze__slot-key"
-                  }
-                >
-                  <KeyToken k={k} />
-                </g>
-              </svg>
-            </span>
-          ))}
-        </div>
+      {isTimed ? (
+        <>
+          <div class="maze__under">
+            <div class="maze__clock">
+              <span aria-hidden="true">{t("maze.clock")}</span>
+              <span class="maze__sr" aria-live="polite">
+                {t("maze.clock.at", { n: String(shown.clock) })}
+              </span>
+              <Clock n={shown.clock} />
+            </div>
+            {slots}
+          </div>
+          <ul class="maze__sr">
+            {gates.map(({ label, isOpen, left }, i) => (
+              <li key={i}>
+                {left === null
+                  ? t(isOpen ? "maze.gate.open" : "maze.gate.shut", { label })
+                  : t(isOpen ? "maze.gate.shuts" : "maze.gate.opens", {
+                      label,
+                      n: String(left),
+                    })}
+              </li>
+            ))}
+            {glasses.map((n, i) => (
+              <li key={`g${i}`}>{t("maze.glass", { n: String(n) })}</li>
+            ))}
+          </ul>
+          <DeadLine text={isDead ? t("maze.dead") : null} />
+        </>
+      ) : (
+        slots
       )}
     </div>
   );

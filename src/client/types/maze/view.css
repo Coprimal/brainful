@@ -33,37 +33,6 @@
   display: none;
 }
 
-/* The walker glides to each new cell on a short transition, so a held
-   arrow retargets it at once and never queues behind */
-.maze-walker {
-  transition: transform var(--dur-press) var(--ease-out);
-}
-
-.maze-walker__halo {
-  fill: var(--board-path);
-  opacity: 0.18;
-}
-
-.maze-walker__dot {
-  fill: var(--board-path);
-  stroke: var(--board-cell);
-  stroke-width: 0.06;
-}
-
-/* A locked door: the walker leans a quarter cell toward it and springs back */
-.maze-walker__nudge.is-on {
-  animation: maze-nudge var(--dur-fast) var(--ease-out);
-}
-
-@keyframes maze-nudge {
-  40% {
-    transform: translate(
-      calc(var(--nx, 0) * 0.25px),
-      calc(var(--ny, 0) * 0.25px)
-    );
-  }
-}
-
 /* Hint: one soft pulse on the cell the hint stepped onto. Ends invisible,
    so reduced motion (a still last frame) shows no ring. */
 .maze__hint {
@@ -141,6 +110,28 @@
   transform: none;
 }
 
+/* With a clock: it stands beside the keys, larger than they are */
+.maze__under {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  align-items: center;
+  justify-content: center;
+}
+
+.maze__clock {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.maze__clock .maze-clock {
+  width: 52px;
+}
+
 /* Visually hidden, read by assistive tech */
 .maze__sr {
   position: absolute;
@@ -153,16 +144,8 @@
   white-space: nowrap;
 }
 
-/* Less motion: no glide, lean or settle; the fades stay */
+/* Less motion: no settle; the fades stay */
 @media (prefers-reduced-motion: reduce) {
-  .maze-walker {
-    transition: none;
-  }
-
-  .maze-walker__nudge.is-on {
-    animation: none;
-  }
-
   .maze__slot-key,
   .maze__slot-key.is-held {
     transform: none;

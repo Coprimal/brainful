@@ -1,0 +1,54 @@
+{
+  "id": "m-m02",
+  "type": "maze",
+  "difficulty": "medium",
+  "no": 5,
+  "prompt": {
+    "en": "Walk to the exit. The clock counts your steps: some gates shut after a number of steps, another one opens only after a number of steps. An hourglass sets the clock to the number on it.",
+    "vi": "Hãy đi tới lối ra. Đồng hồ đếm số bước bạn đi: có cổng đóng lại sau một số bước, có cổng phải đủ số bước mới mở. Bước lên đồng hồ cát thì đồng hồ chuyển thành số ghi trên đó."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-27",
+  "hints": [
+    {
+      "en": "An hourglass helps in two ways: a larger number brings a gate that is still shut closer to opening, a smaller number opens a gate again that has already shut.",
+      "vi": "Đồng hồ cát giúp được theo hai cách: chỉnh lên số lớn hơn thì cổng chưa mở sẽ sớm mở, chỉnh về số nhỏ hơn thì cổng đã đóng lại mở ra."
+    },
+    {
+      "en": "The gates need not all be open at the same time. First get past the one that opens late, then think about the ones that shut.",
+      "vi": "Các cổng không cần mở cùng một lúc. Hãy qua cổng mở muộn trước, rồi mới nghĩ tới những cổng sẽ đóng."
+    },
+    {
+      "en": "Think backwards from the exit: which gate comes last, and from which hourglass can it be reached in time?",
+      "vi": "Hãy nghĩ ngược từ lối ra: cổng nào phải qua sau cùng, và đi từ đồng hồ cát nào thì tới cổng đó kịp?"
+    }
+  ],
+  "data": {
+    "rows": [
+      ".E.#####",
+      ".#.#1.S#",
+      "....#2##",
+      "###3#...",
+      "......#.",
+      ".#.#3##.",
+      ".....4..",
+      "###.#.##"
+    ],
+    "clock": [
+      {
+        "set": 6
+      },
+      {
+        "from": 7
+      },
+      {
+        "until": 8
+      },
+      {
+        "set": 0
+      }
+    ]
+  }
+}

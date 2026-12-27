@@ -1,0 +1,65 @@
+{
+  "id": "m-h02",
+  "type": "maze",
+  "difficulty": "hard",
+  "no": 6,
+  "prompt": {
+    "en": "Get the key and walk to the exit. The clock counts your steps: some gates shut after a number of steps, others open only after a number of steps. An hourglass sets the clock to the number on it, which does not always help.",
+    "vi": "Hãy lấy chìa khóa rồi đi tới lối ra. Có cổng đóng lại sau một số bước, có cổng phải đủ số bước mới mở. Đồng hồ cát chỉnh đồng hồ đếm số bước thành số ghi trên đó, nhưng không phải lúc nào cũng có lợi."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-27",
+  "hints": [
+    {
+      "en": "Before you step onto an hourglass, look at the gates that come after it: its number can open one gate and shut another.",
+      "vi": "Trước khi bước lên đồng hồ cát, hãy nhìn những cổng nằm sau nó: số trên đó có thể mở cổng này nhưng lại đóng cổng khác."
+    },
+    {
+      "en": "Think backwards from the exit: the last gates on the way all shut, so shortly before them the clock must go back to a small number. What do you need to get to that hourglass?",
+      "vi": "Hãy nghĩ ngược từ lối ra: những cổng cuối đường đều sẽ đóng, nên trước đó không xa phải đưa đồng hồ về một số nhỏ. Cần có gì để tới được đồng hồ cát ấy?"
+    },
+    {
+      "en": "Don't hurry through a gate that is about to shut. If there is only a locked door behind it and you have no key, there is no way back.",
+      "vi": "Đừng vội đi qua một cổng sắp đóng. Nếu phía sau chỉ có cửa khóa mà bạn chưa có chìa khóa thì không còn đường quay lại."
+    }
+  ],
+  "data": {
+    "rows": [
+      "#........#",
+      "..#.####.#",
+      ".##...S...",
+      "#.1###.##1",
+      "#A##.2..a.",
+      "#.3..#4##.",
+      "###5##.##.",
+      "###....6..",
+      "#..7#.#.##",
+      "E.###.####"
+    ],
+    "clock": [
+      {
+        "set": 0
+      },
+      {
+        "from": 5
+      },
+      {
+        "until": 10
+      },
+      {
+        "from": 7
+      },
+      {
+        "until": 8
+      },
+      {
+        "set": 10
+      },
+      {
+        "until": 11
+      }
+    ]
+  }
+}
