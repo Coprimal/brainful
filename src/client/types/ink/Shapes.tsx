@@ -86,10 +86,18 @@ export const DropSign = (props: { age: number; kind?: "wrong" | "used" }) => (
 
 /**
  * How far a drop that fell `age` days ago has gone where nothing holds it: its
- * cells, and on the way to the right the steps to count. `days`: only as far as
- * it was that many days after it fell; below 0 it has not fallen yet.
+ * cells, and on the way to the right the steps to count. For the guide: only
+ * `days` cells far, below 0 nothing at all, and the drop with the number `no`.
  */
-export function Reach({ age, days = age }: { age: number; days?: number }) {
+export function Reach({
+  age,
+  days = age,
+  no = age,
+}: {
+  age: number;
+  days?: number;
+  no?: number;
+}) {
   const w = 2 * age + 1;
   const open = { w, h: w, cells: Array<string>(w * w).fill(".") };
   const cells = spread(open, age * w + age, age);
@@ -116,11 +124,13 @@ export function Reach({ age, days = age }: { age: number; days?: number }) {
         </text>
       ))}
       {/* Larger than its cell: these are small pictures */}
-      <g transform={`translate(${age + 0.5} ${age + 0.4}) scale(1.75)`}>
-        <g class={`ink-reach__drop ${isOff(0) ?? ""}`}>
-          <Drop age={age} />
+      {days >= 0 && (
+        <g transform={`translate(${age + 0.5} ${age + 0.4}) scale(1.75)`}>
+          <g key={no} class={no === age ? "ink-reach__drop" : undefined}>
+            <Drop age={no} />
+          </g>
         </g>
-      </g>
+      )}
     </g>
   );
 }

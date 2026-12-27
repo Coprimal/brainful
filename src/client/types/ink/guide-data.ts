@@ -184,24 +184,26 @@ export const REACH: readonly DemoText[] = REACH_AGES.map((n) => ({
   vi: `Giọt số ${n} rơi cách đây ${n} ngày, loang xa ${n} ô.`,
 }));
 
-const after = (days: number): DemoText =>
-  days === 0
-    ? { en: "It falls", vi: "Giọt rơi" }
-    : {
-        en: days > 1 ? `After ${days} days` : "After 1 day",
-        vi: `Sau ${days} ngày`,
-      };
+/** Picture `k`: its ink has gone `days` cells, and drop `no` lies there. */
+type ReachShot = { k: number; days: number; no: number; ms: number };
 
-/** One drop after the other: drop `k` falls, then its ink goes day by day. */
-export const REACH_SHOTS = REACH_AGES.flatMap((age, k) =>
-  Array.from({ length: age + 1 }, (_, days) => ({
-    k,
-    days,
-    text: after(days),
+/**
+ * One picture after the other, each going on from the one before: it starts as
+ * that one ended, its own drop falls, and the ink goes one cell farther.
+ */
+export const REACH_SHOTS: readonly ReachShot[] = REACH_AGES.flatMap(
+  (age, k) => [
+    ...(k > 0 ? [{ k, days: age - 1, no: age - 1, ms: 1000 }] : []),
+    { k, days: age - 1, no: age, ms: 800 },
     // A look at each that is done, a long one at all of them.
-    ms: days < age ? 700 : k < REACH_AGES.length - 1 ? 1200 : 3200,
-  })),
+    { k, days: age, no: age, ms: k < REACH_AGES.length - 1 ? 1300 : 3200 },
+  ],
 );
+
+export const dayName = (n: number): DemoText => ({
+  en: `Day ${n}`,
+  vi: `Ngày ${n}`,
+});
 
 const RULES: readonly Rule[] = [
   {

@@ -6,6 +6,7 @@ import { Hand, SignMark, Stage, useFrame } from "../../help/IsoDemo";
 import type { GuideProps } from "../registry";
 import {
   BOARD,
+  dayName,
   IDEA,
   type Picture,
   pictureOf,
@@ -135,27 +136,38 @@ const REACH_W = REACH_AGES.reduce(
   -REACH_GAP,
 );
 
-/** Drops 1, 2 and 3 in turn, day by day, with the cells to count. */
+/** Drops 1, 2 and 3 in turn, with the cells to count (REACH_SHOTS). */
 const Far = ({ locale }: Lang) => {
   const now = REACH_SHOTS[useFrame(REACH_SHOTS)];
   if (!now) return null;
   let x = -REACH_GAP;
   return (
     <div class="inkg-far">
-      <svg viewBox={`0 0 ${REACH_W} ${REACH_H}`} aria-hidden="true">
-        {/* In the corner that the small ones leave free */}
-        <text y={12}>{now.text[locale]}</text>
+      <svg
+        viewBox={`0 ${-WORD_H} ${REACH_W} ${REACH_H + WORD_H}`}
+        aria-hidden="true"
+      >
         {REACH_AGES.map((age, k) => {
           const side = (2 * age + 1) * REACH_CELL;
           x += REACH_GAP;
-          const at = `translate(${x} ${(REACH_H - side) / 2}) scale(${REACH_CELL})`;
+          const at = `translate(${x} ${(REACH_H - side) / 2})`;
           x += side;
           return (
             <g key={age} transform={at}>
-              <Reach
-                age={age}
-                days={k < now.k ? age : k > now.k ? -1 : now.days}
-              />
+              <text
+                class={k > now.k ? "is-off" : undefined}
+                x={side / 2}
+                y={-6}
+              >
+                {dayName(age)[locale]}
+              </text>
+              <g transform={`scale(${REACH_CELL})`}>
+                <Reach
+                  age={age}
+                  days={k < now.k ? age : k > now.k ? -1 : now.days}
+                  no={k === now.k ? now.no : age}
+                />
+              </g>
             </g>
           );
         })}

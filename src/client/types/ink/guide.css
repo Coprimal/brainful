@@ -56,10 +56,29 @@
   max-width: 288px;
 }
 
-.inkg-far svg > text {
+/* The day over its picture, there once that one starts */
+.inkg-far svg > g > text {
   fill: var(--ink);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: var(--weight-semibold);
+  text-anchor: middle;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.inkg-far text.is-off {
+  opacity: 0;
+}
+
+/* In cell units: it falls from two cells up */
+.inkg-far .ink-reach__drop {
+  animation: inkg-fall 260ms var(--ease-out);
+}
+
+@keyframes inkg-fall {
+  from {
+    opacity: 0;
+    transform: translateY(-1.2px);
+  }
 }
 
 .inkg-far p {
