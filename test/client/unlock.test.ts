@@ -90,6 +90,8 @@ describe("unlocked badges", () => {
 
   it("does not celebrate a sign-in: that game was played before", async () => {
     const { at, shown, change } = watch();
+    at.player = undefined;
+    await change({ ...EMPTY });
     at.player = "p2";
     await change(HEARTED);
     expect(shown).toEqual([]);
