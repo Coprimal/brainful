@@ -86,18 +86,23 @@ export const DropSign = (props: { age: number; kind?: "wrong" | "used" }) => (
 
 /**
  * How far a drop that fell `age` days ago has gone where nothing holds it: its
- * cells, and on the way to the right the steps to count.
+ * cells, and on the way to the right the steps to count. `days`: only as far as
+ * it was that many days after it fell; below 0 it has not fallen yet.
  */
-export function Reach({ age }: { age: number }) {
+export function Reach({ age, days = age }: { age: number; days?: number }) {
   const w = 2 * age + 1;
   const open = { w, h: w, cells: Array<string>(w * w).fill(".") };
   const cells = spread(open, age * w + age, age);
+  const stepsTo = (cell: number) =>
+    Math.abs((cell % w) - age) + Math.abs(Math.floor(cell / w) - age);
+  const isOff = (steps: number) => (steps > days ? "is-off" : undefined);
   // Each cell on its own, as it is the cells one counts.
   return (
     <g class="ink-reach">
       {cells.map((cell) => (
         <rect
           key={cell}
+          class={isOff(stepsTo(cell))}
           x={(cell % w) + 0.04}
           y={Math.floor(cell / w) + 0.04}
           width={0.92}
@@ -106,13 +111,15 @@ export function Reach({ age }: { age: number }) {
         />
       ))}
       {Array.from({ length: age }, (_, i) => (
-        <text key={i} x={age + 1.5 + i} y={age + 0.54}>
+        <text key={i} class={isOff(i + 1)} x={age + 1.5 + i} y={age + 0.54}>
           {i + 1}
         </text>
       ))}
       {/* Larger than its cell: these are small pictures */}
       <g transform={`translate(${age + 0.5} ${age + 0.4}) scale(1.75)`}>
-        <Drop age={age} />
+        <g class={`ink-reach__drop ${isOff(0) ?? ""}`}>
+          <Drop age={age} />
+        </g>
       </g>
     </g>
   );

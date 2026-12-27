@@ -56,6 +56,12 @@
   max-width: 288px;
 }
 
+.inkg-far svg > text {
+  fill: var(--ink);
+  font-size: 14px;
+  font-weight: var(--weight-semibold);
+}
+
 .inkg-far p {
   margin: 0;
   font-size: var(--text-sm);

@@ -180,6 +180,18 @@ export const REACH: DemoText = {
 };
 export const REACH_AGES = [1, 2, 3];
 
+const daysAgo = (n: number): DemoText => ({
+  en: n > 1 ? `${n} days ago` : "1 day ago",
+  vi: `${n} ngày trước`,
+});
+
+/** The days from the oldest of these drops to today, which rests. */
+export const REACH_DAYS: readonly { ago: number; day: DemoText; ms: number }[] =
+  [
+    ...[3, 2, 1].map((ago) => ({ ago, day: daysAgo(ago), ms: 1200 })),
+    { ago: 0, day: { en: "Today", vi: "Hôm nay" }, ms: 3200 },
+  ];
+
 const RULES: readonly Rule[] = [
   {
     text: {

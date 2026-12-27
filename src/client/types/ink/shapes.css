@@ -83,6 +83,27 @@
   dominant-baseline: central;
 }
 
+.ink-reach rect,
+.ink-reach > text,
+.ink-reach__drop {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+/* Not there yet on the day shown */
+.ink-reach .is-off {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+/* A drop falls */
+.ink-reach__drop.is-off {
+  transform: translateY(-0.5px);
+}
+
 /* ---- drops ---- */
 
 .ink-fallen {

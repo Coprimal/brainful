@@ -11,6 +11,7 @@ import {
   pictureOf,
   REACH,
   REACH_AGES,
+  REACH_DAYS,
   type Rule,
   rulesOf,
   SHOTS,
@@ -134,12 +135,16 @@ const REACH_W = REACH_AGES.reduce(
   -REACH_GAP,
 );
 
-/** A drop of each age with the cells its ink went to, to count. */
+/** A drop of each age, day by day, with the cells its ink went to, to count. */
 const Far = ({ locale }: Lang) => {
+  const now = REACH_DAYS[useFrame(REACH_DAYS)];
+  if (!now) return null;
   let x = -REACH_GAP;
   return (
     <div class="inkg-far">
       <svg viewBox={`0 0 ${REACH_W} ${REACH_H}`} aria-hidden="true">
+        {/* In the corner that the small ones leave free */}
+        <text y={12}>{now.day[locale]}</text>
         {REACH_AGES.map((age) => {
           const side = (2 * age + 1) * REACH_CELL;
           x += REACH_GAP;
@@ -147,7 +152,7 @@ const Far = ({ locale }: Lang) => {
           x += side;
           return (
             <g key={age} transform={at}>
-              <Reach age={age} />
+              <Reach age={age} days={age - now.ago} />
             </g>
           );
         })}
