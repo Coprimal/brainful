@@ -32,6 +32,11 @@ addMessages({
       "From this we work out statistics, such as how many players there are and which levels are played or failed the most. The ones we show name nobody.",
     "privacy.account.copy":
       "Your browser keeps a copy of your progress, which signing out removes. Your preferences, such as the language and the hidden timer, are kept only in the browser. A draft that was not fully saved can stay there too, and an IQ test answer that was not sent yet stays until the tab is closed.",
+    "privacy.skill": "Which level comes next",
+    "privacy.skill.what":
+      "To offer you a level that suits you, your browser keeps a few things for each kind of puzzle: a number for how hard the next level should be, how many plays it rests on, the levels you left unsolved, and the one you are trying.",
+    "privacy.skill.where":
+      "This is the same for guests and signed-in players. It stays in this browser and is never sent to us, so signing out or deleting your account does not remove it. Clearing this site's data in your browser does.",
     "privacy.public": "What others can see",
     "privacy.public.boards":
       "Your nickname, avatar, stars, daily time, IQ test average and number of opened doors on the leaderboards, and your stats, streak and badges on your player page.",
@@ -96,6 +101,11 @@ addMessages({
       "Từ đó chúng tôi tính các số liệu thống kê, như có bao nhiêu người chơi, màn nào được chơi hay bị thua nhiều nhất. Số liệu được hiển thị không nêu tên ai.",
     "privacy.account.copy":
       "Trình duyệt giữ một bản sao tiến độ của bạn, bản này bị xóa khi bạn đăng xuất. Các tùy chọn như ngôn ngữ hay ẩn đồng hồ chỉ nằm trong trình duyệt. Bản nháp chưa lưu xong cũng có thể còn ở đó, còn câu trả lời của bài kiểm tra IQ chưa gửi được thì nằm lại cho đến khi bạn đóng thẻ trình duyệt.",
+    "privacy.skill": "Màn tiếp theo được chọn thế nào",
+    "privacy.skill.what":
+      "Để mời bạn chơi màn vừa sức, trình duyệt lưu vài thông tin cho mỗi loại câu đố: một con số cho biết màn tiếp theo nên khó đến mức nào, số lượt chơi đã dùng để tính con số đó, các màn bạn bỏ dở và màn bạn đang chơi.",
+    "privacy.skill.where":
+      "Khách và người đã đăng nhập đều như nhau. Các thông tin này chỉ nằm trong trình duyệt này và không bao giờ được gửi cho chúng tôi, nên đăng xuất hay xóa tài khoản không làm chúng mất đi. Muốn xóa, bạn hãy xóa dữ liệu của trang này trong trình duyệt.",
     "privacy.public": "Những gì người khác thấy",
     "privacy.public.boards":
       "Biệt danh, ảnh đại diện, số sao, thời gian giải câu đố trong ngày, điểm trung bình bài kiểm tra IQ và số cửa đã mở trên bảng xếp hạng; thống kê, chuỗi ngày và huy hiệu trên trang người chơi của bạn.",
@@ -138,6 +148,7 @@ addMessages({
 const PARTS: [part: string, points: string[]][] = [
   ["guest", ["local", "clear", "move"]],
   ["account", ["id", "passkey", "picture", "game", "levels", "stats", "copy"]],
+  ["skill", ["what", "where"]],
   ["public", ["boards", "anonymous", "levels"]],
   ["visits", ["what", "plays", "difficulty", "votes", "how", "keep"]],
   ["cookies", ["text"]],

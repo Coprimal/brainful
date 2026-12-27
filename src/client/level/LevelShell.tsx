@@ -296,6 +296,8 @@ type ShellProps = {
   verify(submission: unknown): VerifyResult;
   /** The next level's ID in play order (the celebrate card links to it). */
   next?: string;
+  /** The ID of an easier level, offered until this one is solved. */
+  easier?: string;
   /** Straight to play, even when it was solved before. */
   replay?: boolean;
   /** Its plays go into the statistics; an author's test plays do not. */
@@ -326,6 +328,7 @@ export function LevelShell({
   help,
   verify,
   next,
+  easier,
   replay,
   counted,
   tool,
@@ -435,8 +438,36 @@ export function LevelShell({
       setBoardDone(false);
     };
   }, [done]);
+  const touched = useRef(false);
+  /** The player plays this level: told once per page. */
+  const touch = useCallback(() => {
+    if (touched.current) return;
+    touched.current = true;
+    run.tried?.();
+  }, [run]);
+  // Whether what the board reports is the player's own: not on a solved board
+  // or the admin's solution, nor what is left of those as play begins again. A
+  // board clears that within a few renders, before anybody can move.
+  const own = useRef(false);
+  const review = done || showing;
+  if (review) own.current = false;
+  useEffect(() => {
+    if (review) return;
+    const timer = setTimeout(() => {
+      own.current = true;
+    }, 100);
+    return () => clearTimeout(timer);
+  }, [review]);
+  const onCanUndo = useCallback(
+    (can: boolean) => {
+      setCanUndo(can);
+      if (can && own.current) touch();
+    },
+    [touch],
+  );
   /** Not waited for: it is only counted. */
   const fail = async (submission: unknown) => {
+    touch();
     const id = await play.current;
     if (id) await run.fail(id, submission);
   };
@@ -548,6 +579,7 @@ export function LevelShell({
     (submission: unknown): VerifyResult => {
       const result = verify(submission);
       if (result.ok) {
+        touch(); // the first move can be the solve
         setSolved(submission);
         setDone(true);
         save(submission);
@@ -556,6 +588,13 @@ export function LevelShell({
     },
     [verify, run],
   );
+  // The link's level stays as it was clicked: giving up can change the pick.
+  const chosen = useRef<string>(undefined);
+  const easierId = chosen.current ?? easier;
+  const giveUp = () => {
+    chosen.current = easierId;
+    run.gaveUp?.();
+  };
   /** The card is up already; the stars fill in once the solve is saved. */
   const save = async (submission: unknown) => {
     const ms = clock.current * 1000;
@@ -612,7 +651,7 @@ export function LevelShell({
       onSubmit,
       resetKey,
       undoKey,
-      onCanUndo: setCanUndo,
+      onCanUndo,
       hintKey,
       onHintIdle: setHintIdle,
       onRestart: () => {
@@ -629,6 +668,7 @@ export function LevelShell({
       onSubmit,
       resetKey,
       undoKey,
+      onCanUndo,
       hintKey,
       paused,
     ],
@@ -833,6 +873,16 @@ export function LevelShell({
           </Button>
         </span>
       </div>
+      {/* The last on the page and always there: nothing moves when it fills */}
+      {run.gaveUp && !done && (
+        <p class="shell__easier">
+          {easierId !== undefined && !showing && (
+            <a href={`/play/${easierId}`} onClick={giveUp}>
+              {t("level.easier")}
+            </a>
+          )}
+        </p>
+      )}
       {helpOpen && help && (
         <HelpDialog
           guide={help.guide}

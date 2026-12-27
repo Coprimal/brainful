@@ -823,6 +823,25 @@
   min-width: 0;
 }
 
+/* At the end of the row, so "Random" stays in place when "Play" comes */
+.levels__go {
+  display: flex;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+
+/* On a phone it has a row of its own, and "Play" fills it */
+@media (max-width: 560px) {
+  .levels__go {
+    flex: 1 0 100%;
+    justify-content: flex-end;
+  }
+
+  .levels__go > a {
+    flex: 1;
+  }
+}
+
 /* A quiet link: opens the settings that hide some levels */
 .levels__hidden {
   min-height: 32px;

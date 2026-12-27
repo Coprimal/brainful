@@ -129,6 +129,17 @@ into `/data/types/<type>.json` (a light list) and `/data/levels/<id>.json`.
 
 ### How hard a level feels
 
+A level's stars follow its fixed `difficulty`; the level a player is offered
+follows two numbers that move with the plays. How hard a level is starts as the
+machine's first guess and is worked out again, at most once an hour, from how
+often the level was started and solved (`src/worker/difficulty.ts`). The
+player's skill, one number per type, is kept only in the browser
+(`src/client/store/skill.ts`): a solve raises it, a level left unsolved for
+another one lowers it, and the answer after a solve ("Too easy", "Too hard")
+moves it too. "Play" and "Next level" offer the unsolved level the player has
+about a 75% chance to solve; a new player starts with the easiest one. The
+formulas are in `src/core/skill.ts`.
+
 On the local site, "Feedback" on a level asks the admin how hard it is, with an
 optional note. The answer goes into `verdicts/<type>.json` (commit it), together
 with the board, so it stays true when the level gets another one. `label` is the

@@ -285,6 +285,34 @@
   cursor: not-allowed;
 }
 
+/* The way out of a level that is too hard: quiet, under everything else */
+.shell__easier {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-h-sm);
+}
+
+.shell__easier a {
+  display: inline-flex;
+  align-items: center;
+  min-height: inherit;
+  padding-inline: var(--space-2);
+  color: var(--muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shell__easier a:hover {
+    color: var(--ink);
+  }
+}
+
+@media (pointer: coarse) {
+  .shell__easier {
+    min-height: 40px;
+  }
+}
+
 /* The bar's tools sit in the bar row; their phone copies stay hidden */
 .shell__bar-tools {
   display: contents;

@@ -1,8 +1,10 @@
 import type { Difficulty } from "./level.ts";
+import type { Answer } from "./vote.ts";
 
 // How hard a level is, as a number: 0 is the middle of its type, more is
-// harder. The browser bundles this file, so it takes only types from level.ts
-// (zod) and never imports the registry (every type's rules and solvers).
+// harder. A player's skill in a type is on the same scale. The browser bundles
+// this file, so it takes only types from its neighbours (level.ts brings zod)
+// and never imports the registry (every type's rules and solvers).
 
 /** How far the guesses of a type spread. */
 const SPREAD = 0.7;
@@ -208,4 +210,67 @@ export function fitLevels(
 export function bandOf(guess: number): Difficulty {
   if (guess < -EDGE) return "easy";
   return guess > EDGE ? "hard" : "medium";
+}
+
+/** The skill of a player who is new to a type: a little below its middle. */
+export const START = -0.5;
+/** How far the first play moves the skill, at most. */
+const STEP = 0.8;
+/** How fast that shrinks: every play tells less than the one before. */
+const SETTLE = 0.02;
+/** How far an answer moves the skill. */
+const ANSWERED: Readonly<Record<Answer, number>> = {
+  "too-easy": 0.4,
+  "about-right": 0,
+  "too-hard": -0.4,
+};
+/** The chance to solve the level that is offered. */
+const TARGET = 0.75;
+/** What a level without plays may miss it by, so that new ones get played. */
+const CURIOUS = 0.05;
+
+/** The skill after one more play, on top of `plays` earlier ones. */
+export const played = (
+  skill: number,
+  plays: number,
+  d: number,
+  solved: boolean,
+): number =>
+  skill +
+  (STEP / (1 + SETTLE * plays)) * ((solved ? 1 : 0) - logistic(skill - d));
+
+/** The skill after the answer to "How was this level?". */
+export const said = (skill: number, answer: Answer): number =>
+  skill + ANSWERED[answer];
+
+type Offered = { id: string; difficulty: Difficulty; d: number; n: number };
+
+/**
+ * The level to offer: the one the player solves three times out of four; the
+ * very first of a type is its easiest easy one. The first in the list on a tie.
+ */
+export function pick<T extends Offered>(
+  levels: readonly T[],
+  skill: number,
+  plays: number,
+): T | undefined {
+  const easy = plays === 0 ? levels.filter((l) => l.difficulty === "easy") : [];
+  const [from, cost] =
+    easy.length > 0
+      ? [easy, (l: T) => l.d]
+      : [
+          levels,
+          (l: T) =>
+            Math.abs(logistic(skill - l.d) - TARGET) -
+            CURIOUS / Math.sqrt(1 + l.n),
+        ];
+  let best: T | undefined;
+  let least = Number.POSITIVE_INFINITY;
+  for (const level of from) {
+    const c = cost(level);
+    if (c >= least) continue;
+    best = level;
+    least = c;
+  }
+  return best;
 }

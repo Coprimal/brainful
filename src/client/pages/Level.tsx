@@ -22,8 +22,9 @@ import { RateRow } from "../level/RateRow";
 import { officialRun } from "../level/run-official.ts";
 import { TabTitle } from "../ui/TabTitle";
 import "../level/strings";
-import { account, game } from "../store/game.ts";
+import { account, game, useGame } from "../store/game.ts";
 import { usePrefs } from "../store/prefs.ts";
+import { easier, next as nextOf, openType, useSkill } from "../store/skill.ts";
 import type { ClientType, ViewProps } from "../types/registry";
 import { LevelSkeleton } from "./LevelSkeleton";
 
@@ -172,13 +173,19 @@ function OfficialLevel({
   admin,
 }: Official & { replay: boolean; dailyDay?: string; admin: boolean }) {
   const { difficulties } = usePrefs();
+  const { solves } = useGame();
+  useSkill(); // renders again when it moves: the picks below follow it
+  useEffect(() => {
+    if (siblings.length > 0) openType(level.type, siblings, solves);
+  }, [solves]);
   // From the archive, or without the list: the file's own next one.
-  const at = siblings.findIndex((l) => l.id === level.id);
-  const following =
-    at < 0 || dailyDay
-      ? next
-      : siblings.slice(at + 1).find((l) => difficulties.includes(l.difficulty))
-          ?.id;
+  const picks = !dailyDay && siblings.some((l) => l.id === level.id);
+  const pickFrom = [level.type, siblings, solves, difficulties] as const;
+  const following = picks ? nextOf(...pickFrom, level.id) : next;
+  const lighter =
+    picks && !Object.hasOwn(solves, level.id)
+      ? easier(...pickFrom, level.id)
+      : undefined;
   // Once: the board and an open dialog depend on it staying the same.
   const run = useMemo(
     () =>
@@ -214,6 +221,7 @@ function OfficialLevel({
       }
       verify={(submission) => core.verify(level, submission)}
       next={following}
+      easier={lighter}
       afterSolve={(first) => <RateRow level={level} first={first} />}
       replay={replay}
       counted

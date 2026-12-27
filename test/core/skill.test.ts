@@ -1,5 +1,13 @@
 import { expect, test } from "vitest";
-import { bandOf, fitLevels, guesses } from "../../src/core/skill.ts";
+import {
+  bandOf,
+  fitLevels,
+  guesses,
+  pick,
+  played,
+  START,
+  said,
+} from "../../src/core/skill.ts";
 
 const byEffort = (efforts: number[], type = "maze") =>
   efforts.map((effort, i) => ({ id: `${type}-${i}`, type, effort }));
@@ -89,4 +97,27 @@ test("the first report among equal guesses moves its level a little", () => {
   const d = fitLevels(levels, [plays("maze-0", 1, 0)]).get("maze-0")?.d;
   expect(d).toBeGreaterThan(0);
   expect(d).toBeLessThan(1);
+});
+
+/** Every quarter from -4 to 4, hardest first; the easy ones end at -0.5. */
+const ladder = Array.from({ length: 33 }, (_, i) => {
+  const d = 4 - i / 4;
+  return { id: `d${d}`, difficulty: bandOf(d), d, n: 0 };
+});
+
+test("a new player gets the easiest easy level, without one the formula", () => {
+  expect(pick(ladder, START, 0)?.d).toBe(-4);
+  const others = ladder.filter((l) => l.difficulty !== "easy");
+  expect(pick(others, START, 0)?.d).toBe(-0.25); // nearest to a 75% chance
+  expect(pick([], START, 0)).toBeUndefined();
+});
+
+test("the pick is harder after a solve, easier after a loss or too hard", () => {
+  const skill = 0.5;
+  const offered = (s: number) => pick(ladder, s, 3)?.d ?? Number.NaN;
+  const before = offered(skill);
+  expect(before).toBe(-0.5);
+  expect(offered(played(skill, 2, 0.5, true))).toBeGreaterThan(before);
+  expect(offered(played(skill, 2, 0.5, false))).toBeLessThan(before);
+  expect(offered(said(skill, "too-hard"))).toBeLessThan(before);
 });

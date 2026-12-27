@@ -36,5 +36,8 @@ export function doorRun({
     solve: (...args) => savingDoor(game.solve(...args)),
     maxHints: DOOR_HINTS,
     heart: undefined,
+    // The order of the doors is fixed: no skill picks what comes next.
+    tried: undefined,
+    gaveUp: undefined,
   };
 }
