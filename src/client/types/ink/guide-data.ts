@@ -28,6 +28,12 @@ export type Picture = {
 export const pictureOf = ({ rows, ages }: Picture) =>
   paperOf({ rows, ages }) as Paper;
 
+export const TABS: readonly DemoText[] = [
+  { en: "Your task", vi: "Nhiệm vụ" },
+  { en: "How ink spreads", vi: "Mực loang" },
+  { en: "How to place", vi: "Cách đặt" },
+];
+
 /** One drop from the day it fell to today, when only its ink is left to see. */
 export const STORY: readonly { day: DemoText; picture: Picture }[] = [
   {
@@ -61,10 +67,10 @@ export const STORY: readonly { day: DemoText; picture: Picture }[] = [
 /** The idea of the game, before all else: what happened, the task, the win. */
 export const IDEA: readonly { name: DemoText; text: DemoText }[] = [
   {
-    name: { en: "Days ago", vi: "Mấy ngày trước" },
+    name: { en: "Each day", vi: "Mỗi ngày" },
     text: {
-      en: "Each day, a drop's ink goes one cell farther each way.",
-      vi: "Giọt mực rơi, mỗi ngày loang thêm 1 ô về bốn phía.",
+      en: "A drop's ink goes one cell farther each way.",
+      vi: "Giọt mực loang thêm 1 ô về cả bốn phía.",
     },
   },
   {

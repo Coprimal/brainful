@@ -1,5 +1,7 @@
+import { Fragment } from "preact";
 import { useId, useMemo } from "preact/hooks";
 import type { Paper } from "../../../core/types/ink-sim.ts";
+import { GuideTabs } from "../../help/GuideTabs";
 import { Hand, SignMark, Stage, useFrame } from "../../help/IsoDemo";
 import type { GuideProps } from "../registry";
 import {
@@ -13,6 +15,7 @@ import {
   rulesOf,
   SHOTS,
   STORY,
+  TABS,
   TEXT,
 } from "./guide-data";
 import type { Setup } from "./logic.ts";
@@ -21,9 +24,10 @@ import "./guide.css";
 
 export { KEYS as keys } from "./guide-data";
 
-// The Days Ago guide: what happened to the paper, the task and the win; then a
-// small board with its drops below, drawn as in the game, where the hand first
-// puts a drop on a wrong cell; then a picture per rule. In px, as the hand is.
+// The Days Ago guide in three tabs: what happened to the paper, the task and the
+// win; how far ink goes, with a picture per rule; a small board with its drops
+// below, drawn as in the game, where the hand first puts a drop on a wrong cell.
+// In px, as the hand is.
 
 type Lang = Pick<GuideProps, "locale">;
 
@@ -264,24 +268,38 @@ function Strip({ pictures, sign }: Rule) {
   );
 }
 
+const Rules = ({ rules, locale }: Lang & { rules: readonly Rule[] }) => (
+  <ul class="guide-rules">
+    {rules.map((rule) => (
+      <li key={rule.text.en}>
+        <Strip {...rule} />
+        <span>{rule.text[locale]}</span>
+      </li>
+    ))}
+  </ul>
+);
+
 export default function InkGuide({ locale, data }: GuideProps) {
   const rules = useMemo(() => rulesOf(data), [data]);
-  return (
-    <>
-      <Idea locale={locale} />
+  // The line of days is something to use; the others are about the ink.
+  const isUse = ({ sign }: Rule) => sign === "days";
+  const tabs = [
+    <Idea key="idea" locale={locale} />,
+    <Fragment key="ink">
       <Far locale={locale} />
+      <Rules rules={rules.filter((r) => !isUse(r))} locale={locale} />
+    </Fragment>,
+    <Fragment key="play">
       <div class="demo inkg">
         <Demo />
         <p class="demo-text">{TEXT[locale]}</p>
       </div>
-      <ul class="guide-rules">
-        {rules.map((rule) => (
-          <li key={rule.text.en}>
-            <Strip {...rule} />
-            <span>{rule.text[locale]}</span>
-          </li>
-        ))}
-      </ul>
-    </>
+      <Rules rules={rules.filter(isUse)} locale={locale} />
+    </Fragment>,
+  ];
+  return (
+    <GuideTabs id="inkg" names={TABS} locale={locale}>
+      {(on) => tabs[on]}
+    </GuideTabs>
   );
 }
