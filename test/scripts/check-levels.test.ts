@@ -171,6 +171,22 @@ describe("levels:check", () => {
     expect(r.stderr).toContain("levels/trail/t-e01.json");
   });
 
+  it("only tells when a label is not the estimate's", () => {
+    const dir = fixture();
+    const path = join(dir, "levels", "stroke", "o-e01.json");
+    const easy = readFileSync(path, "utf8");
+    const about = () => {
+      const r = check(dir);
+      expect(r.status, r.stderr).toBe(0);
+      return r.stderr.split("\n").filter((l) => l.includes("o-e01.json"));
+    };
+    expect(about()).toEqual([]);
+    writeFileSync(path, easy.replace('"easy"', '"hard"'));
+    expect(about()).toEqual([
+      "notice: levels/stroke/o-e01.json is hard, its type's estimate says easy (7 lines to draw)",
+    ]);
+  });
+
   it("fails a level with two solutions", () => {
     const dir = fixture();
     const data = {

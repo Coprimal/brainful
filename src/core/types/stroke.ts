@@ -13,6 +13,7 @@ import {
 } from "./stroke-sim.ts";
 import { finish } from "./stroke-solve.ts";
 
+export { rate } from "./stroke-rate.ts";
 export { direct } from "./stroke-solve.ts";
 
 // The schema side of the stroke type (One Stroke). The rules live in
