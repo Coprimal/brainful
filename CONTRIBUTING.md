@@ -59,7 +59,7 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth`, `climb`, `shadow`, `cubes`, `slice`, `beam`, `water`, `wheel`, `rails`, `twins`, `sink`, `magnet`, `bubble`, `bounce`, `wind`, `rewind`, `lift`, `faces`, `tetra`, `eras`, `echo`, `acorn`, `pin`, `chess` and `combo` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth`, `climb`, `shadow`, `cubes`, `slice`, `beam`, `water`, `wheel`, `rails`, `twins`, `sink`, `magnet`, `bubble`, `bounce`, `wind`, `rewind`, `lift`, `faces`, `tetra`, `eras`, `echo`, `acorn`, `pin`, `ink`, `chess` and `combo` do), `pnpm levels:check` refuses an easy level that needs a guess.
 
 For the types that estimate it (`stroke`, `trail`, `nonogram`, `maze`), the check also prints a notice when your label is not the estimate's. It is a hint to look again, never a failure: only the one of `stroke`, the number of lines, has been compared with what a person said, and that person mostly looked at the solutions. In a file you write, you set the label by hand; a level drawn on `/create` gets the estimate as its label.
 
@@ -135,10 +135,11 @@ As a guide to sizes:
 | `eras` | 4×4, 1 crate; 8 moves with one push in the past, and no way into a dead end | 5×5, 1 crate; about 7 pushes, 3 of them in the past, 17 moves, and a third of the positions are lost | up to 6×6, 2 crates that are both needed; about 12 pushes, 35 moves and more, and a third of the positions are lost |
 | `echo` | 4×4, 2 selves, 1 plate; about 8 ticks, and the helper stays on its plate | 5×5, 2 selves, 2 plates; about 14 ticks, and the helper changes plates in time with the player; helpers that walk at random leave a way to win in at most about 5 % of tries | up to 6×6, 3 selves that are all needed, 3 plates; about 20 ticks and more with hardly any waiting; helpers that walk at random leave a way to win in at most about 1 % of tries |
 | `pin` | 4 pins; who never makes a pull that loses at once always wins, and at least 10 % of all random orders of pulls win | 5 to 7 pins; 1 to 5 % of all random orders win | 8 to 10 pins, 7 pulls and more; less than 1 % of all random orders win |
+| `ink` | 5×5, 2 drops, no walls, spots that do not overlap | 6×6, 3 drops, a few walls that turn the ink, and spots that overlap; at every step some ink can still come from one drop only | 7×7 or 8×8, 4 or 5 drops of three ages; once no ink can come from one drop only, 2 or more drops are left, and one must think ahead |
 
 ### The puzzle data
 
-Positions are `x` (from the left) and `y` (from the top), both from 0. Every puzzle must have a solution, and `pnpm levels:check` finds it. It must be the **only one** in `trail`, `sudoku6`, `balance`, `gems`, `blocks`, `lights`, `nonogram`, `latin`, `pipes`, `fence`, `answer`, `link`, `cards`, `sight`, `fleet`, `matrix`, `sequence` and `slice`; `mines` must go without a guess, and `chess` has its own rule below. In the other types the answer follows from the level's data, or any way to the goal wins.
+Positions are `x` (from the left) and `y` (from the top), both from 0. Every puzzle must have a solution, and `pnpm levels:check` finds it. It must be the **only one** in `trail`, `sudoku6`, `balance`, `gems`, `blocks`, `lights`, `nonogram`, `latin`, `pipes`, `fence`, `answer`, `link`, `cards`, `sight`, `fleet`, `matrix`, `sequence`, `slice` and `ink`; `mines` must go without a guess, and `chess` has its own rule below. In the other types the answer follows from the level's data, or any way to the goal wins.
 
 In a text map every row is as long as the others.
 
@@ -676,6 +677,12 @@ To make such a level, start with two mechanics and change the room until both ar
 
 ```json
 { "rows": ["b..S", "#a.#", "#A##", "..BF"], "selves": 2 }
+```
+
+**`ink`** (Days Ago): a drop of ink spreads by one cell a day; from today's ink find the cell where each drop fell. Up to 8 rows and columns. `rows` is the paper of today: `.` clean, `o` ink, `#` a wall. `ages` lists the drops, 1 to 6 of them, each as how many days ago it fell, 1 to 4. Each day the ink goes on to the four cells beside every inked one, never diagonally, not through a wall and not over the edge, so a drop that fell 2 days ago has gone 2 steps by today. The spots of all drops together must be exactly the ink of `rows`, nothing missing and nothing too much. Spots may overlap, but no two drops fell on the same cell. Which of two drops of the same age is which does not matter. The answer is `drops`, one `[x, y, age]` for each drop.
+
+```json
+{ "rows": ["oooo.", "oooo.", ".oooo", "...o.", "....."], "ages": [2, 1] }
 ```
 
 ## Add a puzzle type
