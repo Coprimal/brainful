@@ -160,6 +160,7 @@ const ACCENT_HUES = [
   "indigo",
   "royal",
   "azure",
+  "clay",
   "citrus",
   "jade",
   "mauve",
@@ -169,6 +170,7 @@ const ACCENT_HUES = [
   "straw",
   "umber",
   "mist",
+  "wisteria",
   "bottle",
 ];
 const NEUTRALS = [

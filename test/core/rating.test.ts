@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { readLevelFiles } from "../../scripts/level-files.ts";
+import { readVerdicts } from "../../scripts/verdicts.ts";
 import type { Level } from "../../src/core/level.ts";
 import { rateBy } from "../../src/core/rating.ts";
 import { levelType } from "../../src/core/registry.ts";
@@ -72,11 +73,29 @@ describe("rating", () => {
     expect(score(".a..###", ".##.###", "S...A.E")).toBe(24);
   });
 
+  it("agrees with the blind verdicts on One Stroke", () => {
+    // Of the round that tested the cuts; r3-c1 is a figure they were made from.
+    const round = readVerdicts(ROOT, "stroke").filter(
+      ({ id }) => id.startsWith("r3-") && id !== "r3-c1",
+    );
+    expect(round).toHaveLength(8);
+    const right = round.filter(({ data, verdict }) => {
+      const rating = levelType("stroke")?.rate?.(data);
+      return typeof rating === "object" && rating.difficulty === verdict;
+    });
+    expect(right.length).toBeGreaterThanOrEqual(7);
+    expect(levelType("stroke")?.rate?.({ dots: [], lines: [] })).toBe(
+      "unrated",
+    );
+  });
+
   // The samples only: an estimate must not refuse a level someone adds later.
+  // Of the types with an editor: there the estimate decides the label.
   it("keeps the label of the sample levels of a rated type", () => {
     const rated = readLevelFiles(ROOT).flatMap(({ file }) => {
       if (!/-[emh]01$/.test(file.id)) return [];
-      const rating = levelType(file.type)?.rate?.(file.data);
+      const type = levelType(file.type);
+      const rating = type?.creatable && type.rate?.(file.data);
       return rating ? [{ file, rating }] : [];
     });
     expect(new Set(rated.map(({ file }) => file.type))).toEqual(

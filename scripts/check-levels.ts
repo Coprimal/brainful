@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { z } from "zod";
 import { LevelFile } from "../src/core/level.ts";
+import { levelType } from "../src/core/registry.ts";
 import { boardKey, checkLevel, issues } from "./check-level.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -30,13 +31,15 @@ with a \`unique\` hook needs exactly one solution, any other type a
 \`direct\` hook never needs a guess; where a type has a \`seen\` hook (3D
 boards), no cell the player needs is hidden from all four sides, and an easy
 level shows every cell in the first view; no level can be solved without
-what its type is about (an \`idle\` hook); hints (optional) are 1-3 {en, vi}
+what its type is about (an \`idle\` hook); nothing a type's \`flaw\` hook
+finds unfair or unclear; hints (optional) are 1-3 {en, vi}
 of at most 200 characters each; against the base, no level is removed and a
 stamped level keeps its type, \`no\` and \`added\`; no level id starts with
 "door-"; the doors (${DOORS}) are a list of stamped levels, none
 of them twice, that begins with the base's doors, unchanged. A stamped level
 without a door is only a notice (\`pnpm levels:stamp\` adds it), and the
-pacing of the doors is not checked: a difficulty may change later.
+pacing of the doors is not checked: a difficulty may change later. A label
+unlike the estimate of a type with a \`rate\` hook is only a notice too.
 
 Base: the levels and doors of git \${BASE_REF:-HEAD}. When $CI is set, BASE_REF is
 required (HEAD would compare a PR against itself). No git, an all-zeros ref,
@@ -110,7 +113,9 @@ function loadLevels(): Loaded[] {
       continue;
     }
     const level = env.data;
-    for (const { rule, msg } of checkLevel(level, raw)) fail(e.path, rule, msg);
+    const problems = checkLevel(level, raw);
+    for (const { rule, msg } of problems) fail(e.path, rule, msg);
+    if (problems.length === 0) compareRating(e.path, level);
     const want = `levels/${level.type}/${level.id}.json`;
     if (parts.length === 2 && e.path !== want) {
       fail(e.path, "location", `type and id say it belongs at ${want}`);
@@ -118,6 +123,15 @@ function loadLevels(): Loaded[] {
     levels.push({ path: e.path, level });
   }
   return levels;
+}
+
+/** Tells when a label is not what the type's estimate says; never a failure. */
+function compareRating(path: string, level: LevelFile): void {
+  const rating = levelType(level.type)?.rate?.(level.data) ?? "unrated";
+  if (rating === "unrated" || rating.difficulty === level.difficulty) return;
+  notice(
+    `${path} is ${level.difficulty}, its type's estimate says ${rating.difficulty} (${rating.reason.en})`,
+  );
 }
 
 function checkIds(levels: Loaded[]): void {

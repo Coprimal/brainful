@@ -4,6 +4,7 @@
 import { spawnSync } from "node:child_process";
 import {
   cpSync,
+  mkdirSync,
   mkdtempSync,
   readFileSync,
   realpathSync,
@@ -171,6 +172,22 @@ describe("levels:check", () => {
     expect(r.stderr).toContain("levels/trail/t-e01.json");
   });
 
+  it("only tells when a label is not the estimate's", () => {
+    const dir = fixture();
+    const path = join(dir, "levels", "stroke", "o-e01.json");
+    const easy = readFileSync(path, "utf8");
+    const about = () => {
+      const r = check(dir);
+      expect(r.status, r.stderr).toBe(0);
+      return r.stderr.split("\n").filter((l) => l.includes("o-e01.json"));
+    };
+    expect(about()).toEqual([]);
+    writeFileSync(path, easy.replace('"easy"', '"hard"'));
+    expect(about()).toEqual([
+      "notice: levels/stroke/o-e01.json is hard, its type's estimate says easy (7 lines to draw)",
+    ]);
+  });
+
   it("fails a level with two solutions", () => {
     const dir = fixture();
     const data = {
@@ -255,6 +272,36 @@ export const idle = (data: unknown) =>
     expect(r.status).toBe(1);
     expect(r.stderr).toContain("levels/climb/cl-h01.json: [idle]");
     expect(r.stderr).not.toContain("levels/climb/cl-e01.json");
+  });
+
+  it("fails a level its type finds unfair", () => {
+    const dir = fixture();
+    const folder = join(dir, "levels", "acorn");
+    mkdirSync(folder, { recursive: true });
+    // It can be won, but the gem hangs right over the basket.
+    const level = {
+      id: "ac-flaw1",
+      type: "acorn",
+      difficulty: "medium",
+      prompt: { en: "Drop it.", vi: "Thả nó." },
+      credit: { name: "Brainful" },
+      data: {
+        ropes: [[180, 60, 100]],
+        rings: [],
+        bubbles: [],
+        fans: [],
+        gems: [[180, 300]],
+        basket: [180, 330],
+        solution: [[0, "c0"]],
+      },
+    };
+    writeFileSync(join(folder, "ac-flaw1.json"), JSON.stringify(level));
+    const r = check(dir);
+    expect(r.status).toBe(1);
+    const lines = r.stderr.split("\n").filter((l) => l.includes("ac-flaw1"));
+    expect(lines).toEqual([
+      "  levels/acorn/ac-flaw1.json: [flaw] the gem at 180,300 and the basket at 180,330 are less than 44 apart",
+    ]);
   });
 
   it("fails a level its type cannot solve", () => {

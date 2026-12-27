@@ -1,0 +1,102 @@
+{
+  "id": "ac-h01",
+  "type": "acorn",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Cut the ropes to take the gem and drop the acorn into the basket.",
+    "vi": "Cắt dây để lấy viên ngọc và thả hạt dẻ vào giỏ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-25",
+  "hints": [
+    {
+      "en": "Only one rope swings the acorn past the gem and into the bubble. Which pin is on that side?",
+      "vi": "Chỉ một dây đưa được hạt dẻ qua viên ngọc rồi vào bong bóng. Chiếc chốt nào nằm về phía đó?"
+    },
+    {
+      "en": "The bubble floats out of the board. Pop it as soon as it lifts the acorn, and the rope holds the acorn again.",
+      "vi": "Bong bóng sẽ bay ra khỏi bàn. Thấy nó nâng hạt dẻ lên là chọc vỡ ngay, sợi dây sẽ giữ hạt dẻ lại."
+    },
+    {
+      "en": "Both rings catch the acorn. Keep the rope of the one above the basket for the last cut.",
+      "vi": "Cả hai chiếc vòng đều giữ hạt dẻ lại. Hãy để dây của chiếc vòng phía trên giỏ cho lần cắt cuối."
+    }
+  ],
+  "data": {
+    "ropes": [
+      [
+        140,
+        20,
+        165
+      ],
+      [
+        100,
+        100,
+        113
+      ],
+      [
+        260,
+        40,
+        161
+      ]
+    ],
+    "rings": [
+      [
+        200,
+        280,
+        80
+      ],
+      [
+        80,
+        260,
+        70
+      ]
+    ],
+    "bubbles": [
+      [
+        280,
+        220
+      ]
+    ],
+    "fans": [],
+    "gems": [
+      [
+        240,
+        180
+      ]
+    ],
+    "basket": [
+      60,
+      440
+    ],
+    "solution": [
+      [
+        0,
+        "c0"
+      ],
+      [
+        46,
+        "c1"
+      ],
+      [
+        146,
+        "p"
+      ],
+      [
+        897,
+        "c2"
+      ],
+      [
+        167,
+        "c3"
+      ],
+      [
+        676,
+        "c4"
+      ]
+    ]
+  }
+}

@@ -202,7 +202,7 @@ function nearest(wanted: Difficulty): Difficulty[] {
  * hard ones, so a miss there counts for too much. Until other levels have
  * their places.
  */
-const HELD: ReadonlySet<string> = new Set(["l-m01", "f-m01", "p-m01"]);
+const HELD: ReadonlySet<string> = new Set(["l-m01"]);
 
 /**
  * The next puzzle's level: of the wanted label, or else the nearest one, and

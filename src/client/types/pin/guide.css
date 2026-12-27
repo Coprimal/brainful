@@ -1,0 +1,48 @@
+/* The Pull the Pin guide: the demo's board and the rules' pictures. The
+   drawings are the board's own (view.css). */
+
+.ping {
+  position: relative;
+}
+
+.ping__board {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3.33% / 2.5%;
+  overflow: hidden;
+}
+
+/* A new round: the things go, and lie in their rooms again */
+.ping__board :is([data-part="solids"], [data-part="pools"]) {
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.ping__board.is-fading :is([data-part="solids"], [data-part="pools"]) {
+  opacity: 0;
+}
+
+/* Play again, after the loss */
+.ping__again {
+  opacity: 1;
+}
+
+.ping__again .demo-check__badge {
+  background: var(--ink);
+}
+
+.ping__again:not(.is-on) .demo-check__badge {
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+/* An outline: the board is as white as the glove */
+.ping .demo-hand svg {
+  filter: drop-shadow(0 0 0.6px var(--navy-600))
+    drop-shadow(0 0 0.6px var(--navy-600));
+}
+
+/* A piece of the board: a room and the ways out of it */
+.isog-strip .ping__room {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}

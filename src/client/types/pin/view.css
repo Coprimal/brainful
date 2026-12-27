@@ -1,0 +1,263 @@
+/* The Pull the Pin board and the line under it. The drawings are in the
+   board's units (360 x 480, Shapes.tsx) and shared with the guide; the acorn
+   and the gem are in board/nut.css. */
+
+.pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.pin__stage {
+  position: relative;
+  width: 100%;
+  max-width: 380px; /* BOARD_MAX */
+}
+
+.pin .pin__svg {
+  aspect-ratio: 3 / 4;
+  border-radius: 3.33% / 2.5%;
+  overflow: hidden;
+  -webkit-touch-callout: none;
+}
+
+.pin__svg[data-hit] {
+  cursor: pointer;
+}
+
+/* One line high at all times, so nothing moves when it speaks */
+.pin__line {
+  width: 100%;
+  max-width: 380px;
+  min-height: calc(var(--text-sm) * 1.5);
+  margin: 0;
+  color: var(--board-ink);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.pin__line span {
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+/* ---- The drawings ---- */
+
+.pin-scene {
+  /* Gold, as blue is the water's here; more yellow than the fire */
+  --board-gem: #f7cb2d;
+  /* The pins are the same metal in every theme */
+  --pin-metal: #74808d;
+  --pin-soil: color-mix(
+    in oklab,
+    var(--board-line-strong) 38%,
+    var(--board-cell)
+  );
+  --pin-edge: color-mix(
+    in oklab,
+    var(--board-line-strong) 74%,
+    var(--board-cell)
+  );
+  /* The browns of the acorn (board/nut.css), for the logs */
+  --pin-log: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--board-lit) 80%, var(--board-mark-red)) 52%,
+    var(--board-ink)
+  );
+  --pin-weave: color-mix(in oklab, var(--board-lit) 76%, var(--board-ink));
+}
+
+.pin-soil {
+  fill: var(--pin-soil);
+}
+
+.pin-edge {
+  --pin-wide: 5px;
+  color: var(--pin-edge);
+}
+
+.pin-cave {
+  --pin-wide: 0px;
+  color: var(--board-cell);
+}
+
+.pin-edge path,
+.pin-cave path {
+  fill: currentcolor;
+  stroke: currentcolor;
+  stroke-width: var(--pin-wide);
+}
+
+.pin-tubes path {
+  fill: none;
+  stroke-width: calc(27px + var(--pin-wide));
+  stroke-linejoin: round;
+}
+
+.pin-frame {
+  fill: none;
+  stroke: color-mix(in oklab, var(--board-line-strong) 70%, var(--board-cell));
+  stroke-width: 1.4;
+}
+
+.pin-pool {
+  fill: var(--board-water);
+  fill-opacity: 0.74;
+}
+
+.pin-drops {
+  fill: var(--board-water);
+  opacity: 0.8;
+}
+
+.pin-drop {
+  fill: var(--board-water);
+}
+
+.pin-fire__logs {
+  fill: none;
+  stroke: var(--pin-log);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.pin-fire__flame {
+  fill: color-mix(in oklab, var(--board-lit) 70%, var(--board-mark-red));
+}
+
+.pin-fire__core {
+  fill: color-mix(in oklab, var(--board-lit) 66%, var(--board-cell));
+}
+
+.pin-basket__back {
+  fill: color-mix(in oklab, var(--board-line-strong) 58%, var(--board-cell));
+}
+
+.pin-basket__sides {
+  fill: color-mix(in oklab, var(--board-lit) 74%, var(--board-cell));
+}
+
+.pin-basket__weave {
+  fill: none;
+  stroke: var(--pin-weave);
+  stroke-width: 1.6;
+}
+
+.pin-basket__rim {
+  stroke: var(--pin-weave);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.pin-scene .nut path {
+  transition: fill var(--dur-base) var(--ease-out);
+}
+
+.pin-scene .is-burnt .nut {
+  --nut-body: color-mix(in oklab, var(--board-ink) 78%, var(--board-cell));
+  --nut-cup: color-mix(in oklab, var(--board-ink) 88%, var(--board-cell));
+}
+
+/* ---- The pins ---- */
+
+.pin-rod {
+  stroke: var(--pin-metal);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.pin-ring {
+  fill: var(--board-cell);
+  stroke: var(--pin-metal);
+  stroke-width: 4.5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .is-over .pin-rod,
+  .is-over .pin-ring {
+    stroke: color-mix(in oklab, var(--pin-metal) 72%, var(--board-ink));
+  }
+}
+
+.is-hinted .pin-rod,
+.is-hinted .pin-ring {
+  stroke: var(--board-lit);
+}
+
+.is-hinted .pin-rod {
+  stroke-width: 10;
+}
+
+.is-hinted .pin-ring {
+  stroke-width: 7;
+}
+
+/* The keyboard's choice: a pale band around it, only when played by keys */
+.pin-pick {
+  display: none;
+  stroke: color-mix(in oklab, var(--board-accent) 42%, var(--board-cell));
+  stroke-width: 26;
+  stroke-linecap: round;
+}
+
+[data-kbd] .is-chosen .pin-pick {
+  display: block;
+}
+
+/* It slides out; a transition, so that an undo turns it round */
+.pin-one {
+  transition:
+    transform 260ms var(--ease-out),
+    opacity 200ms ease-out;
+}
+
+.pin-one.is-out {
+  opacity: 0;
+  transform: translate(var(--x), var(--y));
+  transition-delay: 0ms, 90ms;
+}
+
+/* A dark edge: gold is too light for the white room */
+.pin-scene .gem {
+  stroke: color-mix(in oklab, var(--board-gem) 45%, var(--pin-log));
+}
+
+/* ---- Clouds, and where the shown solution presses ---- */
+
+.pin-puff.is-steam {
+  fill: color-mix(in oklab, var(--board-line-strong) 86%, var(--board-water));
+}
+
+.pin-puff.is-smoke {
+  fill: color-mix(in oklab, var(--board-ink) 52%, var(--board-line-strong));
+}
+
+.pin-puff.is-gem {
+  fill: color-mix(in oklab, var(--board-gem) 52%, var(--board-cell));
+}
+
+.pin-puff.is-win {
+  fill: color-mix(in oklab, var(--board-lit) 70%, var(--board-cell));
+}
+
+.pin-press {
+  fill: color-mix(in oklab, var(--board-ink) 16%, transparent);
+  stroke: color-mix(in oklab, var(--board-ink) 55%, transparent);
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.pin-press.is-on {
+  opacity: 1;
+}
+
+/* Short phones: the line stays above the toolbar */
+@media (max-height: 700px) {
+  .pin__stage {
+    max-width: 300px;
+  }
+}

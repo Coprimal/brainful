@@ -1,6 +1,9 @@
 import type { Difficulty, LocaleText } from "./level.ts";
 
-// Provisional: phase 33 of the v1-types plan replaces this estimate.
+// Only the estimate of `stroke` has been tested against verdicts (verdicts/);
+// the others are guesses. Those verdicts came mostly from looking at a solution,
+// so for a level file `pnpm levels:check` only tells. But a level drawn on
+// /create (`creatable` types) gets the estimate as its label (publish-level.ts).
 
 /**
  * How hard a board is; `score` goes from 0 (easy) to 100. A type's `rate`
