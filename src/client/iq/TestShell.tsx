@@ -252,6 +252,7 @@ export function TestShell(props: Props) {
                 onCanUndo={setCanUndo}
                 hintKey={0}
                 onHintIdle={nothing}
+                onRestart={nothing}
                 paused={!isPlay || helpOpen || resetOpen}
               />
             </div>

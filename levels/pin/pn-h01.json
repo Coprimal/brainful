@@ -1,0 +1,43 @@
+{
+  "id": "pn-h01",
+  "type": "pin",
+  "difficulty": "hard",
+  "no": 3,
+  "prompt": {
+    "en": "Pull the pins in the right order: the acorn takes every gem and falls into the basket.",
+    "vi": "Rút chốt đúng thứ tự để hạt dẻ lấy hết ngọc rồi rơi vào giỏ."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "added": "2026-12-26",
+  "hints": [
+    {
+      "en": "From its room the acorn falls straight into the basket. So the gems have to be in the basket before it.",
+      "vi": "Từ phòng của mình, hạt dẻ rơi thẳng vào giỏ. Vậy các viên ngọc phải vào giỏ trước nó."
+    },
+    {
+      "en": "There are two waters and three fires. One fire is not on the way of the gems: leave it alone.",
+      "vi": "Có hai phần nước mà có tới ba ngọn lửa. Một ngọn lửa không nằm trên đường đi của ngọc: đừng động vào nó."
+    },
+    {
+      "en": "Each water can fall down together with a gem. The first one puts out the upper fire, the second one the fire over the basket.",
+      "vi": "Mỗi phần nước có thể rơi xuống cùng một viên ngọc. Phần đầu dập ngọn lửa ở trên, phần sau dập ngọn lửa ngay trên giỏ."
+    }
+  ],
+  "data": {
+    "things": [
+      "ww.",
+      "g.g",
+      ".ff",
+      "af."
+    ],
+    "pins": [
+      "dr.",
+      "r.l",
+      ".dl",
+      "rd."
+    ],
+    "basket": 1
+  }
+}

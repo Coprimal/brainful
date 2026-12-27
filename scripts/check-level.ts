@@ -99,6 +99,8 @@ export function checkLevel(level: LevelFile, raw: unknown): Problem[] {
   if (lt.idle?.(data.data)) {
     fail("idle", "the level can be solved without what its type is about");
   }
+  const flaw = lt.flaw?.(data.data) ?? null;
+  if (flaw !== null) fail("flaw", flaw);
   if (lt.unique !== undefined) {
     const result = lt.unique(data.data);
     if (result !== "unique") {

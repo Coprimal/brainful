@@ -6,6 +6,7 @@ import type { EditorModule } from "../create/editor";
 import type { KeyRow } from "../help/script";
 import type { Locale } from "../i18n";
 import type { IconName } from "../ui/Icon";
+import { acorn } from "./acorn/entry.ts";
 import { answer } from "./answer/entry.ts";
 import { balance } from "./balance/entry.ts";
 import { beam } from "./beam/entry.ts";
@@ -40,6 +41,7 @@ import { mirror } from "./mirror/entry.ts";
 import { nonogram } from "./nonogram/entry.ts";
 import { patch } from "./patch/entry.ts";
 import { pegs } from "./pegs/entry.ts";
+import { pin } from "./pin/entry.ts";
 import { pipes } from "./pipes/entry.ts";
 import { push } from "./push/entry.ts";
 import { pyramid } from "./pyramid/entry.ts";
@@ -103,6 +105,11 @@ export type ViewProps = {
    * the board as it is.
    */
   onHintIdle(idle: boolean): void;
+  /**
+   * Tells the shell that the board began again by itself, as with Reset: the
+   * hints paid for are free on it. Only for a view with its own Play again.
+   */
+  onRestart(): void;
   /**
    * The player cannot watch the board now: the clock has not started, a
    * dialog of the shell is open, or the time is up. Only for a view that
@@ -208,6 +215,7 @@ export const clientTypes = {
   sink,
   magnet,
   bubble,
+  acorn,
   bounce,
   wind,
   rewind,
@@ -217,6 +225,7 @@ export const clientTypes = {
   combo,
   eras,
   echo,
+  pin,
 } satisfies Record<string, ClientType>;
 
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */

@@ -31,7 +31,8 @@ with a \`unique\` hook needs exactly one solution, any other type a
 \`direct\` hook never needs a guess; where a type has a \`seen\` hook (3D
 boards), no cell the player needs is hidden from all four sides, and an easy
 level shows every cell in the first view; no level can be solved without
-what its type is about (an \`idle\` hook); hints (optional) are 1-3 {en, vi}
+what its type is about (an \`idle\` hook); nothing a type's \`flaw\` hook
+finds unfair or unclear; hints (optional) are 1-3 {en, vi}
 of at most 200 characters each; against the base, no level is removed and a
 stamped level keeps its type, \`no\` and \`added\`; no level id starts with
 "door-"; the doors (${DOORS}) are a list of stamped levels, none

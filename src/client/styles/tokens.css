@@ -83,6 +83,7 @@
   --indigo: #4646b4;
   --royal: #1450aa;
   --azure: #0078b4;
+  --clay: #be8282;
   --citrus: #b4d232;
   --jade: #468c6e;
   --mauve: #825a82;
@@ -92,6 +93,7 @@
   --straw: #bebe6e;
   --umber: #5a3c00;
   --mist: #82b4b4;
+  --wisteria: #aaa0be;
 
   /* Neutrals */
   --page: #ffffff;
@@ -182,6 +184,8 @@
   --accent-eras: var(--umber);
   --accent-echo: var(--mist);
   --accent-chess: var(--royal);
+  --accent-acorn: var(--clay);
+  --accent-pin: var(--wisteria);
 
   /* Spacing */
   --space-1: 4px;
