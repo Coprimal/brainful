@@ -1,8 +1,9 @@
 // `pnpm levels:stamp`: publishes the levels that have no number yet. Writes
 // `no` (the next free one of the type) and `added` (today, UTC) into each file,
-// once; a stamped file is never touched. Then gives every level without a door
-// the next one, at the end of src/core/door-order.json: a door that exists never
-// changes. Run it on main after merging levels.
+// once, and the `difficulty` its `effort` gives it when it has none; a stamped
+// file is never touched. Then gives every level without a door the next one, at
+// the end of src/core/door-order.json: a door that exists never changes. Run it
+// on main after merging levels.
 import { readFileSync, writeFileSync } from "node:fs";
 import { relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -37,10 +38,14 @@ for (const { path, file } of files) {
   const level = stamped.get(file.id);
   if (file.no !== undefined || level === undefined) continue;
   const raw: Record<string, unknown> = JSON.parse(readFileSync(path, "utf8"));
-  // The usual key order: `no` after `difficulty`, `added` after `credit`.
+  // The usual key order: `type`, `difficulty`, `no`, and `added` after `credit`.
   const out: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(raw)) {
     out[key] = value;
+    if (key === "type" && raw.difficulty === undefined) {
+      out.difficulty = level.difficulty;
+      out.no = level.no;
+    }
     if (key === "difficulty") out.no = level.no;
     if (key === "credit") out.added = level.added;
   }

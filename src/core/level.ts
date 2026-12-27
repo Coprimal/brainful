@@ -41,6 +41,11 @@ export const Level = z.object({
   id: LevelId,
   type: z.string().min(1),
   difficulty: Difficulty,
+  /**
+   * The machine's first guess of how hard it is, for ranking the levels of its
+   * type: any number that grows with the work, with one meaning per type.
+   */
+  effort: z.number().min(0).optional(),
   /** The level's number within its type: fixed once stamped, never reused. */
   no: z.int().min(1).max(9999),
   prompt: LocaleText.optional(),
@@ -58,6 +63,12 @@ export const Level = z.object({
  */
 export const LevelFile = Level.partial({ no: true, added: true });
 
+/**
+ * A level file as it lies on disk: without a `difficulty` it gets one from its
+ * `effort`. Not for the players' own levels, which always have one.
+ */
+export const LevelSource = LevelFile.partial({ difficulty: true });
+
 export type LevelId = z.infer<typeof LevelId>;
 export type LocaleText = z.infer<typeof LocaleText>;
 export type Credit = z.infer<typeof Credit>;
@@ -65,12 +76,16 @@ export type Hint = z.infer<typeof Hint>;
 export type Difficulty = z.infer<typeof Difficulty>;
 export type Level = z.infer<typeof Level>;
 export type LevelFile = z.infer<typeof LevelFile>;
+export type LevelSource = z.infer<typeof LevelSource>;
 
 /** One row of a type's light list (`/data/types/<type>.json`): no board. */
 export type LevelEntry = Pick<
   Level,
   "id" | "type" | "no" | "difficulty" | "added" | "timeLimit"
->;
+> & {
+  /** The machine's first guess of how hard it is (skill.ts). */
+  guess?: number;
+};
 
 /** What `/data/levels/<id>.json` holds; `next` is the type's next one, easy to hard. */
 export type LevelBody = { level: Level; next?: string };

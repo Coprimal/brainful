@@ -1,7 +1,13 @@
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { dataFiles, readLevelFiles, stamp } from "../../scripts/level-files.ts";
-import type { LevelFile } from "../../src/core/level.ts";
+import {
+  dataFiles,
+  readLevelFiles,
+  stamp,
+  withBands,
+} from "../../scripts/level-files.ts";
+import type { LevelFile, LevelSource } from "../../src/core/level.ts";
+import { levelType } from "../../src/core/registry.ts";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 
@@ -27,6 +33,55 @@ const files = [
   file("t-2", "trail", "medium", 5),
   file("t-1", "trail", "easy", 3),
 ];
+
+describe("withBands", () => {
+  const source = (
+    id: string,
+    more: Partial<LevelSource> = {},
+  ): LevelSource => ({
+    id,
+    type: "fence",
+    credit: { name: "Test" },
+    data: {},
+    ...more,
+  });
+  const bands = (sources: LevelSource[]) =>
+    withBands(sources).map((l) => l.difficulty);
+
+  it("takes the band from the effort's rank, medium without one", () => {
+    expect(
+      bands([
+        source("a", { effort: 90 }),
+        source("b", { effort: 1 }),
+        source("c", { effort: 7 }),
+        source("d"),
+      ]),
+    ).toEqual(["hard", "easy", "medium", "medium"]);
+  });
+
+  it("keeps a typed label, whatever the effort says", () => {
+    expect(
+      bands([
+        source("a", { effort: 1, difficulty: "hard" }),
+        source("b", { effort: 2 }),
+        source("c", { effort: 3 }),
+      ]),
+    ).toEqual(["hard", "medium", "hard"]);
+  });
+
+  it("makes no level easy that is not solvable step by step", () => {
+    const real = readLevelFiles(ROOT)
+      .map((l) => l.file)
+      .filter((l) => l.type === "fence");
+    const direct = real.map((l) => levelType("fence")?.direct?.(l.data));
+    expect(new Set(direct)).toEqual(new Set([true, false]));
+    const lowest = real.map((l) => source(l.id, { data: l.data, effort: 1 }));
+    const others = real.map((l, i) => source(`${l.id}-x`, { effort: 2 + i }));
+    expect(bands([...lowest, ...others]).slice(0, real.length)).toEqual(
+      direct.map((d) => (d ? "easy" : "medium")),
+    );
+  });
+});
 
 describe("stamp", () => {
   it("orders by type, difficulty and number, and numbers only new levels", () => {
@@ -85,6 +140,7 @@ describe("dataFiles", () => {
       expect(Object.keys(rest).sort()).toEqual([
         "added",
         "difficulty",
+        "guess",
         "id",
         "no",
         "type",

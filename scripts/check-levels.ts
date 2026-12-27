@@ -7,9 +7,10 @@ import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { z } from "zod";
-import { LevelFile } from "../src/core/level.ts";
+import { type LevelFile, LevelSource } from "../src/core/level.ts";
 import { levelType } from "../src/core/registry.ts";
 import { boardKey, checkLevel, issues } from "./check-level.ts";
+import { withBands } from "./level-files.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
@@ -22,8 +23,11 @@ Checks: every level file against the envelope and its type's schema; no key
 the schema does not know (anywhere in the level, \`data\` included); only
 regular files (no symlinks); levels/<type>/<id>.json matches its type and id;
 unique IDs; \`no\` and \`added\` both there or both missing (a new level leaves
-them out, \`pnpm levels:stamp\` writes them when it is published); each \`no\`
-unique within its type; no two levels of a type with the same board;
+them out, \`pnpm levels:stamp\` writes them when it is published); a level
+with a \`no\` has a \`difficulty\` (a new one may leave it out: it is checked
+with the one its \`effort\` gives it, which \`pnpm levels:stamp\` writes
+together with \`no\`); each \`no\` unique within its type; no two levels of a
+type with the same board;
 \`timeLimit\` only on a type that allows it, and where a type lists its
 \`timed\` difficulties on exactly those, never under its \`minSeconds\`; a type
 with a \`unique\` hook needs exactly one solution, any other type a
@@ -34,12 +38,12 @@ level shows every cell in the first view; no level can be solved without
 what its type is about (an \`idle\` hook); nothing a type's \`flaw\` hook
 finds unfair or unclear; hints (optional) are 1-3 {en, vi}
 of at most 200 characters each; against the base, no level is removed and a
-stamped level keeps its type, \`no\` and \`added\`; no level id starts with
-"door-"; the doors (${DOORS}) are a list of stamped levels, none
+stamped level keeps its type, \`no\`, \`added\` and \`difficulty\`; no level id
+starts with "door-"; the doors (${DOORS}) are a list of stamped levels, none
 of them twice, that begins with the base's doors, unchanged. A stamped level
 without a door is only a notice (\`pnpm levels:stamp\` adds it), and the
-pacing of the doors is not checked: a difficulty may change later. A label
-unlike the estimate of a type with a \`rate\` hook is only a notice too.
+pacing of the doors is not checked. A label in the file unlike the estimate
+of a type with a \`rate\` hook is only a notice too.
 
 Base: the levels and doors of git \${BASE_REF:-HEAD}. When $CI is set, BASE_REF is
 required (HEAD would compare a PR against itself). No git, an all-zeros ref,
@@ -83,12 +87,13 @@ function walk(dir: string): Entry[] {
 
 // ---- levels ----------------------------------------------------------------
 
-const StrictLevel = z.strictObject(LevelFile.shape);
+const StrictLevel = z.strictObject(LevelSource.shape);
 
-type Loaded = { path: string; level: LevelFile };
+/** `file` is what the file says, `level` the same with its band filled in. */
+type Loaded = { path: string; file: LevelSource; level: LevelFile };
 
 function loadLevels(): Loaded[] {
-  const levels: Loaded[] = [];
+  const found: { path: string; raw: unknown; file: LevelSource }[] = [];
   const levelsDir = join(ROOT, "levels");
   for (const e of walk(levelsDir)) {
     if (e.kind !== "file") {
@@ -112,17 +117,24 @@ function loadLevels(): Loaded[] {
       fail(e.path, "envelope", issues(env.error));
       continue;
     }
-    const level = env.data;
-    const problems = checkLevel(level, raw);
-    for (const { rule, msg } of problems) fail(e.path, rule, msg);
-    if (problems.length === 0) compareRating(e.path, level);
-    const want = `levels/${level.type}/${level.id}.json`;
+    const file = env.data;
+    const want = `levels/${file.type}/${file.id}.json`;
     if (parts.length === 2 && e.path !== want) {
       fail(e.path, "location", `type and id say it belongs at ${want}`);
     }
-    levels.push({ path: e.path, level });
+    found.push({ path: e.path, raw, file });
   }
-  return levels;
+  // Only now: a band depends on every other level of the type.
+  const levels = withBands(found.map((l) => l.file));
+  return found.map(({ path, raw, file }, i) => {
+    const level = levels[i];
+    const problems = checkLevel(level, raw);
+    for (const { rule, msg } of problems) fail(path, rule, msg);
+    if (problems.length === 0 && file.difficulty !== undefined) {
+      compareRating(path, level);
+    }
+    return { path, file, level };
+  });
 }
 
 /** Tells when a label is not what the type's estimate says; never a failure. */
@@ -146,13 +158,20 @@ function checkIds(levels: Loaded[]): void {
   }
   const byNo = new Map<string, string>();
   let unstamped = 0;
-  for (const { path, level } of levels) {
+  for (const { path, file, level } of levels) {
     if ((level.no === undefined) !== (level.added === undefined)) {
       fail(path, "stamp", "no and added go together: a new level has neither");
     }
     if (level.no === undefined) {
       unstamped++;
       continue;
+    }
+    if (file.difficulty === undefined) {
+      fail(
+        path,
+        "stamp",
+        "a level with a no needs a difficulty: pnpm levels:stamp writes both together",
+      );
     }
     const key = `${level.type}#${level.no}`;
     const first = byNo.get(key);
@@ -252,6 +271,7 @@ const BaseLevel = z.object({
   type: z.string(),
   no: z.int().optional(),
   added: z.string().optional(),
+  difficulty: z.string().optional(),
 });
 type BaseLevel = z.infer<typeof BaseLevel>;
 
@@ -309,12 +329,13 @@ function checkBase(levels: Loaded[]): void {
       continue;
     }
     if (was.no === undefined) continue; // not published yet
-    for (const key of ["type", "no", "added"] as const) {
-      if (now.level[key] !== was[key]) {
+    for (const key of ["type", "no", "added", "difficulty"] as const) {
+      if (key === "difficulty" && was.difficulty === undefined) continue;
+      if (now.file[key] !== was[key]) {
         fail(
           now.path,
           "base-changed",
-          `${key} was ${was[key]}, now ${now.level[key] ?? "missing"} ${vs}: it never changes once published`,
+          `${key} was ${was[key]}, now ${now.file[key] ?? "missing"} ${vs}: it never changes once published`,
         );
       }
     }

@@ -116,8 +116,12 @@ this.
 
 One file per level: `levels/<type>/<id>.json`. A new level is that one file,
 without `no` and `added`; `pnpm levels:stamp` writes them, once, after the
-merge. It also gives each new level a door in `src/core/door-order.json` (see
-[Doors](#doors)): commit that file together with the levels. `pnpm dev` shows unstamped levels too; a build leaves them out.
+merge. A level may also come without a `difficulty`: the same command writes one,
+from the level's rank by `effort` (a program's guess of how hard it is) within
+its type. A published level's difficulty never changes. The command also gives
+each new level a door in `src/core/door-order.json` (see [Doors](#doors)): commit
+that file together with the levels. `pnpm dev` shows unstamped levels too; a
+build leaves them out.
 [CONTRIBUTING.md](./CONTRIBUTING.md) describes the file and each type's data.
 
 The client never loads the whole catalog: `scripts/level-data.ts` splits it
@@ -227,7 +231,7 @@ The table `level_counts` adds up the answers, and the level's starts and solves
 until that first solve (an admin's do not count). `/admin` lists up to 50
 levels, first those that at least half of 20 or more answers call too easy or
 too hard. After the release, a level that gets another board needs a migration
-that deletes its rows in both tables; one that gets another difficulty does not.
+that deletes its rows in both tables.
 
 An admin's own visits do not count, so nothing done on the local site does. To
 try it, open a second one as a player and look at `/admin` on the first:
