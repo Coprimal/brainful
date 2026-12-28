@@ -1,0 +1,17 @@
+{
+  "scales.board|Weights board. A letter picks a weight, arrow keys choose a pan, Enter puts it there, Delete takes it off; Backspace undoes.": "لوحة الأوزان. الأحرف لاختيار وزن، ومفاتيح الأسهم لاختيار كفة، وEnter لوضعه فيها، وDelete لإزالته؛ وBackspace للتراجع.",
+  "scales.sums|Scale {i}: {l} on the left, {r} on the right.": "الميزان {i}: {l} على اليسار، {r} على اليمين.",
+  "scales.at|Weight {n}: scale {i}, {pan} pan.": "الوزن {n}: الميزان {i}، الكفة {pan}.",
+  "scales.L|left": "اليسرى",
+  "scales.R|right": "اليمنى",
+  "scales.back|The rest could not be balanced around that weight, so the hint took it off.": "لا يمكن موازنة الباقي مع ذلك الوزن، لذلك أزاله التلميح.",
+  "scales.other|The hint took a weight off to try another way.": "أزال التلميح وزنا ليجرب طريقة أخرى.",
+  "Drag a weight onto a pan, or tap it, then the pan.": "اسحب وزنا إلى كفة، أو اضغط عليه ثم على الكفة.",
+  "The heavier side goes down. Each number below is a total.": "الكفة الأثقل تنزل. والعدد تحت كل كفة هو مجموع أوزانها.",
+  "Use every weight, and make every scale level.": "استخدم كل الأوزان، واجعل كل الموازين متوازنة.",
+  "Pick the weight with that letter": "اختيار الوزن الذي يحمل ذلك الحرف",
+  "Choose a pan": "اختيار كفة",
+  "Put the weight there": "وضع الوزن هناك",
+  "Take the picked weight off": "إزالة الوزن المحدد",
+  "Use every weight to level all the scales.": "استخدم كل الأوزان حتى تتوازن كل الموازين."
+}

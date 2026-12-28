@@ -1,0 +1,17 @@
+{
+  "water.board|Water Level board. Arrow keys or W, A, S, D walk or swim one step; T, Enter or Space turns the valve you stand on; Backspace takes it back.": "لوحة منسوب الماء. مفاتيح الأسهم أو W, A, S, D للمشي أو السباحة خطوة؛ وT أو Enter أو Space لتدوير الصمام الذي تقف عليه؛ وBackspace للتراجع عن آخر حركة.",
+  "water.walk|Walked. {at}": "مشيت. {at}",
+  "water.swim|Swimming. {at}": "أنت تسبح. {at}",
+  "water.gem|Took a gem, {n} left. {at}": "جمعت جوهرة، المتبقي: {n}. {at}",
+  "water.turn|Turned the valve: the water stands at {n}. {at}": "أدرت الصمام: منسوب الماء {n}. {at}",
+  "water.at|Row {row}, column {col}, height {z}.": "الصف {row}، العمود {col}، الارتفاع {z}.",
+  "water.on|Valve {n}.": "الصمام {n}.",
+  "Turn valves to set the water. Take every gem, reach the flag.": "أدر الصمامات لضبط منسوب الماء. اجمع كل الجواهر، ثم صِل إلى الراية.",
+  "You walk level or down, never up.": "تمشي على الارتفاع نفسه أو إلى الأسفل، لا إلى الأعلى أبدا.",
+  "Tap the valve you stand on: water goes to its number.": "اضغط على الصمام الذي تقف عليه: يصل الماء إلى رقمه.",
+  "Rising water lifts you, and you swim over low floors.": "إذا ارتفع الماء رفعك، فتسبح فوق الأرضيات المنخفضة.",
+  "Under water, no gem, valve or flag can be used.": "لا يمكن استخدام جوهرة أو صمام أو راية تحت الماء.",
+  "The gauge shows how high the water stands now.": "يبين المقياس منسوب الماء الآن.",
+  "Walk or swim": "المشي أو السباحة",
+  "Turn the valves to set the water. Take every gem, then reach the flag.": "أدر الصمامات لضبط منسوب الماء. اجمع كل الجواهر، ثم صِل إلى الراية."
+}

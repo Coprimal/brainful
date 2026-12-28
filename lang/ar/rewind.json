@@ -1,0 +1,20 @@
+{
+  "rewind.board|Rewind board. Arrow keys or W, A, S, D walk one step and push; {keys} sends a crate back to where its last push took it from; Backspace takes your last move back.": "لوحة \"إلى الوراء\". مفاتيح الأسهم أو W, A, S, D للمشي خطوة والدفع؛ واضغط على {keys} لإعادة صندوق إلى مكانه قبل آخر دفعة؛ وBackspace للتراجع عن آخر حركة.",
+  "rewind.walk|Walked. {at}": "مشيت. {at}",
+  "rewind.push|Pushed crate {n}. {at}": "دفعت الصندوق {n}. {at}",
+  "rewind.back|Crate {n} went back. {at}": "عاد الصندوق {n}. {at}",
+  "rewind.ride|Crate {n} went back with you on it. {at}": "عاد الصندوق {n} وأنت عليه. {at}",
+  "rewind.new|This crate has no push to go back from.": "ليس لهذا الصندوق مكان سابق يعود إليه.",
+  "rewind.held|Another crate on top holds this one.": "فوق هذا الصندوق صندوق آخر يمنعه من العودة.",
+  "rewind.taken|The old place of this crate is not free, or not as high as it was.": "المكان السابق لهذا الصندوق ليس فارغا، أو تغير ارتفاعه.",
+  "rewind.at|You: row {row}, column {col}, height {z}.": "أنت: الصف {row}، العمود {col}، الارتفاع {z}.",
+  "The faint copy: where its last push took the crate from.": "النسخة الباهتة: مكان الصندوق قبل آخر دفعة.",
+  "A crate that fell goes back up as well.": "الصندوق الذي سقط يعود إلى الأعلى أيضا.",
+  "Stand on it, and it takes you back with it.": "قف عليه، فيحملك معه عندما يعود.",
+  "Pale arrow: the old place is taken, or has changed.": "سهم باهت: المكان السابق مشغول أو تغير.",
+  "It goes back one push only, never two in a row.": "يعود دفعة واحدة فقط، لا دفعتين متتاليتين أبدا.",
+  "Beside you: tap the top to walk, a side for back.": "صندوق بجانبك: اضغط على أعلاه للمشي، وعلى جانبه لإعادته.",
+  "A crate below another one can't go back.": "الصندوق الذي فوقه صندوق آخر لا يمكن أن يعود.",
+  "Send that crate back": "إعادة ذلك الصندوق",
+  "Send a crate back to where its last push took it from, and ride along. Reach the flag.": "أعد صندوقا إلى مكانه قبل آخر دفعة، وأنت واقف عليه. صِل إلى الراية."
+}

@@ -1,0 +1,18 @@
+{
+  "sums.board|Sum Hunt board": "لوحة صيد المجموع",
+  "sums.cell|Row {row}, column {col}, digit {n}": "الصف {row}، العمود {col}، الرقم {n}",
+  "sums.in|in {n} found": "في {n} من المستطيلات التي وجدتها",
+  "sums.anchor|first corner": "الزاوية الأولى",
+  "sums.target|Target": "المطلوب",
+  "sums.left|{n} left to find": "المستطيلات المتبقية: {n}",
+  "sums.leftOne|1 left to find": "بقي مستطيل واحد",
+  "sums.all|All found": "وجدتها كلها",
+  "sums.sum|Sum: {n}": "المجموع: {n}",
+  "Find every rectangle whose digits add up to the target": "أوجد كل مستطيل مجموع أرقامه يساوي العدد المطلوب",
+  "One cell on its own counts too": "الخانة الواحدة تحسب أيضا",
+  "Rectangles may share cells": "يمكن أن تشترك المستطيلات في خانات",
+  "A wrong one shows its sum, then goes away": "المستطيل الخاطئ يظهر مجموعه ثم يختفي",
+  "Drag to outline a rectangle; tap for a single cell.": "اسحب لتحديد مستطيل؛ واضغط لاختيار خانة واحدة.",
+  "Take back the last one found": "التراجع عن آخر مستطيل",
+  "Find every rectangle whose digits add up to the target.": "أوجد كل مستطيل مجموع أرقامه يساوي العدد المطلوب."
+}

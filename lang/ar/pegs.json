@@ -1,0 +1,15 @@
+{
+  "pegs.board|Last Peg board. Arrow keys move, Space picks a peg up, then an arrow key jumps. Backspace takes the last jump back.": "لوحة الوتد الأخير. مفاتيح الأسهم للتنقل، وSpace لرفع وتد، ثم سهم للقفز. وBackspace للتراجع عن آخر قفزة.",
+  "pegs.peg|peg": "وتد",
+  "pegs.hole|empty hole": "ثقب فارغ",
+  "pegs.left|{n} pegs left": "الأوتاد المتبقية: {n}",
+  "pegs.leftOne|Just one peg left": "بقي وتد واحد فقط",
+  "pegs.dead|No way to finish from here. Undo or reset.": "لا يمكن إكمال المستوى من هنا. تراجع أو ابدأ من جديد.",
+  "pegs.back|A single peg can't be left from there, so the hint went back.": "من هناك لا يمكن ترك وتد واحد فقط، لذلك عاد التلميح إلى الوراء.",
+  "Jump a neighbor into the empty hole behind; it comes off.": "اقفز فوق وتد مجاور إلى الثقب الفارغ خلفه، فتزيله.",
+  "It jumps up, down, left or right. Tap a ring to choose.": "يقفز الوتد إلى الأعلى أو الأسفل أو اليسار أو اليمين. اضغط على حلقة للاختيار.",
+  "The last peg may stand anywhere.": "يمكن أن يقف الوتد الأخير في أي ثقب.",
+  "Tap a peg to jump over another. Leave just one.": "اضغط على وتد ليقفز فوق آخر. اترك وتدا واحدا فقط.",
+  "Pick a peg up, then an arrow jumps": "رفع وتد، ثم سهم للقفز",
+  "Jump over pegs to take them off. Leave just one.": "اقفز فوق الأوتاد لإزالتها. اترك وتدا واحدا فقط."
+}

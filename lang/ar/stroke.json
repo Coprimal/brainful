@@ -1,0 +1,18 @@
+{
+  "stroke.board|One Stroke board. Arrow keys pick a dot, Enter starts there or draws the line to it, Backspace takes the last line back.": "لوحة \"خط واحد\". مفاتيح الأسهم لاختيار نقطة، وEnter للبدء منها أو لرسم الخط إليها، وBackspace للتراجع عن آخر خط.",
+  "stroke.dot|Dot {n}, lines left: {left}": "النقطة {n}، الخطوط المتبقية: {left}",
+  "stroke.here|you are here": "أنت هنا",
+  "stroke.next|a line leads here": "يصل إليها خط",
+  "stroke.count|{n} of {total} lines drawn": "الخطوط المرسومة: {n} من {total}",
+  "stroke.stuck|No way on from here. Undo or reset.": "لا طريق من هنا. تراجع أو ابدأ من جديد.",
+  "stroke.back|The rest can't be finished from there, so the hint went back.": "لا يمكن إكمال الباقي من هناك، لذلك عاد التلميح إلى الوراء.",
+  "stroke.start|The figure can't be finished from that start, so the hint moved it.": "لا يمكن إكمال الشكل من تلك البداية، لذلك غيرها التلميح.",
+  "Pass a dot as often as you like, a line only once.": "يمكنك المرور بالنقطة عدة مرات، أما الخط فمرة واحدة فقط.",
+  "No way on? Go back along the last line.": "لا طريق؟ ارجع على آخر خط لإزالته.",
+  "Drag from dot to dot and draw every line in one go.": "اسحب من نقطة إلى نقطة، وارسم كل الخطوط دون أن ترفع إصبعك.",
+  "Pick a dot; press again for another": "اختيار نقطة، والضغط مرة أخرى لغيرها",
+  "Start there, or draw to it": "البدء منها أو الرسم إليها",
+  "Take the last line back": "التراجع عن آخر خط",
+  "{n} lines to draw": "الخطوط المطلوب رسمها: {n}",
+  "Draw every line once, without lifting your finger.": "ارسم كل خط مرة واحدة، دون أن ترفع إصبعك."
+}

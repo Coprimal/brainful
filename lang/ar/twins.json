@@ -1,0 +1,17 @@
+{
+  "twins.board|Twins board. Arrow keys or W, A, S, D move everyone one step the same way; Backspace takes it back.": "لوحة التوائم. مفاتيح الأسهم أو W, A, S, D لتحريك الجميع خطوة في الاتجاه نفسه؛ وBackspace للتراجع عنها.",
+  "twins.at|Row {row}, column {col}, height {z}.": "الصف {row}، العمود {col}، الارتفاع {z}.",
+  "twins.flags|Flags taken: {n} of {all}.": "الرايات: {n} من {all}.",
+  "Everyone goes the same way at the same time.": "يمشي الجميع في الاتجاه نفسه وفي الوقت نفسه.",
+  "Each climbs one step at most. Who can't go stays put.": "تصعد كل شخصية درجة واحدة على الأكثر. والتي لا تستطيع تبقى في مكانها.",
+  "Any edge or wall holds one back. The other climbs on.": "أي حافة أو جدار يوقف شخصية، فتصعد الأخرى على رأسها.",
+  "Climb onto a head to get one step higher.": "اصعد على رأس شخصية أخرى لترتفع درجة.",
+  "Whoever is below carries the one on top along.": "الشخصية التي في الأسفل تحمل معها التي فوقها.",
+  "Anyone may take any flag, but not from a head.": "يمكن لأي شخصية الوصول إلى أي راية، لكن ليس وهي على رأس أخرى.",
+  "One can't climb a tower of two: it is two steps up.": "لا تستطيع شخصية وحدها صعود برج من اثنتين: ارتفاعه درجتان.",
+  "A tower of two climbs onto one who is held back.": "برج من اثنتين يصعد على شخصية أوقفها شيء.",
+  "One press moves everyone at once. Bring each one to a flag.": "كل ضغطة تحرك الجميع معا. أوصل كل شخصية إلى راية.",
+  "Tower of three": "برج من ثلاث",
+  "The tower of two climbs the third one, not the reverse.": "برج من اثنتين يصعد على الثالثة، لا العكس.",
+  "Everyone goes one step": "مشي الجميع خطوة"
+}

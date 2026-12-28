@@ -1,0 +1,11 @@
+{
+  "wheel.board|Turntable board. Arrow keys or W, A, S, D walk one step; {keys} turns a turntable a quarter; Backspace takes it back.": "لوحة القرص الدوار. مفاتيح الأسهم أو W, A, S, D للمشي خطوة؛ واضغط على {keys} لتدوير قرص دوار ربع دورة؛ وBackspace للتراجع عن آخر حركة.",
+  "wheel.walk|Walked. {at}": "مشيت. {at}",
+  "wheel.gem|Took a gem, {n} left. {at}": "جمعت جوهرة، المتبقي: {n}. {at}",
+  "wheel.turn|Turned turntable {n}. {at}": "أدرت القرص الدوار {n}. {at}",
+  "wheel.at|Row {row}, column {col}, height {z}.": "الصف {row}، العمود {col}، الارتفاع {z}.",
+  "Turn the turntable of that number": "تدوير القرص الذي يحمل ذلك الرقم",
+  "Turn the turntable to make a way. Reach the flag.": "أدر القرص الدوار لتفتح طريقا. صِل إلى الراية.",
+  "Turn the turntables to make a way. Take both gems, then reach the flag.": "أدر القرصين الدوارين لتفتح طريقا. اجمع الجوهرتين، ثم صِل إلى الراية.",
+  "Turn the turntable to make a way. Take the gem, then reach the flag.": "أدر القرص الدوار لتفتح طريقا. اجمع الجوهرة، ثم صِل إلى الراية."
+}

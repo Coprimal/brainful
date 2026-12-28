@@ -1,0 +1,12 @@
+{
+  "slide.board|Sliding tiles board. Arrow keys or W, A, S, D slide a tile that way into the gap; Backspace takes it back.": "لوحة الأرقام المنزلقة. مفاتيح الأسهم أو W, A, S, D لإزاحة قطعة في ذلك الاتجاه إلى الفراغ؛ وBackspace للتراجع عنها.",
+  "slide.state|{rows}. {n} of {total} tiles in place": "{rows}. القطع في مكانها: {n} من {total}",
+  "slide.gap|gap": "فراغ",
+  "Tap a tile further away: all up to it slide.": "اضغط على قطعة أبعد: تنزلق معها كل القطع حتى الفراغ.",
+  "A colored tile is already in its place.": "القطعة الملونة في مكانها الصحيح.",
+  "Tap tiles to slide them into the gap. Put them in order.": "اضغط على القطع لتنزلق إلى الفراغ. رتب الأرقام.",
+  "Slide a tile that way": "إزاحة قطعة في ذلك الاتجاه",
+  "Slide a tile too": "إزاحة قطعة أيضا",
+  "Take the last slide back": "التراجع عن آخر إزاحة",
+  "Slide the tiles until the numbers are in order.": "أزح القطع حتى تصبح الأرقام مرتبة."
+}

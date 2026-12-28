@@ -1,0 +1,19 @@
+{
+  "recall.board|Flashback board": "لوحة تذكر الترتيب",
+  "recall.cell|Row {row}, column {col}": "الصف {row}، العمود {col}",
+  "recall.round|Round {n} of {all}": "الجولة {n} من {all}",
+  "recall.watch|Watch": "راقب",
+  "recall.turn|Your turn": "حان دورك",
+  "recall.right|Right!": "صحيح!",
+  "recall.wrong|Not that one. Watch again.": "ليست هذه. راقب مرة أخرى.",
+  "recall.order|The last round, in order": "الجولة الأخيرة بالترتيب",
+  "recall.wait|Watch first. A hint can help when it is your turn.": "راقب أولا. يمكن للتلميح أن يساعدك عندما يحين دورك.",
+  "Flat squares: watch them light up one by one.": "خانات مسطحة: راقبها وهي تضيء واحدة بعد أخرى.",
+  "Raised squares: your turn. Tap in the same order.": "خانات بارزة: حان دورك. اضغط عليها بالترتيب نفسه.",
+  "Each round is a new order, one square longer.": "في كل جولة ترتيب جديد، أطول بخانة واحدة.",
+  "A wrong tap shows the round again. The clock runs on.": "الضغطة الخاطئة تعيد عرض الجولة. ويستمر المؤقت.",
+  "Move between the squares": "التنقل بين الخانات",
+  "Tap the square": "الضغط على الخانة",
+  "See the round again": "عرض الجولة مرة أخرى",
+  "Tap the squares in the order they light up.": "اضغط على الخانات بالترتيب الذي تضيء به."
+}

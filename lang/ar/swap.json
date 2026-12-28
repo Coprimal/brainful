@@ -1,0 +1,14 @@
+{
+  "swap.board|Trading Places board. Arrow keys move over the cells, Space moves the piece there; with two ways, an arrow then chooses. Backspace takes the last move back.": "لوحة تبادل الأماكن. مفاتيح الأسهم للتنقل بين الخانات، وSpace لتحريك القطعة هناك؛ وإذا كان لها طريقان، فسهم للاختيار بينهما. وBackspace للتراجع عن آخر حركة.",
+  "swap.a|ring piece": "قطعة الحلقة",
+  "swap.b|dot piece": "قطعة النقطة",
+  "swap.empty|empty": "فارغة",
+  "swap.row|row {row}: {cells}": "الصف {row}: {cells}",
+  "swap.back|Too many moves by now, so the hint went back to the start.": "كثرت الحركات، لذلك عاد التلميح إلى البداية.",
+  "A piece steps into the empty cell beside it.": "تنتقل القطعة إلى الخانة الفارغة بجانبها.",
+  "Or it jumps over one piece, of either kind. Nothing is taken.": "أو تقفز فوق قطعة واحدة، من أي نوع. ولا تزيل أي قطعة.",
+  "A tick: this piece stands as in the goal.": "علامة صح: هذه القطعة في مكانها، كما في الهدف.",
+  "Tap a piece to move it. Make the board match the goal.": "اضغط على قطعة لتحريكها. اجعل اللوحة تطابق الهدف.",
+  "Move the piece there": "تحريك القطعة هناك",
+  "Move the pieces until they match the goal.": "حرك القطع حتى تطابق الهدف."
+}
