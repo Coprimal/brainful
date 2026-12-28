@@ -71,6 +71,8 @@ function follow(area: HTMLElement, options: { current: Options }): () => void {
   let seen: { height: number; total: number } | undefined;
   /** Whether that was in play: a play never takes over a solved level's rest. */
   let isOfPlay = false;
+  /** The viewport's height that `data-cut` was last judged for. */
+  let judged = -1;
 
   const write = (name: string, value: number) => {
     const last = written.get(name);
@@ -85,11 +87,31 @@ function follow(area: HTMLElement, options: { current: Options }): () => void {
     area.style.removeProperty("--fit-rest");
   };
 
+  /** Marks a play area that the cap, just written, leaves under the toolbar. */
+  const judge = () => {
+    const actions = shell.querySelector(".shell__actions");
+    if (!actions || getComputedStyle(actions).position !== "fixed") return;
+    // With the fallback font it could be marked for nothing, and stay so
+    if (document.fonts.status === "loading") {
+      void document.fonts.ready.then(() => isLive && measure());
+      return;
+    }
+    judged = root.clientHeight;
+    const { bottom, height } = area.getBoundingClientRect();
+    // Text wraps under the narrower board: the next measure has a larger rest.
+    const rest = written.get("--fit-rest") ?? 0;
+    const isHeld = seen && Math.abs(seen.height - height) <= NOISE;
+    if (!isHeld && height - boardRows(area).total > rest + NOISE) return;
+    const end = bottom - root.getBoundingClientRect().top;
+    if (end > judged - heightOf(actions) + 1) area.dataset.cut = "";
+  };
+
   const measure = () => {
     const { sellsTime = false, isDone = false } = options.current;
     // Not `innerWidth`, which a pinch changes in Safari
     if (root.clientWidth !== width) {
       width = root.clientWidth;
+      delete area.dataset.cut;
       startAgain();
     }
     if (seen && !isDone && !isOfPlay) startAgain();
@@ -113,8 +135,10 @@ function follow(area: HTMLElement, options: { current: Options }): () => void {
     if (isHeld) return;
     seen = { height, total };
     isOfPlay = !isDone;
-    const rest = written.get("--fit-rest") ?? 0;
-    write("--fit-rest", Math.max(rest, height - total));
+    const rest = written.get("--fit-rest");
+    write("--fit-rest", Math.max(rest ?? 0, height - total));
+    const isNew = written.get("--fit-rest") !== rest;
+    if (isNew || root.clientHeight !== judged) judge();
   };
 
   measure();
@@ -137,6 +161,7 @@ function follow(area: HTMLElement, options: { current: Options }): () => void {
     isLive = false;
     observer.disconnect();
     removeEventListener("resize", measure);
+    delete area.dataset.cut;
   };
 }
 
@@ -150,6 +175,9 @@ function follow(area: HTMLElement, options: { current: Options }): () => void {
  *   `isDone` it stays, so nothing moves when the level is solved, until the key
  *   or the viewport's width changes
  * - `--fit-below`: what stands under it, where the toolbar is in the flow
+ * - `data-cut`: on a phone, it ends under the toolbar all the same. It stays
+ *   until the key or the viewport's width changes: shell.css makes the boards
+ *   narrower by it, and they could fit then
  */
 export function useFit(
   boardRef: RefObject<HTMLElement | null>,

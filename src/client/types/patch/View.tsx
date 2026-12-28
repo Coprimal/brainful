@@ -23,7 +23,13 @@ import {
 } from "../../board/pieces.ts";
 import { type Point, useBoardPointer } from "../../board/pointer";
 import { useReplay } from "../../board/replay";
-import { BOARD_MAX, CELL_MAX, GRID_PAD } from "../../board/size";
+import {
+  BOARD_MAX,
+  CELL_FLOOR,
+  CELL_MAX,
+  fitWidth,
+  GRID_PAD,
+} from "../../board/size";
 import { DELTA, dirOfKey } from "../../board/steps";
 import { addMessages, useT } from "../../i18n";
 import { toast } from "../../ui/Toast";
@@ -400,11 +406,17 @@ export default function PatchView(props: ViewProps) {
     (a, b) => Number(a === top) - Number(b === top),
   );
   const [bw, bh] = [layout.across + 2 * GRID_PAD, down + 2 * GRID_PAD];
+  // Of the picture with its tray, also once that is gone: no jump at the solve
+  const boardW = fitWidth(
+    Math.round(bw * unit),
+    CELL_FLOOR * bw,
+    bw / (layout.down + 2 * GRID_PAD),
+  );
 
   return (
     <div
       class={shake ? "patch anim-shake" : "patch"}
-      style={{ "--patch-board-w": `${Math.round(bw * unit)}px` }}
+      style={{ "--patch-board-w": boardW }}
       onAnimationEnd={(e) => {
         if (e.animationName === "shake") setShake(false);
       }}
@@ -412,6 +424,7 @@ export default function PatchView(props: ViewProps) {
       <div
         ref={boardRef}
         class="patch__board"
+        data-fit=""
         tabIndex={review ? undefined : 0}
         role="application"
         aria-label={t("patch.board")}

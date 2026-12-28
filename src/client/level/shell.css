@@ -356,6 +356,13 @@
     --fit-max-h: none;
   }
 
+  /* It ends under the toolbar all the same (fit.ts), and a board takes every
+     swipe: with the page's own edge 25px stay free on each side to scroll by.
+     Chrome gives a board the nearest 10px of them */
+  .shell:not(.iq) .shell__board[data-cut] {
+    padding-inline: 9px;
+  }
+
   .shell__bar-tools {
     display: none;
   }
