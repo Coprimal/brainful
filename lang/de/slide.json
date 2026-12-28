@@ -1,6 +1,6 @@
 {
   "slide.board|Sliding tiles board. Arrow keys or W, A, S, D slide a tile that way into the gap; Backspace takes it back.": "Spielfeld \"Schiebepuzzle\". Mit den Pfeiltasten oder W, A, S, D schiebst du eine Kachel in diese Richtung in die Lücke; Backspace nimmt den letzten Zug zurück.",
-  "slide.state|{rows}. {n} of {total} tiles in place": "{rows}. {n} von {total} Kacheln am Platz",
+  "slide.state|{rows}. {n} of {total} tiles in place": "{rows}. {n} von {total} Kacheln an ihrem Platz",
   "slide.gap|gap": "Lücke",
   "Tap a tile further away: all up to it slide.": "Tippe weiter weg: Alle Kacheln bis dorthin rutschen mit.",
   "A colored tile is already in its place.": "Eine farbige Kachel ist schon an ihrem Platz.",

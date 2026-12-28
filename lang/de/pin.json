@@ -14,7 +14,7 @@
   "pin.taken|Gem taken.": "Edelstein eingesammelt.",
   "pin.back|One pull taken back.": "Einen Zug zurückgenommen.",
   "pin.hint|Pull the marked pin.": "Zieh den markierten Stift.",
-  "pin.noway|No way on from here. Undo to go back.": "Von hier geht es nicht weiter. Nimm den letzten Zug zurück.",
+  "pin.noway|No way on from here. Undo to go back.": "Sackgasse. Nimm den letzten Zug zurück.",
   "pin.burnt|The acorn burned": "Die Eichel ist verbrannt",
   "pin.basket|The basket burned": "Der Korb ist verbrannt",
   "pin.gone|The acorn is gone": "Die Eichel ist weg",

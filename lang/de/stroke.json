@@ -4,7 +4,7 @@
   "stroke.here|you are here": "du bist hier",
   "stroke.next|a line leads here": "eine Linie führt hierher",
   "stroke.count|{n} of {total} lines drawn": "{n} von {total} Linien gezeichnet",
-  "stroke.stuck|No way on from here. Undo or reset.": "Von hier geht es nicht weiter. Nimm Linien zurück oder starte neu.",
+  "stroke.stuck|No way on from here. Undo or reset.": "Sackgasse. Zurücknehmen oder neu starten.",
   "stroke.back|The rest can't be finished from there, so the hint went back.": "Von dort lässt sich der Rest nicht zeichnen, deshalb ist der Tipp zurückgegangen.",
   "stroke.start|The figure can't be finished from that start, so the hint moved it.": "Von diesem Punkt aus lässt sich nicht alles zeichnen, deshalb beginnt der Tipp woanders.",
   "Pass a dot as often as you like, a line only once.": "Über einen Punkt darfst du beliebig oft, über eine Linie nur einmal.",

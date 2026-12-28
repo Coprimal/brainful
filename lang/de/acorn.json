@@ -14,7 +14,7 @@
   "acorn.lost|Undo goes back only to where it last hung still.": "\"Rückgängig\" geht nur dahin zurück, wo sie zuletzt still hing.",
   "acorn.back|Back to where the acorn last hung still.": "Zurück dahin, wo die Eichel zuletzt still hing.",
   "acorn.over|A play can't get any longer, so it went back. Undo some more, or reset.": "Länger kann eine Partie nicht dauern, deshalb ging es ein Stück zurück. Nimm noch mehr zurück oder starte neu.",
-  "acorn.looks|Looking for a way...": "Ein Weg wird gesucht...",
+  "acorn.looks|Looking for a way...": "Ein Weg wird gesucht…",
   "acorn.wait|Just wait: the acorn is on its way into the basket.": "Warte einfach: Die Eichel ist schon auf dem Weg in den Korb.",
   "acorn.now|Now {do}.": "Jetzt {do}.",
   "acorn.still|Wait until the acorn hangs still, then {do}.": "Warte, bis die Eichel still hängt, dann {do}.",

@@ -24,7 +24,7 @@
   "combo.0.down|The lifts with a diamond went down.": "Die Lifte mit Raute sind hinuntergefahren.",
   "combo.1.up|The lifts with a ring went up.": "Die Lifte mit Ring sind hinaufgefahren.",
   "combo.1.down|The lifts with a ring went down.": "Die Lifte mit Ring sind hinuntergefahren.",
-  "combo.held|Something on top holds this crate down.": "Auf dieser Kiste steht etwas und hält sie unten.",
+  "combo.held|Something on top holds this crate down.": "Auf dieser Kiste steht etwas und hält sie fest.",
   "combo.last|The bubble can't pop: something stands on it.": "Die Blase kann nicht platzen: Etwas steht darauf.",
   "combo.new|This crate has no push to go back from.": "Für diese Kiste gibt es gerade keinen Rückweg.",
   "combo.taken|The old place of this crate is not free, or not as high as it was.": "Der alte Platz dieser Kiste ist nicht frei oder nicht mehr so hoch wie vorher.",

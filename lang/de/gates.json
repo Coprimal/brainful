@@ -7,7 +7,7 @@
   "gates.shuts|Gate {label}: open, steps until it shuts: {n}": "Tor {label}: offen, Schritte bis zum Schließen: {n}",
   "gates.opens|Gate {label}: shut, steps until it opens: {n}": "Tor {label}: zu, Schritte bis zum Öffnen: {n}",
   "gates.glass|Hourglass: sets the clock to {n}": "Sanduhr: stellt die Uhr auf {n}",
-  "gates.dead|No way to the exit from here. Undo or reset.": "Kein Weg mehr zum Ausgang. Nimm Schritte zurück oder starte neu.",
+  "gates.dead|No way to the exit from here. Undo or reset.": "Sackgasse. Zurücknehmen oder neu starten.",
   "Gates": "Tore",
   "Hourglass": "Sanduhr",
   "You are the dot. Reach the flag to win.": "Du bist der Punkt. Erreiche die Fahne, um zu gewinnen.",

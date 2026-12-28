@@ -3,7 +3,7 @@
   "jump.here|Row {row}, column {col}. Leap length here: {n}.": "Zeile {row}, Spalte {col}. Sprungweite hier: {n}.",
   "jump.goal|You are on the flag": "Du bist auf der Fahne",
   "jump.way|Leap to row {row}, column {col}": "Nach Zeile {row}, Spalte {col} springen",
-  "jump.dead|No way to finish from here. Undo or reset.": "Von hier aus nicht mehr lösbar. Nimm Sprünge zurück oder starte neu.",
+  "jump.dead|No way to finish from here. Undo or reset.": "Sackgasse. Zurücknehmen oder neu starten.",
   "jump.back|The flag can't be reached from there, so the hint went back.": "Von dort ist die Fahne nicht erreichbar, deshalb ist der Tipp zurückgegangen.",
   "The number on the piece says how many cells it leaps.": "Die Zahl auf der Figur sagt, wie viele Felder weit sie springt.",
   "It leaps over any cell. It can't land on an empty one.": "Sie springt über jedes Feld, darf aber nicht auf einem leeren landen.",
