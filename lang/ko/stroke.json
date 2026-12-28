@@ -4,7 +4,7 @@
   "stroke.here|you are here": "내가 있는 곳",
   "stroke.next|a line leads here": "여기로 이어지는 선이 있음",
   "stroke.count|{n} of {total} lines drawn": "그린 선: {total}개 중 {n}개",
-  "stroke.stuck|No way on from here. Undo or reset.": "여기서는 더 그릴 수 없어요. 되돌리거나 초기화하세요.",
+  "stroke.stuck|No way on from here. Undo or reset.": "더는 그릴 수 없어요. 되돌리거나 초기화하세요.",
   "stroke.back|The rest can't be finished from there, so the hint went back.": "거기서는 나머지를 다 그릴 수 없어서 힌트가 되돌아갔어요.",
   "stroke.start|The figure can't be finished from that start, so the hint moved it.": "그 점에서 시작하면 그림을 완성할 수 없어서 힌트가 출발점을 바꿨어요.",
   "Pass a dot as often as you like, a line only once.": "점은 몇 번이든 지나도 되지만, 선은 한 번만 지날 수 있어요.",

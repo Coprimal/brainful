@@ -7,7 +7,7 @@
   "Steps can grow, shrink or take turns.": "차이는 커지거나, 작아지거나, 번갈아 바뀌기도 해요.",
   "Numbers can also multiply, or add the two before.": "곱하는 규칙도 있고, 앞의 두 숫자를 더하는 규칙도 있어요.",
   "Up and down? Look at every second number.": "커졌다 작아졌다 하나요? 숫자를 하나씩 건너뛰며 보세요.",
-  "A check tells how many rows are right, not which.": "\"정답 확인\"은 몇 줄이 맞았는지만 알려 줘요. 어느 줄인지는 알려 주지 않아요.",
+  "A check tells how many rows are right, not which.": "\"정답 확인\"은 맞은 줄의 수만 알려 줘요. 어느 줄인지는 알려 주지 않아요.",
   "Go to another row": "다른 줄로 이동",
   "Next empty box, then check": "다음 빈칸, 그다음 정답 확인",
   "take away {n}": "빼기 {n}",

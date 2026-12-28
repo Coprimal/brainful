@@ -4,7 +4,7 @@
   "twins.flags|Flags taken: {n} of {all}.": "도착한 깃발: {all}개 중 {n}개.",
   "Everyone goes the same way at the same time.": "모두 같은 방향으로 동시에 움직여요.",
   "Each climbs one step at most. Who can't go stays put.": "각자 한 단까지만 올라가요. 갈 수 없으면 제자리에 있어요.",
-  "Any edge or wall holds one back. The other climbs on.": "가장자리나 벽에 한쪽이 막히면 다른 쪽이 그 위로 올라가요.",
+  "Any edge or wall holds one back. The other climbs on.": "하나가 가장자리나 벽에 막히면 다른 하나가 그 위로 올라가요.",
   "Climb onto a head to get one step higher.": "머리 위로 올라가면 한 단 더 높아져요.",
   "Whoever is below carries the one on top along.": "아래에 있는 캐릭터가 위에 있는 캐릭터를 태우고 가요.",
   "Anyone may take any flag, but not from a head.": "누가 어느 깃발로 가도 돼요. 하지만 머리 위에 서서는 안 돼요.",

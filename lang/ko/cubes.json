@@ -12,7 +12,7 @@
   "Count the cubes that are left after drilling.": "구멍을 뚫고 남은 쌓기나무를 세어 보세요.",
   "No cube floats: under a cube there is always another.": "떠 있는 쌓기나무는 없어요. 아래에는 늘 다른 쌓기나무가 있어요.",
   "Turn the board to look behind high towers.": "보드를 돌리면 높은 탑 뒤를 볼 수 있어요.",
-  "Check tells how many are right, not which.": "\"정답 확인\"은 몇 개가 맞았는지만 알려 줘요. 어느 것인지는 알려 주지 않아요.",
+  "Check tells how many are right, not which.": "\"정답 확인\"은 맞은 개수만 알려 줘요. 어느 것인지는 알려 주지 않아요.",
   "A hint takes the building apart, layer by layer.": "힌트를 쓰면 쌓은 모양이 한 층씩 나뉘어요.",
   "The box is as wide, deep and high as the building.": "상자의 가로, 세로, 높이는 쌓은 모양과 같아요.",
   "Count the empty places above each tower.": "탑마다 그 위의 빈자리를 세어 보세요.",

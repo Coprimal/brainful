@@ -1,7 +1,7 @@
 {
   "recall.board|Flashback board": "\"순서 기억하기\" 보드",
   "recall.cell|Row {row}, column {col}": "{row}행 {col}열",
-  "recall.round|Round {n} of {all}": "{all}라운드 중 {n}라운드",
+  "recall.round|Round {n} of {all}": "라운드 {n}/{all}",
   "recall.watch|Watch": "잘 보세요",
   "recall.turn|Your turn": "내 차례",
   "recall.right|Right!": "정답이에요!",

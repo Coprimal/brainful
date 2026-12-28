@@ -2,7 +2,7 @@
   "cards.board|Four Cards board. Arrow keys go through the cards, Enter picks, X crosses out; Backspace undoes.": "\"네 장의 카드\" 보드예요. 방향키로 카드 사이를 이동하고, Enter로 고르고, X로 ✕ 표시하고, Backspace로 되돌려요.",
   "cards.rules|Rules": "규칙",
   "cards.card|Card {n}, {what}": "{n}번 카드, {what}",
-  "cards.pick|picked": "고름",
+  "cards.pick|picked": "선택됨",
   "cards.out|crossed out": "✕ 표시됨",
   "cards.places|Picked: {list}.": "고른 카드: {list}.",
   "cards.none|none": "없음",

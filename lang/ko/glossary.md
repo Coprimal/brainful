@@ -9,7 +9,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 - Behind a Latin word stands the particle of its Korean sound. As after a consonant: Brainful은, Coprimal은, Google은 (but Brainful로), R을. As after a vowel: GitHub는, IQ는, passkey는, Enter는, Backspace로.
 - The names of keys stay: Space, Enter, Backspace, Shift, Delete, Escape. In a row they end in 키: W, A, S, D 키로. 방향키, 숫자 키.
 - A number and its counter stand together, words apart as Korean spelling asks. {n}개 is how many things, {n}회 how many times (플레이 {n}회), {n}번 which one of them ({n}번 문, {n}번 상자). In words: 한 번, 두 번, 한 단, 세 단.
-- "{n} of {all}" names the whole first: {all}개 중 {n}개.
+- "{n} of {all}" names the whole first: {all}개 중 {n}개. Where a round or a puzzle is counted in a narrow row, it is short: 라운드 {n}/{all}, 퍼즐 {n}/{size}.
 - The code sets some numbers in front with a space (레벨, 플레이어): such a label is a noun without a counter. Only the days in a row need theirs: 일 연속.
 - {date} is mostly "12월 27일", and 부터, 까지 or a colon may follow it. In `level.solvedOn` and `ways.added` it is the short form, which ends in a full stop (2026. 12. 27.): there it stands last, with nothing behind it (클리어한 날: {date}).
 - Lines break only at spaces, so a name in a narrow place has short words with spaces.
@@ -137,7 +137,7 @@ A text that names one uses exactly these words, in quotes.
 | row | 가로줄; with its number {n}행 |
 | column | 세로줄; with its number {n}열 |
 | row of numbers, of blocks, of commands | 줄 ({n}번 줄) |
-| layer | 층 ({n}층); of a cube that turns: 왼쪽 층, 맨 위층 |
+| layer | 층 ({n}층); of a cube that turns: 왼쪽 층, 가운데 층, 맨 위층 |
 | side / top (of a crate, a block) | 옆면 / 윗면 |
 | side (of a solid) / side (of a cell, a flat shape) | 면 (뒷면, 겉면) / 변 |
 | edge | 가장자리 (of the board, of a block) |
@@ -145,7 +145,8 @@ A text that names one uses exactly these words, in quotes.
 | corner (of a solid, of a flat shape) | 꼭짓점 |
 | edge (straight, of a cut or of a side of the pyramid) | 변; never 모서리, which is a corner here |
 | place / in place | 자리 / 제자리 |
-| empty place / gap | 빈자리 / 빈칸 (to slide into), 틈 (between two arms) |
+| empty cell | 빈칸 (in a sentence, in a list of states: 빈칸, 점, 보석; also the gap a tile slides into); read out alone, as a state: 비어 있음 |
+| empty place / gap | 빈자리 / 틈 (between two arms) |
 | goal | 목표 |
 | target (a sum to reach) | 목표 합; without the sum 목표 |
 | way / exit | 길 / 출구 |
@@ -184,11 +185,14 @@ A text that names one uses exactly these words, in quotes.
 | way back (Rewind) | 되감기 |
 | faint copy (where a crate was) | 흐린 상자 |
 | old place (of a crate) | 원래 자리 |
-| walker (when there are two) | 캐릭터 |
+| walker (when there are two) | 캐릭터; one ..., the other ...: 하나 ..., 다른 하나 ... |
 | head (of a walker) | 머리 |
 | step (of height) | 단 (한 단, 두 단) |
 | step (a crate or a block to climb on) | 계단 (계단으로 쓰다) |
 | under you, under its feet / beside you | 발밑 / 바로 옆 |
+| around (a cell: the cells next to it) | 주변 (주변 칸, 주변에 지뢰 {n}개) |
+| up, down, left and right / each way | 상하좌우로 / 사방으로 |
+| the same way (two that move) | 같은 방향으로 |
 | in the air | 공중 |
 | pointing in / out (arrows) | 안쪽 / 바깥쪽을 향하다 |
 | height {z} / water level | 높이 {z} / 물높이 |
@@ -197,11 +201,12 @@ A text that names one uses exactly these words, in quotes.
 | gate | 게이트 |
 | wind | 바람 |
 | arrow / dashes | 화살표 / 점선 |
-| outline / frame | 윤곽 / 테두리 (framed: 테두리로 표시된) |
+| outline / frame | 윤곽 (dashed: 점선 윤곽) / 테두리 (framed: 테두리로 표시된) |
 | sign / mark | 기호 (on a color) / 표시 (on a lift, or set by the player) |
 | mark (the cell the keys are on) | 커서 |
+| marked cell | 표시된 칸 (a spot for a crate: 표시된 자리) |
 | tick / cross | 체크 표시 / ✕ |
-| note (a mark for oneself) | 메모 |
+| note (a mark for oneself) | 메모; "never needed": 안 써도 돼요 |
 | dot, circle, ring | 점, 동그라미, 고리 (as a sign: 동그라미) |
 | square, diamond, triangle | 네모, 마름모, 세모 |
 | star, hexagon, cross (shapes) | 별, 육각형, 십자 |
@@ -212,10 +217,10 @@ A text that names one uses exactly these words, in quotes.
 | even number / sum, total | 짝수 / 합, 합계 |
 | given (a number that stands there) | 처음부터 있는 |
 | number {n}, clue {n} (on a cell, read out) | 숫자 {n} |
-| empty | 비어 있음 |
+| marked empty / not filled (read out) | 빈칸으로 표시함 / 채우지 않음 |
 | against the rules (clashes) | 규칙에 어긋남 |
-| question / answer / right | 문제 / 답 / 정답 |
-| round (of a game) | 라운드 ({n}라운드) |
+| question / answer / right | 문제 / 답 / 정답; answered (read out): 답함 |
+| round (of a game) | 라운드 ({n}라운드; "Round {n} of {all}": 라운드 {n}/{all}) |
 | now / then (Then and Now) | 현재 / 과거 |
 | now (what one has) | 지금 |
 | you are here (read out) | 내가 있는 곳 |
@@ -230,9 +235,9 @@ A text that names one uses exactly these words, in quotes.
 | hold / swipe | 길게 누르다 / 스와이프하다 |
 | Shift and click / right-click | Shift를 누른 채 클릭하다 / 오른쪽 버튼으로 클릭하다 |
 | drag / draw | 드래그하다 / 그리다 |
-| choose, pick / picked | 고르다 / 고름 |
+| choose, pick / picked | 고르다 / 선택됨 (read out; before a noun: 고른). Never 고름, which is also pus |
 | pick up / put down | 집다 / 내려놓다 |
-| place, put | 놓다 |
+| place, put | 놓다; a gear on its peg: 끼우다; the springs, before the ball goes: 설치하다 |
 | take off, take away | 빼다 |
 | take (a gem, a key) | 모으다 (several), 얻다 (one) |
 | clear, empty (a cell) | 비우다 |
@@ -255,7 +260,7 @@ A text that names one uses exactly these words, in quotes.
 | up / down (in height) | 위로 / 아래로 |
 | push | 밀다 |
 | push away / pull (a magnet) | 밀어내다 / 끌어당기다 |
-| pull (a pin) / pull (a knob) | 뽑다 / 당기다 |
+| pull (a pin) / pull (a knob, a crate) | 뽑다 / 당기다 |
 | slide, shift / roll | 밀다 / 굴리다 |
 | fall, drop | 떨어지다 (the walker, on purpose: 뛰어내리다) |
 | reach (the flag) | 깃발까지 가다, 도착하다 |
@@ -264,9 +269,12 @@ A text that names one uses exactly these words, in quotes.
 | lift (a bubble, a fan) | 띄우다 |
 | throw (a spring) / fly away | 튕겨 올리다 / 날아가다 |
 | send back / go back (a crate, a block) | 돌려보내다 / 돌아가다 |
-| block (the way) / hold back | 막다 / 붙잡다 |
+| block (the way) / be blocked, be held back | 막다 / 막히다 (the ink, by a wall: 막다) |
+| catch (a ring, the acorn) | 붙잡다 |
+| bring (a walker to a flag) | 데려가다 |
 | pop (a bubble) | 터뜨리다 (it pops: 터지다) |
-| blow | 바람을 일으키다 (a fan), 불다 (a bubble) |
+| blow | 바람을 일으키다 (a fan the player presses), 불다 (a bubble) |
+| run / stand still / take turns (the fans of Glide) | 돌다 / 멈춰 있다 / 번갈아 돌다 |
 | glide (on the wind) | 활공하다 |
 | land | 착지하다 |
 | sink | 내려앉다 (a cell), 가라앉다 (in water) |
@@ -305,6 +313,10 @@ A text that names one uses exactly these words, in quotes.
 | Reach the flag. | 깃발까지 가세요. |
 | Take every gem, then reach the flag. | 보석을 모두 모은 다음 깃발까지 가세요. |
 | Make the board match the goal. | 보드를 목표와 똑같이 만드세요. |
+| Move the pieces until they match the goal. | 말을 움직여 목표와 똑같이 만드세요. |
+| Tap a cell to switch: empty, dot, gem. | 칸을 누르면 빈칸, 점, 보석 순으로 바뀌어요. (a row of keys: 빈칸, 점, 보석 순으로 바꾸기) |
+| ... tells how many are right, not which. | ... 맞은 개수만 알려 줘요. 어느 것인지는 알려 주지 않아요. |
+| Crate beside you: tap its top to walk, its side to ... | 바로 옆의 상자는 윗면을 누르면 밀거나 올라가고, 옆면을 누르면 ... |
 | Row {row}, column {col}, height {z}. | {row}행 {col}열, 높이 {z}. |
 | You: row {row}, column {col}, height {z}. | 내 위치: {row}행 {col}열, 높이 {z}. |
 | Walked. / Climbed up. / Went down. | 걸었어요. / 올라갔어요. / 내려갔어요. |
@@ -334,52 +346,59 @@ A text that names one uses exactly these words, in quotes.
 
 | Type | Words |
 | --- | --- |
-| Acorn Drop | rope 밧줄 ({n}번 밧줄), ring 고리, hangs still 가만히 매달려 있다, swing 흔들리다 |
-| Mystery Number | plus 더하기, minus 빼기, times 곱하기, divided by 나누기, equals (read out) 등호, ? (read out) 물음표 |
-| Balance | alike, the same 같다, different 다르다 |
-| Light Beam | light 빛, crystal 크리스털 (수정 is an edit on this site), tube 관, mirror 거울 |
+| Acorn Drop | rope 밧줄 ({n}번 밧줄), ring 고리, hangs still 가만히 매달려 있다, swing 흔들리다, the acorn is gone 도토리를 놓쳤어요 (also in Pull the Pin) |
+| Mystery Number | plus 더하기, minus 빼기, times 곱하기, divided by 나누기, equals (read out) 등호, ? (read out) 물음표, missing number 빠진 숫자 |
+| Balance | alike, the same 같다, different 다르다, half and half 반반 |
+| Light Beam | light 빛, crystal 크리스털 (수정 is an edit on this site), tube 관, mirror 거울, upright mirror 똑바로 선 거울 |
 | Blocks, Sum Hunt | rectangle 직사각형, area 넓이, first corner 첫 모서리 |
-| Bounce | let go 공 놓기 (button), stop 정지 (button), bounces 튀다, throw 튕겨 올리다 |
-| Four Cards | card 카드 ({n}장), first to fourth 첫 번째, 두 번째, 세 번째, 네 번째, plain 무늬 없음, dots 점무늬, stripes 줄무늬 |
-| Checkmate | 킹, 퀸, 룩, 비숍, 나이트, 폰; White 백, Black 흑, check 체크, draw 무승부, take 잡다, in {n} moves {n}수 안에 |
-| Past Self | copy 분신, main character 주인공, door 문 (문 A), plate 발판 (발판 a), tick 턴, wait 대기 (a button of 50 px) |
-| Then and Now | jump to the other time 다른 시대로 가기, sapling 묘목, tree 나무, ruins 무너진 벽 |
+| Bounce | let go 공 놓기 (button), stop 정지 (button), bounces 튀다, throw 튕겨 올리다, set up the springs 스프링을 설치하다 (one spring on a cell: 놓다), touch a gem 보석에 닿다, the ball is gone 공을 잃다 |
+| Bubbles | burst sign 터지는 표시 |
+| Four Cards | card 카드 ({n}장), first to fourth 첫 번째, 두 번째, 세 번째, 네 번째, plain 무늬 없음, dots 점무늬, stripes 줄무늬, the four 찾는 네 장, rule not kept 지키지 않은 규칙 |
+| Checkmate | 킹, 퀸, 룩, 비숍, 나이트, 폰; White 백, Black 흑, check 체크, draw 무승부, take 잡다, in {n} moves {n}수 안에, in the moves you have 정해진 수 안에, play White 백으로 플레이하다, the king got away 킹이 빠져나갔어요 |
+| Challenge Rooms | Together (title: things used with each other) 함께 쓰기, one press moves both 한 번 누르면 둘이 함께 움직여요, bring each one to a flag 둘을 각각 깃발까지 데려가다, step onto a spring 스프링을 밟다, forget its way back 돌아갈 길을 잊어버리다 |
+| Past Self | copy 분신, main character 주인공, door 문 (문 A), plate 발판 (발판 a), tick 턴, wait 대기 (a button of 50 px), copy 1 1번 분신, the rounds before 앞선 라운드, strip 띠 |
+| Then and Now | jump to the other time 다른 시대로 가기, sapling 묘목, tree 나무, ruins 무너진 벽, two times 두 시대, brick wall 벽돌 벽 |
 | Color Cube | sticker 스티커, left layer 왼쪽 층, back layer 뒤쪽 층, front layer 앞쪽 층, lowest layer 맨 아래층, top layer 맨 위층 |
-| Color Pyramid | corner 꼭짓점, tip 끝, part 부분, across from 맞은편 |
-| Loop | loop 고리, side 변, dot 점, forks 갈라지다 |
+| Color Pyramid | corner 꼭짓점, tip 끝, part 부분, across from 맞은편, row under the tip 줄, turns alone 따로 돌다, bottom 밑면 (of the Color Cube: 아랫면) |
+| Loop | loop 고리, side 변, dot 점, forks 갈라지다, closed loop 닫힌 고리, around the cell 둘레 (its sides) |
 | Flags | country 나라, ruled out 제외됨 |
 | Fleet | ship 배 ({n}칸짜리 배), water 물, wave 물결 |
 | Timed Gates | clock 시계 (it counts steps, not time), open / shut 열림 / 닫힘, hourglass 모래시계 |
-| Gears | gear 톱니바퀴 (작은, 중간, 큰), motor 모터, bell 종, tray 트레이, sleeping gear 잠자는 톱니바퀴, touching gears 맞물린 톱니바퀴 |
+| Gears | gear 톱니바퀴 (작은, 중간, 큰), motor 모터, bell 종, tray 트레이, sleeping gear 잠자는 톱니바퀴, touching gears 맞물린 톱니바퀴, put on a peg 축에 끼우다, stuck 돌지 못하다 |
 | Gems | region 구역 |
-| Tower of Hanoi | disc 원판, moves 이동 횟수, fewest possible 최소 횟수 |
-| Days Ago | ink 잉크, drop 잉크 방울, spread 번지다, pale 옅은, paper 종이, day {n} {n}일째, {n} days ago {n}일 전, knob 손잡이 |
-| Knight's Tour | tour 여행, visited 들른, dark block 어두운 블록 |
-| Classic Maze, Maze | dead end 막다른 길, junction 갈림길, map 지도, tool 도구 |
-| More or Less | sign 부등호, larger / smaller than 보다 큼 / 보다 작음 |
-| Lanterns | lantern 등불, neighbour 이웃 등불, taps left 남은 횟수: {n}회 |
-| Color Pairs | pair 짝 ({n}번 짝) |
-| Missing Picture | filling 채움 (비어 있음, 반만 채움, 가득 채움), size 크기, number 개수, direction 방향 |
-| Minesweeper | mine 지뢰, open / closed 열다 / 닫힘 |
+| Tower of Hanoi | disc 원판, moves 이동 횟수, fewest possible 최소 횟수, put the lifted disc back 집은 원판을 도로 내려놓다 |
+| Days Ago | ink 잉크, drop 잉크 방울, spread 번지다, pale 옅은, paper 종이, day {n} {n}일째, {n} days ago {n}일 전, knob 손잡이, take a drop back 방울을 빼다, earlier days (look back) 며칠 전 모습, To win 클리어 조건 |
+| Knight's Tour | tour 여행, visit 들르다 (visited 들른), dark block 어두운 블록 |
+| Leaps | leap length 뛰는 거리 |
+| Classic Maze, Maze | dead end 막다른 길, junction 갈림길, map 지도, tool 도구, the way out 나가는 길, build a wall 벽을 세우다, open a path 길을 내다, needs a look 확인 필요, mislead 헷갈리게 하다 |
+| More or Less | sign 부등호, larger / smaller than 보다 큼 / 보다 작음, open side / tip of the sign 벌어진 쪽 / 뾰족한 쪽 |
+| Lanterns | lantern 등불, neighbour 이웃 등불, taps left 남은 횟수: {n}회, flip 켜고 끄다 (it flips: 켜지거나 꺼지다) |
+| Color Pairs | pair 짝 ({n}번 짝), take up / let go a line 선을 잡다 / 놓다 |
+| Missing Picture | filling 채움 (비어 있음, 반만 채움, 가득 채움), size 크기, number 개수, direction 방향, in each row / column 각 가로줄에서 / 각 세로줄에서 |
+| Minesweeper | mine 지뢰, open / closed 열다 / 닫힘, set / take away a flag 깃발을 꽂다 / 빼다, guess 추측하다 |
 | Symmetry | mirror line 대칭축, half 반쪽, upright / flat / slanted 세로 / 가로 / 비스듬히 |
-| Pixel | fill 칠하다, invert 반전, run 이어진 칸 |
-| Pull the Pin | pin 핀, room 방, fire 불, put out 끄다, burn 타다 |
+| Pixel | fill 칠하다, invert 반전, run 이어진 칸, the other way round 반대로 칠하다, pass (over the lines) 훑다 ({passes}회), move (the picture) 이동, clear (all of it) 모두 지우기 |
+| Last Peg | ring (where a peg may land) 동그라미 표시, comes off 빠지다 |
+| Pull the Pin | pin 핀, room 방, fire 불, put out 끄다, burn 타다, what lies in a room 방에 있는 것 |
 | Pipes | pipe 파이프, source 물이 나오는 곳, leak 새는 곳, has water / dry 물이 있음 / 말라 있음 |
 | Crates | spot 표시된 자리 |
-| Flashback | watch 잘 보세요, your turn 내 차례, order 순서, light up 불이 켜지다 |
-| River Crossing | boat 배, oar 노, row 노를 젓다, near / far bank 이쪽 / 건너편 강가; 남자, 여자, 아이, 늑대, 개, 고양이, 염소, 양배추 |
-| Robot | program 프로그램, command 명령, slot 칸, run 실행, stop 정지, step 한 단계, forward 앞으로, turn left / right 왼쪽 / 오른쪽으로 돌기 |
-| Rolling Die | die 주사위, opposite sides 마주 보는 면 |
+| Flashback | watch 잘 보세요, your turn 내 차례, order 순서, light up 불이 켜지다, flat / raised square 평평한 칸 / 볼록한 칸 |
+| Rewind | where its last push took it from 마지막으로 밀기 전 자리 |
+| River Crossing | boat 배, oar 노, row 노를 젓다, near / far bank 이쪽 / 건너편 강가; 남자, 여자, 아이, 늑대, 개, 고양이, 염소, 양배추, Keep apart: 둘만 두지 않기:, rower 노 젓는 사람, the other bank (where the boat is not) 반대편 강가 |
+| Robot | program 프로그램, command 명령, slot 칸, run 실행, stop 정지, step 한 단계, forward 앞으로, turn left / right 왼쪽 / 오른쪽으로 돌기, run row {n} {n}번 줄 실행 |
+| Rolling Die | die 주사위, opposite sides 마주 보는 면, mark (a cell with a number) 표시된 칸 |
 | Weights | weight 추, scale 저울, pan 접시, level 수평 |
-| Next Number | step (from number to number) 차이, add / take away 더하기 / 빼기, multiply / divide 곱하기 / 나누기 |
+| Next Number | step (from number to number) 차이, add / take away 더하기 / 빼기, multiply / divide 곱하기 / 나누기; these stay nouns, as they go into the rule of a row: 매번 {a}, 번갈아 {a}, {b} (in turn), {a}, {b}, {c} 반복 (over and over); the steps grow / shrink by {n} 차이가 {n}씩 커지다 / 작아지다, two rows mixed 숫자 두 줄이 섞여 있다 |
 | Shadows | shadow 그림자, plan 평면도 |
-| Slices | cut 단면, plane 자르는 면, solid 입체도형; 정육면체, 직육면체, 원기둥, 원뿔, 구, 사각뿔, 삼각기둥, 육각기둥, 정사면체, 정팔면체; here circle is 원 and triangle 삼각형 |
+| Slices | cut 단면, plane 자르는 면, solid 입체도형; 정육면체, 직육면체, 원기둥, 원뿔, 구, 사각뿔, 삼각기둥, 육각기둥, 정사면체, 정팔면체; here circle is 원 and triangle 삼각형, the plane is level / upright / slanted 수평 / 수직 / 비스듬한, curved / straight edge 곡선 / 곧은 변, one half is away 반쪽을 치우다 |
 | One Stroke | figure 그림, without lifting your finger 손을 떼지 않고 |
 | Sudoku 6 | box 박스 |
 | Trading Places | ring piece 고리 말, dot piece 점 말 |
-| Twins | tower of two / three 2층 탑 / 3층 탑, stays put 제자리에 있다 |
+| Trail | where two paths part 갈라지는 곳, real choice 갈림길, Suggest a number 숫자 추천, Random path 랜덤 길 |
+| Turning Blocks | block of four cells 네 칸짜리 블록 |
+| Twins | tower of two / three 2층 탑 / 3층 탑, stays put 제자리에 있다, each one 각자 |
 | Water Level | gauge 눈금 |
-| Glide | the fans take turns 선풍기가 번갈아 돌다 |
+| Glide | the fans take turns 선풍기가 번갈아 돌다, a fan that stands still 멈춰 있는 선풍기 |
 
 ## Easily mixed up
 
@@ -402,8 +421,11 @@ A text that names one uses exactly these words, in quotes.
 | 문: a door | 문제: a question; 게이트: a gate |
 | 표시: a sign on a lift, a mark one sets | 기호: a sign on a color; 커서: the cell the keys are on |
 | 발판: pressed by standing on it | 버튼: tapped |
+| 주변: the cells around a cell | 둘레: its outline, the sides themselves |
+| 빈칸: an empty cell | 빈자리: a place that waits for something (Missing Picture, room behind a crate) |
+| 막히다: something in the way holds it back | 붙잡다: a ring catches the acorn |
 | 신고: report a level to the admin | 문제 알리기: Report a problem |
 
 ## Tabs of How to play
 
-At most about 5 syllables: 기본 (Basics), 할 일 (Your task), 상자 (Crates), 비눗방울 (Bubble), 되감기 (Way back), 리프트 (Lifts), 자석 (Magnet), 끌어당기기 / 밀어내기 (Pull / Push away), 스프링 (Springs), 튀는 높이 (Bounces), 선풍기 (Fans), 활공 (Gliding), 번갈아 불기 (Fans in turn), 회전판 (Turntable), 레일 (Rails), 물 (Water), 꺼지는 땅 (Soft ground), 쌍둥이 (Twins), 3층 탑 (Tower of three), 게이트 (Gates), 모래시계 (Hourglass), 번지는 법 / 놓는 법 (How ink spreads / How to place), 국기 고르기 / 나라 고르기 (Pick the flag / Pick the name), 숫자 / 색 (Numbers / Colors), 세기 / 채우기 / 색칠 / 구멍 (Count / Fill up / Paint / Holes).
+At most about 5 syllables: 기본 (Basics), 할 일 (Your task), 상자 (Crates), 비눗방울 (Bubble), 되감기 (Way back), 리프트 (Lifts), 자석 (Magnet), 끌어당기기 / 밀어내기 (Pull / Push away), 스프링 (Springs), 튀는 높이 (Bounces), 선풍기 (Fans), 활공 (Gliding), 번갈아 돌기 (Fans in turn), 회전판 (Turntable), 레일 (Rails), 물 (Water), 꺼지는 땅 (Soft ground), 쌍둥이 (Twins), 3층 탑 (Tower of three), 게이트 (Gates), 모래시계 (Hourglass), 번지는 법 / 놓는 법 (How ink spreads / How to place), 국기 고르기 / 나라 고르기 (Pick the flag / Pick the name), 숫자 / 색 (Numbers / Colors), 세기 / 채우기 / 색칠 / 구멍 (Count / Fill up / Paint / Holes).

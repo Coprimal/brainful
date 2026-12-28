@@ -16,8 +16,8 @@
   "No three alike side by side": "같은 모양 세 개가 나란히 올 수 없음",
   "Cells joined by = are the same": "=로 이어진 칸은 같은 모양",
   "Cells joined by × are different": "×로 이어진 칸은 다른 모양",
-  "Tap a cell to switch: empty, circle, square.": "칸을 누를 때마다 빈칸, 동그라미, 네모로 바뀌어요.",
-  "Switch: empty, circle, square": "빈칸, 동그라미, 네모로 바꾸기",
+  "Tap a cell to switch: empty, circle, square.": "칸을 누르면 빈칸, 동그라미, 네모 순으로 바뀌어요.",
+  "Switch: empty, circle, square": "빈칸, 동그라미, 네모 순으로 바꾸기",
   "Circle": "동그라미",
   "Square": "네모",
   "Fill the grid so each row and column has as many circles as squares, with no three alike in a line; = means same, × means different.": "가로줄과 세로줄마다 동그라미와 네모의 수가 같도록 보드를 채우세요. 같은 모양 세 개가 나란히 올 수는 없어요. =는 같은 모양, ×는 다른 모양이라는 뜻이에요."

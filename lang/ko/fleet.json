@@ -10,11 +10,11 @@
   "fleet.length|Ship of {n}": "{n}칸짜리 배",
   "fleet.found|found": "찾음",
   "Tap to mark ships; tap again to mark water.": "칸을 누르면 배, 다시 누르면 물로 표시돼요.",
-  "A number counts the ship cells around it, and is water itself.": "숫자는 둘레에서 배가 있는 칸의 수예요. 숫자가 있는 칸은 물이에요.",
+  "A number counts the ship cells around it, and is water itself.": "숫자는 주변에서 배가 있는 칸의 수예요. 숫자가 있는 칸은 물이에요.",
   "Ships never touch each other, not even at a corner.": "배끼리는 대각선으로도 닿지 않아요.",
   "Ships are straight. Find every one drawn under the board.": "배는 곧은 모양이에요. 보드 아래에 그려진 배를 모두 찾으세요.",
   "A wave is only your note for water, never needed.": "물결은 물이라는 메모일 뿐이에요. 안 써도 돼요.",
   "Ship, water, then empty": "배, 물, 빈칸 순으로 바꾸기",
   "Mark the cell as water": "칸을 물로 표시하기",
-  "Find the ships. A number counts the ship cells around it.": "배를 찾으세요. 숫자는 둘레에서 배가 있는 칸의 수예요."
+  "Find the ships. A number counts the ship cells around it.": "배를 찾으세요. 숫자는 주변에서 배가 있는 칸의 수예요."
 }

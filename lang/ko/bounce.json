@@ -15,7 +15,7 @@
   "bounce.wall|The next block is too high for the ball.": "다음 블록이 너무 높아서 공이 못 넘어가요.",
   "bounce.off|The ball fell off the board.": "공이 보드 밖으로 떨어졌어요.",
   "bounce.short|In the basket, but a gem is still left.": "바구니에 들어갔지만 보석이 남아 있어요.",
-  "bounce.loop|The ball would go round like this for ever.": "이대로는 공이 같은 길을 끝없이 돌아요.",
+  "bounce.loop|The ball would go round like this for ever.": "이대로면 공이 같은 길을 끝없이 돌아요.",
   "Tap a cell to set a spring, tap again to turn it.": "칸을 누르면 스프링이 놓이고, 다시 누르면 방향이 바뀌어요.",
   "None left? The last one you touched moves there.": "남은 스프링이 없으면, 마지막으로 만진 스프링이 그 칸으로 옮겨 가요.",
   "Shift and click a spring, or hold it: it goes away.": "Shift를 누른 채 클릭하거나 길게 누르면 스프링이 없어져요.",

@@ -10,7 +10,7 @@
   "Find the rule: look along the rows, then down the columns.": "규칙을 찾으세요. 먼저 가로줄을, 그다음 세로줄을 살펴보세요.",
   "One thing at a time: shape, filling, size, number, direction.": "한 가지씩 살펴보세요: 모양, 채움, 크기, 개수, 방향.",
   "Some rows add or subtract: the first two make the third.": "앞의 두 칸을 더하거나 빼면 세 번째 칸이 되는 줄도 있어요.",
-  "All answered: you learn how many are right, not which.": "모두 답하면 몇 개가 맞았는지만 알려 줘요. 어느 것인지는 알려 주지 않아요.",
+  "All answered: you learn how many are right, not which.": "모두 답하면 맞은 개수만 알려 줘요. 어느 것인지는 알려 주지 않아요.",
   "Tap a number to go back and change an answer.": "번호를 누르면 그 문제로 돌아가서 답을 바꿀 수 있어요.",
   "Pick a picture, row by row": "그림 고르기, 윗줄부터 차례로",
   "Go to another question": "다른 문제로 이동",
