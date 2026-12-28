@@ -1,0 +1,23 @@
+{
+  "answer.board|Mystery Number board. Type the missing number, Enter checks it; Backspace erases.": "「なぞの数字」の盤面です。空欄に入る数字を数字キーで入力、Enterで答え合わせ、Backspaceで消去します。",
+  "answer.typed|Your number: {n}": "あなたの答え：{n}",
+  "answer.none|empty": "未入力",
+  "answer.wrong|Not the right number.": "正しい数字ではありません。",
+  "answer.A|circle": "丸",
+  "answer.B|square": "四角",
+  "answer.C|triangle": "三角",
+  "answer.D|diamond": "ひし形",
+  "answer.E|star": "星形",
+  "answer.F|hexagon": "六角形",
+  "answer.+|plus": "足す",
+  "answer.-|minus": "引く",
+  "answer.×|times": "かける",
+  "answer.÷|divided by": "割る",
+  "answer.=|equals": "は",
+  "answer.?|what": "いくつ",
+  "Work out each shape, type the missing number, then check it.": "それぞれの図形の数字を求め、「？」に入る数字を入力して答え合わせをします。",
+  "Same shape, same whole number from 0 to 99: here, 4.": "同じ図形は同じ整数（0〜99）です。ここでは4です。",
+  "× and ÷ come before + and −.": "×と÷は、+と−より先に計算します。",
+  "Check it": "答え合わせ",
+  "Every shape is a number. Which number is missing?": "どの図形も数字を表します。「？」に入る数字は何ですか？"
+}

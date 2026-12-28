@@ -1,0 +1,15 @@
+{
+  "climb.board|Step Up board. Arrow keys or W, A, S, D walk one step, climb or push; Backspace takes it back.": "「階段づくり」の盤面です。矢印キーかW、A、S、Dキーで、1歩進む、登る、または箱を押します。Backspaceで1手戻します。",
+  "climb.walk|Walked. {at}": "進みました。{at}",
+  "climb.up|Climbed up. {at}": "登りました。{at}",
+  "climb.down|Went down. {at}": "下りました。{at}",
+  "climb.push|Pushed a crate. {at}": "箱を押しました。{at}",
+  "climb.at|Row {row}, column {col}, height {z}.": "{row}行目、{col}列目、高さ{z}。",
+  "climb.back|No way on from there, so the hint went back a little.": "そこからは先へ進めないので、ヒントで少し前に戻りました。",
+  "climb.dead|No way to finish from here. Undo or reset.": "ここからはクリアできません。元に戻すか、リセットしてください。",
+  "Reach the flag. Push crates and use them as steps.": "箱を押して段にし、旗まで進みましょう。",
+  "You can climb one step at a time, not two.": "一度に登れるのは1段だけです。2段は登れません。",
+  "A crate with room behind it is pushed.": "箱の先が空いていると、押して動かせます。",
+  "At an edge or a block it stops, and you climb it.": "端やブロックの前では箱が動かないので、その上に登ります。",
+  "Walk, climb or push": "進む、登る、押す"
+}

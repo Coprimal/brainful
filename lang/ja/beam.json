@@ -1,0 +1,17 @@
+{
+  "beam.board|Light Beam board. Arrow keys choose a pillar, Enter turns it.": "「光の道」の盤面です。矢印キーで柱を選び、Enterで回します。",
+  "beam.at|Pillar in row {row}, column {col}.": "{row}行目、{col}列目の柱。",
+  "beam.lit|Crystals lit: {lit} of {all}.": "光ったクリスタル：{all}個中{lit}個。",
+  "Turn the pillars until the light reaches every crystal.": "柱を回して、すべてのクリスタルに光を届けます。",
+  "Light goes into a tube and comes out of its other end.": "光は筒に入ると、反対の端から出ます。",
+  "A mirror bends light too; an upright one on both sides.": "鏡も光の向きを変えます。立っている鏡は両面で反射します。",
+  "A tube's side and a mirror's wooden back stop the light.": "筒の側面と、鏡の裏の木の面は、光を止めます。",
+  "A tap turns the whole pillar, with everything on it.": "タップすると、上にのっているものも一緒に、柱全体が回ります。",
+  "Light up every crystal; the light goes on through it.": "クリスタルをすべて光らせます。光はクリスタルを通り抜けて進みます。",
+  "A faint line is light behind something or inside a tube.": "うすい線は、何かのうしろや筒の中を通る光です。",
+  "Turn the board to look behind a pillar.": "盤面を回すと、柱のうしろが見えます。",
+  "Choose a pillar": "柱を選ぶ",
+  "Turn the pillar": "柱を回す",
+  "Turn the pillars until the light reaches the crystal.": "柱を回して、クリスタルに光を届けましょう。",
+  "Turn the pillars until the light reaches both crystals.": "柱を回して、両方のクリスタルに光を届けましょう。"
+}

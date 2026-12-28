@@ -1,0 +1,15 @@
+{
+  "blocks.board|Blocks board": "「ブロック分け」の盤面",
+  "blocks.cell|Row {row}, column {col}": "{row}行目、{col}列目",
+  "blocks.clue|number {n}": "数字{n}",
+  "blocks.free|not in a block": "どのブロックにも入っていない",
+  "blocks.in|in a block of {n} cells": "{n}マスのブロックの中",
+  "blocks.clash|breaks a rule": "ルール違反",
+  "blocks.anchor|first corner": "1つ目の角",
+  "Each block holds exactly one number": "どのブロックにも数字はちょうど1つ",
+  "The number is the block's size in cells": "数字はブロックのマスの数",
+  "Blocks cover every cell": "ブロックですべてのマスをうめる",
+  "Drag across cells to draw a block; tap one to remove it.": "マスをドラッグしてブロックを描きます。ブロックをタップすると消えます。",
+  "Remove the block": "ブロックを消す",
+  "Split the grid into rectangles; each holds one number, equal to its area.": "盤面を長方形に分けましょう。どの長方形にも、面積と同じ数字がちょうど1つ入ります。"
+}
