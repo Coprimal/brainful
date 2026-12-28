@@ -1,7 +1,7 @@
 {
   "mirror.board|Symmetry board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "Papan Simetri. Tombol angka untuk memilih keping, R untuk memutarnya, tombol panah untuk memindahkannya, Enter untuk meletakkannya, Delete untuk melepasnya; Backspace untuk mengurungkan.",
-  "mirror.count|{n} of {total} pieces in place": "{n} dari {total} keping di tempatnya",
-  "mirror.wait|All pieces in place, no mirror line yet": "Semua keping di tempatnya, belum ada sumbu simetri",
+  "mirror.count|{n} of {total} pieces in place": "{n} dari {total} keping sudah diletakkan",
+  "mirror.wait|All pieces in place, no mirror line yet": "Semua keping sudah diletakkan, belum ada sumbu simetri",
   "mirror.solved|The shape has a mirror line": "Bentuknya punya sumbu simetri",
   "mirror.at|Piece {k}, row {row}, column {col}": "Keping {k}, baris {row}, kolom {col}",
   "mirror.fits|fits": "pas",

@@ -4,7 +4,7 @@
   "trail.numbers|Numbers": "Angka",
   "trail.walls|Walls": "Dinding",
   "trail.pathHow|Drag through the cells to draw. Go back to shorten the path.": "Seret melalui petak untuk membuat jalur. Mundur untuk memendekkannya.",
-  "trail.numbersHow|Tap a cell on the path to add or remove its number. Both ends keep theirs.": "Ketuk petak di jalur untuk menambah atau menghapus angkanya. Kedua ujung tetap berangka.",
+  "trail.numbersHow|Tap a cell on the path to add or remove its number. Both ends keep theirs.": "Ketuk petak di jalur untuk menambah atau menghapus angka. Angka di kedua ujung tetap.",
   "trail.wallsHow|Tap the line between two cells to add or remove a wall.": "Ketuk garis di antara dua petak untuk menambah atau menghapus dinding.",
   "trail.wallsKeys|Keys: Shift + arrow.": "Tombol: Shift + panah.",
   "trail.several|There is another way. Add a number where the lines part.": "Ada jalur lain. Tambahkan angka di tempat kedua jalur berpisah.",

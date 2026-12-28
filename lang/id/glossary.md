@@ -9,10 +9,11 @@ The words of this language: use the same one everywhere. The rules for all langu
 - What has just happened (read out to a player who can't see it) names the thing first, then a verb with di-: "Peti {n} didorong.", "Permata diambil.", "Katup diputar." What moves by itself has its plain verb: "Balok {n} berpindah."
 - Nouns have no plural: "3 bintang", "semua level", "teman", never a doubled noun. So a sentence is right for any `{n}`.
 - "all" is "semua" (semua permata), and so is "every" where it means the whole lot (Take every gem: Ambil semua permata). "each", and "every" where they count one by one, are "tiap" (tiap baris dan kolom), never "setiap". "both" is "kedua" (kedua permata). In a list a comma stands before "dan" and "atau" (biru, kuning, dan merah).
-- Capital letters as in the English: every word of a name (Teka-Teki Hari Ini, Tukar Tempat; but dan, di, ke, dari, yang stay small inside it), only the first letter of any other text (Teka-teki harian). A capital after a colon when a full sentence follows.
+- Capital letters as in the English: every word of a name (Teka-Teki Hari Ini, Tukar Tempat; but dan, di, ke, dari, yang stay small inside it), only the first letter of any other text (Teka-teki harian). After a colon comes a small letter, also before a full sentence (Panah ke luar: balok terbang menjauh); only names and the names of keys keep their capital.
 - "tombol" is three things. A button of the site is named in quotes: Tekan "Periksa". A key of the keyboard is "tombol panah" or just its name. A button on a board is "tombol" with its color or its place.
 - Keys have the names on the caps that the page shows: Enter, Backspace, Space, Shift, Delete, Escape. Never "spasi".
 - A percent sign stands right behind its number (63%), as the code writes it. Digits are 0 to 9.
+- The line under a board that says the play is lost has room for one line: about 43 letters on a phone of 360 px or wider, two lines at 320 px: "Jalan buntu. Urungkan atau ulang dari awal."
 
 ## The site
 
@@ -135,6 +136,11 @@ A text that names one uses exactly these words, in quotes.
 | Take the IQ test | Ikuti tes IQ |
 | Unlock / Buy / Use | Buka kunci / Beli / Pakai |
 | No hints (the bonus) | Tanpa petunjuk |
+| Run / Stop / Step (Robot) | Jalankan / Hentikan / Satu langkah |
+| Let go / Stop (Bounce) | Lepaskan / Hentikan |
+| Wait / Start round {n} (Past Self) | Tunggu / Mulai ronde {n} |
+| Clear / Move / Invert (editors) | Kosongkan / Geser / Inversi |
+| Start / Exit / Path (tools of the maze editor) | Awal / Keluar / Jalan |
 | Surprise me | Kejutkan aku |
 | Coming soon | Segera hadir |
 | button (of the site) | tombol |
@@ -153,6 +159,7 @@ A text that names one uses exactly these words, in quotes.
 | layer | lapis (with a number: Lapis {n}), lapisan (in a sentence) |
 | height | tinggi |
 | side / top / bottom (of a crate, a cube) | sisi / bagian atas / bagian bawah |
+| top / bottom (named as one of the sides: Color Cube, Color Pyramid) | sisi atas / sisi bawah (in a list of sides, as Loop reads out: atas, bawah) |
 | left, right, front, back | kiri, kanan, depan, belakang |
 | above / below | di atas / di bawah |
 | beside you / under you / in front of you | di sampingmu / di bawahmu / di depanmu |
@@ -162,7 +169,9 @@ A text that names one uses exactly these words, in quotes.
 | upright / flat, level / slanted | tegak / datar / miring |
 | edge / outline | tepi / garis tepi |
 | corner / middle | sudut / tengah |
+| around it (the cells) | di sekelilingnya |
 | place / in place / old place | tempat / di tempatnya / tempat lama |
+| in the wrong place | salah tempat |
 | goal (the label) / the goal to match | Tujuan / gambar tujuan |
 | target (a number to reach) | target |
 | start (the place) | titik awal |
@@ -224,17 +233,25 @@ A text that names one uses exactly these words, in quotes.
 | number / digit / number of a thing | angka / digit / nomor (Lift nomor 2; short: Lift 2) |
 | even / odd | genap / ganjil |
 | sum, total | jumlah |
+| difference (of two numbers) | selisih |
 | how many there are | banyaknya, berapa |
 | larger, smaller / fewer | lebih besar, lebih kecil / lebih sedikit |
+| at least / at most / exactly | minimal / paling banyak / tepat |
 | whole / half / a third / a quarter | seluruh / setengah / sepertiga / seperempat |
-| in order | berurutan |
+| in order / from low to high | berurutan / dari kecil ke besar |
+| in turn, take turns | bergantian (numbers), bergiliran, bergilir (fans) |
+| side by side, in a row / a run (of cells) | berderet / deretan |
 | given (a number that stands there) | sudah ada |
 | empty, free | kosong |
-| room, a free place (behind a crate) | tempat kosong |
+| room, a free place (behind a crate), gap (of sliding tiles) | tempat kosong |
 | against the rules (clashes, breaks a rule) | melanggar aturan |
 | fits / does not fit | pas / tidak pas |
+| belongs in, matches (not the goal) | cocok |
+| rule (that numbers or pictures follow) | pola |
 | question / answer / right / wrong | soal / jawaban / benar / salah |
 | round (of a play) | ronde |
+| the other (of two) / pair | yang lain / pasangan |
+| limit (of moves) | batas |
 | now / then (Then and Now) | kini / dulu |
 | the present / the past | masa kini / masa lalu |
 | now (what one has) | sekarang |
@@ -247,37 +264,61 @@ The Challenge Rooms use the things of many other types, so these words must agre
 | --- | --- |
 | hourglass / clock (Timed Gates) | jam pasir / jam |
 | tick (of time) / wait | detak / tunggu |
+| main character / strip (under the board, Past Self) | tokoh utama / bilah |
+| time (one of the two of Then and Now) / ruins | masa / reruntuhan |
 | sapling / tree / brick wall | bibit pohon / pohon / dinding bata |
-| gear / bell / motor | roda gigi / lonceng / motor |
+| gear / sleeping gear / bell / motor | roda gigi / roda gigi yang tidur / lonceng / motor |
 | tray (where the gears wait) | wadah |
 | weight / scale / pan / level (in balance) | beban / timbangan / piring / seimbang |
 | disc | cakram |
 | die / roll | dadu / berguling, gulingkan |
 | card / cross out | kartu / coret |
-| ink / drop / spread | tinta / tetes / menyebar |
+| has an even number / is a circle (a card) | berangka genap / bergambar lingkaran |
+| plain / with dots / with stripes (a card) | polos / bertitik / bergaris |
+| keep every rule / Not kept | memenuhi semua aturan / Belum terpenuhi |
+| filling (of a shape): empty, half filled, full | isi: kosong, terisi setengah, terisi penuh |
+| row / step (Next Number) | deret / selisih |
+| add, take away, multiply by, divide by | tambah, kurangi, kalikan, bagi |
+| plus, minus, times, divided by, equals (read out) | tambah, kurang, kali, bagi, sama dengan |
+| whole number | bilangan bulat |
+| tip / open side (of the sign <) | ujung runcing / sisi terbuka |
+| ink / drop / spread / paper | tinta / tetes / menyebar / kertas |
 | knob (to look back) | kenop |
 | lantern / lit / dark | lampion / menyala / padam |
 | pillar / crystal / mirror / tube / light | pilar / kristal / cermin / tabung / cahaya |
 | mirror line | sumbu simetri |
 | solid / cut / plane (of the cut) | bangun ruang / irisan / bidang pengiris |
+| tall box / cylinder / cone / ball (solids) | balok tinggi / tabung / kerucut / bola |
+| square pyramid / prism / tetrahedron / octahedron | limas persegi / prisma / tetrahedron / oktahedron |
+| one half (of a cut solid) / edge (of the cut's shape) | satu belahan / tepi |
 | pin / room (between pins) / fire | pin / ruang / api |
 | pipe / source / leak | pipa / sumber air / bocor |
 | ship / mine | kapal / ranjau |
 | wave (a note for water) | ombak |
 | boat / row it / near bank, far bank | perahu / dayung / tepi sini, tepi seberang |
 | rower | pendayung |
+| the other bank / a trip (across the river) | tepi yang lain / penyeberangan |
+| wolf, dog, cat, goat, cabbage | serigala, anjing, kucing, kambing, kubis |
 | region (of a color) | wilayah |
 | sticker | stiker |
+| tip (of a corner) / part that turns (Color Pyramid) | ujung / bagian |
 | junction (of a maze) | persimpangan |
 | gauge (of the water) | pengukur |
 | post (under a rail) | tiang |
 | figure (to draw) | gambar |
-| raised square (Flashback) | petak timbul |
+| flat square / raised square (Flashback) | petak datar / petak timbul |
+| Watch / Your turn (Flashback) | Perhatikan / Giliranmu |
 | hexagon | segi enam |
 | king, queen, rook, bishop, knight, pawn | raja, menteri, benteng, gajah, kuda, pion |
+| White, Black (who plays) / a white knight | Putih, Hitam / kuda putih |
+| dark block (Knight's Tour) | balok gelap |
 | check / checkmate / draw | sekak / sekakmat / remis |
+| take / in check / no move left | makan / disekak / tidak punya langkah |
 | forward / command / program / run (Robot) | maju / perintah / program / jalankan |
-| shadow (Shadows) | bayangan (only there) |
+| turn left, turn right / on the spot | belok kiri, belok kanan / di tempat |
+| shadow / small plan (Shadows) | bayangan (only there) / denah kecil |
+| tower of two / tower of three / held back (Twins) | menara dua tokoh / menara tiga / tertahan |
+| swing / hang still (the acorn), stand still (a fan) | berayun, ayunan / diam |
 
 ## What one does
 
@@ -290,6 +331,8 @@ The Challenge Rooms use the things of many other types, so these words must agre
 | drag / draw | seret / buat (a line), gambar (a picture) |
 | choose, pick / picked | pilih / dipilih |
 | pick up / put down | ambil / letakkan |
+| set up (a spring), put (a gear on a peg) | pasang |
+| use (a thing, a magnet) | pakai, memakai |
 | take off, take away | lepas |
 | take (a gem, a key) | ambil |
 | clear, empty (a cell) | kosongkan |
@@ -301,7 +344,9 @@ The Challenge Rooms use the things of many other types, so these words must agre
 | touch | menyentuh |
 | count / it counts | hitung / dihitung |
 | walk, go / a step | berjalan / langkah |
-| leave, step off (a cell, a plate) | tinggalkan |
+| step onto (a spring, a cell) / leave, step off (a cell, a plate) | injak / tinggalkan |
+| visit (a cell) / go round (a wall) | kunjungi / mengitari |
+| walk through each other | saling menembus |
 | a move (of the play) | langkah |
 | move (a thing) | pindahkan |
 | move between cells (the keys) | berpindah antarpetak |
@@ -321,19 +366,22 @@ The Challenge Rooms use the things of many other types, so these words must agre
 | fall, drop | jatuh |
 | reach (the flag) | capai |
 | get in the way, block / blocked | menghalangi / terhalang |
-| stuck (a gear / a walker) | macet / terjebak |
+| stuck (a gear / a walker, the knight) | macet / terjebak |
 | hold down / hold up | menahan |
 | let go (a ball, a line) / let (a fan do it) | lepaskan / biarkan |
 | carry along, take along / ride | membawa serta / menumpang |
 | lift (a bubble, a fan) | angkat |
-| blow (a fan, a bubble) / pop | tiup / pecah, pecahkan |
+| blow (a fan, a bubble; a fan by itself) / pop | tiup, meniup / pecah, pecahkan |
 | glide (on the wind) | melayang |
 | float (in the air / on water) / swim | mengambang / mengapung / berenang |
 | sink (soft ground / in water) | amblas / tenggelam |
 | rise / go down (water) | naik / surut |
 | let the water in / out | naikkan airnya / surutkan airnya |
+| flood (a cell) / do nothing (under water) | rendam / tidak berfungsi |
 | go back / send back (a crate) | kembali / kembalikan |
 | cut (a rope) / pull out (a pin) | potong / cabut |
+| a tap, a pull, a roll, a slide (counted, taken back) | ketukan, cabutan, gulingan, geseran |
+| one found (a rectangle, Sum Hunt) | temuan |
 | win | menang |
 
 ## Tabs of a guide
@@ -345,8 +393,10 @@ Up to about 9 letters, and only the first one is a capital (the name of a type k
 | Basics / Your task | Dasar / Tugasmu |
 | Crates / Lifts / Rails | Peti / Lift / Rel |
 | Springs / Fans / Water | Pegas / Kipas / Air |
+| Bounces / Pull / Push away | Pantulan / Tarik / Dorong |
+| Gates / Hourglass | Gerbang / Jam pasir |
 | Bubble / Way back | Gelembung / Mundur |
-| Magnet / Turntable / Twins | Magnet / Meja putar / Si Kembar |
+| Magnet / Turntable / Twins (they share the names of the types) | Magnet / Meja Putar / Si Kembar |
 | Soft ground / Together | Tanah lunak / Gabungan |
 | Row / Column / Box / Sign | Baris / Kolom / Kotak / Tanda |
 
@@ -361,6 +411,9 @@ Up to about 9 letters, and only the first one is a capital (the name of a type k
 - "menyelesaikan" is to solve, "selesai" is solved. Never "memecahkan": "pecahkan" is what one does to a bubble.
 - "Urungkan" is Undo. "Batalkan" is only for a choice that was not finished (Batalkan sudut).
 - "bayangan" is a shadow of the type Shadows. The faint copy of a crate is "gambar samar", the copy of the player "salinanmu".
+- A piece that lies on the board, right or wrong, is "diletakkan". "di tempatnya" is only what stands where it belongs (Sliding Tiles, Tower of Hanoi).
+- "aturan" is a rule of the game, "pola" the rule that numbers or pictures follow.
+- "tabung" is the tube of Light Beam and the cylinder of Slices: Indonesian has one word for both.
 
 ## Sentences that come back
 
@@ -382,15 +435,15 @@ Up to about 9 letters, and only the first one is a capital (the name of a type k
 | Take the last step / move back | Urungkan langkah terakhir |
 | Take the last jump / turn / push / line back | Urungkan lompatan / putaran / dorongan / garis terakhir |
 | Undo or reset. | Urungkan atau ulang dari awal. |
-| No way to finish from here. | Dari sini sudah tidak bisa selesai. |
-| No way on from here. | Dari sini jalannya buntu. |
+| No way to finish / No way to the exit / No way on from here. | Jalan buntu. |
 | No way on from there, so the hint went back a little. | Dari sana jalannya buntu, jadi petunjuk mundur sedikit. |
 | … so the hint went back to the start. | … jadi petunjuk kembali ke awal. |
 | … so the hint took it off. | … jadi petunjuk melepasnya. |
 | The hint took a piece off to try another way. | Petunjuk melepas satu keping untuk mencoba cara lain. |
 | Too many moves by now. | Langkahmu sudah terlalu banyak. |
 | {done} of {of} sides done. | {done} dari {of} sisi selesai. |
-| {n} of {total} pieces in place | {n} dari {total} keping di tempatnya |
+| {n} of {total} pieces in place (on the board, right or wrong) | {n} dari {total} keping sudah diletakkan |
+| {n} of {total} tiles in place (each where it belongs) | {n} dari {total} ubin di tempatnya |
 | {n} left | sisa {n} |
 | Round {n} of {all} | Ronde {n} dari {all} |
 | Tap a cell to switch: empty, … | Ketuk petak untuk menggantinya: kosong, … |
@@ -406,12 +459,14 @@ Up to about 9 letters, and only the first one is a capital (the name of a type k
 | Check tells how many are right, not which. | "Periksa" memberi tahu berapa yang benar, bukan yang mana. |
 | × is only your note for an empty cell, never needed. | × hanya catatanmu untuk petak kosong, tidak wajib dipakai. |
 | Size and turn do not matter. | Ukuran dan arahnya tidak berpengaruh. |
+| Keep apart: (River Crossing) | Jangan berdua saja: |
 
 What Challenge Rooms reads out is read out by another type too, so both must say the same:
 
 | English | Bahasa Indonesia |
 | --- | --- |
 | Pushed a crate. / Pushed crate {n}. | Peti didorong. / Peti {n} didorong. |
+| Walked. / Swimming. | Berjalan. / Berenang. |
 | Gem taken. | Permata diambil. |
 | Crate {n} went up in a bubble. | Peti {n} diangkat gelembung. |
 | The bubble popped, crate {n} is down. | Gelembung pecah, peti {n} turun. |

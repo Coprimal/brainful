@@ -1,6 +1,6 @@
 {
   "patch.board|Shapes board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "Papan Susun Bentuk. Tombol angka untuk memilih keping, R untuk memutarnya, tombol panah untuk memindahkannya, Enter untuk meletakkannya, Delete untuk melepasnya; Backspace untuk mengurungkan.",
-  "patch.count|{n} of {total} pieces in place": "{n} dari {total} keping di tempatnya",
+  "patch.count|{n} of {total} pieces in place": "{n} dari {total} keping sudah diletakkan",
   "patch.at|Piece {k}, row {row}, column {col}": "Keping {k}, baris {row}, kolom {col}",
   "patch.fits|fits": "pas",
   "patch.not|does not fit": "tidak pas",

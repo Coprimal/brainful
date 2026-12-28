@@ -4,7 +4,7 @@
   "stroke.here|you are here": "kamu di sini",
   "stroke.next|a line leads here": "ada garis ke sini",
   "stroke.count|{n} of {total} lines drawn": "{n} dari {total} garis sudah dibuat",
-  "stroke.stuck|No way on from here. Undo or reset.": "Dari sini jalannya buntu. Urungkan atau ulang dari awal.",
+  "stroke.stuck|No way on from here. Undo or reset.": "Jalan buntu. Urungkan atau ulang dari awal.",
   "stroke.back|The rest can't be finished from there, so the hint went back.": "Dari sana sisanya tidak bisa diselesaikan, jadi petunjuk mundur.",
   "stroke.start|The figure can't be finished from that start, so the hint moved it.": "Dari titik awal itu gambarnya tidak bisa diselesaikan, jadi petunjuk memindahkannya.",
   "Pass a dot as often as you like, a line only once.": "Titik boleh dilewati berkali-kali, garis hanya sekali.",
