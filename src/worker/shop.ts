@@ -7,8 +7,9 @@ import {
   hintSpend,
   type LedgerEntry,
   themeSpend,
+  typeSpend,
 } from "../core/economy/ledger.ts";
-import { MAX_FREEZES, THEMES } from "../core/economy/rules.ts";
+import { MAX_FREEZES, THEMES, typePrice } from "../core/economy/rules.ts";
 import { freezeDays, streakOf } from "../core/economy/streak.ts";
 import { LevelId } from "../core/level.ts";
 import { badRequest, json, notFound, parseBody } from "./api.ts";
@@ -52,10 +53,12 @@ const Buy = z.union([
     n: z.int().min(1).max(MAX_FREEZES),
     day: z.string().refine(isDay).optional(),
   }),
+  z.object({ item: z.templateLiteral(["type:", z.string()]) }),
 ]);
 
 /**
- * `POST /api/shop` `{ item }`; a theme bought is also the one shown. A freeze
+ * `POST /api/shop` `{ item }`; a theme bought is also the one shown. `type:` and
+ * a name is a puzzle type; one that is not on sale is a bad request. A freeze
  * comes with `n`, how many to hold with it, and `day`, the UTC day that was
  * counted for: asked for again (a second click, a lost answer), even after
  * midnight, it is not paid for again. A `day` that is missing or more than one
@@ -83,6 +86,9 @@ export async function buy(call: Call) {
     // midnight: the same request is always the same row.
     return spend(call, freezeSpend(body.n, at, day));
   }
+  const type = item.startsWith("type:") ? item.slice("type:".length) : "";
+  const price = typePrice(type);
+  if (price !== undefined) return spend(call, typeSpend(type, price, at));
   const theme = THEMES.find((t) => item === `theme:${t}`);
   if (!theme) return badRequest();
   const res = await spend(call, themeSpend(theme, at));

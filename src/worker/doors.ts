@@ -3,6 +3,7 @@ import { doorNo, doorsOpened, GUEST_DOORS } from "../core/doors.ts";
 import type { Level } from "../core/level.ts";
 import { json, NO_STORE } from "./api.ts";
 import { handMade, levelOf as publishedLevel } from "./catalogue.ts";
+import { ownsType } from "./economy.ts";
 import { sessionPlayer } from "./session.ts";
 
 // The doors. Which level is behind one is known here only: until it is solved,
@@ -35,11 +36,17 @@ export async function openedDoors(env: Env, playerId: string): Promise<number> {
   return doorsOpened(solves);
 }
 
-/** `playedLevel`, but undefined for a door that is still locked. */
+/**
+ * `playedLevel`, but undefined for a door that is still locked, and for a level
+ * of a puzzle type that the player has not bought.
+ */
 export async function playableLevel(env: Env, playerId: string, id: string) {
   const level = await playedLevel(env, id);
   const no = doorNo(id);
-  if (!level || no === null) return level;
+  if (!level) return undefined;
+  if (no === null) {
+    return (await ownsType(env, playerId, level.type)) ? level : undefined;
+  }
   return no <= (await openedDoors(env, playerId)) + 1 ? level : undefined;
 }
 

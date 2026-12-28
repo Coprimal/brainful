@@ -26,6 +26,7 @@ import { useLocale, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import { type ShareData, ShareSheet, systemShare } from "../level/Share";
 import "../shop/shop.css";
+import { useTypeLocked } from "../shop/TypeOffer";
 import { type ClientType, clientType, typesByName } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { DifficultyChip } from "../ui/Chip";
@@ -118,8 +119,9 @@ function MyLevels({ player }: { player: string }) {
   const { entries, failed, load, change } = useMyLevels(player);
   const { busy, make } = useNewDraft();
   const word = t("create.untitled");
+  const locked = useTypeLocked();
   const editable = typesByName(locale).flatMap(([id, { editor, ...type }]) =>
-    editor ? [{ id, editor, ...type }] : [],
+    editor && !locked(id) ? [{ id, editor, ...type }] : [],
   );
   const [deleting, setDeleting] = useState<Entry | null>(null);
   const [takingDown, setTakingDown] = useState<Entry | null>(null);

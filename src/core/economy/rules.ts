@@ -36,6 +36,8 @@ export const HINT_PRICE = 1;
 export const FREEZE_PRICE = 5;
 export const ARCHIVE_PRICE = 10;
 export const THEME_PRICE = 8;
+/** A new puzzle type: dear, some 17 medium levels solved without a hint. */
+export const TYPE_PRICE = 50;
 /** One extension of TIME_BONUS_MS on a timed level. */
 export const TIME_PRICE = 1;
 
@@ -45,3 +47,11 @@ export const MAX_FREEZES = 2;
 /** The board themes on sale: the `data-board-theme` values in themes.css. */
 export const THEMES = ["mint", "peach", "lilac"] as const;
 export type Theme = (typeof THEMES)[number];
+/**
+ * The puzzle types on sale, each with its price: `name: TYPE_PRICE`. Every type
+ * after the first 67 goes in here, in the same change as its registry line; a
+ * test fails without it. Never taken out: the past daily picks skip them.
+ */
+export const TYPE_PRICES: Record<string, number> = {};
+export const typePrice = (type: string): number | undefined =>
+  Object.hasOwn(TYPE_PRICES, type) ? TYPE_PRICES[type] : undefined;

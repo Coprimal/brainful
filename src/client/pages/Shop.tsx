@@ -6,13 +6,17 @@ import {
   THEME_PRICE,
   THEMES,
   type Theme,
+  TYPE_PRICE,
+  TYPE_PRICES,
 } from "../../core/economy/rules.ts";
 import { streakNow } from "../account/PlayerBar";
 import { addMessages, useT } from "../i18n";
 import { Stars } from "../level/Hints";
 import { BuyButton } from "../shop/BuyButton";
 import { EarnTable } from "../shop/EarnTable";
+import { TypeOffer } from "../shop/TypeOffer";
 import { game, useGame } from "../store/game.ts";
+import { clientType } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { Icon, type IconName } from "../ui/Icon";
 import { TabTitle } from "../ui/TabTitle";
@@ -32,6 +36,10 @@ addMessages({
     "shop.archive": "Puzzle archive",
     "shop.archiveText": "Every past Puzzle of the Day, for good.",
     "shop.open": "Open",
+    "shop.types": "New puzzle types",
+    "shop.noTypes": "Nothing here yet",
+    "shop.noTypesText":
+      "New kinds of puzzles come here first. Each one takes {n} stars, once, and is yours for good.",
     "shop.themes": "Board themes",
     "shop.use": "Use",
     "shop.using": "In use",
@@ -47,6 +55,10 @@ addMessages({
     "shop.archive": "Kho lưu trữ",
     "shop.archiveText": "Mọi Câu đố trong ngày đã qua, dùng mãi mãi.",
     "shop.open": "Mở",
+    "shop.types": "Loại trò chơi mới",
+    "shop.noTypes": "Chưa có loại nào mới",
+    "shop.noTypesText":
+      "Các loại trò chơi mới sẽ có ở đây trước tiên. Mỗi loại giá {n} sao, mua một lần, dùng mãi mãi.",
     "shop.themes": "Chủ đề bàn chơi",
     "shop.use": "Dùng",
     "shop.using": "Đang dùng",
@@ -58,6 +70,10 @@ export function Shop() {
   const t = useT();
   const state = useGame();
   const { freezes } = streakNow(state);
+  const newTypes = Object.keys(TYPE_PRICES).flatMap((type) => {
+    const client = clientType(type);
+    return client ? [[type, client] as const] : [];
+  });
   const owns = (id: string) => state.ledger.some((e) => e.id === id);
   return (
     <section class="page-body shop">
@@ -105,6 +121,25 @@ export function Shop() {
           )}
         </Item>
       </div>
+      <section class="shop__part">
+        <h2 class="section-title">{t("shop.types")}</h2>
+        {newTypes.map(([type, client]) => (
+          <TypeOffer key={type} type={type} client={client} />
+        ))}
+        {newTypes.length === 0 && (
+          <div class="shop__item shop__item--none">
+            <span class="shop__icon">
+              <Icon name="blocks" size={20} />
+            </span>
+            <div class="shop__text">
+              <h3 class="shop__name">{t("shop.noTypes")}</h3>
+              <p class="note">
+                {t("shop.noTypesText", { n: String(TYPE_PRICE) })}
+              </p>
+            </div>
+          </div>
+        )}
+      </section>
       <section class="shop__part">
         <h2 class="section-title">{t("shop.themes")}</h2>
         <div class="shop__themes">

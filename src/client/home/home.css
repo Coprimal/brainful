@@ -281,6 +281,9 @@
 }
 
 .tcard__count {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
   /* Level with its neighbours' beside a name of two lines */
   margin-top: auto;
   color: var(--muted);

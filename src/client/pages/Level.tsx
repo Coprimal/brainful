@@ -22,6 +22,7 @@ import { FeedbackDialog } from "../level/FeedbackDialog";
 import { LevelShell } from "../level/LevelShell";
 import { RateRow } from "../level/RateRow";
 import { officialRun } from "../level/run-official.ts";
+import { LockedType, useTypeLocked } from "../shop/TypeOffer";
 import { Button } from "../ui/Button";
 import { TabTitle } from "../ui/TabTitle";
 import "../level/strings";
@@ -114,6 +115,7 @@ async function loadCommunity(id: string): Promise<Loaded> {
 export function Level({ id }: { id?: string }) {
   const t = useT();
   const admin = useAdmin();
+  const locked = useTypeLocked();
   // ?play=1: play even a solved level; ?day=: a past Puzzle of the Day.
   const { play, day } = useLocation().query;
   const [state, setState] = useState<Loaded | "failed" | null>(null);
@@ -143,6 +145,9 @@ export function Level({ id }: { id?: string }) {
   }
   // Never the old level under a new address.
   if (state === null || state.level.id !== id) return <LevelSkeleton />;
+  if (state.client && locked(state.level.type)) {
+    return <LockedType type={state.level.type} client={state.client} />;
+  }
   if ("createRun" in state) {
     return (
       <MadeLevel

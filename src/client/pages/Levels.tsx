@@ -16,6 +16,7 @@ import { typeLevels } from "../level/data.ts";
 import { LevelCards, ListSkeleton, LoadFailed } from "../level/LevelList";
 import { TypeStats } from "../level/TypeStats";
 import { BLIND } from "../level/verdict.ts";
+import { LockedType, useTypeLocked } from "../shop/TypeOffer";
 import { useGame } from "../store/game.ts";
 import { usePrefs } from "../store/prefs.ts";
 import { next, openType, useSkill } from "../store/skill.ts";
@@ -75,6 +76,7 @@ const PAGE_SIZE = 24;
 export function Levels({ type = "" }: { type?: string }) {
   const t = useT();
   const client = clientType(type);
+  const locked = useTypeLocked();
   if (!client) {
     return (
       <section class="page-body">
@@ -86,6 +88,7 @@ export function Levels({ type = "" }: { type?: string }) {
       </section>
     );
   }
+  if (locked(type)) return <LockedType type={type} client={client} />;
   return <TypeLevels key={type} type={type} client={client} />;
 }
 

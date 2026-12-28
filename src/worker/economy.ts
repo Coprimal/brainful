@@ -1,5 +1,6 @@
 import type { DaySolves } from "../core/economy/daily.ts";
 import type { LedgerEntry } from "../core/economy/ledger.ts";
+import { typePrice } from "../core/economy/rules.ts";
 
 // The ledger in D1. What a solve earns and what a spend costs is decided in
 // src/core/economy, for guests and accounts alike; this only reads and writes.
@@ -94,6 +95,11 @@ export const addSpends = (
          FROM ledger WHERE player_id = ?1)
        >= (SELECT sum(value->>'amount') FROM json_each(?2))`,
   ).bind(playerId, JSON.stringify(rows));
+
+/** Whether the player may play the type: it is free, or they bought it. */
+export const ownsType = async (env: Env, playerId: string, type: string) =>
+  typePrice(type) === undefined ||
+  (await hasRow(env, playerId, `type:${type}`).first()) !== null;
 
 /** Whether the ledger has this row: after `addSpends`, whether it is paid. */
 export const hasRow = (env: Env, playerId: string, id: string) =>

@@ -10,6 +10,7 @@ import {
   type Theme,
   TIME_PRICE,
   TRIO_STARS,
+  typePrice,
 } from "./rules.ts";
 
 // The star ledger: one row per earn or spend. The balance is only ever their
@@ -25,6 +26,7 @@ export type Reason =
   | "freeze"
   | "theme"
   | "archive"
+  | "type"
   | "time";
 
 export type LedgerEntry = {
@@ -109,6 +111,16 @@ export const themeSpend = (theme: Theme, at: number) =>
 export const archiveSpend = (at: number) =>
   spend({ id: "archive", reason: "archive", amount: ARCHIVE_PRICE, at });
 
+export const typeSpend = (type: string, amount: number, at: number) =>
+  spend({ id: `type:${type}`, reason: "type", amount, at });
+
+/** Whether who has this ledger may play the type: it is free, or bought. */
+export const hasType = (
+  entries: readonly LedgerEntry[],
+  type: string,
+): boolean =>
+  typePrice(type) === undefined || entries.some((e) => e.id === `type:${type}`);
+
 /** The n-th extension of one attempt (from 1). */
 export const timeSpend = (attemptId: string, n: number, at: number) =>
   spend({
@@ -129,7 +141,10 @@ export const canSpend = (
   amount: number,
 ): boolean => balance(entries) >= amount;
 
-/** The one valid spend with this id made at `at`, or null. */
+/**
+ * The one valid spend of a guest with this id made at `at`, or null. A puzzle
+ * type is none: only accounts buy one.
+ */
 function spendOf(id: string, at: number): LedgerEntry | null {
   const [name, a, b, ...rest] = id.split(":");
   if (rest.length > 0) return null;

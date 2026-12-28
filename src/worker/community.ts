@@ -12,6 +12,7 @@ import {
   parseBody,
 } from "./api.ts";
 import { Flat } from "./creations.ts";
+import { ownsType } from "./economy.ts";
 import { shared } from "./leaderboard.ts";
 import type { Call } from "./play.ts";
 import { sessionPlayer } from "./session.ts";
@@ -179,11 +180,16 @@ const findPublished = ({ env, player, id }: Call) =>
 
 /**
  * `POST /api/community/:id/start` → `{ ok: true }`: a fresh clock, until the
- * player has solved it. The author has none.
+ * player has solved it. The author has none. A level of a puzzle type that the
+ * player has not bought is 404.
  */
 export async function startCommunity(call: Call) {
   const { env, player, id } = call;
   if (!isCreationId(id)) return notFound();
+  const made = await env.DB.prepare("SELECT type FROM creations WHERE id = ?")
+    .bind(id)
+    .first<{ type: string }>();
+  if (!made || !(await ownsType(env, player.id, made.type))) return notFound();
   const [, level] = await env.DB.batch([
     env.DB.prepare(
       `INSERT INTO creation_plays (creation_id, player_id, started_at)
@@ -213,7 +219,7 @@ export async function solveCommunity({ request, env, player, id }: Call) {
   )
     .bind(id)
     .first<{ type: string; difficulty: Difficulty; data: string }>();
-  if (!row) return notFound();
+  if (!row || !(await ownsType(env, player.id, row.type))) return notFound();
   const now = Date.now();
   const level: Level = {
     id,

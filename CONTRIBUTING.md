@@ -747,6 +747,7 @@ To build it yourself, copy the type closest to yours and send the code in a **fi
 | `src/client/types/<type>/Guide.tsx`, `guide-data.ts` | "How to play": a looping demo and the `keys` rows. Rules stand close together: use `.guide-rules`, and leave no empty room above or below a picture. A demo is small, about 125 px high: `fitStage` makes a higher one smaller, so give `.demo-stage` that ref where no shared demo is used. |
 | `src/client/types/<type>/Art.tsx` | The tile, never a real level, and the medal: one bold shape, white in a mask, cut into four puzzle pieces (see it on `/styleguide`). |
 | `src/core/registry.ts`, `src/client/types/registry.ts` | One import and one line in each. |
+| `src/core/economy/rules.ts` | One line in `TYPE_PRICES`, `<type>: TYPE_PRICE`: a new type is locked, and players buy it in the shop with their stars. The daily picks, the doors and the IQ test skip such a type. |
 | `test/core/<type>.test.ts`, `test/client/<type>-*.test.ts` | The rules, the solver and the board's logic. |
 
 - `verify` is pure and bounded: the same answer always, no clock, no randomness, a cap on every size.

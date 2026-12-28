@@ -1,5 +1,6 @@
 // The order of the doors (src/core/door-order.json), for `pnpm levels:stamp`.
 import { random } from "../src/core/economy/daily.ts";
+import { typePrice } from "../src/core/economy/rules.ts";
 import type { LevelEntry } from "../src/core/level.ts";
 
 type DoorLevel = Pick<LevelEntry, "id" | "type" | "difficulty">;
@@ -30,7 +31,8 @@ function broken(doors: readonly (DoorLevel | undefined)[], level: DoorLevel) {
 
 /**
  * The ids to append to `order`: every level without a door, at random but
- * paced. No level is held back: a batch that cannot keep the rules gets the
+ * paced. None of a puzzle type that has to be bought: a door is for everyone.
+ * No other level is held back: a batch that cannot keep the rules gets the
  * try that breaks them least.
  */
 export function nextDoors(
@@ -40,7 +42,9 @@ export function nextDoors(
   const byId = new Map(levels.map((level) => [level.id, level]));
   const placed = new Set(order);
   const pool = levels
-    .filter((level) => !placed.has(level.id))
+    .filter(
+      (level) => !placed.has(level.id) && typePrice(level.type) === undefined,
+    )
     .sort((a, b) => (a.id < b.id ? -1 : 1));
 
   let best: string[] = [];

@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { addDays, utcDay } from "../../core/day.ts";
 import { levelsSolved } from "../../core/doors.ts";
+import { typePrice } from "../../core/economy/rules.ts";
 import type { LevelEntry } from "../../core/level.ts";
 import { streakNow } from "../account/PlayerBar";
 import { api } from "../api.ts";
 import { BoardRows, boardHref, TABS, useBoard } from "../boards/Board";
 import { Pick } from "../daily/Picks";
 import { addMessages, useLocale, useT } from "../i18n";
+import { Stars } from "../level/Hints";
 import { BLIND } from "../level/verdict.ts";
+import { useTypeLocked } from "../shop/TypeOffer";
 import { useGame, useMe } from "../store/game.ts";
 import { isRecord } from "../store/guest.ts";
 import { setPrefs, usePrefs } from "../store/prefs.ts";
@@ -27,6 +30,7 @@ addMessages({
     "home.solved": "solved",
     "home.types": "Puzzle types",
     "home.only3d": "3D only",
+    "home.locked": "Locked",
     "home.search": "Search puzzle types",
     "home.searchClose": "Close search",
     "home.searchHint": "Type a name",
@@ -54,6 +58,7 @@ addMessages({
     "home.solved": "màn đã giải",
     "home.types": "Các loại trò chơi",
     "home.only3d": "Chỉ 3D",
+    "home.locked": "Đang khoá",
     "home.search": "Tìm loại trò chơi",
     "home.searchClose": "Đóng tìm kiếm",
     "home.searchHint": "Gõ tên trò chơi",
@@ -158,6 +163,7 @@ export function TypeCards({ levels }: { levels: Levels }) {
   const locale = useLocale();
   const { solves } = useGame();
   const { only3d } = usePrefs();
+  const locked = useTypeLocked();
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
@@ -277,7 +283,16 @@ export function TypeCards({ levels }: { levels: Levels }) {
                 </span>
                 <span class="tcard__name">{type.name[locale]}</span>
                 <span class="tcard__count">
-                  {levels ? `${done}/${all.length}` : "\u00a0"}
+                  {locked(id) ? (
+                    <>
+                      <Icon name="lock" size={14} title={t("home.locked")} />
+                      <Stars n={typePrice(id) ?? 0} />
+                    </>
+                  ) : levels ? (
+                    `${done}/${all.length}`
+                  ) : (
+                    "\u00a0"
+                  )}
                 </span>
                 <span class="tcard__bar" aria-hidden="true" />
                 {fresh > 0 && (
