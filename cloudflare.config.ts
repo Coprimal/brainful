@@ -7,6 +7,8 @@ export default defineConfig(({ mode }) => ({
     compatibilityDate: "2026-11-27",
     entrypoint,
     workersDev: false,
+    // Applied at a deploy.
+    domains: ["brainful.win"],
     assets: {
       // Players' levels for their link previews (src/worker/share-page.ts);
       // never all of /play/*, the official levels need no worker.
@@ -14,10 +16,20 @@ export default defineConfig(({ mode }) => ({
       notFoundHandling: "single-page-application",
     },
     env: {
-      APP_ORIGIN: bindings.text("http://localhost:5173"),
+      APP_ORIGIN: bindings.text(
+        mode === "production"
+          ? "https://brainful.win"
+          : "http://localhost:5173",
+      ),
       ASSETS: bindings.assets(),
-      // Local only: simulated in .cloudflare/state, no production id yet.
-      DB: bindings.d1({ name: "brainful-db" }),
+      // Without an id it is the local one, simulated in .cloudflare/state. A
+      // build for this Mac (`pnpm prod`) drops the id again in vite.config.ts.
+      DB: bindings.d1({
+        name: "brainful-db",
+        ...(mode === "production"
+          ? { id: "8cd6e0a8-3262-4884-979b-af6a9cf2c97e" }
+          : {}),
+      }),
       // The owner's admin password (src/worker/admin.ts); see .dev.vars.example.
       ADMIN_PASSWORD: bindings.secret(),
       // Sign-in (src/worker/auth.ts): a provider without both is off.

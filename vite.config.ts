@@ -70,6 +70,11 @@ export default defineConfig(({ command }) => ({
                       type: "text",
                       value: `http://localhost:${port}`,
                     },
+                    // A build for this Mac stays on the local database: with
+                    // an id, that database would be another file.
+                    ...(local
+                      ? { DB: { type: "d1" as const, name: "brainful-db" } }
+                      : {}),
                     // `BRAINFUL_ADMIN=0`: that dev server opens as a player.
                     ...(command === "serve" &&
                     process.env.BRAINFUL_ADMIN === "0"
