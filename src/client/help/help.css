@@ -182,8 +182,16 @@
 .help-tools {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
   margin-right: auto;
+}
+
+/* A small phone: three buttons on one row, where the words allow it */
+@media (max-width: 374px) {
+  .help-tools .btn {
+    padding-inline: var(--space-2);
+  }
 }
 
 /* Demo frame */
@@ -204,15 +212,16 @@
 /* A tab per mechanic (GuideTabs.tsx) */
 .guide-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 2px;
   padding: 3px;
   border-radius: var(--radius-md);
   background: var(--subtle);
 }
 
+/* Equal, but never narrower than its name; what does not fit is in a second row */
 .guide-tabs button {
   flex: 1;
-  min-width: 0;
   height: var(--control-h-sm);
   padding: 0 var(--space-1);
   border: 0;

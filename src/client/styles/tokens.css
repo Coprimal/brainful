@@ -266,6 +266,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* No spaces between its words: the lines end between phrases, in the browsers
+   that can tell them */
+html:lang(ja) {
+  word-break: auto-phrase;
+}
+
 ::selection {
   background: var(--sky-100);
   color: var(--ink);

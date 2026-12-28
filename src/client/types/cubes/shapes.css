@@ -22,6 +22,7 @@
   fill: var(--board-clue-ink);
   font-size: var(--cubes-caption, 14px);
   font-variant-numeric: tabular-nums;
+  word-spacing: -0.1em; /* two of them side by side in the small demo */
 }
 
 .cubes-caption[data-counted] {

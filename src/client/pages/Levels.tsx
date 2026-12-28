@@ -158,22 +158,24 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
               : "\u00a0"}
           </p>
         </div>
-        {client.editor && (
-          <CreateButton
-            type={type}
-            name={t(client.name)}
-            editor={client.editor}
-          />
-        )}
-        <Button
-          variant="secondary"
-          size="sm"
-          class="levels__help"
-          onClick={() => setHelpOpen(true)}
-        >
-          <Icon name="help" size={20} />
-          <span>{t("level.help")}</span>
-        </Button>
+        <div class="levels__acts">
+          {client.editor && (
+            <CreateButton
+              type={type}
+              name={t(client.name)}
+              editor={client.editor}
+            />
+          )}
+          <Button
+            variant="secondary"
+            size="sm"
+            class="levels__help"
+            onClick={() => setHelpOpen(true)}
+          >
+            <Icon name="help" size={20} />
+            <span>{t("level.help")}</span>
+          </Button>
+        </div>
       </header>
       {client.editor && (
         <nav class="segments levels__tabs" aria-label={t("levels.tabs")}>

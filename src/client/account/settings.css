@@ -340,6 +340,7 @@
 .prefs__shown .segments {
   flex: none;
   gap: 2px;
+  max-width: 100%;
 }
 
 .prefs__shown .segments__item {

@@ -68,7 +68,7 @@ export function SolvedView({
       {(card.hints || card.note) && (
         <p class="note">
           {card.hints &&
-            `${t(solve.hinted ? "level.withHints" : "level.withoutHints")}. `}
+            `${t(solve.hinted ? "level.withHints" : "level.withoutHints")} `}
           {card.note && t(card.note)}
         </p>
       )}

@@ -248,6 +248,12 @@
     padding-block: var(--space-1);
   }
 
+  .site-footer__links {
+    flex-wrap: wrap;
+    row-gap: 0;
+    white-space: nowrap;
+  }
+
   .site-footer__in > :not(.site-footer__links),
   .site-footer__links a {
     padding-block: var(--space-2);
@@ -758,16 +764,28 @@
   color: var(--coral);
 }
 
-/* The levels of one type */
+/* The levels of one type. Where the longest word of the name does not fit
+   beside the buttons, they take a row of their own */
 .levels__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
 }
 
 .levels__title {
-  flex: 1 1 0;
+  flex: 1 1 min-content;
   min-width: 0;
+}
+
+.levels__title .page-title {
+  overflow-wrap: break-word;
+  word-break: keep-all; /* nor inside a Japanese or Chinese name */
+}
+
+.levels__acts {
+  display: flex;
+  gap: var(--space-3);
 }
 
 .levels__name {
@@ -826,6 +844,7 @@
 /* At the end of the row, so "Random" stays in place when "Play" comes */
 .levels__go {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
   margin-inline-start: auto;
 }
@@ -858,9 +877,10 @@
   cursor: pointer;
 }
 
-/* One choice of a few, as links */
+/* One choice of a few, as links. What does not fit goes on in a second row */
 .segments {
   display: inline-flex;
+  flex-wrap: wrap;
   padding: 2px;
   border-radius: var(--radius-md);
   background: var(--subtle);
@@ -877,6 +897,7 @@
   color: var(--muted);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -1224,6 +1245,7 @@ code {
 .dialog__footer {
   display: flex;
   flex: none;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-2);

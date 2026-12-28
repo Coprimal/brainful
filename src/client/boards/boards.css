@@ -289,6 +289,7 @@
    line, the labels take two. */
 @media (max-width: 520px) {
   .boards__tabs {
+    flex-wrap: nowrap;
     align-self: stretch;
   }
 
@@ -298,6 +299,7 @@
     padding: 0 var(--space-1);
     font-size: var(--text-xs);
     text-align: center;
+    white-space: normal;
     text-wrap: balance;
   }
 }
