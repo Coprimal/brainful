@@ -16,7 +16,7 @@ A file is one flat JSON object. On the left the address of a text, never to be c
 
 ```json
 {
-  "shop.have|You have": "Du hast",
+  "shop.balance|You have": "Du hast",
   "level.solvedOn|Solved on {date}": "Gelöst am {date}",
   "Holes": "Löcher",
   "Layer {n}": "Lage {n}"
@@ -42,7 +42,7 @@ pnpm exec biome check --write lang/de  # the layout of the files
 `lang:list` prints each text as the line for its file, ready to be filled in, with where it stands and what it says in Vietnamese:
 
 ```
-  // text, src/client/types/cubes/guide-data.ts:151
+  // text, src/client/types/cubes/guide-data.ts:67
   //   vi: Lỗ
   "Holes": "",
 ```
@@ -96,5 +96,5 @@ A translator edits `lang/<code>/` of one language and nothing else, so several c
 - A new text needs English and Vietnamese only, `{ en, vi }` or a message in `addMessages`, and shows through `t(...)` of `useT()`. The other languages catch up here.
 - Never put a sentence together from pieces, and leave the full stop inside the text: word order and signs differ. Use placeholders.
 - Only English and Vietnamese, because no player sees them: `/admin`, `/styleguide` and the parts of the community pages for admins. The list is `LEFT_OUT` in `scripts/lang-texts.ts`.
-- Also not here: link previews (`src/worker/share-page.ts`), which are English, and the `hints` of a level file, which are drawn on the board and shown nowhere as text.
+- Also not here: link previews (`src/worker/share-page.ts`), which are English, the `hints` of a level file, which are drawn on the board and shown nowhere as text, and the countries of the flag game, which the browser names (`src/client/types/flags/names.ts`).
 - One more language: a line in `LANGUAGES` (`src/client/locales.ts`) and a folder with an `index.ts` like the others.
