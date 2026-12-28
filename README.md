@@ -29,10 +29,10 @@ and D1. New levels are welcome: see [CONTRIBUTING.md](./CONTRIBUTING.md).
 Install (fresh checkout):
 
 ```sh
-nvm use                         # Node 24
+nvm use                            # Node 24
 pnpm install
 cp -n .dev.vars.example .dev.vars  # optional: admin password, sign-in, mail
-pnpm db:local                   # local database: once, and after new migrations
+pnpm db:local                      # local database: once, and after new migrations
 ```
 
 Run locally:
@@ -273,8 +273,8 @@ Try them on this Mac, with the example levels:
 
 1. `pnpm try:setup`.
 2. `pnpm try:dev`, then open `http://localhost:5175`. The page of `slide` lists
-   three example levels, from #101 on. Sign in as "Dev" and solve a `slide`
-   level not solved yet: the three levels of the reserve open.
+   three example levels, from #101 on. Sign in as "Dev" and solve any `slide`
+   level: the three levels of the reserve open.
    - The lists show them after a reload, at the latest five minutes later. They
      join the daily picks the next day.
    - The line for `slide` in `/admin` goes from 3 to 0.
