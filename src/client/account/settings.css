@@ -257,6 +257,27 @@
   align-self: flex-start;
 }
 
+/* What cannot be undone: apart from the rest, and calm */
+.ways__danger {
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+}
+
+.ways__danger .ways__title {
+  color: color-mix(in oklab, var(--coral-600) 80%, var(--ink));
+}
+
+.ways__danger .ways__add {
+  margin-top: var(--space-1);
+}
+
+.ways__type {
+  margin-top: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
 .ways__confirm {
   display: flex;
   justify-content: flex-end;
