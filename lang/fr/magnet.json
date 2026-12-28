@@ -1,0 +1,20 @@
+{
+  "magnet.board|Magnet board. Arrow keys or W, A, S, D walk one step; with Shift they use the magnet that way; Backspace takes it back.": "Plateau d'Aimant. Les flèches ou W, A, S, D font un pas ; avec Shift, elles utilisent l'aimant par là ; Backspace annule le coup.",
+  "magnet.walk|Walked. {at}": "Tu avances. {at}",
+  "magnet.pulled|The block came to you. {at}": "Le bloc est venu vers toi. {at}",
+  "magnet.driven|The block flew away. {at}": "Le bloc s'est envolé au loin. {at}",
+  "magnet.none|The magnet moves nothing that way.": "L'aimant ne déplace rien par là.",
+  "magnet.hidden|Another block is in between.": "Un autre bloc est entre les deux.",
+  "magnet.at|Row {row}, column {col}, height {z}.": "Rangée {row}, colonne {col}, hauteur {z}.",
+  "Arrows pointing out: it flies off until something higher or an edge.": "Flèches vers l'extérieur : il s'envole jusqu'à un obstacle plus haut ou jusqu'au bord.",
+  "Beside you: tap the block to climb, its arrows to push.": "À côté de toi : touche le bloc pour grimper dessus, ses flèches pour le repousser.",
+  "No block ever stops where the flag is.": "Aucun bloc ne s'arrête jamais sur le drapeau.",
+  "It flies over pits and drops only where it stops.": "Il vole au-dessus des trous et ne tombe que là où il s'arrête.",
+  "Anything higher in between stops it. Lower cells do not.": "Un obstacle plus haut entre toi et le bloc l'arrête. Une case plus basse, non.",
+  "Walk into a block to climb it. It never slides.": "Avance contre un bloc pour grimper dessus. Il ne glisse jamais.",
+  "A block with another one on it can't be moved.": "Un bloc qui en porte un autre ne peut pas bouger.",
+  "Pull": "Attirer",
+  "Push away": "Repousser",
+  "Move the metal block with your magnet and use it as a step. Reach the flag.": "Déplace le bloc de métal avec ton aimant pour en faire une marche. Atteins le drapeau.",
+  "Move the metal blocks with your magnet and use them as steps. Reach the flag.": "Déplace les blocs de métal avec ton aimant pour en faire des marches. Atteins le drapeau."
+}

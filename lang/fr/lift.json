@@ -1,0 +1,17 @@
+{
+  "lift.board|Lifts board. Arrow keys or W, A, S, D walk one step and push; Backspace takes your last move back.": "Plateau d'Ascenseurs. Les flèches ou W, A, S, D font un pas et poussent ; Backspace annule ton dernier coup.",
+  "lift.walk|Walked.": "Tu avances.",
+  "lift.push|Pushed crate {n}.": "Tu pousses la caisse {n}.",
+  "lift.p.up|The lifts with a diamond went up.": "Les ascenseurs à losange sont montés.",
+  "lift.p.down|The lifts with a diamond went down.": "Les ascenseurs à losange sont descendus.",
+  "lift.q.up|The lifts with a ring went up.": "Les ascenseurs à anneau sont montés.",
+  "lift.q.down|The lifts with a ring went down.": "Les ascenseurs à anneau sont descendus.",
+  "lift.at|You: row {row}, column {col}, height {z}.": "Toi : rangée {row}, colonne {col}, hauteur {z}.",
+  "On a plate you hold up the lifts with its sign.": "Sur une dalle, tu gardes en haut les ascenseurs qui ont son signe.",
+  "Step off the plate, and they sink again.": "Quitte la dalle, et ils redescendent.",
+  "A crate on the plate holds them up for you.": "Une caisse sur la dalle les garde en haut pour toi.",
+  "First you step, then the lifts move, you with them.": "Tu fais d'abord ton pas, puis les ascenseurs bougent, et toi avec.",
+  "Each plate moves the lifts with its own sign only.": "Chaque dalle ne déplace que les ascenseurs qui ont son signe.",
+  "Here the lifts go up two steps at once.": "Ici, les ascenseurs montent de deux marches d'un coup.",
+  "Keep something on a plate, and the lifts of its sign stay up. Reach the flag.": "Tant qu'une dalle est occupée, les ascenseurs qui ont son signe restent en haut. Atteins le drapeau."
+}

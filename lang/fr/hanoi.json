@@ -1,0 +1,20 @@
+{
+  "hanoi.board|Tower of Hanoi board. 1 to 3, or arrow keys and Space, pick a peg. Its top disc moves at once when it has one place to go to; with two, pick the peg to put it on. Escape puts it back, Backspace takes the last move back.": "Plateau de Tours de Hanoï. Les touches 1 à 3, ou les flèches et Space, choisissent une tige. Son disque du haut part tout de suite s'il n'a qu'une place où aller ; s'il en a deux, choisis la tige où le poser. Escape le remet en place, Backspace annule le dernier coup.",
+  "hanoi.peg|peg {peg}: {discs}": "tige {peg} : {discs}",
+  "hanoi.none|empty": "vide",
+  "hanoi.lifted|Disc {disc} is lifted.": "Le disque {disc} est soulevé.",
+  "hanoi.refused|Disc {disc} can't lie on a smaller disc.": "Le disque {disc} ne peut pas aller sur un disque plus petit.",
+  "hanoi.moves|Moves: {n}": "Coups : {n}",
+  "hanoi.fewest|Fewest possible: {n}": "Minimum possible : {n}",
+  "hanoi.full|That is as many moves as fit. Take some back, or start over.": "C'est le maximum de coups. Annules-en quelques-uns, ou recommence.",
+  "hanoi.back|Too many moves by now, so the hint went back to the start.": "Trop de coups : l'indice est revenu au début.",
+  "Only the top disc of a peg can move.": "Seul le disque du haut d'une tige peut bouger.",
+  "A disc never lies on a smaller one.": "Un disque ne va jamais sur un plus petit.",
+  "Two places to go? Choose one of the dashed outlines.": "Deux places possibles ? Choisis l'un des contours en pointillés.",
+  "A tick: this disc is in its place, as in the goal.": "Une coche : ce disque est à sa place, comme sur l'objectif.",
+  "Tap or drag discs to other pegs until they match the goal.": "Touche ou fais glisser les disques vers d'autres tiges pour reproduire l'objectif.",
+  "Move the top disc of that peg": "Déplacer le disque du haut de cette tige",
+  "Move the disc there": "Déplacer le disque de cette tige",
+  "Put the lifted disc back": "Reposer le disque soulevé",
+  "Move the discs until they match the goal.": "Déplace les disques pour reproduire l'objectif."
+}

@@ -1,0 +1,21 @@
+{
+  "fence.board|Loop board. Arrow keys move between cells; W, A, S, D mark the cell's top, left, bottom and right side: line, cross, empty. Backspace undoes.": "Plateau de Boucle. Les flèches passent d'une case à l'autre ; W, A, S, D marquent les côtés haut, gauche, bas et droit de la case : trait, croix, vide. Backspace annule.",
+  "fence.cell|Row {row}, column {col}": "Rangée {row}, colonne {col}",
+  "fence.clue|number {n}": "chiffre {n}",
+  "fence.lines|lines: {sides}": "traits : {sides}",
+  "fence.crosses|crosses: {sides}": "croix : {sides}",
+  "fence.side0|top": "haut",
+  "fence.side1|right": "droite",
+  "fence.side2|bottom": "bas",
+  "fence.side3|left": "gauche",
+  "fence.count|{n} of {total} numbers right": "Chiffres justes : {n} sur {total}",
+  "3 means three sides of that cell have a line.": "3 veut dire que trois côtés de cette case ont un trait.",
+  "0: no lines around it. No number: any number of lines.": "0 : aucun trait autour. Pas de chiffre : le nombre de traits est libre.",
+  "Three lines at one dot is wrong: the loop never forks.": "Trois traits au même point, c'est faux : la boucle ne bifurque jamais.",
+  "Tap a side to switch: line, ✕, empty.": "Touche un côté pour changer : trait, ✕, vide.",
+  "✕ is only your note for \"no line\", never needed.": "✕ n'est qu'une note pour \"pas de trait\", jamais obligatoire.",
+  "Tap or drag between dots to draw one closed loop.": "Touche ou fais glisser entre les points pour tracer une seule boucle fermée.",
+  "Mark the top, left, bottom, right side": "Marquer le côté haut, gauche, bas, droit",
+  "Take the last mark back": "Annuler la dernière marque",
+  "Draw one closed loop. A number is how many sides of its cell are on it.": "Trace une seule boucle fermée. Un chiffre dit combien de côtés de sa case en font partie."
+}

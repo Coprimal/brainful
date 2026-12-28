@@ -1,0 +1,13 @@
+{
+  "latin.board|More or Less board": "Plateau de Plus ou moins",
+  "latin.more|larger than row {row}, column {col}": "plus grand que rangée {row}, colonne {col}",
+  "latin.less|smaller than row {row}, column {col}": "plus petit que rangée {row}, colonne {col}",
+  "Sign": "Signe",
+  "Every row and column holds each number once.": "Chaque rangée et chaque colonne contient chaque chiffre une fois.",
+  "3 is larger than 1: the open side faces the larger number.": "3 est plus grand que 1 : le côté ouvert est tourné vers le plus grand.",
+  "2 is smaller than 4: the tip points at the smaller number.": "2 est plus petit que 4 : la pointe montre le plus petit.",
+  "Write a number, up to the board's size": "Saisir un chiffre, jusqu'à la taille du plateau",
+  "Fill each row and column with 1 to 4 once, so that every sign is true.": "Remplis chaque rangée et chaque colonne avec les chiffres de 1 à 4, une fois chacun, en respectant tous les signes.",
+  "Fill each row and column with 1 to 6 once, so that every sign is true.": "Remplis chaque rangée et chaque colonne avec les chiffres de 1 à 6, une fois chacun, en respectant tous les signes.",
+  "Fill each row and column with 1 to 5 once, so that every sign is true.": "Remplis chaque rangée et chaque colonne avec les chiffres de 1 à 5, une fois chacun, en respectant tous les signes."
+}

@@ -1,0 +1,16 @@
+{
+  "mirror.board|Symmetry board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "Plateau de Symétrie. Un chiffre choisit une pièce, R la tourne, les flèches la déplacent, Enter la pose, Delete l'enlève ; Backspace annule.",
+  "mirror.count|{n} of {total} pieces in place": "Pièces posées : {n} sur {total}",
+  "mirror.wait|All pieces in place, no mirror line yet": "Toutes les pièces sont posées, mais pas encore d'axe de symétrie",
+  "mirror.solved|The shape has a mirror line": "La forme a un axe de symétrie",
+  "mirror.at|Piece {k}, row {row}, column {col}": "Pièce {k}, rangée {row}, colonne {col}",
+  "mirror.fits|fits": "rentre ici",
+  "mirror.not|does not fit": "ne rentre pas ici",
+  "mirror.apart|Almost: every piece has to touch the others along a side.": "Presque : chaque pièce doit toucher les autres par un côté.",
+  "mirror.back|With that piece there, no mirror line is possible, so the hint took it off.": "Avec cette pièce à cet endroit, aucun axe de symétrie n'est possible : l'indice l'a enlevée.",
+  "mirror.other|The hint took a piece off to try another way.": "L'indice a enlevé une pièce pour essayer autrement.",
+  "A mirror line splits a shape into two matching halves.": "Un axe de symétrie coupe une forme en deux moitiés qui se reflètent.",
+  "Use every piece. They touch along sides, not only at corners.": "Utilise toutes les pièces. Elles se touchent par un côté, pas seulement par un coin.",
+  "One mirror line is enough: upright, flat or slanted.": "Un seul axe de symétrie suffit : vertical, horizontal ou diagonal.",
+  "Join all the pieces into one shape that has a mirror line.": "Assemble toutes les pièces en une seule forme qui a un axe de symétrie."
+}
