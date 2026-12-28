@@ -1,0 +1,11 @@
+{
+  "sink.board|Soft Ground board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "Tabuleiro de Chão mole. As setas ou W, A, S e D andam um passo; Backspace desfaz o passo.",
+  "sink.walk|Walked.": "Você andou.",
+  "sink.gem|Took a gem, {n} left.": "Você pegou uma gema. Gemas restantes: {n}.",
+  "sink.sank|The cell you left sank to height {z}.": "A casa de onde você saiu afundou para a altura {z}.",
+  "sink.at|Row {row}, column {col}, height {z}.": "Linha {row}, coluna {col}, altura {z}.",
+  "sink.soft|Soft cell.": "Casa mole.",
+  "With no dots left it is flat and sinks no more.": "Sem pontos, a casa fica rente ao chão e não afunda mais.",
+  "You climb one step at most, never two.": "Você sobe no máximo um degrau, nunca dois.",
+  "Cells with dots sink a step each time you leave them. Take every gem, then reach the flag.": "As casas com pontos afundam um degrau a cada vez que você sai delas. Pegue todas as gemas e depois chegue à bandeira."
+}

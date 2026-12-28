@@ -1,0 +1,13 @@
+{
+  "roll.board|Rolling Die board. Arrow keys or W, A, S, D roll the die one cell; Backspace takes it back.": "Tabuleiro de Dado rolante. As setas ou W, A, S e D rolam o dado uma casa; Backspace desfaz.",
+  "roll.die|{top} on top, {north} up, {south} down, {west} left, {east} right. {n} of {total} marks met.": "{top} no topo, {north} acima, {south} abaixo, {west} à esquerda, {east} à direita. Casas marcadas: {n} de {total}.",
+  "Roll right, and the left side comes up on top.": "Role para a direita, e a face da esquerda vai para o topo.",
+  "A mark counts only with its own number on top.": "Uma casa marcada só conta com o número dela no topo.",
+  "Opposite sides add up to 7, the hidden one too.": "Faces opostas somam 7, inclusive a escondida.",
+  "The die cannot roll onto a dark cell.": "O dado não pode rolar para uma casa escura.",
+  "Roll onto every mark, its number on top.": "Role o dado até cada casa marcada, com o número dela no topo.",
+  "Roll one cell": "Rolar uma casa",
+  "Roll too": "Rolar também",
+  "Take the last roll back": "Desfazer a última jogada",
+  "Roll onto each mark, its number on top.": "Role o dado até cada casa marcada, com o número dela no topo."
+}

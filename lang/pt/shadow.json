@@ -1,0 +1,22 @@
+{
+  "shadow.board|Shadows board. Arrow keys choose a tower, Enter adds a cube, a digit sets the height, Backspace takes one cube away.": "Tabuleiro de Sombras. As setas escolhem uma torre, Enter coloca mais um cubo, um dígito define a altura, Backspace tira um cubo.",
+  "shadow.count|Cubes: {now} / {goal}": "Cubos: {now} / {goal}",
+  "shadow.over.one|Both shadows fit. Now do it with 1 cube fewer.": "As duas sombras estão certas. Agora faça com 1 cubo a menos.",
+  "shadow.over.other|Both shadows fit. Now do it with {n} cubes fewer.": "As duas sombras estão certas. Agora faça com {n} cubos a menos.",
+  "shadow.at|Row {row}, column {col}: {h}.": "Linha {row}, coluna {col}: {h}.",
+  "shadow.empty|stays empty": "fica vazia",
+  "shadow.wants|Its row wants {side}, its column {front}.": "A linha dela pede {side}, a coluna pede {front}.",
+  "Stack cubes until both shadows fill their outlines.": "Empilhe cubos até as duas sombras preencherem seus contornos.",
+  "The tallest tower of a line makes its shadow, on both walls.": "A torre mais alta de cada linha ou coluna faz a sombra, nas duas paredes.",
+  "Tap a tower for one more cube; a full one starts over.": "Toque em uma torre para mais um cubo; a cheia volta a ter um.",
+  "Hold a tower, or Shift-click it, to take a cube away.": "Segure uma torre, ou clique nela com Shift, para tirar um cubo.",
+  "Each tower keeps one cube or more; bare floor stays bare.": "Cada torre fica com pelo menos um cubo; casa vazia continua vazia.",
+  "Use exactly as many cubes as the number above asks for.": "Use exatamente a quantidade de cubos pedida acima.",
+  "The small plan shows each tower's height. Tap it too.": "O mapa pequeno mostra a altura de cada torre. Dá para tocar nele também.",
+  "Turn the board to look behind tall towers.": "Gire o tabuleiro para olhar atrás das torres altas.",
+  "Choose a tower": "Escolher uma torre",
+  "Add a cube": "Colocar mais um cubo",
+  "Set the tower's height": "Definir a altura da torre",
+  "Take one cube away": "Tirar um cubo",
+  "Stack cubes until both shadows fill their outlines, with as few cubes as possible.": "Empilhe cubos até as duas sombras preencherem seus contornos, com o mínimo de cubos possível."
+}

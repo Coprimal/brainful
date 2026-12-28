@@ -1,0 +1,11 @@
+{
+  "patch.board|Shapes board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "Tabuleiro de Formas. Um dígito escolhe uma peça; R gira, as setas movem, Enter solta e Delete tira essa peça; Backspace desfaz.",
+  "patch.count|{n} of {total} pieces in place": "Peças no lugar: {n} de {total}",
+  "patch.at|Piece {k}, row {row}, column {col}": "Peça {k}, linha {row}, coluna {col}",
+  "patch.fits|fits": "cabe",
+  "patch.not|does not fit": "não cabe",
+  "patch.back|The rest could not be filled around that piece, so the hint took it off.": "Não dava para preencher o resto com aquela peça ali, então a dica a tirou.",
+  "patch.other|The hint took a piece off to try another way.": "A dica tirou uma peça para tentar de outro jeito.",
+  "Fill the whole shape. Pieces never overlap.": "Preencha a forma toda. As peças nunca se sobrepõem.",
+  "Fill the whole shape with the pieces.": "Preencha a forma toda com as peças."
+}

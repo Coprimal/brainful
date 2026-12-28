@@ -1,0 +1,11 @@
+{
+  "twist.board|Turning Blocks board. Arrow keys move the frame from block to block; Enter turns the block clockwise, Shift and Enter the other way. Backspace takes the last turn back.": "Tabuleiro de Blocos giratórios. As setas levam a moldura de um bloco a outro; Enter gira o bloco no sentido horário, Shift e Enter para o outro lado. Backspace desfaz o último giro.",
+  "twist.at|block {row}, {col}": "bloco {row}, {col}",
+  "twist.turn|Turn block {row}, {col} clockwise": "Girar o bloco {row}, {col} no sentido horário",
+  "Tap a dot: the four cells around it turn clockwise.": "Toque em um ponto: as quatro casas em volta giram no sentido horário.",
+  "Or drag around the dot to turn them either way.": "Ou arraste em volta do ponto para girá-las para qualquer lado.",
+  "Turn blocks of four cells. Make the board match the goal.": "Gire blocos de quatro casas. Deixe o tabuleiro igual ao objetivo.",
+  "Go to another block": "Ir para outro bloco",
+  "Turn it clockwise": "Girar no sentido horário",
+  "Turn blocks of four until the board matches the goal.": "Gire blocos de quatro casas até o tabuleiro ficar igual ao objetivo."
+}

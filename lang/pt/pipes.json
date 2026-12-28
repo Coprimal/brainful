@@ -1,0 +1,19 @@
+{
+  "pipes.board|Pipes board": "Tabuleiro de Canos",
+  "pipes.cell|Row {row}, column {col}, open {sides}": "Linha {row}, coluna {col}, aberta {sides}",
+  "pipes.side0|up": "para cima",
+  "pipes.side1|right": "para a direita",
+  "pipes.side2|down": "para baixo",
+  "pipes.side3|left": "para a esquerda",
+  "pipes.source|source": "fonte",
+  "pipes.wet|has water": "com água",
+  "pipes.dry|dry": "seca",
+  "pipes.leak|leaks": "com vazamento",
+  "pipes.count|{n} of {total} tiles have water": "Peças com água: {n} de {total}",
+  "Water runs where two open ends meet.": "A água corre onde duas pontas abertas se encontram.",
+  "A red dot is a leak: that end meets nothing.": "Ponto vermelho é vazamento: essa ponta não se liga a nada.",
+  "Tap a tile to turn it. Bring water to every tile.": "Toque em uma peça para girá-la. Leve água a todas as peças.",
+  "Move between tiles": "Ir de uma peça a outra",
+  "Turn the tile": "Girar a peça",
+  "Turn the pipes until water reaches every tile and no end is left open.": "Gire os canos até a água chegar a todas as peças, sem deixar nenhuma ponta aberta."
+}

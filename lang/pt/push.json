@@ -1,0 +1,10 @@
+{
+  "push.board|Crates board. Arrow keys or W, A, S, D walk one step and push a crate ahead; Backspace takes it back.": "Tabuleiro de Caixas. As setas ou W, A, S e D andam um passo e empurram a caixa da frente; Backspace desfaz o passo.",
+  "push.count|{n} of {total} crates on a spot": "Caixas no lugar: {n} de {total}",
+  "push.back|The way on from there is unclear, so the hint went back to an earlier step.": "Dali não estava claro como seguir, então a dica voltou a um passo anterior.",
+  "push.dead|No way to finish from here. Undo or reset.": "Daqui não dá mais para terminar. Desfaça ou recomece.",
+  "Two crates in a row do not move.": "Duas caixas em fila não se movem.",
+  "A crate against a wall does not move.": "Uma caixa contra a parede não se move.",
+  "Push every crate onto a spot. You cannot pull.": "Empurre cada caixa para uma casa marcada. Não dá para puxar.",
+  "Push every crate onto a marked spot.": "Empurre cada caixa para uma casa marcada."
+}
