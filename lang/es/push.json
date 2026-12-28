@@ -2,7 +2,7 @@
   "push.board|Crates board. Arrow keys or W, A, S, D walk one step and push a crate ahead; Backspace takes it back.": "Tablero de Cajas. Las flechas o W, A, S, D dan un paso y empujan la caja de delante; Backspace lo deshace.",
   "push.count|{n} of {total} crates on a spot": "Cajas en casillas marcadas: {n} de {total}",
   "push.back|The way on from there is unclear, so the hint went back to an earlier step.": "Desde ahí no está claro cómo seguir, así que la pista volvió a un paso anterior.",
-  "push.dead|No way to finish from here. Undo or reset.": "Desde aquí ya no se puede resolver. Deshaz o reinicia.",
+  "push.dead|No way to finish from here. Undo or reset.": "Ya no tiene solución. Deshaz o reinicia.",
   "Two crates in a row do not move.": "Dos cajas seguidas no se mueven.",
   "A crate against a wall does not move.": "Una caja contra una pared no se mueve.",
   "Push every crate onto a spot. You cannot pull.": "Lleva cada caja a una casilla marcada. Solo puedes empujarlas.",

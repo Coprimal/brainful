@@ -7,7 +7,7 @@
   "gates.shuts|Gate {label}: open, steps until it shuts: {n}": "Portón {label}: abierto, pasos hasta que se cierre: {n}",
   "gates.opens|Gate {label}: shut, steps until it opens: {n}": "Portón {label}: cerrado, pasos hasta que se abra: {n}",
   "gates.glass|Hourglass: sets the clock to {n}": "Reloj de arena: pone el reloj en {n}",
-  "gates.dead|No way to the exit from here. Undo or reset.": "Desde aquí ya no se puede llegar a la salida. Deshaz o reinicia.",
+  "gates.dead|No way to the exit from here. Undo or reset.": "Ya no se llega a la salida. Deshaz o reinicia.",
   "Gates": "Portones",
   "Hourglass": "Reloj de arena",
   "You are the dot. Reach the flag to win.": "Eres el punto. Llega a la bandera para ganar.",

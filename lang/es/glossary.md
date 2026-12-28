@@ -9,6 +9,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 - The player has no gender: "persona", "otra persona", "el resto", "todo el mundo", "quienes juegan". Never "jugador" or "usuario".
 - A number that may be 1 stands after a colon or a "×": "Puertas abiertas: {n}", "Estrellas ×{n}".
 - A button, a tab or a page named in a sentence has its exact words in quotes: "Tu opinión", "Empezar", "Comunidad", "Ajustes".
+- The keys have the names on the caps that the page shows: Space, Enter, Backspace, Shift. Never "barra espaciadora".
 - "todavía", not "aún". "solo" without an accent. A percent sign right behind its number (63%), as the code writes it.
 
 ## The site
@@ -106,6 +107,8 @@ The words of this language: use the same one everywhere. The rules for all langu
 | Got it | Entendido |
 | Surprise me | Sorpréndeme |
 | Feedback | Tu opinión |
+| Run / Stop / Step (Robot) | Ejecutar / Detener / Un paso |
+| Wait (Past Self) | Espera (a noun: "Esperar" is too wide for the button in the guide) |
 
 ## The account
 
@@ -134,7 +137,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | title / Untitled | título / Sin título |
 | test play | prueba; the button: Probar |
 | the check | la comprobación |
-| clue (a number or mark that the level gives) | dato (never "pista") |
+| clue (a number or mark that the level gives) | dato (never "pista"); a board that reads out one cell says "número {n}" |
 | edits, changes | cambios |
 | duplicate / a copy | duplicar / una copia |
 | width / height | ancho / alto |
@@ -165,7 +168,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | cell | casilla |
 | row | fila |
 | column | columna |
-| layer | capa |
+| layer: left / right / back / front / top / lowest / middle | capa: izquierda / derecha / trasera / delantera / de arriba / de abajo / central |
 | corner / edge | esquina / borde |
 | digit / number | cifra / número |
 | given (a digit that is there from the start) | cifra fija |
@@ -181,7 +184,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | acorn | bellota |
 | basket | cesta |
 | cube | cubo |
-| side (of a cube) | cara |
+| side (of a cube, of a pyramid) / side (of a crate, of a cell, of a flat shape) | cara / lado |
 | block | bloque |
 | plate (pressed by standing on it) | placa |
 | lift | elevador |
@@ -198,19 +201,64 @@ The words of this language: use the same one everywhere. The rules for all langu
 | key (opens something) / key (of the keyboard) | llave / tecla |
 | arrow, the arrow keys | flecha, las flechas |
 | mark (moved with the arrows) | marca |
-| sign (of a color, of a plate and its lifts) | símbolo |
+| sign (of a color, of a plate and its lifts) / sign (< and >) | símbolo / signo |
 | circle / diamond / triangle / cross | círculo / rombo / triángulo / cruz |
 | step (of height) | escalón |
 | step (walked) | paso |
 | height | altura |
 | pit, hole, drop (a crate falls in and fills it) | foso |
-| gap (between the arms of a turntable) | hueco |
-| hole (drilled through) | agujero |
-| gate | portón |
+| gap, slot, empty place (where something goes) | hueco |
+| hole (drilled through; where a peg can stand) | agujero |
+| gate: open / shut | portón: abierto / cerrado |
 | cell with dots (it sinks) | casilla con puntos |
 | the ways (where one can go) | los caminos |
 | that way, this way | en esa dirección, en esta dirección |
 | beside you / under you | a tu lado / bajo tus pies |
+| start / entrance / exit | inicio / entrada / salida |
+| wall / floor / tower / door | pared / suelo / torre / puerta |
+| marked cell, marked spot | casilla marcada |
+| path (drawn or walked) / tour (of the knight) | camino / ruta |
+| dead end / junction | callejón sin salida / bifurcación |
+| loop / it forks | bucle / se ramifica |
+| line / dot / ring | línea / punto / aro |
+| outline / dashed outline | contorno / contorno punteado |
+| frame / framed row | marco / fila enmarcada |
+| faint (a line, a copy) / pale (ink) | tenue / pálida |
+| clockwise / counterclockwise | en sentido horario / en sentido antihorario |
+| switch (a choice of two) / knob (that one pulls) | selector / control |
+| hourglass | reloj de arena |
+| fan that stands still | ventilador apagado |
+| sticker | cuadrado (Color Cube), triángulo (Color Pyramid) |
+| tip (of a pyramid, of a cone) | punta |
+| solid / plane / cut (Slices) | sólido / plano / corte |
+| picture / filling / size / number / direction (Missing Picture) | imagen / relleno / tamaño / cantidad / dirección |
+| row / step from number to number (Next Number) | serie / paso |
+| box (Sudoku) | bloque |
+| region (Gems) | zona |
+| even number | número par |
+| mirror line | eje de simetría |
+| disc (Tower of Hanoi) | disco |
+| gear / motor / bell / tray / stuck | engranaje / motor / campana / bandeja / atascado |
+| lantern / lit / dark | farol / encendido / apagado |
+| pillar / mirror / crystal / tube (Light Beam) | pilar / espejo / cristal / tubo |
+| ship / water / wave (Fleet) | barco / agua / ola |
+| mine / closed / safe | mina / cerrada / segura |
+| ink / drop | tinta / gota |
+| under water / dry again / gauge | bajo el agua / en seco / medidor |
+| source / leak (Pipes) | fuente / fuga |
+| boat / bank / oar | barca / orilla / remo |
+| rope / burst sign | cuerda / símbolo de estallido |
+| ball (Bounce) | pelota |
+| pin / its room | pasador / sala |
+| weight / scale / pan | pesa / balanza / platillo |
+| die | dado |
+| program / command | programa / comando |
+| round / tick / your copy (Past Self) | ronda / turno / tu copia |
+| square: flat / raised / it lights up (Flashback) | casilla: plana / en relieve / se enciende |
+| time / the past / the present / sapling (Then and Now) | época / el pasado / el presente / brote |
+| the two walkers: one / the other / whoever | los dos: uno / el otro / quien |
+| king / queen / rook / bishop / knight / pawn | rey / dama / torre / alfil / caballo / peón |
+| White / Black / check / checkmate / a draw | las blancas / las negras / jaque / jaque mate / tablas |
 
 ## What one does
 
@@ -226,34 +274,62 @@ The words of this language: use the same one everywhere. The rules for all langu
 | walk, walk one step | caminar, dar un paso |
 | climb | subir |
 | go down | bajar |
-| push | empujar |
-| glide (on the wind) | planear |
+| push / a push | empujar / un empujón |
+| glide (on the wind) / a glide / land | planear / un planeo / aterrizar |
 | sink | hundirse |
-| jump / a jump | saltar / un salto |
+| jump / a jump / land on (a cell) | saltar / un salto / caer en |
 | carry along (a lift, a turntable) | llevar consigo |
 | turn / a turn / a quarter turn | girar / un giro / un cuarto de vuelta |
 | turn left / right / up / down | girar a la izquierda / a la derecha / hacia arriba / hacia abajo |
 | turn the other way | girar en sentido contrario |
 | take the last move (step, turn) back, undo | deshacer la última jugada (el último paso, el último giro) |
+| a tap / long press / right-click | un toque / toque largo / clic derecho |
+| step onto / step off / press (a plate, by standing on it) | pisar / salir de / presionar |
+| block the way | bloquear el camino (where "camino" is the drawn path: el paso) |
+| match the goal | quedar como en la meta |
+| it fits (a piece) / no room | encaja / no cabe |
+| break / keep a rule | romper / cumplir una regla |
+| cross out (a card) | tachar |
+| set / take away (a flag, a note) | poner / quitar |
+| fill / a run (Pixel) | rellenar / un grupo |
+| flip (a lantern) | cambiar |
+| spread (ink) | extenderse |
+| pull / push away (a magnet) | atraer / repeler |
+| pull a pin | quitar un pasador |
+| blow (a bubble) / blow (a fan) / start a fan | inflar / soplar / encender un ventilador |
+| lift (a bubble, a fan) / lift (the water) | subir / levantar |
+| let the water in / out | dejar entrar / dejar salir el agua |
+| throw (a spring) / bounce / a bounce | lanzar / rebotar / un rebote |
+| roll (the die) | rodar |
+| row (a boat) | remar |
+| go back (a crate, to its old place) | volver |
 
 ## What the boards say alike
 
-These sentences are in `site.json`. A type that says nearly the same uses the same words.
+Most of these sentences are in `site.json`. A type that says nearly the same uses the same words.
 
 | English | Español |
 | --- | --- |
 | The same as the arrows (a row of keys) | Igual que las flechas |
 | Move between cells (a row of keys) | Moverse entre las casillas |
 | Choose a cell (a row of keys) | Elegir una casilla |
-| No way to finish from here. Undo or reset. | Desde aquí ya no se puede resolver. Deshaz o reinicia. |
+| No way to finish from here. Undo or reset. | Ya no tiene solución. Deshaz o reinicia. (There is one line for it on a phone: about 40 letters.) |
+| No way on from here. | Ya no se puede seguir. |
 | ... so the hint went back a little. | ... así que la pista retrocedió un poco. |
 | {n} of {all} right | {n} de {all} bien |
 | Basics / Your task / Way back (tabs of a guide) | Lo básico / Tu misión / Regreso |
+| Turn the board left or right (a row of keys) | Girar el tablero a izquierda o derecha |
+| Walked. / Took a gem, {n} left. | Diste un paso. / Recogiste una gema. Gemas restantes: {n}. |
+| only your note, never needed | es solo tu nota: nunca hace falta |
 
 ## One English word, two in Spanish
 
 | English | Español |
 | --- | --- |
 | Now | Hoy (Then and Now: the board of today; "Then" is Ayer), Ahora (Number Pyramid: what a row makes so far) |
-| Target | Meta (Number Pyramid), Objetivo (Sum Hunt: the sum to find) |
+| Target | Meta (Number Pyramid: the number a row must make; a longer word has no room there), Objetivo (Sum Hunt: the sum to find) |
 | peg | eje (Gears), poste (Tower of Hanoi), ficha (Last Peg) |
+| shape | figura (the thing itself), forma (how it looks, beside its color, size or turn) |
+| tile | pieza (Pipes), ficha (Sliding Tiles) |
+| turn | giro (of a thing), turno ("Tu turno") |
+| {n} days ago | {n} días atrás (it begins with the number, so it fits alone and inside a sentence) |

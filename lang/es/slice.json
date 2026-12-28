@@ -6,7 +6,7 @@
   "A cone cut level gives a circle.": "Un cono cortado en horizontal da un círculo.",
   "Cut upright through its tip, it gives a triangle.": "Cortado en vertical por la punta, da un triángulo.",
   "Each flat side the plane crosses gives one straight edge.": "Cada cara plana que corta el plano da un lado recto.",
-  "Size and turn do not matter, only the shape.": "El tamaño y el giro no importan, solo la figura.",
+  "Size and turn do not matter, only the shape.": "El tamaño y el giro no importan, solo la forma.",
   "Turn the solid to see how the plane lies.": "Gira el sólido para ver cómo está el plano.",
   "The last pick checks all: how many are right, not which.": "La última elección comprueba todo: cuántas están bien, no cuáles.",
   "Hints outline the cut, then take one half away.": "Las pistas dibujan el contorno del corte y luego quitan una mitad.",
@@ -34,5 +34,5 @@
   "{n} edges, {list} long": "{n} lados, con longitudes {list}",
   "Curved all round, {w} wide, {h} high": "Curva por todas partes, {w} de ancho, {h} de alto",
   "Curved, with a straight edge, {w} wide, {h} high": "Curva, con un lado recto, {w} de ancho, {h} de alto",
-  "What shape does each cut have? Size and turn do not matter.": "¿Qué figura forma cada corte? El tamaño y el giro no importan."
+  "What shape does each cut have? Size and turn do not matter.": "¿Qué forma tiene cada corte? El tamaño y el giro no importan."
 }

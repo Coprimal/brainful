@@ -1,8 +1,8 @@
 {
   "shadow.board|Shadows board. Arrow keys choose a tower, Enter adds a cube, a digit sets the height, Backspace takes one cube away.": "Tablero de Sombras. Las flechas eligen una torre, Enter añade un cubo, una cifra fija la altura, Backspace quita un cubo.",
   "shadow.count|Cubes: {now} / {goal}": "Cubos: {now} / {goal}",
-  "shadow.over.one|Both shadows fit. Now do it with 1 cube fewer.": "Las dos sombras encajan. Ahora hazlo con 1 cubo menos.",
-  "shadow.over.other|Both shadows fit. Now do it with {n} cubes fewer.": "Las dos sombras encajan. Ahora hazlo con {n} cubos menos.",
+  "shadow.over.one|Both shadows fit. Now do it with 1 cube fewer.": "Las sombras encajan. Usa 1 cubo menos.",
+  "shadow.over.other|Both shadows fit. Now do it with {n} cubes fewer.": "Las sombras encajan. Usa {n} cubos menos.",
   "shadow.at|Row {row}, column {col}: {h}.": "Fila {row}, columna {col}: {h}.",
   "shadow.empty|stays empty": "queda vacía",
   "shadow.wants|Its row wants {side}, its column {front}.": "Su fila pide {side}; su columna, {front}.",

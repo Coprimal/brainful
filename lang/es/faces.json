@@ -1,5 +1,5 @@
 {
-  "faces.board|Color Cube board. Arrow keys move the mark from sticker to sticker, Shift and an arrow turns its layer that way, Backspace takes the last turn back.": "Tablero de Cubo de colores. Las flechas mueven la marca de un cuadro a otro, Shift y una flecha giran su capa en esa dirección, Backspace deshace el último giro.",
+  "faces.board|Color Cube board. Arrow keys move the mark from sticker to sticker, Shift and an arrow turns its layer that way, Backspace takes the last turn back.": "Tablero de Cubo de colores. Las flechas mueven la marca de un cuadrado a otro, Shift y una flecha giran su capa en esa dirección, Backspace deshace el último giro.",
   "faces.x.low|Left layer": "Capa izquierda",
   "faces.x.middle|Middle layer between left and right": "Capa central entre la izquierda y la derecha",
   "faces.x.high|Right layer": "Capa derecha",
@@ -26,8 +26,8 @@
   "faces.side4|bottom": "cara de abajo",
   "faces.side5|top": "cara de arriba",
   "Turn the layers until each side has one color.": "Gira las capas hasta que cada cara tenga un solo color.",
-  "Drag a square: its layer goes along.": "Arrastra un cuadro: su capa gira con él.",
-  "Or tap a square, then an arrow.": "O toca un cuadro y luego una flecha.",
+  "Drag a square: its layer goes along.": "Arrastra un cuadrado: su capa gira con él.",
+  "Or tap a square, then an arrow.": "O toca un cuadrado y luego una flecha.",
   "The middle layers turn as well.": "Las capas centrales también giran.",
   "Drag beside the cube to look from elsewhere.": "Arrastra fuera del cubo para verlo desde otro lado.",
   "The small picture shows the three sides at the back.": "La imagen pequeña muestra las tres caras de atrás.",

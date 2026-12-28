@@ -4,7 +4,7 @@
   "pegs.hole|empty hole": "agujero vacío",
   "pegs.left|{n} pegs left": "Quedan {n} fichas",
   "pegs.leftOne|Just one peg left": "Solo queda una ficha",
-  "pegs.dead|No way to finish from here. Undo or reset.": "Desde aquí ya no se puede resolver. Deshaz o reinicia.",
+  "pegs.dead|No way to finish from here. Undo or reset.": "Ya no tiene solución. Deshaz o reinicia.",
   "pegs.back|A single peg can't be left from there, so the hint went back.": "Desde ahí no se podía dejar una sola ficha, así que la pista retrocedió.",
   "Jump a neighbor into the empty hole behind; it comes off.": "Salta sobre una ficha vecina hasta el agujero vacío de detrás para quitarla.",
   "It jumps up, down, left or right. Tap a ring to choose.": "Puede saltar en cuatro direcciones. Toca un aro para elegir.",

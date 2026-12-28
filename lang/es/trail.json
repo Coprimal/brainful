@@ -4,7 +4,7 @@
   "trail.numbers|Numbers": "Números",
   "trail.walls|Walls": "Paredes",
   "trail.pathHow|Drag through the cells to draw. Go back to shorten the path.": "Arrastra por las casillas para dibujar. Retrocede para acortar el camino.",
-  "trail.numbersHow|Tap a cell on the path to add or remove its number. Both ends keep theirs.": "Toca una casilla del camino para añadir o quitar su número. Los dos extremos siempre conservan el suyo.",
+  "trail.numbersHow|Tap a cell on the path to add or remove its number. Both ends keep theirs.": "Toca una casilla del camino para añadir o quitar su número. Los extremos lo conservan.",
   "trail.wallsHow|Tap the line between two cells to add or remove a wall.": "Toca la línea entre dos casillas para añadir o quitar una pared.",
   "trail.wallsKeys|Keys: Shift + arrow.": "Teclas: Shift + flecha.",
   "trail.several|There is another way. Add a number where the lines part.": "Hay otro camino posible. Añade un número donde las líneas se separan.",

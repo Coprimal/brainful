@@ -14,7 +14,7 @@
   "pin.taken|Gem taken.": "Gema recogida.",
   "pin.back|One pull taken back.": "Jugada deshecha.",
   "pin.hint|Pull the marked pin.": "Quita el pasador marcado.",
-  "pin.noway|No way on from here. Undo to go back.": "Desde aquí no se puede seguir. Deshaz para retroceder.",
+  "pin.noway|No way on from here. Undo to go back.": "Ya no se puede seguir. Deshaz un poco.",
   "pin.burnt|The acorn burned": "La bellota se quemó",
   "pin.basket|The basket burned": "La cesta se quemó",
   "pin.gone|The acorn is gone": "La bellota se perdió",

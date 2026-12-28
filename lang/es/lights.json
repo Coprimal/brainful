@@ -9,7 +9,7 @@
   "lights.taps|Taps: {n}": "Toques: {n}",
   "lights.left|{n} taps left": "Quedan {n} toques",
   "lights.leftOne|1 tap left": "Queda 1 toque",
-  "lights.cap|No taps left. Undo or reset to try again.": "No quedan toques. Deshaz o reinicia para volver a intentarlo.",
+  "lights.cap|No taps left. Undo or reset to try again.": "No quedan toques. Deshaz o reinicia.",
   "lights.stuck|The goal can't be reached with the taps left. Undo or reset.": "Con los toques que quedan ya no se puede llegar a la meta. Deshaz o reinicia.",
   "A tap flips a lantern and its four neighbours": "Un toque cambia un farol y sus cuatro vecinos",
   "Light the board to match the goal": "Deja el tablero como en la meta",
