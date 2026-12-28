@@ -25,7 +25,7 @@ const NEAREST: Readonly<Record<Difficulty, readonly Difficulty[]>> = {
  * The band nearest to `first` that `checkLevel` accepts for this level. When
  * there is none it is `first`, and `pnpm levels:check` says what is wrong.
  */
-function allowedBand(file: LevelSource, first: Difficulty): Difficulty {
+export function allowedBand(file: LevelSource, first: Difficulty): Difficulty {
   const lt = levelType(file.type);
   const data = lt?.schema.safeParse(file.data);
   if (!lt || !data?.success) return first;

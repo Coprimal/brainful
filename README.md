@@ -155,6 +155,47 @@ and hides the difficulty. Give them all the same `difficulty`: the order, the
 numbers and the stars still follow it. The answers go into `verdicts/` here all
 the same.
 
+### Generated levels
+
+There are two stores. The levels made by hand are the files in `levels/`. The
+ones made by programs are rows of the `levels` table in D1 and never enter git.
+The id and the number tell them apart: a generated level has an id such as
+`gen-slide-0001` and a `no` from 101 on; no file has either
+(`pnpm levels:check`).
+
+```sh
+pnpm levels:load <folder> --dry-run      # shows the plan, writes nothing
+pnpm levels:load <folder> --publish 100  # loads them, publishes 100 per type
+pnpm levels:export <file>                # backup of every row, outside git
+```
+
+- A load reads `<folder>/levels/<type>/<id>.json`: level files with an `effort`
+  and without `no`, `added`, `difficulty` and `hints`. One bad file, or a board
+  another level has, stops it before anything is written. A load that stopped
+  half way can run again: levels that are there already are skipped.
+- The band comes from the rank by `effort` among all generated levels of the
+  type: the lowest 20 % are easy, the highest 30 % hard, the rest medium, or the
+  nearest band the checks allow. It is set at the load and never again, also not
+  by a later batch.
+- Without `--publish` every level waits in the reserve (`added` is empty).
+  `--publish` only counts for a type that has no published generated level yet.
+- Both commands use the local database. `BRAINFUL_STATE=<folder>` in front, also
+  of `pnpm db:local`, takes another one, to try a load on.
+  `--remote <database-id>` takes one at Cloudflare.
+
+A published row is frozen: triggers refuse to change or delete it. If a
+published level turns out broken, write a migration for it that
+
+1. drops the three triggers `levels_frozen_update`, `levels_frozen_delete` and
+   `levels_frozen_insert`;
+2. changes the row, and with another board also its `key` (`boardHash` in
+   `scripts/level-batch.ts`);
+3. creates the three triggers again, as they are in
+   `migrations/0016_levels.sql`;
+4. rebuilds the type's row in `level_lists`, which holds copies: the two
+   statements of `refresh` in `src/core/level-rows.ts`, with the type in place
+   of `?1`.
+
 ## Doors
 
 Every player opens the same doors in the same order, one after another. Behind

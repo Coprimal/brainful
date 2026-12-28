@@ -9,8 +9,10 @@ import type { Answer } from "./vote.ts";
 /** How far the guesses of a type spread. */
 const SPREAD = 0.7;
 
-/** Below -EDGE a guess is easy, above EDGE hard. */
-const EDGE = 0.3;
+/** Below this guess a level is easy: the 20 % mark of the guesses of a type. */
+const EASY_BELOW = -0.59;
+/** Above this one it is hard: the 70 % mark. */
+const HARD_ABOVE = 0.37;
 
 /** The guess for a level known only by its band. */
 const MIDDLE: Readonly<Record<Difficulty, number>> = {
@@ -60,12 +62,16 @@ type Guessable = {
   type: string;
   difficulty?: Difficulty;
   effort?: number;
+  /** Worked out before, when the level was loaded. */
+  guess?: number;
 };
 
 /**
  * The machine's first guess of how hard each level is, by ID: from its rank by
  * `effort` within its type, else the middle of its band. Only the rank counts,
- * because each type measures its effort in its own unit.
+ * because each type measures its effort in its own unit. A level that carries a
+ * guess keeps it, since this list may be smaller than the one it was ranked in;
+ * its effort still counts for the ranks of the others.
  */
 export function guesses(levels: readonly Guessable[]): Map<string, number> {
   const efforts = new Map<string, number[]>();
@@ -76,7 +82,8 @@ export function guesses(levels: readonly Guessable[]): Map<string, number> {
     efforts.set(type, ofType);
   }
   return new Map(
-    levels.map(({ id, type, difficulty, effort }) => {
+    levels.map(({ id, type, difficulty, effort, guess }) => {
+      if (guess !== undefined) return [id, guess];
       if (effort === undefined) return [id, MIDDLE[difficulty ?? "medium"]];
       const ofType = efforts.get(type) ?? [];
       const below = ofType.filter((e) => e < effort).length;
@@ -208,8 +215,8 @@ export function fitLevels(
 }
 
 export function bandOf(guess: number): Difficulty {
-  if (guess < -EDGE) return "easy";
-  return guess > EDGE ? "hard" : "medium";
+  if (guess < EASY_BELOW) return "easy";
+  return guess > HARD_ABOVE ? "hard" : "medium";
 }
 
 /** The skill of a player who is new to a type: a little below its middle. */

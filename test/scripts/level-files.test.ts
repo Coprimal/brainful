@@ -76,7 +76,10 @@ describe("withBands", () => {
     const direct = real.map((l) => levelType("fence")?.direct?.(l.data));
     expect(new Set(direct)).toEqual(new Set([true, false]));
     const lowest = real.map((l) => source(l.id, { data: l.data, effort: 1 }));
-    const others = real.map((l, i) => source(`${l.id}-x`, { effort: 2 + i }));
+    // Four more per real level, so that the lowest are the lowest fifth.
+    const others = [...real, ...real, ...real, ...real].map((_, i) =>
+      source(`x-${i}`, { effort: 2 + i }),
+    );
     expect(bands([...lowest, ...others]).slice(0, real.length)).toEqual(
       direct.map((d) => (d ? "easy" : "medium")),
     );

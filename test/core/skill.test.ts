@@ -48,6 +48,18 @@ test("a level without an effort gets the middle of its band", () => {
   expect([...found.values()]).toEqual([-0.68, 0, 0.68, 0, 0]);
 });
 
+test("a fifth is easy, three tenths hard, and a stored guess stays", () => {
+  const levels = byEffort(Array.from({ length: 100 }, (_, i) => i));
+  const found = guesses(levels);
+  const bands = [...found.values()].map(bandOf);
+  const count = (band: string) => bands.filter((b) => b === band).length;
+  expect(["easy", "medium", "hard"].map(count)).toEqual([20, 50, 30]);
+
+  const stored = levels.map((l, i) => (i === 0 ? { ...l, guess: 0.25 } : l));
+  // The other levels are ranked as before.
+  expect(guesses(stored)).toEqual(new Map(found).set("maze-0", 0.25));
+});
+
 const plays = (id: string, starts: number, solves: number) => ({
   id,
   starts,
@@ -99,7 +111,7 @@ test("the first report among equal guesses moves its level a little", () => {
   expect(d).toBeLessThan(1);
 });
 
-/** Every quarter from -4 to 4, hardest first; the easy ones end at -0.5. */
+/** Every quarter from -4 to 4, hardest first; the easy ones end at -0.75. */
 const ladder = Array.from({ length: 33 }, (_, i) => {
   const d = 4 - i / 4;
   return { id: `d${d}`, difficulty: bandOf(d), d, n: 0 };
@@ -108,7 +120,7 @@ const ladder = Array.from({ length: 33 }, (_, i) => {
 test("a new player gets the easiest easy level, without one the formula", () => {
   expect(pick(ladder, START, 0)?.d).toBe(-4);
   const others = ladder.filter((l) => l.difficulty !== "easy");
-  expect(pick(others, START, 0)?.d).toBe(-0.25); // nearest to a 75% chance
+  expect(pick(others, START, 0)?.d).toBe(-0.5); // nearest to a 75% chance
   expect(pick([], START, 0)).toBeUndefined();
 });
 

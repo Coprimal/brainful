@@ -17,6 +17,8 @@
     "db:seed": "node scripts/seed-players.ts",
     "iq:report": "node scripts/iq-report.ts",
     "levels:check": "node scripts/check-levels.ts",
+    "levels:export": "node scripts/export-levels.ts",
+    "levels:load": "node scripts/load-levels.ts",
     "levels:stamp": "node scripts/stamp-levels.ts",
     "levels:verdicts": "node scripts/list-verdicts.ts"
   },

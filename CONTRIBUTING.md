@@ -64,7 +64,7 @@ A small board alone does not make a level easy: solve it yourself by these steps
 
 For the types that estimate it (`stroke`, `trail`, `nonogram`, `maze`), the check also prints a notice when your label is not the estimate's. It is a hint to look again, never a failure: only the one of `stroke`, the number of lines, has been compared with what a person said, and that person mostly looked at the solutions. In a file you write, you may set the label by hand; a level drawn on `/create` gets the estimate as its label.
 
-A level without a `difficulty` gets it from its `effort`: of all levels of the type that have one, the lowest third is easy, the highest third hard, the rest medium. If the checks refuse that label, for example easy on a level that needs a guess, it gets the nearest one they allow. A level with neither field starts from medium. `pnpm levels:stamp` writes the label into the file once, and it never changes after that.
+A level without a `difficulty` gets it from its `effort`: of all levels of the type that have one, the lowest 20 % are easy, the highest 30 % hard, the 50 % between them medium. If the checks refuse that label, for example easy on a level that needs a guess, it gets the nearest one they allow. A level with neither field starts from medium. `pnpm levels:stamp` writes the label into the file once, and it never changes after that.
 
 For levels made by a program:
 

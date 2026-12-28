@@ -9,8 +9,12 @@ import { Miniflare } from "miniflare";
 export const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const CONFIG = join(ROOT, "cloudflare.config.ts");
 // vite.config.ts pins the plugin's persistState to .cloudflare/state, and the
-// plugin keeps its Miniflare state in `v3/` below it.
-const PERSIST = join(ROOT, ".cloudflare", "state", "v3");
+// plugin keeps its Miniflare state in `v3/` below it. BRAINFUL_STATE names
+// another folder, for a database to try things on.
+const PERSIST = join(
+  process.env.BRAINFUL_STATE || join(ROOT, ".cloudflare", "state"),
+  "v3",
+);
 
 function fail(msg: string): never {
   console.error(`local D1: ${msg}`);
