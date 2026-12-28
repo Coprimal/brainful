@@ -7,7 +7,7 @@
   "pegs.dead|No way to finish from here. Undo or reset.": "D'ici, impossible de finir. Annule ou recommence.",
   "pegs.back|A single peg can't be left from there, so the hint went back.": "De là, impossible de ne garder qu'un pion : l'indice est revenu en arrière.",
   "Jump a neighbor into the empty hole behind; it comes off.": "Saute par-dessus un voisin, dans le trou vide derrière lui : il est enlevé.",
-  "It jumps up, down, left or right. Tap a ring to choose.": "Il saute en haut, en bas, à gauche ou à droite. Touche un anneau pour choisir.",
+  "It jumps up, down, left or right. Tap a ring to choose.": "Il saute vers le haut, le bas, la gauche ou la droite. Touche un anneau pour choisir.",
   "The last peg may stand anywhere.": "Le dernier pion peut finir n'importe où.",
   "Tap a peg to jump over another. Leave just one.": "Touche un pion pour sauter par-dessus un autre. N'en laisse qu'un.",
   "Pick a peg up, then an arrow jumps": "Soulever un pion, puis sauter avec une flèche",

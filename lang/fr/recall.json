@@ -1,0 +1,19 @@
+{
+  "recall.board|Flashback board": "Plateau de Flash-back",
+  "recall.cell|Row {row}, column {col}": "Rangée {row}, colonne {col}",
+  "recall.round|Round {n} of {all}": "Manche {n} sur {all}",
+  "recall.watch|Watch": "Regarde",
+  "recall.turn|Your turn": "À toi",
+  "recall.right|Right!": "Juste !",
+  "recall.wrong|Not that one. Watch again.": "Pas celle-là. Regarde encore.",
+  "recall.order|The last round, in order": "La dernière manche, dans l'ordre",
+  "recall.wait|Watch first. A hint can help when it is your turn.": "Regarde d'abord. Un indice pourra t'aider quand ce sera à toi.",
+  "Flat squares: watch them light up one by one.": "Cases plates : regarde-les s'allumer une par une.",
+  "Raised squares: your turn. Tap in the same order.": "Cases en relief : à toi. Touche-les dans le même ordre.",
+  "Each round is a new order, one square longer.": "À chaque manche, un nouvel ordre, avec une case de plus.",
+  "A wrong tap shows the round again. The clock runs on.": "Si tu te trompes, tu revois la manche. Le chrono continue.",
+  "Move between the squares": "Passer d'une case à l'autre",
+  "Tap the square": "Toucher la case",
+  "See the round again": "Revoir la manche",
+  "Tap the squares in the order they light up.": "Touche les cases dans l'ordre où elles s'allument."
+}
