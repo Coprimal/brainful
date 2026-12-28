@@ -1,0 +1,15 @@
+{
+  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "\"行列平移\"棋盘。方向键移动选框，按住 Shift 再按方向键，会推动选框所在的行或列。Backspace 撤销上一次推动。",
+  "shift.at|row {row}, column {col}": "第 {row} 行，第 {col} 列",
+  "shift.r|Push row {i} right": "把第 {i} 行向右推",
+  "shift.l|Push row {i} left": "把第 {i} 行向左推",
+  "shift.d|Push column {i} down": "把第 {i} 列向下推",
+  "shift.u|Push column {i} up": "把第 {i} 列向上推",
+  "What goes out on one side comes back on the other.": "从一边推出去的，会从另一边回来。",
+  "Or tap an arrow: the line moves one cell that way.": "或者点箭头：整行或整列朝那个方向移动一格。",
+  "Drag a row or a column. Make the board match the goal.": "拖动一行或一列，让棋盘和目标一样。",
+  "Move the frame": "移动选框",
+  "Push its row or column": "推动选框所在的行或列",
+  "Take the last push back": "撤销上一次推动",
+  "Push rows and columns until they match the goal.": "推动行和列，直到和目标一样。"
+}

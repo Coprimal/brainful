@@ -1,0 +1,15 @@
+{
+  "pegs.board|Last Peg board. Arrow keys move, Space picks a peg up, then an arrow key jumps. Backspace takes the last jump back.": "\"孔明棋\"棋盘。方向键移动，空格键拿起棋子，再按方向键跳跃。Backspace 撤销上一次跳跃。",
+  "pegs.peg|peg": "棋子",
+  "pegs.hole|empty hole": "空位",
+  "pegs.left|{n} pegs left": "还剩 {n} 颗棋子",
+  "pegs.leftOne|Just one peg left": "只剩 1 颗棋子",
+  "pegs.dead|No way to finish from here. Undo or reset.": "从这里已经无法通关。请撤销或重来。",
+  "pegs.back|A single peg can't be left from there, so the hint went back.": "从那里走下去，没法只留一颗棋子，所以提示往回退了。",
+  "Jump a neighbor into the empty hole behind; it comes off.": "跳过旁边的棋子，落到后面的空位；被跳过的会被拿掉。",
+  "It jumps up, down, left or right. Tap a ring to choose.": "可以向上、下、左、右跳。点圆圈来选择。",
+  "The last peg may stand anywhere.": "最后一颗棋子停在哪里都行。",
+  "Tap a peg to jump over another. Leave just one.": "点一颗棋子，让它跳过另一颗。最后只留一颗。",
+  "Pick a peg up, then an arrow jumps": "拿起棋子，再按方向键跳跃",
+  "Jump over pegs to take them off. Leave just one.": "跳过棋子，就能把它们拿掉。最后只留一颗。"
+}

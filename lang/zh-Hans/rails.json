@@ -1,0 +1,17 @@
+{
+  "rails.board|On Rails board. Arrow keys or W, A, S, D walk one step; {keys} sends a block to the other end of its rail; Backspace takes it back.": "\"轨道方块\"棋盘。按方向键或 W、A、S、D 走一步，按 {keys} 让方块移到轨道的另一端，按 Backspace 撤销上一步。",
+  "rails.walk|Walked. {at}": "走了一步。{at}",
+  "rails.gem|Took a gem, {n} left. {at}": "拿到一颗宝石，还剩 {n} 颗。{at}",
+  "rails.move|Block {n} moved. {at}": "{n} 号方块移动了。{at}",
+  "rails.stuck|Block {n} can't start: something is in its way.": "{n} 号方块动不了：有东西挡着路。",
+  "rails.at|Row {row}, column {col}, height {z}.": "第 {row} 行，第 {col} 列，高度 {z}。",
+  "Move the blocks along their rails, and reach the flag.": "让方块沿着轨道移动，到达旗子。",
+  "Tap a block beside you to step onto it.": "点你旁边的方块，就能走上去。",
+  "To send a block beside you, tap its rail.": "要让旁边的方块移走，就点它的轨道。",
+  "It stays if another block or you are in its way.": "如果你或别的方块挡着路，它就不动。",
+  "Posts and rails never stop you; a block does, even high up.": "支柱和轨道不会挡住你；方块会，哪怕在高处。",
+  "Move that block, even one beside you": "移动对应编号的方块，在旁边的也行",
+  "Ride the block along its rail to reach the flag.": "乘着方块沿轨道移动，到达旗子。",
+  "Move the blocks along their rails. Take the gem, then reach the flag.": "让方块沿着轨道移动。先拿到宝石，再到达旗子。",
+  "Move the blocks along their rails. Take the gems, then reach the flag.": "让方块沿着轨道移动。先拿到所有宝石，再到达旗子。"
+}

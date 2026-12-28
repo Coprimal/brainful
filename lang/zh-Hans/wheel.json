@@ -1,0 +1,11 @@
+{
+  "wheel.board|Turntable board. Arrow keys or W, A, S, D walk one step; {keys} turns a turntable a quarter; Backspace takes it back.": "\"转盘\"棋盘。按方向键或 W、A、S、D 走一步，按 {keys} 把转盘转动四分之一圈，按 Backspace 撤销上一步。",
+  "wheel.walk|Walked. {at}": "走了一步。{at}",
+  "wheel.gem|Took a gem, {n} left. {at}": "拿到一颗宝石，还剩 {n} 颗。{at}",
+  "wheel.turn|Turned turntable {n}. {at}": "转动了 {n} 号转盘。{at}",
+  "wheel.at|Row {row}, column {col}, height {z}.": "第 {row} 行，第 {col} 列，高度 {z}。",
+  "Turn the turntable of that number": "转动对应编号的转盘",
+  "Turn the turntable to make a way. Reach the flag.": "转动转盘，开出一条路，到达旗子。",
+  "Turn the turntables to make a way. Take both gems, then reach the flag.": "转动转盘，开出一条路。先拿到两颗宝石，再到达旗子。",
+  "Turn the turntable to make a way. Take the gem, then reach the flag.": "转动转盘，开出一条路。先拿到宝石，再到达旗子。"
+}

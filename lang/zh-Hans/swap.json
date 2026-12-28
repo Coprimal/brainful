@@ -1,0 +1,14 @@
+{
+  "swap.board|Trading Places board. Arrow keys move over the cells, Space moves the piece there; with two ways, an arrow then chooses. Backspace takes the last move back.": "\"交换位置\"棋盘。方向键在格子间移动，空格键移动那里的棋子；有两种走法时，再按方向键选择。Backspace 撤销上一步。",
+  "swap.a|ring piece": "圆环棋子",
+  "swap.b|dot piece": "圆点棋子",
+  "swap.empty|empty": "空",
+  "swap.row|row {row}: {cells}": "第 {row} 行：{cells}",
+  "swap.back|Too many moves by now, so the hint went back to the start.": "步数太多了，所以提示回到了开头。",
+  "A piece steps into the empty cell beside it.": "棋子可以走进旁边的空格子。",
+  "Or it jumps over one piece, of either kind. Nothing is taken.": "也可以跳过一颗棋子，哪种都行。棋子不会被吃掉。",
+  "A tick: this piece stands as in the goal.": "对勾：这颗棋子的位置已经和目标一样。",
+  "Tap a piece to move it. Make the board match the goal.": "点棋子就能移动它。让棋盘和目标一样。",
+  "Move the piece there": "移动那里的棋子",
+  "Move the pieces until they match the goal.": "移动棋子，直到和目标一样。"
+}

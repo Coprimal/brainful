@@ -1,0 +1,18 @@
+{
+  "stroke.board|One Stroke board. Arrow keys pick a dot, Enter starts there or draws the line to it, Backspace takes the last line back.": "\"一笔画\"棋盘。方向键选择圆点，Enter 从那里开始，或把线画到那里，Backspace 撤销上一条线。",
+  "stroke.dot|Dot {n}, lines left: {left}": "圆点 {n}，剩余的线：{left}",
+  "stroke.here|you are here": "你在这里",
+  "stroke.next|a line leads here": "有一条线通到这里",
+  "stroke.count|{n} of {total} lines drawn": "已画的线：{n}/{total}",
+  "stroke.stuck|No way on from here. Undo or reset.": "从这里画不下去了。请撤销或重来。",
+  "stroke.back|The rest can't be finished from there, so the hint went back.": "从那里画不完剩下的线，所以提示往回退了。",
+  "stroke.start|The figure can't be finished from that start, so the hint moved it.": "从那个起点画不完整个图形，所以提示换了起点。",
+  "Pass a dot as often as you like, a line only once.": "圆点可以经过很多次，每条线只能画一次。",
+  "No way on? Go back along the last line.": "画不下去了？沿着上一条线退回去。",
+  "Drag from dot to dot and draw every line in one go.": "从圆点拖到圆点，一笔画完所有的线。",
+  "Pick a dot; press again for another": "选择圆点，再按一次换一个",
+  "Start there, or draw to it": "从那里开始，或画到那里",
+  "Take the last line back": "撤销上一条线",
+  "{n} lines to draw": "要画 {n} 条线",
+  "Draw every line once, without lifting your finger.": "每条线画一次，中途不要抬手。"
+}

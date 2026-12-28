@@ -1,0 +1,12 @@
+{
+  "slide.board|Sliding tiles board. Arrow keys or W, A, S, D slide a tile that way into the gap; Backspace takes it back.": "\"数字华容道\"棋盘。按方向键或 W、A、S、D 让数字块朝那个方向滑进空位，按 Backspace 撤销上一步。",
+  "slide.state|{rows}. {n} of {total} tiles in place": "{rows}。已归位的数字块：{n}/{total}",
+  "slide.gap|gap": "空位",
+  "Tap a tile further away: all up to it slide.": "点更远的数字块：它和中间的都会一起滑动。",
+  "A colored tile is already in its place.": "变了颜色的数字块已经归位。",
+  "Tap tiles to slide them into the gap. Put them in order.": "点数字块，让它滑进空位。把它们按顺序排好。",
+  "Slide a tile that way": "朝那个方向滑动数字块",
+  "Slide a tile too": "也可以滑动数字块",
+  "Take the last slide back": "撤销上一次滑动",
+  "Slide the tiles until the numbers are in order.": "滑动数字块，直到数字按顺序排好。"
+}

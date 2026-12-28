@@ -1,0 +1,17 @@
+{
+  "scales.board|Weights board. A letter picks a weight, arrow keys choose a pan, Enter puts it there, Delete takes it off; Backspace undoes.": "\"砝码\"棋盘。字母键选择砝码，方向键选择托盘，Enter 放上去，Delete 拿掉，Backspace 撤销。",
+  "scales.sums|Scale {i}: {l} on the left, {r} on the right.": "天平 {i}：左边 {l}，右边 {r}。",
+  "scales.at|Weight {n}: scale {i}, {pan} pan.": "砝码 {n}：天平 {i}，{pan}盘。",
+  "scales.L|left": "左",
+  "scales.R|right": "右",
+  "scales.back|The rest could not be balanced around that weight, so the hint took it off.": "照那样放，其余的砝码无法平衡，所以提示拿掉了那个砝码。",
+  "scales.other|The hint took a weight off to try another way.": "提示拿掉了一个砝码，换种放法再试。",
+  "Drag a weight onto a pan, or tap it, then the pan.": "把砝码拖到托盘上，或先点砝码，再点托盘。",
+  "The heavier side goes down. Each number below is a total.": "重的一边会下沉。下方的数字是各边的总重量。",
+  "Use every weight, and make every scale level.": "用上所有砝码，让每台天平都平衡。",
+  "Pick the weight with that letter": "选择对应字母的砝码",
+  "Choose a pan": "选择托盘",
+  "Put the weight there": "把砝码放上去",
+  "Take the picked weight off": "拿掉选中的砝码",
+  "Use every weight to level all the scales.": "用上所有砝码，让所有天平都平衡。"
+}
