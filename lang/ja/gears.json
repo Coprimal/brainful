@@ -1,5 +1,5 @@
 {
-  "gears.board|Gears board. Arrow keys choose a peg. Space or Enter puts the next size that fits on it, or empties it. Delete empties it, Backspace takes back the last move.": "「歯車」の盤面です。矢印キーで軸を選び、スペースキーかEnterで、そこに入る次の大きさの歯車に替えるか、空にします。Deleteで軸を空にし、Backspaceで1手戻します。",
+  "gears.board|Gears board. Arrow keys choose a peg. Space or Enter puts the next size that fits on it, or empties it. Delete empties it, Backspace takes back the last move.": "「歯車」の盤面です。矢印キーで軸を選び、SpaceかEnterで、そこに入る次の大きさの歯車に替えるか、空にします。Deleteで軸を空にし、Backspaceで1手戻します。",
   "gears.jam|Stuck: the two gears at the X want to turn the same way.": "動きません：バツ印の2つの歯車が、同じ向きに回ろうとしています。",
   "gears.wrong|A bell is turning against its arrow.": "ベルが矢印と逆向きに回っています。",
   "gears.woken|A sleeping gear has been woken.": "眠っている歯車が起きてしまいました。",

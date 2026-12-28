@@ -1,5 +1,5 @@
 {
-  "pin.board|Pull the Pin board. Left and right choose a pin, Space or Enter pulls it. Backspace takes back the last pull.": "「ピン抜き」の盤面です。左右キーでピンを選び、スペースキーかEnterで抜きます。Backspaceで、最後に抜いたピンを戻します。",
+  "pin.board|Pull the Pin board. Left and right choose a pin, Space or Enter pulls it. Backspace takes back the last pull.": "「ピン抜き」の盤面です。左右キーでピンを選び、SpaceかEnterで抜きます。Backspaceで、最後に抜いたピンを戻します。",
   "pin.d|Pin {n}, in the floor. In its room: {things}.": "ピン{n}、部屋の床。中にあるもの：{things}。",
   "pin.l|Pin {n}, to the left. In its room: {things}.": "ピン{n}、部屋の左側。中にあるもの：{things}。",
   "pin.r|Pin {n}, to the right. In its room: {things}.": "ピン{n}、部屋の右側。中にあるもの：{things}。",

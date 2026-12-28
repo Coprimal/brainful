@@ -1,5 +1,5 @@
 {
-  "eras.board|Then and Now: one room in two times. Arrow keys or W, A, S, D walk one step and push a crate ahead; Space jumps to the other time; Backspace takes a move back.": "「昔と今」の盤面です。同じ部屋の昔の姿と今の姿が並んでいます。矢印キーかW、A、S、Dキーで1歩進み、前の箱を押します。スペースキーでもう一方の時代へ行き、Backspaceで1手戻します。",
+  "eras.board|Then and Now: one room in two times. Arrow keys or W, A, S, D walk one step and push a crate ahead; Space jumps to the other time; Backspace takes a move back.": "「昔と今」の盤面です。同じ部屋の昔の姿と今の姿が並んでいます。矢印キーかW、A、S、Dキーで1歩進み、前の箱を押します。Spaceでもう一方の時代へ行き、Backspaceで1手戻します。",
   "eras.then|Then": "昔",
   "eras.now|Now": "今",
   "eras.here|you are here": "ここにいます",
@@ -13,7 +13,7 @@
   "eras.in.now|Now you are in the present.": "今に戻りました。",
   "eras.remade|That push changed the present.": "その一押しで、今の部屋が変わりました。",
   "eras.back|No way on from there, so the hint went back a little.": "そこからは先へ進めないので、ヒントで少し前に戻りました。",
-  "eras.dead|No way to finish from here. Undo or reset.": "ここからはクリアできません。元に戻すか、リセットしてください。",
+  "eras.dead|No way to finish from here. Undo or reset.": "元に戻すかリセットしないとクリアできません。",
   "Push crates in the past to reach the flag in the present.": "昔の部屋で箱を押し、今の部屋の旗まで進みます。",
   "Then": "昔",
   "Tap the other board: you land on the same cell, if free.": "もう一方の盤面をタップすると、同じマスが空いていれば移れます。",

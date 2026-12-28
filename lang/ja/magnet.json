@@ -7,7 +7,7 @@
   "magnet.hidden|Another block is in between.": "間に別のブロックがあります。",
   "magnet.at|Row {row}, column {col}, height {z}.": "{row}行目、{col}列目、高さ{z}。",
   "Arrows pointing out: it flies off until something higher or an edge.": "外向きの矢印：高いものか端に当たるまで、ブロックが飛んでいきます。",
-  "Beside you: tap the block to climb, its arrows to push.": "となりのブロック：本体をタップすると登り、矢印をタップすると飛ばします。",
+  "Beside you: tap the block to climb, its arrows to push.": "となりのブロック：本体をタップで登り、矢印をタップで飛ばします。",
   "No block ever stops where the flag is.": "ブロックが旗のマスで止まることはありません。",
   "It flies over pits and drops only where it stops.": "穴の上は飛び越えて、止まったところで落ちます。",
   "Anything higher in between stops it. Lower cells do not.": "間に高いものがあるとブロックは通れません。低いマスなら通れます。",

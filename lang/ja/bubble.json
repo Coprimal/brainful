@@ -8,7 +8,7 @@
   "bubble.last|The bubble can't pop: a crate stands on it.": "上に箱がのっているので、このシャボン玉は割れません。",
   "bubble.at|You: row {row}, column {col}, height {z}.": "あなた：{row}行目、{col}列目、高さ{z}。",
   "Stand on a crate and you go up and down with it.": "箱の上にのると、箱と一緒に上がったり下がったりします。",
-  "Crate beside you: tap its top to walk, its side to lift.": "となりの箱：上の面をタップすると進み、横の面をタップすると浮きます。",
+  "Crate beside you: tap its top to walk, its side to lift.": "となりの箱：上の面をタップで進み、横の面をタップで浮かせます。",
   "A burst sign on its side: tap there to pop the bubble.": "横の面に割れるマーク：そこをタップするとシャボン玉が割れます。",
   "Nobody can walk under a crate in the air.": "浮いている箱の下は通れません。",
   "There is only one bubble. A new one pops the last.": "シャボン玉は1つだけです。新しく出すと、前のものは割れます。",

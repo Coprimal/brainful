@@ -1,5 +1,5 @@
 {
-  "hanoi.board|Tower of Hanoi board. 1 to 3, or arrow keys and Space, pick a peg. Its top disc moves at once when it has one place to go to; with two, pick the peg to put it on. Escape puts it back, Backspace takes the last move back.": "「ハノイの塔」の盤面です。1〜3のキー、または矢印キーとスペースキーで棒を選びます。その棒の一番上の円盤は、行き先が1つならすぐに動きます。2つあるときは、置く棒を選びます。Escapeで円盤を戻し、Backspaceで1手戻します。",
+  "hanoi.board|Tower of Hanoi board. 1 to 3, or arrow keys and Space, pick a peg. Its top disc moves at once when it has one place to go to; with two, pick the peg to put it on. Escape puts it back, Backspace takes the last move back.": "「ハノイの塔」の盤面です。1〜3のキー、または矢印キーとSpaceで棒を選びます。その棒の一番上の円盤は、行き先が1つならすぐに動きます。2つあるときは、置く棒を選びます。Escapeで円盤を戻し、Backspaceで1手戻します。",
   "hanoi.peg|peg {peg}: {discs}": "棒{peg}：{discs}",
   "hanoi.none|empty": "空き",
   "hanoi.lifted|Disc {disc} is lifted.": "円盤{disc}を持ち上げています。",

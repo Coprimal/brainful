@@ -1,5 +1,5 @@
 {
-  "water.board|Water Level board. Arrow keys or W, A, S, D walk or swim one step; T, Enter or Space turns the valve you stand on; Backspace takes it back.": "「水位」の盤面です。矢印キーかW、A、S、Dキーで1歩進むか、泳ぎます。Tキー、Enter、スペースキーで足元のバルブを回します。Backspaceで1手戻します。",
+  "water.board|Water Level board. Arrow keys or W, A, S, D walk or swim one step; T, Enter or Space turns the valve you stand on; Backspace takes it back.": "「水位」の盤面です。矢印キーかW、A、S、Dキーで1歩進むか、泳ぎます。Tキー、Enter、Spaceで足元のバルブを回します。Backspaceで1手戻します。",
   "water.walk|Walked. {at}": "進みました。{at}",
   "water.swim|Swimming. {at}": "泳いでいます。{at}",
   "water.gem|Took a gem, {n} left. {at}": "宝石を取りました。残りは{n}個です。{at}",

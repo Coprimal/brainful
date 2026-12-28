@@ -1,9 +1,9 @@
 {
-  "ink.board|Days Ago board. Arrow keys choose a cell. Space places the chosen drop there or takes a drop back. A digit chooses a drop by its days. Backspace undoes.": "「何日前？」の盤面です。矢印キーでマスを選び、スペースキーで選んだしずくを置くか、置いたしずくを戻します。数字キーで日数からしずくを選び、Backspaceで元に戻します。",
+  "ink.board|Days Ago board. Arrow keys choose a cell. Space places the chosen drop there or takes a drop back. A digit chooses a drop by its days. Backspace undoes.": "「何日前？」の盤面です。矢印キーでマスを選び、Spaceで選んだしずくを置くか、置いたしずくを戻します。数字キーで日数からしずくを選び、Backspaceで元に戻します。",
   "ink.cell|Row {row}, column {col}": "{row}行目、{col}列目",
   "ink.on.wall|wall": "壁",
   "ink.on.clean|clean paper": "インクのない紙",
-  "ink.on.spill|clean paper, but your ink runs there": "インクのない紙だが、しずくが届いている",
+  "ink.on.spill|clean paper, but your ink runs there": "インクのない紙、しずくが届いている",
   "ink.on.pale|today's ink, no drop reaches it yet": "今日のインク、まだしずくが届いていない",
   "ink.on.covered|today's ink, a drop reaches it": "今日のインク、しずくが届いている",
   "ink.drop|drop that fell {when}": "{when}に落ちたしずく",

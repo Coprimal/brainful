@@ -1,5 +1,5 @@
 {
-  "swap.board|Trading Places board. Arrow keys move over the cells, Space moves the piece there; with two ways, an arrow then chooses. Backspace takes the last move back.": "「入れかえ」の盤面です。矢印キーでマス間を移動し、スペースキーでそのマスのコマを動かします。行き先が2つあるときは、続けて矢印キーで選びます。Backspaceで1手戻します。",
+  "swap.board|Trading Places board. Arrow keys move over the cells, Space moves the piece there; with two ways, an arrow then chooses. Backspace takes the last move back.": "「入れかえ」の盤面です。矢印キーでマス間を移動し、Spaceでそのマスのコマを動かします。行き先が2つあるときは、続けて矢印キーで選びます。Backspaceで1手戻します。",
   "swap.a|ring piece": "輪のコマ",
   "swap.b|dot piece": "点のコマ",
   "swap.empty|empty": "空き",

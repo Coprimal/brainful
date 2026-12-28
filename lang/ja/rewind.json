@@ -13,7 +13,7 @@
   "Stand on it, and it takes you back with it.": "上にのっていると、箱と一緒に戻れます。",
   "Pale arrow: the old place is taken, or has changed.": "うすい矢印：元の場所がふさがっているか、変わっています。",
   "It goes back one push only, never two in a row.": "戻るのは1回分だけです。2回続けては戻れません。",
-  "Beside you: tap the top to walk, a side for back.": "となりの箱：上の面をタップすると進み、横の面をタップすると戻ります。",
+  "Beside you: tap the top to walk, a side for back.": "となりの箱：上の面をタップで進み、横の面をタップで戻します。",
   "A crate below another one can't go back.": "上に別の箱がのっている箱は、戻れません。",
   "Send that crate back": "その番号の箱を戻す",
   "Send a crate back to where its last push took it from, and ride along. Reach the flag.": "箱は、最後に押される前の場所に戻せます。上にのって一緒に動き、旗まで進みましょう。"

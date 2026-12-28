@@ -9,7 +9,7 @@
   "lights.taps|Taps: {n}": "タップ：{n}回",
   "lights.left|{n} taps left": "残りタップ：{n}回",
   "lights.leftOne|1 tap left": "残りタップ：1回",
-  "lights.cap|No taps left. Undo or reset to try again.": "もうタップできません。元に戻すか、リセットしてください。",
+  "lights.cap|No taps left. Undo or reset to try again.": "元に戻すかリセットしないとタップできません。",
   "lights.stuck|The goal can't be reached with the taps left. Undo or reset.": "残りの回数では目標と同じにできません。元に戻すか、リセットしてください。",
   "A tap flips a lantern and its four neighbours": "タップすると、そのランタンと上下左右の4つが切り替わる",
   "Light the board to match the goal": "明かりを目標と同じにする",

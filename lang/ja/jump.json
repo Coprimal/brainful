@@ -3,7 +3,7 @@
   "jump.here|Row {row}, column {col}. Leap length here: {n}.": "{row}行目、{col}列目。ここからのジャンプは{n}マス。",
   "jump.goal|You are on the flag": "旗に着きました",
   "jump.way|Leap to row {row}, column {col}": "{row}行目、{col}列目へジャンプ",
-  "jump.dead|No way to finish from here. Undo or reset.": "ここからはクリアできません。元に戻すか、リセットしてください。",
+  "jump.dead|No way to finish from here. Undo or reset.": "元に戻すかリセットしないとクリアできません。",
   "jump.back|The flag can't be reached from there, so the hint went back.": "そこからは旗に着けないので、ヒントで前に戻りました。",
   "The number on the piece says how many cells it leaps.": "コマの数字は、ジャンプするマスの数です。",
   "It leaps over any cell. It can't land on an empty one.": "どのマスも飛び越せますが、空きマスには着地できません。",

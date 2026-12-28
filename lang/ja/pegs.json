@@ -1,10 +1,10 @@
 {
-  "pegs.board|Last Peg board. Arrow keys move, Space picks a peg up, then an arrow key jumps. Backspace takes the last jump back.": "「最後の1本」の盤面です。矢印キーでカーソルを動かし、スペースキーでペグを持ち上げ、続けて矢印キーでジャンプします。Backspaceで最後のジャンプを戻します。",
+  "pegs.board|Last Peg board. Arrow keys move, Space picks a peg up, then an arrow key jumps. Backspace takes the last jump back.": "「最後の1本」の盤面です。矢印キーでカーソルを動かし、Spaceでペグを持ち上げ、続けて矢印キーでジャンプします。Backspaceで最後のジャンプを戻します。",
   "pegs.peg|peg": "ペグ",
   "pegs.hole|empty hole": "空いた穴",
   "pegs.left|{n} pegs left": "残り{n}本",
   "pegs.leftOne|Just one peg left": "残り1本だけ",
-  "pegs.dead|No way to finish from here. Undo or reset.": "ここからはクリアできません。元に戻すか、リセットしてください。",
+  "pegs.dead|No way to finish from here. Undo or reset.": "元に戻すかリセットしないとクリアできません。",
   "pegs.back|A single peg can't be left from there, so the hint went back.": "そこからは残り1本にできないので、ヒントで前に戻りました。",
   "Jump a neighbor into the empty hole behind; it comes off.": "となりのペグを飛び越して、その先の穴へ。飛び越したペグは外れます。",
   "It jumps up, down, left or right. Tap a ring to choose.": "上下左右にジャンプできます。輪をタップして行き先を選びます。",

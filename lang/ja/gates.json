@@ -7,7 +7,7 @@
   "gates.shuts|Gate {label}: open, steps until it shuts: {n}": "ゲート{label}：開いている、閉まるまであと{n}歩",
   "gates.opens|Gate {label}: shut, steps until it opens: {n}": "ゲート{label}：閉まっている、開くまであと{n}歩",
   "gates.glass|Hourglass: sets the clock to {n}": "砂時計：時計を{n}にする",
-  "gates.dead|No way to the exit from here. Undo or reset.": "ここからは出口に行けません。元に戻すか、リセットしてください。",
+  "gates.dead|No way to the exit from here. Undo or reset.": "元に戻すかリセットしないと出口に行けません。",
   "Gates": "ゲート",
   "Hourglass": "砂時計",
   "You are the dot. Reach the flag to win.": "丸い点が自分です。旗まで進めばクリアです。",
