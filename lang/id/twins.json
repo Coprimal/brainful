@@ -1,0 +1,17 @@
+{
+  "twins.board|Twins board. Arrow keys or W, A, S, D move everyone one step the same way; Backspace takes it back.": "Papan Si Kembar. Tombol panah atau W, A, S, D untuk menggerakkan semua tokoh satu langkah ke arah yang sama; Backspace untuk mengurungkannya.",
+  "twins.at|Row {row}, column {col}, height {z}.": "Baris {row}, kolom {col}, tinggi {z}.",
+  "twins.flags|Flags taken: {n} of {all}.": "Bendera dicapai: {n} dari {all}.",
+  "Everyone goes the same way at the same time.": "Semua tokoh bergerak bersamaan ke arah yang sama.",
+  "Each climbs one step at most. Who can't go stays put.": "Naik paling banyak satu tingkat. Yang terhalang diam di tempat.",
+  "Any edge or wall holds one back. The other climbs on.": "Tepi atau dinding bisa menahan satu tokoh. Yang lain menaikinya.",
+  "Climb onto a head to get one step higher.": "Naiki kepala tokoh lain untuk naik satu tingkat lagi.",
+  "Whoever is below carries the one on top along.": "Yang di bawah membawa serta yang di atasnya.",
+  "Anyone may take any flag, but not from a head.": "Siapa pun boleh ke bendera mana pun, asal tidak dari atas kepala.",
+  "One can't climb a tower of two: it is two steps up.": "Satu tokoh tidak bisa menaiki menara dua tokoh: tingginya dua tingkat.",
+  "A tower of two climbs onto one who is held back.": "Menara dua tokoh menaiki tokoh yang tertahan.",
+  "One press moves everyone at once. Bring each one to a flag.": "Sekali tekan, semua tokoh bergerak. Bawa masing-masing ke satu bendera.",
+  "Tower of three": "Menara tiga",
+  "The tower of two climbs the third one, not the reverse.": "Menara dua tokoh menaiki tokoh ketiga, bukan sebaliknya.",
+  "Everyone goes one step": "Semua bergerak satu langkah"
+}

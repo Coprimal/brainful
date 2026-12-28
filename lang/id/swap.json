@@ -1,0 +1,14 @@
+{
+  "swap.board|Trading Places board. Arrow keys move over the cells, Space moves the piece there; with two ways, an arrow then chooses. Backspace takes the last move back.": "Papan Tukar Tempat. Tombol panah untuk berpindah antarpetak, Space untuk memindahkan bidak di sana; kalau ada dua jalan, tombol panah untuk memilih. Backspace untuk mengurungkan langkah terakhir.",
+  "swap.a|ring piece": "bidak cincin",
+  "swap.b|dot piece": "bidak titik",
+  "swap.empty|empty": "kosong",
+  "swap.row|row {row}: {cells}": "baris {row}: {cells}",
+  "swap.back|Too many moves by now, so the hint went back to the start.": "Langkahmu sudah terlalu banyak, jadi petunjuk kembali ke awal.",
+  "A piece steps into the empty cell beside it.": "Bidak melangkah ke petak kosong di sampingnya.",
+  "Or it jumps over one piece, of either kind. Nothing is taken.": "Atau melompati satu bidak, jenis mana pun. Tidak ada yang dimakan.",
+  "A tick: this piece stands as in the goal.": "Centang: bidak ini sudah seperti di gambar tujuan.",
+  "Tap a piece to move it. Make the board match the goal.": "Ketuk bidak untuk memindahkannya. Samakan papan dengan gambar tujuan.",
+  "Move the piece there": "Pindahkan bidak di petak itu",
+  "Move the pieces until they match the goal.": "Pindahkan bidak sampai sama dengan gambar tujuan."
+}

@@ -1,0 +1,7 @@
+{
+  "sudoku6.board|Sudoku board": "Papan Sudoku",
+  "Box": "Kotak",
+  "Every row, column and 2×3 box holds 1 to 6 once.": "Tiap baris, kolom, dan kotak 2×3 memuat angka 1 sampai 6 satu kali.",
+  "Write a number": "Isi angka",
+  "Fill the grid so each row, column and 2×3 box holds 1 to 6 once.": "Isi papan agar tiap baris, kolom, dan kotak 2×3 memuat angka 1 sampai 6 satu kali."
+}

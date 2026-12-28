@@ -1,0 +1,19 @@
+{
+  "pipes.board|Pipes board": "Papan Pipa",
+  "pipes.cell|Row {row}, column {col}, open {sides}": "Baris {row}, kolom {col}, terbuka ke {sides}",
+  "pipes.side0|up": "atas",
+  "pipes.side1|right": "kanan",
+  "pipes.side2|down": "bawah",
+  "pipes.side3|left": "kiri",
+  "pipes.source|source": "sumber air",
+  "pipes.wet|has water": "berisi air",
+  "pipes.dry|dry": "kering",
+  "pipes.leak|leaks": "bocor",
+  "pipes.count|{n} of {total} tiles have water": "{n} dari {total} ubin berisi air",
+  "Water runs where two open ends meet.": "Air mengalir di tempat dua ujung terbuka bertemu.",
+  "A red dot is a leak: that end meets nothing.": "Titik merah berarti bocor: ujung itu tidak bertemu apa pun.",
+  "Tap a tile to turn it. Bring water to every tile.": "Ketuk ubin untuk memutarnya. Alirkan air ke semua ubin.",
+  "Move between tiles": "Berpindah antarubin",
+  "Turn the tile": "Putar ubin",
+  "Turn the pipes until water reaches every tile and no end is left open.": "Putar pipa sampai air mencapai semua ubin dan tidak ada ujung yang terbuka."
+}

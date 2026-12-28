@@ -1,0 +1,11 @@
+{
+  "wheel.board|Turntable board. Arrow keys or W, A, S, D walk one step; {keys} turns a turntable a quarter; Backspace takes it back.": "Papan Meja Putar. Tombol panah atau W, A, S, D untuk berjalan satu langkah; {keys} untuk memutar meja putar seperempat putaran; Backspace untuk mengurungkannya.",
+  "wheel.walk|Walked. {at}": "Berjalan. {at}",
+  "wheel.gem|Took a gem, {n} left. {at}": "Permata diambil, sisa {n}. {at}",
+  "wheel.turn|Turned turntable {n}. {at}": "Meja putar {n} diputar. {at}",
+  "wheel.at|Row {row}, column {col}, height {z}.": "Baris {row}, kolom {col}, tinggi {z}.",
+  "Turn the turntable of that number": "Putar meja putar dengan nomor itu",
+  "Turn the turntable to make a way. Reach the flag.": "Putar meja putar untuk membuka jalan. Capai bendera.",
+  "Turn the turntables to make a way. Take both gems, then reach the flag.": "Putar meja putar untuk membuka jalan. Ambil kedua permata, lalu capai bendera.",
+  "Turn the turntable to make a way. Take the gem, then reach the flag.": "Putar meja putar untuk membuka jalan. Ambil permatanya, lalu capai bendera."
+}

@@ -1,0 +1,11 @@
+{
+  "sink.board|Soft Ground board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "Papan Tanah Lunak. Tombol panah atau W, A, S, D untuk berjalan satu langkah; Backspace untuk mengurungkannya.",
+  "sink.walk|Walked.": "Berjalan.",
+  "sink.gem|Took a gem, {n} left.": "Permata diambil, sisa {n}.",
+  "sink.sank|The cell you left sank to height {z}.": "Petak yang kamu tinggalkan amblas, tingginya jadi {z}.",
+  "sink.at|Row {row}, column {col}, height {z}.": "Baris {row}, kolom {col}, tinggi {z}.",
+  "sink.soft|Soft cell.": "Petak bertitik.",
+  "With no dots left it is flat and sinks no more.": "Kalau titiknya habis, petak itu datar dan tidak amblas lagi.",
+  "You climb one step at most, never two.": "Kamu naik paling banyak satu tingkat, tidak pernah dua.",
+  "Cells with dots sink a step each time you leave them. Take every gem, then reach the flag.": "Petak bertitik amblas satu tingkat tiap kali kamu tinggalkan. Ambil semua permata, lalu capai bendera."
+}

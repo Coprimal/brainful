@@ -1,0 +1,13 @@
+{
+  "roll.board|Rolling Die board. Arrow keys or W, A, S, D roll the die one cell; Backspace takes it back.": "Papan Dadu Berguling. Tombol panah atau W, A, S, D untuk menggulingkan dadu satu petak; Backspace untuk mengurungkannya.",
+  "roll.die|{top} on top, {north} up, {south} down, {west} left, {east} right. {n} of {total} marks met.": "Bagian atas dadu {top}; sisi ke arah atas {north}, bawah {south}, kiri {west}, kanan {east}. {n} dari {total} petak bertanda tercapai.",
+  "Roll right, and the left side comes up on top.": "Gulingkan dadu ke kanan, dan sisi kirinya naik ke atas.",
+  "A mark counts only with its own number on top.": "Petak bertanda hanya dihitung kalau angkanya ada di atas dadu.",
+  "Opposite sides add up to 7, the hidden one too.": "Sisi yang berseberangan berjumlah 7, termasuk yang tersembunyi.",
+  "The die cannot roll onto a dark cell.": "Dadu tidak bisa berguling ke petak gelap.",
+  "Roll onto every mark, its number on top.": "Gulingkan dadu ke semua petak bertanda, dengan angkanya di atas.",
+  "Roll one cell": "Gulingkan dadu satu petak",
+  "Roll too": "Juga untuk menggulingkan dadu",
+  "Take the last roll back": "Urungkan gulingan terakhir",
+  "Roll onto each mark, its number on top.": "Gulingkan dadu ke tiap petak bertanda, dengan angkanya di atas."
+}

@@ -1,0 +1,17 @@
+{
+  "scales.board|Weights board. A letter picks a weight, arrow keys choose a pan, Enter puts it there, Delete takes it off; Backspace undoes.": "Papan Timbangan. Tombol huruf untuk memilih beban, tombol panah untuk memilih piring, Enter untuk meletakkan beban di sana, Delete untuk melepasnya; Backspace untuk mengurungkan.",
+  "scales.sums|Scale {i}: {l} on the left, {r} on the right.": "Timbangan {i}: {l} di kiri, {r} di kanan.",
+  "scales.at|Weight {n}: scale {i}, {pan} pan.": "Beban {n}: timbangan {i}, piring {pan}.",
+  "scales.L|left": "kiri",
+  "scales.R|right": "kanan",
+  "scales.back|The rest could not be balanced around that weight, so the hint took it off.": "Dengan beban itu di sana, sisanya tidak bisa diseimbangkan, jadi petunjuk melepasnya.",
+  "scales.other|The hint took a weight off to try another way.": "Petunjuk melepas satu beban untuk mencoba cara lain.",
+  "Drag a weight onto a pan, or tap it, then the pan.": "Seret beban ke piring, atau ketuk beban lalu piringnya.",
+  "The heavier side goes down. Each number below is a total.": "Sisi yang lebih berat turun. Tiap angka di bawah adalah jumlah beratnya.",
+  "Use every weight, and make every scale level.": "Pakai semua beban, dan buat semua timbangan seimbang.",
+  "Pick the weight with that letter": "Pilih beban dengan huruf itu",
+  "Choose a pan": "Pilih piring",
+  "Put the weight there": "Letakkan beban di sana",
+  "Take the picked weight off": "Lepas beban yang dipilih",
+  "Use every weight to level all the scales.": "Pakai semua beban untuk menyeimbangkan semua timbangan."
+}

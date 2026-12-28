@@ -1,0 +1,17 @@
+{
+  "water.board|Water Level board. Arrow keys or W, A, S, D walk or swim one step; T, Enter or Space turns the valve you stand on; Backspace takes it back.": "Papan Tinggi Air. Tombol panah atau W, A, S, D untuk berjalan atau berenang satu langkah; T, Enter, atau Space untuk memutar katup di bawah kakimu; Backspace untuk mengurungkannya.",
+  "water.walk|Walked. {at}": "Berjalan. {at}",
+  "water.swim|Swimming. {at}": "Berenang. {at}",
+  "water.gem|Took a gem, {n} left. {at}": "Permata diambil, sisa {n}. {at}",
+  "water.turn|Turned the valve: the water stands at {n}. {at}": "Katup diputar: tinggi air sekarang {n}. {at}",
+  "water.at|Row {row}, column {col}, height {z}.": "Baris {row}, kolom {col}, tinggi {z}.",
+  "water.on|Valve {n}.": "Katup {n}.",
+  "Turn valves to set the water. Take every gem, reach the flag.": "Putar katup untuk mengatur air. Ambil semua permata, capai bendera.",
+  "You walk level or down, never up.": "Kamu berjalan datar atau turun, tidak pernah naik.",
+  "Tap the valve you stand on: water goes to its number.": "Ketuk katup di bawah kakimu: tinggi air jadi sama dengan angkanya.",
+  "Rising water lifts you, and you swim over low floors.": "Air yang naik mengangkatmu, dan kamu berenang di atas tempat rendah.",
+  "Under water, no gem, valve or flag can be used.": "Saat terendam, permata, katup, dan bendera tidak bisa dipakai.",
+  "The gauge shows how high the water stands now.": "Pengukur menunjukkan tinggi air sekarang.",
+  "Walk or swim": "Berjalan atau berenang",
+  "Turn the valves to set the water. Take every gem, then reach the flag.": "Putar katup untuk mengatur air. Ambil semua permata, lalu capai bendera."
+}

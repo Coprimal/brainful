@@ -1,0 +1,19 @@
+{
+  "recall.board|Flashback board": "Papan Kilas Balik",
+  "recall.cell|Row {row}, column {col}": "Baris {row}, kolom {col}",
+  "recall.round|Round {n} of {all}": "Ronde {n} dari {all}",
+  "recall.watch|Watch": "Perhatikan",
+  "recall.turn|Your turn": "Giliranmu",
+  "recall.right|Right!": "Benar!",
+  "recall.wrong|Not that one. Watch again.": "Bukan yang itu. Perhatikan lagi.",
+  "recall.order|The last round, in order": "Ronde terakhir, berurutan",
+  "recall.wait|Watch first. A hint can help when it is your turn.": "Perhatikan dulu. Petunjuk bisa membantu saat giliranmu.",
+  "Flat squares: watch them light up one by one.": "Petak datar: perhatikan saat menyala satu per satu.",
+  "Raised squares: your turn. Tap in the same order.": "Petak timbul: giliranmu. Ketuk dengan urutan yang sama.",
+  "Each round is a new order, one square longer.": "Tiap ronde punya urutan baru, lebih panjang satu petak.",
+  "A wrong tap shows the round again. The clock runs on.": "Kalau salah ketuk, ronde ditampilkan lagi. Waktu tetap berjalan.",
+  "Move between the squares": "Berpindah antarpetak",
+  "Tap the square": "Ketuk petak",
+  "See the round again": "Lihat ronde ini lagi",
+  "Tap the squares in the order they light up.": "Ketuk petak sesuai urutan menyalanya."
+}
