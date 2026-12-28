@@ -29,7 +29,7 @@ addMessages({
     "signIn.tooMany": "Too many tries. Wait a minute, then try again.",
     "signIn.dev": "Dev login (this computer only)",
     "signIn.privacy":
-      "We keep only an account number from Google or GitHub: no email, no name.",
+      "We take only an account number from Google or GitHub: no email, no name, no picture. You get a random nickname and avatar, and can change both in Settings.",
   },
   vi: {
     "signIn.button": "Đăng nhập",
@@ -46,7 +46,7 @@ addMessages({
     "signIn.tooMany": "Bạn đã thử quá nhiều lần. Hãy đợi một phút rồi thử lại.",
     "signIn.dev": "Đăng nhập thử (chỉ trên máy này)",
     "signIn.privacy":
-      "Chúng tôi chỉ lưu một mã số tài khoản từ Google hoặc GitHub: không email, không tên.",
+      "Chúng tôi chỉ lấy một mã số tài khoản từ Google hoặc GitHub: không email, không tên, không ảnh. Bạn nhận một biệt danh và ảnh đại diện ngẫu nhiên, đổi được cả hai trong Cài đặt.",
   },
 });
 

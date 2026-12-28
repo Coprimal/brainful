@@ -9,6 +9,8 @@ import { toast } from "../ui/Toast";
 
 addMessages({
   en: {
+    "profile.own":
+      "Brainful takes no name and no picture from Google or GitHub: choose your own here.",
     "profile.nickname": "Nickname",
     "profile.nicknameRule": "1 to {n} characters, shown on the leaderboards.",
     "profile.save": "Save",
@@ -18,6 +20,8 @@ addMessages({
       'Others see your rank as "Anonymous player" and no stats on your page. Levels you publish still show your nickname. It can take up to a minute until everybody sees it.',
   },
   vi: {
+    "profile.own":
+      "Brainful không lấy tên hay ảnh từ Google hoặc GitHub: bạn tự chọn ở đây.",
     "profile.nickname": "Biệt danh",
     "profile.nicknameRule": "Từ 1 đến {n} ký tự, hiện trên bảng xếp hạng.",
     "profile.save": "Lưu",
@@ -53,6 +57,7 @@ export function SettingsProfile({ me }: { me: Me }) {
         onPicture={(data) => account.setPicture(data).catch(failed)}
       />
       <div class="profile__settings">
+        <p class="note">{t("profile.own")}</p>
         <form class="profile__name" onSubmit={save}>
           <label class="field">
             {t("profile.nickname")}

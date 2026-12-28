@@ -24,6 +24,8 @@ import { PROVIDERS } from "./SignIn";
 addMessages({
   en: {
     "ways.accounts": "Accounts",
+    "ways.accountsNote":
+      "Only for signing in: we take no email, no name and no picture from them.",
     "ways.dev": "Dev login",
     "ways.link": "Link",
     "ways.unlink": "Unlink",
@@ -68,6 +70,8 @@ addMessages({
   },
   vi: {
     "ways.accounts": "Tài khoản",
+    "ways.accountsNote":
+      "Chỉ dùng để đăng nhập: chúng tôi không lấy email, tên hay ảnh từ đó.",
     "ways.dev": "Đăng nhập thử",
     "ways.link": "Liên kết",
     "ways.unlink": "Gỡ",
@@ -456,6 +460,7 @@ export function Security({ me }: { me: Me }) {
       )}
       <section class="ways__part">
         <h3 class="ways__title">{t("ways.accounts")}</h3>
+        <p class="note">{t("ways.accountsNote")}</p>
         <ul class="ways__list">
           {Object.entries(PROVIDERS).map(([id, name]) => identity(id, name))}
           {identities.includes("dev") && identity("dev", t("ways.dev"))}
