@@ -1,0 +1,17 @@
+{
+  "jump.board|Leaps board. Arrow keys or W, A, S, D leap that way; Backspace takes the last leap back.": "Bord van Sprongen. Met de pijltjestoetsen of W, A, S, D spring je die kant op; Backspace neemt de laatste sprong terug.",
+  "jump.here|Row {row}, column {col}. Leap length here: {n}.": "Rij {row}, kolom {col}. Spronglengte hier: {n}.",
+  "jump.goal|You are on the flag": "Je staat op de vlag",
+  "jump.way|Leap to row {row}, column {col}": "Naar rij {row}, kolom {col} springen",
+  "jump.dead|No way to finish from here. Undo or reset.": "Dit lukt niet meer. Stap terug of begin opnieuw.",
+  "jump.back|The flag can't be reached from there, so the hint went back.": "Vanaf daar kon je de vlag niet bereiken, dus de hint ging terug.",
+  "The number on the piece says how many cells it leaps.": "Het getal op je speelstuk zegt hoeveel vakjes je springt.",
+  "It leaps over any cell. It can't land on an empty one.": "Je springt over elk vakje heen, maar op een leeg vakje kun je niet landen.",
+  "It must land on the flag. Leaping over it does not count.": "Je moet op de vlag landen. Eroverheen springen telt niet.",
+  "Cells you have used are tinted. You can use them again.": "Gebruikte vakjes zijn gekleurd. Je mag ze nog eens gebruiken.",
+  "Tap a marked cell to leap there. Reach the flag.": "Tik op een gemarkeerd vakje om erheen te springen. Bereik de vlag.",
+  "Leap that way": "Die kant op springen",
+  "The same": "Hetzelfde",
+  "Take the last leap back": "De laatste sprong terugnemen",
+  "Leap by the numbers to reach the flag.": "Spring zo ver als de getallen zeggen en bereik de vlag."
+}

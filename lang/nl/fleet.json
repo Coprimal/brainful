@@ -1,0 +1,20 @@
+{
+  "fleet.board|Fleet board": "Bord van Vloot",
+  "fleet.cell|Row {row}, column {col}": "Rij {row}, kolom {col}",
+  "fleet.number|number {n}": "getal {n}",
+  "fleet.ship|ship": "schip",
+  "fleet.water|water": "water",
+  "fleet.empty|empty": "leeg",
+  "fleet.clash|wrong": "fout",
+  "fleet.list|Ships to find": "Te vinden schepen",
+  "fleet.length|Ship of {n}": "Schip van lengte {n}",
+  "fleet.found|found": "gevonden",
+  "Tap to mark ships; tap again to mark water.": "Tik om een schip te markeren; tik nog eens voor water.",
+  "A number counts the ship cells around it, and is water itself.": "Een getal telt de scheepsvakjes eromheen en is zelf water.",
+  "Ships never touch each other, not even at a corner.": "Schepen raken elkaar nooit, ook niet bij een hoek.",
+  "Ships are straight. Find every one drawn under the board.": "Schepen zijn recht. Zoek alle schepen die onder het bord staan.",
+  "A wave is only your note for water, never needed.": "Een golf is alleen je eigen notitie voor water, nooit verplicht.",
+  "Ship, water, then empty": "Schip, water, dan leeg",
+  "Mark the cell as water": "Het vakje als water markeren",
+  "Find the ships. A number counts the ship cells around it.": "Zoek de schepen. Een getal telt de scheepsvakjes eromheen."
+}

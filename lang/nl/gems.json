@@ -1,0 +1,17 @@
+{
+  "gems.board|Gems board": "Bord van Edelstenen",
+  "gems.cell|Row {row}, column {col}, region {region}": "Rij {row}, kolom {col}, gebied {region}",
+  "gems.empty|empty": "leeg",
+  "gems.dot|marked no gem": "gemarkeerd: geen edelsteen",
+  "gems.gem|gem": "edelsteen",
+  "gems.clash|breaks a rule": "overtreedt een regel",
+  "One gem in each row and each column": "Eén edelsteen in elke rij en elke kolom",
+  "One gem in each color region": "Eén edelsteen in elk kleurgebied",
+  "Gems never touch, not even diagonally": "Edelstenen raken elkaar nooit, ook niet schuin",
+  "Tap once for a dot (no gem), twice for a gem": "Tik één keer voor een stip (geen edelsteen), twee keer voor een edelsteen",
+  "Tap a cell to switch: empty, dot, gem; drag to mark dots.": "Tik op een vakje om te wisselen: leeg, stip, edelsteen; sleep voor stippen.",
+  "Switch: empty, dot, gem": "Wisselen: leeg, stip, edelsteen",
+  "Gem": "Edelsteen",
+  "Dot": "Stip",
+  "Place one gem in each row, column and color region; gems never touch, not even diagonally.": "Zet één edelsteen in elke rij, elke kolom en elk kleurgebied; edelstenen raken elkaar nooit, ook niet schuin."
+}

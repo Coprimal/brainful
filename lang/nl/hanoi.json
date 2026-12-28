@@ -1,0 +1,20 @@
+{
+  "hanoi.board|Tower of Hanoi board. 1 to 3, or arrow keys and Space, pick a peg. Its top disc moves at once when it has one place to go to; with two, pick the peg to put it on. Escape puts it back, Backspace takes the last move back.": "Bord van Torens van Hanoi. Met 1 tot en met 3, of met de pijltjestoetsen en Space, kies je een paal. De bovenste schijf verhuist meteen als die maar naar één plek kan; zijn er twee, kies dan de paal waar hij op moet. Esc legt hem terug, Backspace neemt de laatste zet terug.",
+  "hanoi.peg|peg {peg}: {discs}": "paal {peg}: {discs}",
+  "hanoi.none|empty": "leeg",
+  "hanoi.lifted|Disc {disc} is lifted.": "Schijf {disc} is opgetild.",
+  "hanoi.refused|Disc {disc} can't lie on a smaller disc.": "Schijf {disc} kan niet op een kleinere schijf liggen.",
+  "hanoi.moves|Moves: {n}": "Zetten: {n}",
+  "hanoi.fewest|Fewest possible: {n}": "Minimaal: {n}",
+  "hanoi.full|That is as many moves as fit. Take some back, or start over.": "Meer zetten passen er niet. Neem er een paar terug of begin opnieuw.",
+  "hanoi.back|Too many moves by now, so the hint went back to the start.": "Te veel zetten gedaan, dus de hint ging terug naar het begin.",
+  "Only the top disc of a peg can move.": "Alleen de bovenste schijf van een paal kun je verplaatsen.",
+  "A disc never lies on a smaller one.": "Een schijf ligt nooit op een kleinere.",
+  "Two places to go? Choose one of the dashed outlines.": "Twee plekken mogelijk? Kies een van de gestippelde omlijningen.",
+  "A tick: this disc is in its place, as in the goal.": "Een vinkje: deze schijf ligt op zijn plek, net als in het doel.",
+  "Tap or drag discs to other pegs until they match the goal.": "Tik op schijven of sleep ze naar een andere paal tot alles gelijk is aan het doel.",
+  "Move the top disc of that peg": "De bovenste schijf van die paal verplaatsen",
+  "Move the disc there": "De schijf daar verplaatsen",
+  "Put the lifted disc back": "De opgetilde schijf terugleggen",
+  "Move the discs until they match the goal.": "Verplaats de schijven tot ze gelijk zijn aan het doel."
+}
