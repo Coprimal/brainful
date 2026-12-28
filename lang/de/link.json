@@ -1,0 +1,18 @@
+{
+  "link.board|Color Pairs board": "Spielfeld \"Farbpaare\"",
+  "link.cell|Row {row}, column {col}": "Zeile {row}, Spalte {col}",
+  "link.dot|dot of pair {n}": "Punkt von Paar {n}",
+  "link.line|line of pair {n}": "Linie von Paar {n}",
+  "link.empty|empty": "leer",
+  "link.left|{n} cells left": "Noch {n} Felder",
+  "link.leftOne|1 cell left": "Noch 1 Feld",
+  "link.done|Every cell is used": "Alle Felder sind benutzt",
+  "link.warn|Every cell must be used: {n} left": "Benutze alle Felder: noch {n}",
+  "Join the two dots of each pair, never diagonally": "Verbinde die zwei Punkte jedes Paars, nie diagonal",
+  "Every cell must be used: go round if cells are left": "Alle Felder müssen benutzt werden: Mach Umwege, wenn welche übrig sind",
+  "Drag from dot to dot. A line drawn over another cuts it.": "Zieh von Punkt zu Punkt. Zeichnest du über eine andere Linie, wird sie durchtrennt.",
+  "Move, or draw the line": "Zwischen Feldern wechseln oder die Linie zeichnen",
+  "Take up a line, or let go": "Eine Linie aufnehmen oder loslassen",
+  "Take back the last line": "Die letzte Linie zurücknehmen",
+  "Join each pair of dots with a line. Lines never meet, and every cell is used.": "Verbinde jedes Punktepaar mit einer Linie. Die Linien treffen sich nie, und jedes Feld wird benutzt."
+}

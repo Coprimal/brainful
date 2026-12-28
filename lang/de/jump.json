@@ -1,0 +1,17 @@
+{
+  "jump.board|Leaps board. Arrow keys or W, A, S, D leap that way; Backspace takes the last leap back.": "Spielfeld \"Sprünge\". Mit den Pfeiltasten oder W, A, S, D springst du in diese Richtung; Backspace nimmt den letzten Sprung zurück.",
+  "jump.here|Row {row}, column {col}. Leap length here: {n}.": "Zeile {row}, Spalte {col}. Sprungweite hier: {n}.",
+  "jump.goal|You are on the flag": "Du bist auf der Fahne",
+  "jump.way|Leap to row {row}, column {col}": "Nach Zeile {row}, Spalte {col} springen",
+  "jump.dead|No way to finish from here. Undo or reset.": "Von hier aus nicht mehr lösbar. Nimm Sprünge zurück oder starte neu.",
+  "jump.back|The flag can't be reached from there, so the hint went back.": "Von dort ist die Fahne nicht erreichbar, deshalb ist der Tipp zurückgegangen.",
+  "The number on the piece says how many cells it leaps.": "Die Zahl auf der Figur sagt, wie viele Felder weit sie springt.",
+  "It leaps over any cell. It can't land on an empty one.": "Sie springt über jedes Feld, darf aber nicht auf einem leeren landen.",
+  "It must land on the flag. Leaping over it does not count.": "Sie muss genau auf der Fahne landen. Darüberspringen zählt nicht.",
+  "Cells you have used are tinted. You can use them again.": "Benutzte Felder sind eingefärbt. Du darfst sie wieder benutzen.",
+  "Tap a marked cell to leap there. Reach the flag.": "Tippe auf ein markiertes Feld, um dorthin zu springen. Erreiche die Fahne.",
+  "Leap that way": "In diese Richtung springen",
+  "The same": "Genau wie die Pfeiltasten",
+  "Take the last leap back": "Den letzten Sprung zurücknehmen",
+  "Leap by the numbers to reach the flag.": "Spring immer so weit, wie die Zahl sagt, und erreiche die Fahne."
+}

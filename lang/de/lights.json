@@ -1,0 +1,23 @@
+{
+  "lights.board|Lanterns board": "Spielfeld \"Laternen\"",
+  "lights.cell|Row {row}, column {col}": "Zeile {row}, Spalte {col}",
+  "lights.lit|lit": "an",
+  "lights.dark|dark": "aus",
+  "lights.goalLit|goal lit": "Ziel: an",
+  "lights.goalDark|goal dark": "Ziel: aus",
+  "lights.goal|Goal": "Ziel",
+  "lights.taps|Taps: {n}": "Züge: {n}",
+  "lights.left|{n} taps left": "Noch {n} Züge",
+  "lights.leftOne|1 tap left": "Noch 1 Zug",
+  "lights.cap|No taps left. Undo or reset to try again.": "Keine Züge mehr. Nimm einige zurück oder starte neu.",
+  "lights.stuck|The goal can't be reached with the taps left. Undo or reset.": "Mit den übrigen Zügen ist das Ziel nicht mehr erreichbar. Nimm Züge zurück oder starte neu.",
+  "A tap flips a lantern and its four neighbours": "Tippen schaltet eine Laterne und ihre vier Nachbarn um",
+  "Light the board to match the goal": "Schalte die Laternen, bis alles aussieht wie das Ziel",
+  "Tap a lantern to flip it and its neighbours.": "Tippe auf eine Laterne, um sie und ihre Nachbarn umzuschalten.",
+  "Move between lanterns": "Zwischen den Laternen wechseln",
+  "Flip the lantern": "Die Laterne umschalten",
+  "Take the last tap back": "Den letzten Zug zurücknehmen",
+  "Switch every lantern off, like the picture.": "Schalte alle Laternen aus, wie auf dem Bild.",
+  "Tap the lanterns until the board matches the picture, within the taps you have.": "Tippe auf die Laternen, bis alles aussieht wie auf dem Bild, bevor dir die Züge ausgehen.",
+  "Tap the lanterns until the board matches the picture.": "Tippe auf die Laternen, bis alles aussieht wie auf dem Bild."
+}

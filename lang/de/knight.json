@@ -1,0 +1,21 @@
+{
+  "knight.board|Knight's Tour board. Arrow keys go through the squares the knight can jump to, Enter jumps, Backspace takes the last jump back.": "Spielfeld \"Rösselsprung\". Mit den Pfeiltasten wechselst du zwischen den Feldern, auf die der Springer springen kann; Enter springt, Backspace nimmt den letzten Sprung zurück.",
+  "knight.square|Row {row}, column {col}": "Zeile {row}, Spalte {col}",
+  "knight.here|the knight is here": "hier steht der Springer",
+  "knight.way|the knight can jump here": "Sprung hierher möglich",
+  "knight.been|number {n} of the tour": "Nummer {n} auf dem Weg",
+  "knight.empty|not visited yet": "noch nicht besucht",
+  "knight.left|{n} squares left": "Noch {n} Felder",
+  "knight.leftOne|1 square left": "Noch 1 Feld",
+  "knight.done|Every square is visited": "Alle Felder sind besucht",
+  "knight.stuck|No jump left from here. Undo or reset.": "Von hier geht kein Sprung mehr. Nimm Sprünge zurück oder starte neu.",
+  "knight.back|The rest can't be reached from there, so the hint went back.": "Von dort ist der Rest nicht erreichbar, deshalb ist der Tipp zurückgegangen.",
+  "The knight jumps two squares straight, then one to the side.": "Der Springer springt zwei Felder geradeaus, dann eins zur Seite.",
+  "It jumps over a dark block, but never lands on it.": "Er springt über einen dunklen Block, landet aber nie darauf.",
+  "The dots are where it can jump. Land on each square once.": "Die Punkte zeigen, wohin er springen kann. Lande auf jedem Feld einmal.",
+  "No dot, but squares left? Undo and try another way.": "Kein Punkt, aber noch Felder übrig? Nimm Sprünge zurück und versuch einen anderen Weg.",
+  "Tap a dot to jump there. Visit every square.": "Tippe auf einen Punkt, um dorthin zu springen. Besuche jedes Feld.",
+  "Go through the dots": "Zwischen den Punkten wechseln",
+  "Jump there": "Dorthin springen",
+  "Move the knight so that it lands on every square exactly once.": "Bewege den Springer so, dass er auf jedem Feld genau einmal landet."
+}

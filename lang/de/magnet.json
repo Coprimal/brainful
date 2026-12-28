@@ -1,0 +1,20 @@
+{
+  "magnet.board|Magnet board. Arrow keys or W, A, S, D walk one step; with Shift they use the magnet that way; Backspace takes it back.": "Spielfeld \"Magnet\". Mit den Pfeiltasten oder W, A, S, D gehst du einen Schritt; mit Shift nutzt du den Magneten in diese Richtung; Backspace nimmt den letzten Schritt zurück.",
+  "magnet.walk|Walked. {at}": "Gegangen. {at}",
+  "magnet.pulled|The block came to you. {at}": "Der Block ist zu dir gekommen. {at}",
+  "magnet.driven|The block flew away. {at}": "Der Block ist weggeflogen. {at}",
+  "magnet.none|The magnet moves nothing that way.": "In dieser Richtung bewegt der Magnet nichts.",
+  "magnet.hidden|Another block is in between.": "Ein anderer Block ist dazwischen.",
+  "magnet.at|Row {row}, column {col}, height {z}.": "Zeile {row}, Spalte {col}, Höhe {z}.",
+  "Arrows pointing out: it flies off until something higher or an edge.": "Pfeile nach außen: Der Block fliegt weg, bis ihn etwas Höheres oder der Rand stoppt.",
+  "Beside you: tap the block to climb, its arrows to push.": "Neben dir: Tippe zum Klettern auf den Block, zum Abstoßen auf seine Pfeile.",
+  "No block ever stops where the flag is.": "Kein Block hält jemals dort, wo die Fahne ist.",
+  "It flies over pits and drops only where it stops.": "Der Block fliegt über Gruben und fällt erst dort, wo er hält.",
+  "Anything higher in between stops it. Lower cells do not.": "Alles Höhere dazwischen hält den Block auf, tiefere Felder nicht.",
+  "Walk into a block to climb it. It never slides.": "Geh gegen einen Block, um hinaufzuklettern. Er rutscht nie weg.",
+  "A block with another one on it can't be moved.": "Ein Block, auf dem ein anderer steht, lässt sich nicht bewegen.",
+  "Pull": "Anziehen",
+  "Push away": "Abstoßen",
+  "Move the metal block with your magnet and use it as a step. Reach the flag.": "Bewege den Metallblock mit deinem Magneten und nutze ihn als Stufe. Erreiche die Fahne.",
+  "Move the metal blocks with your magnet and use them as steps. Reach the flag.": "Bewege die Metallblöcke mit deinem Magneten und nutze sie als Stufen. Erreiche die Fahne."
+}

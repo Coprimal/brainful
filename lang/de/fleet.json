@@ -1,0 +1,20 @@
+{
+  "fleet.board|Fleet board": "Spielfeld \"Flotte\"",
+  "fleet.cell|Row {row}, column {col}": "Zeile {row}, Spalte {col}",
+  "fleet.number|number {n}": "Zahl {n}",
+  "fleet.ship|ship": "Schiff",
+  "fleet.water|water": "Wasser",
+  "fleet.empty|empty": "leer",
+  "fleet.clash|wrong": "falsch",
+  "fleet.list|Ships to find": "Gesuchte Schiffe",
+  "fleet.length|Ship of {n}": "Schiff der Länge {n}",
+  "fleet.found|found": "gefunden",
+  "Tap to mark ships; tap again to mark water.": "Tippe, um Schiffe zu markieren, und noch einmal für Wasser.",
+  "A number counts the ship cells around it, and is water itself.": "Eine Zahl zählt die Schiffsfelder ringsum und ist selbst Wasser.",
+  "Ships never touch each other, not even at a corner.": "Schiffe berühren sich nie, auch nicht an einer Ecke.",
+  "Ships are straight. Find every one drawn under the board.": "Schiffe sind gerade. Finde alle, die unter dem Spielfeld abgebildet sind.",
+  "A wave is only your note for water, never needed.": "Eine Welle ist nur deine Notiz für Wasser und nie nötig.",
+  "Ship, water, then empty": "Schiff, Wasser, dann leer",
+  "Mark the cell as water": "Das Feld als Wasser markieren",
+  "Find the ships. A number counts the ship cells around it.": "Finde die Schiffe. Jede Zahl zählt die Schiffsfelder ringsum."
+}

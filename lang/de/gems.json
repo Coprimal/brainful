@@ -1,0 +1,17 @@
+{
+  "gems.board|Gems board": "Spielfeld \"Edelsteine\"",
+  "gems.cell|Row {row}, column {col}, region {region}": "Zeile {row}, Spalte {col}, Bereich {region}",
+  "gems.empty|empty": "leer",
+  "gems.dot|marked no gem": "markiert: kein Edelstein",
+  "gems.gem|gem": "Edelstein",
+  "gems.clash|breaks a rule": "Regelverstoß",
+  "One gem in each row and each column": "Ein Edelstein in jeder Zeile und jeder Spalte",
+  "One gem in each color region": "Ein Edelstein in jedem Farbbereich",
+  "Gems never touch, not even diagonally": "Edelsteine berühren sich nie, auch nicht diagonal",
+  "Tap once for a dot (no gem), twice for a gem": "Einmal tippen: Punkt (kein Edelstein), zweimal: Edelstein",
+  "Tap a cell to switch: empty, dot, gem; drag to mark dots.": "Tippe auf ein Feld, um umzuschalten: leer, Punkt, Edelstein; Ziehen setzt Punkte.",
+  "Switch: empty, dot, gem": "Umschalten: leer, Punkt, Edelstein",
+  "Gem": "Edelstein",
+  "Dot": "Punkt",
+  "Place one gem in each row, column and color region; gems never touch, not even diagonally.": "Setze in jede Zeile, jede Spalte und jeden Farbbereich einen Edelstein; Edelsteine berühren sich nie, auch nicht diagonal."
+}

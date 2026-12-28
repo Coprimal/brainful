@@ -1,0 +1,16 @@
+{
+  "mirror.board|Symmetry board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "Spielfeld \"Symmetrie\". Eine Ziffer wählt ein Teil, R dreht es, die Pfeiltasten bewegen es, Enter legt es ab, Delete nimmt es weg; Backspace nimmt den letzten Schritt zurück.",
+  "mirror.count|{n} of {total} pieces in place": "{n} von {total} Teilen am Platz",
+  "mirror.wait|All pieces in place, no mirror line yet": "Alle Teile am Platz, noch keine Spiegelachse",
+  "mirror.solved|The shape has a mirror line": "Die Form hat eine Spiegelachse",
+  "mirror.at|Piece {k}, row {row}, column {col}": "Teil {k}, Zeile {row}, Spalte {col}",
+  "mirror.fits|fits": "passt",
+  "mirror.not|does not fit": "passt nicht",
+  "mirror.apart|Almost: every piece has to touch the others along a side.": "Fast geschafft: Alle Teile müssen sich an Seiten berühren.",
+  "mirror.back|With that piece there, no mirror line is possible, so the hint took it off.": "Mit diesem Teil dort ist keine Spiegelachse möglich, deshalb hat der Tipp es weggenommen.",
+  "mirror.other|The hint took a piece off to try another way.": "Der Tipp hat ein Teil weggenommen, um es anders zu versuchen.",
+  "A mirror line splits a shape into two matching halves.": "Eine Spiegelachse teilt eine Form in zwei spiegelgleiche Hälften.",
+  "Use every piece. They touch along sides, not only at corners.": "Verwende alle Teile. Sie berühren sich an Seiten, nicht nur an Ecken.",
+  "One mirror line is enough: upright, flat or slanted.": "Eine Spiegelachse genügt: senkrecht, waagerecht oder schräg.",
+  "Join all the pieces into one shape that has a mirror line.": "Füge alle Teile zu einer Form zusammen, die eine Spiegelachse hat."
+}

@@ -1,0 +1,20 @@
+{
+  "hanoi.board|Tower of Hanoi board. 1 to 3, or arrow keys and Space, pick a peg. Its top disc moves at once when it has one place to go to; with two, pick the peg to put it on. Escape puts it back, Backspace takes the last move back.": "Spielfeld \"Türme von Hanoi\". Mit 1 bis 3 oder mit den Pfeiltasten und Space wählst du einen Stab. Gibt es nur einen Platz für seine oberste Scheibe, bewegt sie sich sofort dorthin; bei zweien wählst du den Stab, auf den sie soll. Escape legt sie zurück, Backspace nimmt den letzten Zug zurück.",
+  "hanoi.peg|peg {peg}: {discs}": "Stab {peg}: {discs}",
+  "hanoi.none|empty": "leer",
+  "hanoi.lifted|Disc {disc} is lifted.": "Scheibe {disc} ist angehoben.",
+  "hanoi.refused|Disc {disc} can't lie on a smaller disc.": "Scheibe {disc} darf nicht auf einer kleineren liegen.",
+  "hanoi.moves|Moves: {n}": "Züge: {n}",
+  "hanoi.fewest|Fewest possible: {n}": "Mindestens nötig: {n}",
+  "hanoi.full|That is as many moves as fit. Take some back, or start over.": "Mehr Züge gehen nicht. Nimm einige zurück oder starte neu.",
+  "hanoi.back|Too many moves by now, so the hint went back to the start.": "Zu viele Züge, deshalb ist der Tipp an den Anfang zurückgegangen.",
+  "Only the top disc of a peg can move.": "Nur die oberste Scheibe eines Stabs lässt sich bewegen.",
+  "A disc never lies on a smaller one.": "Eine Scheibe liegt nie auf einer kleineren.",
+  "Two places to go? Choose one of the dashed outlines.": "Zwei Plätze möglich? Wähle einen der gestrichelten Umrisse.",
+  "A tick: this disc is in its place, as in the goal.": "Häkchen: Diese Scheibe ist schon am Platz, wie im Ziel.",
+  "Tap or drag discs to other pegs until they match the goal.": "Tippe auf Scheiben oder zieh sie auf andere Stäbe, bis alles aussieht wie das Ziel.",
+  "Move the top disc of that peg": "Die oberste Scheibe dieses Stabs bewegen",
+  "Move the disc there": "Die Scheibe dort bewegen",
+  "Put the lifted disc back": "Die angehobene Scheibe zurücklegen",
+  "Move the discs until they match the goal.": "Bewege die Scheiben, bis alles aussieht wie das Ziel."
+}
