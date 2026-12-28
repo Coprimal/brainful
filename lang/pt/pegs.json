@@ -4,7 +4,7 @@
   "pegs.hole|empty hole": "casa vazia",
   "pegs.left|{n} pegs left": "Peças restantes: {n}",
   "pegs.leftOne|Just one peg left": "Só resta uma peça",
-  "pegs.dead|No way to finish from here. Undo or reset.": "Daqui não dá mais para terminar. Desfaça ou recomece.",
+  "pegs.dead|No way to finish from here. Undo or reset.": "Daqui não dá mais. Desfaça ou recomece.",
   "pegs.back|A single peg can't be left from there, so the hint went back.": "Dali não dava para terminar com uma só peça, então a dica voltou.",
   "Jump a neighbor into the empty hole behind; it comes off.": "Salte sobre a peça vizinha até a casa vazia atrás dela; a vizinha sai.",
   "It jumps up, down, left or right. Tap a ring to choose.": "A peça salta para os quatro lados. Toque em um anel para escolher.",

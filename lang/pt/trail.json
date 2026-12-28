@@ -4,7 +4,7 @@
   "trail.numbers|Numbers": "Números",
   "trail.walls|Walls": "Paredes",
   "trail.pathHow|Drag through the cells to draw. Go back to shorten the path.": "Arraste pelas casas para desenhar. Volte para encurtar o caminho.",
-  "trail.numbersHow|Tap a cell on the path to add or remove its number. Both ends keep theirs.": "Toque em uma casa do caminho para adicionar ou remover o número dela. As duas pontas sempre têm o seu.",
+  "trail.numbersHow|Tap a cell on the path to add or remove its number. Both ends keep theirs.": "Toque no caminho para adicionar ou remover números, menos nas pontas.",
   "trail.wallsHow|Tap the line between two cells to add or remove a wall.": "Toque na linha entre duas casas para adicionar ou remover uma parede.",
   "trail.wallsKeys|Keys: Shift + arrow.": "Teclas: Shift + seta.",
   "trail.several|There is another way. Add a number where the lines part.": "Há outro caminho. Adicione um número onde os dois se separam.",
@@ -27,5 +27,5 @@
   "trail.onPath|on the path": "no caminho",
   "A path through {cells} cells and {numbers} numbers. Real choices on the way: {choices}.": "Um caminho por {cells} casas e {numbers} números. Escolhas de verdade no percurso: {choices}.",
   "Draw one path through every cell, visiting the numbers in order.": "Desenhe um só caminho por todas as casas, passando pelos números em ordem.",
-  "Draw one path through every cell, visiting the numbers in order. Walls block the way.": "Desenhe um só caminho por todas as casas, passando pelos números em ordem. Paredes bloqueiam a passagem."
+  "Draw one path through every cell, visiting the numbers in order. Walls block the way.": "Desenhe um só caminho por todas as casas, passando pelos números em ordem. Paredes barram a passagem."
 }

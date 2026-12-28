@@ -6,8 +6,10 @@ The words of this language: use the same one everywhere. The rules for all langu
 - Portuguese as in Brazil.
 - "Quebra-cabeça" has the plural "quebra-cabeças".
 - Words without a gender for the player: "pessoa" or "quem joga" (not "jogador"), "Boas-vindas" (not "Bem-vindo"), "Valeu" (not "Obrigado"), "ficar no anonimato" (not "anônimo").
-- Any number: "Estrelas: {n}", "Certas: {n} de {all}". With a number that is always 2 or more, "{n} níveis" is fine.
+- Any number: "Estrelas: {n}", "Certas: {n} de {all}", "Casas restantes: {n}". With a number that is always 2 or more, "{n} níveis" is fine. A label that stands behind a bare number: "estrela(s)", "resolvido(s)".
 - A button named in a text stands in quotes: "Conferir". Pages do not: Configurações, Ranking.
+- The names of keys stay as on the keys: Space, Enter, Shift, Backspace, Delete, Esc.
+- The line under a board that says a try is lost has room for one line on a phone, about 40 letters: "Daqui não dá mais. Desfaça ou recomece."
 - Labels, buttons and rows of keys are infinitives ("Girar a peça"); rules and invitations speak to the player ("Gire o tabuleiro", "Entre para jogar mais níveis").
 - "Not possible" is "não dá para …", an error is "Não foi possível …".
 
@@ -81,6 +83,10 @@ The words of this language: use the same one everywhere. The rules for all langu
 | 3D puzzle | quebra-cabeça 3D |
 | search | busca |
 | language | idioma |
+| must | precisar (not "ter que") |
+| to win / a win | vencer / vitória |
+| to keep / to break a rule (of a board) | cumprir / quebrar uma regra |
+| note (a mark that is only yours) | anotação |
 
 ## Pages and modes
 
@@ -140,6 +146,9 @@ The words of this language: use the same one everywhere. The rules for all langu
 | Challenge a friend | Desafiar alguém |
 | Take the test / Change answers (IQ test) | Fazer o teste / Mudar respostas |
 | Save image / Copy image / Copy text | Salvar imagem / Copiar imagem / Copiar texto |
+| Clear (a whole map or picture, in the editor) | Apagar tudo |
+| Run / Stop / Step (Robot) | Iniciar / Parar / Passo ("Executar" is wider than the button; to run a row is "executar uma linha") |
+| Start round {n} / Wait (Past Self) | Iniciar rodada {n} / Espera |
 
 ## The account
 
@@ -164,7 +173,8 @@ The words of this language: use the same one everywhere. The rules for all langu
 | cell | casa |
 | row | linha |
 | column | coluna |
-| layer | piso |
+| layer (a storey of cubes) | piso |
+| layer (it turns: Color Cube, Color Pyramid) | camada |
 | crate | caixa |
 | flag (the goal) | bandeira |
 | gem | gema |
@@ -252,3 +262,72 @@ The words of this language: use the same one everywhere. The rules for all langu
 | keyboard / mouse | teclado / mouse (the animal is "rato") |
 | empty (a cell) | vazia |
 | undone | desfeito |
+| start (the place) / entrance / exit | início / entrada / saída |
+| back to the start (of a level) | voltar ao começo |
+| round / tick (Past Self) | rodada / turno |
+| to block, to stop (a way, light, a ball) | barrar (not "bloquear") |
+| wall / brick wall | parede / parede de tijolos |
+| floor, ground / the floor of Robot | chão / plataforma |
+| room (Pull the Pin) | sala |
+| gap | espaço vazio |
+| slot (Robot) | espaço |
+| frame | moldura |
+| spot, mark (a cell to reach) | casa marcada |
+| {n} cells left / 1 cell left | Casas restantes: {n} / Resta 1 casa |
+| {n} of {total} pieces in place | Peças no lugar: {n} de {total} |
+| visited | visitada |
+| dead end | beco sem saída |
+| line (on a side of a cell: Loop) | traço |
+| line (drawn: One Stroke, Color Pairs, Classic Maze) | linha |
+| line, path (Trail) | caminho |
+| line (a row or a column) | linha ou coluna |
+| mirror line | eixo de simetria |
+| dashes | tracejado |
+| row of numbers (Next Number) | sequência (also the word for the streak) |
+| box (Sudoku 6) | bloco |
+| region | região |
+| shape / figure | forma / figura |
+| edge (a straight side of a flat shape) | lado |
+| tower / shadow / outline | torre / sombra / contorno |
+| filling (Missing Picture) | preenchimento |
+| to fill / filled (a cell) | preencher / preenchida |
+| to invert (a picture, in the editor) | inverter |
+| lantern lit / dark / to flip it | lanterna acesa / apagada / acender ou apagar (not "inverter") |
+| to match (the numbers or shapes of a row) | bater com |
+| to match the goal | ficar igual ao objetivo |
+| a tick (this one is right) | sinal de certo |
+| sign (< and >) | sinal |
+| to cross out / to clear a mark | riscar / desmarcar |
+| to put (a piece, a cube) | colocar |
+| to press (a plate) | apertar |
+| a pull / a push | puxão / empurrão |
+| to send back (a block of Number Pyramid) | devolver |
+| to send back (a crate to its old place) / a faint copy (of the crate) | rebobinar / cópia transparente |
+| to tap the top / the side (of a crate) | tocar em cima / na lateral |
+| both walkers: one / the other (Twins) | os dois: um / o outro |
+| to throw (a spring) | lançar |
+| to bounce / a bounce | quicar / quique (the type is "Rebote") |
+| to land (after gliding / after a jump) | pousar / parar em |
+| half a turn / a third of a turn | meia volta / um terço de volta |
+| clockwise / counterclockwise | no sentido horário / anti-horário |
+| sticker, square (Color Cube) | quadrado |
+| under water / to swim | debaixo d'água / nadar |
+| to float (on water / in the air) | boiar / flutuar |
+| to let the water out / in | fazer a água baixar / subir |
+| rope / ring (it catches the acorn) | corda / argola |
+| ring (a round mark or sign) | anel |
+| pillar / tube / mirror / crystal | pilar / tubo / espelho / cristal |
+| the past / the present / sapling | o passado / o presente / broto |
+| hourglass | ampulheta |
+| ship / water / wave (Fleet) | navio / água / onda |
+| gear / bell / tray / stuck | engrenagem / sino / bandeja / travar |
+| disc | disco |
+| mine | mina |
+| ink / drop / clean paper / to spread | tinta / gota / papel limpo / se espalhar, avançar |
+| scale / pan / weight | balança / prato / peso |
+| Keep apart: / rower (River Crossing) | Não deixar a sós: / alguém que reme |
+| to watch / to light up / your turn (Flashback) | observar / acender / sua vez |
+| card (Four Cards) | carta |
+| White / Black (chess) | as brancas / as pretas |
+| king, queen, rook, bishop, knight, pawn | rei, dama, torre, bispo, cavalo, peão |
+| check / checkmate / draw | xeque / xeque-mate / empate |

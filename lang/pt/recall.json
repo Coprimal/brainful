@@ -1,0 +1,19 @@
+{
+  "recall.board|Flashback board": "Tabuleiro de Flashback",
+  "recall.cell|Row {row}, column {col}": "Linha {row}, coluna {col}",
+  "recall.round|Round {n} of {all}": "Rodada {n} de {all}",
+  "recall.watch|Watch": "Observe",
+  "recall.turn|Your turn": "Sua vez",
+  "recall.right|Right!": "Certo!",
+  "recall.wrong|Not that one. Watch again.": "Não é essa. Observe de novo.",
+  "recall.order|The last round, in order": "A última rodada, em ordem",
+  "recall.wait|Watch first. A hint can help when it is your turn.": "Observe primeiro. Uma dica pode ajudar quando for a sua vez.",
+  "Flat squares: watch them light up one by one.": "Casas planas: observe como elas acendem, uma por uma.",
+  "Raised squares: your turn. Tap in the same order.": "Casas em relevo: sua vez. Toque na mesma ordem.",
+  "Each round is a new order, one square longer.": "Cada rodada é uma nova ordem, com uma casa a mais.",
+  "A wrong tap shows the round again. The clock runs on.": "Um toque errado mostra a rodada de novo. O relógio continua correndo.",
+  "Move between the squares": "Ir de uma casa a outra",
+  "Tap the square": "Tocar na casa",
+  "See the round again": "Ver a rodada de novo",
+  "Tap the squares in the order they light up.": "Toque nas casas na ordem em que elas acendem."
+}

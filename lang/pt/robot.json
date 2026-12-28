@@ -1,7 +1,7 @@
 {
-  "Run": "Executar",
-  "robot.board|Robot board. F, L and R write forward and turns, digits run a row, C sets a color; arrow keys choose a slot, Backspace empties it, Enter runs or stops, S goes one step.": "Tabuleiro de Robô. F, L e R colocam os comandos de avançar e girar, os dígitos executam uma linha, C define uma cor; as setas escolhem um espaço, Backspace o esvazia, Enter executa ou para, S executa um passo.",
-  "robot.run|Run": "Executar",
+  "Run": "Iniciar",
+  "robot.board|Robot board. F, L and R write forward and turns, digits run a row, C sets a color; arrow keys choose a slot, Backspace empties it, Enter runs or stops, S goes one step.": "Tabuleiro de Robô. F, L e R colocam os comandos de avançar e girar, os dígitos executam uma linha, C define uma cor; as setas escolhem um espaço, Backspace o esvazia, Enter inicia ou para, S executa um passo.",
+  "robot.run|Run": "Iniciar",
   "robot.stop|Stop": "Parar",
   "robot.step|Step": "Passo",
   "robot.slot|Row {row}, slot {slot}: {code}": "Linha {row}, espaço {slot}: {code}",
@@ -14,9 +14,9 @@
   "robot.g|on green": "no verde",
   "robot.b|on blue": "no azul",
   "robot.crashed|The robot fell off the floor.": "O robô caiu da plataforma.",
-  "robot.stopped|The program is over, but a star is left.": "O programa acabou, mas ainda falta uma estrela.",
+  "robot.stopped|The program is over, but a star is left.": "O programa acabou, mas falta uma estrela.",
   "robot.endless|The robot would go on like this for ever.": "O robô continuaria assim para sempre.",
-  "Fill the slots, then press Run: the robot must take every star.": "Preencha os espaços e toque em \"Executar\": o robô precisa pegar todas as estrelas.",
+  "Fill the slots, then press Run: the robot must take every star.": "Preencha os espaços e toque em \"Iniciar\": o robô precisa pegar todas as estrelas.",
   "Go one cell ahead; do not leave the floor.": "Avança uma casa; não deixe o robô cair da plataforma.",
   "Turn left or right on the spot, without moving.": "Gira para a esquerda ou para a direita, sem sair do lugar.",
   "Numbers": "Números",
@@ -33,7 +33,7 @@
   "Change the color": "Mudar a cor",
   "Choose a slot": "Escolher um espaço",
   "Empty the slot": "Esvaziar o espaço",
-  "Run or stop": "Executar ou parar",
+  "Run or stop": "Iniciar ou parar",
   "One step": "Um passo",
   "Write a program that takes the robot to every star.": "Escreva um programa que leve o robô a todas as estrelas."
 }

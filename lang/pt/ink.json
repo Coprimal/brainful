@@ -18,7 +18,7 @@
   "ink.pick.used|Drop that fell {when}, placed in row {row}, column {col}. Press to take it back.": "Gota que caiu {when}, colocada na linha {row}, coluna {col}. Toque para tirá-la.",
   "ink.days|Day shown": "Dia mostrado",
   "ink.pull|Pull to see earlier days": "Puxe para ver os dias anteriores",
-  "ink.say.place|This drop fell {when}: its ink went {far} each way. Tap the cell where it fell.": "Esta gota caiu {when}: a tinta dela avançou {far} para cada lado. Toque na casa onde ela caiu.",
+  "ink.say.place|This drop fell {when}: its ink went {far} each way. Tap the cell where it fell.": "Esta gota caiu {when}: a tinta avançou {far} para cada lado. Toque na casa onde ela caiu.",
   "ink.say.spill|Ink runs onto clean paper, so that drop is in the wrong cell.": "A tinta foi parar no papel limpo, então essa gota está na casa errada.",
   "ink.say.pale|No drop reaches the ink that is still pale, so a drop is in the wrong cell.": "Nenhuma gota chega à tinta que ainda está clara, então uma gota está na casa errada.",
   "ink.say.past|This is how your drops looked {when}.": "Suas gotas estavam assim {when}.",
