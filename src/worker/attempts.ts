@@ -45,11 +45,15 @@ const find = ({ env, player, id }: Call) =>
     .bind(player.id, id)
     .first<Attempt>();
 
-/** Mails the owner; does nothing until both addresses are set. */
+/**
+ * Mails the owner; does nothing until both addresses are set. `NOTICE_TO` may
+ * hold several addresses, with commas between them.
+ */
 const mailer =
-  ({ NOTICES, NOTICE_TO: to, NOTICE_FROM: from }: Env): Send =>
+  ({ NOTICES, NOTICE_TO, NOTICE_FROM: from }: Env): Send =>
   async (subject, text) => {
-    if (to && from) await NOTICES.send({ from, to, subject, text });
+    const to = (NOTICE_TO ?? "").split(",").flatMap((a) => a.trim() || []);
+    if (to.length && from) await NOTICES.send({ from, to, subject, text });
   };
 
 const Start = z.object({

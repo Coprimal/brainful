@@ -306,11 +306,14 @@ it("counts a solve also when the mail fails", async () => {
     `/api/attempts/${id}/submit`,
     { submission: solutionOf(level) },
     cookie,
-    withEnv({ NOTICES, NOTICE_TO: "owner", NOTICE_FROM: "site" }),
+    withEnv({ NOTICES, NOTICE_TO: "owner, other", NOTICE_FROM: "site" }),
   );
   expect(res.status).toBe(200);
   expect(await res.json()).toMatchObject({ ok: true });
   expect(NOTICES.send).toHaveBeenCalledOnce();
+  expect(NOTICES.send).toHaveBeenCalledWith(
+    expect.objectContaining({ from: "site", to: ["owner", "other"] }),
+  );
   expect(logged).toHaveBeenCalledWith(expect.stringContaining("mail is down"));
   logged.mockRestore();
   expect((await progress(cookie)).solves).toHaveProperty(level.id);

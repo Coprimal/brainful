@@ -261,9 +261,9 @@ next 20 (`BATCH`) come out, by number.
 - `/admin` lists the types with generated levels that have 40 or fewer
   (`LOW_RESERVE`) left to open, under "Reserve running low".
 - When a player is near the end of such a type, the owner also gets a mail, at
-  most one per type and UTC day. It needs the secrets `NOTICE_TO` and
-  `NOTICE_FROM`; while one is empty, none is sent. A mail that fails is only
-  logged, and not sent again that day.
+  most one per type and UTC day. It needs the secrets `NOTICE_TO` (one address,
+  or several with commas between them) and `NOTICE_FROM`; while one is empty,
+  none is sent. A mail that fails is only logged, and not sent again that day.
 
 A guest can solve 20 levels of each type (`src/core/guest.ts`), hand-made ones
 included. Solved ones stay open, and signing in opens the rest. Only the browser
@@ -304,20 +304,20 @@ published level turns out broken, write a migration for it that
 The owner does these steps by hand, in this order, with the `cloudflare`
 command:
 
-1. Give the site its address. Today a deploy would have none: `workersDev` is
-   off, there is no route, and `APP_ORIGIN` is localhost in every mode, so the
-   Worker would refuse every sign-in and every write. In `cloudflare.config.ts`,
-   name a domain of the account and set `APP_ORIGIN` to `https://<domain>`, both
-   in production mode only: dev, the tests and `pnpm prod` keep localhost. Give
-   the sign-in providers redirect addresses with the same origin. Keep the `DB`
-   binding the same in every mode, or `pnpm prod` would open another local
-   database than the one `pnpm db:local` filled.
-2. Create the database and put its id into the `DB` binding of
-   `cloudflare.config.ts`. Then run `pnpm db:local` again: with an id, the local
-   database may be a new, empty one.
-3. Apply the migrations in `migrations/`.
-4. Set up the mail: turn on Email Routing for the domain that sends, verify the
-   address that receives, and set `NOTICE_TO` and `NOTICE_FROM`.
+1. Done: the site's address. `cloudflare.config.ts` names the domain
+   `brainful.win` and, in production mode only, the origin
+   `https://brainful.win`: dev, the tests and `pnpm prod` keep localhost. The
+   first deploy attaches the domain. Still to do: give the sign-in providers
+   redirect addresses with that origin.
+2. Done: the database `brainful-db`. Its id is in the `DB` binding in production
+   mode only, and a `BRAINFUL_LOCAL=1` build drops it again (`vite.config.ts`):
+   with an id, the local database would be another file than the one
+   `pnpm db:local` filled.
+3. Done: the migrations in `migrations/`. After a new one:
+   `pnpm exec cloudflare d1 migrations apply <database-id>`.
+4. Done: Email Routing for `brainful.win`, which sends the mail. Every address
+   that receives has to be a verified destination address of the account. Still
+   to do, after the first deploy: set `NOTICE_TO` and `NOTICE_FROM`.
 5. Rehearse the loader on a scratch database with the same migrations:
    `pnpm levels:load` and `pnpm levels:export`, both with
    `--remote <database-id>`. No test covers that way. Delete the scratch
