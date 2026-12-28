@@ -20,7 +20,7 @@
   "Sides that touch another cube have no paint.": "Kanten die een andere kubus raken, hebben geen verf.",
   "After a second hint a dot marks the cubes that count.": "Na een tweede hint markeert een stip de kubussen die tellen.",
   "A hole runs straight through to the other side.": "Een gat loopt recht door tot de andere kant.",
-  "Where holes cross they share a cube: take it once.": "Waar gaten kruisen, delen ze een kubus: trek die maar één keer af.",
+  "Where holes cross they share a cube: take it once.": "Kruisende gaten delen een kubus: trek die maar één keer af.",
   "Erase a digit": "Een cijfer wissen",
   "Next empty question, or check": "Volgende lege vraag, of nakijken",
   "How many cubes are there, hidden ones too?": "Hoeveel kubussen zijn er, de verborgen kubussen meegeteld?",

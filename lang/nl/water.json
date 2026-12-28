@@ -1,9 +1,9 @@
 {
-  "water.board|Water Level board. Arrow keys or W, A, S, D walk or swim one step; T, Enter or Space turns the valve you stand on; Backspace takes it back.": "Bord van Waterstand. Met de pijltjestoetsen of W, A, S, D loop of zwem je één stap; T, Enter of Space draait de kraan waar je op staat; Backspace neemt dat terug.",
+  "water.board|Water Level board. Arrow keys or W, A, S, D walk or swim one step; T, Enter or Space turns the valve you stand on; Backspace takes it back.": "Bord van Waterstand. Met de pijltjestoetsen of W, A, S, D loop of zwem je één stap; met T, Enter of Space draai je aan de kraan waar je op staat; Backspace neemt dat terug.",
   "water.walk|Walked. {at}": "Gelopen. {at}",
   "water.swim|Swimming. {at}": "Aan het zwemmen. {at}",
   "water.gem|Took a gem, {n} left. {at}": "Edelsteen gepakt, nog {n}. {at}",
-  "water.turn|Turned the valve: the water stands at {n}. {at}": "Kraan gedraaid: het water staat op hoogte {n}. {at}",
+  "water.turn|Turned the valve: the water stands at {n}. {at}": "Aan de kraan gedraaid: het water staat op hoogte {n}. {at}",
   "water.at|Row {row}, column {col}, height {z}.": "Rij {row}, kolom {col}, hoogte {z}.",
   "water.on|Valve {n}.": "Kraan {n}.",
   "Turn valves to set the water. Take every gem, reach the flag.": "Draai aan kranen om het water te regelen. Pak alle edelstenen, bereik de vlag.",

@@ -5,7 +5,7 @@
   "matrix.now|Question {n} of {all}": "Vraag {n} van {all}",
   "matrix.row|Row {n}: {list}": "Rij {n}: {list}",
   "matrix.gap|empty place": "lege plek",
-  "matrix.options|Pictures to choose from. Keys 1 to 6 pick one, left and right change the question.": "Plaatjes om uit te kiezen. Met de toetsen 1 tot en met 6 kies je er één, met links en rechts ga je naar een andere vraag.",
+  "matrix.options|Pictures to choose from. Keys 1 to 6 pick one, left and right change the question.": "Plaatjes om uit te kiezen. Met de toetsen 1 tot en met 6 kies je er één, met links en rechts wissel je van vraag.",
   "Pick the picture that belongs in the empty place.": "Kies het plaatje dat op de lege plek hoort.",
   "Find the rule: look along the rows, then down the columns.": "Zoek de regel: kijk langs de rijen, dan langs de kolommen.",
   "One thing at a time: shape, filling, size, number, direction.": "Eén ding tegelijk: vorm, vulling, grootte, aantal, richting.",

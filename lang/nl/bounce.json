@@ -1,7 +1,7 @@
 {
   "bounce.board|Bounce board. Arrow keys choose a cell, Space places a spring or turns it, Backspace takes it away, Enter lets the ball go.": "Bord van Stuiterbal. Pijltjestoetsen kiezen een vakje, Space zet er een veer neer of draait hem, Backspace haalt hem weg, Enter laat de bal los.",
   "bounce.go|Let go": "Loslaten",
-  "bounce.halt|Stop": "Stoppen",
+  "bounce.halt|Stop": "Stop",
   "bounce.left|Springs left: {n} of {all}": "Veren over: {n} van {all}",
   "bounce.gems|Gems touched: {n} of {all}": "Edelstenen geraakt: {n} van {all}",
   "bounce.at|Row {row}, column {col}, height {z}.": "Rij {row}, kolom {col}, hoogte {z}.",
@@ -18,7 +18,7 @@
   "bounce.loop|The ball would go round like this for ever.": "De bal zou eeuwig zo rondstuiteren.",
   "Tap a cell to set a spring, tap again to turn it.": "Tik op een vakje voor een veer, tik nog eens om hem te draaien.",
   "None left? The last one you touched moves there.": "Geen veren meer? Dan gaat de laatst aangetikte veer daarheen.",
-  "Shift and click a spring, or hold it: it goes away.": "Klik met Shift op een veer of houd hem ingedrukt: dan gaat hij weg.",
+  "Shift and click a spring, or hold it: it goes away.": "Klik met Shift op een veer of houd hem ingedrukt: hij gaat weg.",
   "The spring under the ball is fixed. Dots show its throw.": "De veer onder de bal staat vast. Stippen tonen de worp.",
   "Dots: the way of the last try, up to what you change.": "Stippen: de weg van de vorige poging, tot waar je iets wijzigt.",
   "Touch every gem first, only then land in the basket.": "Raak eerst alle edelstenen en land pas dan in de mand.",

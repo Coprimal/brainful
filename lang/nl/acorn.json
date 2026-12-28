@@ -14,7 +14,7 @@
   "acorn.lost|Undo goes back only to where it last hung still.": "\"Stap terug\" gaat alleen naar waar het eikeltje het laatst stilhing.",
   "acorn.back|Back to where the acorn last hung still.": "Terug naar waar het eikeltje het laatst stilhing.",
   "acorn.over|A play can't get any longer, so it went back. Undo some more, or reset.": "Een poging kan niet langer duren, dus het bord ging terug. Ga nog een paar stappen terug of begin opnieuw.",
-  "acorn.looks|Looking for a way...": "Op zoek naar een weg...",
+  "acorn.looks|Looking for a way...": "Op zoek naar een oplossing...",
   "acorn.wait|Just wait: the acorn is on its way into the basket.": "Even wachten: het eikeltje is al op weg naar de mand.",
   "acorn.now|Now {do}.": "Nu: {do}.",
   "acorn.still|Wait until the acorn hangs still, then {do}.": "Wacht tot het eikeltje stilhangt en {do}.",
