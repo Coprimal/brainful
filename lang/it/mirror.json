@@ -1,0 +1,16 @@
+{
+  "mirror.board|Symmetry board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "Tabellone di Simmetria. Una cifra sceglie un pezzo, R lo gira, i tasti freccia lo spostano, Enter lo posa, Delete lo toglie; Backspace annulla.",
+  "mirror.count|{n} of {total} pieces in place": "Pezzi posati: {n} su {total}",
+  "mirror.wait|All pieces in place, no mirror line yet": "Tutti i pezzi posati, ancora nessun asse di simmetria",
+  "mirror.solved|The shape has a mirror line": "La forma ha un asse di simmetria",
+  "mirror.at|Piece {k}, row {row}, column {col}": "Pezzo {k}, riga {row}, colonna {col}",
+  "mirror.fits|fits": "ci sta",
+  "mirror.not|does not fit": "non ci sta",
+  "mirror.apart|Almost: every piece has to touch the others along a side.": "Quasi: ogni pezzo deve toccare gli altri lungo un lato.",
+  "mirror.back|With that piece there, no mirror line is possible, so the hint took it off.": "Con quel pezzo lì nessun asse di simmetria è possibile, quindi l'indizio l'ha tolto.",
+  "mirror.other|The hint took a piece off to try another way.": "L'indizio ha tolto un pezzo per provare in un altro modo.",
+  "A mirror line splits a shape into two matching halves.": "Un asse di simmetria divide una forma in due metà speculari.",
+  "Use every piece. They touch along sides, not only at corners.": "Usa tutti i pezzi. Si toccano lungo i lati, non solo agli angoli.",
+  "One mirror line is enough: upright, flat or slanted.": "Basta un asse di simmetria: verticale, orizzontale o obliquo.",
+  "Join all the pieces into one shape that has a mirror line.": "Unisci tutti i pezzi in un'unica forma con un asse di simmetria."
+}

@@ -1,0 +1,21 @@
+{
+  "fence.board|Loop board. Arrow keys move between cells; W, A, S, D mark the cell's top, left, bottom and right side: line, cross, empty. Backspace undoes.": "Tabellone di Anello. I tasti freccia cambiano casella; W, A, S, D segnano il suo lato sopra, a sinistra, sotto e a destra: linea, croce, vuoto. Backspace annulla.",
+  "fence.cell|Row {row}, column {col}": "Riga {row}, colonna {col}",
+  "fence.clue|number {n}": "numero {n}",
+  "fence.lines|lines: {sides}": "linee: {sides}",
+  "fence.crosses|crosses: {sides}": "croci: {sides}",
+  "fence.side0|top": "sopra",
+  "fence.side1|right": "a destra",
+  "fence.side2|bottom": "sotto",
+  "fence.side3|left": "a sinistra",
+  "fence.count|{n} of {total} numbers right": "Numeri giusti: {n} su {total}",
+  "3 means three sides of that cell have a line.": "3 vuol dire che tre lati della casella hanno una linea.",
+  "0: no lines around it. No number: any number of lines.": "0: nessuna linea intorno. Senza numero: linee a piacere.",
+  "Three lines at one dot is wrong: the loop never forks.": "Tre linee in un punto? Sbagliato: l'anello non si dirama mai.",
+  "Tap a side to switch: line, ✕, empty.": "Tocca un lato per cambiarlo: linea, ✕, vuoto.",
+  "✕ is only your note for \"no line\", never needed.": "✕ è solo un tuo appunto per \"niente linea\", mai obbligatorio.",
+  "Tap or drag between dots to draw one closed loop.": "Tocca o trascina tra i punti per disegnare un unico anello chiuso.",
+  "Mark the top, left, bottom, right side": "Segnare sopra, a sinistra, sotto, a destra",
+  "Take the last mark back": "Annullare l'ultima mossa",
+  "Draw one closed loop. A number is how many sides of its cell are on it.": "Disegna un unico anello chiuso. Ogni numero dice quanti lati della sua casella ne fanno parte."
+}
