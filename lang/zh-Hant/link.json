@@ -1,0 +1,18 @@
+{
+  "link.board|Color Pairs board": "「同色連線」盤面",
+  "link.cell|Row {row}, column {col}": "第 {row} 橫列，第 {col} 直行",
+  "link.dot|dot of pair {n}": "第 {n} 對的圓點",
+  "link.line|line of pair {n}": "第 {n} 對的線",
+  "link.empty|empty": "空白",
+  "link.left|{n} cells left": "還剩 {n} 格",
+  "link.leftOne|1 cell left": "還剩 1 格",
+  "link.done|Every cell is used": "每一格都用到了",
+  "link.warn|Every cell must be used: {n} left": "每一格都要用到：還剩 {n} 格",
+  "Join the two dots of each pair, never diagonally": "把每一對圓點連起來，不能走斜線",
+  "Every cell must be used: go round if cells are left": "每一格都要用到：還有剩下的格子就繞路走",
+  "Drag from dot to dot. A line drawn over another cuts it.": "從一個圓點拖曳到另一個。畫過別的線，就會把它切斷。",
+  "Move, or draw the line": "移動，或畫線",
+  "Take up a line, or let go": "拿起線，或放開",
+  "Take back the last line": "退回上一條線",
+  "Join each pair of dots with a line. Lines never meet, and every cell is used.": "用線把每一對圓點連起來。線不能相交，而且每一格都要用到。"
+}

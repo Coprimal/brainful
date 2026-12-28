@@ -1,0 +1,20 @@
+{
+  "fleet.board|Fleet board": "「艦隊」盤面",
+  "fleet.cell|Row {row}, column {col}": "第 {row} 橫列，第 {col} 直行",
+  "fleet.number|number {n}": "數字 {n}",
+  "fleet.ship|ship": "船",
+  "fleet.water|water": "水",
+  "fleet.empty|empty": "空白",
+  "fleet.clash|wrong": "錯誤",
+  "fleet.list|Ships to find": "要找的船",
+  "fleet.length|Ship of {n}": "{n} 格的船",
+  "fleet.found|found": "已找到",
+  "Tap to mark ships; tap again to mark water.": "點一下標記為船，再點一下標記為水。",
+  "A number counts the ship cells around it, and is water itself.": "數字表示周圍有幾格是船，數字格本身是水。",
+  "Ships never touch each other, not even at a corner.": "船不會互相碰到，連角對角也不會。",
+  "Ships are straight. Find every one drawn under the board.": "船都是直的。找出盤面下方畫的每一艘船。",
+  "A wave is only your note for water, never needed.": "波浪只是你標示水的記號，不標也可以。",
+  "Ship, water, then empty": "依序標記船、水、空白",
+  "Mark the cell as water": "把格子標記為水",
+  "Find the ships. A number counts the ship cells around it.": "找出所有的船。數字表示周圍有幾格是船。"
+}

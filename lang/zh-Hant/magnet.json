@@ -1,0 +1,20 @@
+{
+  "magnet.board|Magnet board. Arrow keys or W, A, S, D walk one step; with Shift they use the magnet that way; Backspace takes it back.": "「磁鐵」盤面。方向鍵或 W、A、S、D 鍵走一步，加按 Shift 就往那個方向使用磁鐵，Backspace 退回上一步。",
+  "magnet.walk|Walked. {at}": "已走一步。{at}",
+  "magnet.pulled|The block came to you. {at}": "金屬塊飛到你旁邊了。{at}",
+  "magnet.driven|The block flew away. {at}": "金屬塊飛走了。{at}",
+  "magnet.none|The magnet moves nothing that way.": "那個方向沒有磁鐵能移動的東西。",
+  "magnet.hidden|Another block is in between.": "中間有另一個金屬塊擋著。",
+  "magnet.at|Row {row}, column {col}, height {z}.": "第 {row} 橫列，第 {col} 直行，高度 {z}。",
+  "Arrows pointing out: it flies off until something higher or an edge.": "箭頭朝外：它會飛走，直到碰到更高的東西或邊緣。",
+  "Beside you: tap the block to climb, its arrows to push.": "在你旁邊時：點金屬塊就爬上去，點箭頭就推開它。",
+  "No block ever stops where the flag is.": "金屬塊不會停在旗子的位置。",
+  "It flies over pits and drops only where it stops.": "它會飛過坑，只在停下的地方掉下去。",
+  "Anything higher in between stops it. Lower cells do not.": "中間有更高的東西就會擋住它，較低的格子不會。",
+  "Walk into a block to climb it. It never slides.": "走向金屬塊就會爬上去，它不會滑動。",
+  "A block with another one on it can't be moved.": "金屬塊上面如果疊著另一個，就無法移動。",
+  "Pull": "吸過來",
+  "Push away": "推開",
+  "Move the metal block with your magnet and use it as a step. Reach the flag.": "用磁鐵移動金屬塊，把它當成台階。走到旗子。",
+  "Move the metal blocks with your magnet and use them as steps. Reach the flag.": "用磁鐵移動這些金屬塊，把它們當成台階。走到旗子。"
+}

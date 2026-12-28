@@ -1,0 +1,13 @@
+{
+  "latin.board|More or Less board": "「比大小」盤面",
+  "latin.more|larger than row {row}, column {col}": "大於第 {row} 橫列，第 {col} 直行",
+  "latin.less|smaller than row {row}, column {col}": "小於第 {row} 橫列，第 {col} 直行",
+  "Sign": "符號",
+  "Every row and column holds each number once.": "每個橫列和直行中，每個數字都只出現一次。",
+  "3 is larger than 1: the open side faces the larger number.": "3 大於 1：開口朝向較大的數字。",
+  "2 is smaller than 4: the tip points at the smaller number.": "2 小於 4：尖端指向較小的數字。",
+  "Write a number, up to the board's size": "輸入數字，不超過盤面大小",
+  "Fill each row and column with 1 to 4 once, so that every sign is true.": "在每個橫列和直行中填入 1 到 4 各一次，讓所有符號都成立。",
+  "Fill each row and column with 1 to 6 once, so that every sign is true.": "在每個橫列和直行中填入 1 到 6 各一次，讓所有符號都成立。",
+  "Fill each row and column with 1 to 5 once, so that every sign is true.": "在每個橫列和直行中填入 1 到 5 各一次，讓所有符號都成立。"
+}
