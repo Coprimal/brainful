@@ -1,5 +1,5 @@
 {
-  "lift.board|Lifts board. Arrow keys or W, A, S, D walk one step and push; Backspace takes your last move back.": "لوحة المصاعد. مفاتيح الأسهم أو W, A, S, D للمشي خطوة وللدفع؛ وBackspace للتراجع عن آخر حركة.",
+  "lift.board|Lifts board. Arrow keys or W, A, S, D walk one step and push; Backspace takes your last move back.": "لوحة المصاعد. مفاتيح الأسهم أو W, A, S, D للمشي خطوة والدفع؛ وBackspace للتراجع عن آخر حركة.",
   "lift.walk|Walked.": "مشيت.",
   "lift.push|Pushed crate {n}.": "دفعت الصندوق {n}.",
   "lift.p.up|The lifts with a diamond went up.": "ارتفعت مصاعد المعين.",

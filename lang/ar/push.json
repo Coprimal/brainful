@@ -1,5 +1,5 @@
 {
-  "push.board|Crates board. Arrow keys or W, A, S, D walk one step and push a crate ahead; Backspace takes it back.": "لوحة الصناديق. مفاتيح الأسهم أو W, A, S, D للمشي خطوة ودفع صندوق أمامك؛ وBackspace للتراجع عنها.",
+  "push.board|Crates board. Arrow keys or W, A, S, D walk one step and push a crate ahead; Backspace takes it back.": "لوحة الصناديق. مفاتيح الأسهم أو W, A, S, D للمشي خطوة ودفع صندوق أمامك؛ وBackspace للتراجع عن آخر حركة.",
   "push.count|{n} of {total} crates on a spot": "الصناديق في مواضعها: {n} من {total}",
   "push.back|The way on from there is unclear, so the hint went back to an earlier step.": "الطريق من هناك غير واضح، لذلك عاد التلميح إلى خطوة سابقة.",
   "push.dead|No way to finish from here. Undo or reset.": "لا يمكن إكمال المستوى من هنا. تراجع أو ابدأ من جديد.",

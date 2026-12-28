@@ -1,5 +1,5 @@
 {
-  "magnet.board|Magnet board. Arrow keys or W, A, S, D walk one step; with Shift they use the magnet that way; Backspace takes it back.": "لوحة المغناطيس. مفاتيح الأسهم أو W, A, S, D للمشي خطوة، ومع Shift لاستخدام المغناطيس في ذلك الاتجاه؛ وBackspace للتراجع.",
+  "magnet.board|Magnet board. Arrow keys or W, A, S, D walk one step; with Shift they use the magnet that way; Backspace takes it back.": "لوحة المغناطيس. مفاتيح الأسهم أو W, A, S, D للمشي خطوة، ومع Shift لاستخدام المغناطيس في ذلك الاتجاه؛ وBackspace للتراجع عن آخر حركة.",
   "magnet.walk|Walked. {at}": "مشيت. {at}",
   "magnet.pulled|The block came to you. {at}": "جاءت الكتلة إليك. {at}",
   "magnet.driven|The block flew away. {at}": "طارت الكتلة بعيدا. {at}",

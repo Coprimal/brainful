@@ -1,6 +1,6 @@
 {
   "beam.board|Light Beam board. Arrow keys choose a pillar, Enter turns it.": "لوحة شعاع الضوء. مفاتيح الأسهم لاختيار عمود، وEnter لتدويره.",
-  "beam.at|Pillar in row {row}, column {col}.": "عمود في الصف {row} والعمود {col} من اللوحة.",
+  "beam.at|Pillar in row {row}, column {col}.": "عمود دوار في الصف {row} والعمود {col} من اللوحة.",
   "beam.lit|Crystals lit: {lit} of {all}.": "البلورات المضاءة: {lit} من {all}.",
   "Turn the pillars until the light reaches every crystal.": "أدر الأعمدة حتى يصل الضوء إلى كل البلورات.",
   "Light goes into a tube and comes out of its other end.": "يدخل الضوء في أنبوب ويخرج من طرفه الآخر.",

@@ -152,7 +152,7 @@
   "badges.showAll|Show all badges": "عرض كل الشارات",
   "badges.guest|Sign in to collect badges as you play.": "سجّل الدخول لتجمع الشارات وأنت تلعب.",
   "digits.cell|Row {row}, column {col}": "الصف {row}، العمود {col}",
-  "digits.given|given {n}": "رقم معطى {n}",
+  "digits.given|given {n}": "عدد معطى {n}",
   "digits.empty|empty": "فارغة",
   "digits.clash|clashes": "تخالف القواعد",
   "iso.left|Turn left (Q)": "تدوير إلى اليسار (Q)",

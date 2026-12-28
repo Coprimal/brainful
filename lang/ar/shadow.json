@@ -6,7 +6,7 @@
   "shadow.at|Row {row}, column {col}: {h}.": "الصف {row}، العمود {col}: {h}.",
   "shadow.empty|stays empty": "تبقى فارغة",
   "shadow.wants|Its row wants {side}, its column {front}.": "يحتاج صفها إلى {side}، وعمودها إلى {front}.",
-  "Stack cubes until both shadows fill their outlines.": "كدس المكعبات حتى يملأ الظلان إطاريهما.",
+  "Stack cubes until both shadows fill their outlines.": "كدّس المكعبات حتى يملأ الظلان إطاريهما.",
   "The tallest tower of a line makes its shadow, on both walls.": "أعلى برج في كل صف وكل عمود يصنع الظل على الجدارين.",
   "Tap a tower for one more cube; a full one starts over.": "اضغط على برج لإضافة مكعب؛ والبرج الممتلئ يبدأ من جديد.",
   "Hold a tower, or Shift-click it, to take a cube away.": "اضغط مطولا على برج، أو اضغط عليه مع Shift، لإزالة مكعب.",
@@ -18,5 +18,5 @@
   "Add a cube": "إضافة مكعب",
   "Set the tower's height": "تحديد ارتفاع البرج",
   "Take one cube away": "إزالة مكعب",
-  "Stack cubes until both shadows fill their outlines, with as few cubes as possible.": "كدس أقل عدد ممكن من المكعبات حتى يملأ الظلان إطاريهما."
+  "Stack cubes until both shadows fill their outlines, with as few cubes as possible.": "كدّس أقل عدد ممكن من المكعبات حتى يملأ الظلان إطاريهما."
 }
