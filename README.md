@@ -53,8 +53,15 @@ pnpm exec cloudflare deploy --dry-run  # builds and checks, uploads nothing
 pnpm exec cloudflare deploy
 ```
 
-- Nothing is deployed yet. Before the first deploy, dry run included, do the
-  steps that [Production database](#production-database) lists before it.
+- Nothing is deployed yet. The first deploy attaches the domain and puts the
+  site online; do the steps that [Production database](#production-database)
+  lists before it.
+- The first deploy also takes `--secrets-file <file>`: the command refuses a
+  new Worker while a secret of `cloudflare.config.ts` is missing. The file is
+  JSON, `{ "ADMIN_PASSWORD": "...", ... }` with all seven names, and lives
+  outside the repository, under a name without `.dev.vars` (a local build
+  would read it). Later deploys keep the secrets; one is changed with
+  `pnpm exec cloudflare workers secrets update <NAME> --worker brainful --type secret_text`.
 - Put `BRAINFUL_GENERATED=1` in front of every deploy from the one just before
   the first load of generated levels on. Never load levels under a build
   without it.
@@ -316,14 +323,17 @@ command:
 3. Done: the migrations in `migrations/`. After a new one:
    `pnpm exec cloudflare d1 migrations apply <database-id>`.
 4. Done: Email Routing for `brainful.win`, which sends the mail. Every address
-   that receives has to be a verified destination address of the account. Still
-   to do, after the first deploy: set `NOTICE_TO` and `NOTICE_FROM`.
-5. Rehearse the loader on a scratch database with the same migrations:
-   `pnpm levels:load` and `pnpm levels:export`, both with
-   `--remote <database-id>`. No test covers that way. Delete the scratch
-   database afterwards.
-6. Deploy a build made with `BRAINFUL_GENERATED=1` while the table is empty, and
-   keep the variable for every later deploy.
+   in `NOTICE_TO` has to be a verified destination address of the account
+   (`pnpm exec cloudflare email-routing addresses list`), or the mail is
+   refused. Still to do: `NOTICE_TO` and `NOTICE_FROM` in the secrets file of
+   the first deploy.
+5. Done once, on 2026-12-27: a rehearsal of the loader on a scratch database
+   with the same migrations, `pnpm levels:load` and `pnpm levels:export`, both
+   with `--remote <database-id>`. No test covers that way: do it again after a
+   change to the loader, and delete the scratch database afterwards.
+6. Deploy a build made with `BRAINFUL_GENERATED=1` while the table is empty,
+   with the secrets file (see [Run](#run)), and keep the variable for every
+   later deploy.
 7. Load the levels: first with `--dry-run`, then for real, then export a backup.
    A published level stays for good.
 
