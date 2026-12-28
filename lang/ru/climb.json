@@ -1,0 +1,15 @@
+{
+  "climb.board|Step Up board. Arrow keys or W, A, S, D walk one step, climb or push; Backspace takes it back.": "Поле \"Ступеньки\". Стрелки или клавиши W, A, S, D делают один шаг, залезают или толкают, Backspace отменяет ход.",
+  "climb.walk|Walked. {at}": "Шаг сделан. {at}",
+  "climb.up|Climbed up. {at}": "Шаг наверх. {at}",
+  "climb.down|Went down. {at}": "Шаг вниз. {at}",
+  "climb.push|Pushed a crate. {at}": "Ящик сдвинут. {at}",
+  "climb.at|Row {row}, column {col}, height {z}.": "Ряд {row}, столбец {col}, высота {z}.",
+  "climb.back|No way on from there, so the hint went back a little.": "Оттуда дальше не пройти, поэтому подсказка вернулась немного назад.",
+  "climb.dead|No way to finish from here. Undo or reset.": "Отсюда уже не закончить. Отмени ход или начни заново.",
+  "Reach the flag. Push crates and use them as steps.": "Дойди до флага. Толкай ящики и используй их как ступеньки.",
+  "You can climb one step at a time, not two.": "Залезть можно только на одну ступеньку, не на две.",
+  "A crate with room behind it is pushed.": "Ящик, за которым есть место, сдвинется.",
+  "At an edge or a block it stops, and you climb it.": "У края или у блока ящик стоит: ты залезешь на него.",
+  "Walk, climb or push": "Идти, залезть или толкнуть"
+}

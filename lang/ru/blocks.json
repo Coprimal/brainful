@@ -1,0 +1,15 @@
+{
+  "blocks.board|Blocks board": "Поле \"Блоки\"",
+  "blocks.cell|Row {row}, column {col}": "Ряд {row}, столбец {col}",
+  "blocks.clue|number {n}": "число {n}",
+  "blocks.free|not in a block": "не в блоке",
+  "blocks.in|in a block of {n} cells": "в блоке, клеток: {n}",
+  "blocks.clash|breaks a rule": "против правил",
+  "blocks.anchor|first corner": "первый угол",
+  "Each block holds exactly one number": "В каждом блоке ровно одно число",
+  "The number is the block's size in cells": "Число показывает, сколько клеток в блоке",
+  "Blocks cover every cell": "Блоки покрывают все клетки",
+  "Drag across cells to draw a block; tap one to remove it.": "Веди по клеткам, чтобы нарисовать блок; нажатие на блок убирает его.",
+  "Remove the block": "Убрать блок",
+  "Split the grid into rectangles; each holds one number, equal to its area.": "Раздели поле на прямоугольники: в каждом одно число, равное его площади."
+}

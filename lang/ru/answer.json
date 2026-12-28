@@ -1,0 +1,23 @@
+{
+  "answer.board|Mystery Number board. Type the missing number, Enter checks it; Backspace erases.": "Поле \"Загадочное число\". Цифры вводят недостающее число, Enter проверяет его, Backspace стирает.",
+  "answer.typed|Your number: {n}": "Твоё число: {n}",
+  "answer.none|empty": "пусто",
+  "answer.wrong|Not the right number.": "Число неверное.",
+  "answer.A|circle": "круг",
+  "answer.B|square": "квадрат",
+  "answer.C|triangle": "треугольник",
+  "answer.D|diamond": "ромб",
+  "answer.E|star": "звезда",
+  "answer.F|hexagon": "шестиугольник",
+  "answer.+|plus": "плюс",
+  "answer.-|minus": "минус",
+  "answer.×|times": "умножить на",
+  "answer.÷|divided by": "разделить на",
+  "answer.=|equals": "равно",
+  "answer.?|what": "сколько",
+  "Work out each shape, type the missing number, then check it.": "Узнай число каждой фигуры, введи недостающее и проверь его.",
+  "Same shape, same whole number from 0 to 99: here, 4.": "У одинаковых фигур одно и то же целое число от 0 до 99: здесь 4.",
+  "× and ÷ come before + and −.": "Сначала × и ÷, потом + и −.",
+  "Check it": "Проверить",
+  "Every shape is a number. Which number is missing?": "Каждая фигура обозначает число. Какого числа не хватает?"
+}
