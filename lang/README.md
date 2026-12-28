@@ -85,7 +85,7 @@ Copy the lines without the comments (JSON has none) and without a comma after th
 
 - Straight double quotes, `\"` in JSON. Never guillemets, in no language. Japanese and Traditional Chinese use 「 」.
 - French: a no-break space (U+00A0) before `?`, `!`, `:` and `;`.
-- Japanese and Chinese: full-width signs, `，` `。` `？` `！` `：` `（` `）`. Chinese has a space between its characters and a number or a Latin word, Japanese has none.
+- Japanese and Chinese: full-width signs, `，` `。` `？` `！` `：` `（` `）`; the Japanese comma is `、`. Chinese has a space between its characters and a number or a Latin word, Japanese has none.
 
 ## Who may edit what
 
