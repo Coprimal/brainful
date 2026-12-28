@@ -58,6 +58,9 @@ addMessages({
     "again.note": "Your last sign-in was more than 10 minutes ago.",
     "again.none":
       "None of your ways to sign in works in this browser. Try another browser or device.",
+    "danger.title": "Danger zone",
+    "danger.note":
+      "Deletes your account and all its progress for good. We ask once more before it happens.",
     "erase.title": "Delete account",
     "erase.all":
       "Your account is deleted at once and for good: progress, stars, times, IQ tests, favorites, drafts, levels you took down and your ways to sign in.",
@@ -66,6 +69,7 @@ addMessages({
     "erase.passkeys":
       "Your passkeys will stop working. Remove them from your devices too.",
     "erase.boards": "The leaderboards can take up to a minute to follow.",
+    "erase.type": 'To go on, type your nickname: "{name}"',
     "erase.done": "Your account is deleted.",
   },
   vi: {
@@ -102,6 +106,9 @@ addMessages({
     "again.note": "Lần đăng nhập gần nhất của bạn đã quá 10 phút.",
     "again.none":
       "Không có cách đăng nhập nào của bạn dùng được trong trình duyệt này. Hãy thử trình duyệt hoặc thiết bị khác.",
+    "danger.title": "Vùng nguy hiểm",
+    "danger.note":
+      "Xoá hẳn tài khoản cùng toàn bộ tiến độ. Chúng tôi sẽ hỏi lại trước khi xoá.",
     "erase.title": "Xoá tài khoản",
     "erase.all":
       "Tài khoản bị xoá ngay và không thể khôi phục: tiến độ, sao, thời gian, các bài kiểm tra IQ, màn yêu thích, bản nháp, màn đã gỡ xuống và các cách đăng nhập của bạn.",
@@ -110,6 +117,7 @@ addMessages({
     "erase.passkeys":
       "Passkey của bạn sẽ không dùng được nữa. Hãy xoá cả trên thiết bị của bạn.",
     "erase.boards": "Bảng xếp hạng có thể mất đến một phút để cập nhật.",
+    "erase.type": 'Để tiếp tục, hãy gõ biệt danh của bạn: "{name}"',
     "erase.done": "Tài khoản của bạn đã được xoá.",
   },
 });
@@ -331,6 +339,7 @@ export function Security({ me }: { me: Me }) {
     return (
       <div class="ways" ref={root}>
         <Erase
+          nickname={me.nickname}
           hasPasskeys={passkeys.length > 0}
           busy={busy !== null}
           onConfirm={() => erase(passkeys)}
@@ -488,16 +497,20 @@ export function Security({ me }: { me: Me }) {
           </Button>
         )}
       </section>
-      <Button
-        variant="secondary"
-        size="sm"
-        icon="trash"
-        class="ways__add"
-        {...wayButton("erase")}
-        onClick={() => start("erase", () => setView({ kind: "erase" }))}
-      >
-        {t("erase.title")}
-      </Button>
+      <section class="ways__part ways__danger">
+        <h3 class="ways__title">{t("danger.title")}</h3>
+        <p class="note">{t("danger.note")}</p>
+        <Button
+          variant="secondary"
+          size="sm"
+          icon="trash"
+          class="ways__add"
+          {...wayButton("erase")}
+          onClick={() => start("erase", () => setView({ kind: "erase" }))}
+        >
+          {t("erase.title")}
+        </Button>
+      </section>
     </div>
   );
 }
@@ -585,13 +598,23 @@ function Rename({
   );
 }
 
-/** What goes with the account and what stays, then the button that ends it. */
+/** The same name, however it was typed: upper case, or accents on their own. */
+const sameName = (a: string, b: string) =>
+  a.trim().normalize("NFC").toLowerCase() ===
+  b.trim().normalize("NFC").toLowerCase();
+
+/**
+ * What goes with the account and what stays, then the button that ends it: it
+ * works once the nickname is typed.
+ */
 function Erase({
+  nickname,
   hasPasskeys,
   busy,
   onConfirm,
   onCancel,
 }: {
+  nickname: string;
   hasPasskeys: boolean;
   busy: boolean;
   onConfirm(): void;
@@ -599,6 +622,7 @@ function Erase({
 }) {
   const t = useT();
   const buttons = useRef<HTMLDivElement>(null);
+  const [typed, setTyped] = useState("");
   // Said until it is known that there are none, also when that cannot be asked.
   const [published, setPublished] = useState(true);
   useEffect(() => {
@@ -613,10 +637,14 @@ function Erase({
   // On "Cancel", the first one: a second Enter deletes nothing.
   useLayoutEffect(() => buttons.current?.querySelector("button")?.focus(), []);
   return (
-    <section
+    <form
       class="ways__part"
       aria-labelledby="erase-title"
       aria-describedby="erase-text"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (sameName(typed, nickname)) onConfirm();
+      }}
     >
       <h3 id="erase-title" class="ways__title">
         {t("erase.title")}
@@ -627,15 +655,31 @@ function Erase({
         {hasPasskeys && <p>{t("erase.passkeys")}</p>}
         <p class="note">{t("erase.boards")}</p>
       </div>
+      <label class="field ways__type">
+        {t("erase.type", { name: nickname })}
+        <input
+          class="input"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck={false}
+          value={typed}
+          onInput={(e) => setTyped(e.currentTarget.value)}
+        />
+      </label>
       <div ref={buttons} class="ways__confirm">
         <Button variant="secondary" disabled={busy} onClick={onCancel}>
           {t("common.cancel")}
         </Button>
-        <Button variant="danger" aria-busy={busy} onClick={onConfirm}>
+        <Button
+          type="submit"
+          variant="danger"
+          aria-busy={busy}
+          disabled={!sameName(typed, nickname)}
+        >
           {t("erase.title")}
         </Button>
       </div>
-    </section>
+    </form>
   );
 }
 
