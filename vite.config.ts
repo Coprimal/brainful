@@ -23,6 +23,9 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error(`BRAINFUL_PORT is not a port: ${devPort}`);
 }
 
+// `BRAINFUL_LOCAL=1 pnpm build`: a build to serve on this Mac (`pnpm prod`).
+const local = process.env.BRAINFUL_LOCAL === "1";
+
 // `VITE_BLIND=<folder> BRAINFUL_PORT=5176 pnpm dev`: plays the levels/ of that
 // folder and hides how hard they are (src/client/level/verdict.ts).
 const blind = process.env.VITE_BLIND;
@@ -30,12 +33,15 @@ if (blind && !existsSync(path(`${blind}/levels`))) {
   throw new Error(`VITE_BLIND has no levels/: ${blind}`);
 }
 
-// `BRAINFUL_STATE=<folder> pnpm dev`: on another local database, the same as in
-// scripts/local-db.ts.
+// `BRAINFUL_STATE=<folder> pnpm dev` (or `pnpm prod`): on another local
+// database, the same as in scripts/local-db.ts.
 const state = process.env.BRAINFUL_STATE;
 if (state?.trim() === "") {
   throw new Error("BRAINFUL_STATE is empty: it takes a folder");
 }
+
+// The same address for the dev server and for the preview of a build.
+const server = { host: "localhost", port, strictPort: true };
 
 export default defineConfig(({ command }) => ({
   // App plugins only for dev and build: under Vitest, cloudflare() would load
@@ -49,27 +55,30 @@ export default defineConfig(({ command }) => ({
         preact(),
         cloudflare({
           persistState: { path: resolve(state ?? path(".cloudflare/state")) },
-          // The dev server only: a build keeps cloudflare.config.ts's origin.
-          config:
-            devPort && command === "serve"
-              ? (loaded) => ({
-                  ...loaded,
-                  worker: {
-                    ...loaded.worker,
-                    env: {
-                      ...loaded.worker.env,
-                      APP_ORIGIN: {
-                        type: "text",
-                        value: `http://localhost:${port}`,
-                      },
-                      // `BRAINFUL_ADMIN=0`: that one opens as a player.
-                      ...(process.env.BRAINFUL_ADMIN === "0"
-                        ? { DEV_ADMIN: { type: "text", value: "0" } }
-                        : {}),
+          // The origin of this Mac's port, for a dev server with BRAINFUL_PORT
+          // and for a BRAINFUL_LOCAL build: a preview does not run this hook,
+          // so the build output has to hold the origin. Any other build keeps
+          // cloudflare.config.ts's origin.
+          config: (command === "serve" ? devPort : local)
+            ? (loaded) => ({
+                ...loaded,
+                worker: {
+                  ...loaded.worker,
+                  env: {
+                    ...loaded.worker.env,
+                    APP_ORIGIN: {
+                      type: "text",
+                      value: `http://localhost:${port}`,
                     },
+                    // `BRAINFUL_ADMIN=0`: that dev server opens as a player.
+                    ...(command === "serve" &&
+                    process.env.BRAINFUL_ADMIN === "0"
+                      ? { DEV_ADMIN: { type: "text", value: "0" } }
+                      : {}),
                   },
-                })
-              : undefined,
+                },
+              })
+            : undefined,
         }),
       ],
   define: {
@@ -81,7 +90,8 @@ export default defineConfig(({ command }) => ({
   },
   css: { postcss: { plugins: [lessMotionCss()] } },
   resolve: { alias: { "~levels": levelsEntry } },
-  server: { host: "localhost", port, strictPort: true },
+  server,
+  preview: server,
   build: { manifest: true },
   test: {
     passWithNoTests: true,

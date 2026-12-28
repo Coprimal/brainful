@@ -10,6 +10,10 @@
   "scripts": {
     "dev": "cloudflare dev",
     "build": "cloudflare build",
+    "prod": "BRAINFUL_LOCAL=1 BRAINFUL_GENERATED=1 cloudflare build && vite preview",
+    "try:setup": "rm -rf .cloudflare/try && BRAINFUL_STATE=.cloudflare/try node scripts/d1-local.ts && BRAINFUL_STATE=.cloudflare/try node scripts/load-levels.ts test/fixtures/generated && BRAINFUL_STATE=.cloudflare/try node scripts/try-setup.ts",
+    "try:dev": "BRAINFUL_STATE=.cloudflare/try BRAINFUL_PORT=${BRAINFUL_PORT:-5175} cloudflare dev",
+    "try:prod": "BRAINFUL_STATE=.cloudflare/try BRAINFUL_PORT=${BRAINFUL_PORT:-5175} pnpm prod",
     "typecheck": "cloudflare workers types && tsc -b",
     "lint": "biome check . && node scripts/check-type-names.ts",
     "test": "vitest run",

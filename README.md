@@ -26,11 +26,45 @@ and D1. New levels are welcome: see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Run
 
+Install (fresh checkout):
+
 ```sh
+nvm use                         # Node 24
 pnpm install
-pnpm db:local       # local database: once, and after a new migration
+cp -n .dev.vars.example .dev.vars  # optional: admin password, sign-in, mail
+pnpm db:local                   # local database: once, and after new migrations
+```
+
+Run locally:
+
+```sh
+pnpm dev        # dev mode, http://localhost:5173
+pnpm prod       # prod mode, same address and database: stop `pnpm dev` first
+
+pnpm try:setup  # a try-out database with six example levels
+pnpm try:dev    # dev mode on it, http://localhost:5175
+pnpm try:prod   # prod mode on it, same address: stop `pnpm try:dev` first
+```
+
+Deploy:
+
+```sh
+pnpm exec cloudflare deploy --dry-run  # builds and checks, uploads nothing
+pnpm exec cloudflare deploy
+```
+
+- Nothing is deployed yet. Before the first deploy, dry run included, do the
+  steps that [Production database](#production-database) lists before it.
+- Put `BRAINFUL_GENERATED=1` in front of every deploy from the one just before
+  the first load of generated levels on. Never load levels under a build
+  without it.
+- Never deploy with `--prebuilt`: `pnpm prod` leaves a build with a local
+  address in `.cloudflare/output`.
+
+Other commands:
+
+```sh
 pnpm db:seed        # optional: fake players on the local leaderboards
-pnpm dev            # local dev server
 pnpm test           # vitest
 pnpm levels:check   # validates every level file
 pnpm levels:stamp   # publishes new levels: writes their number, date and door
@@ -40,6 +74,21 @@ pnpm lint           # biome + type-name check
 pnpm typecheck
 pnpm build
 ```
+
+### Dev mode and prod mode
+
+| Mode | For | Commands | What is on |
+| --- | --- | --- | --- |
+| Dev | Making levels and code | `pnpm dev`, `pnpm try:dev` | Admin mode without a password, the test player "Dev", levels not stamped yet |
+| Prod | Seeing the site as players will | `pnpm prod`, `pnpm try:prod` | None of these; admin only with `ADMIN_PASSWORD` in `.dev.vars` |
+
+Prod mode is a production build with generated levels on. To be signed in there,
+first sign in as "Dev" in dev mode: both share the address and the database, so
+the session carries over. Or set up a provider in `.dev.vars`; its redirect
+address must name the port in use.
+
+Both modes run on this Mac alone, with no Docker and no Cloudflare account.
+Start a running prod mode again after any other build.
 
 ## Puzzle types
 
@@ -220,6 +269,23 @@ A guest can solve 20 levels of each type (`src/core/guest.ts`), hand-made ones
 included. Solved ones stay open, and signing in opens the rest. Only the browser
 keeps this rule.
 
+Try them on this Mac, with the example levels:
+
+1. `pnpm try:setup`.
+2. `pnpm try:dev`, then open `http://localhost:5175`. The page of `slide` lists
+   three example levels, from #101 on. Sign in as "Dev" and solve a `slide`
+   level not solved yet: the three levels of the reserve open.
+   - The lists show them after a reload, at the latest five minutes later. They
+     join the daily picks the next day.
+   - The line for `slide` in `/admin` goes from 3 to 0.
+   - With `NOTICE_TO` and `NOTICE_FROM` in `.dev.vars`, the terminal shows the
+     notice mail and the file with its text. Nothing is sent.
+3. Stop it and run `pnpm try:prod`, on the same address: you are still signed
+   in, without admin mode. Optional, as a guest in a private window: after 20
+   solved levels of `combo` the next one asks to sign in.
+4. To start over, stop the server, run `pnpm try:setup` again and use a private
+   window: a browser keeps a guest's solves.
+
 A published row is frozen: triggers refuse to change or delete it. If a
 published level turns out broken, write a migration for it that
 
@@ -238,9 +304,14 @@ published level turns out broken, write a migration for it that
 The owner does these steps by hand, in this order, with the `cloudflare`
 command:
 
-1. Give the site its address: a domain in `cloudflare.config.ts`, and
-   `https://` and that domain as `APP_ORIGIN`, in production only. The Worker
-   refuses every sign-in and every write from another origin.
+1. Give the site its address. Today a deploy would have none: `workersDev` is
+   off, there is no route, and `APP_ORIGIN` is localhost in every mode, so the
+   Worker would refuse every sign-in and every write. In `cloudflare.config.ts`,
+   name a domain of the account and set `APP_ORIGIN` to `https://<domain>`, both
+   in production mode only: dev, the tests and `pnpm prod` keep localhost. Give
+   the sign-in providers redirect addresses with the same origin. Keep the `DB`
+   binding the same in every mode, or `pnpm prod` would open another local
+   database than the one `pnpm db:local` filled.
 2. Create the database and put its id into the `DB` binding of
    `cloudflare.config.ts`. Then run `pnpm db:local` again: with an id, the local
    database may be a new, empty one.
