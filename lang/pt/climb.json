@@ -1,0 +1,15 @@
+{
+  "climb.board|Step Up board. Arrow keys or W, A, S, D walk one step, climb or push; Backspace takes it back.": "Tabuleiro de Degraus. As setas ou W, A, S e D andam um passo, sobem ou empurram; Backspace desfaz o passo.",
+  "climb.walk|Walked. {at}": "Você andou. {at}",
+  "climb.up|Climbed up. {at}": "Você subiu. {at}",
+  "climb.down|Went down. {at}": "Você desceu. {at}",
+  "climb.push|Pushed a crate. {at}": "Você empurrou uma caixa. {at}",
+  "climb.at|Row {row}, column {col}, height {z}.": "Linha {row}, coluna {col}, altura {z}.",
+  "climb.back|No way on from there, so the hint went back a little.": "Dali não dava para seguir, então a dica voltou um pouco.",
+  "climb.dead|No way to finish from here. Undo or reset.": "Daqui não dá mais para terminar. Desfaça ou recomece.",
+  "Reach the flag. Push crates and use them as steps.": "Chegue à bandeira. Empurre as caixas e use-as como degraus.",
+  "You can climb one step at a time, not two.": "Você pode subir um degrau por vez, não dois.",
+  "A crate with room behind it is pushed.": "Uma caixa com espaço livre atrás é empurrada.",
+  "At an edge or a block it stops, and you climb it.": "Na borda ou contra um bloco, ela para, e você sobe nela.",
+  "Walk, climb or push": "Andar, subir ou empurrar"
+}

@@ -1,0 +1,18 @@
+{
+  "bubble.board|Bubbles board. Arrow keys or W, A, S, D walk one step and push; {keys} blows or pops the bubble of a crate; Backspace takes it back.": "Tabuleiro de Bolhas. As setas ou W, A, S e D andam um passo e empurram; {keys} para soprar ou estourar a bolha de uma caixa; Backspace desfaz.",
+  "bubble.walk|Walked. {at}": "Você andou. {at}",
+  "bubble.push|Pushed crate {n}. {at}": "Você empurrou a caixa {n}. {at}",
+  "bubble.up|Crate {n} went up in a bubble. {at}": "A caixa {n} subiu em uma bolha. {at}",
+  "bubble.pop|The bubble popped, crate {n} is down. {at}": "A bolha estourou, a caixa {n} caiu. {at}",
+  "bubble.held|Another crate on top holds this one down.": "Esta caixa está presa: há outra em cima.",
+  "bubble.last|The bubble can't pop: a crate stands on it.": "A bolha não pode estourar: há uma caixa em cima dela.",
+  "bubble.at|You: row {row}, column {col}, height {z}.": "Você: linha {row}, coluna {col}, altura {z}.",
+  "Stand on a crate and you go up and down with it.": "Fique em cima de uma caixa, e você sobe e desce com ela.",
+  "Crate beside you: tap its top to walk, its side to lift.": "Caixa ao seu lado: toque em cima para andar, na lateral para erguer.",
+  "A burst sign on its side: tap there to pop the bubble.": "Sinal de estouro na lateral: toque ali para estourar a bolha.",
+  "Nobody can walk under a crate in the air.": "Ninguém passa embaixo de uma caixa no ar.",
+  "There is only one bubble. A new one pops the last.": "Só existe uma bolha. Uma nova estoura a anterior.",
+  "No sign: another crate holds it, it can't rise or drop.": "Sem sinal: outra caixa a prende, e ela não sobe nem desce.",
+  "Blow or pop that crate's bubble": "Soprar ou estourar a bolha dessa caixa",
+  "Lift the crates with a bubble, push them and climb them. Reach the flag.": "Erga as caixas com uma bolha, empurre-as e suba nelas. Chegue à bandeira."
+}
