@@ -8,11 +8,13 @@ addMessages({
     "footer.by": "Made by",
     "footer.about": "About",
     "footer.privacy": "Privacy",
+    "footer.terms": "Terms",
   },
   vi: {
     "footer.by": "Sản phẩm của",
     "footer.about": "Giới thiệu",
     "footer.privacy": "Quyền riêng tư",
+    "footer.terms": "Điều khoản",
   },
 });
 
@@ -34,6 +36,8 @@ export function SiteFooter() {
           <a href="/about">{t("footer.about")}</a>
           <span aria-hidden="true">·</span>
           <a href="/privacy">{t("footer.privacy")}</a>
+          <span aria-hidden="true">·</span>
+          <a href="/terms">{t("footer.terms")}</a>
           <span aria-hidden="true">·</span>
           <span class="site-footer__version">Brainful v{version}</span>
         </span>

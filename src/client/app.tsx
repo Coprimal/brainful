@@ -93,6 +93,11 @@ const PrivacyPage = lazyPage(
   PageWait,
 );
 
+const TermsPage = lazyPage(
+  () => import("./pages/Terms").then((m) => m.Terms),
+  PageWait,
+);
+
 const IqPage = lazyPage(() => import("./pages/Iq").then((m) => m.Iq), PageWait);
 
 const IqPlayPage = lazyPage(
@@ -191,6 +196,7 @@ export function App() {
           <Route path="/player/:id" component={PlayerPage} />
           <Route path="/about" component={AboutPage} />
           <Route path="/privacy" component={PrivacyPage} />
+          <Route path="/terms" component={TermsPage} />
           <Route default component={NotFound} />
         </Router>
       </main>
