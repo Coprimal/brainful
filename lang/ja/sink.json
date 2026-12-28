@@ -1,0 +1,11 @@
+{
+  "sink.board|Soft Ground board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "「しずむ床」の盤面です。矢印キーかW、A、S、Dキーで1歩進みます。Backspaceで1手戻します。",
+  "sink.walk|Walked.": "進みました。",
+  "sink.gem|Took a gem, {n} left.": "宝石を取りました。残りは{n}個です。",
+  "sink.sank|The cell you left sank to height {z}.": "離れたマスが高さ{z}まで沈みました。",
+  "sink.at|Row {row}, column {col}, height {z}.": "{row}行目、{col}列目、高さ{z}。",
+  "sink.soft|Soft cell.": "点のあるマスです。",
+  "With no dots left it is flat and sinks no more.": "点がなくなると平らになり、もう沈みません。",
+  "You climb one step at most, never two.": "登れるのは1段までです。2段は登れません。",
+  "Cells with dots sink a step each time you leave them. Take every gem, then reach the flag.": "点のあるマスは、離れるたびに1段沈みます。宝石をすべて取ってから、旗まで進みましょう。"
+}

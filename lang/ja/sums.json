@@ -1,0 +1,18 @@
+{
+  "sums.board|Sum Hunt board": "「合計さがし」の盤面",
+  "sums.cell|Row {row}, column {col}, digit {n}": "{row}行目、{col}列目、数字{n}",
+  "sums.in|in {n} found": "見つけた長方形{n}個の中",
+  "sums.anchor|first corner": "1つ目の角",
+  "sums.target|Target": "目標",
+  "sums.left|{n} left to find": "残り{n}個",
+  "sums.leftOne|1 left to find": "残り1個",
+  "sums.all|All found": "すべて発見",
+  "sums.sum|Sum: {n}": "合計：{n}",
+  "Find every rectangle whose digits add up to the target": "数字の合計が目標になる長方形をすべて見つける",
+  "One cell on its own counts too": "1マスだけでも数に入る",
+  "Rectangles may share cells": "長方形どうしが重なってもよい",
+  "A wrong one shows its sum, then goes away": "間違えると合計が出て、そのあと消える",
+  "Drag to outline a rectangle; tap for a single cell.": "ドラッグして長方形を囲みます。1マスだけならタップします。",
+  "Take back the last one found": "最後に見つけた長方形を取り消す",
+  "Find every rectangle whose digits add up to the target.": "数字の合計が目標になる長方形を、すべて見つけましょう。"
+}

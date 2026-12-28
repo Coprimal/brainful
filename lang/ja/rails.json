@@ -1,0 +1,17 @@
+{
+  "rails.board|On Rails board. Arrow keys or W, A, S, D walk one step; {keys} sends a block to the other end of its rail; Backspace takes it back.": "「レールの上で」の盤面です。矢印キーかW、A、S、Dキーで1歩進みます。{keys}キーで、ブロックをレールの反対の端まで動かします。Backspaceで1手戻します。",
+  "rails.walk|Walked. {at}": "進みました。{at}",
+  "rails.gem|Took a gem, {n} left. {at}": "宝石を取りました。残りは{n}個です。{at}",
+  "rails.move|Block {n} moved. {at}": "ブロック{n}が動きました。{at}",
+  "rails.stuck|Block {n} can't start: something is in its way.": "ブロック{n}は動けません。何かがじゃまをしています。",
+  "rails.at|Row {row}, column {col}, height {z}.": "{row}行目、{col}列目、高さ{z}。",
+  "Move the blocks along their rails, and reach the flag.": "ブロックをレールに沿って動かし、旗まで進みます。",
+  "Tap a block beside you to step onto it.": "となりのブロックをタップすると、その上にのります。",
+  "To send a block beside you, tap its rail.": "となりのブロックを動かすには、そのレールをタップします。",
+  "It stays if another block or you are in its way.": "別のブロックや自分が道をふさいでいると、動きません。",
+  "Posts and rails never stop you; a block does, even high up.": "柱やレールがあっても通れます。ブロックの下は、高くても通れません。",
+  "Move that block, even one beside you": "その番号のブロックを動かす（となりも可）",
+  "Ride the block along its rail to reach the flag.": "ブロックにのり、レールに沿って旗まで進みましょう。",
+  "Move the blocks along their rails. Take the gem, then reach the flag.": "ブロックをレールに沿って動かします。宝石を取ってから、旗まで進みましょう。",
+  "Move the blocks along their rails. Take the gems, then reach the flag.": "ブロックをレールに沿って動かします。宝石をすべて取ってから、旗まで進みましょう。"
+}

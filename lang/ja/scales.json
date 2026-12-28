@@ -1,0 +1,17 @@
+{
+  "scales.board|Weights board. A letter picks a weight, arrow keys choose a pan, Enter puts it there, Delete takes it off; Backspace undoes.": "「おもり」の盤面です。英字キーでおもりを、矢印キーで皿を選び、Enterで置き、Deleteで外します。Backspaceで元に戻します。",
+  "scales.sums|Scale {i}: {l} on the left, {r} on the right.": "てんびん{i}：左は{l}、右は{r}。",
+  "scales.at|Weight {n}: scale {i}, {pan} pan.": "おもり{n}：てんびん{i}、{pan}の皿。",
+  "scales.L|left": "左",
+  "scales.R|right": "右",
+  "scales.back|The rest could not be balanced around that weight, so the hint took it off.": "そのおもりがあると残りをつり合わせられないので、ヒントで外しました。",
+  "scales.other|The hint took a weight off to try another way.": "別の方法を試すため、ヒントでおもりを1つ外しました。",
+  "Drag a weight onto a pan, or tap it, then the pan.": "おもりを皿にドラッグするか、おもり、皿の順にタップします。",
+  "The heavier side goes down. Each number below is a total.": "重いほうが下がります。下の数字は、それぞれの皿の合計です。",
+  "Use every weight, and make every scale level.": "おもりをすべて使い、どのてんびんもつり合わせます。",
+  "Pick the weight with that letter": "その文字のおもりを選ぶ",
+  "Choose a pan": "皿を選ぶ",
+  "Put the weight there": "おもりを皿に置く",
+  "Take the picked weight off": "選んだおもりを外す",
+  "Use every weight to level all the scales.": "おもりをすべて使って、どのてんびんもつり合わせましょう。"
+}

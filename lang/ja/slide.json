@@ -1,0 +1,12 @@
+{
+  "slide.board|Sliding tiles board. Arrow keys or W, A, S, D slide a tile that way into the gap; Backspace takes it back.": "「スライドパズル」の盤面です。矢印キーかW、A、S、Dキーで、その方向へタイルを空きマスにすべらせます。Backspaceで1手戻します。",
+  "slide.state|{rows}. {n} of {total} tiles in place": "{rows}。正しい位置のタイル：{total}枚中{n}枚",
+  "slide.gap|gap": "空き",
+  "Tap a tile further away: all up to it slide.": "離れたタイルをタップすると、そこまでのタイルがまとめてすべります。",
+  "A colored tile is already in its place.": "色のついたタイルは、もう正しい位置にあります。",
+  "Tap tiles to slide them into the gap. Put them in order.": "タイルをタップして空きマスへすべらせ、順番に並べます。",
+  "Slide a tile that way": "その方向へタイルをすべらせる",
+  "Slide a tile too": "同じくタイルをすべらせる",
+  "Take the last slide back": "1手戻す",
+  "Slide the tiles until the numbers are in order.": "タイルをすべらせて、数字を順番に並べましょう。"
+}

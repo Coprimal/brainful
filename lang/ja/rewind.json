@@ -1,0 +1,20 @@
+{
+  "rewind.board|Rewind board. Arrow keys or W, A, S, D walk one step and push; {keys} sends a crate back to where its last push took it from; Backspace takes your last move back.": "「巻き戻し」の盤面です。矢印キーかW、A、S、Dキーで1歩進むか、箱を押します。{keys}キーで、箱を最後に押される前の場所に戻します。Backspaceで1手戻します。",
+  "rewind.walk|Walked. {at}": "進みました。{at}",
+  "rewind.push|Pushed crate {n}. {at}": "箱{n}を押しました。{at}",
+  "rewind.back|Crate {n} went back. {at}": "箱{n}が元の場所に戻りました。{at}",
+  "rewind.ride|Crate {n} went back with you on it. {at}": "箱{n}にのったまま、元の場所に戻りました。{at}",
+  "rewind.new|This crate has no push to go back from.": "この箱には、戻れる場所がありません。",
+  "rewind.held|Another crate on top holds this one.": "上に別の箱がのっているので、この箱は戻れません。",
+  "rewind.taken|The old place of this crate is not free, or not as high as it was.": "この箱の元の場所は、ふさがっているか、高さが変わっています。",
+  "rewind.at|You: row {row}, column {col}, height {z}.": "あなた：{row}行目、{col}列目、高さ{z}。",
+  "The faint copy: where its last push took the crate from.": "うすい箱は、最後に押される前の場所です。",
+  "A crate that fell goes back up as well.": "落ちた箱も、元の高さまで戻ります。",
+  "Stand on it, and it takes you back with it.": "上にのっていると、箱と一緒に戻れます。",
+  "Pale arrow: the old place is taken, or has changed.": "うすい矢印：元の場所がふさがっているか、変わっています。",
+  "It goes back one push only, never two in a row.": "戻るのは1回分だけです。2回続けては戻れません。",
+  "Beside you: tap the top to walk, a side for back.": "となりの箱：上の面をタップすると進み、横の面をタップすると戻ります。",
+  "A crate below another one can't go back.": "上に別の箱がのっている箱は、戻れません。",
+  "Send that crate back": "その番号の箱を戻す",
+  "Send a crate back to where its last push took it from, and ride along. Reach the flag.": "箱は、最後に押される前の場所に戻せます。上にのって一緒に動き、旗まで進みましょう。"
+}

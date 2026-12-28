@@ -1,0 +1,14 @@
+{
+  "swap.board|Trading Places board. Arrow keys move over the cells, Space moves the piece there; with two ways, an arrow then chooses. Backspace takes the last move back.": "「入れかえ」の盤面です。矢印キーでマス間を移動し、スペースキーでそのマスのコマを動かします。行き先が2つあるときは、続けて矢印キーで選びます。Backspaceで1手戻します。",
+  "swap.a|ring piece": "輪のコマ",
+  "swap.b|dot piece": "点のコマ",
+  "swap.empty|empty": "空き",
+  "swap.row|row {row}: {cells}": "{row}行目：{cells}",
+  "swap.back|Too many moves by now, so the hint went back to the start.": "手数が多すぎるので、ヒントで最初の状態に戻りました。",
+  "A piece steps into the empty cell beside it.": "コマは、となりの空きマスに進めます。",
+  "Or it jumps over one piece, of either kind. Nothing is taken.": "どちらの種類のコマでも、1つ飛び越せます。コマは取られません。",
+  "A tick: this piece stands as in the goal.": "チェック印：そのコマは目標と同じ場所にあります。",
+  "Tap a piece to move it. Make the board match the goal.": "コマをタップして動かし、盤面を目標と同じにします。",
+  "Move the piece there": "そのマスのコマを動かす",
+  "Move the pieces until they match the goal.": "コマを動かして、盤面を目標と同じにしましょう。"
+}

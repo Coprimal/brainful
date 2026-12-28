@@ -1,0 +1,17 @@
+{
+  "twins.board|Twins board. Arrow keys or W, A, S, D move everyone one step the same way; Backspace takes it back.": "「ふたご」の盤面です。矢印キーかW、A、S、Dキーで、全員が同じ方向へ1歩進みます。Backspaceで1手戻します。",
+  "twins.at|Row {row}, column {col}, height {z}.": "{row}行目、{col}列目、高さ{z}。",
+  "twins.flags|Flags taken: {n} of {all}.": "着いた旗：{all}本中{n}本。",
+  "Everyone goes the same way at the same time.": "全員が同時に、同じ方向へ進みます。",
+  "Each climbs one step at most. Who can't go stays put.": "登れるのは1段までです。進めない人は、その場に残ります。",
+  "Any edge or wall holds one back. The other climbs on.": "端や壁で1人が止まると、もう1人がその上に登れます。",
+  "Climb onto a head to get one step higher.": "頭の上に登ると、1段高いところへ行けます。",
+  "Whoever is below carries the one on top along.": "下の人が進むと、上の人も一緒に運ばれます。",
+  "Anyone may take any flag, but not from a head.": "だれがどの旗に着いてもかまいません。頭の上では数えません。",
+  "One can't climb a tower of two: it is two steps up.": "1人では2人の塔に登れません。高さが2段あるからです。",
+  "A tower of two climbs onto one who is held back.": "2人の塔は、止まっている人の上に登れます。",
+  "One press moves everyone at once. Bring each one to a flag.": "1回の操作で全員が動きます。1人ずつ、それぞれの旗へ進めましょう。",
+  "Tower of three": "3人の塔",
+  "The tower of two climbs the third one, not the reverse.": "2人の塔が3人目の上に登ります。逆はできません。",
+  "Everyone goes one step": "全員が1歩進む"
+}

@@ -1,0 +1,19 @@
+{
+  "pipes.board|Pipes board": "「パイプ」の盤面",
+  "pipes.cell|Row {row}, column {col}, open {sides}": "{row}行目、{col}列目、口：{sides}",
+  "pipes.side0|up": "上",
+  "pipes.side1|right": "右",
+  "pipes.side2|down": "下",
+  "pipes.side3|left": "左",
+  "pipes.source|source": "水源",
+  "pipes.wet|has water": "水あり",
+  "pipes.dry|dry": "水なし",
+  "pipes.leak|leaks": "水もれ",
+  "pipes.count|{n} of {total} tiles have water": "水が届いたタイル：{total}枚中{n}枚",
+  "Water runs where two open ends meet.": "パイプの口どうしがつながると、水が流れます。",
+  "A red dot is a leak: that end meets nothing.": "赤い点は水もれです。その口は何にもつながっていません。",
+  "Tap a tile to turn it. Bring water to every tile.": "タイルをタップして回し、すべてのタイルに水を届けます。",
+  "Move between tiles": "タイル間を移動",
+  "Turn the tile": "タイルを回す",
+  "Turn the pipes until water reaches every tile and no end is left open.": "パイプを回してすべてのタイルに水を届け、開いたままの口をなくしましょう。"
+}

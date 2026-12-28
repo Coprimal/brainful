@@ -1,0 +1,15 @@
+{
+  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "「列ずらし」の盤面です。矢印キーで枠を動かします。Shiftを押しながら矢印キーを押すと、枠のある行か列をずらします。Backspaceで1手戻します。",
+  "shift.at|row {row}, column {col}": "{row}行目、{col}列目",
+  "shift.r|Push row {i} right": "{i}行目を右にずらす",
+  "shift.l|Push row {i} left": "{i}行目を左にずらす",
+  "shift.d|Push column {i} down": "{i}列目を下にずらす",
+  "shift.u|Push column {i} up": "{i}列目を上にずらす",
+  "What goes out on one side comes back on the other.": "端からはみ出たマスは、反対側から出てきます。",
+  "Or tap an arrow: the line moves one cell that way.": "矢印をタップしても、その方向へ1マスずれます。",
+  "Drag a row or a column. Make the board match the goal.": "行や列をドラッグして、盤面を目標と同じにします。",
+  "Move the frame": "枠を動かす",
+  "Push its row or column": "枠のある行か列をずらす",
+  "Take the last push back": "1手戻す",
+  "Push rows and columns until they match the goal.": "行や列をずらして、盤面を目標と同じにしましょう。"
+}
