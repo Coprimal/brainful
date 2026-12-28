@@ -479,7 +479,7 @@ export function Security({ me }: { me: Me }) {
         <h3 class="ways__title">{t("ways.passkeys")}</h3>
         <p class="note">{t(able ? "ways.passkeysNote" : "ways.unsupported")}</p>
         {passkeys.length > 0 && (
-          <ul class="ways__list">{passkeys.map(passkey)}</ul>
+          <ul class="ways__list ways__devices">{passkeys.map(passkey)}</ul>
         )}
         {able && full && (
           <p class="note">{t("ways.full", { n: String(MAX_PASSKEYS) })}</p>

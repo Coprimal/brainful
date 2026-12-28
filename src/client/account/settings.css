@@ -221,6 +221,15 @@
   border-top: 1px solid var(--line);
 }
 
+/* The passkeys, one per device: in a tray of their own */
+.ways__devices {
+  margin: var(--space-1) 0;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--sky-50);
+}
+
 /* A long name wraps; the buttons keep their place */
 .ways__text {
   display: flex;
