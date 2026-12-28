@@ -1,0 +1,20 @@
+{
+  "rewind.board|Rewind board. Arrow keys or W, A, S, D walk one step and push; {keys} sends a crate back to where its last push took it from; Backspace takes your last move back.": "Spielfeld \"Zurückspulen\". Mit den Pfeiltasten oder W, A, S, D gehst du einen Schritt und schiebst; mit {keys} kehrt eine Kiste an ihren Platz vor dem letzten Schieben zurück; Backspace nimmt deinen letzten Zug zurück.",
+  "rewind.walk|Walked. {at}": "Gegangen. {at}",
+  "rewind.push|Pushed crate {n}. {at}": "Kiste {n} geschoben. {at}",
+  "rewind.back|Crate {n} went back. {at}": "Kiste {n} ist zurückgekehrt. {at}",
+  "rewind.ride|Crate {n} went back with you on it. {at}": "Kiste {n} ist mit dir darauf zurückgekehrt. {at}",
+  "rewind.new|This crate has no push to go back from.": "Für diese Kiste gibt es gerade keinen Rückweg.",
+  "rewind.held|Another crate on top holds this one.": "Auf dieser Kiste steht eine andere und hält sie fest.",
+  "rewind.taken|The old place of this crate is not free, or not as high as it was.": "Der alte Platz dieser Kiste ist nicht frei oder nicht mehr so hoch wie vorher.",
+  "rewind.at|You: row {row}, column {col}, height {z}.": "Du: Zeile {row}, Spalte {col}, Höhe {z}.",
+  "The faint copy: where its last push took the crate from.": "Die blasse Kopie zeigt den Platz der Kiste vor dem letzten Schieben.",
+  "A crate that fell goes back up as well.": "Auch eine gefallene Kiste kehrt nach oben zurück.",
+  "Stand on it, and it takes you back with it.": "Stehst du darauf, nimmt sie dich mit zurück.",
+  "Pale arrow: the old place is taken, or has changed.": "Blasser Pfeil: Der alte Platz ist besetzt oder hat sich verändert.",
+  "It goes back one push only, never two in a row.": "Eine Kiste kann nur einmal zurück, nie zweimal nacheinander.",
+  "Beside you: tap the top to walk, a side for back.": "Neben dir: oben tippen zum Gehen, seitlich für den Rückweg.",
+  "A crate below another one can't go back.": "Eine Kiste unter einer anderen kann nicht zurück.",
+  "Send that crate back": "Diese Kiste zurückschicken",
+  "Send a crate back to where its last push took it from, and ride along. Reach the flag.": "Schick eine Kiste an ihren Platz vor dem letzten Schieben zurück und fahr mit. Erreiche die Fahne."
+}

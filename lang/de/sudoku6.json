@@ -1,0 +1,7 @@
+{
+  "sudoku6.board|Sudoku board": "Spielfeld \"Sudoku 6\"",
+  "Box": "Block",
+  "Every row, column and 2×3 box holds 1 to 6 once.": "Jede Zeile, Spalte und jeder 2×3-Block enthält 1 bis 6 je einmal.",
+  "Write a number": "Eine Zahl eintragen",
+  "Fill the grid so each row, column and 2×3 box holds 1 to 6 once.": "Fülle jede Zeile, jede Spalte und jeden 2×3-Block mit 1 bis 6, je einmal."
+}

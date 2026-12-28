@@ -1,0 +1,11 @@
+{
+  "sink.board|Soft Ground board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "Spielfeld \"Weicher Boden\". Mit den Pfeiltasten oder W, A, S, D gehst du einen Schritt; Backspace nimmt ihn zurück.",
+  "sink.walk|Walked.": "Gegangen.",
+  "sink.gem|Took a gem, {n} left.": "Edelstein eingesammelt, noch {n} übrig.",
+  "sink.sank|The cell you left sank to height {z}.": "Das verlassene Feld ist auf Höhe {z} eingesunken.",
+  "sink.at|Row {row}, column {col}, height {z}.": "Zeile {row}, Spalte {col}, Höhe {z}.",
+  "sink.soft|Soft cell.": "Weiches Feld.",
+  "With no dots left it is flat and sinks no more.": "Ohne Punkte liegt es flach und sinkt nicht mehr ein.",
+  "You climb one step at most, never two.": "Hinauf schaffst du höchstens eine Stufe, nie zwei.",
+  "Cells with dots sink a step each time you leave them. Take every gem, then reach the flag.": "Verlässt du ein Feld mit Punkten, sinkt es eine Stufe ein. Sammle alle Edelsteine ein, dann erreiche die Fahne."
+}

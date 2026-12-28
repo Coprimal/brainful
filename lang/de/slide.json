@@ -1,0 +1,12 @@
+{
+  "slide.board|Sliding tiles board. Arrow keys or W, A, S, D slide a tile that way into the gap; Backspace takes it back.": "Spielfeld \"Schiebepuzzle\". Mit den Pfeiltasten oder W, A, S, D schiebst du eine Kachel in diese Richtung in die Lücke; Backspace nimmt den letzten Zug zurück.",
+  "slide.state|{rows}. {n} of {total} tiles in place": "{rows}. {n} von {total} Kacheln am Platz",
+  "slide.gap|gap": "Lücke",
+  "Tap a tile further away: all up to it slide.": "Tippe weiter weg: Alle Kacheln bis dorthin rutschen mit.",
+  "A colored tile is already in its place.": "Eine farbige Kachel ist schon an ihrem Platz.",
+  "Tap tiles to slide them into the gap. Put them in order.": "Tippe auf Kacheln, um sie in die Lücke zu schieben. Ordne die Zahlen.",
+  "Slide a tile that way": "Eine Kachel in diese Richtung schieben",
+  "Slide a tile too": "Auch eine Kachel schieben",
+  "Take the last slide back": "Den letzten Zug zurücknehmen",
+  "Slide the tiles until the numbers are in order.": "Schiebe die Kacheln, bis die Zahlen der Reihe nach stehen."
+}

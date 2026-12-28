@@ -1,0 +1,11 @@
+{
+  "wheel.board|Turntable board. Arrow keys or W, A, S, D walk one step; {keys} turns a turntable a quarter; Backspace takes it back.": "Spielfeld \"Drehscheibe\". Mit den Pfeiltasten oder W, A, S, D gehst du einen Schritt; mit {keys} dreht sich eine Drehscheibe um ein Viertel; Backspace nimmt den letzten Schritt zurück.",
+  "wheel.walk|Walked. {at}": "Gegangen. {at}",
+  "wheel.gem|Took a gem, {n} left. {at}": "Edelstein eingesammelt, noch {n} übrig. {at}",
+  "wheel.turn|Turned turntable {n}. {at}": "Drehscheibe {n} gedreht. {at}",
+  "wheel.at|Row {row}, column {col}, height {z}.": "Zeile {row}, Spalte {col}, Höhe {z}.",
+  "Turn the turntable of that number": "Die Drehscheibe mit dieser Nummer drehen",
+  "Turn the turntable to make a way. Reach the flag.": "Drehe die Drehscheibe, um einen Weg zu öffnen. Erreiche die Fahne.",
+  "Turn the turntables to make a way. Take both gems, then reach the flag.": "Drehe die Drehscheiben, um einen Weg zu öffnen. Sammle beide Edelsteine ein, dann erreiche die Fahne.",
+  "Turn the turntable to make a way. Take the gem, then reach the flag.": "Drehe die Drehscheibe, um einen Weg zu öffnen. Sammle den Edelstein ein, dann erreiche die Fahne."
+}

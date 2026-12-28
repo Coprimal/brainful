@@ -1,0 +1,15 @@
+{
+  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "Spielfeld \"Reihen schieben\". Die Pfeiltasten bewegen den Rahmen; mit Shift schieben sie seine Zeile oder Spalte. Backspace nimmt den letzten Zug zurück.",
+  "shift.at|row {row}, column {col}": "Zeile {row}, Spalte {col}",
+  "shift.r|Push row {i} right": "Zeile {i} nach rechts schieben",
+  "shift.l|Push row {i} left": "Zeile {i} nach links schieben",
+  "shift.d|Push column {i} down": "Spalte {i} nach unten schieben",
+  "shift.u|Push column {i} up": "Spalte {i} nach oben schieben",
+  "What goes out on one side comes back on the other.": "Was auf einer Seite hinausrutscht, kommt auf der anderen zurück.",
+  "Or tap an arrow: the line moves one cell that way.": "Oder tippe auf einen Pfeil: Die Reihe rückt ein Feld weiter.",
+  "Drag a row or a column. Make the board match the goal.": "Zieh Zeilen oder Spalten, bis alles aussieht wie das Ziel.",
+  "Move the frame": "Den Rahmen bewegen",
+  "Push its row or column": "Seine Zeile oder Spalte schieben",
+  "Take the last push back": "Den letzten Zug zurücknehmen",
+  "Push rows and columns until they match the goal.": "Schiebe Zeilen und Spalten, bis alles aussieht wie das Ziel."
+}

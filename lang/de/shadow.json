@@ -1,0 +1,22 @@
+{
+  "shadow.board|Shadows board. Arrow keys choose a tower, Enter adds a cube, a digit sets the height, Backspace takes one cube away.": "Spielfeld \"Schatten\". Die Pfeiltasten wählen einen Turm, Enter fügt einen Würfel hinzu, eine Ziffer legt die Höhe fest, Backspace nimmt einen Würfel weg.",
+  "shadow.count|Cubes: {now} / {goal}": "Würfel: {now} / {goal}",
+  "shadow.over.one|Both shadows fit. Now do it with 1 cube fewer.": "Beide Schatten passen. Schaff es jetzt mit 1 Würfel weniger.",
+  "shadow.over.other|Both shadows fit. Now do it with {n} cubes fewer.": "Beide Schatten passen. Schaff es jetzt mit {n} Würfeln weniger.",
+  "shadow.at|Row {row}, column {col}: {h}.": "Zeile {row}, Spalte {col}: {h}.",
+  "shadow.empty|stays empty": "bleibt leer",
+  "shadow.wants|Its row wants {side}, its column {front}.": "Seine Zeile braucht {side}, seine Spalte {front}.",
+  "Stack cubes until both shadows fill their outlines.": "Staple Würfel, bis beide Schatten ihre Umrisse füllen.",
+  "The tallest tower of a line makes its shadow, on both walls.": "In jeder Zeile und Spalte wirft der höchste Turm den Schatten.",
+  "Tap a tower for one more cube; a full one starts over.": "Tippe auf einen Turm: ein Würfel mehr. Ein voller beginnt wieder bei 1.",
+  "Hold a tower, or Shift-click it, to take a cube away.": "Halte einen Turm gedrückt oder klicke mit Shift: ein Würfel weniger.",
+  "Each tower keeps one cube or more; bare floor stays bare.": "Jeder Turm behält mindestens einen Würfel; leerer Boden bleibt leer.",
+  "Use exactly as many cubes as the number above asks for.": "Verwende genau so viele Würfel, wie oben steht.",
+  "The small plan shows each tower's height. Tap it too.": "Der kleine Plan zeigt die Höhe der Türme. Auch dort kannst du tippen.",
+  "Turn the board to look behind tall towers.": "Drehe das Spielfeld, um hinter hohe Türme zu schauen.",
+  "Choose a tower": "Einen Turm wählen",
+  "Add a cube": "Einen Würfel hinzufügen",
+  "Set the tower's height": "Die Höhe des Turms festlegen",
+  "Take one cube away": "Einen Würfel wegnehmen",
+  "Stack cubes until both shadows fill their outlines, with as few cubes as possible.": "Staple möglichst wenige Würfel, bis beide Schatten ihre Umrisse füllen."
+}

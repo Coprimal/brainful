@@ -1,0 +1,11 @@
+{
+  "twist.board|Turning Blocks board. Arrow keys move the frame from block to block; Enter turns the block clockwise, Shift and Enter the other way. Backspace takes the last turn back.": "Spielfeld \"Drehblöcke\". Die Pfeiltasten bewegen den Rahmen von Block zu Block; Enter dreht den Block im Uhrzeigersinn, Shift und Enter andersherum. Backspace nimmt die letzte Drehung zurück.",
+  "twist.at|block {row}, {col}": "Block {row}, {col}",
+  "twist.turn|Turn block {row}, {col} clockwise": "Block {row}, {col} im Uhrzeigersinn drehen",
+  "Tap a dot: the four cells around it turn clockwise.": "Tippe auf einen Punkt: Die vier Felder ringsum drehen sich im Uhrzeigersinn.",
+  "Or drag around the dot to turn them either way.": "Oder zieh um den Punkt herum: So geht es in beide Richtungen.",
+  "Turn blocks of four cells. Make the board match the goal.": "Drehe Blöcke aus vier Feldern, bis alles aussieht wie das Ziel.",
+  "Go to another block": "Einen anderen Block wählen",
+  "Turn it clockwise": "Im Uhrzeigersinn drehen",
+  "Turn blocks of four until the board matches the goal.": "Drehe Viererblöcke, bis alles aussieht wie das Ziel."
+}

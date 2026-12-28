@@ -1,0 +1,15 @@
+{
+  "pegs.board|Last Peg board. Arrow keys move, Space picks a peg up, then an arrow key jumps. Backspace takes the last jump back.": "Spielfeld \"Der letzte Stein\". Mit den Pfeiltasten bewegst du dich, Space nimmt einen Stein auf, dann springt er mit einer Pfeiltaste. Backspace nimmt den letzten Sprung zurück.",
+  "pegs.peg|peg": "Stein",
+  "pegs.hole|empty hole": "leeres Loch",
+  "pegs.left|{n} pegs left": "Noch {n} Steine",
+  "pegs.leftOne|Just one peg left": "Nur noch ein Stein",
+  "pegs.dead|No way to finish from here. Undo or reset.": "Von hier aus nicht mehr lösbar. Nimm Sprünge zurück oder starte neu.",
+  "pegs.back|A single peg can't be left from there, so the hint went back.": "Von dort aus bleibt nie ein einzelner Stein übrig, deshalb ist der Tipp zurückgegangen.",
+  "Jump a neighbor into the empty hole behind; it comes off.": "Spring über einen Nachbarstein ins leere Loch dahinter: Er kommt weg.",
+  "It jumps up, down, left or right. Tap a ring to choose.": "Ein Stein springt nach oben, unten, links oder rechts. Tippe auf einen Ring.",
+  "The last peg may stand anywhere.": "Der letzte Stein darf überall stehen.",
+  "Tap a peg to jump over another. Leave just one.": "Tippe auf Steine, um über andere zu springen. Lass nur einen übrig.",
+  "Pick a peg up, then an arrow jumps": "Einen Stein aufnehmen, dann mit einer Pfeiltaste springen",
+  "Jump over pegs to take them off. Leave just one.": "Spring über Steine, um sie wegzunehmen. Lass nur einen übrig."
+}

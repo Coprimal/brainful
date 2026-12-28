@@ -1,0 +1,11 @@
+{
+  "patch.board|Shapes board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "Spielfeld \"Formen\". Eine Ziffer wählt ein Teil, R dreht es, die Pfeiltasten bewegen es, Enter legt es ab, Delete nimmt es weg; Backspace nimmt den letzten Schritt zurück.",
+  "patch.count|{n} of {total} pieces in place": "{n} von {total} Teilen am Platz",
+  "patch.at|Piece {k}, row {row}, column {col}": "Teil {k}, Zeile {row}, Spalte {col}",
+  "patch.fits|fits": "passt",
+  "patch.not|does not fit": "passt nicht",
+  "patch.back|The rest could not be filled around that piece, so the hint took it off.": "Mit diesem Teil dort ließ sich der Rest nicht füllen, deshalb hat der Tipp es weggenommen.",
+  "patch.other|The hint took a piece off to try another way.": "Der Tipp hat ein Teil weggenommen, um es anders zu versuchen.",
+  "Fill the whole shape. Pieces never overlap.": "Fülle die ganze Form. Teile dürfen sich nicht überlappen.",
+  "Fill the whole shape with the pieces.": "Fülle die ganze Form mit den Teilen."
+}

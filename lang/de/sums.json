@@ -1,0 +1,18 @@
+{
+  "sums.board|Sum Hunt board": "Spielfeld \"Summenjagd\"",
+  "sums.cell|Row {row}, column {col}, digit {n}": "Zeile {row}, Spalte {col}, Ziffer {n}",
+  "sums.in|in {n} found": "in gefundenen Rechtecken: {n}",
+  "sums.anchor|first corner": "erste Ecke",
+  "sums.target|Target": "Zielsumme",
+  "sums.left|{n} left to find": "Noch {n} zu finden",
+  "sums.leftOne|1 left to find": "Noch 1 zu finden",
+  "sums.all|All found": "Alle gefunden",
+  "sums.sum|Sum: {n}": "Summe: {n}",
+  "Find every rectangle whose digits add up to the target": "Finde alle Rechtecke, deren Ziffern die Zielsumme ergeben",
+  "One cell on its own counts too": "Ein einzelnes Feld zählt auch",
+  "Rectangles may share cells": "Rechtecke dürfen sich Felder teilen",
+  "A wrong one shows its sum, then goes away": "Ein falsches zeigt seine Summe und verschwindet dann",
+  "Drag to outline a rectangle; tap for a single cell.": "Zieh ein Rechteck auf; für ein einzelnes Feld tippe darauf.",
+  "Take back the last one found": "Das zuletzt gefundene zurücknehmen",
+  "Find every rectangle whose digits add up to the target.": "Finde alle Rechtecke, deren Ziffern die Zielsumme ergeben."
+}

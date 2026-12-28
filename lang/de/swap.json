@@ -1,0 +1,14 @@
+{
+  "swap.board|Trading Places board. Arrow keys move over the cells, Space moves the piece there; with two ways, an arrow then chooses. Backspace takes the last move back.": "Spielfeld \"Platztausch\". Mit den Pfeiltasten wechselst du zwischen den Feldern, Space bewegt den Stein dort; gibt es zwei Wege, wählt danach eine Pfeiltaste. Backspace nimmt den letzten Zug zurück.",
+  "swap.a|ring piece": "Stein mit Ring",
+  "swap.b|dot piece": "Stein mit Punkt",
+  "swap.empty|empty": "leer",
+  "swap.row|row {row}: {cells}": "Zeile {row}: {cells}",
+  "swap.back|Too many moves by now, so the hint went back to the start.": "Zu viele Züge, deshalb ist der Tipp an den Anfang zurückgegangen.",
+  "A piece steps into the empty cell beside it.": "Ein Stein rückt auf das leere Feld daneben.",
+  "Or it jumps over one piece, of either kind. Nothing is taken.": "Oder er springt über einen Stein, egal welcher Art. Keiner wird geschlagen.",
+  "A tick: this piece stands as in the goal.": "Häkchen: Dieser Stein steht schon wie im Ziel.",
+  "Tap a piece to move it. Make the board match the goal.": "Tippe auf Steine, um sie zu bewegen, bis alles aussieht wie das Ziel.",
+  "Move the piece there": "Den Stein dort bewegen",
+  "Move the pieces until they match the goal.": "Bewege die Steine, bis alles aussieht wie das Ziel."
+}
