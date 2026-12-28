@@ -270,6 +270,19 @@
   padding-top: 0;
 }
 
+/* On a phone a level has the bar's room: its own bar leads back. An IQ test
+   and its skeleton keep the site's bar, for they have no way back */
+@media (max-width: 560px) {
+  .topbar:has(~ .page > .shell:not(.iq), ~ .page > .skel-level:not([data-iq])) {
+    display: none;
+  }
+
+  .page:has(> .shell:not(.iq)),
+  .page:has(> .skel-level:not([data-iq])) {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
 .page-body {
   display: flex;
   flex-direction: column;
@@ -448,8 +461,18 @@
   gap: var(--space-2);
 }
 
-/* Phone: like the shell's bottom toolbar (shell.css), fixed at the bottom */
+/* Phone: like the shell's low bar, small gaps and bottom toolbar (shell.css),
+   which is fixed at the bottom */
 @media (max-width: 560px) {
+  .skel-level {
+    gap: var(--space-2);
+  }
+
+  .skel-level__row {
+    min-height: 48px;
+    padding-block: var(--space-1);
+  }
+
   .skel-level__actions {
     position: fixed;
     right: 0;

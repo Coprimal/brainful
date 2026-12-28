@@ -17,7 +17,7 @@ import {
   walkPoints,
 } from "./maze.ts";
 import { PathLayer } from "./PathLayer";
-import { boardSize } from "./size";
+import { boardSize, CELL_FLOOR, fitWidth } from "./size";
 import { type Dir, dirOfKey, target } from "./steps";
 import { WallBlocks } from "./WallBlocks";
 import { type StepResult, useWalk } from "./walk";
@@ -223,12 +223,17 @@ export function MazeBoard(props: {
   const path = useMemo(() => displayPath(maze, moves), [maze, moves]);
   const open = useMemo(() => maze.walls.filter((x) => !x).length, [maze]);
   const { cell } = boardSize(w, h, Number.POSITIVE_INFINITY);
-  const boardW = Math.round((w + 0.1) * cell);
+  // As wide as its Grid at any time, also when that follows the room
+  const boardW = fitWidth(
+    Math.round((w + 0.1) * cell),
+    CELL_FLOOR * w,
+    (w + 0.1) / (h + 0.1),
+  );
   return (
     <div
       class={play.shake ? "maze anim-shake" : "maze"}
       data-state={isReview ? "review" : "play"}
-      style={{ "--maze-board-w": `${boardW}px` }}
+      style={{ "--maze-board-w": boardW }}
       onAnimationEnd={(e) => {
         if (e.animationName === "shake") play.endShake();
       }}

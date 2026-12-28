@@ -326,12 +326,34 @@
    moves to a toolbar fixed at the bottom of the screen: six equal tools
    (three once solved), an icon over a short label, clear of the home indicator. */
 @media (max-width: 560px) {
+  /* The bar and the gaps are low, for the board's sake: the skeleton's too */
   .shell {
+    gap: var(--space-2);
     padding-bottom: calc(64px + env(safe-area-inset-bottom));
   }
 
   .shell__bar-row {
     flex-wrap: nowrap;
+    min-height: 48px;
+    padding-block: var(--space-1);
+  }
+
+  /* The height that the room leaves for one row of boards, of what fit.ts
+     measured. The toolbar is 61px. The boards that read it are capped by it;
+     without it they have their own size. `--fit-max-h` goes with it: a view's
+     own max-height gives way to the cap */
+  .shell:not(.iq) .shell__board {
+    --fit-h: calc(
+      (
+        100svh -
+        var(--stage-top) -
+        61px -
+        env(safe-area-inset-bottom) -
+        var(--fit-rest)
+      ) /
+      var(--fit-n)
+    );
+    --fit-max-h: none;
   }
 
   .shell__bar-tools {
@@ -390,6 +412,31 @@
   /* The toast rises above the toolbar */
   body:has(.shell__actions) .toaster {
     bottom: calc(64px + var(--space-2) + env(safe-area-inset-bottom));
+  }
+}
+
+/* Tablets: the same, with the toolbar under the board. A phone held sideways
+   is lower than 500px and has no room to share out */
+@media (min-width: 561px) and (min-height: 500px) and (pointer: coarse) {
+  .shell:not(.iq) .shell__board {
+    --fit-h: calc(
+      (
+        100svh -
+        var(--stage-top) -
+        var(--fit-below) -
+        var(--fit-foot, 0px) -
+        var(--fit-rest)
+      ) /
+      var(--fit-n)
+    );
+    --fit-max-h: none;
+  }
+}
+
+/* The site's footer is stuck to the bottom there (pages.css) */
+@media (min-width: 721px) and (min-height: 500px) and (pointer: coarse) {
+  .shell:not(.iq) .shell__board {
+    --fit-foot: calc(37px + env(safe-area-inset-bottom));
   }
 }
 

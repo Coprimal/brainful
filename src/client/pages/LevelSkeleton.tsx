@@ -4,12 +4,13 @@ import { useT } from "../i18n";
  * The level page before its chunks load: the shell's shape (bar, prompt,
  * board, actions) softly shimmering; the spinner fades in after
  * ~150 ms. Eager, with its CSS in pages.css, so both loading steps (the page
- * chunk, then the level) show the same shape.
+ * chunk, then the level) show the same shape. `iq`: for an IQ test, which
+ * keeps the site's bar on a phone (pages.css).
  */
-export function LevelSkeleton() {
+export function LevelSkeleton({ iq }: { iq?: boolean }) {
   const t = useT();
   return (
-    <section class="skel-level" aria-busy="true">
+    <section class="skel-level" data-iq={iq || undefined} aria-busy="true">
       <div class="skel-level__bar">
         <div class="skel-level__row">
           <span class="skel skel--icon" />

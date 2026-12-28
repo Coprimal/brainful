@@ -102,7 +102,7 @@ const IqPage = lazyPage(() => import("./pages/Iq").then((m) => m.Iq), PageWait);
 
 const IqPlayPage = lazyPage(
   () => import("./pages/IqPlay").then((m) => m.IqPlay),
-  LevelSkeleton,
+  () => <LevelSkeleton iq />,
 );
 
 const DoorsPage = lazyPage(
@@ -112,12 +112,12 @@ const DoorsPage = lazyPage(
 
 const DoorPage = lazyPage(
   () => import("./pages/Door").then((m) => m.Door),
-  LevelSkeleton,
+  () => <LevelSkeleton />,
 );
 
 const PlayPage = lazyPage(
   () => import("./pages/Level").then((m) => m.Level),
-  LevelSkeleton,
+  () => <LevelSkeleton />,
 );
 
 function TopBar() {

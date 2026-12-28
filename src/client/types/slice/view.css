@@ -77,9 +77,10 @@
 
 /* Phones: the shapes in one row under the turn buttons */
 @media (max-width: 639px) {
-  /* On a low one the picture gets smaller: the shapes stay above the toolbar */
+  /* On a low one the picture gets smaller: the shapes stay above the toolbar.
+     Where the room is measured (level/shell.css) the board follows that */
   .slice .iso__board {
-    max-height: max(160px, calc(100svh - 412px));
+    max-height: var(--fit-max-h, max(160px, calc(100svh - 412px)));
   }
 
   .slice .iso__turn {
