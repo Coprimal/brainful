@@ -1,0 +1,21 @@
+{
+  "knight.board|Knight's Tour board. Arrow keys go through the squares the knight can jump to, Enter jumps, Backspace takes the last jump back.": "Tablero de Ruta del caballo. Las flechas recorren las casillas a las que puede saltar el caballo, Enter salta, Backspace deshace el último salto.",
+  "knight.square|Row {row}, column {col}": "Fila {row}, columna {col}",
+  "knight.here|the knight is here": "el caballo está aquí",
+  "knight.way|the knight can jump here": "el caballo puede saltar aquí",
+  "knight.been|number {n} of the tour": "número {n} de la ruta",
+  "knight.empty|not visited yet": "todavía sin visitar",
+  "knight.left|{n} squares left": "Quedan {n} casillas",
+  "knight.leftOne|1 square left": "Queda 1 casilla",
+  "knight.done|Every square is visited": "Todas las casillas visitadas",
+  "knight.stuck|No jump left from here. Undo or reset.": "Desde aquí ya no quedan saltos. Deshaz o reinicia.",
+  "knight.back|The rest can't be reached from there, so the hint went back.": "Desde ahí no se podía llegar al resto, así que la pista retrocedió.",
+  "The knight jumps two squares straight, then one to the side.": "El caballo salta dos casillas en línea recta y luego una hacia un lado.",
+  "It jumps over a dark block, but never lands on it.": "Salta por encima de un bloque oscuro, pero nunca cae en él.",
+  "The dots are where it can jump. Land on each square once.": "Los puntos muestran adónde puede saltar. Cae una sola vez en cada casilla.",
+  "No dot, but squares left? Undo and try another way.": "¿No hay puntos y quedan casillas? Deshaz y prueba otro camino.",
+  "Tap a dot to jump there. Visit every square.": "Toca un punto para saltar ahí. Visita todas las casillas.",
+  "Go through the dots": "Recorrer los puntos",
+  "Jump there": "Saltar ahí",
+  "Move the knight so that it lands on every square exactly once.": "Mueve el caballo para que caiga exactamente una vez en cada casilla."
+}

@@ -1,0 +1,21 @@
+{
+  "fence.board|Loop board. Arrow keys move between cells; W, A, S, D mark the cell's top, left, bottom and right side: line, cross, empty. Backspace undoes.": "Tablero de Bucle. Las flechas te mueven entre las casillas; W, A, S, D marcan un lado de la casilla (arriba, izquierda, abajo, derecha): línea, cruz, vacío. Backspace deshace.",
+  "fence.cell|Row {row}, column {col}": "Fila {row}, columna {col}",
+  "fence.clue|number {n}": "número {n}",
+  "fence.lines|lines: {sides}": "líneas: {sides}",
+  "fence.crosses|crosses: {sides}": "cruces: {sides}",
+  "fence.side0|top": "arriba",
+  "fence.side1|right": "derecha",
+  "fence.side2|bottom": "abajo",
+  "fence.side3|left": "izquierda",
+  "fence.count|{n} of {total} numbers right": "{n} de {total} números bien",
+  "3 means three sides of that cell have a line.": "Un 3 significa que tres lados de esa casilla tienen línea.",
+  "0: no lines around it. No number: any number of lines.": "0: ninguna línea alrededor. Sin número: cualquier cantidad de líneas.",
+  "Three lines at one dot is wrong: the loop never forks.": "Tres líneas en un mismo punto son un error: el bucle nunca se ramifica.",
+  "Tap a side to switch: line, ✕, empty.": "Toca un lado para cambiarlo: línea, ✕, vacío.",
+  "✕ is only your note for \"no line\", never needed.": "La ✕ es solo tu nota para \"sin línea\": nunca hace falta.",
+  "Tap or drag between dots to draw one closed loop.": "Toca o arrastra entre los puntos para dibujar un solo bucle cerrado.",
+  "Mark the top, left, bottom, right side": "Marcar el lado: arriba, izquierda, abajo, derecha",
+  "Take the last mark back": "Deshacer la última marca",
+  "Draw one closed loop. A number is how many sides of its cell are on it.": "Dibuja un solo bucle cerrado. Cada número dice cuántos lados de su casilla forman parte de él."
+}
