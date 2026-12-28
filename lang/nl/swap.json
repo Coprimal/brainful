@@ -1,0 +1,14 @@
+{
+  "swap.board|Trading Places board. Arrow keys move over the cells, Space moves the piece there; with two ways, an arrow then chooses. Backspace takes the last move back.": "Bord van Plaatsen ruilen. Met de pijltjestoetsen beweeg je over de vakjes, Space verplaatst het stuk daar; kan het twee kanten op, dan kies je met een pijltje. Backspace neemt de laatste zet terug.",
+  "swap.a|ring piece": "stuk met ring",
+  "swap.b|dot piece": "stuk met stip",
+  "swap.empty|empty": "leeg",
+  "swap.row|row {row}: {cells}": "rij {row}: {cells}",
+  "swap.back|Too many moves by now, so the hint went back to the start.": "Te veel zetten gedaan, dus de hint ging terug naar het begin.",
+  "A piece steps into the empty cell beside it.": "Een stuk stapt in het lege vakje ernaast.",
+  "Or it jumps over one piece, of either kind. Nothing is taken.": "Of het springt over één stuk, van welke soort ook. Er wordt niets geslagen.",
+  "A tick: this piece stands as in the goal.": "Een vinkje: dit stuk staat net als in het doel.",
+  "Tap a piece to move it. Make the board match the goal.": "Tik op een stuk om het te verplaatsen. Maak het bord gelijk aan het doel.",
+  "Move the piece there": "Het stuk daar verplaatsen",
+  "Move the pieces until they match the goal.": "Verplaats de stukken tot het bord gelijk is aan het doel."
+}

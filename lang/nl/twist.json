@@ -1,0 +1,11 @@
+{
+  "twist.board|Turning Blocks board. Arrow keys move the frame from block to block; Enter turns the block clockwise, Shift and Enter the other way. Backspace takes the last turn back.": "Bord van Draaiblokken. De pijltjestoetsen verplaatsen het kader van blok naar blok; Enter draait het blok met de klok mee, Shift en Enter de andere kant op. Backspace neemt de laatste draai terug.",
+  "twist.at|block {row}, {col}": "blok {row}, {col}",
+  "twist.turn|Turn block {row}, {col} clockwise": "Blok {row}, {col} met de klok mee draaien",
+  "Tap a dot: the four cells around it turn clockwise.": "Tik op een stip: de vier vakjes eromheen draaien met de klok mee.",
+  "Or drag around the dot to turn them either way.": "Of sleep om de stip heen: zo kun je ze beide kanten op draaien.",
+  "Turn blocks of four cells. Make the board match the goal.": "Draai blokken van vier vakjes. Maak het bord gelijk aan het doel.",
+  "Go to another block": "Naar een ander blok gaan",
+  "Turn it clockwise": "Met de klok mee draaien",
+  "Turn blocks of four until the board matches the goal.": "Draai blokken van vier tot het bord gelijk is aan het doel."
+}

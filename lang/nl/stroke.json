@@ -1,0 +1,18 @@
+{
+  "stroke.board|One Stroke board. Arrow keys pick a dot, Enter starts there or draws the line to it, Backspace takes the last line back.": "Bord van In één lijn. De pijltjestoetsen kiezen een stip, Enter begint daar of tekent de lijn ernaartoe, Backspace neemt de laatste lijn terug.",
+  "stroke.dot|Dot {n}, lines left: {left}": "Stip {n}, lijnen over: {left}",
+  "stroke.here|you are here": "je bent hier",
+  "stroke.next|a line leads here": "hierheen loopt een lijn",
+  "stroke.count|{n} of {total} lines drawn": "Lijnen getekend: {n} van {total}",
+  "stroke.stuck|No way on from here. Undo or reset.": "Je kunt niet verder. Stap terug of begin opnieuw.",
+  "stroke.back|The rest can't be finished from there, so the hint went back.": "Vanaf daar kon je de rest niet afmaken, dus de hint ging terug.",
+  "stroke.start|The figure can't be finished from that start, so the hint moved it.": "Vanaf die start kon je de figuur niet afmaken, dus de hint koos een andere.",
+  "Pass a dot as often as you like, a line only once.": "Over een stip mag je zo vaak als je wilt, over een lijn maar één keer.",
+  "No way on? Go back along the last line.": "Kun je niet verder? Ga terug over de laatste lijn.",
+  "Drag from dot to dot and draw every line in one go.": "Sleep van stip naar stip en teken alle lijnen in één keer.",
+  "Pick a dot; press again for another": "Een stip kiezen; nog eens voor een andere",
+  "Start there, or draw to it": "Daar beginnen, of ernaartoe tekenen",
+  "Take the last line back": "De laatste lijn terugnemen",
+  "{n} lines to draw": "Te tekenen lijnen: {n}",
+  "Draw every line once, without lifting your finger.": "Teken elke lijn één keer, zonder je vinger op te tillen."
+}

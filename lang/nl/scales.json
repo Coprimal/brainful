@@ -1,0 +1,17 @@
+{
+  "scales.board|Weights board. A letter picks a weight, arrow keys choose a pan, Enter puts it there, Delete takes it off; Backspace undoes.": "Bord van Gewichten. Een letter kiest een gewicht, de pijltjestoetsen kiezen een schaal, Enter legt het daar neer, Delete haalt het weg; Backspace gaat een stap terug.",
+  "scales.sums|Scale {i}: {l} on the left, {r} on the right.": "Weegschaal {i}: links {l}, rechts {r}.",
+  "scales.at|Weight {n}: scale {i}, {pan} pan.": "Gewicht {n}: weegschaal {i}, schaal {pan}.",
+  "scales.L|left": "links",
+  "scales.R|right": "rechts",
+  "scales.back|The rest could not be balanced around that weight, so the hint took it off.": "Met dat gewicht daar kwam de rest niet in balans, dus de hint haalde het weg.",
+  "scales.other|The hint took a weight off to try another way.": "De hint haalde een gewicht weg om het anders te proberen.",
+  "Drag a weight onto a pan, or tap it, then the pan.": "Sleep een gewicht naar een schaal, of tik op het gewicht en dan op de schaal.",
+  "The heavier side goes down. Each number below is a total.": "De zwaarste kant gaat omlaag. Elk getal eronder is een totaal.",
+  "Use every weight, and make every scale level.": "Gebruik alle gewichten en breng elke weegschaal in balans.",
+  "Pick the weight with that letter": "Het gewicht met die letter kiezen",
+  "Choose a pan": "Een schaal kiezen",
+  "Put the weight there": "Het gewicht daar neerleggen",
+  "Take the picked weight off": "Het gekozen gewicht weghalen",
+  "Use every weight to level all the scales.": "Gebruik alle gewichten om elke weegschaal in balans te brengen."
+}

@@ -1,0 +1,13 @@
+{
+  "roll.board|Rolling Die board. Arrow keys or W, A, S, D roll the die one cell; Backspace takes it back.": "Bord van Dobbelsteen. Met de pijltjestoetsen of W, A, S, D rol je de dobbelsteen één vakje; Backspace neemt die zet terug.",
+  "roll.die|{top} on top, {north} up, {south} down, {west} left, {east} right. {n} of {total} marks met.": "Bovenkant {top}, achterkant {north}, voorkant {south}, linkerkant {west}, rechterkant {east}. Markeringen gehaald: {n} van {total}.",
+  "Roll right, and the left side comes up on top.": "Rol naar rechts en de linkerkant komt boven.",
+  "A mark counts only with its own number on top.": "Een markering telt alleen als haar eigen getal boven ligt.",
+  "Opposite sides add up to 7, the hidden one too.": "Kanten tegenover elkaar zijn samen 7, ook met de verborgen kant.",
+  "The die cannot roll onto a dark cell.": "De dobbelsteen kan niet naar een donker vakje rollen.",
+  "Roll onto every mark, its number on top.": "Rol naar elke markering, met het juiste getal boven.",
+  "Roll one cell": "Eén vakje rollen",
+  "Roll too": "Ook rollen",
+  "Take the last roll back": "De laatste zet terugnemen",
+  "Roll onto each mark, its number on top.": "Rol naar elke markering, met het juiste getal boven."
+}

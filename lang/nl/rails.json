@@ -1,0 +1,17 @@
+{
+  "rails.board|On Rails board. Arrow keys or W, A, S, D walk one step; {keys} sends a block to the other end of its rail; Backspace takes it back.": "Bord van Op rails. Met de pijltjestoetsen of W, A, S, D loop je één stap; met {keys} stuur je een blok naar het andere eind van zijn rail; Backspace neemt dat terug.",
+  "rails.walk|Walked. {at}": "Gelopen. {at}",
+  "rails.gem|Took a gem, {n} left. {at}": "Edelsteen gepakt, nog {n}. {at}",
+  "rails.move|Block {n} moved. {at}": "Blok {n} verplaatst. {at}",
+  "rails.stuck|Block {n} can't start: something is in its way.": "Blok {n} kan niet rijden: er staat iets in de weg.",
+  "rails.at|Row {row}, column {col}, height {z}.": "Rij {row}, kolom {col}, hoogte {z}.",
+  "Move the blocks along their rails, and reach the flag.": "Verplaats de blokken over hun rails en bereik de vlag.",
+  "Tap a block beside you to step onto it.": "Tik op een blok naast je om erop te stappen.",
+  "To send a block beside you, tap its rail.": "Wil je een blok naast je wegsturen, tik dan op zijn rail.",
+  "It stays if another block or you are in its way.": "Het blijft staan als jij of een ander blok in de weg staat.",
+  "Posts and rails never stop you; a block does, even high up.": "Palen en rails houden je nooit tegen; een blok wel, ook hoog in de lucht.",
+  "Move that block, even one beside you": "Dat blok verplaatsen, ook vlak naast je",
+  "Ride the block along its rail to reach the flag.": "Rijd mee op het blok over zijn rail en bereik de vlag.",
+  "Move the blocks along their rails. Take the gem, then reach the flag.": "Verplaats de blokken over hun rails. Pak de edelsteen en bereik dan de vlag.",
+  "Move the blocks along their rails. Take the gems, then reach the flag.": "Verplaats de blokken over hun rails. Pak de edelstenen en bereik dan de vlag."
+}

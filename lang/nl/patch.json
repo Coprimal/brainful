@@ -1,0 +1,11 @@
+{
+  "patch.board|Shapes board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "Bord van Vormen. Een cijfer kiest een stuk, R draait het, de pijltjestoetsen verplaatsen het, Enter legt het neer, Delete haalt het weg; Backspace gaat een stap terug.",
+  "patch.count|{n} of {total} pieces in place": "Stukken geplaatst: {n} van {total}",
+  "patch.at|Piece {k}, row {row}, column {col}": "Stuk {k}, rij {row}, kolom {col}",
+  "patch.fits|fits": "past",
+  "patch.not|does not fit": "past niet",
+  "patch.back|The rest could not be filled around that piece, so the hint took it off.": "Met dat stuk daar kon de rest niet worden gevuld, dus de hint haalde het weg.",
+  "patch.other|The hint took a piece off to try another way.": "De hint haalde een stuk weg om het anders te proberen.",
+  "Fill the whole shape. Pieces never overlap.": "Vul de hele vorm. Stukken overlappen elkaar nooit.",
+  "Fill the whole shape with the pieces.": "Vul de hele vorm met de stukken."
+}

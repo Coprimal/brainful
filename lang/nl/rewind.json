@@ -1,0 +1,20 @@
+{
+  "rewind.board|Rewind board. Arrow keys or W, A, S, D walk one step and push; {keys} sends a crate back to where its last push took it from; Backspace takes your last move back.": "Bord van Terugspoelen. Met de pijltjestoetsen of W, A, S, D loop je één stap en duw je; met {keys} stuur je een krat terug naar waar hij vóór de laatste duw stond; Backspace neemt je laatste zet terug.",
+  "rewind.walk|Walked. {at}": "Gelopen. {at}",
+  "rewind.push|Pushed crate {n}. {at}": "Krat {n} geduwd. {at}",
+  "rewind.back|Crate {n} went back. {at}": "Krat {n} ging terug. {at}",
+  "rewind.ride|Crate {n} went back with you on it. {at}": "Krat {n} ging terug met jou erop. {at}",
+  "rewind.new|This crate has no push to go back from.": "Deze krat heeft geen duw om terug te nemen.",
+  "rewind.held|Another crate on top holds this one.": "Er staat een andere krat op, dus deze kan niet terug.",
+  "rewind.taken|The old place of this crate is not free, or not as high as it was.": "De oude plek van deze krat is niet vrij, of niet meer even hoog.",
+  "rewind.at|You: row {row}, column {col}, height {z}.": "Jij: rij {row}, kolom {col}, hoogte {z}.",
+  "The faint copy: where its last push took the crate from.": "De vage kopie: waar de krat vóór de laatste duw stond.",
+  "A crate that fell goes back up as well.": "Een krat die is gevallen, gaat ook weer omhoog.",
+  "Stand on it, and it takes you back with it.": "Ga erop staan en hij neemt je mee terug.",
+  "Pale arrow: the old place is taken, or has changed.": "Bleke pijl: de oude plek is bezet of veranderd.",
+  "It goes back one push only, never two in a row.": "Hij gaat maar één duw terug, nooit twee achter elkaar.",
+  "Beside you: tap the top to walk, a side for back.": "Naast je: tik op de bovenkant om te lopen, op een zijkant om hem terug te sturen.",
+  "A crate below another one can't go back.": "Een krat onder een andere kan niet terug.",
+  "Send that crate back": "Die krat terugsturen",
+  "Send a crate back to where its last push took it from, and ride along. Reach the flag.": "Stuur een krat terug naar waar hij vóór de laatste duw stond, en rijd mee. Bereik de vlag."
+}

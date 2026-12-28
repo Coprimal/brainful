@@ -1,0 +1,17 @@
+{
+  "twins.board|Twins board. Arrow keys or W, A, S, D move everyone one step the same way; Backspace takes it back.": "Bord van Tweeling. Met de pijltjestoetsen of W, A, S, D loopt iedereen één stap dezelfde kant op; Backspace neemt die terug.",
+  "twins.at|Row {row}, column {col}, height {z}.": "Rij {row}, kolom {col}, hoogte {z}.",
+  "twins.flags|Flags taken: {n} of {all}.": "Vlaggen bereikt: {n} van {all}.",
+  "Everyone goes the same way at the same time.": "Iedereen gaat tegelijk dezelfde kant op.",
+  "Each climbs one step at most. Who can't go stays put.": "Ieder klimt hoogstens één trede. Wie niet verder kan, blijft staan.",
+  "Any edge or wall holds one back. The other climbs on.": "Elke rand of muur houdt de een tegen. De ander klimt erbovenop.",
+  "Climb onto a head to get one step higher.": "Klim op een hoofd om één trede hoger te komen.",
+  "Whoever is below carries the one on top along.": "Wie onder staat, neemt degene bovenop mee.",
+  "Anyone may take any flag, but not from a head.": "Wie bij welke vlag staat, maakt niet uit, maar op een hoofd telt het niet.",
+  "One can't climb a tower of two: it is two steps up.": "Eén alleen kan niet op een toren van twee klimmen: die is twee treden hoog.",
+  "A tower of two climbs onto one who is held back.": "Een toren van twee klimt op wie wordt tegengehouden.",
+  "One press moves everyone at once. Bring each one to a flag.": "Met elke zet loopt iedereen tegelijk. Breng iedereen naar een vlag.",
+  "Tower of three": "Toren van drie",
+  "The tower of two climbs the third one, not the reverse.": "De toren van twee klimt op de derde, niet andersom.",
+  "Everyone goes one step": "Eén stap lopen met iedereen"
+}
