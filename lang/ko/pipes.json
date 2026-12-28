@@ -1,0 +1,19 @@
+{
+  "pipes.board|Pipes board": "\"파이프\" 보드",
+  "pipes.cell|Row {row}, column {col}, open {sides}": "{row}행 {col}열, {sides} 열림",
+  "pipes.side0|up": "위",
+  "pipes.side1|right": "오른쪽",
+  "pipes.side2|down": "아래",
+  "pipes.side3|left": "왼쪽",
+  "pipes.source|source": "물이 나오는 곳",
+  "pipes.wet|has water": "물이 있음",
+  "pipes.dry|dry": "말라 있음",
+  "pipes.leak|leaks": "새는 곳 있음",
+  "pipes.count|{n} of {total} tiles have water": "물이 있는 타일: {total}개 중 {n}개",
+  "Water runs where two open ends meet.": "열린 끝끼리 만나면 물이 흘러요.",
+  "A red dot is a leak: that end meets nothing.": "빨간 점은 새는 곳이에요. 그 끝에 이어진 파이프가 없어요.",
+  "Tap a tile to turn it. Bring water to every tile.": "타일을 눌러 돌리세요. 모든 타일에 물을 보내세요.",
+  "Move between tiles": "타일 사이 이동",
+  "Turn the tile": "타일 돌리기",
+  "Turn the pipes until water reaches every tile and no end is left open.": "파이프를 돌려 모든 타일에 물을 보내고, 열린 끝을 하나도 남기지 마세요."
+}

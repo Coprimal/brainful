@@ -1,0 +1,22 @@
+{
+  "shadow.board|Shadows board. Arrow keys choose a tower, Enter adds a cube, a digit sets the height, Backspace takes one cube away.": "\"그림자\" 보드예요. 방향키로 탑을 고르고, Enter로 쌓기나무를 하나 더하고, 숫자 키로 높이를 정하고, Backspace로 쌓기나무를 하나 빼요.",
+  "shadow.count|Cubes: {now} / {goal}": "쌓기나무: {now} / {goal}",
+  "shadow.over.one|Both shadows fit. Now do it with 1 cube fewer.": "그림자는 둘 다 맞아요. 이제 쌓기나무를 1개 줄여 보세요.",
+  "shadow.over.other|Both shadows fit. Now do it with {n} cubes fewer.": "그림자는 둘 다 맞아요. 이제 쌓기나무를 {n}개 줄여 보세요.",
+  "shadow.at|Row {row}, column {col}: {h}.": "{row}행 {col}열: {h}.",
+  "shadow.empty|stays empty": "비워 둠",
+  "shadow.wants|Its row wants {side}, its column {front}.": "필요한 높이: 가로줄 {side}, 세로줄 {front}.",
+  "Stack cubes until both shadows fill their outlines.": "두 그림자가 윤곽을 가득 채우도록 쌓기나무를 쌓으세요.",
+  "The tallest tower of a line makes its shadow, on both walls.": "두 벽의 그림자는 줄마다 가장 높은 탑이 만들어요.",
+  "Tap a tower for one more cube; a full one starts over.": "탑을 누르면 쌓기나무가 하나 늘어요. 가득 차면 하나부터 다시 시작해요.",
+  "Hold a tower, or Shift-click it, to take a cube away.": "탑을 길게 누르거나 Shift를 누른 채 클릭하면 쌓기나무가 하나 빠져요.",
+  "Each tower keeps one cube or more; bare floor stays bare.": "탑에는 쌓기나무가 하나 이상 있어야 해요. 빈 바닥은 비워 두세요.",
+  "Use exactly as many cubes as the number above asks for.": "쌓기나무는 위에 적힌 개수만큼 딱 맞게 쓰세요.",
+  "The small plan shows each tower's height. Tap it too.": "작은 평면도에 탑마다 높이가 나와요. 평면도를 눌러도 돼요.",
+  "Turn the board to look behind tall towers.": "보드를 돌리면 높은 탑 뒤를 볼 수 있어요.",
+  "Choose a tower": "탑 고르기",
+  "Add a cube": "쌓기나무 하나 더하기",
+  "Set the tower's height": "탑의 높이 정하기",
+  "Take one cube away": "쌓기나무 하나 빼기",
+  "Stack cubes until both shadows fill their outlines, with as few cubes as possible.": "쌓기나무를 가장 적게 써서 두 그림자가 윤곽을 가득 채우게 하세요."
+}

@@ -1,0 +1,11 @@
+{
+  "patch.board|Shapes board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "\"조각 맞추기\" 보드예요. 숫자 키로 조각을 고르고, R로 돌리고, 방향키로 옮기고, Enter로 내려놓고, Delete로 빼고, Backspace로 되돌려요.",
+  "patch.count|{n} of {total} pieces in place": "제자리에 있는 조각: {total}개 중 {n}개",
+  "patch.at|Piece {k}, row {row}, column {col}": "{k}번 조각, {row}행 {col}열",
+  "patch.fits|fits": "맞음",
+  "patch.not|does not fit": "맞지 않음",
+  "patch.back|The rest could not be filled around that piece, so the hint took it off.": "그 조각을 거기 두면 나머지를 채울 수 없어서 힌트가 그 조각을 뺐어요.",
+  "patch.other|The hint took a piece off to try another way.": "다른 방법을 해 보려고 힌트가 조각 하나를 뺐어요.",
+  "Fill the whole shape. Pieces never overlap.": "모양 전체를 채우세요. 조각끼리는 겹칠 수 없어요.",
+  "Fill the whole shape with the pieces.": "조각으로 모양 전체를 채우세요."
+}

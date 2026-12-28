@@ -1,0 +1,12 @@
+{
+  "slide.board|Sliding tiles board. Arrow keys or W, A, S, D slide a tile that way into the gap; Backspace takes it back.": "\"슬라이딩 퍼즐\" 보드예요. 방향키나 W, A, S, D 키로 타일을 그 방향의 빈칸으로 밀고, Backspace로 되돌려요.",
+  "slide.state|{rows}. {n} of {total} tiles in place": "{rows}. 제자리에 있는 타일: {total}개 중 {n}개",
+  "slide.gap|gap": "빈칸",
+  "Tap a tile further away: all up to it slide.": "더 먼 타일을 누르면 그 타일까지 한꺼번에 밀려요.",
+  "A colored tile is already in its place.": "색이 바뀐 타일은 이미 제자리에 있어요.",
+  "Tap tiles to slide them into the gap. Put them in order.": "타일을 누르면 빈칸으로 밀려요. 숫자를 순서대로 맞추세요.",
+  "Slide a tile that way": "타일을 그쪽으로 밀기",
+  "Slide a tile too": "똑같이 타일 밀기",
+  "Take the last slide back": "마지막 밀기 되돌리기",
+  "Slide the tiles until the numbers are in order.": "타일을 밀어 숫자를 순서대로 맞추세요."
+}

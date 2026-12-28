@@ -1,0 +1,18 @@
+{
+  "stroke.board|One Stroke board. Arrow keys pick a dot, Enter starts there or draws the line to it, Backspace takes the last line back.": "\"한붓그리기\" 보드예요. 방향키로 점을 고르고, Enter로 거기서 시작하거나 거기까지 선을 그리고, Backspace로 마지막 선을 되돌려요.",
+  "stroke.dot|Dot {n}, lines left: {left}": "{n}번 점, 남은 선: {left}개",
+  "stroke.here|you are here": "내가 있는 곳",
+  "stroke.next|a line leads here": "여기로 이어지는 선이 있음",
+  "stroke.count|{n} of {total} lines drawn": "그린 선: {total}개 중 {n}개",
+  "stroke.stuck|No way on from here. Undo or reset.": "여기서는 더 그릴 수 없어요. 되돌리거나 초기화하세요.",
+  "stroke.back|The rest can't be finished from there, so the hint went back.": "거기서는 나머지를 다 그릴 수 없어서 힌트가 되돌아갔어요.",
+  "stroke.start|The figure can't be finished from that start, so the hint moved it.": "그 점에서 시작하면 그림을 완성할 수 없어서 힌트가 출발점을 바꿨어요.",
+  "Pass a dot as often as you like, a line only once.": "점은 몇 번이든 지나도 되지만, 선은 한 번만 지날 수 있어요.",
+  "No way on? Go back along the last line.": "더 갈 수 없나요? 마지막 선을 따라 되돌아가세요.",
+  "Drag from dot to dot and draw every line in one go.": "점에서 점으로 드래그해서 모든 선을 한 번에 그리세요.",
+  "Pick a dot; press again for another": "점 고르기, 다시 누르면 다른 점",
+  "Start there, or draw to it": "거기서 시작하기, 거기까지 그리기",
+  "Take the last line back": "마지막 선 되돌리기",
+  "{n} lines to draw": "그릴 선: {n}개",
+  "Draw every line once, without lifting your finger.": "손을 떼지 않고 모든 선을 한 번씩 그리세요."
+}

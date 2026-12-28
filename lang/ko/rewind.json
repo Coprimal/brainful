@@ -1,0 +1,20 @@
+{
+  "rewind.board|Rewind board. Arrow keys or W, A, S, D walk one step and push; {keys} sends a crate back to where its last push took it from; Backspace takes your last move back.": "\"되감기\" 보드예요. 방향키나 W, A, S, D 키로 한 걸음 걷고 상자를 밀어요. {keys} 키로 상자를 마지막으로 밀기 전 자리로 돌려보내고, Backspace로 내 이동을 한 번 되돌려요.",
+  "rewind.walk|Walked. {at}": "걸었어요. {at}",
+  "rewind.push|Pushed crate {n}. {at}": "{n}번 상자를 밀었어요. {at}",
+  "rewind.back|Crate {n} went back. {at}": "{n}번 상자가 돌아갔어요. {at}",
+  "rewind.ride|Crate {n} went back with you on it. {at}": "{n}번 상자가 나를 태우고 돌아갔어요. {at}",
+  "rewind.new|This crate has no push to go back from.": "이 상자에는 되감을 움직임이 없어요.",
+  "rewind.held|Another crate on top holds this one.": "위에 다른 상자가 있어서 이 상자는 움직일 수 없어요.",
+  "rewind.taken|The old place of this crate is not free, or not as high as it was.": "이 상자의 원래 자리가 비어 있지 않거나, 높이가 그때와 달라요.",
+  "rewind.at|You: row {row}, column {col}, height {z}.": "내 위치: {row}행 {col}열, 높이 {z}.",
+  "The faint copy: where its last push took the crate from.": "흐린 상자는 마지막으로 밀기 전에 상자가 있던 자리예요.",
+  "A crate that fell goes back up as well.": "아래로 떨어진 상자도 다시 위로 돌아가요.",
+  "Stand on it, and it takes you back with it.": "상자 위에 서 있으면 나를 태우고 돌아가요.",
+  "Pale arrow: the old place is taken, or has changed.": "화살표가 흐리면 원래 자리가 차 있거나 달라진 거예요.",
+  "It goes back one push only, never two in a row.": "마지막으로 밀린 만큼만 돌아가요. 잇달아 두 번은 안 돼요.",
+  "Beside you: tap the top to walk, a side for back.": "바로 옆 상자의 윗면을 누르면 그쪽으로 걷고, 옆면을 누르면 되감아요.",
+  "A crate below another one can't go back.": "다른 상자 밑에 있는 상자는 돌아갈 수 없어요.",
+  "Send that crate back": "그 번호의 상자 돌려보내기",
+  "Send a crate back to where its last push took it from, and ride along. Reach the flag.": "상자 위에 타고, 그 상자를 마지막으로 밀기 전 자리로 돌려보내세요. 깃발까지 가세요."
+}
