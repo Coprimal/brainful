@@ -794,6 +794,23 @@ pnpm install --frozen-lockfile && pnpm lint && pnpm build && pnpm typecheck && p
 
 `pnpm levels:check` compares with your last commit; `BASE_REF=origin/main pnpm levels:check` compares with `main`, as CI does.
 
+### Mobile check
+
+`pnpm mobile:check` opens the first and last level of every type, the site's pages, and what stands behind a click (dialogs, editors, an IQ test) at phone, tablet and desktop sizes. It says what does not fit the screen, overflows sideways, or is too small for a finger, and whether the desktop layout moved. It is not part of `pnpm test` or CI, and a real phone still has the last word.
+
+It uses the Chrome installed on your computer, and a dev server without admin mode, best on a database of its own:
+
+```sh
+export BRAINFUL_STATE=.cloudflare/mobile
+pnpm db:local && pnpm db:seed && BRAINFUL_ADMIN=0 BRAINFUL_PORT=5176 pnpm dev
+```
+
+Then, in a second terminal:
+
+- `pnpm mobile:check --baseline` keeps the desktop layout as it is now. Run it before you edit: `DESKTOP` compares with it.
+- `pnpm mobile:check` runs everything. Narrow it with `--only FIT,TAP` (rules), `--types maze,cubes`, `--viewports 360x640,1024x698`, `--part levels` (or `pages`, `states`) and `--locale vi-VN`. `--url` takes another address than `http://localhost:5176`.
+- A failing row is one line, `RULE viewport target detail`; a line that starts with `info` never fails. Exit 1: a row fails. Exit 2: the flags, the server or a page is not as it must be.
+
 ## Local site tips
 
 - **As a player:** `BRAINFUL_ADMIN=0 BRAINFUL_PORT=5174 pnpm dev` opens a second site without admin mode. An admin's own visits are not counted, so use it to try the statistics on `/admin`.
