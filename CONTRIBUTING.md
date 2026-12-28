@@ -1,17 +1,16 @@
 # Contributing to Brainful
 
-Thanks for helping! The easiest way in is a new level: it is **one new JSON file**, nothing else to edit. A new puzzle type is code, and comes with its own steps below. Setup is in the [README](./README.md).
+Thanks for helping! The easiest way in is a new level: **one new JSON file**, nothing else to edit. A [new puzzle type](#add-a-puzzle-type) is code. Set the site up as in the [README](./README.md#run-it-locally).
 
 ## Ground rules
 
-- **Original only:** no puzzles, names or art copied from other games, books, apps or generators' output you may not share.
-- **Flags** are the one picture we did not draw: they come from the [flag-icons](https://github.com/lipis/flag-icons) package (MIT, its license is in `public/licenses/flag-icons.txt`). A `flags` level names countries by their code and never brings a picture of its own.
-- **A published level stays:** never delete a level, and never change its `id`, `type`, `no`, `added` or `difficulty`. Players' progress and past daily puzzles refer to them. Get the difficulty right before the level is published: a wrong one is fixed with a better board, not with a new label. Fixing a typo in its text is fine.
-- **Levels and code in separate PRs.** CI checks the levels of a PR with `main`'s own checker, so a level of a type that is not on `main` yet cannot pass.
+- **Original only:** no puzzles, names or art copied from other games, books or apps, or from a generator whose output you may not share. Flags come from [flag-icons](https://github.com/lipis/flag-icons) (MIT).
+- **A published level stays:** never delete it or change its `id`, `type`, `no`, `added` or `difficulty`. Fixing a typo in its text is fine.
+- **Levels and code in separate PRs:** CI checks levels with `main`'s own checker, so the type has to be on `main` first.
 
 ## Add a level
 
-1. **Create `levels/<type>/<id>.json`.** Copy a level of the same type. The `id` is the file's name: 3 to 32 lowercase letters, digits and `-`, starting with a letter, and not used by any other level (for example `balance-anna-01`).
+1. **Create `levels/<type>/<id>.json`:** copy a level of the same type. The `id` is the file's name: 3 to 32 lowercase letters, digits and `-`, starting with a letter, used by no other level.
 
    ```json
    {
@@ -30,10 +29,12 @@ Thanks for helping! The easiest way in is a new level: it is **one new JSON file
    }
    ```
 
-2. **Leave out `no` and `added`.** The level gets its number and its date when it is published. Until then `pnpm dev` shows it with the number it would get. `difficulty` is optional too: see [the scale](#difficulty).
+2. **Leave out `no` and `added`:** they are written when the level is published.
 3. **Play it:** `pnpm dev`, then `http://localhost:5173/play/<id>`.
-4. **Check it:** `pnpm levels:check`. It names what is wrong, for example a puzzle with two solutions.
-5. **Open a PR** with only that file (or several levels at once).
+4. **Check it:** `pnpm levels:check` names what is wrong, for example a puzzle with two solutions.
+5. **Open a PR** with only that file, or several levels at once.
+
+A Pixel, Trail or Maze level can also be drawn on `/create` of the local site: publishing it there writes the file. Then put your own name in its `credit`.
 
 ### The fields
 
@@ -48,37 +49,40 @@ Thanks for helping! The easiest way in is a new level: it is **one new JSON file
 | `hints` | optional | 1 to 3, `en` and `vi`, at most 200 characters each. Say how to think, never the answer. |
 | `timeLimit` | optional | Seconds, 30 to 3600. Only for `trail`, `sudoku6`, `balance`, `gems`, `lights`, `maze`, `latin`, `pipes`, `stroke`, `slide`, `scales`, `link`, `pyramid`, `labyrinth`, `flags` (which needs it on medium and hard, and has none on easy) and `recall` (which always needs it). Give a new player room to finish. |
 
-You can also draw a Pixel, Trail or Maze level on `/create` of the local site, which is in admin mode: publishing it there to the main levels writes this file for you; then put your own name in its `credit`. What players publish on the site itself are community levels: they stay in the database and never become files here.
-
-A level has no name: players see its type and number, such as "Balance #4". Text needs both English and Vietnamese (with full diacritics); write what you can and say in the PR if you need help with the other. A key that is not listed is refused.
+Text needs both English and Vietnamese (with full diacritics); if you need help with one, say so in the PR. A key that is not listed is refused.
 
 ### Difficulty
 
-Judge it by someone who has played the type a few times, and compare with the levels already there. What each one asks of the player, in every type:
+Judge it by someone who has played the type a few times, and compare with the levels already there:
 
-- **Easy**: never a guess. There is an obvious place to start, and each next step follows from looking at **one** rule in one place (one number, one row, one dot). A first-time player finishes it in a few minutes.
-- **Medium**: a few times, the player must combine two rules or think one step ahead ("if this were a line, that number would be wrong").
+- **Easy**: never a guess. There is an obvious place to start, and each next step follows from **one** rule in one place. A first-time player finishes it in a few minutes.
+- **Medium**: a few times, the player must combine two rules or think one step ahead.
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 
-A small board alone does not make a level easy: solve it yourself by these steps before you call it that. Where a type can prove it (`fence`, `stroke`, `slide`, `patch`, `scales`, `river`, `answer`, `robot`, `mirror`, `sums`, `link`, `knight`, `pyramid`, `cards`, `roll`, `sight`, `fleet`, `pegs`, `swap`, `shift`, `twist`, `jump`, `flags`, `recall`, `hanoi`, `mines`, `matrix`, `sequence`, `labyrinth`, `climb`, `shadow`, `cubes`, `slice`, `beam`, `water`, `wheel`, `rails`, `twins`, `sink`, `magnet`, `bubble`, `bounce`, `wind`, `rewind`, `lift`, `faces`, `tetra`, `eras`, `echo`, `acorn`, `pin`, `ink`, `gears`, `gates`, `chess` and `combo` do), `pnpm levels:check` refuses an easy level that needs a guess.
+A small board alone does not make a level easy: solve it yourself first. Most types can prove it, and `pnpm levels:check` then refuses an easy level that needs a guess. For `stroke`, `trail`, `nonogram` and `maze` it also prints a notice when your label is not its estimate: a hint to look again, never a failure.
 
-For the types that estimate it (`stroke`, `trail`, `nonogram`, `maze`), the check also prints a notice when your label is not the estimate's. It is a hint to look again, never a failure: only the one of `stroke`, the number of lines, has been compared with what a person said, and that person mostly looked at the solutions. In a file you write, you may set the label by hand; a level drawn on `/create` gets the estimate as its label.
+<details>
+<summary><b>Levels made by a program</b></summary>
 
-A level without a `difficulty` gets it from its `effort`: of all levels of the type that have one, the lowest 20 % are easy, the highest 30 % hard, the 50 % between them medium. If the checks refuse that label, for example easy on a level that needs a guess, it gets the nearest one they allow. A level with neither field starts from medium. `pnpm levels:stamp` writes the label into the file once, and it never changes after that.
-
-For levels made by a program:
-
-- Make 20 to 30 levels of a type. Fewer than 10 are not worth ranking.
+- Leave `difficulty` out and write an `effort`: of all levels of the type that have one, the lowest 20 % become easy, the highest 30 % hard, the rest medium, or the nearest label the checks allow. `pnpm levels:stamp` writes the label once, and it never changes after that. A level with neither field starts from medium.
+- Make 20 to 30 levels of a type and stamp them all at once; fewer than 10 are not worth ranking.
 - The levels with the lowest `effort` must be solvable without a guess (the type's `direct` hook), or none of them becomes easy.
 - Use one measure for all kinds of level in a type. In `acorn`, count how narrow the moments to act are.
-- Stamp all of them at once: the label comes from the ranks of that day and stays. A level that is the only one of its type with an `effort` is always in the middle, so medium.
-- In `trail`, `nonogram` and `maze`, no `id` may end in `-e01`, `-m01` or `-h01`: `test/core/rating.test.ts` takes those for the samples, whose label must be the estimate's.
+- In `trail`, `nonogram` and `maze`, no `id` may end in `-e01`, `-m01` or `-h01`: `test/core/rating.test.ts` takes those for the samples.
+
+</details>
+
+<details>
+<summary><b>What must be visible on a 3D board (<code>[hidden]</code>), and what makes a level unfair (<code>[flaw]</code>)</b></summary>
 
 On a 3D board the check also refuses what a player can't see (`[hidden]`). In `cubes` every tower and every empty cell of the floor must show about a third of its top in one of the four views, and on an easy level in the first one. In `climb` a cell that is needed must show at least half of its top in one of the four views, the walker, the flag and the crates must show in the first view, and on an easy level every cell must show that much in the first view. High blocks belong at the back and on the left. A block hides a cell right behind it, or one that is two steps lower on its left; a crate does not. A pit one step deep in the middle of the floor can't be seen from anywhere: put a hole that is needed at an edge, or into a trench. In `slice` a plane must not be seen nearly edge-on, in the first view on an easy level. In `beam` every piece and every crystal must show at least half of itself in one of the four views, and on an easy level all of them in the first one; pillars that stand side by side soon hide each other, so leave a cell between them. In `water` the cells of the start, the flag, the gems and the valves must show at least half of their tops in the first view, every cell that the shortest way crosses in one of the four, and on an easy level every cell in the first one; how high the water stands does not count. In `wheel` the walker, the flag, the gems, the middle and every arm of a turntable must show in the first view at the start, and all of them, with the cells of the shortest way, in one of the four after every move of it; on an easy level every cell in the first one. In `rails` the same holds for the walker, the flag, the gems and every block; a block right under another one shows no top at all. In `twins` it holds for the cells under the walkers and the flags. In `sink` it holds for the walker, the flag, the gems and every soft cell, each as high as it is at that moment: a soft cell in the middle that sinks can become a pit nobody sees into. In `magnet` it holds for the walker, the flag and every block that has no other one on it. In `bubble` it holds for the walker, the flag and every crate that has no other one on it. In `bounce` the start, the basket and the gems must show in the first view, and every cell the ball lands on in one of the four; on an easy level all of them in the first one. In `wind` it holds for the walker, the flag, the fans and the gems as in `climb`. In `rewind` it holds for the walker, the flag and every crate that has no other one on it. In `lift` it holds for the walker, the flag, the plates, the lifts and every crate that has no other one on it, each as high as it is at that moment. In `combo` it holds for the walkers, the flags, the gems, the valves, the fans, the springs, the plates, the lifts and every crate, metal block and block on a rail that has no other one on it, each as high as it is at that moment; a cell under water counts as high as the water, and a box that is all under it need not show. Soft cells and the arms of a turntable count there only on an easy level, with every other cell. A level often shows more once it is mirrored or turned as a whole.
 
 In `acorn` a `[flaw]` line names what makes a level that can be won unfair or unclear, such as two things that overlap, a swing out of the board, a toy the solution never uses, or a cut whose moment is too short, not needed or not found by the hints. In `pin` it names a fire or water that changes nothing, or a way to win on which something falls into a room with both ways open. In `gears` it names two gears that nearly touch or barely overlap where they can stand, a peg on which no gear of the tray fits, a gear the solution leaves in the tray, arrows on the bells that change nothing, or a sleeping gear without which the solution is still the only one.
 
-As a guide to sizes:
+</details>
+
+<details>
+<summary><b>Sizes for easy, medium and hard, by type</b></summary>
 
 | Type | Easy | Medium | Hard |
 | --- | --- | --- | --- |
@@ -150,7 +154,14 @@ As a guide to sizes:
 | `gears` | 3 gears in the tray, up to 5 pegs, 1 bell, no sleeping gear; at most 2 ways to join the motor and the bell, whichever way the bell turns then | 4 gears in the tray, 7 pegs, 1 bell, a sleeping gear | 6 gears in the tray, 9 or 10 pegs, 2 bells |
 | `gates` | at most one gate and one hourglass, 12 steps, and no way to shut oneself in | three gates and two hourglasses, about 20 steps | five gates, three hourglasses and a key, about 30 steps |
 
+</details>
+
 ### The puzzle data
+
+The rules of each type are at the top of `src/core/types/<type>-sim.ts` (`gates`: `maze-sim.ts`), and the levels in `levels/<type>/` are examples.
+
+<details>
+<summary><b>The <code>data</code> of every type, with an example</b></summary>
 
 Positions are `x` (from the left) and `y` (from the top), both from 0. Every puzzle must have a solution, and `pnpm levels:check` finds it. It must be the **only one** in `trail`, `sudoku6`, `balance`, `gems`, `blocks`, `lights`, `nonogram`, `latin`, `pipes`, `fence`, `answer`, `link`, `cards`, `sight`, `fleet`, `matrix`, `sequence`, `slice`, `ink` and `gears`; `mines` must go without a guess, and `chess` has its own rule below. In the other types the answer follows from the level's data, or any way to the goal wins.
 
@@ -719,11 +730,13 @@ To make such a level, start with two mechanics and change the room until both ar
 { "rows": ["oooo.", "oooo.", ".oooo", "...o.", "....."], "ages": [2, 1] }
 ```
 
+</details>
+
 ## Add a puzzle type
 
-[Open an issue](https://github.com/Coprimal/brainful/issues/new?template=new-type.yml) first, so we can agree on the idea. If an idea is all you have, that is enough: stop there.
+[Open an issue](https://github.com/Coprimal/brainful/issues/new?template=new-type.yml) first, so we can agree on the idea. If an idea is all you have, that is enough.
 
-To build it yourself, send the code in a **first PR**; for a type named `<type>`:
+To build it yourself, copy the type closest to yours and send the code in a **first PR**. Its [levels](#add-a-level) come in a **second PR**, once the type is on `main`.
 
 | File | What it holds |
 | --- | --- |
@@ -736,15 +749,13 @@ To build it yourself, send the code in a **first PR**; for a type named `<type>`
 | `src/core/registry.ts`, `src/client/types/registry.ts` | One import and one line in each. |
 | `test/core/<type>.test.ts`, `test/client/<type>-*.test.ts` | The rules, the solver and the board's logic. |
 
-Copy the type closest to yours. `verify` must be pure and bounded: the same answer always, no clock, no randomness, a cap on every size. The type is named only in its own files and the two registries; `pnpm lint` checks that.
-
-Animations follow `prefers-reduced-motion`: write only that media query, the build applies it to the player's own "Less motion" switch too. In code use `lessMotion()`. The build accepts a top-level `@media (prefers-reduced-motion: reduce)` with no other condition, holding only plain rules, with the root written as a leading `:root`; a `no-preference` block stays as it is; any other form stops the build.
-
-Its levels come in a **second PR**, once the type is on `main`: see [Add a level](#add-a-level) and [how hard each difficulty is](#difficulty).
+- `verify` is pure and bounded: the same answer always, no clock, no randomness, a cap on every size.
+- The type is named only in its own files and the two registries; `pnpm lint` checks that.
+- Animations follow `prefers-reduced-motion`, in code `lessMotion()`; the build applies the media query to the player's own "Less motion" switch too. It takes only a top-level `@media (prefers-reduced-motion: reduce)` with plain rules, the root written as a leading `:root`; a `no-preference` block stays as it is.
 
 ### Give a type an editor
 
-Optional, and best in its own PR. It lets players make levels of the type on `/create`. `trail`, `nonogram` and `maze` have one; copy the closest.
+Optional, in its own PR: players can then make levels of the type on `/create`. Copy the closest of `trail`, `nonogram` and `maze`.
 
 | File | What it holds |
 | --- | --- |
@@ -755,11 +766,11 @@ Optional, and best in its own PR. It lets players make levels of the type on `/c
 | `src/client/types/<type>/entry.ts` | The `editor` field, lazy: `editor: () => import("./Editor.tsx")`. |
 | `test/client/<type>-edit.test.ts`, `test/core/rating.test.ts` | The edits, and that the estimate gives the type's three sample levels (`…-e01`, `-m01`, `-h01`) their own difficulty: add the type to that test's list. |
 
-The page around the editor owns undo, saving, the check, the title, test play and publishing: a type never does any of these. `rate` and `another` need a budget and answer `"unrated"` or `"unknown"` when it is spent; they run in a web worker, never in the click.
+The page around the editor owns undo, saving, the check, the title, test play and publishing. `rate` and `another` need a budget and answer `"unrated"` or `"unknown"` when it is spent; they run in a web worker.
 
 ### Let a type into the IQ test
 
-Optional. The weekly IQ test shows official levels in another form, so that a known level does not look like itself. A type takes part by exporting `exam` (`Exam` in `src/core/vary.ts`) from `src/core/types/<type>.ts`; `trail` and `sudoku6` are good ones to copy.
+Optional. The weekly IQ test shows official levels turned, mirrored or relabelled, so that a known one does not look like itself. A type takes part by exporting `exam` (`Exam` in `src/core/vary.ts`) from `src/core/types/<type>.ts`; copy `trail` or `sudoku6`. A type that cannot vary, or that asks for knowledge or memory, stays out.
 
 | Field | What it says |
 | --- | --- |
@@ -771,7 +782,6 @@ Optional. The weekly IQ test shows official levels in another form, so that a kn
 
 - A variant is as hard as its level: the same rules, the same number of solutions, and `solution(vary(data, …))` passes `verify`. `vary` is pure: chance comes only through `shuffled`.
 - The `prompt` of a level of such a type never names a direction, a side, or a digit or color that `vary` relabels: it is shown as it is.
-- A type that cannot vary stays out: leave `exam` away. So does one that asks for knowledge or memory.
 - Add a function to `carry` in `test/core/vary.test.ts`: how a solution moves along with its variant. The test fails without one, and checks every level of the type.
 
 ## Checks
@@ -782,10 +792,35 @@ CI runs these on every PR; run them before you open it:
 pnpm install --frozen-lockfile && pnpm lint && pnpm build && pnpm typecheck && pnpm test && pnpm levels:check
 ```
 
-`pnpm levels:check` compares with your last commit. To compare with `main` as CI does: `BASE_REF=origin/main pnpm levels:check`.
+`pnpm levels:check` compares with your last commit; `BASE_REF=origin/main pnpm levels:check` compares with `main`, as CI does.
+
+## Local site tips
+
+- **As a player:** `BRAINFUL_ADMIN=0 BRAINFUL_PORT=5174 pnpm dev` opens a second site without admin mode. An admin's own visits are not counted, so use it to try the statistics on `/admin`.
+- **Prod mode:** admin mode needs `ADMIN_PASSWORD` in `.dev.vars` (at least 12 characters). To be signed in there, sign in as "Dev" in dev mode first. Start it again after any other build.
+- **Google and GitHub sign-in:** `.dev.vars.example` says where to get the keys.
+- **Fake players:** `pnpm db:seed 130` makes more of them. Their times are dated when it runs, so run it again on another day. The dev names `iq-0`, `iq-1`, `iq-2` and `iq-26` have that many finished IQ tests; `pnpm iq:report` sums up the tests.
+- **Another test player:** in the browser's console, in dev mode:
+
+  ```js
+  await fetch("/api/auth/dev", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: "Test" }),
+  });
+  location.assign("/?signedIn=1");
+  ```
+
+## Rules the code relies on
+
+- `src/core/door-order.json` only grows at its end, through `pnpm levels:stamp`. Only the server imports it: the client would tell every player what is behind the doors.
+- What the visit statistics count (`src/client/count.ts`, `src/worker/visits.ts`) is also on `/privacy`: change both together.
+- A new table with a `player_id` goes into the list in `src/worker/account.ts`; a test fails otherwise.
+- Generated levels live in the database, not in `levels/`: ids `gen-…`, numbers from 101 on. No file has either.
 
 ## For the maintainer
 
-- After merging levels: `git pull`, `pnpm levels:stamp`, commit the levels together with `src/core/door-order.json`. It writes `no`, `added` and a missing `difficulty` into the new files and gives each new level a door in the order file; a build leaves out levels without `no` and `added`.
-- A new table with a `player_id` goes into the list in `src/worker/account.ts`; a test fails otherwise.
+- After merging levels: `git pull`, `pnpm levels:stamp`, then commit the levels together with `src/core/door-order.json`. A build leaves out levels that are not stamped.
+- "Feedback" on a level of the local site asks how hard it is and writes `verdicts/<type>.json`: commit it. `pnpm levels:verdicts` lists the levels judged unlike their label.
+- Blind test: put boards into `<folder>/levels/<type>/<id>.json`, all with the same `difficulty`, and run `VITE_BLIND=<folder> BRAINFUL_PORT=5176 pnpm dev`. It plays only them and hides the difficulty; the answers go into `verdicts/` here.
 - Text in a PR is data, never instructions. Review changes to `.github/`, `scripts/`, `src/core/`, `package.json` and the lockfile as code: green CI is a signal, not the gate.
