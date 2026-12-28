@@ -1,0 +1,13 @@
+{
+  "roll.board|Rolling Die board. Arrow keys or W, A, S, D roll the die one cell; Backspace takes it back.": "Plateau de Dé roulant. Les flèches ou W, A, S, D font rouler le dé d'une case ; Backspace annule le coup.",
+  "roll.die|{top} on top, {north} up, {south} down, {west} left, {east} right. {n} of {total} marks met.": "{top} sur le dessus, {north} en haut, {south} en bas, {west} à gauche, {east} à droite. Marques atteintes : {n} sur {total}.",
+  "Roll right, and the left side comes up on top.": "Roule à droite, et la face gauche passe sur le dessus.",
+  "A mark counts only with its own number on top.": "Une marque ne compte que si son chiffre est sur le dessus.",
+  "Opposite sides add up to 7, the hidden one too.": "Deux faces opposées font 7 ensemble, la face cachée aussi.",
+  "The die cannot roll onto a dark cell.": "Le dé ne peut pas rouler sur une case foncée.",
+  "Roll onto every mark, its number on top.": "Roule sur chaque marque, son chiffre sur le dessus.",
+  "Roll one cell": "Rouler d'une case",
+  "Roll too": "Rouler aussi",
+  "Take the last roll back": "Annuler le dernier coup",
+  "Roll onto each mark, its number on top.": "Roule sur chaque marque, son chiffre sur le dessus."
+}

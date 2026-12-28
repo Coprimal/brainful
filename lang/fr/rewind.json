@@ -1,0 +1,20 @@
+{
+  "rewind.board|Rewind board. Arrow keys or W, A, S, D walk one step and push; {keys} sends a crate back to where its last push took it from; Backspace takes your last move back.": "Plateau de Rembobiner. Les flèches ou W, A, S, D font un pas et poussent ; avec {keys}, tu renvoies une caisse là où elle était avant sa dernière poussée ; Backspace annule ton dernier coup.",
+  "rewind.walk|Walked. {at}": "Tu avances. {at}",
+  "rewind.push|Pushed crate {n}. {at}": "Tu pousses la caisse {n}. {at}",
+  "rewind.back|Crate {n} went back. {at}": "La caisse {n} est retournée à son ancienne place. {at}",
+  "rewind.ride|Crate {n} went back with you on it. {at}": "La caisse {n} est retournée à son ancienne place en t'emportant. {at}",
+  "rewind.new|This crate has no push to go back from.": "Cette caisse n'a aucune poussée à annuler.",
+  "rewind.held|Another crate on top holds this one.": "Une autre caisse, posée sur celle-ci, la retient.",
+  "rewind.taken|The old place of this crate is not free, or not as high as it was.": "L'ancienne place de cette caisse n'est pas libre, ou n'est plus à la même hauteur.",
+  "rewind.at|You: row {row}, column {col}, height {z}.": "Toi : rangée {row}, colonne {col}, hauteur {z}.",
+  "The faint copy: where its last push took the crate from.": "La copie pâle montre où était la caisse avant sa dernière poussée.",
+  "A crate that fell goes back up as well.": "Une caisse qui est tombée remonte aussi.",
+  "Stand on it, and it takes you back with it.": "Mets-toi dessus, et elle t'emporte avec elle.",
+  "Pale arrow: the old place is taken, or has changed.": "Flèche pâle : l'ancienne place est prise, ou a changé.",
+  "It goes back one push only, never two in a row.": "Elle ne recule que d'une poussée, jamais de deux à la suite.",
+  "Beside you: tap the top to walk, a side for back.": "Caisse à côté de toi : le dessus pour avancer, une face pour la renvoyer.",
+  "A crate below another one can't go back.": "Une caisse sous une autre ne peut pas reculer.",
+  "Send that crate back": "Renvoyer cette caisse",
+  "Send a crate back to where its last push took it from, and ride along. Reach the flag.": "Renvoie une caisse là où elle était avant sa dernière poussée, et laisse-la t'emporter. Atteins le drapeau."
+}

@@ -1,0 +1,19 @@
+{
+  "pipes.board|Pipes board": "Plateau de Tuyaux",
+  "pipes.cell|Row {row}, column {col}, open {sides}": "Rangée {row}, colonne {col}, ouvertures : {sides}",
+  "pipes.side0|up": "haut",
+  "pipes.side1|right": "droite",
+  "pipes.side2|down": "bas",
+  "pipes.side3|left": "gauche",
+  "pipes.source|source": "source",
+  "pipes.wet|has water": "avec de l'eau",
+  "pipes.dry|dry": "à sec",
+  "pipes.leak|leaks": "fuite",
+  "pipes.count|{n} of {total} tiles have water": "Tuyaux avec de l'eau : {n} sur {total}",
+  "Water runs where two open ends meet.": "L'eau passe là où deux bouts ouverts se touchent.",
+  "A red dot is a leak: that end meets nothing.": "Un point rouge est une fuite : ce bout ne touche rien.",
+  "Tap a tile to turn it. Bring water to every tile.": "Touche un tuyau pour le tourner. Amène l'eau partout.",
+  "Move between tiles": "Passer d'un tuyau à l'autre",
+  "Turn the tile": "Tourner le tuyau",
+  "Turn the pipes until water reaches every tile and no end is left open.": "Tourne les tuyaux jusqu'à ce que l'eau arrive partout et qu'aucun bout ne reste ouvert."
+}

@@ -1,0 +1,15 @@
+{
+  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "Plateau de Rangées mobiles. Les flèches déplacent le cadre ; avec Shift, elles poussent sa rangée ou sa colonne. Backspace annule le dernier coup.",
+  "shift.at|row {row}, column {col}": "rangée {row}, colonne {col}",
+  "shift.r|Push row {i} right": "Pousser la rangée {i} vers la droite",
+  "shift.l|Push row {i} left": "Pousser la rangée {i} vers la gauche",
+  "shift.d|Push column {i} down": "Pousser la colonne {i} vers le bas",
+  "shift.u|Push column {i} up": "Pousser la colonne {i} vers le haut",
+  "What goes out on one side comes back on the other.": "Ce qui sort d'un côté revient de l'autre.",
+  "Or tap an arrow: the line moves one cell that way.": "Ou touche une flèche : la ligne avance d'une case par là.",
+  "Drag a row or a column. Make the board match the goal.": "Fais glisser une rangée ou une colonne pour reproduire l'objectif.",
+  "Move the frame": "Déplacer le cadre",
+  "Push its row or column": "Pousser sa rangée ou sa colonne",
+  "Take the last push back": "Annuler le dernier coup",
+  "Push rows and columns until they match the goal.": "Pousse les rangées et les colonnes pour reproduire l'objectif."
+}

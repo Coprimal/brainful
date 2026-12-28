@@ -1,0 +1,12 @@
+{
+  "slide.board|Sliding tiles board. Arrow keys or W, A, S, D slide a tile that way into the gap; Backspace takes it back.": "Plateau de Taquin. Les flèches ou W, A, S, D font glisser une pièce par là, dans la case vide ; Backspace annule le coup.",
+  "slide.state|{rows}. {n} of {total} tiles in place": "{rows}. Pièces à leur place : {n} sur {total}",
+  "slide.gap|gap": "vide",
+  "Tap a tile further away: all up to it slide.": "Touche une pièce plus loin : toute la file glisse.",
+  "A colored tile is already in its place.": "Une pièce colorée est déjà à sa place.",
+  "Tap tiles to slide them into the gap. Put them in order.": "Touche les pièces pour les glisser dans la case vide. Remets-les dans l'ordre.",
+  "Slide a tile that way": "Faire glisser une pièce par là",
+  "Slide a tile too": "Faire glisser une pièce aussi",
+  "Take the last slide back": "Annuler le dernier coup",
+  "Slide the tiles until the numbers are in order.": "Fais glisser les pièces jusqu'à ce que les numéros soient dans l'ordre."
+}
