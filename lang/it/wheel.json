@@ -1,0 +1,11 @@
+{
+  "wheel.board|Turntable board. Arrow keys or W, A, S, D walk one step; {keys} turns a turntable a quarter; Backspace takes it back.": "Tabellone di Giostra. I tasti freccia o W, A, S, D fanno un passo; con {keys} fai fare un quarto di giro a una giostra; Backspace annulla.",
+  "wheel.walk|Walked. {at}": "Passo fatto. {at}",
+  "wheel.gem|Took a gem, {n} left. {at}": "Gemma presa, rimaste: {n}. {at}",
+  "wheel.turn|Turned turntable {n}. {at}": "Giostra {n} girata. {at}",
+  "wheel.at|Row {row}, column {col}, height {z}.": "Riga {row}, colonna {col}, altezza {z}.",
+  "Turn the turntable of that number": "Girare la giostra con quel numero",
+  "Turn the turntable to make a way. Reach the flag.": "Gira la giostra per aprirti un percorso. Raggiungi la bandiera.",
+  "Turn the turntables to make a way. Take both gems, then reach the flag.": "Gira le giostre per aprirti un percorso. Prendi entrambe le gemme, poi raggiungi la bandiera.",
+  "Turn the turntable to make a way. Take the gem, then reach the flag.": "Gira la giostra per aprirti un percorso. Prendi la gemma, poi raggiungi la bandiera."
+}

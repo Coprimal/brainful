@@ -1,0 +1,19 @@
+{
+  "pipes.board|Pipes board": "Tabellone di Tubi",
+  "pipes.cell|Row {row}, column {col}, open {sides}": "Riga {row}, colonna {col}, aperta {sides}",
+  "pipes.side0|up": "in alto",
+  "pipes.side1|right": "a destra",
+  "pipes.side2|down": "in basso",
+  "pipes.side3|left": "a sinistra",
+  "pipes.source|source": "sorgente",
+  "pipes.wet|has water": "con acqua",
+  "pipes.dry|dry": "asciutta",
+  "pipes.leak|leaks": "perde",
+  "pipes.count|{n} of {total} tiles have water": "Tessere con acqua: {n} su {total}",
+  "Water runs where two open ends meet.": "L'acqua scorre dove si toccano due estremità aperte.",
+  "A red dot is a leak: that end meets nothing.": "Un punto rosso è una perdita: quell'estremità non tocca niente.",
+  "Tap a tile to turn it. Bring water to every tile.": "Tocca una tessera per girarla. Porta l'acqua a ogni tessera.",
+  "Move between tiles": "Spostarsi tra le tessere",
+  "Turn the tile": "Girare la tessera",
+  "Turn the pipes until water reaches every tile and no end is left open.": "Gira i tubi in modo che l'acqua arrivi a ogni tessera e nessuna estremità resti aperta."
+}

@@ -1,0 +1,20 @@
+{
+  "rewind.board|Rewind board. Arrow keys or W, A, S, D walk one step and push; {keys} sends a crate back to where its last push took it from; Backspace takes your last move back.": "Tabellone di Riavvolgi. I tasti freccia o W, A, S, D fanno un passo e spingono; con {keys} fai tornare una cassa dov'era prima dell'ultima spinta; Backspace annulla la tua ultima mossa.",
+  "rewind.walk|Walked. {at}": "Passo fatto. {at}",
+  "rewind.push|Pushed crate {n}. {at}": "Cassa {n} spinta. {at}",
+  "rewind.back|Crate {n} went back. {at}": "La cassa {n} è tornata indietro. {at}",
+  "rewind.ride|Crate {n} went back with you on it. {at}": "La cassa {n} è tornata indietro con te sopra. {at}",
+  "rewind.new|This crate has no push to go back from.": "Questa cassa non ha nessuna spinta da cui tornare.",
+  "rewind.held|Another crate on top holds this one.": "Un'altra cassa sopra tiene ferma questa.",
+  "rewind.taken|The old place of this crate is not free, or not as high as it was.": "Il posto di prima di questa cassa non è libero, o non ha più la stessa altezza.",
+  "rewind.at|You: row {row}, column {col}, height {z}.": "Tu: riga {row}, colonna {col}, altezza {z}.",
+  "The faint copy: where its last push took the crate from.": "La copia sbiadita: dov'era la cassa prima dell'ultima spinta.",
+  "A crate that fell goes back up as well.": "Anche una cassa caduta torna su.",
+  "Stand on it, and it takes you back with it.": "Se ci stai sopra, ti riporta indietro con sé.",
+  "Pale arrow: the old place is taken, or has changed.": "Freccia chiara: il posto di prima è occupato o è cambiato.",
+  "It goes back one push only, never two in a row.": "Torna indietro di una sola spinta, mai di due di fila.",
+  "Beside you: tap the top to walk, a side for back.": "Accanto a te: tocca sopra per camminare, di lato per farla tornare.",
+  "A crate below another one can't go back.": "Una cassa sotto un'altra non può tornare indietro.",
+  "Send that crate back": "Far tornare indietro quella cassa",
+  "Send a crate back to where its last push took it from, and ride along. Reach the flag.": "Fai tornare una cassa dov'era prima dell'ultima spinta e fatti portare da lei. Raggiungi la bandiera."
+}

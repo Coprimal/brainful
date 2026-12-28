@@ -1,0 +1,15 @@
+{
+  "pegs.board|Last Peg board. Arrow keys move, Space picks a peg up, then an arrow key jumps. Backspace takes the last jump back.": "Tabellone dell'Ultima pedina. I tasti freccia cambiano casella, Space prende in mano una pedina, poi un tasto freccia la fa saltare. Backspace annulla l'ultimo salto.",
+  "pegs.peg|peg": "pedina",
+  "pegs.hole|empty hole": "buco vuoto",
+  "pegs.left|{n} pegs left": "Pedine rimaste: {n}",
+  "pegs.leftOne|Just one peg left": "Resta una sola pedina",
+  "pegs.dead|No way to finish from here. Undo or reset.": "Da qui non si può più finire. Annulla o ricomincia.",
+  "pegs.back|A single peg can't be left from there, so the hint went back.": "Da lì non può restare una sola pedina, quindi l'indizio è tornato indietro.",
+  "Jump a neighbor into the empty hole behind; it comes off.": "Scavalca una pedina vicina e atterra nel buco vuoto dietro: così la togli.",
+  "It jumps up, down, left or right. Tap a ring to choose.": "Salta in su, in giù, a sinistra o a destra. Tocca un cerchio per scegliere.",
+  "The last peg may stand anywhere.": "L'ultima pedina può stare ovunque.",
+  "Tap a peg to jump over another. Leave just one.": "Tocca una pedina per scavalcarne un'altra. Lasciane una sola.",
+  "Pick a peg up, then an arrow jumps": "Prendere una pedina, poi saltare con una freccia",
+  "Jump over pegs to take them off. Leave just one.": "Scavalca le pedine per toglierle. Lasciane una sola."
+}

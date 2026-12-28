@@ -1,0 +1,13 @@
+{
+  "roll.board|Rolling Die board. Arrow keys or W, A, S, D roll the die one cell; Backspace takes it back.": "Tabellone di Dado che rotola. I tasti freccia o W, A, S, D fanno rotolare il dado di una casella; Backspace annulla.",
+  "roll.die|{top} on top, {north} up, {south} down, {west} left, {east} right. {n} of {total} marks met.": "In cima {top}, in alto {north}, in basso {south}, a sinistra {west}, a destra {east}. Caselle numerate completate: {n} su {total}.",
+  "Roll right, and the left side comes up on top.": "Rotola a destra e la faccia sinistra va in cima.",
+  "A mark counts only with its own number on top.": "Una casella numerata vale solo con il suo numero in cima.",
+  "Opposite sides add up to 7, the hidden one too.": "Due facce opposte sommate fanno 7, anche quella nascosta.",
+  "The die cannot roll onto a dark cell.": "Il dado non può rotolare su una casella scura.",
+  "Roll onto every mark, its number on top.": "Rotola su ogni casella numerata con il suo numero in cima.",
+  "Roll one cell": "Rotolare di una casella",
+  "Roll too": "Anche per rotolare",
+  "Take the last roll back": "Annullare l'ultima mossa",
+  "Roll onto each mark, its number on top.": "Rotola su ogni casella numerata con il suo numero in cima."
+}

@@ -1,0 +1,12 @@
+{
+  "slide.board|Sliding tiles board. Arrow keys or W, A, S, D slide a tile that way into the gap; Backspace takes it back.": "Tabellone di Tessere mobili. I tasti freccia o W, A, S, D fanno scorrere una tessera da quella parte nello spazio vuoto; Backspace annulla.",
+  "slide.state|{rows}. {n} of {total} tiles in place": "{rows}. Tessere al loro posto: {n} su {total}",
+  "slide.gap|gap": "vuoto",
+  "Tap a tile further away: all up to it slide.": "Tocca una tessera più lontana: scorrono tutte fino a quella.",
+  "A colored tile is already in its place.": "Una tessera colorata è già al suo posto.",
+  "Tap tiles to slide them into the gap. Put them in order.": "Tocca le tessere per farle scorrere nello spazio vuoto. Mettile in ordine.",
+  "Slide a tile that way": "Far scorrere una tessera da quella parte",
+  "Slide a tile too": "Anche per far scorrere una tessera",
+  "Take the last slide back": "Annullare l'ultima mossa",
+  "Slide the tiles until the numbers are in order.": "Fai scorrere le tessere fino a mettere i numeri in ordine."
+}
