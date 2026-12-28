@@ -7,7 +7,7 @@ const fold = (text: string) =>
     .replace(/\p{M}/gu, "")
     .toLowerCase()
     .replace(/đ/g, "d")
-    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
 /**

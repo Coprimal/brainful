@@ -22,7 +22,7 @@ import { itemsOf, topOf, under } from "./Shapes.tsx";
 
 export { KEYS as keys } from "./guide-data";
 
-type Lang = Pick<GuideProps, "locale">;
+type Lang = Pick<GuideProps, "t">;
 
 /** How high the cell is, with those who stand on it. */
 const heightAt = ({ ground }: Board, { walkers }: State, cell: number) =>
@@ -95,44 +95,40 @@ function Strip({ rule }: { rule: Rule }) {
   );
 }
 
-function Rules({ rules, locale }: Pick<Lesson, "rules"> & Lang) {
+function Rules({ rules, t }: Pick<Lesson, "rules"> & Lang) {
   return (
     <ul class="guide-rules isog-rules">
       {rules.map((rule) => (
-        <RuleRow key={rule.text.en} text={rule.text[locale]}>
+        <RuleRow key={rule.text.en} text={t(rule.text)}>
           <Strip rule={rule} />
         </RuleRow>
       ))}
-      <RuleRow text={TURN[locale]} isWide={rules.length % 2 === 0}>
+      <RuleRow text={t(TURN)} isWide={rules.length % 2 === 0}>
         <TurnSigns />
       </RuleRow>
     </ul>
   );
 }
 
-const lessonOf = (lesson: Lesson, locale: Lang["locale"]) => (
+const lessonOf = (lesson: Lesson, t: Lang["t"]) => (
   <>
     <div class="demo">
       {/* A new demo per tab: it starts from the beginning */}
       <Demo key={lesson.name.en} lesson={lesson} />
-      <p class="demo-text">{lesson.text[locale]}</p>
+      <p class="demo-text">{t(lesson.text)}</p>
     </div>
-    <Rules rules={lesson.rules} locale={locale} />
+    <Rules rules={lesson.rules} t={t} />
   </>
 );
 
-export default function TwinsGuide({ locale, data }: GuideProps) {
+export default function TwinsGuide({ t, data }: GuideProps) {
   const [basics, tower] = LESSONS;
   if (!basics || !tower) return null;
   if (parseStage(data)?.starts.length === MIN_WALKERS)
-    return lessonOf(basics, locale);
+    return lessonOf(basics, t);
   return (
-    <GuideTabs
-      id="twinsg"
-      names={LESSONS.map(({ name }) => name)}
-      locale={locale}
-    >
-      {(on) => lessonOf(on === 0 ? basics : tower, locale)}
+    <GuideTabs id="twinsg" names={LESSONS.map(({ name }) => name)} t={t}>
+      {(on) => lessonOf(on === 0 ? basics : tower, t)}
     </GuideTabs>
   );
 }

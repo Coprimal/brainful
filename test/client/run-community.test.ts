@@ -1,13 +1,13 @@
 import { beforeEach, expect, it, vi } from "vitest";
 
-// The texts read the page's language as soon as they load; Node has no page.
-vi.hoisted(() => vi.stubGlobal("document", { documentElement: {} }));
-
 import { type Api, HttpError } from "../../src/client/api.ts";
 import { communityRun } from "../../src/client/community/run-community.ts";
-import { setLocale, translate } from "../../src/client/i18n.ts";
+import { setLanguage, translate } from "../../src/client/i18n.ts";
 import "../../src/client/level/strings.ts";
 import type { LevelFile } from "../../src/core/level.ts";
+
+// The page is told its language; Node has none.
+vi.stubGlobal("document", { documentElement: {} });
 
 const level: LevelFile = {
   id: "made-abcdefghijkl",
@@ -46,7 +46,7 @@ const fails = (e: Error) => async () => {
   throw e;
 };
 
-beforeEach(() => setLocale("en"));
+beforeEach(() => setLanguage("en"));
 
 it("sends nothing for a guest", async () => {
   const w = world({ signedIn: false });
@@ -125,7 +125,7 @@ it.each([
   const id = await w.run.start();
   expect(await w.run.solve(id, 1, 1000)).toEqual({ ok: false, reason });
   for (const locale of ["en", "vi"] as const) {
-    setLocale(locale);
+    await setLanguage(locale);
     expect(translate(`unsaved.${reason}`)).not.toBe(`unsaved.${reason}`);
   }
 });
@@ -152,11 +152,11 @@ it("counts as solved before from the first solve on", async () => {
   expect(run.state().solvedBefore).toBe(true);
 });
 
-it("names the level and its author in the language of the moment", () => {
+it("names the level and its author in the language of the moment", async () => {
   const { run } = world({ title: "" });
   const by = (before: string) => ({ before, name: "Mai", href: "/player/p1" });
   expect([run.label, run.by]).toEqual(["Untitled", by("by")]);
-  setLocale("vi");
+  await setLanguage("vi");
   expect([run.label, run.by]).toEqual(["Chưa đặt tên", by("của")]);
   expect(world({ title: "<b>x</b>" }).run.label).toBe("<b>x</b>");
 });

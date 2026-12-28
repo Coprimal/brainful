@@ -42,9 +42,9 @@ function renderCell(x: number, y: number) {
   );
 }
 
-export default function TrailGuide({ locale }: GuideProps) {
+export default function TrailGuide({ t }: GuideProps) {
   return (
-    <TraceDemo locale={locale} text={TEXT} cells={PATH}>
+    <TraceDemo t={t} text={TEXT} cells={PATH}>
       {(layer) => (
         <Grid w={LEVEL.w} h={LEVEL.h} renderCell={renderCell}>
           {layer}

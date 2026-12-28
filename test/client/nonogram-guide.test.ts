@@ -97,7 +97,7 @@ describe("nonogram guide data", () => {
     expect(new Set(STRIPS.map((s) => s.rule)).size).toBe(2);
     expect(checkText(TEXT)).toEqual([]);
     for (const l of ["en", "vi"] as const)
-      for (const s of STRIPS) expect(RULE_TEXT[l][s.rule]).not.toBe("");
+      for (const s of STRIPS) expect(RULE_TEXT[s.rule][l]).not.toBe("");
   });
 
   it("explains the cross in both languages", () => {

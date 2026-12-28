@@ -2,7 +2,7 @@ import { hasType } from "../../core/economy/ledger.ts";
 import { typePrice } from "../../core/economy/rules.ts";
 import { openSignIn } from "../account/SignIn";
 import { useAdmin } from "../admin.ts";
-import { addMessages, useLocale, useT } from "../i18n";
+import { addMessages, useT } from "../i18n";
 import { useGame, useMe } from "../store/game.ts";
 import type { ClientType } from "../types/registry.ts";
 import { Button } from "../ui/Button";
@@ -48,7 +48,6 @@ export function TypeOffer({
   client: ClientType;
 }) {
   const t = useT();
-  const locale = useLocale();
   const me = useMe();
   const { ledger } = useGame();
   const price = typePrice(type) ?? 0;
@@ -59,7 +58,7 @@ export function TypeOffer({
         <Art size={48} />
       </span>
       <div class="shop__text">
-        <h2 class="shop__name">{name[locale]}</h2>
+        <h2 class="shop__name">{t(name)}</h2>
         <p class="note">
           {t(me || owned ? "type.text" : "type.guest", { n: String(price) })}
         </p>

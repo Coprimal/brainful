@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { Modes } from "../create/Modes";
-import { useLocale, useT } from "../i18n";
+import { useLanguage, useT } from "../i18n";
 import { SITES, systemShare } from "../level/Share";
 import { useModal } from "../modal";
 import { Button } from "../ui/Button";
@@ -35,7 +35,7 @@ export function ShareResult({
   onClose(): void;
 }) {
   const t = useT();
-  const locale = useLocale();
+  const language = useLanguage();
   const ref = useRef<HTMLDivElement>(null);
   const close = useModal(ref, onClose);
   const [canShare] = useState(sharesFiles);
@@ -74,7 +74,7 @@ export function ShareResult({
       live = false;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [ratio, locale, result, run]);
+  }, [ratio, language, result, run]);
 
   // Not the one of the ratio before, which is still there for a frame.
   const ready =

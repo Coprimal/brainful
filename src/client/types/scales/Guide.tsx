@@ -98,13 +98,13 @@ function Strip({ d, play }: { d: ScalesData; play: Play }) {
 
 const LEANING: ScalesData = { scales: [{ left: [5], right: [2] }], pool: [] };
 
-export default function ScalesGuide({ locale }: GuideProps) {
+export default function ScalesGuide({ t }: GuideProps) {
   const box = `${-PAD} ${0.4 - PAD} ${W + 2 * PAD} ${downOf(DEMO) - 0.4 + 2 * PAD}`;
   const tray = trayOf(DEMO);
   const start = PICTURES[0] as Picture;
   return (
     <>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS}>
+      <TapDemo t={t} text={TEXT} taps={TAPS}>
         <svg class="scalesg" viewBox={box} aria-hidden="true">
           <Stand />
           {(["L", "R"] as const).map((pan) => (
@@ -194,11 +194,11 @@ export default function ScalesGuide({ locale }: GuideProps) {
       <ul class="guide-rules">
         <li>
           <Strip d={LEANING} play={startOf(LEANING)} />
-          <span>{RULES.lean[locale]}</span>
+          <span>{t(RULES.lean)}</span>
         </li>
         <li>
           <Strip d={DEMO} play={STATES[STATES.length - 1] as Play} />
-          <span>{RULES.level[locale]}</span>
+          <span>{t(RULES.level)}</span>
         </li>
       </ul>
     </>

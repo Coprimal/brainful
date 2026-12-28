@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { useLocation } from "preact-iso";
 import { SIZE } from "../../core/iq.ts";
 import { openSignIn } from "../account/SignIn";
-import { useLocale, useT } from "../i18n";
+import { useLanguage, useT } from "../i18n";
 import { About } from "../iq/About";
 import { Bands } from "../iq/Bands";
 import { Brain } from "../iq/Brain";
@@ -170,7 +170,7 @@ function LastTest({ result }: { result: Result }) {
 /** One line and one button at most, in the same room for every state. */
 function Action({ state }: { state: IqState }) {
   const t = useT();
-  const locale = useLocale();
+  const language = useLanguage();
   const nextOn = useNextOn();
   const { route } = useLocation();
   const [step, setStep] = useState<"idle" | "busy" | "failed" | "signed-out">(
@@ -223,7 +223,7 @@ function Action({ state }: { state: IqState }) {
   const { test, next } = state;
   const closesAt = test?.closesAt ?? null;
   if (step !== "busy" && closesAt !== null) {
-    const time = new Date(closesAt).toLocaleString(locale, {
+    const time = new Date(closesAt).toLocaleString(language, {
       day: "numeric",
       month: "long",
       hour: "numeric",

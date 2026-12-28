@@ -1,6 +1,6 @@
 import type { ComponentChildren } from "preact";
 import { useRef, useState } from "preact/hooks";
-import type { Locale } from "../i18n";
+import type { Translate } from "../i18n";
 import type { DemoText } from "./script";
 import "./help.css";
 
@@ -8,13 +8,13 @@ import "./help.css";
 export function GuideTabs({
   id,
   names,
-  locale,
+  t,
   children,
 }: {
   /** For the ids of the tabs: the type's name. */
   id: string;
   names: readonly DemoText[];
-  locale: Locale;
+  t: Translate;
   /** What tab `i` shows. */
   children(i: number): ComponentChildren;
 }) {
@@ -49,7 +49,7 @@ export function GuideTabs({
             tabIndex={i === on ? 0 : -1}
             onClick={() => setOn(i)}
           >
-            {name[locale]}
+            {t(name)}
           </button>
         ))}
       </div>

@@ -319,6 +319,10 @@
   right: 0;
   z-index: 60;
   min-width: 160px;
+  /* A long list below the top bar of a low screen */
+  max-height: calc(100dvh - 72px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: var(--space-1);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);

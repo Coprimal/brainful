@@ -45,24 +45,19 @@ export type Badge = {
   group: BadgeGroup;
   /** The puzzle type of a "type" badge; its name goes with `name`. */
   type?: string;
+  /** `{n}` in it is the goal. */
   name: LocaleText;
+  /** Its goal goes after the name, "×7": the badge for once has the same name. */
+  times?: true;
   /** The name of its picture in the client (src/client/badges/shapes.tsx). */
   icon: string;
   goal: number;
   count(state: PlayerState): number;
 };
 
-/** One badge per goal of the same count; `{n}` in the names is the goal. */
+/** One badge per goal of the same count. */
 const tiers = (goals: readonly number[], badge: Omit<Badge, "goal">): Badge[] =>
-  goals.map((goal) => ({
-    ...badge,
-    id: `${badge.id}-${goal}`,
-    name: {
-      en: badge.name.en.replace("{n}", String(goal)),
-      vi: badge.name.vi.replace("{n}", String(goal)),
-    },
-    goal,
-  }));
+  goals.map((goal) => ({ ...badge, id: `${badge.id}-${goal}`, goal }));
 
 /** The badge for once, then "×n" for each higher goal. */
 const firstThen = (
@@ -70,10 +65,7 @@ const firstThen = (
   badge: Omit<Badge, "goal">,
 ): Badge[] => [
   { ...badge, goal: 1 },
-  ...tiers(goals, {
-    ...badge,
-    name: { en: `${badge.name.en} ×{n}`, vi: `${badge.name.vi} ×{n}` },
-  }),
+  ...tiers(goals, { ...badge, times: true }),
 ];
 
 const solvedLevels = (s: PlayerState) => s.levels.filter((l) => s.solves[l.id]);

@@ -148,16 +148,16 @@ function Board({ strip, k }: { strip: Strip; k: number }) {
   );
 }
 
-export default function NonogramGuide({ locale }: GuideProps) {
+export default function NonogramGuide({ t }: GuideProps) {
   return (
     <>
       {/* The demo's scene is hidden from assistive tech: the rules in words */}
       <ul class="pxg-sr">
         {STRIPS.map((s) => (
-          <li key={s.rule}>{RULE_TEXT[locale][s.rule]}</li>
+          <li key={s.rule}>{t(RULE_TEXT[s.rule])}</li>
         ))}
       </ul>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS} bands={BANDS}>
+      <TapDemo t={t} text={TEXT} taps={TAPS} bands={BANDS}>
         <ul class="pxg" data-check-at style={{ "--pxg-slot": String(SLOT) }}>
           {STRIPS.map((s, k) => (
             <li key={s.rule} class="pxg-rule">
@@ -168,12 +168,12 @@ export default function NonogramGuide({ locale }: GuideProps) {
               <div class="pxg-slot">
                 <Board strip={s} k={k} />
               </div>
-              <span class="pxg-rule__text">{RULE_TEXT[locale][s.rule]}</span>
+              <span class="pxg-rule__text">{t(RULE_TEXT[s.rule])}</span>
             </li>
           ))}
         </ul>
       </TapDemo>
-      <p class="pxg-note">{CROSS_NOTE[locale]}</p>
+      <p class="pxg-note">{t(CROSS_NOTE)}</p>
     </>
   );
 }

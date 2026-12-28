@@ -2,7 +2,7 @@ import type { ComponentChildren } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { cleanText } from "../../core/nickname.ts";
 import { api, isStatus } from "../api.ts";
-import { addMessages, useLocale, useT } from "../i18n";
+import { addMessages, useLanguage, useT } from "../i18n";
 import type { Me } from "../store/account.ts";
 import { account } from "../store/game.ts";
 import { isRecord } from "../store/guest.ts";
@@ -176,7 +176,7 @@ type View =
  */
 export function Security({ me }: { me: Me }) {
   const t = useT();
-  const locale = useLocale();
+  const language = useLanguage();
   const signal = useUntilGone();
   const root = useRef<HTMLDivElement>(null);
   const [ways, setWays] = useState<Ways>();
@@ -412,7 +412,7 @@ export function Security({ me }: { me: Me }) {
         </li>
       );
     }
-    const date = new Date(createdAt).toLocaleDateString(locale, {
+    const date = new Date(createdAt).toLocaleDateString(language, {
       dateStyle: "medium",
     });
     return (

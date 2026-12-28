@@ -4,7 +4,7 @@ import type { VerifyResult } from "../../core/types/common.ts";
 import type { MedalShape } from "../badges/Medal";
 import type { EditorModule } from "../create/editor";
 import type { KeyRow } from "../help/script";
-import type { Locale } from "../i18n";
+import { needWords, type Translate, useLanguage, useT } from "../i18n";
 import type { IconName } from "../ui/Icon";
 import { acorn } from "./acorn/entry.ts";
 import { answer } from "./answer/entry.ts";
@@ -80,7 +80,6 @@ import { wind } from "./wind/entry.ts";
 /** What the shell gives every view. Views never verify on their own. */
 export type ViewProps = {
   level: Level;
-  locale: Locale;
   mode: "play" | "review";
   /** The solved submission (review mode); each type narrows `unknown`. */
   submission: unknown;
@@ -122,7 +121,8 @@ export type ViewProps = {
 };
 
 export type GuideProps = {
-  locale: Locale;
+  /** For the texts of the guide, `{ en, vi }` each. */
+  t: Translate;
   /** The data of the level it is opened on, for a guide that shows only what
    * the level has; none on the pages of a whole type. */
   data?: unknown;
@@ -164,7 +164,7 @@ export type ClientType = {
   medal: MedalShape;
 };
 
-export const clientTypes = {
+const types = {
   trail,
   sudoku6,
   balance,
@@ -234,11 +234,32 @@ export const clientTypes = {
   gates,
 } satisfies Record<string, ClientType>;
 
-/** Every type with its id, by name in the alphabet of the locale. */
-export function typesByName(locale: Locale): [string, ClientType][] {
-  const { compare } = new Intl.Collator(locale);
+/** Loads a part of a type together with the type's words (i18n.ts). */
+const withWords =
+  <Part>(type: string, load: () => Promise<Part>) =>
+  async (): Promise<Part> => {
+    const [part] = await Promise.all([load(), needWords(type)]);
+    return part;
+  };
+
+export const clientTypes = Object.fromEntries(
+  Object.entries<ClientType>(types).map(([id, type]) => [
+    id,
+    {
+      ...type,
+      view: withWords(id, type.view),
+      guide: withWords(id, type.guide),
+      editor: type.editor && withWords(id, type.editor),
+    },
+  ]),
+) as Record<keyof typeof types, ClientType>;
+
+/** Every type with its id, by name in the alphabet of the player's language. */
+export function useTypesByName(): [string, ClientType][] {
+  const t = useT();
+  const { compare } = new Intl.Collator(useLanguage());
   return Object.entries<ClientType>(clientTypes).sort(([, a], [, b]) =>
-    compare(a.name[locale], b.name[locale]),
+    compare(t(a.name), t(b.name)),
   );
 }
 

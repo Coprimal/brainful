@@ -1,4 +1,4 @@
-import { useLocale, useT } from "../i18n";
+import { useT } from "../i18n";
 import { clientType } from "../types/registry";
 import type { Done } from "./state.ts";
 import "./iq.css";
@@ -15,14 +15,14 @@ export function Dots({
   done: readonly Pick<Done, "type" | "outcome">[];
 }) {
   const t = useT();
-  const locale = useLocale();
   const textOf = (i: number) => {
     const closed = done[i];
     if (!closed)
       return t("iq.progress", { n: String(i + 1), size: String(size) });
+    const client = clientType(closed.type);
     return t("iq.mark", {
       n: String(i + 1),
-      type: clientType(closed.type)?.name[locale] ?? closed.type,
+      type: client ? t(client.name) : closed.type,
       outcome: t(`iq.outcome.${closed.outcome}`),
     });
   };

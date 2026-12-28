@@ -7,14 +7,14 @@ import { streakNow } from "../account/PlayerBar";
 import { api } from "../api.ts";
 import { BoardRows, boardHref, TABS, useBoard } from "../boards/Board";
 import { Pick } from "../daily/Picks";
-import { addMessages, useLocale, useT } from "../i18n";
+import { addMessages, useT } from "../i18n";
 import { Stars } from "../level/Hints";
 import { BLIND } from "../level/verdict.ts";
 import { useTypeLocked } from "../shop/TypeOffer";
 import { useGame, useMe } from "../store/game.ts";
 import { isRecord } from "../store/guest.ts";
 import { setPrefs, usePrefs } from "../store/prefs.ts";
-import { clientTypes, typesByName } from "../types/registry.ts";
+import { clientTypes, useTypesByName } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { ThreeDChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
@@ -160,7 +160,6 @@ function releaseView() {
  */
 export function TypeCards({ levels }: { levels: Levels }) {
   const t = useT();
-  const locale = useLocale();
   const { solves } = useGame();
   const { only3d } = usePrefs();
   const locked = useTypeLocked();
@@ -169,9 +168,9 @@ export function TypeCards({ levels }: { levels: Levels }) {
   const input = useRef<HTMLInputElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => releaseView, []);
-  const types = typesByName(locale);
+  const types = useTypesByName();
   const offered = only3d ? types.filter(([, type]) => type.is3d) : types;
-  const named = searchNames(offered, query, ([, type]) => type.name[locale]);
+  const named = searchNames(offered, query, ([, type]) => t(type.name));
   // Nothing in the player's language: maybe a name in another one
   const shown =
     named.length > 0
@@ -281,7 +280,7 @@ export function TypeCards({ levels }: { levels: Levels }) {
                   <Art size={48} />
                   {type.is3d && <ThreeDChip corner />}
                 </span>
-                <span class="tcard__name">{type.name[locale]}</span>
+                <span class="tcard__name">{t(type.name)}</span>
                 <span class="tcard__count">
                   {locked(id) ? (
                     <>

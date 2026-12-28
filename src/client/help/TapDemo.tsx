@@ -6,7 +6,7 @@ import {
   useRef,
   useState,
 } from "preact/hooks";
-import type { Locale } from "../i18n";
+import type { Translate } from "../i18n";
 import { Icon } from "../ui/Icon";
 import { fitStage } from "./fitStage";
 import { type DemoText, prefersStill } from "./script";
@@ -32,13 +32,13 @@ import "./help.css";
 const NO_BANDS: readonly Band[] = [];
 
 export function TapDemo({
-  locale,
+  t,
   text,
   taps,
   bands = NO_BANDS,
   children,
 }: {
-  locale: Locale;
+  t: Translate;
   text: DemoText;
   /** The `data-tap` ids of the targets, in tap order. */
   taps: readonly string[];
@@ -189,7 +189,7 @@ export function TapDemo({
           </span>
         </div>
       </div>
-      <p class="demo-text">{text[locale]}</p>
+      <p class="demo-text">{t(text)}</p>
     </div>
   );
 }

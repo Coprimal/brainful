@@ -55,7 +55,7 @@ const At = ({
   children: ComponentChildren;
 }) => <g transform={`translate(${x} ${y})`}>{children}</g>;
 
-function Demo({ locale }: GuideProps) {
+function Demo({ t }: GuideProps) {
   const { d } = DEMO;
   const end = STATES[STATES.length - 1] as Play;
   const y = rowY(d, 0);
@@ -72,10 +72,10 @@ function Demo({ locale }: GuideProps) {
         </At>
       ))}
       <text class="pyramidg-head" x={TARGET_X} y={headY(d)}>
-        {HEADS.target[locale]}
+        {t(HEADS.target)}
       </text>
       <text class="pyramidg-head" x={VALUE_X} y={headY(d)}>
-        {HEADS.now[locale]}
+        {t(HEADS.now)}
       </text>
       <At x={TARGET_X} y={y}>
         <Target n={d.targets[0] ?? 0} />
@@ -222,11 +222,11 @@ function Picture({ strip }: { strip: Strip }) {
   return <StripPyramid strip={strip} />;
 }
 
-export default function PyramidGuide({ locale }: GuideProps) {
+export default function PyramidGuide({ t }: GuideProps) {
   return (
     <>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS}>
-        <Demo locale={locale} />
+      <TapDemo t={t} text={TEXT} taps={TAPS}>
+        <Demo t={t} />
       </TapDemo>
       <ul class="guide-rules">
         {RULES.map(({ text, strip }) => (
@@ -234,7 +234,7 @@ export default function PyramidGuide({ locale }: GuideProps) {
             <span class="pyramidg-strip" aria-hidden="true">
               <Picture strip={strip} />
             </span>
-            <span>{text[locale]}</span>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>

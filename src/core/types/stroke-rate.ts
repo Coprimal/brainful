@@ -11,5 +11,6 @@ const CUTS = [10, 13] as const;
 export function rate(data: unknown): Rating | "unrated" {
   if (levelProblem(data)) return "unrated";
   const n = (data as StrokeData).lines.length;
-  return rateBy(n, CUTS, { en: `${n} lines to draw`, vi: `${n} nét cần vẽ` });
+  const reason = { en: "{n} lines to draw", vi: "{n} nét cần vẽ" };
+  return rateBy(n, CUTS, reason, { n });
 }

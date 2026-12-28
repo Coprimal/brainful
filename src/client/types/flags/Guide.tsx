@@ -1,6 +1,6 @@
 import { GuideTabs } from "../../help/GuideTabs";
 import { TapDemo } from "../../help/TapDemo";
-import type { Locale } from "../../i18n";
+import type { Translate } from "../../i18n";
 import { Icon } from "../../ui/Icon";
 import type { GuideProps } from "../registry";
 import { Flag } from "./Flag.tsx";
@@ -14,7 +14,7 @@ import {
   type Strip,
   TAPS,
 } from "./guide-data";
-import { NAMES } from "./names.ts";
+import { useNames } from "./names.ts";
 import "./guide.css";
 
 export { KEYS as keys } from "./guide-data";
@@ -28,12 +28,12 @@ const Sign = ({ right }: { right: boolean }) => (
   </span>
 );
 
-function Demo({ lesson, locale }: { lesson: Lesson; locale: Locale }) {
-  const nameOf = (code: string) => NAMES.get(code)?.[locale] ?? code;
+function Demo({ lesson, t }: { lesson: Lesson; t: Translate }) {
+  const nameOf = useNames();
   const all = countriesOf(lesson).length;
   let done = 0;
   return (
-    <TapDemo locale={locale} text={lesson.text} taps={TAPS} bands={RESTS}>
+    <TapDemo t={t} text={lesson.text} taps={TAPS} bands={RESTS}>
       <div class="flagsg" data-show={lesson.show}>
         {lesson.stages.map(({ ask, answers, tap }, i) => {
           const was = done;
@@ -119,23 +119,19 @@ const Picture = ({ strip }: { strip: Strip }) => (
   </span>
 );
 
-export default function FlagsGuide({ locale }: GuideProps) {
+export default function FlagsGuide({ t }: GuideProps) {
   return (
-    <GuideTabs
-      id="flagsg"
-      names={LESSONS.map(({ name }) => name)}
-      locale={locale}
-    >
+    <GuideTabs id="flagsg" names={LESSONS.map(({ name }) => name)} t={t}>
       {(on) => {
         const lesson = LESSONS[on];
         return (
           <>
-            {lesson && <Demo key={on} lesson={lesson} locale={locale} />}
+            {lesson && <Demo key={on} lesson={lesson} t={t} />}
             <ul class="guide-rules">
               {RULES.map(({ text, strip }) => (
                 <li key={strip}>
                   <Picture strip={strip} />
-                  <span>{text[locale]}</span>
+                  <span>{t(text)}</span>
                 </li>
               ))}
             </ul>

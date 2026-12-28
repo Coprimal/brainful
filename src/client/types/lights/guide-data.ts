@@ -1,7 +1,6 @@
 import { tap } from "../../../core/types/lights-sim.ts";
 import type { DemoText, KeyRow } from "../../help/script.ts";
 import type { Band } from "../../help/tap.ts";
-import type { Locale } from "../../i18n";
 
 // The pure part of the lanterns guide: the two rules, one row each, every
 // row a tiny board of the game's lanterns (all dark at first) and a short
@@ -99,14 +98,14 @@ export const BANDS: readonly Band[] = ROWS.map((r, k) => ({
 }));
 
 /** Each rule in a few words, next to its board. */
-export const RULE_TEXT: Record<Locale, Record<Rule, string>> = {
-  en: {
-    flip: "A tap flips a lantern and its four neighbours",
-    match: "Light the board to match the goal",
+export const RULE_TEXT: Record<Rule, DemoText> = {
+  flip: {
+    en: "A tap flips a lantern and its four neighbours",
+    vi: "Mỗi lần chạm đổi đèn đó và bốn đèn kề bên",
   },
-  vi: {
-    flip: "Mỗi lần chạm đổi đèn đó và bốn đèn kề bên",
-    match: "Bật tắt đèn cho giống hình mục tiêu",
+  match: {
+    en: "Light the board to match the goal",
+    vi: "Bật tắt đèn cho giống hình mục tiêu",
   },
 };
 

@@ -51,7 +51,7 @@ type Play = {
 type Step = Pick<Play, "typed" | "at" | "over">;
 
 export default function SequenceView(props: ViewProps) {
-  const { level, locale, mode, onSubmit, resetKey, undoKey, onCanUndo } = props;
+  const { level, mode, onSubmit, resetKey, undoKey, onCanUndo } = props;
   const { hintKey, submission } = props;
   const d = level.data as SequenceData;
   const t = useT();
@@ -221,7 +221,7 @@ export default function SequenceView(props: ViewProps) {
                 n: `${i + 1}`,
                 list: row.shown.join(", "),
                 typed: typed[i] || t("sequence.none"),
-              })}${review && rule ? `. ${ruleText(rule, locale)}` : ""}`}
+              })}${review && rule ? `. ${ruleText(rule, t)}` : ""}`}
               onClick={() => press(() => show({ at: i, over: true }))}
             >
               <RowLine
@@ -233,7 +233,7 @@ export default function SequenceView(props: ViewProps) {
                   !review && clue && "steps" in clue ? clue.steps : undefined
                 }
               >
-                {rule && ruleText(rule, locale)}
+                {rule && ruleText(rule, t)}
               </RowLine>
             </button>
           );
@@ -246,13 +246,13 @@ export default function SequenceView(props: ViewProps) {
             list: d.rows[at]?.shown.join(", ") ?? "",
             typed: typed[at] || t("sequence.none"),
           })}
-        {!review && toldRule && ` ${ruleText(toldRule, locale)}`}
+        {!review && toldRule && ` ${ruleText(toldRule, t)}`}
       </span>
       {!review && (
         <>
           <p class="sequence__right" role="status">
             {right !== null && (
-              <span key={fails}>{rightText(right, all, locale)}</span>
+              <span key={fails}>{rightText(right, all, t)}</span>
             )}
           </p>
           <NumberPad

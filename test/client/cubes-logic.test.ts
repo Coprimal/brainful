@@ -27,6 +27,7 @@ import {
   levelProblem,
   solidOf,
 } from "../../src/core/types/cubes-sim.ts";
+import { T } from "./t.ts";
 
 const LEVELS = [easy, medium, hard].map(
   (l) => [l.id, l.data as CubesData] as const,
@@ -85,12 +86,12 @@ describe("cubes board", () => {
     const rows = LEVELS.flatMap(([, d]) => d.rows);
     expect(new Set(rows.map((r) => r.kind)).size).toBe(4);
     for (const row of rows) {
-      const text = questionOf(row);
-      expect(text.en).toMatch(/\?$/);
-      expect(text.vi).toMatch(/\?$/);
+      const [en, vi] = [questionOf(row, T.en), questionOf(row, T.vi)];
+      expect(en).toMatch(/\?$/);
+      expect(vi).toMatch(/\?$/);
       if (row.kind === "painted") {
-        expect(text.en).toContain(`exactly ${row.sides} `);
-        expect(text.vi).toContain(`đúng ${row.sides} `);
+        expect(en).toContain(`exactly ${row.sides} `);
+        expect(vi).toContain(`đúng ${row.sides} `);
       }
     }
   });

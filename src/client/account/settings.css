@@ -316,6 +316,18 @@
   align-self: flex-start;
 }
 
+/* Too many languages for one row */
+.prefs__part .prefs__languages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  align-self: stretch;
+}
+
+.prefs__languages .segments__item {
+  justify-content: center;
+  padding: 0 var(--space-1);
+}
+
 /* Several can be on at once: apart from each other, and a check on each */
 .prefs__shown {
   display: flex;

@@ -1,7 +1,6 @@
 import type { ComponentChildren } from "preact";
 import type { LocaleText } from "../../core/level.ts";
 import type { Cell } from "../board/pointer";
-import type { Locale } from "../i18n";
 
 // What a type brings to the level editor: its document and one component. The
 // frame around it, never the type, owns undo, saving, checking, the title and
@@ -44,7 +43,6 @@ export type EditorProps<Doc> = {
   second: unknown;
   /** The check found that `doc` has one solution; false until it is done. */
   single: boolean;
-  locale: Locale;
   /** Shows the document, takes no edit. */
   disabled: boolean;
 };

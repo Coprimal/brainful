@@ -1,7 +1,6 @@
 import type { Gem } from "../../../core/types/gems-sim.ts";
 import type { DemoText, KeyRow } from "../../help/script.ts";
 import type { Band } from "../../help/tap.ts";
-import type { Locale } from "../../i18n";
 import { cycle, EMPTY, GEM } from "./logic.ts";
 
 // The pure part of the gems guide: the four rules, one row each, every row a
@@ -143,18 +142,22 @@ export const BANDS: readonly Band[] = STRIPS.map((s, k) => ({
 }));
 
 /** Each rule in a few words, next to its board. */
-export const RULE_TEXT: Record<Locale, Record<Rule, string>> = {
-  en: {
-    rowcol: "One gem in each row and each column",
-    region: "One gem in each color region",
-    touch: "Gems never touch, not even diagonally",
-    taps: "Tap once for a dot (no gem), twice for a gem",
+export const RULE_TEXT: Record<Rule, DemoText> = {
+  rowcol: {
+    en: "One gem in each row and each column",
+    vi: "Mỗi hàng và mỗi cột có một viên ngọc",
   },
-  vi: {
-    rowcol: "Mỗi hàng và mỗi cột có một viên ngọc",
-    region: "Mỗi vùng màu có một viên ngọc",
-    touch: "Các viên ngọc không chạm nhau, kể cả chéo",
-    taps: "Chạm một lần: dấu chấm (không có ngọc), hai lần: ngọc",
+  region: {
+    en: "One gem in each color region",
+    vi: "Mỗi vùng màu có một viên ngọc",
+  },
+  touch: {
+    en: "Gems never touch, not even diagonally",
+    vi: "Các viên ngọc không chạm nhau, kể cả chéo",
+  },
+  taps: {
+    en: "Tap once for a dot (no gem), twice for a gem",
+    vi: "Chạm một lần: dấu chấm (không có ngọc), hai lần: ngọc",
   },
 };
 

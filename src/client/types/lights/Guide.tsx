@@ -90,16 +90,16 @@ function Board({ row, k, cell }: { row: Row; k: number; cell: number }) {
   );
 }
 
-export default function LightsGuide({ locale }: GuideProps) {
+export default function LightsGuide({ t }: GuideProps) {
   return (
     <>
       {/* The demo's scene is hidden from assistive tech: the rules in words */}
       <ul class="lgtg-sr">
         {ROWS.map((r) => (
-          <li key={r.rule}>{RULE_TEXT[locale][r.rule]}</li>
+          <li key={r.rule}>{t(RULE_TEXT[r.rule])}</li>
         ))}
       </ul>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS} bands={BANDS}>
+      <TapDemo t={t} text={TEXT} taps={TAPS} bands={BANDS}>
         <ul class="lgtg" data-check-at>
           {ROWS.map((r, k) => (
             <li key={r.rule} class="lgtg-rule">
@@ -108,7 +108,7 @@ export default function LightsGuide({ locale }: GuideProps) {
                 <span class="lgtg-rule__done" />
               </span>
               <Board row={r} k={k} cell={20} />
-              <span class="lgtg-rule__text">{RULE_TEXT[locale][r.rule]}</span>
+              <span class="lgtg-rule__text">{t(RULE_TEXT[r.rule])}</span>
             </li>
           ))}
         </ul>

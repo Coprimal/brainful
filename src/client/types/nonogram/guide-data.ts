@@ -1,7 +1,6 @@
 import type { NonogramData } from "../../../core/types/nonogram-sim.ts";
 import type { DemoText, KeyRow } from "../../help/script.ts";
 import type { Band } from "../../help/tap.ts";
-import type { Locale } from "../../i18n";
 import { act, CROSS, EMPTY, FILL, lineStates, type Mark } from "./logic.ts";
 
 // The pure part of the pixel guide: the two rules, one row each, every row a
@@ -163,14 +162,14 @@ export const BANDS: readonly Band[] = STRIPS.map((s, k) => ({
 }));
 
 /** Each rule in a few words, next to its board. */
-export const RULE_TEXT: Record<Locale, Record<Rule, string>> = {
-  en: {
-    runs: "Each number is how many cells in a row to fill; there is always at least one empty cell between two runs",
-    both: "Column numbers read top to bottom; every row and column must match",
+export const RULE_TEXT: Record<Rule, DemoText> = {
+  runs: {
+    en: "Each number is how many cells in a row to fill; there is always at least one empty cell between two runs",
+    vi: "Mỗi số là số ô liền nhau phải tô; giữa hai dãy ô đã tô luôn có ít nhất 1 ô trống",
   },
-  vi: {
-    runs: "Mỗi số là số ô liền nhau phải tô; giữa hai dãy ô đã tô luôn có ít nhất 1 ô trống",
-    both: "Số trên cột đọc từ trên xuống; mọi hàng và cột đều phải khớp",
+  both: {
+    en: "Column numbers read top to bottom; every row and column must match",
+    vi: "Số trên cột đọc từ trên xuống; mọi hàng và cột đều phải khớp",
   },
 };
 
@@ -181,7 +180,7 @@ export const TEXT: DemoText = {
 };
 
 /** Under the instruction: what the cross is for (it is only a note). */
-export const CROSS_NOTE: Record<Locale, string> = {
+export const CROSS_NOTE: DemoText = {
   en: "✕ marks a cell you know is empty. It counts as empty; it is just a note to help you think.",
   vi: "Dấu ✕ đánh dấu ô bạn chắc chắn để trống. Nó được tính như ô trống, chỉ là ghi chú nháp giúp bạn suy luận.",
 };

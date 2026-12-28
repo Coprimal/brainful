@@ -80,20 +80,14 @@ function Row({ s, arrows }: { s: State; arrows?: boolean }) {
   );
 }
 
-export default function ShiftGuide({ locale }: GuideProps) {
+export default function ShiftGuide({ t }: GuideProps) {
   const clip = useId();
   return (
     <>
-      <DragDemo
-        locale={locale}
-        text={TEXT}
-        taps={TAPS}
-        kinds={KINDS}
-        bands={PAUSES}
-      >
+      <DragDemo t={t} text={TEXT} taps={TAPS} kinds={KINDS} bands={PAUSES}>
         <div class="shiftg-demo">
           <div class="shiftg-goal">
-            <span>{locale === "vi" ? "Đích" : "Goal"}</span>
+            <span>{t({ en: "Goal", vi: "Đích" })}</span>
             <Picture n={B.n} s={B.goal} />
           </div>
           <div class="shiftg-board" data-check-at>
@@ -131,7 +125,7 @@ export default function ShiftGuide({ locale }: GuideProps) {
               )}
               {to && <Row s={to} />}
             </span>
-            <span>{text[locale]}</span>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>

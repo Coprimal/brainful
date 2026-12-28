@@ -74,10 +74,10 @@ const EDGES = SIDES.flatMap((side) =>
   }),
 );
 
-export default function SightGuide({ locale }: GuideProps) {
+export default function SightGuide({ t }: GuideProps) {
   return (
     <>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS} bands={LIT}>
+      <TapDemo t={t} text={TEXT} taps={TAPS} bands={LIT}>
         <div class="sig">
           <div class="sig-board" data-check-at>
             <Grid
@@ -157,7 +157,7 @@ export default function SightGuide({ locale }: GuideProps) {
                 {edge && <EdgeShape side={edge.side} at={0} n={4} s={edge.s} />}
               </svg>
             </span>
-            <span>{text[locale]}</span>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>

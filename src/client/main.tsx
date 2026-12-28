@@ -4,6 +4,7 @@ import { isNoAdmin } from "./admin.ts";
 import { App } from "./app";
 import { celebrate, watchBadges } from "./badges/unlock.ts";
 import { countVisit } from "./count.ts";
+import { startLanguage } from "./i18n";
 import { allLevels } from "./level/data.ts";
 import { account, game } from "./store/game.ts";
 import { startPrefs } from "./store/prefs.ts";
@@ -14,18 +15,21 @@ import "./styles/themes.css";
 
 startPrefs();
 const root = document.getElementById("app");
-if (root) render(<App />, root);
-countVisit();
-// After the account's own news: what it brings in was unlocked before.
-startSession().finally(() =>
-  watchBadges({
-    game,
-    player: () => account.me()?.id,
-    admin: () => !isNoAdmin(),
-    levels: allLevels,
-    types: Object.keys(clientTypes),
-    now: Date.now,
-    hidden: () => document.hidden,
-    show: celebrate,
-  }),
-);
+// Never with `await`: what it loads may import this very file.
+startLanguage().then(() => {
+  if (root) render(<App />, root);
+  countVisit();
+  // After the account's own news: what it brings in was unlocked before.
+  startSession().finally(() =>
+    watchBadges({
+      game,
+      player: () => account.me()?.id,
+      admin: () => !isNoAdmin(),
+      levels: allLevels,
+      types: Object.keys(clientTypes),
+      now: Date.now,
+      hidden: () => document.hidden,
+      show: celebrate,
+    }),
+  );
+});

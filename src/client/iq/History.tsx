@@ -1,5 +1,5 @@
 import { BOARD_TESTS, BOARD_WEEKS, rangeOf } from "../../core/iq.ts";
-import { type Locale, useLocale, useT } from "../i18n";
+import { type Language, useLanguage, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import { Icon } from "../ui/Icon";
 import { useNextOn } from "./next.ts";
@@ -13,10 +13,10 @@ type Ready = Extract<IqState, { kind: "ready" }>;
 const SHOWN = 26;
 
 /** As the weeks of the test: in UTC. `dated`: with a year that is not this one. */
-function dateOf({ at }: PastTest, locale: Locale, dated = false): string {
+function dateOf({ at }: PastTest, language: Language, dated = false): string {
   const date = new Date(at);
   const old = date.getUTCFullYear() !== new Date().getUTCFullYear();
-  return date.toLocaleDateString(locale, {
+  return date.toLocaleDateString(language, {
     day: "numeric",
     month: "short",
     year: dated && old ? "numeric" : undefined,
@@ -99,7 +99,7 @@ function Past({ state: { history, average, trend } }: { state: Ready }) {
 /** Only for the eye: `Numbers` has the same for everyone. */
 function Chart({ tests }: { tests: PastTest[] }) {
   const t = useT();
-  const locale = useLocale();
+  const language = useLanguage();
   /** The middle of column `i`, 0 to 1. */
   const middle = (i: number) => (i + 0.5) / tests.length;
   const line = tests.flatMap(({ average }, i) =>
@@ -133,7 +133,7 @@ function Chart({ tests }: { tests: PastTest[] }) {
             const text = t(
               test.average === null ? "iq.pointAlone" : "iq.point",
               {
-                date: dateOf(test, locale),
+                date: dateOf(test, language),
                 score: String(test.score),
                 range: rangeText(test),
                 average: String(test.average),
@@ -170,7 +170,7 @@ function Chart({ tests }: { tests: PastTest[] }) {
       </div>
       <div class="iq-chart__dates">
         {ends.map((test) => (
-          <span key={test.at}>{dateOf(test, locale)}</span>
+          <span key={test.at}>{dateOf(test, language)}</span>
         ))}
       </div>
     </div>
@@ -179,7 +179,7 @@ function Chart({ tests }: { tests: PastTest[] }) {
 
 function Numbers({ tests }: { tests: PastTest[] }) {
   const t = useT();
-  const locale = useLocale();
+  const language = useLanguage();
   return (
     <details class="iq-numbers">
       <summary>{t("iq.numbers")}</summary>
@@ -195,7 +195,7 @@ function Numbers({ tests }: { tests: PastTest[] }) {
         <tbody>
           {[...tests].reverse().map((test) => (
             <tr key={test.at}>
-              <th scope="row">{dateOf(test, locale, true)}</th>
+              <th scope="row">{dateOf(test, language, true)}</th>
               <td>{test.score}%</td>
               <td>{rangeText(test)}</td>
               <td>{test.average === null ? "–" : `${test.average}%`}</td>

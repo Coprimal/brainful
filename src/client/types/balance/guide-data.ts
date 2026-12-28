@@ -1,6 +1,5 @@
 import type { DemoText, KeyRow } from "../../help/script.ts";
 import type { Band } from "../../help/tap.ts";
-import type { Locale } from "../../i18n";
 
 // The pure part of the balance guide: the four rules, one row each, every
 // row a tiny strip of the game's cells with one empty cell and a short
@@ -51,18 +50,22 @@ export const BANDS: readonly Band[] = ROWS.map((r, k) => ({
 }));
 
 /** Each rule in a few words, next to its strip. */
-export const RULE_TEXT: Record<Locale, Record<Rule, string>> = {
-  en: {
-    count: "Each row and column: half circles, half squares",
-    three: "No three alike side by side",
-    same: "Cells joined by = are the same",
-    diff: "Cells joined by × are different",
+export const RULE_TEXT: Record<Rule, DemoText> = {
+  count: {
+    en: "Each row and column: half circles, half squares",
+    vi: "Mỗi hàng, cột: nửa hình tròn, nửa hình vuông",
   },
-  vi: {
-    count: "Mỗi hàng, cột: nửa hình tròn, nửa hình vuông",
-    three: "Không có ba hình giống nhau liền nhau",
-    same: "Hai ô nối bằng = thì giống nhau",
-    diff: "Hai ô nối bằng × thì khác nhau",
+  three: {
+    en: "No three alike side by side",
+    vi: "Không có ba hình giống nhau liền nhau",
+  },
+  same: {
+    en: "Cells joined by = are the same",
+    vi: "Hai ô nối bằng = thì giống nhau",
+  },
+  diff: {
+    en: "Cells joined by × are different",
+    vi: "Hai ô nối bằng × thì khác nhau",
   },
 };
 

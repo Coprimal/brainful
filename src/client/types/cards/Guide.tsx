@@ -13,7 +13,7 @@ export { KEYS as keys } from "./guide-data";
 const TAPS = DEMO.taps.map(String);
 const COLORS = ["r", "y", "b"] as const;
 
-function Demo({ locale }: GuideProps) {
+function Demo({ t }: GuideProps) {
   const { d, taps } = DEMO;
   return (
     <div class="cardsg">
@@ -21,7 +21,7 @@ function Demo({ locale }: GuideProps) {
       <span class="cardsg__check" data-check-at />
       <ul class="cardsg__rules">
         {d.rules.map((rule, i) => (
-          <li key={i}>{sentence(rule, locale)}</li>
+          <li key={i}>{sentence(rule, t)}</li>
         ))}
       </ul>
       <div class="cardsg__row">
@@ -49,7 +49,7 @@ function Demo({ locale }: GuideProps) {
                   {card && <Face n={n} card={card} />}
                 </span>
               </span>
-              <span class="cardsg__nth">{placeName(i + 1, locale)}</span>
+              <span class="cardsg__nth">{placeName(i + 1, t)}</span>
             </span>
           );
         })}
@@ -94,11 +94,11 @@ function Picture({ strip }: { strip: Strip }) {
   );
 }
 
-export default function CardsGuide({ locale }: GuideProps) {
+export default function CardsGuide({ t }: GuideProps) {
   return (
     <>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS}>
-        <Demo locale={locale} />
+      <TapDemo t={t} text={TEXT} taps={TAPS}>
+        <Demo t={t} />
       </TapDemo>
       <ul class="guide-rules">
         {RULES.map(({ text, strip }) => (
@@ -106,7 +106,7 @@ export default function CardsGuide({ locale }: GuideProps) {
             <span class="cardsg-strip" aria-hidden="true">
               <Picture strip={strip} />
             </span>
-            <span>{text[locale]}</span>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>

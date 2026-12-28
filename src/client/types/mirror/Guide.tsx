@@ -59,7 +59,7 @@ const Marks = () => (
 /** A square piece without its lines. */
 const PLAIN: Example = { rows: ["##", "##"], lines: [] };
 
-export default function MirrorGuide({ locale }: GuideProps) {
+export default function MirrorGuide({ t }: GuideProps) {
   return (
     <>
       <ul class="guide-rules">
@@ -73,7 +73,7 @@ export default function MirrorGuide({ locale }: GuideProps) {
             <Shape of={NO} k={5} x={6.6} y={2} />
             <Marks />
           </svg>
-          <span>{RULES.line[locale]}</span>
+          <span>{t(RULES.line)}</span>
         </li>
       </ul>
       <PiecesDemo
@@ -82,7 +82,7 @@ export default function MirrorGuide({ locale }: GuideProps) {
         end={END}
         taps={TAPS}
         bands={BANDS}
-        locale={locale}
+        t={t}
         text={TEXT}
         checkAt="tray"
       >
@@ -111,7 +111,7 @@ export default function MirrorGuide({ locale }: GuideProps) {
               <Piece rows={lying(DEMO_SET, 1, 1)} k={1} />
             </g>
           </svg>
-          <span>{RULES.turn[locale]}</span>
+          <span>{t(RULES.turn)}</span>
         </li>
         <li>
           <svg
@@ -125,7 +125,7 @@ export default function MirrorGuide({ locale }: GuideProps) {
             <Shape of={PLAIN} k={1} x={7.6} y={3.1} />
             <Marks />
           </svg>
-          <span>{RULES.join[locale]}</span>
+          <span>{t(RULES.join)}</span>
         </li>
         <li>
           <svg
@@ -137,7 +137,7 @@ export default function MirrorGuide({ locale }: GuideProps) {
             <Shape of={WAYS[1]} k={4} x={5} y={2} />
             <Shape of={WAYS[2]} k={6} x={8.4} y={2} />
           </svg>
-          <span>{RULES.ways[locale]}</span>
+          <span>{t(RULES.ways)}</span>
         </li>
       </ul>
     </>

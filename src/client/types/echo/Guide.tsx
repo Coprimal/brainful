@@ -38,7 +38,7 @@ export { KEYS as keys } from "./guide-data";
 // starts round 2 and lets the copy hold the door; then a picture per rule, and a
 // link to the finer points. In px, as the hand is.
 
-type Lang = Pick<GuideProps, "locale">;
+type Lang = Pick<GuideProps, "t">;
 
 /** Room for the frame's line (px). */
 const EDGE = 2;
@@ -120,7 +120,7 @@ const No = ({ x, y, size }: { x: number; y: number; size: number }) => (
   />
 );
 
-function Demo({ locale }: Lang) {
+function Demo({ t }: Lang) {
   const i = useFrame(SHOTS);
   const f = SHOTS[i];
   if (!f) return null;
@@ -137,6 +137,7 @@ function Demo({ locale }: Lang) {
   // As on the board: only once there is something to go back from, and a self
   // left to go on with.
   const canGoBack = play.past.length === 0 && play.walk.length > 1;
+  const round = ROUNDS[play.past.length];
   return (
     <Stage solved={f.solved}>
       <svg
@@ -145,7 +146,7 @@ function Demo({ locale }: Lang) {
         aria-hidden="true"
       >
         <text class="echog-round" x={1} y={-HEAD_H / 2 - 2}>
-          {ROUNDS[play.past.length]?.[locale]}
+          {round && t(round)}
         </text>
         <Room
           place={BOARD}
@@ -170,11 +171,7 @@ function Demo({ locale }: Lang) {
                 rx={6}
               />
               <text x={(left + right) / 2} y={BUTTON_Y + BUTTON_H / 2}>
-                {
-                  (key === "B" && play.past.length > 0 ? LAST : BUTTONS[key])[
-                    locale
-                  ]
-                }
+                {t(key === "B" && play.past.length > 0 ? LAST : BUTTONS[key])}
               </text>
             </g>
           );
@@ -305,7 +302,7 @@ const CAST_CELL = 40;
 const CAST_W = 104;
 
 /** You and your copy, each on the way to where it goes: the flag, the plate. */
-function Cast({ locale }: Lang) {
+function Cast({ t }: Lang) {
   return (
     <ul class="echog-cast">
       {(["you", "copy"] as const).map((who) => (
@@ -326,8 +323,8 @@ function Cast({ locale }: Lang) {
             </g>
           </svg>
           <p>
-            <strong>{CAST[who].name[locale]}</strong>
-            {CAST[who].text[locale]}
+            <strong>{t(CAST[who].name)}</strong>
+            {t(CAST[who].text)}
           </p>
         </li>
       ))}
@@ -336,7 +333,7 @@ function Cast({ locale }: Lang) {
 }
 
 /** A link that opens the finer points. */
-function More({ locale }: Lang) {
+function More({ t }: Lang) {
   const { open, toggle, button, pop } = usePopover();
   const id = useId();
   return (
@@ -348,7 +345,7 @@ function More({ locale }: Lang) {
         aria-controls={id}
         onClick={toggle}
       >
-        {MORE[locale]}
+        {t(MORE)}
       </button>
       {open && (
         <div ref={pop} id={id} class="help-pop">
@@ -362,7 +359,7 @@ function More({ locale }: Lang) {
                 >
                   <Cells picture={picture} />
                 </svg>
-                <span>{text[locale]}</span>
+                <span>{t(text)}</span>
               </li>
             ))}
           </ul>
@@ -372,23 +369,23 @@ function More({ locale }: Lang) {
   );
 }
 
-export default function EchoGuide({ locale, data }: GuideProps) {
+export default function EchoGuide({ t, data }: GuideProps) {
   return (
     <>
-      <Cast locale={locale} />
+      <Cast t={t} />
       <div class="demo echog">
-        <Demo locale={locale} />
-        <p class="demo-text">{TEXT[locale]}</p>
+        <Demo t={t} />
+        <p class="demo-text">{t(TEXT)}</p>
       </div>
       <ul class="guide-rules">
         {rulesOf(data).map((rule) => (
           <li key={rule.text.en}>
             <Strip {...rule} />
-            <span>{rule.text[locale]}</span>
+            <span>{t(rule.text)}</span>
           </li>
         ))}
       </ul>
-      <More locale={locale} />
+      <More t={t} />
     </>
   );
 }

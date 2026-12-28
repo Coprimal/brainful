@@ -6,14 +6,14 @@ import { Hand, SignMark, Stage, useFrame } from "../../help/IsoDemo";
 import type { GuideProps } from "../registry";
 import {
   BOARD,
-  dayName,
+  DAY,
   IDEA,
   type Picture,
   pictureOf,
-  REACH,
   REACH_AGES,
   REACH_SHOTS,
   type Rule,
+  reachOf,
   rulesOf,
   SHOTS,
   STORY,
@@ -31,7 +31,7 @@ export { KEYS as keys } from "./guide-data";
 // below, drawn as in the game, where the hand first puts a drop on a wrong cell.
 // In px, as the hand is.
 
-type Lang = Pick<GuideProps, "locale">;
+type Lang = Pick<GuideProps, "t">;
 
 /** Room for the frame's line (px). */
 const EDGE = 2;
@@ -96,7 +96,7 @@ const STORY_W = STORY.length * STORY_STEP - GAP;
 const STORY_H = 5 * STORY_CELL + 2 * EDGE;
 
 /** What happened, day by day, and in words with the task and the win. */
-const Idea = ({ locale }: Lang) => (
+const Idea = ({ t }: Lang) => (
   <div class="inkg-idea">
     <svg
       class="inkg-story"
@@ -111,7 +111,7 @@ const Idea = ({ locale }: Lang) => (
             cell={STORY_CELL}
           />
           <text x={(STORY_STEP - GAP) / 2} y={STORY_H + WORD_H / 2 + 1}>
-            {day[locale]}
+            {t(day)}
           </text>
           {i > 0 && <Arrow x={-GAP / 2} y={STORY_H / 2} />}
         </g>
@@ -120,8 +120,8 @@ const Idea = ({ locale }: Lang) => (
     <dl>
       {IDEA.map(({ name, text }) => (
         <div key={name.en}>
-          <dt>{name[locale]}</dt>
-          <dd>{text[locale]}</dd>
+          <dt>{t(name)}</dt>
+          <dd>{t(text)}</dd>
         </div>
       ))}
     </dl>
@@ -137,9 +137,10 @@ const REACH_W = REACH_AGES.reduce(
 );
 
 /** Drops 1, 2 and 3 in turn, with the cells to count (REACH_SHOTS). */
-const Far = ({ locale }: Lang) => {
+const Far = ({ t }: Lang) => {
   const now = REACH_SHOTS[useFrame(REACH_SHOTS)];
   if (!now) return null;
+  const day = REACH_AGES[now.k] ?? 1;
   let x = -REACH_GAP;
   return (
     <div class="inkg-far">
@@ -159,7 +160,7 @@ const Far = ({ locale }: Lang) => {
                 x={side / 2}
                 y={-6}
               >
-                {dayName(age)[locale]}
+                {t(DAY, { n: `${age}` })}
               </text>
               <g transform={`scale(${REACH_CELL})`}>
                 <Reach
@@ -172,7 +173,7 @@ const Far = ({ locale }: Lang) => {
           );
         })}
       </svg>
-      <p>{REACH[now.k]?.[locale]}</p>
+      <p>{t(reachOf(day), { n: `${day}` })}</p>
     </div>
   );
 };
@@ -288,37 +289,37 @@ function Strip({ pictures, sign }: Rule) {
   );
 }
 
-const Rules = ({ rules, locale }: Lang & { rules: readonly Rule[] }) => (
+const Rules = ({ rules, t }: Lang & { rules: readonly Rule[] }) => (
   <ul class="guide-rules">
     {rules.map((rule) => (
       <li key={rule.text.en}>
         <Strip {...rule} />
-        <span>{rule.text[locale]}</span>
+        <span>{t(rule.text)}</span>
       </li>
     ))}
   </ul>
 );
 
-export default function InkGuide({ locale, data }: GuideProps) {
+export default function InkGuide({ t, data }: GuideProps) {
   const rules = useMemo(() => rulesOf(data), [data]);
   // The line of days is something to use; the others are about the ink.
   const isUse = ({ sign }: Rule) => sign === "days";
   const tabs = [
-    <Idea key="idea" locale={locale} />,
+    <Idea key="idea" t={t} />,
     <Fragment key="ink">
-      <Far locale={locale} />
-      <Rules rules={rules.filter((r) => !isUse(r))} locale={locale} />
+      <Far t={t} />
+      <Rules rules={rules.filter((r) => !isUse(r))} t={t} />
     </Fragment>,
     <Fragment key="play">
       <div class="demo inkg">
         <Demo />
-        <p class="demo-text">{TEXT[locale]}</p>
+        <p class="demo-text">{t(TEXT)}</p>
       </div>
-      <Rules rules={rules.filter(isUse)} locale={locale} />
+      <Rules rules={rules.filter(isUse)} t={t} />
     </Fragment>,
   ];
   return (
-    <GuideTabs id="inkg" names={TABS} locale={locale}>
+    <GuideTabs id="inkg" names={TABS} t={t}>
       {(on) => tabs[on]}
     </GuideTabs>
   );

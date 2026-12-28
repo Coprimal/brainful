@@ -10,7 +10,7 @@ import {
   TurnSigns,
   useFrame,
 } from "../../help/IsoDemo";
-import type { Locale } from "../../i18n";
+import type { Translate } from "../../i18n";
 import { Icon } from "../../ui/Icon";
 import type { GuideProps } from "../registry";
 import { framesOf, type Key, LESSONS, type Lesson, RULES } from "./guide-data";
@@ -34,9 +34,9 @@ function Building(props: {
   stage: number;
   width: number;
   /** For the names of the layers; without it they have none. */
-  locale?: Locale;
+  t?: Translate;
 }) {
-  const { row, stage, locale } = props;
+  const { row, stage, t } = props;
   const room = roomOf([row]);
   const view = { ...room, angle: HOME_ANGLE };
   const size = viewSize(view, props.width);
@@ -55,10 +55,7 @@ function Building(props: {
     >
       <Behind {...look} />
       <Drawing view={view} items={items} boxes={items.map((i) => i.box)} />
-      <InFront
-        {...look}
-        text={(z, n) => (locale ? layerText(z, n, locale) : "")}
-      />
+      <InFront {...look} text={(z, n) => (t ? layerText(z, n, t) : "")} />
     </svg>
   );
 }
@@ -72,7 +69,7 @@ const PAD: readonly (Key | "erase")[] = [
 
 const FRAMES = LESSONS.map(framesOf);
 
-function Demo({ index, locale }: { index: number; locale: Locale }) {
+function Demo({ index, t }: { index: number; t: Translate }) {
   const frames = FRAMES[index] ?? [];
   const f = frames[useFrame(frames)];
   const row = LESSONS[index]?.row;
@@ -81,9 +78,9 @@ function Demo({ index, locale }: { index: number; locale: Locale }) {
   const [col, line] = [at % 3, Math.floor(at / 3)];
   return (
     <Stage solved={f.solved}>
-      <p class="cubesg-question">{questionOf(row)[locale]}</p>
+      <p class="cubesg-question">{questionOf(row, t)}</p>
       <div class="cubesg-play">
-        <Building row={row} stage={f.stage} width={120} locale={locale} />
+        <Building row={row} stage={f.stage} width={120} t={t} />
         <div class="cubesg-side">
           <span
             class={`cubesg-box ${f.isWrong ? "is-wrong anim-shake" : ""} ${f.solved ? "is-right" : ""}`}
@@ -147,26 +144,26 @@ const HOLE: Row = {
   holes: [{ axis: "x", a: 1, b: 1 }],
 };
 
-function Rules({ lesson, locale }: { lesson: Lesson; locale: Locale }) {
+function Rules({ lesson, t }: { lesson: Lesson; t: Translate }) {
   switch (lesson.row.kind) {
     case "stack":
       return (
         <>
-          <RuleRow text={RULES.under[locale]}>
+          <RuleRow text={t(RULES.under)}>
             <Small row={stack("31")} />
           </RuleRow>
-          <RuleRow text={RULES.turn[locale]}>
+          <RuleRow text={t(RULES.turn)}>
             <TurnSigns />
           </RuleRow>
-          <RuleRow text={RULES.check[locale]}>
+          <RuleRow text={t(RULES.check)}>
             <span class="isog-right">
-              {locale === "vi" ? "Đúng 2/3 câu" : "2 of 3 right"}
+              {t({ en: "2 of 3 right", vi: "Đúng 2/3 câu" })}
             </span>
           </RuleRow>
-          <RuleRow text={RULES.go[locale]}>
+          <RuleRow text={t(RULES.go)}>
             <Marks />
           </RuleRow>
-          <RuleRow isWide text={RULES.hint[locale]}>
+          <RuleRow isWide text={t(RULES.hint)}>
             <Building row={stack("22", "22")} stage={APART} width={72} />
           </RuleRow>
         </>
@@ -174,10 +171,10 @@ function Rules({ lesson, locale }: { lesson: Lesson; locale: Locale }) {
     case "missing":
       return (
         <>
-          <RuleRow text={RULES.box[locale]}>
+          <RuleRow text={t(RULES.box)}>
             <Small row={missing("12")} />
           </RuleRow>
-          <RuleRow text={RULES.gaps[locale]}>
+          <RuleRow text={t(RULES.gaps)}>
             <Layer row={missing("12")} z={1} />
           </RuleRow>
         </>
@@ -185,13 +182,13 @@ function Rules({ lesson, locale }: { lesson: Lesson; locale: Locale }) {
     case "painted":
       return (
         <>
-          <RuleRow text={RULES.outside[locale]}>
+          <RuleRow text={t(RULES.outside)}>
             <Small row={painted("11", "11")} />
           </RuleRow>
-          <RuleRow text={RULES.inside[locale]}>
+          <RuleRow text={t(RULES.inside)}>
             <Layer row={painted("22", "22")} z={0} />
           </RuleRow>
-          <RuleRow isWide text={RULES.dots[locale]}>
+          <RuleRow isWide text={t(RULES.dots)}>
             <Layer row={lesson.row} z={0} isCounted />
           </RuleRow>
         </>
@@ -199,10 +196,10 @@ function Rules({ lesson, locale }: { lesson: Lesson; locale: Locale }) {
     case "drilled":
       return (
         <>
-          <RuleRow text={RULES.through[locale]}>
+          <RuleRow text={t(RULES.through)}>
             <Small row={HOLE} />
           </RuleRow>
-          <RuleRow text={RULES.cross[locale]}>
+          <RuleRow text={t(RULES.cross)}>
             <Layer row={lesson.row} z={1} />
           </RuleRow>
         </>
@@ -210,21 +207,21 @@ function Rules({ lesson, locale }: { lesson: Lesson; locale: Locale }) {
   }
 }
 
-export default function CubesGuide({ locale }: GuideProps) {
+export default function CubesGuide({ t }: GuideProps) {
   return (
     <div class="cubesg">
-      <GuideTabs id="cubes" names={LESSONS.map((l) => l.name)} locale={locale}>
+      <GuideTabs id="cubes" names={LESSONS.map((l) => l.name)} t={t}>
         {(i) => {
           const lesson = LESSONS[i];
           return (
             lesson && (
               <>
                 <div class="demo">
-                  <Demo key={lesson.id} index={i} locale={locale} />
-                  <p class="demo-text">{lesson.text[locale]}</p>
+                  <Demo key={lesson.id} index={i} t={t} />
+                  <p class="demo-text">{t(lesson.text)}</p>
                 </div>
                 <ul class="guide-rules isog-rules">
-                  <Rules lesson={lesson} locale={locale} />
+                  <Rules lesson={lesson} t={t} />
                 </ul>
               </>
             )

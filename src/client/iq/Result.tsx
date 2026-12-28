@@ -1,6 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
 import { bandOf, type Outcome, rangeOf, SIZE } from "../../core/iq.ts";
-import { useLocale, useT } from "../i18n";
+import { useT } from "../i18n";
 import { lessMotion } from "../store/prefs.ts";
 import { clientType } from "../types/registry";
 import { Button } from "../ui/Button";
@@ -73,12 +73,11 @@ const Pips = ({ outcome }: { outcome: Outcome }) => (
  */
 export function useMark(n: number, done: Done | undefined) {
   const t = useT();
-  const locale = useLocale();
   const client = done && clientType(done.type);
   const text = done
     ? t("iq.mark", {
         n: String(n),
-        type: client?.name[locale] ?? done.type,
+        type: client ? t(client.name) : done.type,
         outcome: t(`iq.outcome.${done.outcome}`),
       })
     : t("iq.markLeft", { n: String(n) });

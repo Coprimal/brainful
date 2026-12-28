@@ -9,7 +9,7 @@ import type { Level } from "../../core/level.ts";
 import type { VerifyResult } from "../../core/types/common.ts";
 import { useBoardTheme } from "../admin.ts";
 import { HelpDialog } from "../help/HelpDialog";
-import { useLocale, useT } from "../i18n";
+import { useT } from "../i18n";
 import { usePageKeys } from "../level/page-keys.ts";
 import { ResetDialog } from "../level/ResetDialog";
 import { clientType } from "../types/registry";
@@ -67,11 +67,10 @@ export function TestShell(props: Props) {
   const { n, size } = puzzle;
   const { type, once } = puzzle.running;
   const t = useT();
-  const locale = useLocale();
   const theme = useBoardTheme();
   const client = clientType(type);
   const Art = client?.art;
-  const name = client?.name[locale] ?? type;
+  const name = client ? t(client.name) : type;
   const { parts, failed, retry } = useParts(type);
   const [helpOpen, setHelpOpen] = useState(false);
   const running = usePuzzle(puzzle, wasRenewed, isPast, helpOpen, onGone);
@@ -226,7 +225,7 @@ export function TestShell(props: Props) {
       <h1 id="iq-now" class="sr-only">
         {`${t("iq.progress", { n: String(n), size: String(size) })}: ${name}`}
       </h1>
-      {board.prompt && <p class="shell__prompt">{board.prompt[locale]}</p>}
+      {board.prompt && <p class="shell__prompt">{t(board.prompt)}</p>}
       <div class="shell__stage">
         {View && board.data !== null ? (
           <div
@@ -242,7 +241,6 @@ export function TestShell(props: Props) {
               <View
                 key={board.key}
                 level={level}
-                locale={locale}
                 mode={solved ? "review" : "play"}
                 submission={solved?.submission ?? null}
                 revealed={false}

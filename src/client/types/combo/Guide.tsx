@@ -4,6 +4,7 @@ import { IsoPicture } from "../../board/IsoPicture";
 import { HANG } from "../../board/parts/magnet";
 import { GuideTabs } from "../../help/GuideTabs";
 import { Hand, RuleRow, SignMark, Stage, useFrame } from "../../help/IsoDemo";
+import { useLanguage } from "../../i18n";
 import type { GuideProps } from "../registry";
 import {
   type Frame,
@@ -126,18 +127,21 @@ function Strip({ rule }: { rule: Rule }) {
   );
 }
 
-function Rules(props: {
-  rules: readonly Rule[];
-  locale: GuideProps["locale"];
-}) {
+function Rules({ rules, t }: { rules: readonly Rule[]; t: GuideProps["t"] }) {
+  const language = useLanguage();
+  // British: no comma before the "and".
+  const list = new Intl.ListFormat(language === "en" ? "en-GB" : language);
+  const say = ({ text, things = [], more }: Rule) =>
+    t(text, { things: list.format(things.map((thing) => t(thing))) }) +
+    (more ? ` ${t(more)}` : "");
   return (
     <ul class="guide-rules isog-rules">
-      {props.rules.map((rule, i) => (
+      {rules.map((rule, i) => (
         <RuleRow
           key={rule.text.en}
-          text={rule.text[props.locale]}
+          text={say(rule)}
           // Alone in the last row, it has the row for itself.
-          isWide={i % 2 === 0 && i === props.rules.length - 1}
+          isWide={i % 2 === 0 && i === rules.length - 1}
         >
           <Strip rule={rule} />
         </RuleRow>
@@ -146,19 +150,15 @@ function Rules(props: {
   );
 }
 
-export default function ComboGuide({ locale, data }: GuideProps) {
+export default function ComboGuide({ t, data }: GuideProps) {
   const { lessons, together, hasGems } = useMemo(() => guideOf(data), [data]);
   return (
     <>
       <p class="demo-text">
-        {NEEDED[locale]}
-        {hasGems && ` ${GEMS[locale]}`}
+        {t(NEEDED)}
+        {hasGems && ` ${t(GEMS)}`}
       </p>
-      <GuideTabs
-        id="combog"
-        names={lessons.map(({ name }) => name)}
-        locale={locale}
-      >
+      <GuideTabs id="combog" names={lessons.map(({ name }) => name)} t={t}>
         {(on) => {
           const lesson = lessons[on];
           return (
@@ -167,9 +167,9 @@ export default function ComboGuide({ locale, data }: GuideProps) {
                 <div class="demo">
                   {/* A new demo per tab: it starts from the beginning */}
                   <Demo key={lesson.name.en} lesson={lesson} />
-                  <p class="demo-text">{lesson.text[locale]}</p>
+                  <p class="demo-text">{t(lesson.text)}</p>
                 </div>
-                <Rules rules={lesson.rules} locale={locale} />
+                <Rules rules={lesson.rules} t={t} />
               </>
             )
           );
@@ -177,8 +177,8 @@ export default function ComboGuide({ locale, data }: GuideProps) {
       </GuideTabs>
       {together.length > 0 && (
         <section class="combog-together">
-          <h3>{TITLE[locale]}</h3>
-          <Rules rules={together} locale={locale} />
+          <h3>{t(TITLE)}</h3>
+          <Rules rules={together} t={t} />
         </section>
       )}
     </>

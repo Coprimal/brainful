@@ -29,7 +29,7 @@ export { KEYS as keys } from "./guide-data";
 // where the hand first pushes a crate that a tree stops; then a picture of both
 // times per rule, and a link to how crates move. In px, as the hand is.
 
-type Lang = Pick<GuideProps, "locale">;
+type Lang = Pick<GuideProps, "t">;
 
 const ERAS = ["then", "now"] as const satisfies readonly Era[];
 
@@ -146,7 +146,7 @@ const No = ({ x, y, size }: { x: number; y: number; size: number }) => (
   />
 );
 
-function Demo({ locale }: Lang) {
+function Demo({ t }: Lang) {
   const i = useFrame(SHOTS);
   const f = SHOTS[i];
   if (!f) return null;
@@ -169,7 +169,7 @@ function Demo({ locale }: Lang) {
               x={left(era)}
               y={DEMO_TOP - 7}
             >
-              {WORDS[era][locale]}
+              {t(WORDS[era])}
             </text>
             <Room
               place={BOARD}
@@ -223,7 +223,7 @@ function Strip({ rule }: { rule: Rule }) {
 }
 
 /** A link that opens what most players know: what a crate never does. */
-function Crates({ locale }: Lang) {
+function Crates({ t }: Lang) {
   const { open, toggle, button, pop } = usePopover();
   const id = useId();
   const [w, h] = [3 * RULE_CELL + 2 * EDGE, RULE_CELL + 2 * EDGE];
@@ -237,7 +237,7 @@ function Crates({ locale }: Lang) {
         aria-controls={id}
         onClick={toggle}
       >
-        {CRATES[locale]}
+        {t(CRATES)}
       </button>
       {open && (
         <div ref={pop} id={id} class="help-pop">
@@ -261,7 +261,7 @@ function Crates({ locale }: Lang) {
                     <No x={EDGE + 2 * RULE_CELL} y={h / 2} size={0.6} />
                   )}
                 </svg>
-                <span>{limit.text[locale]}</span>
+                <span>{t(limit.text)}</span>
               </li>
             ))}
           </ul>
@@ -271,29 +271,29 @@ function Crates({ locale }: Lang) {
   );
 }
 
-export default function ErasGuide({ locale, data }: GuideProps) {
+export default function ErasGuide({ t, data }: GuideProps) {
   return (
     <>
       <div class="demo erasg">
-        <Demo locale={locale} />
-        <p class="demo-text">{TEXT[locale]}</p>
+        <Demo t={t} />
+        <p class="demo-text">{t(TEXT)}</p>
       </div>
       <div>
         <p class="erasg-head" aria-hidden="true">
           {ERAS.map((era) => (
-            <span key={era}>{WORDS[era][locale]}</span>
+            <span key={era}>{t(WORDS[era])}</span>
           ))}
         </p>
         <ul class="guide-rules">
           {rulesOf(data).map((rule) => (
             <li key={rule.text.en}>
               <Strip rule={rule} />
-              <span>{rule.text[locale]}</span>
+              <span>{t(rule.text)}</span>
             </li>
           ))}
         </ul>
       </div>
-      <Crates locale={locale} />
+      <Crates t={t} />
     </>
   );
 }

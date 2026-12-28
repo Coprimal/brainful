@@ -1,6 +1,10 @@
+import { useMemo } from "preact/hooks";
 import type { LocaleText } from "../../../core/level.ts";
+import { useLanguage } from "../../i18n.ts";
+import { isLocale } from "../../locales.ts";
 
-// The countries' names, short and as people say them, written by hand. Loaded
+// The countries' names, short and as people say them, written by hand in
+// English and Vietnamese; the browser has them in every other language. Loaded
 // with the board only. The codes are those of core `flags-countries.ts`.
 
 const TABLE = `
@@ -209,3 +213,14 @@ export const NAMES: ReadonlyMap<string, LocaleText> = new Map(
       return [code, { en, vi }];
     }),
 );
+
+/** What a country is called in the page's language, by its code. */
+export function useNames(): (code: string) => string {
+  const language = useLanguage();
+  return useMemo(() => {
+    if (isLocale(language))
+      return (code) => NAMES.get(code)?.[language] ?? code;
+    const names = new Intl.DisplayNames(language, { type: "region" });
+    return (code) => names.of(code.toUpperCase()) ?? code;
+  }, [language]);
+}

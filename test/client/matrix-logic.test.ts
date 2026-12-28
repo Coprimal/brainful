@@ -27,6 +27,7 @@ import {
   type Prop,
   rulesOf,
 } from "../../src/core/types/matrix-solve.ts";
+import { T } from "./t.ts";
 
 const LEVELS = [e01, m01, h01].map((l) => ({
   id: l.id,
@@ -79,8 +80,8 @@ describe("matrix words", () => {
       for (const kind of KINDS)
         for (const by of kind === "step" ? [-2, 1, 4, 6] : [0]) {
           const rule = { prop, kind, by, axis: "rows" } as const;
-          expect(ruleText(rule, "en")).toMatch(/^In each row, .+\.$/);
-          expect(ruleText(rule, "vi")).toMatch(/^Ở mỗi hàng, .+\.$/);
+          expect(ruleText(rule, T.en)).toMatch(/^In each row, .+\.$/);
+          expect(ruleText(rule, T.vi)).toMatch(/^Ở mỗi hàng, .+\.$/);
         }
   });
 });

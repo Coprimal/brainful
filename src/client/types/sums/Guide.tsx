@@ -53,13 +53,13 @@ function StripBoard({ strip: { rows, rects, wrong } }: { strip: Strip }) {
   );
 }
 
-function Rules({ of, locale }: { of: typeof RULES } & GuideProps) {
+function Rules({ of, t }: { of: typeof RULES } & GuideProps) {
   return (
     <ul class="guide-rules">
       {of.map(({ text, strip }) => (
         <li key={text.en}>
           <StripBoard strip={strip} />
-          <span>{text[locale]}</span>
+          <span>{t(text)}</span>
         </li>
       ))}
     </ul>
@@ -68,14 +68,14 @@ function Rules({ of, locale }: { of: typeof RULES } & GuideProps) {
 
 const STEPS_IN = stepsIn(FOUND.map((f) => f.r));
 
-export default function SumsGuide({ locale }: GuideProps) {
+export default function SumsGuide({ t }: GuideProps) {
   return (
     <>
-      <Rules of={RULES.slice(0, 1)} locale={locale} />
-      <DragDemo locale={locale} text={TEXT} taps={TAPS} kinds={KINDS}>
+      <Rules of={RULES.slice(0, 1)} t={t} />
+      <DragDemo t={t} text={TEXT} taps={TAPS} kinds={KINDS}>
         <div class="sumsg">
           <Goal
-            label={TARGET[locale]}
+            label={t(TARGET)}
             target={DEMO.target}
             total={FOUND.length}
             dot={(i) => ({ "data-after": String(FOUND[i]?.after) })}
@@ -102,7 +102,7 @@ export default function SumsGuide({ locale }: GuideProps) {
           </div>
         </div>
       </DragDemo>
-      <Rules of={RULES.slice(1)} locale={locale} />
+      <Rules of={RULES.slice(1)} t={t} />
     </>
   );
 }

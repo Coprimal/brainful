@@ -16,9 +16,6 @@ const STEPS_A_POINT = 8;
 /** Where medium and hard begin: one key, and three on a large map. */
 const CUTS = [20, 85] as const;
 
-const plural = (n: number, one: string) =>
-  `${n === 0 ? "no" : n} ${one}${n === 1 ? "" : "s"}`;
-
 /**
  * An estimate of how hard the maze is. "unrated" for invalid data (a maze
  * with no way out too). Never throws.
@@ -78,10 +75,13 @@ export function rate(data: unknown): Rating | "unrated" {
     JUNCTION_POINTS * junctions.length +
     DEAD_END_POINTS * deadEnds.length +
     moves.length / STEPS_A_POINT;
-  const j = junctions.length;
-  const k = keys.size;
-  return rateBy(Math.round(score), CUTS, {
-    en: `The shortest way takes ${plural(moves.length, "step")}, with ${plural(j, "junction")} and ${plural(k, "key")}`,
-    vi: `Đường ngắn nhất dài ${moves.length} bước, ${j ? `có ${j}` : "không có"} ngã rẽ và ${k ? `cần ${k}` : "không cần"} chìa khóa`,
-  });
+  return rateBy(
+    Math.round(score),
+    CUTS,
+    {
+      en: "Steps of the shortest way: {steps}. Junctions on it: {junctions}. Keys it needs: {keys}.",
+      vi: "Đường ngắn nhất dài {steps} bước. Số ngã rẽ: {junctions}. Số chìa khóa cần lấy: {keys}.",
+    },
+    { steps: moves.length, junctions: junctions.length, keys: keys.size },
+  );
 }

@@ -17,7 +17,7 @@ export { KEYS as keys } from "./guide-data";
 // each a row of three cells crossed out. Reduced motion shows the solved
 // still.
 
-export default function PushGuide({ locale }: GuideProps) {
+export default function PushGuide({ t }: GuideProps) {
   // Starts solved under reduced motion, so the still never moves.
   const [n, setN] = useState(() => (prefersStill() ? PATH.length : 1));
   const k = Math.min(Math.max(n, 1), STATES.length) - 1;
@@ -25,7 +25,7 @@ export default function PushGuide({ locale }: GuideProps) {
   const facing = (MOVES[Math.max(0, k - 1)] ?? "R") as Dir;
   return (
     <>
-      <TraceDemo locale={locale} text={TEXT} cells={PATH} onReach={setN}>
+      <TraceDemo t={t} text={TEXT} cells={PATH} onReach={setN}>
         {(layer) => (
           <div class="pushg">
             <Grid w={BOARD.w} h={BOARD.h}>
@@ -56,7 +56,7 @@ export default function PushGuide({ locale }: GuideProps) {
             <span class="pushg-limit__board" aria-hidden="true">
               <Strip row={row} />
             </span>
-            <span>{text[locale]}</span>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>

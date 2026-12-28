@@ -10,7 +10,7 @@ import { puzzleOfDay } from "../../core/economy/daily.ts";
 import { ARCHIVE_PRICE } from "../../core/economy/rules.ts";
 import type { LevelEntry } from "../../core/level.ts";
 import { useAdmin } from "../admin.ts";
-import { addMessages, useLocale, useT } from "../i18n";
+import { addMessages, useLanguage, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import { useLevels } from "../level/useLevels.ts";
 import { BuyButton } from "../shop/BuyButton";
@@ -92,7 +92,7 @@ export function Archive() {
 
 function Month({ levels }: { levels: readonly LevelEntry[] }) {
   const t = useT();
-  const locale = useLocale();
+  const language = useLanguage();
   const { month } = useLocation().query;
   const { solves } = useGame();
   const today = utcDay(Date.now());
@@ -116,7 +116,10 @@ function Month({ levels }: { levels: readonly LevelEntry[] }) {
   const before =
     (Date.parse(start) - Date.parse(weekStart(start))) / 86_400_000;
   const format = (options: Intl.DateTimeFormatOptions) => {
-    const f = new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" });
+    const f = new Intl.DateTimeFormat(language, {
+      ...options,
+      timeZone: "UTC",
+    });
     return (day: string) => f.format(new Date(day));
   };
   const weekday = format({ weekday: "narrow" });
@@ -190,7 +193,7 @@ function Month({ levels }: { levels: readonly LevelEntry[] }) {
               href={`/play/${level.id}?play=1&day=${day}`}
               aria-label={[
                 long(day),
-                type?.name[locale],
+                type && t(type.name),
                 ...(done ? [t("archive.solved")] : []),
               ].join(", ")}
             >

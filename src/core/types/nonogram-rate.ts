@@ -62,17 +62,19 @@ export function rate(data: unknown): Rating | "unrated" {
   const open = cells.filter((v) => v === -1).length;
   if (open > 0) {
     // Never a single one: a row with an open cell has at least two.
-    return rateBy(TRY_SCORE, CUTS, {
-      en: `Going line by line leaves ${open} cells open: they need trying out`,
-      vi: `Xét từng hàng, từng cột vẫn còn ${open} ô chưa rõ: phải thử mới biết`,
-    });
+    const reason = {
+      en: "Going line by line leaves {open} cells open: they need trying out",
+      vi: "Xét từng hàng, từng cột vẫn còn {open} ô chưa rõ: phải thử mới biết",
+    };
+    return rateBy(TRY_SCORE, CUTS, reason, { open });
   }
   const score =
     LINE_POINTS * (w + h) +
     PASS_POINTS * passes +
     START_POINTS * (1 - starts / (w + h));
-  return rateBy(Math.round(score), CUTS, {
-    en: `Size ${w}×${h}, solved line by line in ${passes} ${passes === 1 ? "pass" : "passes"}`,
-    vi: `Cỡ ${w}×${h}, xét từng hàng, từng cột thì giải xong sau ${passes} lượt`,
-  });
+  const reason = {
+    en: "Size {w}×{h}. Passes to solve it line by line: {passes}.",
+    vi: "Cỡ {w}×{h}. Số lượt xét từng hàng, từng cột để giải xong: {passes}.",
+  };
+  return rateBy(Math.round(score), CUTS, reason, { w, h, passes });
 }

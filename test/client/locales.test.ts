@@ -1,19 +1,64 @@
 import { describe, expect, it } from "vitest";
-import { isLocale, LOCALE_LIST, pickLocale } from "../../src/client/locales.ts";
+import { isLocale, LANGUAGES, pickLanguage } from "../../src/client/locales.ts";
 
-describe("locales", () => {
-  it("lists each locale with a name in its own language", () => {
-    expect(LOCALE_LIST.map((l) => l.name)).toEqual(["English", "Tiếng Việt"]);
+describe("languages", () => {
+  it("lists each with a name in the language itself", () => {
+    expect(LANGUAGES.map((l) => l.name)).toEqual([
+      "English",
+      "Tiếng Việt",
+      "Deutsch",
+      "Español",
+      "Français",
+      "Italiano",
+      "Nederlands",
+      "Português",
+      "Русский",
+      "日本語",
+      "简体中文",
+      "繁體中文",
+    ]);
   });
 
-  it("recognises only listed codes", () => {
-    expect(isLocale("vi")).toBe(true);
-    expect(isLocale("fr")).toBe(false);
+  it("has only English and Vietnamese in the code", () => {
+    expect(LANGUAGES.map((l) => l.code).filter(isLocale)).toEqual(["en", "vi"]);
+  });
+});
+
+describe("pickLanguage", () => {
+  it("prefers the stored choice, then the browser's language, then English", () => {
+    expect(pickLanguage("vi", "en-US")).toBe("vi");
+    expect(pickLanguage("zh-Hant", "vi-VN")).toBe("zh-Hant");
+    expect(pickLanguage(null, "vi-VN")).toBe("vi");
+    expect(pickLanguage("xx", "fr-FR")).toBe("fr");
+    expect(pickLanguage(null, "ko-KR")).toBe("en");
   });
 
-  it("prefers the stored choice, then the browser language, then English", () => {
-    expect(pickLocale("vi", "en-US")).toBe("vi");
-    expect(pickLocale(null, "vi-VN")).toBe("vi");
-    expect(pickLocale("xx", "fr-FR")).toBe("en");
+  it.each([
+    ["zh-TW", "zh-Hant"],
+    ["zh-HK", "zh-Hant"],
+    ["zh-MO", "zh-Hant"],
+    ["zh-Hant", "zh-Hant"],
+    ["zh-Hant-HK", "zh-Hant"],
+    ["zh", "zh-Hans"],
+    ["zh-CN", "zh-Hans"],
+    ["zh-SG", "zh-Hans"],
+    ["zh-Hans-HK", "zh-Hans"],
+    ["pt-BR", "pt"],
+    ["pt-PT", "pt"],
+    ["es-419", "es"],
+    ["de-AT", "de"],
+    ["fr-CA", "fr"],
+    ["it-CH", "it"],
+    ["nl-BE", "nl"],
+    ["ru", "ru"],
+    ["ja-JP", "ja"],
+  ])("reaches %s with %s", (browser, language) => {
+    expect(pickLanguage(null, browser)).toBe(language);
+  });
+
+  it("takes English when the browser names no language", () => {
+    for (const none of ["", "C", "en_US"]) {
+      expect(pickLanguage(null, none)).toBe("en");
+    }
   });
 });

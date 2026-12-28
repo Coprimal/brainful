@@ -144,8 +144,10 @@ function loadLevels(): Loaded[] {
 function compareRating(path: string, level: LevelFile): void {
   const rating = levelType(level.type)?.rate?.(level.data) ?? "unrated";
   if (rating === "unrated" || rating.difficulty === level.difficulty) return;
+  const { difficulty, reason, params } = rating;
+  const why = reason.en.replace(/\{(\w+)\}/g, (_, name) => `${params?.[name]}`);
   notice(
-    `${path} is ${level.difficulty}, its type's estimate says ${rating.difficulty} (${rating.reason.en})`,
+    `${path} is ${level.difficulty}, its type's estimate says ${difficulty} (${why})`,
   );
 }
 

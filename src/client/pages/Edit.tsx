@@ -46,7 +46,7 @@ import { TabTitle } from "../ui/TabTitle";
 import "../create/create.css";
 import "../create/strings.ts";
 import { HelpDialog } from "../help/HelpDialog";
-import { useLocale, useT } from "../i18n";
+import { useT } from "../i18n";
 import { LevelShell } from "../level/LevelShell";
 import { trialRun } from "../level/run-trial.ts";
 import { defaultStore, removeText } from "../store/storage.ts";
@@ -276,7 +276,6 @@ function Editor({
   onReload(): void;
 }) {
   const t = useT();
-  const locale = useLocale();
   const { route } = useLocation();
   const [helpOpen, setHelpOpen] = useState(false);
   /** While the dialog is there, also hidden: the level takes no edits. */
@@ -420,7 +419,7 @@ function Editor({
   return (
     <section class="page-body edit">
       <TopBar>
-        <span class="edit__type">{client.name[locale]}</span>
+        <span class="edit__type">{t(client.name)}</span>
         {!readOnly && (
           <>
             <Button
@@ -475,8 +474,8 @@ function Editor({
           </Button>
         )}
       </TopBar>
-      <TabTitle text={`${client.name[locale]}: ${title}`} />
-      <h1 class="sr-only">{`${client.name[locale]}: ${title}`}</h1>
+      <TabTitle text={`${t(client.name)}: ${title}`} />
+      <h1 class="sr-only">{`${t(client.name)}: ${title}`}</h1>
       <TitleField draft={draft} state={state} disabled={!editable} />
       {/* Above a board that takes no edits. One that is being drawn on must
           not move, so there it comes below. */}
@@ -492,7 +491,6 @@ function Editor({
         problems={"problems" in found ? found.problems : (found.notes ?? [])}
         second={result?.status === "several" ? result.second : null}
         single={result?.status === "fine"}
-        locale={locale}
         disabled={!editable}
       />
       {editable && notice}

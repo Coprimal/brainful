@@ -75,42 +75,42 @@ const Pair = (props: { solid: SolidName; cut: Cut; stage?: number }) => (
 
 const TRIANGLE = shapeOf("cube", CORNER);
 
-export default function SliceGuide({ locale }: GuideProps) {
+export default function SliceGuide({ t }: GuideProps) {
   return (
     <div class="sliceg">
       <div class="demo">
         <Demo />
-        <p class="demo-text">{TEXT[locale]}</p>
+        <p class="demo-text">{t(TEXT)}</p>
       </div>
       <ul class="guide-rules isog-rules">
-        <RuleRow text={RULES.level[locale]}>
+        <RuleRow text={t(RULES.level)}>
           <Pair solid="cone" cut={LEVEL} stage={WHOLE} />
         </RuleRow>
-        <RuleRow text={RULES.upright[locale]}>
+        <RuleRow text={t(RULES.upright)}>
           <Pair solid="cone" cut={UPRIGHT} stage={WHOLE} />
         </RuleRow>
-        <RuleRow text={RULES.edges[locale]}>
+        <RuleRow text={t(RULES.edges)}>
           <Pair solid="cube" cut={CORNER} stage={LINE} />
         </RuleRow>
-        <RuleRow text={RULES.same[locale]}>
+        <RuleRow text={t(RULES.same)}>
           <span class="sliceg-same">
             <Shape shape={TRIANGLE} />
             <span>=</span>
             <Shape shape={TRIANGLE} />
           </span>
         </RuleRow>
-        <RuleRow text={RULES.turn[locale]}>
+        <RuleRow text={t(RULES.turn)}>
           <TurnSigns />
         </RuleRow>
-        <RuleRow text={RULES.check[locale]}>
+        <RuleRow text={t(RULES.check)}>
           <span class="isog-right">
-            {locale === "vi" ? "Đúng 2/3 câu" : "2 of 3 right"}
+            {t({ en: "2 of 3 right", vi: "Đúng 2/3 câu" })}
           </span>
         </RuleRow>
-        <RuleRow text={RULES.go[locale]}>
+        <RuleRow text={t(RULES.go)}>
           <Marks />
         </RuleRow>
-        <RuleRow text={RULES.hint[locale]}>
+        <RuleRow text={t(RULES.hint)}>
           <SolidPicture solid="cone" cut={LEVEL} stage={OPEN} width={66} />
         </RuleRow>
       </ul>

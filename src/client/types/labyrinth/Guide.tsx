@@ -110,31 +110,31 @@ const Dot = ({ x }: { x: number }) => (
   <circle class="lbg-dot" cx={x} cy={0.5} r={0.2} />
 );
 
-export default function LabyrinthGuide({ locale }: GuideProps) {
+export default function LabyrinthGuide({ t }: GuideProps) {
   return (
     <>
       <div class="demo">
         <Demo />
-        <p class="demo-text">{TEXT[locale]}</p>
+        <p class="demo-text">{t(TEXT)}</p>
       </div>
       <ul class="guide-rules">
-        <Rule text={RULES.gaps[locale]}>
+        <Rule text={t(RULES.gaps)}>
           <path class="lab-walls" d="M0 0H4M0 1H4" />
           <Arrow x={-0.2} y={0.5} turn={0} />
           <Arrow x={4.2} y={0.5} turn={0} out />
         </Rule>
-        <Rule text={RULES.walls[locale]}>
+        <Rule text={t(RULES.walls)}>
           <path class="lab-walls" d="M0 0H4M0 1H4M3 0V1" />
           <path class="lbg-line" d="M0.5 .5H2.5" />
           <Dot x={2.5} />
         </Rule>
-        <Rule text={RULES.back[locale]}>
+        <Rule text={t(RULES.back)}>
           <path class="lab-walls" d="M0 0H4V1H0" />
           <path class="lbg-line" d="M0.5 .5H1.5" />
           <path class="lbg-line is-gone" d="M2 .5H3.5" />
           <Dot x={1.5} />
         </Rule>
-        <Rule text={RULES.tap[locale]}>
+        <Rule text={t(RULES.tap)}>
           <path class="lab-walls" d="M0 0H4M0 1H4" />
           <path class="lbg-line is-gone" d="M1 .5H3" />
           <Dot x={0.5} />

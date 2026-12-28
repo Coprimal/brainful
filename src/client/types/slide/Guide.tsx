@@ -44,10 +44,10 @@ function Moving({ n, tap }: { n: number; tap: number }): ComponentChildren {
   );
 }
 
-export default function SlideGuide({ locale }: GuideProps) {
+export default function SlideGuide({ t }: GuideProps) {
   return (
     <>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS}>
+      <TapDemo t={t} text={TEXT} taps={TAPS}>
         <div class="slideg" data-check-at>
           <Grid w={W} h={H}>
             <Tray w={W} h={H} />
@@ -94,7 +94,7 @@ export default function SlideGuide({ locale }: GuideProps) {
                 )}
               </Grid>
             </span>
-            <span>{text[locale]}</span>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>

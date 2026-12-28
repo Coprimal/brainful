@@ -58,7 +58,7 @@ type Play = {
 type Step = Pick<Play, "picks" | "at">;
 
 export default function MatrixView(props: ViewProps) {
-  const { level, locale, mode, onSubmit, resetKey, undoKey, onCanUndo } = props;
+  const { level, mode, onSubmit, resetKey, undoKey, onCanUndo } = props;
   const { hintKey, submission } = props;
   const d = level.data as MatrixData;
   const t = useT();
@@ -194,7 +194,7 @@ export default function MatrixView(props: ViewProps) {
         <span class="matrix__right" role="status">
           {/* A new node each time, so an equal count is read out again */}
           {right !== null && (
-            <span key={fails}>{rightText(right, all, locale)}</span>
+            <span key={fails}>{rightText(right, all, t)}</span>
           )}
         </span>
       </div>
@@ -223,7 +223,7 @@ export default function MatrixView(props: ViewProps) {
                 n: `${row + 1}`,
                 list: [0, 1, 2]
                   .map((col) => q.cells[row * 3 + col] ?? put)
-                  .map((p) => (p ? pictureText(p, locale) : t("matrix.gap")))
+                  .map((p) => (p ? pictureText(p, t) : t("matrix.gap")))
                   .join("; "),
               })}
             </p>
@@ -239,7 +239,7 @@ export default function MatrixView(props: ViewProps) {
               tabIndex={0}
               disabled={review}
               aria-pressed={i === mine}
-              aria-label={pictureText(p, locale)}
+              aria-label={pictureText(p, t)}
               onClick={() => pick(i)}
               onKeyDown={onKeyDown}
             >
@@ -252,7 +252,7 @@ export default function MatrixView(props: ViewProps) {
       </div>
       <div class="matrix__rules" role="status">
         {rules.map((rule) => (
-          <p key={`${at}${rule.prop}`}>{ruleText(rule, locale)}</p>
+          <p key={`${at}${rule.prop}`}>{ruleText(rule, t)}</p>
         ))}
       </div>
     </div>

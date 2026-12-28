@@ -6,7 +6,7 @@ import { MedalColors } from "../badges/Medal";
 import { CommunityList } from "../community/CommunityList";
 import { FILTERS, playerHref } from "../community/listing.ts";
 import { type PublicPlayer, publicPlayer } from "../community/player.ts";
-import { addMessages, useLocale, useT } from "../i18n";
+import { addMessages, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import { clientType, clientTypes } from "../types/registry.ts";
 import { DifficultyChip } from "../ui/Chip";
@@ -147,7 +147,6 @@ function Totals({ stats }: { stats: Stats | undefined }) {
 
 function ByType({ solved }: { solved: NonNullable<Stats["solved"]> }) {
   const t = useT();
-  const locale = useLocale();
   const types = Object.entries(solved.types)
     .flatMap(([type, n]) => {
       const client = clientType(type);
@@ -171,7 +170,7 @@ function ByType({ solved }: { solved: NonNullable<Stats["solved"]> }) {
           <li key={type}>
             <a href={`/type/${type}`}>
               <Art size={32} />
-              <span>{name[locale]}</span>
+              <span>{t(name)}</span>
               <b>{n}</b>
             </a>
           </li>

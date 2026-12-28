@@ -58,19 +58,13 @@ function Small({ s, ways }: { s: State; ways?: boolean }) {
   );
 }
 
-export default function TwistGuide({ locale }: GuideProps) {
+export default function TwistGuide({ t }: GuideProps) {
   return (
     <>
-      <DragDemo
-        locale={locale}
-        text={TEXT}
-        taps={TAPS}
-        kinds={KINDS}
-        bands={PAUSES}
-      >
+      <DragDemo t={t} text={TEXT} taps={TAPS} kinds={KINDS} bands={PAUSES}>
         <div class="twistg-demo">
           <div class="twistg-goal">
-            <span>{locale === "vi" ? "Đích" : "Goal"}</span>
+            <span>{t({ en: "Goal", vi: "Đích" })}</span>
             <Picture n={B.n} s={B.goal} even />
           </div>
           <div class="twistg-board" data-check-at>
@@ -137,7 +131,7 @@ export default function TwistGuide({ locale }: GuideProps) {
               )}
               {to && <Small s={to} />}
             </span>
-            <span>{text[locale]}</span>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>

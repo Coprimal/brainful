@@ -80,10 +80,10 @@ const At = (p: { x: number; y: number; children: ComponentChildren }) => (
 
 const AROUND = Array.from({ length: 9 }, (_, i) => i).filter((i) => i !== 4);
 
-export default function FleetGuide({ locale }: GuideProps) {
+export default function FleetGuide({ t }: GuideProps) {
   return (
     <>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS} bands={PAUSE}>
+      <TapDemo t={t} text={TEXT} taps={TAPS} bands={PAUSE}>
         <div class="flg-board" data-check-at>
           <Grid w={W} h={W} renderCell={renderCell}>
             {NUMBERS.map((n, i) =>
@@ -124,7 +124,7 @@ export default function FleetGuide({ locale }: GuideProps) {
               </At>
             </Patch>
           </span>
-          <span>{RULES.number[locale]}</span>
+          <span>{t(RULES.number)}</span>
         </li>
         <li>
           <span class="flg-strip" aria-hidden="true">
@@ -140,7 +140,7 @@ export default function FleetGuide({ locale }: GuideProps) {
               </At>
             </Patch>
           </span>
-          <span>{RULES.apart[locale]}</span>
+          <span>{t(RULES.apart)}</span>
         </li>
         <li>
           <span class="flg-strip" aria-hidden="true">
@@ -148,7 +148,7 @@ export default function FleetGuide({ locale }: GuideProps) {
               <Ship length={3} />
             </svg>
           </span>
-          <span>{RULES.list[locale]}</span>
+          <span>{t(RULES.list)}</span>
         </li>
         <li>
           <span class="flg-strip flg-strip--one" aria-hidden="true">
@@ -157,7 +157,7 @@ export default function FleetGuide({ locale }: GuideProps) {
               <Wave />
             </Patch>
           </span>
-          <span>{RULES.water[locale]}</span>
+          <span>{t(RULES.water)}</span>
         </li>
       </ul>
     </>

@@ -101,19 +101,13 @@ function Rule({ strip: { s, up, over = 0, look } }: { strip: Strip }) {
   );
 }
 
-export default function HanoiGuide({ locale }: GuideProps) {
+export default function HanoiGuide({ t }: GuideProps) {
   return (
     <>
-      <DragDemo
-        locale={locale}
-        text={TEXT}
-        taps={TAPS}
-        kinds={KINDS}
-        bands={PAUSE}
-      >
+      <DragDemo t={t} text={TEXT} taps={TAPS} kinds={KINDS} bands={PAUSE}>
         <div class="hanoig-demo">
           <div class="hanoig-goal">
-            <span>{locale === "vi" ? "Đích" : "Goal"}</span>
+            <span>{t({ en: "Goal", vi: "Đích" })}</span>
             <Picture s={DEMO.goal} />
           </div>
           <svg
@@ -186,7 +180,7 @@ export default function HanoiGuide({ locale }: GuideProps) {
         {RULES.map(({ text, strip }) => (
           <li key={text.en}>
             <Rule strip={strip} />
-            <span>{text[locale]}</span>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>
