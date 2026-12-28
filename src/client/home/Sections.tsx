@@ -11,7 +11,7 @@ import { BLIND } from "../level/verdict.ts";
 import { useGame, useMe } from "../store/game.ts";
 import { isRecord } from "../store/guest.ts";
 import { setPrefs, usePrefs } from "../store/prefs.ts";
-import { clientTypes } from "../types/registry.ts";
+import { clientTypes, typesByName } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { ThreeDChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
@@ -135,9 +135,6 @@ export function Greeting() {
 const ADD_TYPE =
   "https://github.com/Coprimal/brainful/blob/main/CONTRIBUTING.md#add-a-puzzle-type";
 
-/** Newest type first: the registry lists types in the order they were added. */
-const TYPES = Object.entries(clientTypes).reverse();
-
 /**
  * Keeps the page tall enough for where it is scrolled to: with fewer cards the
  * browser would move the view up. Call before the cards change.
@@ -153,8 +150,8 @@ function releaseView() {
 }
 
 /**
- * One card per puzzle type: how far the player is and what is new. The switch
- * leaves only the 3D ones, the search those with a name like it.
+ * One card per puzzle type, by name: how far the player is and what is new.
+ * The switch leaves only the 3D ones, the search those with a name like it.
  */
 export function TypeCards({ levels }: { levels: Levels }) {
   const t = useT();
@@ -166,7 +163,8 @@ export function TypeCards({ levels }: { levels: Levels }) {
   const input = useRef<HTMLInputElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => releaseView, []);
-  const offered = only3d ? TYPES.filter(([, type]) => type.is3d) : TYPES;
+  const types = typesByName(locale);
+  const offered = only3d ? types.filter(([, type]) => type.is3d) : types;
   const named = searchNames(offered, query, ([, type]) => type.name[locale]);
   // Nothing in the player's language: maybe a name in another one
   const shown =
@@ -435,7 +433,7 @@ export function SiteStats({ levels }: { levels: Levels }) {
   if (!levels) return null;
   const stats = [
     [levels.length, "home.levels"],
-    [TYPES.length, "home.kinds"],
+    [Object.keys(clientTypes).length, "home.kinds"],
     [levels.filter(isNew).length, "home.newLevels"],
     [players, "home.players"],
   ] as const;

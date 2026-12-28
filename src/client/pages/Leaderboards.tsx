@@ -8,7 +8,7 @@ import { addMessages, useLocale, useT } from "../i18n";
 import type { Me } from "../store/account.ts";
 import { useMe } from "../store/game.ts";
 import { isRecord } from "../store/guest.ts";
-import { clientType, clientTypes } from "../types/registry.ts";
+import { clientType, typesByName } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { pageOf } from "../ui/Pager";
 import { TabTitle } from "../ui/TabTitle";
@@ -180,10 +180,10 @@ export function Leaderboards() {
   );
 }
 
-/** Newest first, as on Home. */
-const TYPES = Object.entries(clientTypes).reverse();
-
-/** Every type or one of them: its tile, its name in the tooltip. */
+/**
+ * Every type or one of them, by name as on Home: its tile, its name in the
+ * tooltip.
+ */
 function Types({ tab, type }: { tab: string; type?: string }) {
   const t = useT();
   const locale = useLocale();
@@ -205,7 +205,7 @@ function Types({ tab, type }: { tab: string; type?: string }) {
       >
         {t("boards.allTypes")}
       </a>
-      {TYPES.map(([id, { art: Art, name }]) => (
+      {typesByName(locale).map(([id, { art: Art, name }]) => (
         <a
           key={id}
           class="boards__type"

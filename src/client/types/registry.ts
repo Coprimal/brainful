@@ -234,6 +234,14 @@ export const clientTypes = {
   gates,
 } satisfies Record<string, ClientType>;
 
+/** Every type with its id, by name in the alphabet of the locale. */
+export function typesByName(locale: Locale): [string, ClientType][] {
+  const { compare } = new Intl.Collator(locale);
+  return Object.entries<ClientType>(clientTypes).sort(([, a], [, b]) =>
+    compare(a.name[locale], b.name[locale]),
+  );
+}
+
 /** Own keys only, so a level `type` like "toString" is unknown, not a crash. */
 export function clientType(type: string): ClientType | undefined {
   return Object.hasOwn(clientTypes, type)

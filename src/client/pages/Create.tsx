@@ -26,7 +26,7 @@ import { useLocale, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import { type ShareData, ShareSheet, systemShare } from "../level/Share";
 import "../shop/shop.css";
-import { type ClientType, clientType, clientTypes } from "../types/registry.ts";
+import { type ClientType, clientType, typesByName } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { DifficultyChip } from "../ui/Chip";
 import type { IconName } from "../ui/Icon";
@@ -112,16 +112,15 @@ function useMyLevels(player: string) {
   return { entries, failed, load, change };
 }
 
-const EDITABLE = Object.entries<ClientType>(clientTypes).flatMap(
-  ([id, { editor, ...type }]) => (editor ? [{ id, editor, ...type }] : []),
-);
-
 function MyLevels({ player }: { player: string }) {
   const t = useT();
   const locale = useLocale();
   const { entries, failed, load, change } = useMyLevels(player);
   const { busy, make } = useNewDraft();
   const word = t("create.untitled");
+  const editable = typesByName(locale).flatMap(([id, { editor, ...type }]) =>
+    editor ? [{ id, editor, ...type }] : [],
+  );
   const [deleting, setDeleting] = useState<Entry | null>(null);
   const [takingDown, setTakingDown] = useState<Entry | null>(null);
   const [sharing, setSharing] = useState<ShareData | null>(null);
@@ -162,11 +161,11 @@ function MyLevels({ player }: { player: string }) {
     <>
       <section class="home__part">
         <h2 class="section-title">{t("create.new")}</h2>
-        {EDITABLE.length === 0 ? (
+        {editable.length === 0 ? (
           <p class="note">{t("create.soon")}</p>
         ) : (
           <div class="tcards">
-            {EDITABLE.map(({ id, editor, name, accent, art: Art }) => (
+            {editable.map(({ id, editor, name, accent, art: Art }) => (
               <div key={id} class="create__type">
                 <button
                   type="button"
