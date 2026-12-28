@@ -220,7 +220,12 @@ export function useNames(): (code: string) => string {
   return useMemo(() => {
     if (isLocale(language))
       return (code) => NAMES.get(code)?.[language] ?? code;
-    const names = new Intl.DisplayNames(language, { type: "region" });
-    return (code) => names.of(code.toUpperCase()) ?? code;
+    const type = "region";
+    const names = new Intl.DisplayNames(language, { type });
+    // Of Palestine only the short name says the same as ours. The short names
+    // of a few others are letters ("US").
+    const short = new Intl.DisplayNames(language, { type, style: "short" });
+    return (code) =>
+      (code === "ps" ? short : names).of(code.toUpperCase()) ?? code;
   }, [language]);
 }
