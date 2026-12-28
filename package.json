@@ -20,6 +20,8 @@
     "db:local": "node scripts/d1-local.ts",
     "db:seed": "node scripts/seed-players.ts",
     "iq:report": "node scripts/iq-report.ts",
+    "lang:check": "node scripts/lang-check.ts",
+    "lang:list": "node scripts/lang-list.ts",
     "levels:check": "node scripts/check-levels.ts",
     "levels:export": "node scripts/export-levels.ts",
     "levels:load": "node scripts/load-levels.ts",
