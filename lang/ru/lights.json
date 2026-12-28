@@ -1,0 +1,23 @@
+{
+  "lights.board|Lanterns board": "Поле \"Фонарики\"",
+  "lights.cell|Row {row}, column {col}": "Ряд {row}, столбец {col}",
+  "lights.lit|lit": "горит",
+  "lights.dark|dark": "не горит",
+  "lights.goalLit|goal lit": "в цели горит",
+  "lights.goalDark|goal dark": "в цели не горит",
+  "lights.goal|Goal": "Цель",
+  "lights.taps|Taps: {n}": "Нажатия: {n}",
+  "lights.left|{n} taps left": "Осталось: {n}",
+  "lights.leftOne|1 tap left": "Осталось: 1",
+  "lights.cap|No taps left. Undo or reset to try again.": "Нажатий больше нет. Отмени ход или начни заново.",
+  "lights.stuck|The goal can't be reached with the taps left. Undo or reset.": "Оставшихся нажатий не хватит до цели. Отмени ход или начни заново.",
+  "A tap flips a lantern and its four neighbours": "Нажатие переключает фонарик и четырёх его соседей",
+  "Light the board to match the goal": "Зажги фонарики так, как в цели",
+  "Tap a lantern to flip it and its neighbours.": "Нажми на фонарик, чтобы переключить его и соседей.",
+  "Move between lanterns": "Переходить по фонарикам",
+  "Flip the lantern": "Переключить фонарик",
+  "Take the last tap back": "Отменить последнее нажатие",
+  "Switch every lantern off, like the picture.": "Погаси все фонарики, как на картинке.",
+  "Tap the lanterns until the board matches the picture, within the taps you have.": "Нажимай на фонарики, пока поле не станет как на картинке. Число нажатий ограничено.",
+  "Tap the lanterns until the board matches the picture.": "Нажимай на фонарики, пока поле не станет как на картинке."
+}

@@ -1,0 +1,16 @@
+{
+  "mirror.board|Symmetry board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "Поле \"Симметрия\". Цифра выбирает деталь, R поворачивает её, стрелки двигают, Enter ставит, Delete убирает, Backspace отменяет ход.",
+  "mirror.count|{n} of {total} pieces in place": "Деталей на месте: {n} из {total}",
+  "mirror.wait|All pieces in place, no mirror line yet": "Все детали на месте, оси симметрии пока нет",
+  "mirror.solved|The shape has a mirror line": "У фигуры есть ось симметрии",
+  "mirror.at|Piece {k}, row {row}, column {col}": "Деталь {k}, ряд {row}, столбец {col}",
+  "mirror.fits|fits": "подходит",
+  "mirror.not|does not fit": "не подходит",
+  "mirror.apart|Almost: every piece has to touch the others along a side.": "Почти: каждая деталь должна касаться других стороной.",
+  "mirror.back|With that piece there, no mirror line is possible, so the hint took it off.": "С этой деталью там оси симметрии не получится, поэтому подсказка её убрала.",
+  "mirror.other|The hint took a piece off to try another way.": "Подсказка убрала деталь, чтобы попробовать по-другому.",
+  "A mirror line splits a shape into two matching halves.": "Ось симметрии делит фигуру на две зеркальные половины.",
+  "Use every piece. They touch along sides, not only at corners.": "Используй все детали. Они касаются сторонами, а не только углами.",
+  "One mirror line is enough: upright, flat or slanted.": "Достаточно одной оси: вертикальной, горизонтальной или наклонной.",
+  "Join all the pieces into one shape that has a mirror line.": "Сложи из всех деталей одну фигуру с осью симметрии."
+}

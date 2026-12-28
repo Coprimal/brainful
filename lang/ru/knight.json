@@ -1,0 +1,21 @@
+{
+  "knight.board|Knight's Tour board. Arrow keys go through the squares the knight can jump to, Enter jumps, Backspace takes the last jump back.": "Поле \"Ход конём\". Стрелки перебирают клетки, куда может прыгнуть конь, Enter делает прыжок, Backspace отменяет последний прыжок.",
+  "knight.square|Row {row}, column {col}": "Ряд {row}, столбец {col}",
+  "knight.here|the knight is here": "конь здесь",
+  "knight.way|the knight can jump here": "сюда конь может прыгнуть",
+  "knight.been|number {n} of the tour": "пройдено, номер {n}",
+  "knight.empty|not visited yet": "ещё не пройдено",
+  "knight.left|{n} squares left": "Осталось клеток: {n}",
+  "knight.leftOne|1 square left": "Осталась 1 клетка",
+  "knight.done|Every square is visited": "Все клетки пройдены",
+  "knight.stuck|No jump left from here. Undo or reset.": "Отсюда прыгнуть некуда. Отмени ход или начни заново.",
+  "knight.back|The rest can't be reached from there, so the hint went back.": "Оттуда остальные клетки не обойти, поэтому подсказка вернулась назад.",
+  "The knight jumps two squares straight, then one to the side.": "Конь прыгает на две клетки прямо и на одну вбок.",
+  "It jumps over a dark block, but never lands on it.": "Он перепрыгивает тёмный блок, но не встаёт на него.",
+  "The dots are where it can jump. Land on each square once.": "Точки показывают, куда можно прыгнуть. На каждую клетку встань один раз.",
+  "No dot, but squares left? Undo and try another way.": "Точек нет, а клетки остались? Отмени ход и попробуй другой путь.",
+  "Tap a dot to jump there. Visit every square.": "Нажми на точку, чтобы прыгнуть туда. Обойди все клетки.",
+  "Go through the dots": "Переходить по точкам",
+  "Jump there": "Прыгнуть туда",
+  "Move the knight so that it lands on every square exactly once.": "Проведи коня так, чтобы он встал на каждую клетку ровно один раз."
+}

@@ -1,0 +1,20 @@
+{
+  "fleet.board|Fleet board": "Поле \"Флот\"",
+  "fleet.cell|Row {row}, column {col}": "Ряд {row}, столбец {col}",
+  "fleet.number|number {n}": "число {n}",
+  "fleet.ship|ship": "корабль",
+  "fleet.water|water": "вода",
+  "fleet.empty|empty": "пусто",
+  "fleet.clash|wrong": "неверно",
+  "fleet.list|Ships to find": "Найди корабли",
+  "fleet.length|Ship of {n}": "Корабль длиной {n}",
+  "fleet.found|found": "найден",
+  "Tap to mark ships; tap again to mark water.": "Нажми на клетку: корабль. Ещё раз: вода.",
+  "A number counts the ship cells around it, and is water itself.": "Число показывает, сколько вокруг клеток с кораблями. Под ним вода.",
+  "Ships never touch each other, not even at a corner.": "Корабли не касаются друг друга, даже углами.",
+  "Ships are straight. Find every one drawn under the board.": "Корабли прямые. Найди все, что нарисованы под полем.",
+  "A wave is only your note for water, never needed.": "Волной можно отметить воду, но это не обязательно.",
+  "Ship, water, then empty": "Корабль, вода, потом пусто",
+  "Mark the cell as water": "Отметить клетку как воду",
+  "Find the ships. A number counts the ship cells around it.": "Найди корабли. Число показывает, сколько вокруг него клеток с кораблями."
+}

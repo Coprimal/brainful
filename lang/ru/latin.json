@@ -1,0 +1,13 @@
+{
+  "latin.board|More or Less board": "Поле \"Больше или меньше\"",
+  "latin.more|larger than row {row}, column {col}": "больше, чем ряд {row}, столбец {col}",
+  "latin.less|smaller than row {row}, column {col}": "меньше, чем ряд {row}, столбец {col}",
+  "Sign": "Знак",
+  "Every row and column holds each number once.": "В каждом ряду и столбце каждое число стоит один раз.",
+  "3 is larger than 1: the open side faces the larger number.": "3 больше 1: открытая сторона смотрит на большее число.",
+  "2 is smaller than 4: the tip points at the smaller number.": "2 меньше 4: острый конец указывает на меньшее число.",
+  "Write a number, up to the board's size": "Ввести число, не больше размера поля",
+  "Fill each row and column with 1 to 4 once, so that every sign is true.": "Расставь числа от 1 до 4 по одному разу в каждом ряду и столбце так, чтобы все знаки были верны.",
+  "Fill each row and column with 1 to 6 once, so that every sign is true.": "Расставь числа от 1 до 6 по одному разу в каждом ряду и столбце так, чтобы все знаки были верны.",
+  "Fill each row and column with 1 to 5 once, so that every sign is true.": "Расставь числа от 1 до 5 по одному разу в каждом ряду и столбце так, чтобы все знаки были верны."
+}
