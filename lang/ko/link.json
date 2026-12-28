@@ -1,0 +1,18 @@
+{
+  "link.board|Color Pairs board": "\"색깔 잇기\" 보드",
+  "link.cell|Row {row}, column {col}": "{row}행 {col}열",
+  "link.dot|dot of pair {n}": "{n}번 짝의 점",
+  "link.line|line of pair {n}": "{n}번 짝의 선",
+  "link.empty|empty": "비어 있음",
+  "link.left|{n} cells left": "남은 칸: {n}개",
+  "link.leftOne|1 cell left": "남은 칸: 1개",
+  "link.done|Every cell is used": "모든 칸을 지났어요",
+  "link.warn|Every cell must be used: {n} left": "모든 칸을 지나야 해요: 남은 칸 {n}개",
+  "Join the two dots of each pair, never diagonally": "짝마다 두 점을 대각선 없이 이으세요",
+  "Every cell must be used: go round if cells are left": "모든 칸을 지나야 하니, 칸이 남으면 돌아서 가세요",
+  "Drag from dot to dot. A line drawn over another cuts it.": "점에서 점까지 드래그하세요. 다른 선 위로 그리면 그 선이 잘려요.",
+  "Move, or draw the line": "이동 또는 선 그리기",
+  "Take up a line, or let go": "선 잡기 또는 놓기",
+  "Take back the last line": "마지막 선 되돌리기",
+  "Join each pair of dots with a line. Lines never meet, and every cell is used.": "짝마다 두 점을 선으로 이으세요. 선끼리는 만나지 않고, 모든 칸을 지나야 해요."
+}

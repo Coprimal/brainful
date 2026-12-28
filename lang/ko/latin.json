@@ -1,0 +1,13 @@
+{
+  "latin.board|More or Less board": "\"크거나 작거나\" 보드",
+  "latin.more|larger than row {row}, column {col}": "{row}행 {col}열보다 큼",
+  "latin.less|smaller than row {row}, column {col}": "{row}행 {col}열보다 작음",
+  "Sign": "부등호",
+  "Every row and column holds each number once.": "가로줄과 세로줄마다 각 숫자가 한 번씩 들어가요.",
+  "3 is larger than 1: the open side faces the larger number.": "3은 1보다 커요. 벌어진 쪽이 큰 숫자를 향해요.",
+  "2 is smaller than 4: the tip points at the smaller number.": "2는 4보다 작아요. 뾰족한 쪽이 작은 숫자를 향해요.",
+  "Write a number, up to the board's size": "숫자 입력 (보드 크기까지)",
+  "Fill each row and column with 1 to 4 once, so that every sign is true.": "가로줄과 세로줄마다 1~4를 한 번씩 넣어서 모든 부등호가 맞게 하세요.",
+  "Fill each row and column with 1 to 6 once, so that every sign is true.": "가로줄과 세로줄마다 1~6을 한 번씩 넣어서 모든 부등호가 맞게 하세요.",
+  "Fill each row and column with 1 to 5 once, so that every sign is true.": "가로줄과 세로줄마다 1~5를 한 번씩 넣어서 모든 부등호가 맞게 하세요."
+}

@@ -1,0 +1,15 @@
+{
+  "labyrinth.board|Classic Maze board. Arrow keys or W, A, S, D draw the line; going back rubs it out; Backspace takes back the last move.": "\"클래식 미로\" 보드예요. 방향키나 W, A, S, D 키로 선을 그려요. 되돌아가면 선이 지워지고, Backspace로 한 번 되돌려요.",
+  "labyrinth.at|Row {row}, column {col}. Open: {open}.": "{row}행 {col}열. 열린 쪽: {open}.",
+  "labyrinth.U|up": "위",
+  "labyrinth.R|right": "오른쪽",
+  "labyrinth.D|down": "아래",
+  "labyrinth.L|left": "왼쪽",
+  "Draw a line through the maze, from the entrance to the exit.": "미로의 입구에서 출구까지 선을 그리세요.",
+  "Go in where an arrow points in, out where one points out.": "화살표가 안쪽을 향하는 곳이 입구, 바깥쪽을 향하는 곳이 출구예요.",
+  "Walls stop you. There is exactly one way through.": "벽은 지나갈 수 없어요. 출구로 가는 길은 딱 하나예요.",
+  "A dead end? Go back, and the line rubs itself out.": "막다른 길인가요? 되돌아가면 선이 저절로 지워져요.",
+  "Tap a cell straight ahead to go there at once.": "앞으로 곧게 이어진 칸을 누르면 그리로 바로 가요.",
+  "One step; hold to go on": "한 걸음, 길게 누르면 계속",
+  "Find the way from the entrance to the exit.": "입구에서 출구까지 가는 길을 찾으세요."
+}

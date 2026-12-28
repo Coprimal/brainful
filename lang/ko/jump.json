@@ -1,0 +1,17 @@
+{
+  "jump.board|Leaps board. Arrow keys or W, A, S, D leap that way; Backspace takes the last leap back.": "\"껑충 뛰기\" 보드예요. 방향키나 W, A, S, D 키로 그쪽으로 뛰고, Backspace로 마지막 점프를 되돌려요.",
+  "jump.here|Row {row}, column {col}. Leap length here: {n}.": "{row}행 {col}열. 여기서 뛰는 거리: {n}칸.",
+  "jump.goal|You are on the flag": "깃발에 도착했어요",
+  "jump.way|Leap to row {row}, column {col}": "{row}행 {col}열로 뛰기",
+  "jump.dead|No way to finish from here. Undo or reset.": "여기서는 끝낼 수 없어요. 되돌리거나 초기화하세요.",
+  "jump.back|The flag can't be reached from there, so the hint went back.": "거기서는 깃발까지 갈 수 없어서 힌트가 되돌아갔어요.",
+  "The number on the piece says how many cells it leaps.": "말에 적힌 숫자는 한 번에 뛰는 칸의 수예요.",
+  "It leaps over any cell. It can't land on an empty one.": "어떤 칸이든 뛰어넘을 수 있지만, 빈칸에는 착지할 수 없어요.",
+  "It must land on the flag. Leaping over it does not count.": "깃발에 딱 착지해야 해요. 깃발을 뛰어넘으면 클리어가 아니에요.",
+  "Cells you have used are tinted. You can use them again.": "지나온 칸은 색이 칠해져요. 다시 가도 괜찮아요.",
+  "Tap a marked cell to leap there. Reach the flag.": "표시된 칸을 누르면 그리로 뛰어요. 깃발까지 가세요.",
+  "Leap that way": "그쪽으로 뛰기",
+  "The same": "방향키와 같음",
+  "Take the last leap back": "마지막 점프 되돌리기",
+  "Leap by the numbers to reach the flag.": "숫자만큼 뛰어서 깃발까지 가세요."
+}

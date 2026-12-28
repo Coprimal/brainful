@@ -1,0 +1,16 @@
+{
+  "mirror.board|Symmetry board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "\"대칭\" 보드예요. 숫자 키로 조각을 고르고, R로 돌리고, 방향키로 옮기고, Enter로 내려놓고, Delete로 빼고, Backspace로 되돌려요.",
+  "mirror.count|{n} of {total} pieces in place": "제자리에 있는 조각: {total}개 중 {n}개",
+  "mirror.wait|All pieces in place, no mirror line yet": "조각을 모두 놓았지만 아직 대칭축이 없어요",
+  "mirror.solved|The shape has a mirror line": "모양에 대칭축이 있어요",
+  "mirror.at|Piece {k}, row {row}, column {col}": "{k}번 조각, {row}행 {col}열",
+  "mirror.fits|fits": "맞음",
+  "mirror.not|does not fit": "맞지 않음",
+  "mirror.apart|Almost: every piece has to touch the others along a side.": "거의 다 됐어요. 모든 조각이 변끼리 닿아야 해요.",
+  "mirror.back|With that piece there, no mirror line is possible, so the hint took it off.": "그 조각을 거기 두면 대칭축이 생길 수 없어서 힌트가 그 조각을 뺐어요.",
+  "mirror.other|The hint took a piece off to try another way.": "다른 방법을 해 보려고 힌트가 조각 하나를 뺐어요.",
+  "A mirror line splits a shape into two matching halves.": "대칭축은 모양을 거울처럼 똑같은 반쪽 두 개로 나눠요.",
+  "Use every piece. They touch along sides, not only at corners.": "조각을 모두 쓰세요. 꼭짓점만이 아니라 변끼리 닿아야 해요.",
+  "One mirror line is enough: upright, flat or slanted.": "대칭축은 하나면 충분해요. 세로, 가로, 비스듬히 모두 괜찮아요.",
+  "Join all the pieces into one shape that has a mirror line.": "모든 조각을 붙여서 대칭축이 있는 모양 하나를 만드세요."
+}

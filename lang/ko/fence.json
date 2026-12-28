@@ -1,0 +1,21 @@
+{
+  "fence.board|Loop board. Arrow keys move between cells; W, A, S, D mark the cell's top, left, bottom and right side: line, cross, empty. Backspace undoes.": "\"고리 그리기\" 보드예요. 방향키로 칸 사이를 이동하고, W, A, S, D 키로 칸의 위쪽, 왼쪽, 아래쪽, 오른쪽 변을 선, ✕ 표시, 비어 있음 순으로 바꿔요. Backspace로 되돌려요.",
+  "fence.cell|Row {row}, column {col}": "{row}행 {col}열",
+  "fence.clue|number {n}": "숫자 {n}",
+  "fence.lines|lines: {sides}": "선: {sides}",
+  "fence.crosses|crosses: {sides}": "✕ 표시: {sides}",
+  "fence.side0|top": "위쪽",
+  "fence.side1|right": "오른쪽",
+  "fence.side2|bottom": "아래쪽",
+  "fence.side3|left": "왼쪽",
+  "fence.count|{n} of {total} numbers right": "맞은 숫자: {total}개 중 {n}개",
+  "3 means three sides of that cell have a line.": "3은 그 칸의 변 세 개에 선이 있다는 뜻이에요.",
+  "0: no lines around it. No number: any number of lines.": "0이면 둘레에 선이 없어요. 숫자가 없으면 선이 몇 개든 괜찮아요.",
+  "Three lines at one dot is wrong: the loop never forks.": "한 점에 선 세 개가 모이면 안 돼요. 고리는 갈라지지 않아요.",
+  "Tap a side to switch: line, ✕, empty.": "변을 누르면 선, ✕, 비어 있음 순으로 바뀌어요.",
+  "✕ is only your note for \"no line\", never needed.": "✕는 \"선 없음\"이라는 메모일 뿐이에요. 안 써도 돼요.",
+  "Tap or drag between dots to draw one closed loop.": "점과 점 사이를 누르거나 드래그해서 닫힌 고리 하나를 그리세요.",
+  "Mark the top, left, bottom, right side": "위쪽, 왼쪽, 아래쪽, 오른쪽 변 표시하기",
+  "Take the last mark back": "마지막 표시 되돌리기",
+  "Draw one closed loop. A number is how many sides of its cell are on it.": "닫힌 고리 하나를 그리세요. 숫자는 그 칸의 변 중 고리에 들어가는 변의 개수예요."
+}

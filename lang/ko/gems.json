@@ -1,0 +1,17 @@
+{
+  "gems.board|Gems board": "\"보석\" 보드",
+  "gems.cell|Row {row}, column {col}, region {region}": "{row}행 {col}열, 구역 {region}",
+  "gems.empty|empty": "비어 있음",
+  "gems.dot|marked no gem": "보석 없음 표시",
+  "gems.gem|gem": "보석",
+  "gems.clash|breaks a rule": "규칙에 어긋남",
+  "One gem in each row and each column": "가로줄과 세로줄마다 보석이 하나씩 있어요",
+  "One gem in each color region": "색 구역마다 보석이 하나씩 있어요",
+  "Gems never touch, not even diagonally": "보석끼리는 대각선으로도 닿지 않아요",
+  "Tap once for a dot (no gem), twice for a gem": "한 번 누르면 점(보석 없음), 두 번 누르면 보석이에요",
+  "Tap a cell to switch: empty, dot, gem; drag to mark dots.": "칸을 누르면 빈칸, 점, 보석 순으로 바뀌고, 드래그하면 점이 찍혀요.",
+  "Switch: empty, dot, gem": "빈칸, 점, 보석 순으로 바꾸기",
+  "Gem": "보석",
+  "Dot": "점",
+  "Place one gem in each row, column and color region; gems never touch, not even diagonally.": "가로줄, 세로줄, 색 구역마다 보석을 하나씩 놓으세요. 보석끼리는 대각선으로도 닿으면 안 돼요."
+}

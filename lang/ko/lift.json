@@ -1,0 +1,17 @@
+{
+  "lift.board|Lifts board. Arrow keys or W, A, S, D walk one step and push; Backspace takes your last move back.": "\"리프트\" 보드예요. 방향키나 W, A, S, D 키로 한 걸음 걷거나 상자를 밀고, Backspace로 한 번 되돌려요.",
+  "lift.walk|Walked.": "걸었어요.",
+  "lift.push|Pushed crate {n}.": "{n}번 상자를 밀었어요.",
+  "lift.p.up|The lifts with a diamond went up.": "마름모 표시 리프트가 올라갔어요.",
+  "lift.p.down|The lifts with a diamond went down.": "마름모 표시 리프트가 내려갔어요.",
+  "lift.q.up|The lifts with a ring went up.": "동그라미 표시 리프트가 올라갔어요.",
+  "lift.q.down|The lifts with a ring went down.": "동그라미 표시 리프트가 내려갔어요.",
+  "lift.at|You: row {row}, column {col}, height {z}.": "내 위치: {row}행 {col}열, 높이 {z}.",
+  "On a plate you hold up the lifts with its sign.": "발판을 밟고 있으면 같은 표시의 리프트가 올라가 있어요.",
+  "Step off the plate, and they sink again.": "발판에서 내려오면 리프트가 다시 내려가요.",
+  "A crate on the plate holds them up for you.": "발판 위에 상자를 두면 리프트가 계속 올라가 있어요.",
+  "First you step, then the lifts move, you with them.": "먼저 내가 걷고, 그다음 리프트가 나를 태우고 움직여요.",
+  "Each plate moves the lifts with its own sign only.": "발판은 같은 표시의 리프트만 움직여요.",
+  "Here the lifts go up two steps at once.": "여기서는 리프트가 한 번에 두 단씩 올라가요.",
+  "Keep something on a plate, and the lifts of its sign stay up. Reach the flag.": "발판 위에 무언가 있는 동안에는 같은 표시의 리프트가 올라가 있어요. 깃발까지 가세요."
+}
