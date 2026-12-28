@@ -1,0 +1,21 @@
+{
+  "knight.board|Knight's Tour board. Arrow keys go through the squares the knight can jump to, Enter jumps, Backspace takes the last jump back.": "\"马踏棋盘\"棋盘。按方向键在马能跳到的格子间切换，按 Enter 跳过去，按 Backspace 撤销上一次跳跃。",
+  "knight.square|Row {row}, column {col}": "第 {row} 行，第 {col} 列",
+  "knight.here|the knight is here": "马在这里",
+  "knight.way|the knight can jump here": "马可以跳到这里",
+  "knight.been|number {n} of the tour": "走过的第 {n} 格",
+  "knight.empty|not visited yet": "还没走过",
+  "knight.left|{n} squares left": "还剩 {n} 格",
+  "knight.leftOne|1 square left": "还剩 1 格",
+  "knight.done|Every square is visited": "所有格子都走过了",
+  "knight.stuck|No jump left from here. Undo or reset.": "从这里已经无处可跳。请撤销或重来。",
+  "knight.back|The rest can't be reached from there, so the hint went back.": "从那里走不完剩下的格子，所以提示往回退了。",
+  "The knight jumps two squares straight, then one to the side.": "马先直走两格，再向旁边走一格。",
+  "It jumps over a dark block, but never lands on it.": "马可以跳过深色方块，但不能落在上面。",
+  "The dots are where it can jump. Land on each square once.": "圆点是马能跳到的地方。每个格子只能落一次。",
+  "No dot, but squares left? Undo and try another way.": "没有圆点，却还有格子没走？撤销后换条路线试试。",
+  "Tap a dot to jump there. Visit every square.": "点圆点就能跳过去。走遍所有格子。",
+  "Go through the dots": "在圆点间切换",
+  "Jump there": "跳到那里",
+  "Move the knight so that it lands on every square exactly once.": "移动马，让它在每个格子上都正好落一次。"
+}

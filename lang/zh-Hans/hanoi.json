@@ -1,0 +1,20 @@
+{
+  "hanoi.board|Tower of Hanoi board. 1 to 3, or arrow keys and Space, pick a peg. Its top disc moves at once when it has one place to go to; with two, pick the peg to put it on. Escape puts it back, Backspace takes the last move back.": "\"汉诺塔\"棋盘。按数字键 1 到 3，或按方向键和空格键，选择柱子。最上面的圆盘只有一处可放时会立即移动；有两处时，再选择要放的柱子。按 Escape 放回圆盘，按 Backspace 撤销上一步。",
+  "hanoi.peg|peg {peg}: {discs}": "{peg} 号柱子：{discs}",
+  "hanoi.none|empty": "空",
+  "hanoi.lifted|Disc {disc} is lifted.": "已拿起 {disc} 号圆盘。",
+  "hanoi.refused|Disc {disc} can't lie on a smaller disc.": "{disc} 号圆盘不能放在比它小的圆盘上。",
+  "hanoi.moves|Moves: {n}": "步数：{n}",
+  "hanoi.fewest|Fewest possible: {n}": "最少步数：{n}",
+  "hanoi.full|That is as many moves as fit. Take some back, or start over.": "步数已达上限。请撤销几步，或重来。",
+  "hanoi.back|Too many moves by now, so the hint went back to the start.": "步数太多了，所以提示回到了开头。",
+  "Only the top disc of a peg can move.": "每根柱子只有最上面的圆盘能移动。",
+  "A disc never lies on a smaller one.": "大圆盘不能放在小圆盘上。",
+  "Two places to go? Choose one of the dashed outlines.": "有两处可放？选择其中一个虚线轮廓。",
+  "A tick: this disc is in its place, as in the goal.": "对勾：这个圆盘已经到位，和目标一致。",
+  "Tap or drag discs to other pegs until they match the goal.": "点或拖动圆盘，把它们移到其他柱子上，直到和目标一致。",
+  "Move the top disc of that peg": "移动那根柱子最上面的圆盘",
+  "Move the disc there": "移动那里的圆盘",
+  "Put the lifted disc back": "放回拿起的圆盘",
+  "Move the discs until they match the goal.": "移动圆盘，直到和目标一致。"
+}

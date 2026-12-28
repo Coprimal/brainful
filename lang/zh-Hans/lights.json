@@ -1,0 +1,23 @@
+{
+  "lights.board|Lanterns board": "\"灯笼\"棋盘",
+  "lights.cell|Row {row}, column {col}": "第 {row} 行，第 {col} 列",
+  "lights.lit|lit": "亮",
+  "lights.dark|dark": "灭",
+  "lights.goalLit|goal lit": "目标：亮",
+  "lights.goalDark|goal dark": "目标：灭",
+  "lights.goal|Goal": "目标",
+  "lights.taps|Taps: {n}": "点击次数：{n}",
+  "lights.left|{n} taps left": "还能点 {n} 次",
+  "lights.leftOne|1 tap left": "还能点 1 次",
+  "lights.cap|No taps left. Undo or reset to try again.": "点击次数用完了。请撤销或重来。",
+  "lights.stuck|The goal can't be reached with the taps left. Undo or reset.": "剩下的次数已经无法达到目标。请撤销或重来。",
+  "A tap flips a lantern and its four neighbours": "点一个灯笼，它和上下左右四个灯笼都会切换亮灭",
+  "Light the board to match the goal": "让灯笼的亮灭和目标一致",
+  "Tap a lantern to flip it and its neighbours.": "点灯笼，切换它和相邻灯笼的亮灭。",
+  "Move between lanterns": "在灯笼间移动",
+  "Flip the lantern": "切换灯笼的亮灭",
+  "Take the last tap back": "撤销上一次点击",
+  "Switch every lantern off, like the picture.": "熄灭所有灯笼，和图中一样。",
+  "Tap the lanterns until the board matches the picture, within the taps you have.": "点灯笼，在限定次数内让棋盘和图中一样。",
+  "Tap the lanterns until the board matches the picture.": "点灯笼，直到棋盘和图中一样。"
+}

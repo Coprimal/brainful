@@ -1,0 +1,18 @@
+{
+  "link.board|Color Pairs board": "\"同色连线\"棋盘",
+  "link.cell|Row {row}, column {col}": "第 {row} 行，第 {col} 列",
+  "link.dot|dot of pair {n}": "第 {n} 对的圆点",
+  "link.line|line of pair {n}": "第 {n} 对的线",
+  "link.empty|empty": "空",
+  "link.left|{n} cells left": "还剩 {n} 格",
+  "link.leftOne|1 cell left": "还剩 1 格",
+  "link.done|Every cell is used": "所有格子都用上了",
+  "link.warn|Every cell must be used: {n} left": "每个格子都要用上：还剩 {n} 格",
+  "Join the two dots of each pair, never diagonally": "连接每一对的两个圆点，不能斜着连",
+  "Every cell must be used: go round if cells are left": "每个格子都要用上：有剩下的，就绕路经过",
+  "Drag from dot to dot. A line drawn over another cuts it.": "从圆点拖到圆点。画过另一条线，会把它切断。",
+  "Move, or draw the line": "移动，或画线",
+  "Take up a line, or let go": "拿起线，或放开",
+  "Take back the last line": "撤销上一条线",
+  "Join each pair of dots with a line. Lines never meet, and every cell is used.": "用线连接每一对圆点。线与线不能相碰，每个格子都要用上。"
+}

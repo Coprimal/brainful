@@ -1,0 +1,17 @@
+{
+  "lift.board|Lifts board. Arrow keys or W, A, S, D walk one step and push; Backspace takes your last move back.": "\"升降台\"棋盘。按方向键或 W、A、S、D 走一步或推箱子，按 Backspace 撤销上一步。",
+  "lift.walk|Walked.": "走了一步。",
+  "lift.push|Pushed crate {n}.": "推了 {n} 号箱子。",
+  "lift.p.up|The lifts with a diamond went up.": "带菱形的升降台升起了。",
+  "lift.p.down|The lifts with a diamond went down.": "带菱形的升降台降下了。",
+  "lift.q.up|The lifts with a ring went up.": "带圆环的升降台升起了。",
+  "lift.q.down|The lifts with a ring went down.": "带圆环的升降台降下了。",
+  "lift.at|You: row {row}, column {col}, height {z}.": "你：第 {row} 行，第 {col} 列，高度 {z}。",
+  "On a plate you hold up the lifts with its sign.": "站在踏板上，符号相同的升降台会保持升起。",
+  "Step off the plate, and they sink again.": "离开踏板，它们又会降下来。",
+  "A crate on the plate holds them up for you.": "箱子压在踏板上，就能替你让它们保持升起。",
+  "First you step, then the lifts move, you with them.": "你先走一步，升降台再动，并带着你一起升降。",
+  "Each plate moves the lifts with its own sign only.": "每个踏板只控制符号相同的升降台。",
+  "Here the lifts go up two steps at once.": "这一关的升降台一次升高两级。",
+  "Keep something on a plate, and the lifts of its sign stay up. Reach the flag.": "让踏板上一直有东西，符号相同的升降台就会保持升起。到达旗子。"
+}

@@ -1,0 +1,17 @@
+{
+  "gems.board|Gems board": "\"宝石\"棋盘",
+  "gems.cell|Row {row}, column {col}, region {region}": "第 {row} 行，第 {col} 列，区域 {region}",
+  "gems.empty|empty": "空",
+  "gems.dot|marked no gem": "已标为没有宝石",
+  "gems.gem|gem": "宝石",
+  "gems.clash|breaks a rule": "违反规则",
+  "One gem in each row and each column": "每行每列各有一颗宝石",
+  "One gem in each color region": "每个颜色区域有一颗宝石",
+  "Gems never touch, not even diagonally": "宝石互不相碰，斜着也不行",
+  "Tap once for a dot (no gem), twice for a gem": "点一次是圆点（没有宝石），点两次是宝石",
+  "Tap a cell to switch: empty, dot, gem; drag to mark dots.": "点格子来切换：空、圆点、宝石；拖动可以标记多个圆点。",
+  "Switch: empty, dot, gem": "切换：空、圆点、宝石",
+  "Gem": "放宝石",
+  "Dot": "标圆点",
+  "Place one gem in each row, column and color region; gems never touch, not even diagonally.": "在每行、每列和每个颜色区域各放一颗宝石；宝石互不相碰，斜着也不行。"
+}

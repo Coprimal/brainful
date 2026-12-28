@@ -1,0 +1,13 @@
+{
+  "latin.board|More or Less board": "\"比大小\"棋盘",
+  "latin.more|larger than row {row}, column {col}": "大于第 {row} 行，第 {col} 列的数字",
+  "latin.less|smaller than row {row}, column {col}": "小于第 {row} 行，第 {col} 列的数字",
+  "Sign": "符号",
+  "Every row and column holds each number once.": "每行每列里，每个数字各出现一次。",
+  "3 is larger than 1: the open side faces the larger number.": "3 大于 1：开口朝向较大的数字。",
+  "2 is smaller than 4: the tip points at the smaller number.": "2 小于 4：尖端指向较小的数字。",
+  "Write a number, up to the board's size": "填入数字，不超过棋盘大小",
+  "Fill each row and column with 1 to 4 once, so that every sign is true.": "填满棋盘，让每行每列里 1 到 4 各出现一次，并且每个大小符号都成立。",
+  "Fill each row and column with 1 to 6 once, so that every sign is true.": "填满棋盘，让每行每列里 1 到 6 各出现一次，并且每个大小符号都成立。",
+  "Fill each row and column with 1 to 5 once, so that every sign is true.": "填满棋盘，让每行每列里 1 到 5 各出现一次，并且每个大小符号都成立。"
+}
