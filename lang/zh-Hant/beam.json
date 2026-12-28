@@ -1,0 +1,17 @@
+{
+  "beam.board|Light Beam board. Arrow keys choose a pillar, Enter turns it.": "「光束」盤面。方向鍵選擇柱子，Enter 轉動柱子。",
+  "beam.at|Pillar in row {row}, column {col}.": "第 {row} 橫列，第 {col} 直行的柱子。",
+  "beam.lit|Crystals lit: {lit} of {all}.": "已點亮的水晶：{lit}/{all}。",
+  "Turn the pillars until the light reaches every crystal.": "轉動柱子，讓光照到每顆水晶。",
+  "Light goes into a tube and comes out of its other end.": "光從管子的一端進去，從另一端出來。",
+  "A mirror bends light too; an upright one on both sides.": "鏡子也會讓光轉彎；直立的鏡子兩面都能用。",
+  "A tube's side and a mirror's wooden back stop the light.": "管子的側面和鏡子的木頭背面會擋住光。",
+  "A tap turns the whole pillar, with everything on it.": "點一下，整根柱子和上面的所有東西都會一起轉動。",
+  "Light up every crystal; the light goes on through it.": "每顆水晶都要點亮；光會穿過水晶繼續前進。",
+  "A faint line is light behind something or inside a tube.": "淡淡的線是被遮住或在管子裡的光。",
+  "Turn the board to look behind a pillar.": "轉動盤面，看看柱子後面。",
+  "Choose a pillar": "選擇柱子",
+  "Turn the pillar": "轉動柱子",
+  "Turn the pillars until the light reaches the crystal.": "轉動柱子，讓光照到水晶。",
+  "Turn the pillars until the light reaches both crystals.": "轉動柱子，讓光照到兩顆水晶。"
+}

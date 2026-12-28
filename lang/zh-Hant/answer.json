@@ -1,0 +1,23 @@
+{
+  "answer.board|Mystery Number board. Type the missing number, Enter checks it; Backspace erases.": "「神祕數字」盤面。輸入缺少的數字，Enter 檢查，Backspace 清除。",
+  "answer.typed|Your number: {n}": "你的數字：{n}",
+  "answer.none|empty": "空白",
+  "answer.wrong|Not the right number.": "數字不對。",
+  "answer.A|circle": "圓形",
+  "answer.B|square": "方形",
+  "answer.C|triangle": "三角形",
+  "answer.D|diamond": "菱形",
+  "answer.E|star": "星形",
+  "answer.F|hexagon": "六邊形",
+  "answer.+|plus": "加",
+  "answer.-|minus": "減",
+  "answer.×|times": "乘以",
+  "answer.÷|divided by": "除以",
+  "answer.=|equals": "等於",
+  "answer.?|what": "多少",
+  "Work out each shape, type the missing number, then check it.": "算出每個圖形代表的數字，輸入缺少的數字，再按「檢查」。",
+  "Same shape, same whole number from 0 to 99: here, 4.": "相同的圖形代表相同的整數（0 到 99）：這裡是 4。",
+  "× and ÷ come before + and −.": "先乘除，後加減。",
+  "Check it": "檢查",
+  "Every shape is a number. Which number is missing?": "每個圖形都代表一個數字。缺少的是哪個數字？"
+}
