@@ -48,5 +48,7 @@
   "Choose a drop by its days": "Scegliere una goccia in base ai giorni",
   "Here is today's ink. Each day, a drop spreads by one cell up, down, left and right. Find the cell where each drop fell.": "Ecco l'inchiostro di oggi. Ogni giorno una goccia si allarga di una casella in su, in giù, a sinistra e a destra. Trova la casella dove è caduta ogni goccia.",
   "Five drops of ink fell, and each spreads by one cell a day in all four directions. Here is today's ink: find the cell where each drop fell. Ink from two drops can cover the same cell.": "Sono cadute cinque gocce d'inchiostro e ognuna si allarga di una casella al giorno in tutte e quattro le direzioni. Ecco l'inchiostro di oggi: trova la casella dove è caduta ogni goccia. L'inchiostro di due gocce può coprire la stessa casella.",
-  "Here is today's ink. Each day, a drop spreads by one cell in all four directions, but never through a wall. Find the cell where each of the three drops fell.": "Ecco l'inchiostro di oggi. Ogni giorno una goccia si allarga di una casella in tutte e quattro le direzioni, ma mai attraverso un muro. Trova la casella dove è caduta ognuna delle tre gocce."
+  "Here is today's ink. Each day, a drop spreads by one cell in all four directions, but never through a wall. Find the cell where each of the three drops fell.": "Ecco l'inchiostro di oggi. Ogni giorno una goccia si allarga di una casella in tutte e quattro le direzioni, ma mai attraverso un muro. Trova la casella dove è caduta ognuna delle tre gocce.",
+  "ink.far.1|1 cell": "1 casella",
+  "ink.far.n|{n} cells": "{n} caselle"
 }
