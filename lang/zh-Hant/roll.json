@@ -1,0 +1,13 @@
+{
+  "roll.board|Rolling Die board. Arrow keys or W, A, S, D roll the die one cell; Backspace takes it back.": "「滾骰子」盤面。方向鍵或 W、A、S、D 鍵把骰子滾動一格，Backspace 退回一步。",
+  "roll.die|{top} on top, {north} up, {south} down, {west} left, {east} right. {n} of {total} marks met.": "頂面 {top}，上方 {north}，下方 {south}，左方 {west}，右方 {east}。已完成的數字格：{n}/{total}。",
+  "Roll right, and the left side comes up on top.": "往右滾，左面就會翻到頂面。",
+  "A mark counts only with its own number on top.": "頂面的數字和數字格相同，才算完成。",
+  "Opposite sides add up to 7, the hidden one too.": "相對的兩面加起來是 7，看不見的底面也一樣。",
+  "The die cannot roll onto a dark cell.": "骰子不能滾到深色格子上。",
+  "Roll onto every mark, its number on top.": "滾到每個數字格上，而且頂面要是同一個數字。",
+  "Roll one cell": "滾動一格",
+  "Roll too": "同樣是滾動",
+  "Take the last roll back": "退回上一次滾動",
+  "Roll onto each mark, its number on top.": "滾到每個數字格上，而且頂面要是同一個數字。"
+}

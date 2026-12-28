@@ -1,0 +1,17 @@
+{
+  "water.board|Water Level board. Arrow keys or W, A, S, D walk or swim one step; T, Enter or Space turns the valve you stand on; Backspace takes it back.": "「水位」盤面。方向鍵或 W、A、S、D 鍵走一步或游一步，T、Enter 或空白鍵轉動腳下的閥門，Backspace 退回一步。",
+  "water.walk|Walked. {at}": "已走一步。{at}",
+  "water.swim|Swimming. {at}": "正在游泳。{at}",
+  "water.gem|Took a gem, {n} left. {at}": "拿到一顆寶石，還剩 {n} 顆。{at}",
+  "water.turn|Turned the valve: the water stands at {n}. {at}": "已轉動閥門：水位變成 {n}。{at}",
+  "water.at|Row {row}, column {col}, height {z}.": "第 {row} 橫列，第 {col} 直行，高度 {z}。",
+  "water.on|Valve {n}.": "閥門 {n}。",
+  "Turn valves to set the water. Take every gem, reach the flag.": "轉動閥門來調整水位。先拿到所有寶石，再走到旗子。",
+  "You walk level or down, never up.": "只能平走或往下走，不能往上爬。",
+  "Tap the valve you stand on: water goes to its number.": "點一下腳下的閥門：水位會變成閥門上的數字。",
+  "Rising water lifts you, and you swim over low floors.": "水位上升會把你抬高，讓你游過低處。",
+  "Under water, no gem, valve or flag can be used.": "泡在水裡的寶石、閥門和旗子都沒有作用。",
+  "The gauge shows how high the water stands now.": "水位計顯示目前的水位有多高。",
+  "Walk or swim": "行走或游泳",
+  "Turn the valves to set the water. Take every gem, then reach the flag.": "轉動閥門來調整水位。先拿到所有寶石，再走到旗子。"
+}

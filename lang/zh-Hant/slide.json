@@ -1,0 +1,12 @@
+{
+  "slide.board|Sliding tiles board. Arrow keys or W, A, S, D slide a tile that way into the gap; Backspace takes it back.": "「數字推盤」盤面。方向鍵或 W、A、S、D 鍵把方塊往那個方向滑進空格，Backspace 退回一步。",
+  "slide.state|{rows}. {n} of {total} tiles in place": "{rows}。已就位的方塊：{n}/{total}",
+  "slide.gap|gap": "空格",
+  "Tap a tile further away: all up to it slide.": "點更遠的方塊：中間的方塊會一起滑動。",
+  "A colored tile is already in its place.": "變色的方塊已經在正確的位置。",
+  "Tap tiles to slide them into the gap. Put them in order.": "點方塊，讓它滑進空格。把數字依序排好。",
+  "Slide a tile that way": "把方塊往那個方向滑",
+  "Slide a tile too": "同樣是滑動方塊",
+  "Take the last slide back": "退回上一次滑動",
+  "Slide the tiles until the numbers are in order.": "滑動方塊，直到數字依序排好。"
+}

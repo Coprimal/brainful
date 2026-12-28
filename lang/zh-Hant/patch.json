@@ -1,0 +1,11 @@
+{
+  "patch.board|Shapes board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "「拼圖形」盤面。數字鍵選擇拼片，R 轉動，方向鍵移動，Enter 放下，Delete 取下，Backspace 復原。",
+  "patch.count|{n} of {total} pieces in place": "已放好的拼片：{n}/{total}",
+  "patch.at|Piece {k}, row {row}, column {col}": "{k} 號拼片，第 {row} 橫列，第 {col} 直行",
+  "patch.fits|fits": "放得下",
+  "patch.not|does not fit": "放不下",
+  "patch.back|The rest could not be filled around that piece, so the hint took it off.": "那塊拼片放在那裡，其餘的地方就填不滿，所以提示把它取下了。",
+  "patch.other|The hint took a piece off to try another way.": "提示取下了一塊拼片，換個方法試試。",
+  "Fill the whole shape. Pieces never overlap.": "填滿整個圖形。拼片不能重疊。",
+  "Fill the whole shape with the pieces.": "用拼片填滿整個圖形。"
+}

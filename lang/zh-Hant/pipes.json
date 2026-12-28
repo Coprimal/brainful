@@ -1,0 +1,19 @@
+{
+  "pipes.board|Pipes board": "「水管」盤面",
+  "pipes.cell|Row {row}, column {col}, open {sides}": "第 {row} 橫列，第 {col} 直行，開口朝{sides}",
+  "pipes.side0|up": "上",
+  "pipes.side1|right": "右",
+  "pipes.side2|down": "下",
+  "pipes.side3|left": "左",
+  "pipes.source|source": "水源",
+  "pipes.wet|has water": "有水",
+  "pipes.dry|dry": "沒有水",
+  "pipes.leak|leaks": "漏水",
+  "pipes.count|{n} of {total} tiles have water": "有水的水管：{n}/{total}",
+  "Water runs where two open ends meet.": "兩個開口相接，水就會流過去。",
+  "A red dot is a leak: that end meets nothing.": "紅色圓點表示漏水：那個開口沒有接上水管。",
+  "Tap a tile to turn it. Bring water to every tile.": "點一下水管就能轉動。讓水流到每一段水管。",
+  "Move between tiles": "在水管間移動",
+  "Turn the tile": "轉動水管",
+  "Turn the pipes until water reaches every tile and no end is left open.": "轉動水管，讓水流到每一段，而且每個開口都要接好。"
+}

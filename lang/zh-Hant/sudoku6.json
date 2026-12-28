@@ -1,0 +1,7 @@
+{
+  "sudoku6.board|Sudoku board": "「六宮數獨」盤面",
+  "Box": "宮",
+  "Every row, column and 2×3 box holds 1 to 6 once.": "每個橫列、直行和 2×3 的宮，都要有 1 到 6 各一個。",
+  "Write a number": "填入數字",
+  "Fill the grid so each row, column and 2×3 box holds 1 to 6 once.": "填滿盤面，讓每個橫列、直行和 2×3 的宮都有 1 到 6 各一個。"
+}
