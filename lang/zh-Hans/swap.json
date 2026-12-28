@@ -1,5 +1,5 @@
 {
-  "swap.board|Trading Places board. Arrow keys move over the cells, Space moves the piece there; with two ways, an arrow then chooses. Backspace takes the last move back.": "\"交换位置\"棋盘。方向键在格子间移动，空格键移动那里的棋子；有两种走法时，再按方向键选择。Backspace 撤销上一步。",
+  "swap.board|Trading Places board. Arrow keys move over the cells, Space moves the piece there; with two ways, an arrow then chooses. Backspace takes the last move back.": "\"交换位置\"棋盘。按方向键在格子间移动，按 Space 移动那里的棋子；有两种走法时，再按方向键选择。按 Backspace 撤销上一步。",
   "swap.a|ring piece": "圆环棋子",
   "swap.b|dot piece": "圆点棋子",
   "swap.empty|empty": "空",

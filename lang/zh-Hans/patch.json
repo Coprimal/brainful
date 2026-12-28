@@ -1,5 +1,5 @@
 {
-  "patch.board|Shapes board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "\"拼图形\"棋盘。数字键选择拼块，R 旋转，方向键移动，Enter 放下，Delete 拿掉，Backspace 撤销。",
+  "patch.board|Shapes board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "\"拼图形\"棋盘。按数字键选择拼块，按 R 旋转，按方向键移动，按 Enter 放下，按 Delete 拿掉，按 Backspace 撤销。",
   "patch.count|{n} of {total} pieces in place": "已放好的拼块：{n}/{total}",
   "patch.at|Piece {k}, row {row}, column {col}": "{k} 号拼块，第 {row} 行，第 {col} 列",
   "patch.fits|fits": "放得下",

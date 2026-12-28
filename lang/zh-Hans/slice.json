@@ -1,7 +1,7 @@
 {
-  "slice.board|Slices board. Keys 1 to 4 pick a shape, left and right change the question.": "\"切面\"棋盘。数字键 1 到 4 选择图形，左右键切换题目。",
+  "slice.board|Slices board. Keys 1 to 4 pick a shape, left and right change the question.": "\"切面\"棋盘。按数字键 1 到 4 选择图形，按左右键切换题目。",
   "slice.options|Shapes to choose from": "可选的图形",
-  "slice.option|Shape {n}: {text}": "图形 {n}：{text}",
+  "slice.option|Shape {n}: {text}": "{n} 号图形：{text}",
   "Pick the shape of the cut, as seen from straight ahead.": "选出从正面看到的切面形状。",
   "A cone cut level gives a circle.": "把圆锥水平切开，得到圆形。",
   "Cut upright through its tip, it gives a triangle.": "穿过尖顶竖直切开，得到三角形。",

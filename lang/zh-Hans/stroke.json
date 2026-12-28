@@ -1,6 +1,6 @@
 {
-  "stroke.board|One Stroke board. Arrow keys pick a dot, Enter starts there or draws the line to it, Backspace takes the last line back.": "\"一笔画\"棋盘。方向键选择圆点，Enter 从那里开始，或把线画到那里，Backspace 撤销上一条线。",
-  "stroke.dot|Dot {n}, lines left: {left}": "圆点 {n}，剩余的线：{left}",
+  "stroke.board|One Stroke board. Arrow keys pick a dot, Enter starts there or draws the line to it, Backspace takes the last line back.": "\"一笔画\"棋盘。按方向键选择圆点，按 Enter 从那里开始，或把线画到那里，按 Backspace 撤销上一条线。",
+  "stroke.dot|Dot {n}, lines left: {left}": "{n} 号圆点，剩余的线：{left}",
   "stroke.here|you are here": "你在这里",
   "stroke.next|a line leads here": "有一条线通到这里",
   "stroke.count|{n} of {total} lines drawn": "已画的线：{n}/{total}",

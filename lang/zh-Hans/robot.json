@@ -1,6 +1,6 @@
 {
   "Run": "运行",
-  "robot.board|Robot board. F, L and R write forward and turns, digits run a row, C sets a color; arrow keys choose a slot, Backspace empties it, Enter runs or stops, S goes one step.": "\"机器人\"棋盘。F、L、R 写入前进、左转、右转，数字键写入运行某一行的指令，C 设置颜色，方向键选择槽位，Backspace 清空槽位，Enter 运行或停止，S 单步运行。",
+  "robot.board|Robot board. F, L and R write forward and turns, digits run a row, C sets a color; arrow keys choose a slot, Backspace empties it, Enter runs or stops, S goes one step.": "\"机器人\"棋盘。按 F、L、R 写入前进、左转、右转，按数字键写入运行某一行的指令，按 C 设置颜色，按方向键选择槽位，按 Backspace 清空槽位，按 Enter 运行或停止，按 S 单步运行。",
   "robot.run|Run": "运行",
   "robot.stop|Stop": "停止",
   "robot.step|Step": "单步",

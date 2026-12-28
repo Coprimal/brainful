@@ -1,5 +1,5 @@
 {
-  "pin.board|Pull the Pin board. Left and right choose a pin, Space or Enter pulls it. Backspace takes back the last pull.": "\"拔插销\"棋盘。左右键选择插销，空格键或 Enter 拔出。Backspace 撤销上一次拔出。",
+  "pin.board|Pull the Pin board. Left and right choose a pin, Space or Enter pulls it. Backspace takes back the last pull.": "\"拔插销\"棋盘。按左右键选择插销，按 Space 或 Enter 拔出，按 Backspace 撤销上一次拔出。",
   "pin.d|Pin {n}, in the floor. In its room: {things}.": "{n} 号插销，在底部。隔间里：{things}。",
   "pin.l|Pin {n}, to the left. In its room: {things}.": "{n} 号插销，在左侧。隔间里：{things}。",
   "pin.r|Pin {n}, to the right. In its room: {things}.": "{n} 号插销，在右侧。隔间里：{things}。",

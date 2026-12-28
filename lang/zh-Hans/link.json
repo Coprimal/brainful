@@ -14,5 +14,5 @@
   "Move, or draw the line": "移动，或画线",
   "Take up a line, or let go": "拿起线，或放开",
   "Take back the last line": "撤销上一条线",
-  "Join each pair of dots with a line. Lines never meet, and every cell is used.": "用线连接每一对圆点。线与线不能相碰，每个格子都要用上。"
+  "Join each pair of dots with a line. Lines never meet, and every cell is used.": "用线连接每一对圆点。线与线不能相交，每个格子都要用上。"
 }

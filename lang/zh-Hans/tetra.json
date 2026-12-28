@@ -1,5 +1,5 @@
 {
-  "tetra.board|Color Pyramid board. Arrow keys move the mark from sticker to sticker, 1, 2 and 3 turn the three parts it lies in, with Shift the other way, Backspace takes the last turn back.": "\"金字塔魔方\"棋盘。方向键把光标移到别的色块，数字键 1、2、3 转动光标所在的三个部分，同时按住 Shift 则反方向转动，Backspace 撤销上一次转动。",
+  "tetra.board|Color Pyramid board. Arrow keys move the mark from sticker to sticker, 1, 2 and 3 turn the three parts it lies in, with Shift the other way, Backspace takes the last turn back.": "\"金字塔魔方\"棋盘。按方向键把光标移到别的色块，按数字键 1、2、3 转动光标所在的三个部分，同时按住 Shift 则反方向转动，按 Backspace 撤销上一次转动。",
   "tetra.corner0|top corner": "上角",
   "tetra.corner1|front corner": "前角",
   "tetra.corner2|left corner": "左角",
@@ -25,7 +25,7 @@
   "All four corners turn like this.": "四个角都可以这样转动。",
   "Drag a triangle along an edge: its part turns.": "沿着边拖动一个三角形：它所在的部分就会转动。",
   "Or tap a triangle, then one of six arrows.": "或者先点一个三角形，再点六个箭头中的一个。",
-  "Drag beside the pyramid to look from elsewhere.": "在金字塔旁边拖动，可以换个角度看。",
+  "Drag beside the pyramid to look from elsewhere.": "在金字塔旁边拖动，换个角度看。",
   "The small picture shows the other two sides.": "小图显示另外两面。",
   "It does not matter which color ends up where.": "哪种颜色在哪一面都可以。",
   "Turn a part the mark is in": "转动光标所在的部分",

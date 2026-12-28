@@ -1,5 +1,5 @@
 {
-  "twist.board|Turning Blocks board. Arrow keys move the frame from block to block; Enter turns the block clockwise, Shift and Enter the other way. Backspace takes the last turn back.": "\"旋转方块\"棋盘。方向键把选框移到别的方块，Enter 顺时针旋转方块，Shift 加 Enter 反方向旋转。Backspace 撤销上一次旋转。",
+  "twist.board|Turning Blocks board. Arrow keys move the frame from block to block; Enter turns the block clockwise, Shift and Enter the other way. Backspace takes the last turn back.": "\"旋转方块\"棋盘。按方向键把选框移到别的方块，按 Enter 顺时针旋转方块，按 Shift 加 Enter 反方向旋转，按 Backspace 撤销上一次旋转。",
   "twist.at|block {row}, {col}": "方块：第 {row} 行，第 {col} 列",
   "twist.turn|Turn block {row}, {col} clockwise": "顺时针旋转第 {row} 行第 {col} 列的方块",
   "Tap a dot: the four cells around it turn clockwise.": "点一个圆点：它周围的四个格子顺时针旋转。",

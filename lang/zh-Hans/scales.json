@@ -1,7 +1,7 @@
 {
-  "scales.board|Weights board. A letter picks a weight, arrow keys choose a pan, Enter puts it there, Delete takes it off; Backspace undoes.": "\"砝码\"棋盘。字母键选择砝码，方向键选择托盘，Enter 放上去，Delete 拿掉，Backspace 撤销。",
-  "scales.sums|Scale {i}: {l} on the left, {r} on the right.": "天平 {i}：左边 {l}，右边 {r}。",
-  "scales.at|Weight {n}: scale {i}, {pan} pan.": "砝码 {n}：天平 {i}，{pan}盘。",
+  "scales.board|Weights board. A letter picks a weight, arrow keys choose a pan, Enter puts it there, Delete takes it off; Backspace undoes.": "\"砝码\"棋盘。按字母键选择砝码，按方向键选择托盘，按 Enter 放上去，按 Delete 拿掉，按 Backspace 撤销。",
+  "scales.sums|Scale {i}: {l} on the left, {r} on the right.": "{i} 号天平：左边 {l}，右边 {r}。",
+  "scales.at|Weight {n}: scale {i}, {pan} pan.": "砝码 {n}：{i} 号天平，{pan}盘。",
   "scales.L|left": "左",
   "scales.R|right": "右",
   "scales.back|The rest could not be balanced around that weight, so the hint took it off.": "照那样放，其余的砝码无法平衡，所以提示拿掉了那个砝码。",

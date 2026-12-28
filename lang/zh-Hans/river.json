@@ -1,5 +1,5 @@
 {
-  "river.board|River board. A digit gets someone in or out of the boat, the arrow keys row it over; Backspace undoes.": "\"过河\"棋盘。数字键让对应的乘客上船或下船，方向键把船划到对岸，Backspace 撤销。",
+  "river.board|River board. A digit gets someone in or out of the boat, the arrow keys row it over; Backspace undoes.": "\"过河\"棋盘。按数字键让对应的乘客上船或下船，按方向键把船划到对岸，按 Backspace 撤销。",
   "river.pairs|Keep apart:": "不能单独相处：",
   "river.near|The boat is at the near bank.": "船在这一岸。",
   "river.far|The boat is at the far bank.": "船在对岸。",

@@ -1,6 +1,6 @@
 {
   "beam.board|Light Beam board. Arrow keys choose a pillar, Enter turns it.": "\"光束\"棋盘。按方向键选择柱子，按 Enter 转动柱子。",
-  "beam.at|Pillar in row {row}, column {col}.": "第 {row} 行，第 {col} 列的柱子。",
+  "beam.at|Pillar in row {row}, column {col}.": "第 {row} 行第 {col} 列的柱子。",
   "beam.lit|Crystals lit: {lit} of {all}.": "已照亮的水晶：{lit}/{all}。",
   "Turn the pillars until the light reaches every crystal.": "转动柱子，让光照到每一颗水晶。",
   "Light goes into a tube and comes out of its other end.": "光从管子的一端进去，从另一端出来。",

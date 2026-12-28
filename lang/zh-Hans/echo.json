@@ -1,5 +1,5 @@
 {
-  "echo.board|Past Self: reach the flag. In each new round you begin at the start again, and copies of you repeat the rounds before. Arrow keys or W, A, S, D walk one step; Space waits; B starts the next round; Backspace takes a move back.": "\"过去的自己\"：到达旗子。每到新的一轮，你都从起点重新开始，你的分身会重复之前几轮的走法。按方向键或 W、A、S、D 走一步，按空格键等待，按 B 开始下一轮，按 Backspace 撤销上一步。",
+  "echo.board|Past Self: reach the flag. In each new round you begin at the start again, and copies of you repeat the rounds before. Arrow keys or W, A, S, D walk one step; Space waits; B starts the next round; Backspace takes a move back.": "\"过去的自己\"：到达旗子。每到新的一轮，你都从起点重新开始，你的分身会重复之前几轮的走法。按方向键或 W、A、S、D 走一步，按 Space 等待，按 B 开始下一轮，按 Backspace 撤销上一步。",
   "echo.self|Round {n} of {all}": "第 {n}/{all} 轮",
   "echo.tick|Tick": "节拍",
   "echo.wait|Wait": "等待",

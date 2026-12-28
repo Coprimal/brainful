@@ -1,5 +1,5 @@
 {
-  "cubes.board|Count the Cubes board. Digits type the number, Backspace erases, Enter checks, left and right change the question.": "\"数方块\"棋盘。数字键输入数字，Backspace 清除，Enter 检查，左右键切换题目。",
+  "cubes.board|Count the Cubes board. Digits type the number, Backspace erases, Enter checks, left and right change the question.": "\"数方块\"棋盘。按数字键输入数字，按 Backspace 清除，按 Enter 检查，按左右键切换题目。",
   "cubes.number|Your number": "你的数字",
   "cubes.none|empty": "空",
   "Count": "数数",

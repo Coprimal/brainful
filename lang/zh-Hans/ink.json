@@ -1,5 +1,5 @@
 {
-  "ink.board|Days Ago board. Arrow keys choose a cell. Space places the chosen drop there or takes a drop back. A digit chooses a drop by its days. Backspace undoes.": "\"几天前\"棋盘。按方向键选择格子。按空格键把选中的墨滴放在那里，或收回墨滴。按数字键可按天数选择墨滴。按 Backspace 撤销。",
+  "ink.board|Days Ago board. Arrow keys choose a cell. Space places the chosen drop there or takes a drop back. A digit chooses a drop by its days. Backspace undoes.": "\"几天前\"棋盘。按方向键选择格子。按 Space 把选中的墨滴放在那里，或收回墨滴。按数字键可按天数选择墨滴。按 Backspace 撤销。",
   "ink.cell|Row {row}, column {col}": "第 {row} 行，第 {col} 列",
   "ink.on.wall|wall": "墙",
   "ink.on.clean|clean paper": "干净的纸",

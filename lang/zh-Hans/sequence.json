@@ -1,5 +1,5 @@
 {
-  "sequence.board|Next Number board. Up and down choose a row, digits type its next number, Backspace erases, Enter checks.": "\"下一个数\"棋盘。上下键选择行，数字键输入下一个数，Backspace 清除，Enter 检查。",
+  "sequence.board|Next Number board. Up and down choose a row, digits type its next number, Backspace erases, Enter checks.": "\"下一个数\"棋盘。按上下键选择行，按数字键输入下一个数，按 Backspace 清除，按 Enter 检查。",
   "sequence.row|Row {n}: {list}. Next number: {typed}": "第 {n} 行：{list}。下一个数：{typed}",
   "sequence.none|empty": "空",
   "Find the rule of each row and type the next number.": "找出每一行的规律，输入下一个数。",

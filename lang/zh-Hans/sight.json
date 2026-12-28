@@ -18,7 +18,7 @@
   "Match every shape at the edge.": "让棋盘符合边上的每个图形。",
   "An edge shape is the first one seen; empty cells block nothing.": "边上的图形，是从那边最先看到的；空格子不挡视线。",
   "Each row and column has every shape once; other cells stay empty.": "每行、每列中，每种图形各出现一次；其余格子留空。",
-  "× is only your note for an empty cell, never needed.": "× 只是你给空格子做的记号，不标也行。",
+  "× is only your note for an empty cell, never needed.": "× 只是你的记号，表示空格子，不标也可以。",
   "Put down a shape, in the keys' order": "放下图形，顺序和按钮一样",
   "Mark the cell as empty": "把格子标为空",
   "Place the shapes to match those at the edges.": "放置图形，让它们符合边上的图形。"

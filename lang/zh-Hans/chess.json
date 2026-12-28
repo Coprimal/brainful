@@ -1,5 +1,5 @@
 {
-  "chess.board|Checkmate board. You play White. Arrow keys move over the squares, Space picks a piece up and puts it down on a marked square. Backspace takes the last move back.": "\"一步将杀\"棋盘。你执白棋。按方向键在格子间移动，按空格键拿起棋子，再放到有标记的格子上，按 Backspace 撤销上一步。",
+  "chess.board|Checkmate board. You play White. Arrow keys move over the squares, Space picks a piece up and puts it down on a marked square. Backspace takes the last move back.": "\"将杀\"棋盘。你执白棋。按方向键在格子间移动，按 Space 拿起棋子，再放到有标记的格子上，按 Backspace 撤销上一步。",
   "chess.square|Row {row}, column {col}": "第 {row} 行，第 {col} 列",
   "chess.white|white {piece}": "白{piece}",
   "chess.black|black {piece}": "黑{piece}",

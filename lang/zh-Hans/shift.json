@@ -1,5 +1,5 @@
 {
-  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "\"行列平移\"棋盘。方向键移动选框，按住 Shift 再按方向键，会推动选框所在的行或列。Backspace 撤销上一次推动。",
+  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "\"行列平移\"棋盘。按方向键移动选框，按住 Shift 再按方向键，会推动选框所在的行或列，按 Backspace 撤销上一次推动。",
   "shift.at|row {row}, column {col}": "第 {row} 行，第 {col} 列",
   "shift.r|Push row {i} right": "把第 {i} 行向右推",
   "shift.l|Push row {i} left": "把第 {i} 行向左推",

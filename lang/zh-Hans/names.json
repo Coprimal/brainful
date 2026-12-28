@@ -1,5 +1,6 @@
 {
-  "Crates": "推箱子",
+  "Crates|Thùng": "箱子",
+  "Crates|Đẩy thùng": "推箱子",
   "Acorn Drop": "橡果入篮",
   "Mystery Number": "神秘数字",
   "Balance": "平衡",
@@ -8,7 +9,7 @@
   "Bounce": "弹跳球",
   "Bubbles": "泡泡",
   "Four Cards": "四张牌",
-  "Checkmate": "一步将杀",
+  "Checkmate": "将杀",
   "Step Up": "步步登高",
   "Challenge Rooms": "挑战密室",
   "Magnet": "磁铁",

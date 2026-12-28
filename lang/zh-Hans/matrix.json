@@ -5,7 +5,7 @@
   "matrix.now|Question {n} of {all}": "第 {n}/{all} 题",
   "matrix.row|Row {n}: {list}": "第 {n} 行：{list}",
   "matrix.gap|empty place": "空位",
-  "matrix.options|Pictures to choose from. Keys 1 to 6 pick one, left and right change the question.": "可选的图形。数字键 1 到 6 选择图形，左右键切换题目。",
+  "matrix.options|Pictures to choose from. Keys 1 to 6 pick one, left and right change the question.": "可选的图形。按数字键 1 到 6 选择图形，按左右键切换题目。",
   "Pick the picture that belongs in the empty place.": "选出应该放在空位上的图形。",
   "Find the rule: look along the rows, then down the columns.": "找规律：先逐行横着看，再逐列竖着看。",
   "One thing at a time: shape, filling, size, number, direction.": "一次只看一个方面：形状、填充、大小、数量、方向。",

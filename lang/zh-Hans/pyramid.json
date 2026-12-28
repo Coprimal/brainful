@@ -1,5 +1,5 @@
 {
-  "pyramid.board|Number Pyramid board. Arrow keys go through the blocks, Enter puts one in the framed row or sends it back, a number key chooses the row; Backspace undoes.": "\"数字金字塔\"棋盘。方向键在方块间移动，Enter 把方块放进带框的行，或把它送回去，数字键选择行，Backspace 撤销。",
+  "pyramid.board|Number Pyramid board. Arrow keys go through the blocks, Enter puts one in the framed row or sends it back, a number key chooses the row; Backspace undoes.": "\"数字金字塔\"棋盘。按方向键在方块间移动，按 Enter 把方块放进带框的行，或把它送回去，按数字键选择行，按 Backspace 撤销。",
   "pyramid.target|Target": "目标",
   "pyramid.now|Now": "当前",
   "pyramid.row|Row {i}: target {n}, now {v}.": "第 {i} 行，目标：{n}，当前：{v}。",

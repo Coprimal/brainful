@@ -1,7 +1,7 @@
 {
   "latin.board|More or Less board": "\"比大小\"棋盘",
-  "latin.more|larger than row {row}, column {col}": "大于第 {row} 行，第 {col} 列的数字",
-  "latin.less|smaller than row {row}, column {col}": "小于第 {row} 行，第 {col} 列的数字",
+  "latin.more|larger than row {row}, column {col}": "大于第 {row} 行第 {col} 列的数字",
+  "latin.less|smaller than row {row}, column {col}": "小于第 {row} 行第 {col} 列的数字",
   "Sign": "符号",
   "Every row and column holds each number once.": "每行每列里，每个数字各出现一次。",
   "3 is larger than 1: the open side faces the larger number.": "3 大于 1：开口朝向较大的数字。",

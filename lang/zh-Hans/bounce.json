@@ -1,5 +1,5 @@
 {
-  "bounce.board|Bounce board. Arrow keys choose a cell, Space places a spring or turns it, Backspace takes it away, Enter lets the ball go.": "\"弹跳球\"棋盘。按方向键选择格子，按空格键放置或旋转弹簧，按 Backspace 拿掉弹簧，按 Enter 放球。",
+  "bounce.board|Bounce board. Arrow keys choose a cell, Space places a spring or turns it, Backspace takes it away, Enter lets the ball go.": "\"弹跳球\"棋盘。按方向键选择格子，按 Space 放置或旋转弹簧，按 Backspace 拿掉弹簧，按 Enter 放球。",
   "bounce.go|Let go": "放球",
   "bounce.halt|Stop": "停止",
   "bounce.left|Springs left: {n} of {all}": "剩余的弹簧：{n}/{all}",

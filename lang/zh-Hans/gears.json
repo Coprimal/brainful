@@ -1,5 +1,5 @@
 {
-  "gears.board|Gears board. Arrow keys choose a peg. Space or Enter puts the next size that fits on it, or empties it. Delete empties it, Backspace takes back the last move.": "\"齿轮\"棋盘。按方向键选择轴。按空格键或 Enter 放上下一个合适大小的齿轮，或清空轴。按 Delete 清空轴，按 Backspace 撤销上一步。",
+  "gears.board|Gears board. Arrow keys choose a peg. Space or Enter puts the next size that fits on it, or empties it. Delete empties it, Backspace takes back the last move.": "\"齿轮\"棋盘。按方向键选择轴。按 Space 或 Enter 放上下一个合适大小的齿轮，或清空轴。按 Delete 清空轴，按 Backspace 撤销上一步。",
   "gears.jam|Stuck: the two gears at the X want to turn the same way.": "卡住了：X 处的两个齿轮想朝同一方向转动。",
   "gears.wrong|A bell is turning against its arrow.": "有个铃铛的转动方向与箭头相反。",
   "gears.woken|A sleeping gear has been woken.": "睡着的齿轮被吵醒了。",

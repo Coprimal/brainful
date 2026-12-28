@@ -8,7 +8,7 @@
   "bubble.last|The bubble can't pop: a crate stands on it.": "泡泡破不了：上面有箱子。",
   "bubble.at|You: row {row}, column {col}, height {z}.": "你：第 {row} 行，第 {col} 列，高度 {z}。",
   "Stand on a crate and you go up and down with it.": "站在箱子上，你会和它一起升降。",
-  "Crate beside you: tap its top to walk, its side to lift.": "箱子在你旁边：点顶面朝它走，点侧面把它托高。",
+  "Crate beside you: tap its top to walk, its side to lift.": "箱子在你旁边：点顶面推它或爬上去，点侧面把它托高。",
   "A burst sign on its side: tap there to pop the bubble.": "侧面有破裂符号：点那里，泡泡就会破掉。",
   "Nobody can walk under a crate in the air.": "谁也不能从悬空的箱子下面走过。",
   "There is only one bubble. A new one pops the last.": "泡泡只有一个。吹出新的，旧的就会破掉。",

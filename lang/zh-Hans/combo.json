@@ -2,7 +2,7 @@
   "combo.board|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "\"挑战密室\"棋盘。按方向键或 W、A、S、D 走一步，按 Backspace 撤销上一步。",
   "combo.keys|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; {keys} uses the thing with that number; Backspace takes it back.": "\"挑战密室\"棋盘。按方向键或 W、A、S、D 走一步，按 {keys} 使用对应编号的东西，按 Backspace 撤销上一步。",
   "combo.shift|With Shift the arrow keys use the magnet that way.": "按住 Shift 再按方向键，会朝那个方向使用磁铁。",
-  "combo.valves|T, Enter or Space turns the valve you stand on.": "按 T、Enter 或空格键转动脚下的阀门。",
+  "combo.valves|T, Enter or Space turns the valve you stand on.": "按 T、Enter 或 Space 转动脚下的阀门。",
   "combo.both|Each step key moves both walkers the same way.": "每按一次方向键，两人都朝同一个方向走一步。",
   "combo.walk|Walked.": "走了一步。",
   "combo.push|Pushed a crate.": "推了箱子。",
