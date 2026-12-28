@@ -1,0 +1,23 @@
+{
+  "lights.board|Lanterns board": "Tabuleiro de Lanternas",
+  "lights.cell|Row {row}, column {col}": "Linha {row}, coluna {col}",
+  "lights.lit|lit": "acesa",
+  "lights.dark|dark": "apagada",
+  "lights.goalLit|goal lit": "objetivo: acesa",
+  "lights.goalDark|goal dark": "objetivo: apagada",
+  "lights.goal|Goal": "Objetivo",
+  "lights.taps|Taps: {n}": "Toques: {n}",
+  "lights.left|{n} taps left": "Toques restantes: {n}",
+  "lights.leftOne|1 tap left": "Resta 1 toque",
+  "lights.cap|No taps left. Undo or reset to try again.": "Acabaram os toques. Desfaça ou recomece.",
+  "lights.stuck|The goal can't be reached with the taps left. Undo or reset.": "Com os toques que restam, não dá para chegar ao objetivo. Desfaça ou recomece.",
+  "A tap flips a lantern and its four neighbours": "Um toque inverte uma lanterna e as quatro vizinhas",
+  "Light the board to match the goal": "Deixe o tabuleiro igual ao objetivo",
+  "Tap a lantern to flip it and its neighbours.": "Toque em uma lanterna para invertê-la junto com as vizinhas.",
+  "Move between lanterns": "Ir de uma lanterna a outra",
+  "Flip the lantern": "Inverter a lanterna",
+  "Take the last tap back": "Desfazer o último toque",
+  "Switch every lantern off, like the picture.": "Apague todas as lanternas, como na imagem.",
+  "Tap the lanterns until the board matches the picture, within the taps you have.": "Toque nas lanternas até o tabuleiro ficar igual à imagem, com os toques que você tem.",
+  "Tap the lanterns until the board matches the picture.": "Toque nas lanternas até o tabuleiro ficar igual à imagem."
+}

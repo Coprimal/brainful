@@ -1,0 +1,17 @@
+{
+  "gems.board|Gems board": "Tabuleiro de Gemas",
+  "gems.cell|Row {row}, column {col}, region {region}": "Linha {row}, coluna {col}, região {region}",
+  "gems.empty|empty": "vazia",
+  "gems.dot|marked no gem": "marcada como sem gema",
+  "gems.gem|gem": "gema",
+  "gems.clash|breaks a rule": "quebra uma regra",
+  "One gem in each row and each column": "Uma gema em cada linha e em cada coluna",
+  "One gem in each color region": "Uma gema em cada região colorida",
+  "Gems never touch, not even diagonally": "As gemas nunca se tocam, nem na diagonal",
+  "Tap once for a dot (no gem), twice for a gem": "Toque uma vez para um ponto (sem gema), duas para uma gema",
+  "Tap a cell to switch: empty, dot, gem; drag to mark dots.": "Toque em uma casa para trocar: vazia, ponto, gema; arraste para marcar pontos.",
+  "Switch: empty, dot, gem": "Trocar: vazia, ponto, gema",
+  "Gem": "Gema",
+  "Dot": "Ponto",
+  "Place one gem in each row, column and color region; gems never touch, not even diagonally.": "Coloque uma gema em cada linha, coluna e região colorida; as gemas nunca se tocam, nem na diagonal."
+}

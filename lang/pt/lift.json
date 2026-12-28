@@ -1,0 +1,17 @@
+{
+  "lift.board|Lifts board. Arrow keys or W, A, S, D walk one step and push; Backspace takes your last move back.": "Tabuleiro de Elevadores. As setas ou W, A, S e D andam um passo e empurram; Backspace desfaz sua última jogada.",
+  "lift.walk|Walked.": "Você andou.",
+  "lift.push|Pushed crate {n}.": "Você empurrou a caixa {n}.",
+  "lift.p.up|The lifts with a diamond went up.": "Os elevadores com losango subiram.",
+  "lift.p.down|The lifts with a diamond went down.": "Os elevadores com losango desceram.",
+  "lift.q.up|The lifts with a ring went up.": "Os elevadores com anel subiram.",
+  "lift.q.down|The lifts with a ring went down.": "Os elevadores com anel desceram.",
+  "lift.at|You: row {row}, column {col}, height {z}.": "Você: linha {row}, coluna {col}, altura {z}.",
+  "On a plate you hold up the lifts with its sign.": "Fique em uma placa, e os elevadores com o símbolo dela sobem.",
+  "Step off the plate, and they sink again.": "Saia da placa, e eles descem de novo.",
+  "A crate on the plate holds them up for you.": "Uma caixa na placa mantém os elevadores no alto para você.",
+  "First you step, then the lifts move, you with them.": "Primeiro você dá o passo, depois os elevadores se movem, com você junto.",
+  "Each plate moves the lifts with its own sign only.": "Cada placa só move os elevadores com o símbolo dela.",
+  "Here the lifts go up two steps at once.": "Aqui os elevadores sobem dois degraus de uma vez.",
+  "Keep something on a plate, and the lifts of its sign stay up. Reach the flag.": "Deixe algo em cima de uma placa, e os elevadores com o símbolo dela ficam no alto. Chegue à bandeira."
+}

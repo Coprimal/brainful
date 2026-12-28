@@ -1,0 +1,21 @@
+{
+  "fence.board|Loop board. Arrow keys move between cells; W, A, S, D mark the cell's top, left, bottom and right side: line, cross, empty. Backspace undoes.": "Tabuleiro de Circuito. As setas vão de uma casa a outra; W, A, S e D marcam o lado de cima, da esquerda, de baixo e da direita da casa: traço, X, vazio. Backspace desfaz.",
+  "fence.cell|Row {row}, column {col}": "Linha {row}, coluna {col}",
+  "fence.clue|number {n}": "número {n}",
+  "fence.lines|lines: {sides}": "com traço: {sides}",
+  "fence.crosses|crosses: {sides}": "com X: {sides}",
+  "fence.side0|top": "em cima",
+  "fence.side1|right": "à direita",
+  "fence.side2|bottom": "embaixo",
+  "fence.side3|left": "à esquerda",
+  "fence.count|{n} of {total} numbers right": "Números certos: {n} de {total}",
+  "3 means three sides of that cell have a line.": "3 quer dizer que três lados dessa casa têm traço.",
+  "0: no lines around it. No number: any number of lines.": "0: nenhum traço em volta. Sem número: qualquer quantidade de traços.",
+  "Three lines at one dot is wrong: the loop never forks.": "Três traços no mesmo ponto é erro: o circuito nunca se divide.",
+  "Tap a side to switch: line, ✕, empty.": "Toque em um lado para trocar: traço, ✕, vazio.",
+  "✕ is only your note for \"no line\", never needed.": "✕ é só uma anotação sua para \"sem traço\", nunca obrigatória.",
+  "Tap or drag between dots to draw one closed loop.": "Toque ou arraste entre os pontos para desenhar um só circuito fechado.",
+  "Mark the top, left, bottom, right side": "Marcar em cima, à esquerda, embaixo, à direita",
+  "Take the last mark back": "Desfazer a última marca",
+  "Draw one closed loop. A number is how many sides of its cell are on it.": "Desenhe um só circuito fechado. Cada número diz quantos lados da casa dele fazem parte do circuito."
+}

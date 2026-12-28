@@ -1,0 +1,21 @@
+{
+  "knight.board|Knight's Tour board. Arrow keys go through the squares the knight can jump to, Enter jumps, Backspace takes the last jump back.": "Tabuleiro de Passeio do cavalo. As setas percorrem as casas para onde o cavalo pode saltar, Enter salta, Backspace desfaz o último salto.",
+  "knight.square|Row {row}, column {col}": "Linha {row}, coluna {col}",
+  "knight.here|the knight is here": "o cavalo está aqui",
+  "knight.way|the knight can jump here": "o cavalo pode saltar para cá",
+  "knight.been|number {n} of the tour": "número {n} do passeio",
+  "knight.empty|not visited yet": "ainda não visitada",
+  "knight.left|{n} squares left": "Casas restantes: {n}",
+  "knight.leftOne|1 square left": "Resta 1 casa",
+  "knight.done|Every square is visited": "Todas as casas foram visitadas",
+  "knight.stuck|No jump left from here. Undo or reset.": "Daqui não dá mais para saltar. Desfaça ou recomece.",
+  "knight.back|The rest can't be reached from there, so the hint went back.": "Dali não dava para chegar às outras casas, então a dica voltou.",
+  "The knight jumps two squares straight, then one to the side.": "O cavalo salta duas casas em linha reta e depois uma para o lado.",
+  "It jumps over a dark block, but never lands on it.": "Ele salta por cima de um bloco escuro, mas nunca para nele.",
+  "The dots are where it can jump. Land on each square once.": "Os pontos mostram para onde ele pode saltar. Pare em cada casa uma só vez.",
+  "No dot, but squares left? Undo and try another way.": "Nenhum ponto, mas ainda faltam casas? Desfaça e tente outro caminho.",
+  "Tap a dot to jump there. Visit every square.": "Toque em um ponto para saltar até ele. Visite todas as casas.",
+  "Go through the dots": "Percorrer os pontos",
+  "Jump there": "Saltar para lá",
+  "Move the knight so that it lands on every square exactly once.": "Mova o cavalo para que ele pare em cada casa exatamente uma vez."
+}
