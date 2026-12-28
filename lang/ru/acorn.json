@@ -13,7 +13,7 @@
   "acorn.gone|The acorn is gone": "Жёлудь пропал",
   "acorn.lost|Undo goes back only to where it last hung still.": "\"Отменить\" вернёт только туда, где жёлудь в последний раз висел неподвижно.",
   "acorn.back|Back to where the acorn last hung still.": "Снова там, где жёлудь в последний раз висел неподвижно.",
-  "acorn.over|A play can't get any longer, so it went back. Undo some more, or reset.": "Дольше игра длиться не может, поэтому она вернулась назад. Отмени ещё ход или начни заново.",
+  "acorn.over|A play can't get any longer, so it went back. Undo some more, or reset.": "Игра не может идти дольше и вернулась назад. Отмени ещё ход или начни заново.",
   "acorn.looks|Looking for a way...": "Ищем путь...",
   "acorn.wait|Just wait: the acorn is on its way into the basket.": "Просто подожди: жёлудь уже на пути в корзину.",
   "acorn.now|Now {do}.": "Теперь {do}.",

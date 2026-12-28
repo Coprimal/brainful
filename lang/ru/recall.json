@@ -1,0 +1,19 @@
+{
+  "recall.board|Flashback board": "Поле \"Вспышки\"",
+  "recall.cell|Row {row}, column {col}": "Ряд {row}, столбец {col}",
+  "recall.round|Round {n} of {all}": "Раунд {n} из {all}",
+  "recall.watch|Watch": "Смотри",
+  "recall.turn|Your turn": "Твой ход",
+  "recall.right|Right!": "Верно!",
+  "recall.wrong|Not that one. Watch again.": "Не тот квадрат. Смотри ещё раз.",
+  "recall.order|The last round, in order": "Последний раунд, по порядку",
+  "recall.wait|Watch first. A hint can help when it is your turn.": "Сначала смотри. Подсказка поможет, когда будет твой ход.",
+  "Flat squares: watch them light up one by one.": "Плоские квадраты: смотри, как они загораются по одному.",
+  "Raised squares: your turn. Tap in the same order.": "Выпуклые квадраты: твой ход. Нажимай в том же порядке.",
+  "Each round is a new order, one square longer.": "В каждом раунде новый порядок, на один квадрат длиннее.",
+  "A wrong tap shows the round again. The clock runs on.": "После ошибки раунд покажут ещё раз. Таймер не остановится.",
+  "Move between the squares": "Переходить по квадратам",
+  "Tap the square": "Нажать на квадрат",
+  "See the round again": "Посмотреть раунд ещё раз",
+  "Tap the squares in the order they light up.": "Нажимай на квадраты в том порядке, в котором они загораются."
+}

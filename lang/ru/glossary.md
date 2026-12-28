@@ -4,9 +4,10 @@ The words of this language: use the same one everywhere. The rules for all langu
 
 - Form of address: ты.
 - Always ё: "жёлудь", "решённый", "звёзды", "ещё", "счёт".
-- Counts so that any number is right: "Звёзды: {n}", "{n} дн.", "Решено: {solved} из {total}". Behind a number only words that do not follow it: "{n} дн.", "{n} нед.", "{n} ч", "{n} мин", "{n} с", "{n} п. п.".
+- Counts so that any number is right: the number stands last, behind a colon: "Звёзды: {n}", "Осталось мин: {n}", "Гостям доступно уровней каждого вида: {n}.", "Решено: {solved} из {total}". A price too: "цена в звёздах: {n}". Behind a number only words that do not follow it: "{n} дн.", "{n} нед.", "{n} ч", "{n} мин", "{n} с", "{n} п. п.".
 - No past tense with a gender for the player: "Решено", not "Ты решил". No "сам", "должен", "готов", "один" about the player either: "своими силами", "нужно", "только ты".
-- Commas and colons, no dashes between parts of a sentence.
+- Commas and colons, no dashes between parts of a sentence. The dash of a range stays: "0–2".
+- Names of keys stay as on the key cap: Space, Enter, Backspace, Shift. The arrow keys are "стрелки".
 - A text that names a button has the button's words in straight quotes: "Нажми \"Отменить\" или \"Заново\"."
 - Names of things are small inside a sentence: "головоломка дня", "тройка дня", "архив". Only "в Настройках" keeps its capital.
 
@@ -26,7 +27,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | hint | подсказка |
 | Easy / Medium / Hard | Лёгкий / Средний / Сложный |
 | timed (a level against the clock) | На время |
-| timer, clock | таймер |
+| timer, clock (of a level or a test) | таймер |
 | streak (days in a row) | серия (label "Day streak": Серия дней) |
 | streak freeze | Заморозка серии |
 | goal (of a streak, a badge) | цель |
@@ -133,11 +134,12 @@ The words of this language: use the same one everywhere. The rules for all langu
 | --- | --- |
 | board | поле |
 | cell | клетка |
+| square (what one taps in Flashback and Color Cube) | квадрат |
 | row | ряд |
 | column | столбец |
 | layer | слой |
 | edge / corner | край / угол |
-| side (of a cube) | грань |
+| side (of a cube) / side (of a cell) | грань / сторона |
 | goal (the picture to make) | цель |
 | target (the number to make) | цель; in Sum Hunt: нужная сумма |
 | Now (beside the target, or beside Then) | Сейчас |
@@ -155,12 +157,15 @@ The words of this language: use the same one everywhere. The rules for all langu
 | acorn | жёлудь |
 | basket | корзина |
 | key / door (in a maze) | ключ / дверь |
-| cube | кубик (a big one: куб) |
-| block | блок |
-| piece (put into a shape) | деталь |
+| start / exit / junction / dead end (of a maze) | старт / выход / развилка / тупик |
+| cube, die | кубик (a big one: куб) |
+| block, box of a Sudoku | блок |
+| piece | put into a shape: деталь; moved over a board: фишка; in chess: фигура |
+| tile (Pipes, Sliding Tiles) | плитка |
 | shape | фигура |
 | circle / square / triangle / diamond / cross | круг / квадрат / треугольник / ромб / крест |
-| peg | Hanoi: стержень; Gears: ось; Last Peg: фишка |
+| peg | Hanoi: стержень; Gears: ось; Last Peg: фишка (its hole: лунка) |
+| disc (Hanoi) | диск |
 | plate (pressed by standing on it) | плита |
 | button (pressed by a tap) | кнопка |
 | lift | лифт |
@@ -173,19 +178,46 @@ The words of this language: use the same one everywhere. The rules for all langu
 | magnet | магнит |
 | metal block | металлический блок |
 | rail | рельс |
-| way (where one can go) | путь |
+| way (where one can go), path (one draws) | путь (path in the maze editor: проход) |
 | step (of height) | ступенька |
 | pit, hole (a low place) | яма |
 | drop (the edge of a high place) | обрыв |
 | hole (drilled) | отверстие |
-| cell with dots (it sinks) | клетка с точками |
+| cell with dots, soft cell (it sinks) | клетка с точками ("зыбкая" only in the name of the type) |
 | gate | ворота |
+| clock (on a board: Timed Gates) / hourglass | часы / песочные часы |
 | arrow | стрелка (arrows pointing in: стрелки внутрь) |
 | sign (on a color, between numbers) | знак |
 | color | цвет |
-| mark (moved by the arrow keys) | метка |
+| mark / frame (moved by the arrow keys) | метка / рамка |
+| mark (one the player made) | отметка |
+| dot / tick / cross (✕) | точка / галочка / крестик |
+| dashed outline / dashes, dashed line | пунктирный контур / пунктир |
+| spot (for a crate) / old place (of a crate) | отмеченная клетка / прежнее место |
+| one / the other (of two walkers) | один / другой; where unclear: близнец |
+| round / tick (of time) / copy (of you) | раунд / такт / копия |
+| past / present | прошлое / настоящее |
+| rope / ring / pin | верёвка / кольцо / штырь |
+| ball | мяч |
+| pillar / mirror / tube / crystal (Light Beam) | колонна / зеркало / трубка / кристалл |
+| gear / bell / motor / tray | шестерёнка / колокольчик / мотор / лоток |
+| weight / scale / pan | гирька / весы / чаша |
+| boat / bank / rower | лодка / берег / гребец |
+| card / tower / lantern / ship / region | карта / башня / фонарик / корабль / область |
+| ink / drop (of ink) | чернила / капля |
+| mine / flag (Minesweeper) | мина / флажок |
+| slot / command (Robot) | ячейка / команда |
+| solid / cut / plane (Slices) | предмет / срез / плоскость |
+| sticker (Color Cube, Color Pyramid) / tip (of a corner) | наклейка / кончик |
+| end (of a pipe) / leak | конец / течь |
+| burst sign (on a crate in a bubble) | знак с лучами |
+| gap (between the arms of a turntable) | промежуток |
+| mirror line | ось симметрии |
+| king, queen, rook, bishop, knight, pawn | король, ферзь, ладья, слон, конь, пешка |
+| White / Black; check / checkmate / draw | белые / чёрные; шах / мат / ничья |
+| Water / Rails / Fans / Soft ground (tabs) | Вода / Рельсы / Парение / Почва |
 
-Also in many types: wall стена, floor пол, room комната, water вода, height высота, line линия, outline контур, marked отмеченный, faint бледный, clockwise по часовой стрелке, front / back спереди / сзади, top / bottom сверху / снизу.
+Also in many types: wall стена, floor пол, room комната, water вода, height высота, line линия, outline контур, marked отмеченный, faint бледный, clockwise по часовой стрелке, top / bottom сверху / снизу. Front / back: a place спереди / сзади, a direction к ближнему / к дальнему краю, a layer, side or corner передний / задний.
 
 ## What the player does
 
@@ -194,27 +226,47 @@ Also in many types: wall стена, floor пол, room комната, water в
 | tap, click, press | нажать на (a key or a button by its name: нажать "Начать") |
 | drag (a piece to a place) | перетащить |
 | drag (to turn something) | тянуть |
+| drag, draw (a line, or over cells to mark them) | вести: "Веди по клеткам, чтобы ..." |
+| swipe / a tap (counted, or as a subject) | свайп / нажатие |
+| tap its top / its side (a crate) | нажать сверху / сбоку |
 | walk / walk one step | идти / сделать шаг |
 | reach (the flag) | дойти до |
 | beside you / from anywhere | рядом с тобой / хоть издалека |
 | carries you along | везёт с собой |
 | climb / go down / drop from | залезть / спуститься / спрыгнуть |
-| push / pull (by the magnet) | толкать / притягивать |
+| push (a crate) / one push | толкать / толчок |
+| push away / pull (with the magnet) | оттолкнуть / притянуть |
+| push, slide (a row, a tile) / one push | сдвинуть / сдвиг |
+| go back / send back (a crate) | вернуться / вернуть |
 | jump | прыгнуть, прыжок |
-| glide (on the wind) | парить |
-| sink | оседать |
+| glide (on the wind) / land on | парить / приземлиться на |
+| sink | a cell with dots: оседать; metal in water: тонуть |
+| swim (you) / float (a crate) | плыть / плавать |
+| water rises / let the water out / in | вода прибывает / спустить воду / впустить воду |
+| blow (a bubble) / blow (a fan) | надуть / дуть |
+| set up (springs) / let go (the ball) | расставить / отпустить |
+| throw (a spring) / bounce | подбросить (up), бросить (along its arrow) / отскакивать, отскок |
+| cut (a rope) / pull (a pin) | перерезать / вытащить |
 | turn / a quarter turn | повернуть, поворот / на четверть |
+| turn (go round: gears) / stuck | крутиться / заклинило |
 | move (a turn in the game) | ход |
 | step (one of what you did) | шаг |
 | take (gems, keys) | собрать все, взять один |
 | pick (a piece, a cell) / picked | выбрать / выбранный |
 | put down / take off | поставить / убрать |
 | erase (a digit) / clear (a cell) | стереть / очистить |
+| fill (a cell) / flip (a lantern) / cross out (a card) | закрасить / переключить / вычеркнуть |
+| level (the scales) / keep (a rule) | уравновесить / соблюсти |
+| light up | the player a crystal: зажечь; a square by itself: загораться |
+| from low to high | по возрастанию |
+| {n} left / {n} of {total} in place | осталось: {n} / на месте: {n} из {total} |
 | way back, rewind | перемотка (tab); "вернётся туда, откуда его толкнули" |
 
 ## The buttons
 
 Undo: Отменить. Redo: Вернуть. Reset: Заново. Start over: Начать сначала. Hint: Подсказка. Check: Проверить. Help: Помощь. Favorite: Избранное. Share: Поделиться. Play: Играть. Play again: Сыграть ещё раз. Next level: Следующий уровень. Review, View: Посмотреть. Replay: Повторить. Show solution: Показать решение. Sign in: Войти. Feedback: Отзыв. Report: Пожаловаться. Save: Сохранить. Copy: Копировать. Delete, Remove: Удалить. Cancel: Отмена. Close: Закрыть. Back: Назад. Next: Далее. Got it: Понятно. Go on: Продолжить. Try again: Попробовать снова (in a sentence: "Попробуй ещё раз."). Open: Открыть. Buy: Купить. Use: Выбрать. Unlock: Разблокировать. Test play: Пробная игра. Exit test: Закончить пробу. Publish: Опубликовать.
+
+In single types: Run / Stop / Step: Пуск / Стоп / Шаг. Wait: Ждать. Let go: Отпустить. Clear: Очистить. Erase: Стереть.
 
 ## The rows of keys
 

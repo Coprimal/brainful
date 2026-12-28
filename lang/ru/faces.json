@@ -1,5 +1,5 @@
 {
-  "faces.board|Color Cube board. Arrow keys move the mark from sticker to sticker, Shift and an arrow turns its layer that way, Backspace takes the last turn back.": "Поле \"Цветной куб\". Стрелки передвигают метку с квадрата на квадрат, Shift и стрелка поворачивают её слой в ту сторону, Backspace отменяет последний поворот.",
+  "faces.board|Color Cube board. Arrow keys move the mark from sticker to sticker, Shift and an arrow turns its layer that way, Backspace takes the last turn back.": "Поле \"Цветной куб\". Стрелки двигают метку по наклейкам, Shift и стрелка поворачивают её слой в ту сторону, Backspace отменяет последний поворот.",
   "faces.x.low|Left layer": "Левый слой",
   "faces.x.middle|Middle layer between left and right": "Средний слой между левым и правым",
   "faces.x.high|Right layer": "Правый слой",

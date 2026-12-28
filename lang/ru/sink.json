@@ -4,7 +4,7 @@
   "sink.gem|Took a gem, {n} left.": "Самоцвет взят, осталось: {n}.",
   "sink.sank|The cell you left sank to height {z}.": "Клетка позади осела до высоты {z}.",
   "sink.at|Row {row}, column {col}, height {z}.": "Ряд {row}, столбец {col}, высота {z}.",
-  "sink.soft|Soft cell.": "Зыбкая клетка.",
+  "sink.soft|Soft cell.": "Клетка с точками.",
   "With no dots left it is flat and sinks no more.": "Когда точек не осталось, клетка плоская и больше не оседает.",
   "You climb one step at most, never two.": "Залезть можно только на одну ступеньку, не на две.",
   "Cells with dots sink a step each time you leave them. Take every gem, then reach the flag.": "Клетки с точками оседают на ступеньку каждый раз, когда ты с них уходишь. Собери все самоцветы, потом дойди до флага."
