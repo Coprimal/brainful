@@ -2,7 +2,7 @@
 // the `levels` table with every column, as a JSON array. They are in no other
 // place, and never in git. Local by default (local-db.ts), `--remote
 // <database-id>` for one at Cloudflare.
-import { realpathSync, writeFileSync } from "node:fs";
+import { lstatSync, readlinkSync, realpathSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
 import { DATABASE_ID, withDb } from "./level-db.ts";
@@ -35,6 +35,10 @@ function options() {
 /** The file's real path, so that no link leads into the repository. */
 function outsideGit(file: string): string {
   const path = join(realpathSync.native(dirname(file)), basename(file));
+  // The file may be a link itself, also to one that is not there yet.
+  if (lstatSync(path, { throwIfNoEntry: false })?.isSymbolicLink()) {
+    return outsideGit(resolve(dirname(path), readlinkSync(path)));
+  }
   if (path.startsWith(realpathSync.native(ROOT) + sep)) {
     throw new Error("the file must be outside the repository");
   }

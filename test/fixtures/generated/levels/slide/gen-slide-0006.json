@@ -1,0 +1,40 @@
+{
+  "id": "gen-slide-0006",
+  "type": "slide",
+  "effort": 28,
+  "prompt": {
+    "en": "Slide the tiles until the numbers are in order.",
+    "vi": "Trượt các ô cho đến khi các số đúng thứ tự."
+  },
+  "credit": {
+    "name": "Brainful"
+  },
+  "data": {
+    "rows": [
+      [
+        5,
+        2,
+        8,
+        7
+      ],
+      [
+        1,
+        3,
+        10,
+        4
+      ],
+      [
+        13,
+        9,
+        0,
+        12
+      ],
+      [
+        6,
+        14,
+        11,
+        15
+      ]
+    ]
+  }
+}

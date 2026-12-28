@@ -92,7 +92,7 @@ export function planBatch({
       guess: Math.round(ofLevel * 100) / 100,
       difficulty: allowedBand(file, bandOf(ofLevel)),
       // Hangs on the ID alone: the rest of a load that stopped half way keeps
-      // its order.
+      // its order within its band.
       luck: random(`${seed} ${file.id}`)(),
     };
   });

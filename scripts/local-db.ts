@@ -1,7 +1,7 @@
 // The local D1 of `pnpm dev`, for the scripts that write to it: the D1 binding
 // of cloudflare.config.ts, simulated by Miniflare in the dev server's persist
 // directory. Needs no database ID, network or Cloudflare login.
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadAndParseConfig } from "@cloudflare/config";
 import { Miniflare } from "miniflare";
@@ -10,11 +10,11 @@ export const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const CONFIG = join(ROOT, "cloudflare.config.ts");
 // vite.config.ts pins the plugin's persistState to .cloudflare/state, and the
 // plugin keeps its Miniflare state in `v3/` below it. BRAINFUL_STATE names
-// another folder, for a database to try things on.
-const PERSIST = join(
-  process.env.BRAINFUL_STATE || join(ROOT, ".cloudflare", "state"),
-  "v3",
-);
+// another folder, for a database to try things on; an empty one, from a
+// variable that is not set, must not mean the usual database.
+const state = process.env.BRAINFUL_STATE;
+if (state?.trim() === "") fail("BRAINFUL_STATE is empty: it takes a folder");
+const PERSIST = join(resolve(state ?? join(ROOT, ".cloudflare/state")), "v3");
 
 function fail(msg: string): never {
   console.error(`local D1: ${msg}`);

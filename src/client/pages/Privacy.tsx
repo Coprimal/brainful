@@ -12,7 +12,7 @@ addMessages({
       "This page says what Brainful stores, who can see it, and how to have it deleted. There are no ads.",
     "privacy.guest": "When you play as a guest",
     "privacy.guest.local":
-      "Your progress, stars, favorites and settings are kept in your browser's local storage, not on our server.",
+      "Your progress, stars, favorites and settings are kept in your browser's local storage, not on our server. With or without an account, your browser can also keep a copy of the day's list of levels, which is the same for everyone and says nothing about you.",
     "privacy.guest.clear":
       "Clearing this site's data in your browser deletes them for good.",
     "privacy.guest.move":
@@ -81,7 +81,7 @@ addMessages({
       "Trang này cho biết Brainful lưu gì, ai xem được và cách yêu cầu xóa. Brainful không có quảng cáo.",
     "privacy.guest": "Khi bạn chơi với tư cách khách",
     "privacy.guest.local":
-      "Tiến độ, sao, màn yêu thích và cài đặt nằm trong bộ nhớ cục bộ của trình duyệt, không nằm trên máy chủ của chúng tôi.",
+      "Tiến độ, sao, màn yêu thích và cài đặt nằm trong bộ nhớ cục bộ của trình duyệt, không nằm trên máy chủ của chúng tôi. Dù bạn có tài khoản hay không, trình duyệt cũng có thể giữ một bản sao danh sách màn chơi trong ngày; danh sách này giống nhau với mọi người và không cho biết gì về bạn.",
     "privacy.guest.clear":
       "Nếu bạn xóa dữ liệu của trang này trong trình duyệt, chúng sẽ mất hẳn.",
     "privacy.guest.move":

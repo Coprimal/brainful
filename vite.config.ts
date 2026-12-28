@@ -1,4 +1,5 @@
 import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { cloudflareTest, readD1Migrations } from "@cloudflare/vitest-plugin";
@@ -29,6 +30,13 @@ if (blind && !existsSync(path(`${blind}/levels`))) {
   throw new Error(`VITE_BLIND has no levels/: ${blind}`);
 }
 
+// `BRAINFUL_STATE=<folder> pnpm dev`: on another local database, the same as in
+// scripts/local-db.ts.
+const state = process.env.BRAINFUL_STATE;
+if (state?.trim() === "") {
+  throw new Error("BRAINFUL_STATE is empty: it takes a folder");
+}
+
 export default defineConfig(({ command }) => ({
   // App plugins only for dev and build: under Vitest, cloudflare() would load
   // the real .dev.vars and start a dev Worker that no test uses.
@@ -40,7 +48,7 @@ export default defineConfig(({ command }) => ({
         levelData(path("."), blind ? path(blind) : undefined),
         preact(),
         cloudflare({
-          persistState: { path: ".cloudflare/state" },
+          persistState: { path: resolve(state ?? path(".cloudflare/state")) },
           // The dev server only: a build keeps cloudflare.config.ts's origin.
           config:
             devPort && command === "serve"
@@ -64,7 +72,13 @@ export default defineConfig(({ command }) => ({
               : undefined,
         }),
       ],
-  define: { __DOORS__: doors.length },
+  define: {
+    __DOORS__: doors.length,
+    // `BRAINFUL_GENERATED=1 pnpm build`: with the levels in the database
+    // (src/client/level/generated.ts).
+    __GENERATED__:
+      command === "serve" || process.env.BRAINFUL_GENERATED === "1",
+  },
   css: { postcss: { plugins: [lessMotionCss()] } },
   resolve: { alias: { "~levels": levelsEntry } },
   server: { host: "localhost", port, strictPort: true },
@@ -73,6 +87,7 @@ export default defineConfig(({ command }) => ({
     passWithNoTests: true,
     projects: [
       {
+        define: { __GENERATED__: true },
         resolve: { alias: { "~levels": levelsEntry } },
         test: {
           name: "core",

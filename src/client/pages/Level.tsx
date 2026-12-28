@@ -178,10 +178,12 @@ function OfficialLevel({
   useEffect(() => {
     if (siblings.length > 0) openType(level.type, siblings, solves);
   }, [solves]);
-  // From the archive, or without the list: the file's own next one.
-  const picks = !dailyDay && siblings.some((l) => l.id === level.id);
+  const place = siblings.findIndex((l) => l.id === level.id);
+  const picks = !dailyDay && place >= 0;
   const pickFrom = [level.type, siblings, solves, difficulties] as const;
-  const following = picks ? nextOf(...pickFrom, level.id) : next;
+  // From the archive: the one after it. Without the list: the file's own next.
+  const after = place >= 0 ? siblings[place + 1]?.id : next;
+  const following = picks ? nextOf(...pickFrom, level.id) : after;
   const lighter =
     picks && !Object.hasOwn(solves, level.id)
       ? easier(...pickFrom, level.id)

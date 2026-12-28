@@ -9,6 +9,7 @@ import {
   wrongMethod,
 } from "./api.ts";
 import { callback, devLogin, providers, start } from "./auth.ts";
+import { getLevel, listLevels } from "./catalogue.ts";
 import { getCommunity, listCommunity } from "./community.ts";
 import { difficulty } from "./difficulty.ts";
 import { getDoor } from "./doors.ts";
@@ -54,6 +55,13 @@ const route = async (request: Request, env: Env): Promise<Response> => {
   }
   if (pathname === "/api/difficulty") {
     return method === "GET" ? difficulty(request, env) : wrongMethod("GET");
+  }
+  if (pathname === "/api/levels") {
+    return method === "GET" ? listLevels(request, env) : wrongMethod("GET");
+  }
+  const levelId = /^\/api\/levels\/([^/]+)$/.exec(pathname)?.[1];
+  if (levelId) {
+    return method === "GET" ? getLevel(env, levelId) : wrongMethod("GET");
   }
   const boardName = /^\/api\/boards\/([a-z-]+)$/.exec(pathname)?.[1];
   if (boardName) {

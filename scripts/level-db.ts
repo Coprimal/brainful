@@ -6,7 +6,7 @@ import type { Statement } from "../src/core/level-rows.ts";
 import { withLocalDb } from "./local-db.ts";
 
 /** The ID of a database at Cloudflare: a UUID. */
-export const DATABASE_ID = /^[\da-f-]{36}$/i;
+export const DATABASE_ID = /^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i;
 
 export type Db = {
   /** Runs the statements as one batch, and gives each one's rows. */
