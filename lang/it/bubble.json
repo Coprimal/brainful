@@ -1,0 +1,18 @@
+{
+  "bubble.board|Bubbles board. Arrow keys or W, A, S, D walk one step and push; {keys} blows or pops the bubble of a crate; Backspace takes it back.": "Tabellone di Bolle. I tasti freccia o W, A, S, D fanno un passo e spingono; con {keys} gonfi o fai scoppiare la bolla di una cassa; Backspace torna indietro.",
+  "bubble.walk|Walked. {at}": "Passo fatto. {at}",
+  "bubble.push|Pushed crate {n}. {at}": "Cassa {n} spinta. {at}",
+  "bubble.up|Crate {n} went up in a bubble. {at}": "La cassa {n} è salita in una bolla. {at}",
+  "bubble.pop|The bubble popped, crate {n} is down. {at}": "La bolla è scoppiata, la cassa {n} è giù. {at}",
+  "bubble.held|Another crate on top holds this one down.": "Un'altra cassa sopra tiene giù questa.",
+  "bubble.last|The bubble can't pop: a crate stands on it.": "La bolla non può scoppiare: c'è sopra una cassa.",
+  "bubble.at|You: row {row}, column {col}, height {z}.": "Tu: riga {row}, colonna {col}, altezza {z}.",
+  "Stand on a crate and you go up and down with it.": "Se stai su una cassa, sali e scendi con lei.",
+  "Crate beside you: tap its top to walk, its side to lift.": "Cassa accanto a te: tocca sopra per camminare, di lato per alzarla.",
+  "A burst sign on its side: tap there to pop the bubble.": "Simbolo di scoppio sul lato: toccalo e la bolla scoppia.",
+  "Nobody can walk under a crate in the air.": "Nessuno può passare sotto una cassa in aria.",
+  "There is only one bubble. A new one pops the last.": "C'è una sola bolla. Una nuova fa scoppiare la vecchia.",
+  "No sign: another crate holds it, it can't rise or drop.": "Nessun simbolo: un'altra cassa la tiene, non può salire né scendere.",
+  "Blow or pop that crate's bubble": "Gonfiare o far scoppiare la bolla della cassa",
+  "Lift the crates with a bubble, push them and climb them. Reach the flag.": "Alza le casse con una bolla, spingile e usale come gradini. Raggiungi la bandiera."
+}
