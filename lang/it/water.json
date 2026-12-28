@@ -6,7 +6,7 @@
   "water.turn|Turned the valve: the water stands at {n}. {at}": "Valvola girata: l'acqua è al livello {n}. {at}",
   "water.at|Row {row}, column {col}, height {z}.": "Riga {row}, colonna {col}, altezza {z}.",
   "water.on|Valve {n}.": "Valvola {n}.",
-  "Turn valves to set the water. Take every gem, reach the flag.": "Gira le valvole per regolare l'acqua. Prendi tutte le gemme e raggiungi la bandiera.",
+  "Turn valves to set the water. Take every gem, reach the flag.": "Regola l'acqua con le valvole. Prendi ogni gemma e raggiungi la bandiera.",
   "You walk level or down, never up.": "Cammini in piano o scendi, non sali mai.",
   "Tap the valve you stand on: water goes to its number.": "Tocca la valvola sotto i tuoi piedi: l'acqua va al suo numero.",
   "Rising water lifts you, and you swim over low floors.": "L'acqua che sale ti alza, e nuoti sopra le zone basse.",

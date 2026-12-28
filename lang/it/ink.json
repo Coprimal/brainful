@@ -39,7 +39,7 @@
   "Choose a drop, then tap the cell where it fell.": "Scegli una goccia, poi tocca la casella dove è caduta.",
   "Drop {n} fell {n} days ago, so its ink went {n} cells.": "La goccia {n} è caduta {n} giorni fa, quindi si è allargata di {n} caselle.",
   "Drop 1 fell 1 day ago, so its ink went 1 cell.": "La goccia 1 è caduta 1 giorno fa, quindi si è allargata di 1 casella.",
-  "Day {n}": "Dì {n}",
+  "Day {n}": "Giorno {n}",
   "Ink spreads up, down, left and right, never diagonally.": "L'inchiostro va su, giù, a sinistra e a destra, mai in diagonale.",
   "Walls hold the ink back, so it goes round them.": "I muri fermano l'inchiostro, che quindi ci gira intorno.",
   "Ink from two drops can cover the same cell.": "L'inchiostro di due gocce può coprire la stessa casella.",

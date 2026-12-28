@@ -1,5 +1,5 @@
 {
-  "chess.board|Checkmate board. You play White. Arrow keys move over the squares, Space picks a piece up and puts it down on a marked square. Backspace takes the last move back.": "Tabellone di Scacco matto. Giochi con il Bianco. I tasti freccia si spostano tra le caselle, Space prende un pezzo e lo posa su una casella evidenziata. Backspace annulla l'ultima mossa.",
+  "chess.board|Checkmate board. You play White. Arrow keys move over the squares, Space picks a piece up and puts it down on a marked square. Backspace takes the last move back.": "Tabellone di Scacco matto. Giochi con il Bianco. I tasti freccia cambiano casella, Space prende un pezzo e lo posa su una casella evidenziata. Backspace annulla l'ultima mossa.",
   "chess.square|Row {row}, column {col}": "Riga {row}, colonna {col}",
   "chess.white|white {piece}": "{piece} del Bianco",
   "chess.black|black {piece}": "{piece} del Nero",

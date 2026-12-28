@@ -1,5 +1,5 @@
 {
-  "climb.board|Step Up board. Arrow keys or W, A, S, D walk one step, climb or push; Backspace takes it back.": "Tabellone di Gradini. I tasti freccia o W, A, S, D fanno un passo, salgono o spingono; Backspace torna indietro.",
+  "climb.board|Step Up board. Arrow keys or W, A, S, D walk one step, climb or push; Backspace takes it back.": "Tabellone di Gradini. I tasti freccia o W, A, S, D fanno un passo, salgono o spingono; Backspace annulla.",
   "climb.walk|Walked. {at}": "Passo fatto. {at}",
   "climb.up|Climbed up. {at}": "Salita fatta. {at}",
   "climb.down|Went down. {at}": "Discesa fatta. {at}",

@@ -1,10 +1,10 @@
 {
-  "rewind.board|Rewind board. Arrow keys or W, A, S, D walk one step and push; {keys} sends a crate back to where its last push took it from; Backspace takes your last move back.": "Tabellone di Riavvolgi. I tasti freccia o W, A, S, D fanno un passo e spingono; con {keys} fai tornare una cassa dov'era prima dell'ultima spinta; Backspace annulla la tua ultima mossa.",
+  "rewind.board|Rewind board. Arrow keys or W, A, S, D walk one step and push; {keys} sends a crate back to where its last push took it from; Backspace takes your last move back.": "Tabellone di Riavvolgi. I tasti freccia o W, A, S, D fanno un passo e spingono; con {keys} fai tornare una cassa dov'era prima dell'ultima spinta; Backspace annulla l'ultima mossa.",
   "rewind.walk|Walked. {at}": "Passo fatto. {at}",
   "rewind.push|Pushed crate {n}. {at}": "Cassa {n} spinta. {at}",
   "rewind.back|Crate {n} went back. {at}": "La cassa {n} è tornata indietro. {at}",
   "rewind.ride|Crate {n} went back with you on it. {at}": "La cassa {n} è tornata indietro con te sopra. {at}",
-  "rewind.new|This crate has no push to go back from.": "Questa cassa non ha nessuna spinta da cui tornare.",
+  "rewind.new|This crate has no push to go back from.": "Questa cassa non ha spinte da annullare.",
   "rewind.held|Another crate on top holds this one.": "Un'altra cassa sopra tiene ferma questa.",
   "rewind.taken|The old place of this crate is not free, or not as high as it was.": "Il posto di prima di questa cassa non è libero, o non ha più la stessa altezza.",
   "rewind.at|You: row {row}, column {col}, height {z}.": "Tu: riga {row}, colonna {col}, altezza {z}.",

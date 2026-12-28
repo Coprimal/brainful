@@ -1,5 +1,5 @@
 {
-  "bubble.board|Bubbles board. Arrow keys or W, A, S, D walk one step and push; {keys} blows or pops the bubble of a crate; Backspace takes it back.": "Tabellone di Bolle. I tasti freccia o W, A, S, D fanno un passo e spingono; con {keys} gonfi o fai scoppiare la bolla di una cassa; Backspace torna indietro.",
+  "bubble.board|Bubbles board. Arrow keys or W, A, S, D walk one step and push; {keys} blows or pops the bubble of a crate; Backspace takes it back.": "Tabellone di Bolle. I tasti freccia o W, A, S, D fanno un passo e spingono; con {keys} gonfi o fai scoppiare la bolla di una cassa; Backspace annulla.",
   "bubble.walk|Walked. {at}": "Passo fatto. {at}",
   "bubble.push|Pushed crate {n}. {at}": "Cassa {n} spinta. {at}",
   "bubble.up|Crate {n} went up in a bubble. {at}": "La cassa {n} è salita in una bolla. {at}",

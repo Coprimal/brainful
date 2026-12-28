@@ -1,5 +1,5 @@
 {
-  "fence.board|Loop board. Arrow keys move between cells; W, A, S, D mark the cell's top, left, bottom and right side: line, cross, empty. Backspace undoes.": "Tabellone di Anello. I tasti freccia cambiano casella; W, A, S, D segnano il suo lato sopra, a sinistra, sotto e a destra: linea, croce, vuoto. Backspace annulla.",
+  "fence.board|Loop board. Arrow keys move between cells; W, A, S, D mark the cell's top, left, bottom and right side: line, cross, empty. Backspace undoes.": "Tabellone di Anello. I tasti freccia cambiano casella; W, A, S, D segnano il suo lato superiore, sinistro, inferiore e destro: linea, croce, vuoto. Backspace annulla.",
   "fence.cell|Row {row}, column {col}": "Riga {row}, colonna {col}",
   "fence.clue|number {n}": "numero {n}",
   "fence.lines|lines: {sides}": "linee: {sides}",
