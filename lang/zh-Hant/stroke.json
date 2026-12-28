@@ -4,7 +4,7 @@
   "stroke.here|you are here": "你在這裡",
   "stroke.next|a line leads here": "有線通到這裡",
   "stroke.count|{n} of {total} lines drawn": "已畫的線：{n}/{total}",
-  "stroke.stuck|No way on from here. Undo or reset.": "從這裡走不下去了。請按「復原」或「重來」。",
+  "stroke.stuck|No way on from here. Undo or reset.": "走不下去了。請按「復原」或「重來」。",
   "stroke.back|The rest can't be finished from there, so the hint went back.": "從那裡無法畫完其餘的線，所以提示退回了幾步。",
   "stroke.start|The figure can't be finished from that start, so the hint moved it.": "從那個起點無法畫完圖形，所以提示換了起點。",
   "Pass a dot as often as you like, a line only once.": "圓點可以經過好幾次，每條線只能畫一次。",

@@ -1,5 +1,5 @@
 {
-  "eras.board|Then and Now: one room in two times. Arrow keys or W, A, S, D walk one step and push a crate ahead; Space jumps to the other time; Backspace takes a move back.": "「過去與現在」：同一個房間，兩個時空。方向鍵或 W、A、S、D 鍵走一步並推動前面的箱子，空白鍵跳到另一個時空，Backspace 退回一步。",
+  "eras.board|Then and Now: one room in two times. Arrow keys or W, A, S, D walk one step and push a crate ahead; Space jumps to the other time; Backspace takes a move back.": "「過去與現在」：同一個房間，兩個時空。方向鍵或 W、A、S、D 鍵走一步並推動前面的箱子，空白鍵跳到另一個時空，Backspace 退回上一步。",
   "eras.then|Then": "過去",
   "eras.now|Now": "現在",
   "eras.here|you are here": "你在這裡",

@@ -1,5 +1,5 @@
 {
-  "wind.board|Glide board. Arrow keys or W, A, S, D walk one step, or glide off a high edge and from a fan; Backspace takes it back.": "「滑翔」盤面。方向鍵或 W、A、S、D 鍵走一步，或從高處的邊緣和風扇上滑翔出去，Backspace 退回一步。",
+  "wind.board|Glide board. Arrow keys or W, A, S, D walk one step, or glide off a high edge and from a fan; Backspace takes it back.": "「滑翔」盤面。方向鍵或 W、A、S、D 鍵走一步，或從高處的邊緣和風扇上滑翔出去，Backspace 退回上一步。",
   "wind.walk|Walked. {at}": "已走一步。{at}",
   "wind.glide|Glided, cells: {n}. {at}": "已滑翔 {n} 格。{at}",
   "wind.gem|Took a gem, {n} left. {at}": "拿到一顆寶石，還剩 {n} 顆。{at}",

@@ -9,7 +9,7 @@
   "lights.taps|Taps: {n}": "已點 {n} 次",
   "lights.left|{n} taps left": "還能點 {n} 次",
   "lights.leftOne|1 tap left": "還能點 1 次",
-  "lights.cap|No taps left. Undo or reset to try again.": "已經不能再點了。請按「復原」或「重來」再試一次。",
+  "lights.cap|No taps left. Undo or reset to try again.": "次數用完了。請按「復原」或「重來」。",
   "lights.stuck|The goal can't be reached with the taps left. Undo or reset.": "剩下的次數已經無法達成目標。請按「復原」或「重來」。",
   "A tap flips a lantern and its four neighbours": "點一盞燈籠，它和相鄰的四盞都會切換明暗",
   "Light the board to match the goal": "讓盤面的燈籠和目標一樣",

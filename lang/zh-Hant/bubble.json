@@ -1,5 +1,5 @@
 {
-  "bubble.board|Bubbles board. Arrow keys or W, A, S, D walk one step and push; {keys} blows or pops the bubble of a crate; Backspace takes it back.": "「泡泡」盤面。方向鍵或 W、A、S、D 鍵走一步並推箱子，{keys} 鍵吹出或戳破箱子的泡泡，Backspace 退回一步。",
+  "bubble.board|Bubbles board. Arrow keys or W, A, S, D walk one step and push; {keys} blows or pops the bubble of a crate; Backspace takes it back.": "「泡泡」盤面。方向鍵或 W、A、S、D 鍵走一步並推箱子，{keys} 鍵吹出或戳破箱子的泡泡，Backspace 退回上一步。",
   "bubble.walk|Walked. {at}": "已走一步。{at}",
   "bubble.push|Pushed crate {n}. {at}": "已推動 {n} 號箱子。{at}",
   "bubble.up|Crate {n} went up in a bubble. {at}": "泡泡把 {n} 號箱子抬高了。{at}",

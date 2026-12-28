@@ -1,5 +1,5 @@
 {
-  "rails.board|On Rails board. Arrow keys or W, A, S, D walk one step; {keys} sends a block to the other end of its rail; Backspace takes it back.": "「軌道方塊」盤面。方向鍵或 W、A、S、D 鍵走一步，{keys} 鍵把方塊移到軌道的另一端，Backspace 退回一步。",
+  "rails.board|On Rails board. Arrow keys or W, A, S, D walk one step; {keys} sends a block to the other end of its rail; Backspace takes it back.": "「軌道方塊」盤面。方向鍵或 W、A、S、D 鍵走一步，{keys} 鍵把方塊移到軌道的另一端，Backspace 退回上一步。",
   "rails.walk|Walked. {at}": "已走一步。{at}",
   "rails.gem|Took a gem, {n} left. {at}": "拿到一顆寶石，還剩 {n} 顆。{at}",
   "rails.move|Block {n} moved. {at}": "{n} 號方塊移動了。{at}",

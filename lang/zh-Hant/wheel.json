@@ -1,5 +1,5 @@
 {
-  "wheel.board|Turntable board. Arrow keys or W, A, S, D walk one step; {keys} turns a turntable a quarter; Backspace takes it back.": "「轉盤」盤面。方向鍵或 W、A、S、D 鍵走一步，{keys} 鍵把轉盤轉動四分之一圈，Backspace 退回一步。",
+  "wheel.board|Turntable board. Arrow keys or W, A, S, D walk one step; {keys} turns a turntable a quarter; Backspace takes it back.": "「轉盤」盤面。方向鍵或 W、A、S、D 鍵走一步，{keys} 鍵把轉盤轉動四分之一圈，Backspace 退回上一步。",
   "wheel.walk|Walked. {at}": "已走一步。{at}",
   "wheel.gem|Took a gem, {n} left. {at}": "拿到一顆寶石，還剩 {n} 顆。{at}",
   "wheel.turn|Turned turntable {n}. {at}": "已轉動 {n} 號轉盤。{at}",

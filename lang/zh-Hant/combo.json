@@ -1,6 +1,6 @@
 {
-  "combo.board|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "「挑戰密室」盤面。方向鍵或 W、A、S、D 鍵走一步，Backspace 退回一步。",
-  "combo.keys|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; {keys} uses the thing with that number; Backspace takes it back.": "「挑戰密室」盤面。方向鍵或 W、A、S、D 鍵走一步，{keys} 鍵使用那個編號的東西，Backspace 退回一步。",
+  "combo.board|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "「挑戰密室」盤面。方向鍵或 W、A、S、D 鍵走一步，Backspace 退回上一步。",
+  "combo.keys|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; {keys} uses the thing with that number; Backspace takes it back.": "「挑戰密室」盤面。方向鍵或 W、A、S、D 鍵走一步，{keys} 鍵使用那個編號的東西，Backspace 退回上一步。",
   "combo.shift|With Shift the arrow keys use the magnet that way.": "按住 Shift 再按方向鍵，就能往那個方向使用磁鐵。",
   "combo.valves|T, Enter or Space turns the valve you stand on.": "T、Enter 或空白鍵可轉動腳下的閥門。",
   "combo.both|Each step key moves both walkers the same way.": "每按一次移動鍵，兩個角色都會往同一個方向走。",

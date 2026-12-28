@@ -1,5 +1,5 @@
 {
-  "sink.board|Soft Ground board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "「鬆軟地面」盤面。方向鍵或 W、A、S、D 鍵走一步，Backspace 退回一步。",
+  "sink.board|Soft Ground board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "「鬆軟地面」盤面。方向鍵或 W、A、S、D 鍵走一步，Backspace 退回上一步。",
   "sink.walk|Walked.": "已走一步。",
   "sink.gem|Took a gem, {n} left.": "拿到一顆寶石，還剩 {n} 顆。",
   "sink.sank|The cell you left sank to height {z}.": "你離開的格子下沉到高度 {z}。",

@@ -1,5 +1,5 @@
 {
-  "twins.board|Twins board. Arrow keys or W, A, S, D move everyone one step the same way; Backspace takes it back.": "「雙胞胎」盤面。方向鍵或 W、A、S、D 鍵讓所有角色往同一個方向走一步，Backspace 退回一步。",
+  "twins.board|Twins board. Arrow keys or W, A, S, D move everyone one step the same way; Backspace takes it back.": "「雙胞胎」盤面。方向鍵或 W、A、S、D 鍵讓所有角色往同一個方向走一步，Backspace 退回上一步。",
   "twins.at|Row {row}, column {col}, height {z}.": "第 {row} 橫列，第 {col} 直行，高度 {z}。",
   "twins.flags|Flags taken: {n} of {all}.": "已走到的旗子：{n}/{all}。",
   "Everyone goes the same way at the same time.": "所有角色會同時往同一個方向走。",

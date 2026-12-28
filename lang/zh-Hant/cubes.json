@@ -34,7 +34,7 @@
   "back to front in column {p}, layer {q}": "從後到前，第 {p} 直行，第 {q} 層",
   "top to bottom in column {p}, row {q}": "從上到下，第 {p} 直行，第 {q} 橫列",
   "A {size}×{size}×{size} cube. Holes: {list}.": "{size}×{size}×{size} 的大方塊。孔：{list}。",
-  "Tower heights, row by row from the back: {list}.": "各塔高度，從後往前逐列：{list}。",
+  "Tower heights, row by row from the back: {list}.": "從後到前，每個橫列的塔高：{list}。",
   "Layer {n}": "第 {n} 層",
   "Answer the question about each building.": "回答關於每座建築的問題。"
 }

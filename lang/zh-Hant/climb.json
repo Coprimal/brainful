@@ -1,5 +1,5 @@
 {
-  "climb.board|Step Up board. Arrow keys or W, A, S, D walk one step, climb or push; Backspace takes it back.": "「步步登高」盤面。方向鍵或 W、A、S、D 鍵走一步、往上爬或推箱子，Backspace 退回一步。",
+  "climb.board|Step Up board. Arrow keys or W, A, S, D walk one step, climb or push; Backspace takes it back.": "「步步登高」盤面。方向鍵或 W、A、S、D 鍵走一步、往上爬或推箱子，Backspace 退回上一步。",
   "climb.walk|Walked. {at}": "已走一步。{at}",
   "climb.up|Climbed up. {at}": "已爬上去。{at}",
   "climb.down|Went down. {at}": "已往下走。{at}",
@@ -11,5 +11,5 @@
   "You can climb one step at a time, not two.": "一次只能爬上一階，不能爬兩階。",
   "A crate with room behind it is pushed.": "箱子後面有空位，就會被推走。",
   "At an edge or a block it stops, and you climb it.": "碰到邊緣或方塊，箱子推不動，你會爬上去。",
-  "Walk, climb or push": "走、爬或推"
+  "Walk, climb or push": "走、爬或推箱子"
 }

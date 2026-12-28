@@ -1,5 +1,5 @@
 {
-  "water.board|Water Level board. Arrow keys or W, A, S, D walk or swim one step; T, Enter or Space turns the valve you stand on; Backspace takes it back.": "「水位」盤面。方向鍵或 W、A、S、D 鍵走一步或游一步，T、Enter 或空白鍵轉動腳下的閥門，Backspace 退回一步。",
+  "water.board|Water Level board. Arrow keys or W, A, S, D walk or swim one step; T, Enter or Space turns the valve you stand on; Backspace takes it back.": "「水位」盤面。方向鍵或 W、A、S、D 鍵走一步或游一步，T、Enter 或空白鍵轉動腳下的閥門，Backspace 退回上一步。",
   "water.walk|Walked. {at}": "已走一步。{at}",
   "water.swim|Swimming. {at}": "正在游泳。{at}",
   "water.gem|Took a gem, {n} left. {at}": "拿到一顆寶石，還剩 {n} 顆。{at}",

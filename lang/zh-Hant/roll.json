@@ -1,5 +1,5 @@
 {
-  "roll.board|Rolling Die board. Arrow keys or W, A, S, D roll the die one cell; Backspace takes it back.": "「滾骰子」盤面。方向鍵或 W、A、S、D 鍵把骰子滾動一格，Backspace 退回一步。",
+  "roll.board|Rolling Die board. Arrow keys or W, A, S, D roll the die one cell; Backspace takes it back.": "「滾骰子」盤面。方向鍵或 W、A、S、D 鍵把骰子滾動一格，Backspace 退回上一步。",
   "roll.die|{top} on top, {north} up, {south} down, {west} left, {east} right. {n} of {total} marks met.": "頂面 {top}，上方 {north}，下方 {south}，左方 {west}，右方 {east}。已完成的數字格：{n}/{total}。",
   "Roll right, and the left side comes up on top.": "往右滾，左面就會翻到頂面。",
   "A mark counts only with its own number on top.": "頂面的數字和數字格相同，才算完成。",
