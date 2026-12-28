@@ -4,12 +4,12 @@ import type { ReportReason } from "../../core/creation.ts";
 import { adminStatus } from "../admin.ts";
 import { api, isStatus } from "../api.ts";
 import "../create/create.css";
-import "../home/home.css";
 import { addMessages, useLocale, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import { useModal } from "../modal";
 import "../shop/shop.css";
 import { clientType } from "../types/registry.ts";
+import { AdminCard } from "../ui/AdminCard";
 import { Button } from "../ui/Button";
 import { DifficultyChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
@@ -154,14 +154,14 @@ export function Reports() {
       {failed && <LoadFailed onRetry={load} />}
       {(lists || !failed) && (
         <>
-          <section class="home__part">
-            <h2 class="section-title">
-              {t("reports.open")}
-              {lists && ` (${lists.open.length})`}
-            </h2>
-            {lists?.open.length === 0 ? (
-              <p class="note">{t("reports.none")}</p>
-            ) : (
+          <AdminCard
+            icon="flag"
+            tone="sun"
+            title={t("reports.open")}
+            count={lists?.open.length}
+            note={lists?.open.length === 0 && t("reports.none")}
+          >
+            {lists?.open.length !== 0 && (
               <ul class="made" aria-busy={!lists}>
                 {lists?.open.map((level) => (
                   <OpenRow
@@ -174,12 +174,15 @@ export function Reports() {
                 )) ?? waiting}
               </ul>
             )}
-          </section>
-          <section class="home__part">
-            <h2 class="section-title">{t("reports.gone")}</h2>
-            {lists?.removed.length === 0 ? (
-              <p class="note">{t("reports.noneGone")}</p>
-            ) : (
+          </AdminCard>
+          <AdminCard
+            icon="trash"
+            tone="navy"
+            title={t("reports.gone")}
+            count={lists?.removed.length}
+            note={lists?.removed.length === 0 && t("reports.noneGone")}
+          >
+            {lists?.removed.length !== 0 && (
               <ul class="made" aria-busy={!lists}>
                 {lists?.removed.map((level) => (
                   <RemovedRow
@@ -191,7 +194,7 @@ export function Reports() {
                 )) ?? waiting}
               </ul>
             )}
-          </section>
+          </AdminCard>
         </>
       )}
       {removing && (

@@ -8,6 +8,7 @@ import { addMessages, useLocale, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import "../create/create.css";
 import "../shop/shop.css";
+import { AdminCard } from "../ui/AdminCard";
 import { Button } from "../ui/Button";
 import { toast } from "../ui/Toast";
 import "./community.css";
@@ -75,38 +76,41 @@ export function Pictures() {
   };
 
   return (
-    <section class="reports">
-      <h2 class="section-title">
-        {t("pictures.title")}
-        {list && ` (${list.length})`}
-      </h2>
+    <AdminCard
+      icon="user"
+      tone="coral"
+      title={t("pictures.title")}
+      count={list?.length}
+      note={list?.length === 0 && t("pictures.none")}
+    >
       {failed && <LoadFailed onRetry={load} />}
-      {list?.length === 0 && <p class="note">{t("pictures.none")}</p>}
-      <ul class="made" aria-busy={!list && !failed}>
-        {!list && !failed && <li class="skel made__wait" />}
-        {list?.map(({ avatar, nickname, at }) => (
-          <li key={avatar} class="shop__item">
-            <Avatar id={avatar} size={48} />
-            <div class="shop__text">
-              <h3 class="made__title">{nickname}</h3>
-              <p class="note">
-                {new Date(at).toLocaleDateString(locale, {
-                  dateStyle: "medium",
-                })}
-              </p>
-            </div>
-            <Button
-              variant="secondary"
-              size="sm"
-              disabled={busy !== ""}
-              aria-label={`${t(asked === avatar ? "pictures.sure" : "pictures.remove")} ${nickname}`}
-              onClick={() => remove(avatar)}
-            >
-              {t(asked === avatar ? "pictures.sure" : "pictures.remove")}
-            </Button>
-          </li>
-        ))}
-      </ul>
-    </section>
+      {!list && !failed && <div class="skel made__wait" aria-busy="true" />}
+      {list && list.length > 0 && (
+        <ul class="made">
+          {list.map(({ avatar, nickname, at }) => (
+            <li key={avatar} class="shop__item">
+              <Avatar id={avatar} size={48} />
+              <div class="shop__text">
+                <h3 class="made__title">{nickname}</h3>
+                <p class="note">
+                  {new Date(at).toLocaleDateString(locale, {
+                    dateStyle: "medium",
+                  })}
+                </p>
+              </div>
+              <Button
+                variant="secondary"
+                size="sm"
+                disabled={busy !== ""}
+                aria-label={`${t(asked === avatar ? "pictures.sure" : "pictures.remove")} ${nickname}`}
+                onClick={() => remove(avatar)}
+              >
+                {t(asked === avatar ? "pictures.sure" : "pictures.remove")}
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </AdminCard>
   );
 }

@@ -7,6 +7,8 @@ import { api, isStatus } from "../api.ts";
 import { addMessages, type Locale, useLocale, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import { clientType } from "../types/registry.ts";
+import { AdminCard } from "../ui/AdminCard";
+import { DifficultyChip } from "../ui/Chip";
 import "./admin-visits.css";
 
 addMessages({
@@ -16,6 +18,8 @@ addMessages({
     "visits.today": "Today",
     "visits.week": "Last 7 days",
     "visits.month": "Last 30 days",
+    "visits.perDay": "Visits a day",
+    "visits.most": "Most: {n}",
     "visits.note":
       "These are visits, not people. Days are in UTC. The lists below cover the last 30 days.",
     "visits.full":
@@ -56,6 +60,8 @@ addMessages({
     "visits.today": "Hôm nay",
     "visits.week": "7 ngày qua",
     "visits.month": "30 ngày qua",
+    "visits.perDay": "Lượt truy cập mỗi ngày",
+    "visits.most": "Nhiều nhất: {n}",
     "visits.note":
       "Đây là số lượt truy cập, không phải số người. Ngày tính theo giờ UTC. Các danh sách bên dưới tính trong 30 ngày qua.",
     "visits.full":
@@ -190,37 +196,43 @@ export function AdminVisits() {
     };
   }, []);
 
+  const shown = failed ? undefined : visits;
+  const none =
+    shown && shown.days.length + shown.plays.length + shown.levels.length === 0;
   return (
-    <section class="visits">
-      <h2 class="section-title">{t("visits.title")}</h2>
-      {!failed && visits && visits.reserve.length > 0 && (
-        <Reserve reserve={visits.reserve} />
-      )}
-      {failed ? (
-        <LoadFailed onRetry={load} />
-      ) : !visits ? (
-        <Waiting />
-      ) : visits.days.length + visits.plays.length + visits.levels.length ===
-        0 ? (
-        <p class="note">{t("visits.none")}</p>
-      ) : (
-        <>
-          <Totals visits={visits} />
-          <div class="visits__lists">
-            {LISTS.map(([name, words]) => (
-              <Counts
-                key={name}
-                name={name}
-                words={words}
-                rows={visits.counts.filter((c) => c.name === name)}
-              />
-            ))}
-          </div>
-          {visits.plays.length > 0 && <Plays plays={visits.plays} />}
-          {visits.levels.length > 0 && <Levels levels={visits.levels} />}
-        </>
-      )}
-    </section>
+    <>
+      {shown && shown.reserve.length > 0 && <Reserve reserve={shown.reserve} />}
+      <AdminCard
+        icon="globe"
+        tone="sky"
+        title={t("visits.title")}
+        note={t(none ? "visits.none" : "visits.note")}
+      >
+        {failed ? (
+          <LoadFailed onRetry={load} />
+        ) : !shown ? (
+          <Waiting />
+        ) : (
+          !none && (
+            <>
+              <Totals visits={shown} />
+              <div class="visits__lists">
+                {LISTS.map(([name, words]) => (
+                  <Counts
+                    key={name}
+                    name={name}
+                    words={words}
+                    rows={shown.counts.filter((c) => c.name === name)}
+                  />
+                ))}
+              </div>
+            </>
+          )
+        )}
+      </AdminCard>
+      {shown && shown.plays.length > 0 && <Plays plays={shown.plays} />}
+      {shown && shown.levels.length > 0 && <Levels levels={shown.levels} />}
+    </>
   );
 }
 
@@ -229,24 +241,36 @@ function Reserve({ reserve }: { reserve: Visits["reserve"] }) {
   const locale = useLocale();
   const number = new Intl.NumberFormat(locale);
   return (
-    <section>
-      <h3 class="visits__name">{t("visits.reserve")}</h3>
-      <ul class="visits__rows">
+    <AdminCard icon="bag" tone="sun" title={t("visits.reserve")}>
+      <ul class="visits__reserve">
         {reserve.map(({ type, left }) => (
           <li key={type}>
-            <span>{clientType(type)?.name[locale] ?? type}</span>
+            <TypeName type={type} />
             <span class="visits__n">{number.format(left)}</span>
           </li>
         ))}
       </ul>
-    </section>
+    </AdminCard>
+  );
+}
+
+/** A type as on Home, small: its art and its name. */
+function TypeName({ type }: { type: string }) {
+  const locale = useLocale();
+  const known = clientType(type);
+  const Art = known?.art;
+  return (
+    <span class="visits__type">
+      {Art && <Art size={24} />}
+      {known?.name[locale] ?? type}
+    </span>
   );
 }
 
 function Waiting() {
   return (
     <>
-      <div class="stats" aria-busy="true">
+      <div class="stats visits__totals" aria-busy="true">
         {[1, 2, 3].map((n) => (
           <div key={n} class="skel public__wait" />
         ))}
@@ -277,7 +301,7 @@ function Totals({ visits: { today, days, full } }: { visits: Visits }) {
   ] as const;
   return (
     <>
-      <dl class="stats">
+      <dl class="stats visits__totals">
         {tiles.map(([label, n]) => (
           <div key={label} class="stats__item">
             <dt>{t(label)}</dt>
@@ -285,7 +309,7 @@ function Totals({ visits: { today, days, full } }: { visits: Visits }) {
           </div>
         ))}
       </dl>
-      <p class="note">{t("visits.note")}</p>
+      <Days today={today} days={days} />
       {full.length > 0 && (
         <p class="note">
           {t("visits.full", {
@@ -294,6 +318,44 @@ function Totals({ visits: { today, days, full } }: { visits: Visits }) {
         </p>
       )}
     </>
+  );
+}
+
+/** One bar for each of the last 30 days, as high as its visits. */
+function Days({ today, days }: Pick<Visits, "today" | "days">) {
+  const t = useT();
+  const locale = useLocale();
+  const number = new Intl.NumberFormat(locale);
+  const date = new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
+  const visits = new Map(days.map(({ day, n }) => [day, n]));
+  const all = Array.from({ length: 30 }, (_, i) => addDays(today, i - 29));
+  const most = Math.max(1, ...visits.values());
+  return (
+    <section>
+      <div class="visits__over">
+        <h3 class="visits__name">{t("visits.perDay")}</h3>
+        <span class="note">{t("visits.most", { n: number.format(most) })}</span>
+      </div>
+      <ol class="visits__days">
+        {all.map((day) => {
+          const n = visits.get(day) ?? 0;
+          const text = `${date.format(new Date(day))}: ${number.format(n)}`;
+          return (
+            <li key={day} data-tip={text} style={{ "--part": n / most }}>
+              <span class="sr-only">{text}</span>
+            </li>
+          );
+        })}
+      </ol>
+      <div class="visits__over note" aria-hidden="true">
+        <span>{date.format(new Date(addDays(today, -29)))}</span>
+        <span>{t("visits.today")}</span>
+      </div>
+    </section>
   );
 }
 
@@ -313,6 +375,7 @@ function Counts({
   if (rows.length === 0) return null;
   const first = rows.filter((r) => r.value !== "other").slice(0, SHOWN);
   const others = sum(rows) - sum(first);
+  const most = Math.max(others, ...first.map(({ n }) => n));
   // A referrer is other people's text: never a link.
   const label = (value: string) => {
     if (name === "country") return countryName(value, locale);
@@ -324,13 +387,13 @@ function Counts({
       <h3 class="visits__name">{t(`visits.${name}`)}</h3>
       <ul class="visits__rows">
         {first.map(({ value, n }) => (
-          <li key={value}>
+          <li key={value} style={{ "--part": n / most }}>
             <span>{label(value)}</span>
             <span class="visits__n">{number.format(n)}</span>
           </li>
         ))}
         {others > 0 && (
-          <li>
+          <li style={{ "--part": others / most }}>
             <span>{t("visits.other")}</span>
             <span class="visits__n">{number.format(others)}</span>
           </li>
@@ -353,27 +416,32 @@ function Plays({ plays }: { plays: Visits["plays"] }) {
       : t("visits.minutes", { m: minutes === 0 && seconds > 0 ? "< 1" : m });
   };
   return (
-    <table class="visits__plays">
-      <caption class="visits__name">{t("visits.plays")}</caption>
-      <thead>
-        <tr>
-          <th scope="col">{t("visits.type")}</th>
-          <th scope="col">{t("visits.starts")}</th>
-          <th scope="col">{t("visits.solves")}</th>
-          <th scope="col">{t("visits.time")}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {plays.map(({ type, starts, solves, seconds }) => (
-          <tr key={type}>
-            <th scope="row">{clientType(type)?.name[locale] ?? type}</th>
-            <td>{number.format(starts)}</td>
-            <td>{number.format(solves)}</td>
-            <td>{time(seconds)}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <AdminCard icon="play" tone="mint" title={t("visits.plays")}>
+      <div class="visits__scroll">
+        <table class="visits__plays" aria-label={t("visits.plays")}>
+          <thead>
+            <tr>
+              <th scope="col">{t("visits.type")}</th>
+              <th scope="col">{t("visits.starts")}</th>
+              <th scope="col">{t("visits.solves")}</th>
+              <th scope="col">{t("visits.time")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {plays.map(({ type, starts, solves, seconds }) => (
+              <tr key={type}>
+                <th scope="row">
+                  <TypeName type={type} />
+                </th>
+                <td>{number.format(starts)}</td>
+                <td>{number.format(solves)}</td>
+                <td>{time(seconds)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </AdminCard>
   );
 }
 
@@ -384,10 +452,14 @@ function Levels({ levels }: { levels: Visits["levels"] }) {
   const answers = (after: number, said: number) =>
     number.format(after) + (said > 0 ? ` + ${number.format(said)}` : "");
   return (
-    <section>
+    <AdminCard
+      icon="scales"
+      tone="navy"
+      title={t("visits.levels")}
+      note={t("visits.levels.note")}
+    >
       <div class="visits__scroll">
-        <table class="visits__plays">
-          <caption class="visits__name">{t("visits.levels")}</caption>
+        <table class="visits__plays" aria-label={t("visits.levels")}>
           <thead>
             <tr>
               <th scope="col">{t("visits.level")}</th>
@@ -402,21 +474,21 @@ function Levels({ levels }: { levels: Visits["levels"] }) {
             {levels.map((l) => (
               <tr key={l.id}>
                 <th scope="row">
-                  <a href={`/play/${l.id}`}>
-                    {clientType(l.type)?.name[locale] ?? l.type} #{l.no}
-                  </a>
-                  <span class="visits__label">
-                    {t(`difficulty.${l.difficulty}`)}
+                  <span class="visits__level">
+                    <a href={`/play/${l.id}`}>
+                      {clientType(l.type)?.name[locale] ?? l.type} #{l.no}
+                    </a>
+                    <DifficultyChip difficulty={l.difficulty} />
+                    {l.mismatch && (
+                      <strong class="visits__unlike">
+                        {t(
+                          l.mismatch === "too-easy"
+                            ? "visits.easier"
+                            : "visits.harder",
+                        )}
+                      </strong>
+                    )}
                   </span>
-                  {l.mismatch && (
-                    <strong class="visits__unlike">
-                      {t(
-                        l.mismatch === "too-easy"
-                          ? "visits.easier"
-                          : "visits.harder",
-                      )}
-                    </strong>
-                  )}
                 </th>
                 <td>{number.format(l.starts)}</td>
                 <td>{number.format(l.solves)}</td>
@@ -428,7 +500,6 @@ function Levels({ levels }: { levels: Visits["levels"] }) {
           </tbody>
         </table>
       </div>
-      <p class="note">{t("visits.levels.note")}</p>
-    </section>
+    </AdminCard>
   );
 }
