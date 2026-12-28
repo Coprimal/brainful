@@ -1,0 +1,13 @@
+{
+  "latin.board|More or Less board": "Papan Besar Kecil",
+  "latin.more|larger than row {row}, column {col}": "lebih besar dari baris {row}, kolom {col}",
+  "latin.less|smaller than row {row}, column {col}": "lebih kecil dari baris {row}, kolom {col}",
+  "Sign": "Tanda",
+  "Every row and column holds each number once.": "Tiap baris dan kolom memuat tiap angka satu kali.",
+  "3 is larger than 1: the open side faces the larger number.": "3 lebih besar dari 1: sisi terbuka menghadap angka yang lebih besar.",
+  "2 is smaller than 4: the tip points at the smaller number.": "2 lebih kecil dari 4: ujung runcing menunjuk angka yang lebih kecil.",
+  "Write a number, up to the board's size": "Isi angka, sampai ukuran papan",
+  "Fill each row and column with 1 to 4 once, so that every sign is true.": "Isi tiap baris dan kolom dengan 1 sampai 4, masing-masing satu kali, agar semua tanda benar.",
+  "Fill each row and column with 1 to 6 once, so that every sign is true.": "Isi tiap baris dan kolom dengan 1 sampai 6, masing-masing satu kali, agar semua tanda benar.",
+  "Fill each row and column with 1 to 5 once, so that every sign is true.": "Isi tiap baris dan kolom dengan 1 sampai 5, masing-masing satu kali, agar semua tanda benar."
+}

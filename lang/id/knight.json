@@ -1,0 +1,21 @@
+{
+  "knight.board|Knight's Tour board. Arrow keys go through the squares the knight can jump to, Enter jumps, Backspace takes the last jump back.": "Papan Langkah Kuda. Tombol panah untuk berpindah antarpetak yang bisa dituju kuda, Enter untuk melompat, Backspace untuk mengurungkan lompatan terakhir.",
+  "knight.square|Row {row}, column {col}": "Baris {row}, kolom {col}",
+  "knight.here|the knight is here": "kuda di sini",
+  "knight.way|the knight can jump here": "kuda bisa melompat ke sini",
+  "knight.been|number {n} of the tour": "petak ke-{n} yang dikunjungi",
+  "knight.empty|not visited yet": "belum dikunjungi",
+  "knight.left|{n} squares left": "Sisa {n} petak",
+  "knight.leftOne|1 square left": "Sisa 1 petak",
+  "knight.done|Every square is visited": "Semua petak sudah dikunjungi",
+  "knight.stuck|No jump left from here. Undo or reset.": "Kuda terjebak. Urungkan atau ulang dari awal.",
+  "knight.back|The rest can't be reached from there, so the hint went back.": "Dari sana sisa petaknya tidak bisa dicapai, jadi petunjuk mundur.",
+  "The knight jumps two squares straight, then one to the side.": "Kuda melompat dua petak lurus, lalu satu petak ke samping.",
+  "It jumps over a dark block, but never lands on it.": "Kuda bisa melompati balok gelap, tetapi tidak pernah mendarat di atasnya.",
+  "The dots are where it can jump. Land on each square once.": "Titik menunjukkan ke mana kuda bisa melompat. Kunjungi tiap petak satu kali.",
+  "No dot, but squares left? Undo and try another way.": "Titiknya habis, padahal masih ada petak? Urungkan dan coba jalan lain.",
+  "Tap a dot to jump there. Visit every square.": "Ketuk titik untuk melompat ke sana. Kunjungi semua petak.",
+  "Go through the dots": "Berpindah antartitik",
+  "Jump there": "Lompat ke sana",
+  "Move the knight so that it lands on every square exactly once.": "Pindahkan kuda agar mendarat di tiap petak tepat satu kali."
+}

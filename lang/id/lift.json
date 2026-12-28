@@ -1,0 +1,17 @@
+{
+  "lift.board|Lifts board. Arrow keys or W, A, S, D walk one step and push; Backspace takes your last move back.": "Papan Lift. Tombol panah atau W, A, S, D untuk berjalan satu langkah dan mendorong; Backspace untuk mengurungkan langkah terakhirmu.",
+  "lift.walk|Walked.": "Berjalan.",
+  "lift.push|Pushed crate {n}.": "Peti {n} didorong.",
+  "lift.p.up|The lifts with a diamond went up.": "Lift bertanda wajik naik.",
+  "lift.p.down|The lifts with a diamond went down.": "Lift bertanda wajik turun.",
+  "lift.q.up|The lifts with a ring went up.": "Lift bertanda cincin naik.",
+  "lift.q.down|The lifts with a ring went down.": "Lift bertanda cincin turun.",
+  "lift.at|You: row {row}, column {col}, height {z}.": "Kamu: baris {row}, kolom {col}, tinggi {z}.",
+  "On a plate you hold up the lifts with its sign.": "Selama kamu di atas pelat, lift yang bertanda sama tetap di atas.",
+  "Step off the plate, and they sink again.": "Tinggalkan pelat, dan lift itu turun lagi.",
+  "A crate on the plate holds them up for you.": "Peti di atas pelat menahan lift itu tetap di atas untukmu.",
+  "First you step, then the lifts move, you with them.": "Kamu melangkah dulu, baru lift bergerak, dan kamu ikut terbawa.",
+  "Each plate moves the lifts with its own sign only.": "Tiap pelat hanya menggerakkan lift yang bertanda sama.",
+  "Here the lifts go up two steps at once.": "Di sini lift naik dua tingkat sekaligus.",
+  "Keep something on a plate, and the lifts of its sign stay up. Reach the flag.": "Selama ada sesuatu di atas pelat, lift yang bertanda sama tetap di atas. Capai bendera."
+}

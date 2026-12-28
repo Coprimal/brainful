@@ -1,0 +1,16 @@
+{
+  "mirror.board|Symmetry board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "Papan Simetri. Tombol angka untuk memilih keping, R untuk memutarnya, tombol panah untuk memindahkannya, Enter untuk meletakkannya, Delete untuk melepasnya; Backspace untuk mengurungkan.",
+  "mirror.count|{n} of {total} pieces in place": "{n} dari {total} keping di tempatnya",
+  "mirror.wait|All pieces in place, no mirror line yet": "Semua keping di tempatnya, belum ada sumbu simetri",
+  "mirror.solved|The shape has a mirror line": "Bentuknya punya sumbu simetri",
+  "mirror.at|Piece {k}, row {row}, column {col}": "Keping {k}, baris {row}, kolom {col}",
+  "mirror.fits|fits": "pas",
+  "mirror.not|does not fit": "tidak pas",
+  "mirror.apart|Almost: every piece has to touch the others along a side.": "Hampir: tiap keping harus menyentuh keping lain di sisinya.",
+  "mirror.back|With that piece there, no mirror line is possible, so the hint took it off.": "Dengan keping itu di sana, tidak mungkin ada sumbu simetri, jadi petunjuk melepasnya.",
+  "mirror.other|The hint took a piece off to try another way.": "Petunjuk melepas satu keping untuk mencoba cara lain.",
+  "A mirror line splits a shape into two matching halves.": "Sumbu simetri membagi bentuk menjadi dua bagian yang sama, seperti di cermin.",
+  "Use every piece. They touch along sides, not only at corners.": "Pakai semua keping. Sisinya harus bersentuhan, bukan hanya sudutnya.",
+  "One mirror line is enough: upright, flat or slanted.": "Satu sumbu simetri sudah cukup: tegak, datar, atau miring.",
+  "Join all the pieces into one shape that has a mirror line.": "Gabungkan semua keping menjadi satu bentuk yang punya sumbu simetri."
+}

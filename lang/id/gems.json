@@ -1,0 +1,17 @@
+{
+  "gems.board|Gems board": "Papan Permata",
+  "gems.cell|Row {row}, column {col}, region {region}": "Baris {row}, kolom {col}, wilayah {region}",
+  "gems.empty|empty": "kosong",
+  "gems.dot|marked no gem": "ditandai tanpa permata",
+  "gems.gem|gem": "permata",
+  "gems.clash|breaks a rule": "melanggar aturan",
+  "One gem in each row and each column": "Satu permata di tiap baris dan tiap kolom",
+  "One gem in each color region": "Satu permata di tiap wilayah warna",
+  "Gems never touch, not even diagonally": "Permata tidak pernah bersentuhan, secara diagonal pun tidak",
+  "Tap once for a dot (no gem), twice for a gem": "Ketuk sekali untuk titik (tanpa permata), dua kali untuk permata",
+  "Tap a cell to switch: empty, dot, gem; drag to mark dots.": "Ketuk petak untuk menggantinya: kosong, titik, permata; seret untuk memberi titik.",
+  "Switch: empty, dot, gem": "Ganti: kosong, titik, permata",
+  "Gem": "Permata",
+  "Dot": "Titik",
+  "Place one gem in each row, column and color region; gems never touch, not even diagonally.": "Letakkan satu permata di tiap baris, kolom, dan wilayah warna; permata tidak pernah bersentuhan, secara diagonal pun tidak."
+}

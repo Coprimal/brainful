@@ -1,0 +1,20 @@
+{
+  "fleet.board|Fleet board": "Papan Armada",
+  "fleet.cell|Row {row}, column {col}": "Baris {row}, kolom {col}",
+  "fleet.number|number {n}": "angka {n}",
+  "fleet.ship|ship": "kapal",
+  "fleet.water|water": "air",
+  "fleet.empty|empty": "kosong",
+  "fleet.clash|wrong": "salah",
+  "fleet.list|Ships to find": "Kapal yang dicari",
+  "fleet.length|Ship of {n}": "Kapal {n} petak",
+  "fleet.found|found": "sudah ditemukan",
+  "Tap to mark ships; tap again to mark water.": "Ketuk untuk menandai kapal; ketuk lagi untuk menandai air.",
+  "A number counts the ship cells around it, and is water itself.": "Angka menghitung petak kapal di sekelilingnya, dan petaknya sendiri berisi air.",
+  "Ships never touch each other, not even at a corner.": "Kapal tidak pernah bersentuhan, di sudut pun tidak.",
+  "Ships are straight. Find every one drawn under the board.": "Kapal selalu lurus. Temukan semua yang digambar di bawah papan.",
+  "A wave is only your note for water, never needed.": "Ombak hanya catatanmu untuk air, tidak wajib dipakai.",
+  "Ship, water, then empty": "Kapal, air, lalu kosong",
+  "Mark the cell as water": "Tandai petak sebagai air",
+  "Find the ships. A number counts the ship cells around it.": "Temukan semua kapal. Angka menghitung petak kapal di sekelilingnya."
+}
