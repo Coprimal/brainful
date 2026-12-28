@@ -98,6 +98,11 @@
   .visits__lists {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* The first of three, the longest, is beside the two others */
+  .visits__lists > :first-child:nth-last-child(3) {
+    grid-row: span 2;
+  }
 }
 
 .visits__wait {

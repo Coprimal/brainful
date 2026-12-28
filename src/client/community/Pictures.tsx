@@ -5,24 +5,22 @@ import { adminStatus } from "../admin.ts";
 import { api, isStatus } from "../api.ts";
 import { Avatar } from "../avatar/Avatar";
 import { addMessages, useLocale, useT } from "../i18n";
-import { LoadFailed } from "../level/LevelList";
 import "../create/create.css";
 import "../shop/shop.css";
-import { AdminCard } from "../ui/AdminCard";
 import { Button } from "../ui/Button";
 import { toast } from "../ui/Toast";
 import "./community.css";
 
 addMessages({
   en: {
-    "pictures.title": "Players' pictures",
+    "pictures.title": "Pictures",
     "pictures.none": "No pictures.",
     "pictures.remove": "Remove",
     "pictures.sure": "Really remove?",
     "pictures.done": "The picture is removed.",
   },
   vi: {
-    "pictures.title": "Ảnh của người chơi",
+    "pictures.title": "Ảnh",
     "pictures.none": "Chưa có ảnh nào.",
     "pictures.remove": "Gỡ",
     "pictures.sure": "Gỡ thật chứ?",
@@ -37,16 +35,10 @@ const Answer = z.object({
 });
 type Picture = z.infer<typeof Answer>["pictures"][number];
 
-/** On /admin: the pictures players uploaded as avatars, newest first. */
-export function Pictures() {
-  const t = useT();
-  const locale = useLocale();
+/** The pictures players uploaded as avatars, newest first. */
+export function usePictures() {
   const [list, setList] = useState<Picture[]>();
   const [failed, setFailed] = useState(false);
-  /** The one whose button was pressed once, and the one on its way. */
-  const [asked, setAsked] = useState("");
-  const [busy, setBusy] = useState("");
-
   const load = async () => {
     setFailed(false);
     try {
@@ -58,6 +50,16 @@ export function Pictures() {
   useEffect(() => {
     load();
   }, []);
+  return { list, failed, load };
+}
+
+/** On /admin, in a tab of Reports.tsx: a row for each of them. */
+export function Pictures({ list, load }: ReturnType<typeof usePictures>) {
+  const t = useT();
+  const locale = useLocale();
+  /** The one whose button was pressed once, and the one on its way. */
+  const [asked, setAsked] = useState("");
+  const [busy, setBusy] = useState("");
 
   const remove = async (avatar: string) => {
     if (asked !== avatar) return setAsked(avatar);
@@ -76,41 +78,29 @@ export function Pictures() {
   };
 
   return (
-    <AdminCard
-      icon="user"
-      tone="coral"
-      title={t("pictures.title")}
-      count={list?.length}
-      note={list?.length === 0 && t("pictures.none")}
-    >
-      {failed && <LoadFailed onRetry={load} />}
-      {!list && !failed && <div class="skel made__wait" aria-busy="true" />}
-      {list && list.length > 0 && (
-        <ul class="made">
-          {list.map(({ avatar, nickname, at }) => (
-            <li key={avatar} class="shop__item">
-              <Avatar id={avatar} size={48} />
-              <div class="shop__text">
-                <h3 class="made__title">{nickname}</h3>
-                <p class="note">
-                  {new Date(at).toLocaleDateString(locale, {
-                    dateStyle: "medium",
-                  })}
-                </p>
-              </div>
-              <Button
-                variant="secondary"
-                size="sm"
-                disabled={busy !== ""}
-                aria-label={`${t(asked === avatar ? "pictures.sure" : "pictures.remove")} ${nickname}`}
-                onClick={() => remove(avatar)}
-              >
-                {t(asked === avatar ? "pictures.sure" : "pictures.remove")}
-              </Button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </AdminCard>
+    <ul class="made">
+      {list?.map(({ avatar, nickname, at }) => (
+        <li key={avatar} class="shop__item">
+          <Avatar id={avatar} size={48} />
+          <div class="shop__text">
+            <h3 class="made__title">{nickname}</h3>
+            <p class="note">
+              {new Date(at).toLocaleDateString(locale, {
+                dateStyle: "medium",
+              })}
+            </p>
+          </div>
+          <Button
+            variant="secondary"
+            size="sm"
+            disabled={busy !== ""}
+            aria-label={`${t(asked === avatar ? "pictures.sure" : "pictures.remove")} ${nickname}`}
+            onClick={() => remove(avatar)}
+          >
+            {t(asked === avatar ? "pictures.sure" : "pictures.remove")}
+          </Button>
+        </li>
+      ))}
+    </ul>
   );
 }

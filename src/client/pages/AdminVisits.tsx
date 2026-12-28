@@ -7,7 +7,7 @@ import { api, isStatus } from "../api.ts";
 import { addMessages, type Locale, useLocale, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import { clientType } from "../types/registry.ts";
-import { AdminCard } from "../ui/AdminCard";
+import { AdminCard, AdminTabs } from "../ui/AdminCard";
 import { DifficultyChip } from "../ui/Chip";
 import "./admin-visits.css";
 
@@ -24,6 +24,8 @@ addMessages({
       "These are visits, not people. Days are in UTC. The lists below cover the last 30 days.",
     "visits.full":
       "The daily limit was reached, so these days are not complete: {days}.",
+    "visits.from": "Source and country",
+    "visits.with": "Device and sign-in",
     "visits.referrer": "Came from",
     "visits.referrer.direct": "Direct (typed address, bookmark or app)",
     "visits.browser": "Browser",
@@ -36,16 +38,17 @@ addMessages({
     "visits.player.guest": "Guest",
     "visits.player.member": "Signed in",
     "visits.other": "Other",
-    "visits.plays": "By puzzle type",
+    "visits.puzzles": "Puzzles",
+    "visits.plays": "Plays by type",
     "visits.type": "Type",
     "visits.starts": "Started",
     "visits.solves": "Solved",
     "visits.time": "Play time",
     "visits.hours": "{h}\u00a0h {m}\u00a0min",
     "visits.minutes": "{m}\u00a0min",
-    "visits.levels": "How hard the levels feel",
+    "visits.levels": "Difficulty by level",
     "visits.levels.note":
-      "All answers since the first day. Starts are plays, not people, and stop counting for a player after the first solve. After the plus: from the Feedback button.",
+      "How hard the levels feel: all answers since the first day. Starts are plays, not people, and stop counting for a player after the first solve. After the plus: from the Feedback button.",
     "visits.level": "Level",
     "visits.too-easy": "Too easy",
     "visits.about-right": "About right",
@@ -66,6 +69,8 @@ addMessages({
       "Đây là số lượt truy cập, không phải số người. Ngày tính theo giờ UTC. Các danh sách bên dưới tính trong 30 ngày qua.",
     "visits.full":
       "Đã chạm giới hạn trong ngày nên số liệu của những ngày này chưa đủ: {days}.",
+    "visits.from": "Nguồn và quốc gia",
+    "visits.with": "Thiết bị và đăng nhập",
     "visits.referrer": "Đến từ",
     "visits.referrer.direct": "Trực tiếp (gõ địa chỉ, dấu trang hoặc ứng dụng)",
     "visits.browser": "Trình duyệt",
@@ -78,16 +83,17 @@ addMessages({
     "visits.player.guest": "Khách",
     "visits.player.member": "Đã đăng nhập",
     "visits.other": "Khác",
-    "visits.plays": "Theo loại câu đố",
+    "visits.puzzles": "Câu đố",
+    "visits.plays": "Lượt chơi theo loại",
     "visits.type": "Loại",
     "visits.starts": "Bắt đầu",
     "visits.solves": "Đã giải",
     "visits.time": "Thời gian chơi",
     "visits.hours": "{h}\u00a0giờ {m}\u00a0phút",
     "visits.minutes": "{m}\u00a0phút",
-    "visits.levels": "Người chơi thấy các màn khó đến đâu",
+    "visits.levels": "Độ khó theo màn",
     "visits.levels.note":
-      "Mọi câu trả lời từ ngày đầu tiên. Số lần bắt đầu là số lượt chơi, không phải số người, và ngừng tính với một người chơi sau khi họ giải xong lần đầu. Sau dấu cộng: từ nút Góp ý.",
+      "Người chơi thấy các màn khó đến đâu: mọi câu trả lời từ ngày đầu tiên. Số lần bắt đầu là số lượt chơi, không phải số người, và ngừng tính với một người chơi sau khi họ giải xong lần đầu. Sau dấu cộng: từ nút Góp ý.",
     "visits.level": "Màn",
     "visits.too-easy": "Quá dễ",
     "visits.about-right": "Vừa sức",
@@ -139,13 +145,23 @@ const Visits = z.object({
 });
 type Visits = z.infer<typeof Visits>;
 
-/** The lists, and their values that have a word in each language. */
-const LISTS: [name: string, words: string[]][] = [
-  ["referrer", ["direct"]],
-  ["country", []],
-  ["browser", []],
-  ["device", ["phone", "tablet", "computer"]],
-  ["player", ["guest", "member"]],
+/** The lists of each tab, and their values that have a word in each language. */
+const TABS: [name: string, lists: [name: string, words: string[]][]][] = [
+  [
+    "from",
+    [
+      ["referrer", ["direct"]],
+      ["country", []],
+    ],
+  ],
+  [
+    "with",
+    [
+      ["browser", []],
+      ["device", ["phone", "tablet", "computer"]],
+      ["player", ["guest", "member"]],
+    ],
+  ],
 ];
 const BROWSERS = new Map([
   ["chrome", "Chrome"],
@@ -168,9 +184,8 @@ function countryName(code: string, locale: Locale): string {
   }
 }
 
-/** On /admin: the visits and plays counted in the last 30 days. */
-export function AdminVisits() {
-  const t = useT();
+/** The visits and plays counted in the last 30 days, for the cards below. */
+export function useVisits() {
   const [visits, setVisits] = useState<Visits>();
   const [failed, setFailed] = useState(false);
   const turn = useRef(0); // only the newest answer counts
@@ -196,47 +211,63 @@ export function AdminVisits() {
     };
   }, []);
 
-  const shown = failed ? undefined : visits;
+  return { visits: failed ? undefined : visits, failed, load };
+}
+
+/** On /admin: how many visits, and where from and with what. */
+export function AdminVisits({
+  visits,
+  failed,
+  load,
+}: ReturnType<typeof useVisits>) {
+  const t = useT();
   const none =
-    shown && shown.days.length + shown.plays.length + shown.levels.length === 0;
+    visits &&
+    visits.days.length + visits.plays.length + visits.levels.length === 0;
   return (
-    <>
-      {shown && shown.reserve.length > 0 && <Reserve reserve={shown.reserve} />}
-      <AdminCard
-        icon="globe"
-        tone="sky"
-        title={t("visits.title")}
-        note={t(none ? "visits.none" : "visits.note")}
-      >
-        {failed ? (
-          <LoadFailed onRetry={load} />
-        ) : !shown ? (
-          <Waiting />
-        ) : (
-          !none && (
-            <>
-              <Totals visits={shown} />
-              <div class="visits__lists">
-                {LISTS.map(([name, words]) => (
-                  <Counts
-                    key={name}
-                    name={name}
-                    words={words}
-                    rows={shown.counts.filter((c) => c.name === name)}
-                  />
-                ))}
-              </div>
-            </>
-          )
-        )}
-      </AdminCard>
-      {shown && shown.plays.length > 0 && <Plays plays={shown.plays} />}
-      {shown && shown.levels.length > 0 && <Levels levels={shown.levels} />}
-    </>
+    <AdminCard
+      icon="globe"
+      tone="sky"
+      title={t("visits.title")}
+      note={t(none ? "visits.none" : "visits.note")}
+    >
+      {failed ? (
+        <LoadFailed onRetry={load} />
+      ) : !visits ? (
+        <Waiting />
+      ) : (
+        !none && (
+          <>
+            <Totals visits={visits} />
+            {visits.counts.length > 0 && (
+              <AdminTabs
+                group="visits"
+                label={t("visits.title")}
+                tabs={TABS.map(([name]) => ({ name: t(`visits.${name}`) }))}
+              >
+                {(i) => (
+                  <div class="visits__lists">
+                    {TABS[i][1].map(([name, words]) => (
+                      <Counts
+                        key={name}
+                        name={name}
+                        words={words}
+                        rows={visits.counts.filter((c) => c.name === name)}
+                      />
+                    ))}
+                  </div>
+                )}
+              </AdminTabs>
+            )}
+          </>
+        )
+      )}
+    </AdminCard>
   );
 }
 
-function Reserve({ reserve }: { reserve: Visits["reserve"] }) {
+/** On /admin: the types with few levels left to release. */
+export function Reserve({ reserve }: Pick<Visits, "reserve">) {
   const t = useT();
   const locale = useLocale();
   const number = new Intl.NumberFormat(locale);
@@ -250,6 +281,24 @@ function Reserve({ reserve }: { reserve: Visits["reserve"] }) {
           </li>
         ))}
       </ul>
+    </AdminCard>
+  );
+}
+
+/** On /admin: how much the puzzles are played, and how hard they are found. */
+export function Puzzles({ plays, levels }: Pick<Visits, "plays" | "levels">) {
+  const t = useT();
+  return (
+    <AdminCard icon="play" tone="mint" title={t("visits.puzzles")}>
+      <AdminTabs
+        group="puzzles"
+        label={t("visits.puzzles")}
+        tabs={[{ name: t("visits.plays") }, { name: t("visits.levels") }]}
+      >
+        {(i) =>
+          i === 0 ? <Plays plays={plays} /> : <Levels levels={levels} />
+        }
+      </AdminTabs>
     </AdminCard>
   );
 }
@@ -276,7 +325,7 @@ function Waiting() {
         ))}
       </div>
       <div class="visits__lists" aria-busy="true">
-        {LISTS.map(([name]) => (
+        {TABS[0][1].map(([name]) => (
           <div key={name} class="skel visits__wait" />
         ))}
       </div>
@@ -415,8 +464,10 @@ function Plays({ plays }: { plays: Visits["plays"] }) {
       ? t("visits.hours", { h: number.format(h), m })
       : t("visits.minutes", { m: minutes === 0 && seconds > 0 ? "< 1" : m });
   };
+  if (plays.length === 0) return <p class="note">{t("visits.none")}</p>;
   return (
-    <AdminCard icon="play" tone="mint" title={t("visits.plays")}>
+    <>
+      <p class="note">{t("visits.month")}</p>
       <div class="visits__scroll">
         <table class="visits__plays" aria-label={t("visits.plays")}>
           <thead>
@@ -441,7 +492,7 @@ function Plays({ plays }: { plays: Visits["plays"] }) {
           </tbody>
         </table>
       </div>
-    </AdminCard>
+    </>
   );
 }
 
@@ -451,13 +502,10 @@ function Levels({ levels }: { levels: Visits["levels"] }) {
   const number = new Intl.NumberFormat(locale);
   const answers = (after: number, said: number) =>
     number.format(after) + (said > 0 ? ` + ${number.format(said)}` : "");
+  if (levels.length === 0) return <p class="note">{t("visits.none")}</p>;
   return (
-    <AdminCard
-      icon="scales"
-      tone="navy"
-      title={t("visits.levels")}
-      note={t("visits.levels.note")}
-    >
+    <>
+      <p class="note">{t("visits.levels.note")}</p>
       <div class="visits__scroll">
         <table class="visits__plays" aria-label={t("visits.levels")}>
           <thead>
@@ -500,6 +548,6 @@ function Levels({ levels }: { levels: Visits["levels"] }) {
           </tbody>
         </table>
       </div>
-    </AdminCard>
+    </>
   );
 }

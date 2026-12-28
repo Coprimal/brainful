@@ -951,39 +951,41 @@
 }
 
 /* A link to it stops under the top bar */
-.sg-part {
+.sg-part,
+.admin__part {
   min-width: 0;
   scroll-margin-top: calc(48px + env(safe-area-inset-top) + var(--space-5));
 }
 
-/* The contents: links in rows, or one under the other beside the column */
-.sg-toc {
+/* A page's contents (Contents.tsx): links in rows, or one under the other
+   beside the column */
+.toc {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
 }
 
-.sg-toc__link {
+.toc__link {
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
   color: var(--muted);
   font-size: var(--text-xs);
 }
 
-.sg-toc__link[aria-current] {
+.toc__link[aria-current] {
   background: var(--subtle);
   color: var(--ink);
   font-weight: var(--weight-medium);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .sg-toc__link:hover {
+  .toc__link:hover {
     color: var(--ink);
   }
 }
 
 @media (min-width: 1200px) {
-  .sg-toc {
+  .toc {
     flex-flow: column;
     gap: 0;
     /* Between the top bar and the footer, which stay */
@@ -1398,6 +1400,21 @@ code {
 /* Admin mode: its page */
 .admin {
   align-items: flex-start;
+}
+
+.admin__part {
+  align-self: stretch;
+}
+
+/* A few links only: larger, and none where there is no room beside the column */
+.admin .toc__link {
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 1199px) {
+  .admin .aside {
+    display: none;
+  }
 }
 
 .admin__actions {

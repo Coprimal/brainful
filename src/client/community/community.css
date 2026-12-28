@@ -100,14 +100,6 @@
 }
 
 /* The admin's lists on /admin (Reports.tsx): the rows of /create */
-.reports {
-  display: flex;
-  flex-direction: column;
-  align-self: stretch;
-  gap: var(--space-4);
-  min-width: 0;
-}
-
 .acard .shop__text {
   display: grid;
   gap: var(--space-1);

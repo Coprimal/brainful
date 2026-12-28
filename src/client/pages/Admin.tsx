@@ -7,18 +7,19 @@ import {
   type LoginResult,
   useAdmin,
 } from "../admin.ts";
-import { Pictures } from "../community/Pictures";
 import { Reports } from "../community/Reports";
 import { addMessages, useT } from "../i18n";
 import { useMe } from "../store/game.ts";
 import { AdminCard } from "../ui/AdminCard";
 import { Button } from "../ui/Button";
+import { Contents } from "../ui/Contents";
 import { TabTitle } from "../ui/TabTitle";
-import { AdminVisits } from "./AdminVisits";
+import { AdminVisits, Puzzles, Reserve, useVisits } from "./AdminVisits";
 
 addMessages({
   en: {
     "admin.title": "Admin",
+    "admin.contents": "Contents",
     "admin.password": "Password",
     "admin.login": "Sign in",
     "admin.logout": "Sign out",
@@ -35,6 +36,7 @@ addMessages({
   },
   vi: {
     "admin.title": "Admin",
+    "admin.contents": "Mục lục",
     "admin.password": "Mật khẩu",
     "admin.login": "Đăng nhập",
     "admin.logout": "Đăng xuất",
@@ -50,6 +52,43 @@ addMessages({
     "admin.failed": "Không kết nối được máy chủ. Hãy thử lại.",
   },
 });
+
+/** What there is to look at in admin mode, and its contents. */
+function Parts() {
+  const t = useT();
+  const counted = useVisits();
+  const { visits } = counted;
+  const parts = [
+    { id: "moderation", name: t("reports.title"), body: <Reports /> },
+    {
+      id: "reserve",
+      name: t("visits.reserve"),
+      body: visits && visits.reserve.length > 0 && <Reserve {...visits} />,
+    },
+    {
+      id: "visits",
+      name: t("visits.title"),
+      body: <AdminVisits {...counted} />,
+    },
+    {
+      id: "puzzles",
+      name: t("visits.puzzles"),
+      body: visits && visits.plays.length + visits.levels.length > 0 && (
+        <Puzzles {...visits} />
+      ),
+    },
+  ].filter(({ body }) => body);
+  return (
+    <>
+      <Contents label={t("admin.contents")} parts={parts} />
+      {parts.map(({ id, body }) => (
+        <div key={id} id={id} class="admin__part">
+          {body}
+        </div>
+      ))}
+    </>
+  );
+}
 
 /**
  * /admin: the password form, or the way out, the players' sign-in, what
@@ -95,7 +134,7 @@ export function Admin() {
 
   const canLeave = setUp !== undefined && !local;
   return (
-    <section class="page-body admin">
+    <section class="page-body admin has-aside">
       <TabTitle text={t("admin.title")} />
       <h1 class="page-title">{t("admin.title")}</h1>
       {setUp === undefined && !admin && (
@@ -165,9 +204,7 @@ export function Admin() {
         </AdminCard>
       )}
       {error && <p role="alert">{t(`admin.${error}`)}</p>}
-      {admin && <Reports />}
-      {admin && <Pictures />}
-      {admin && <AdminVisits />}
+      {admin && <Parts />}
     </section>
   );
 }
