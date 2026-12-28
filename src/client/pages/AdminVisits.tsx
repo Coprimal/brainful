@@ -48,6 +48,7 @@ addMessages({
     "visits.too-hard": "Too hard",
     "visits.easier": "Easier than its label",
     "visits.harder": "Harder than its label",
+    "visits.reserve": "Reserve running low",
   },
   vi: {
     "visits.title": "Lượt truy cập",
@@ -87,6 +88,7 @@ addMessages({
     "visits.too-hard": "Quá khó",
     "visits.easier": "Dễ hơn mức đã ghi",
     "visits.harder": "Khó hơn mức đã ghi",
+    "visits.reserve": "Kho dự trữ sắp hết",
   },
 });
 
@@ -126,6 +128,8 @@ const Visits = z.object({
       mismatch: z.enum(["too-easy", "too-hard"]).nullable(),
     }),
   ),
+  /** Types with few levels left to release, fewest first. */
+  reserve: z.array(z.object({ type: z.string(), left: z.number() })),
 });
 type Visits = z.infer<typeof Visits>;
 
@@ -189,6 +193,9 @@ export function AdminVisits() {
   return (
     <section class="visits">
       <h2 class="section-title">{t("visits.title")}</h2>
+      {!failed && visits && visits.reserve.length > 0 && (
+        <Reserve reserve={visits.reserve} />
+      )}
       {failed ? (
         <LoadFailed onRetry={load} />
       ) : !visits ? (
@@ -213,6 +220,25 @@ export function AdminVisits() {
           {visits.levels.length > 0 && <Levels levels={visits.levels} />}
         </>
       )}
+    </section>
+  );
+}
+
+function Reserve({ reserve }: { reserve: Visits["reserve"] }) {
+  const t = useT();
+  const locale = useLocale();
+  const number = new Intl.NumberFormat(locale);
+  return (
+    <section>
+      <h3 class="visits__name">{t("visits.reserve")}</h3>
+      <ul class="visits__rows">
+        {reserve.map(({ type, left }) => (
+          <li key={type}>
+            <span>{clientType(type)?.name[locale] ?? type}</span>
+            <span class="visits__n">{number.format(left)}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

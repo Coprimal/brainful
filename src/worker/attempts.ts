@@ -11,6 +11,7 @@ import {
   badRequest,
   GuideMs,
   json,
+  logError,
   notFound,
   parseBody,
   randomToken,
@@ -19,6 +20,7 @@ import { catalogue } from "./catalogue.ts";
 import { playableLevel, playedLevel } from "./doors.ts";
 import { addEarns, addSpends, hasRow, readGame } from "./economy.ts";
 import type { Call } from "./play.ts";
+import { fewLeft, nearEnd, type Send } from "./release.ts";
 
 // Plays. The clock, the time limit, the check and the stars are all the
 // server's; the client only sends its solution, and how long its clock stood
@@ -42,6 +44,13 @@ const find = ({ env, player, id }: Call) =>
   )
     .bind(player.id, id)
     .first<Attempt>();
+
+/** Mails the owner; does nothing until both addresses are set. */
+const mailer =
+  ({ NOTICES, NOTICE_TO: to, NOTICE_FROM: from }: Env): Send =>
+  async (subject, text) => {
+    if (to && from) await NOTICES.send({ from, to, subject, text });
+  };
 
 const Start = z.object({
   levelId: LevelId,
@@ -107,7 +116,7 @@ export async function submitAttempt(call: Call) {
     return refuse("wrong");
   }
 
-  const [{ live, ...game }, { all }] = await Promise.all([
+  const [{ live, ...game }, { all, ofType, reserve }] = await Promise.all([
     readGame(env, player.id),
     catalogue(env),
   ]);
@@ -170,6 +179,16 @@ export async function submitAttempt(call: Call) {
       call.id,
     ),
   ]);
+  // Only a type with generated levels has a reserve to open. A replay counts too.
+  if (reserve.has(level.type)) {
+    try {
+      if (fewLeft(ofType(level.type), level.id, ledger)) {
+        await nearEnd(env, level.type, today, mailer(env));
+      }
+    } catch (e) {
+      logError(e); // the solve is stored and counts
+    }
+  }
   return json({ ok: true, earned: earnedOf(rows, hinted), durationMs });
 }
 

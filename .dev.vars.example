@@ -12,3 +12,7 @@ GOOGLE_CLIENT_SECRET=
 #   http://localhost:5173/api/auth/github/callback
 GITHUB_CLIENT_ID=
 GITHUB_CLIENT_SECRET=
+
+# Mail when a type's reserve of levels runs low: the owner's verified address, and the sender's on a domain of the account; empty = no mail.
+NOTICE_TO=
+NOTICE_FROM=

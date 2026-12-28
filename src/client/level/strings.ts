@@ -3,6 +3,9 @@ import { addMessages } from "../i18n";
 addMessages({
   en: {
     "level.notFound": "Level not found",
+    "level.signIn": "Sign in to play more levels",
+    "level.signInText":
+      "Guests can solve {n} levels of each puzzle type. Your progress is kept and moves to your account.",
     "level.favorite": "Favorite",
     "level.share": "Share",
     "level.help": "How to play",
@@ -74,6 +77,9 @@ addMessages({
   },
   vi: {
     "level.notFound": "Không tìm thấy màn chơi",
+    "level.signIn": "Đăng nhập để chơi thêm màn",
+    "level.signInText":
+      "Khách giải được {n} màn của mỗi loại câu đố. Tiến độ của bạn vẫn được giữ và chuyển vào tài khoản của bạn.",
     "level.favorite": "Yêu thích",
     "level.share": "Chia sẻ",
     "level.help": "Cách chơi",

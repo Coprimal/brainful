@@ -127,6 +127,7 @@ it("adds visits and plays to the totals, and stores nobody", async () => {
     plays: [{ type: board.type, starts: 1, solves: 1, seconds: 15 }],
     full: [],
     levels: [],
+    reserve: [],
   });
   const rows = JSON.stringify(await stored());
   for (const text of [IP, "Mozilla", "18_0", "130.0"]) {

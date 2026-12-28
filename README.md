@@ -180,8 +180,45 @@ pnpm levels:export <file>                # backup of every row, outside git
 - Without `--publish` every level waits in the reserve (`added` is empty).
   `--publish` only counts for a type that has no published generated level yet.
 - Both commands use the local database. `BRAINFUL_STATE=<folder>` in front, also
-  of `pnpm db:local`, takes another one, to try a load on.
+  of `pnpm db:local` and `pnpm dev`, takes another one, to try a load on.
   `--remote <database-id>` takes one at Cloudflare.
+
+The browser asks the Worker for the published ones; the hand-made levels stay
+static files.
+
+| Address | Answer | A browser keeps it |
+| --- | --- | --- |
+| `/api/levels` | The list of all types, without boards | 5 minutes, never past the UTC day |
+| `/api/levels?type=<type>` | The list of one type | The same |
+| `/api/levels/<id>` | One level with its board; 404 in the reserve | 1 hour |
+
+- A build asks for them only when made with `BRAINFUL_GENERATED=1`; `pnpm dev`
+  and the tests always do. That build goes live while the table is still empty.
+  Never load levels under a build without it: the Worker would pick other daily
+  puzzles than the browsers.
+- When the list cannot be read, the browser takes the last one it got on the
+  same UTC day (a copy is in `localStorage`). Without one the whole list fails,
+  hand-made levels included: a pick from half the levels would be a wrong one.
+
+The reserve opens by itself (`src/worker/release.ts`). When a signed-in player
+solves a level, also one solved before, and has 5 or fewer (`LOW`) unsolved
+levels left in one difficulty of that type, hand-made ones included, the type's
+next 20 (`BATCH`) come out, by number.
+
+- A type opens at most once a UTC day. The new levels join the daily picks from
+  the next day on and change no past pick.
+- A type that has only reserve rows opens the same way, through its hand-made
+  levels.
+- `/admin` lists the types with generated levels that have 40 or fewer
+  (`LOW_RESERVE`) left to open, under "Reserve running low".
+- When a player is near the end of such a type, the owner also gets a mail, at
+  most one per type and UTC day. It needs the secrets `NOTICE_TO` and
+  `NOTICE_FROM`; while one is empty, none is sent. A mail that fails is only
+  logged, and not sent again that day.
+
+A guest can solve 20 levels of each type (`src/core/guest.ts`), hand-made ones
+included. Solved ones stay open, and signing in opens the rest. Only the browser
+keeps this rule.
 
 A published row is frozen: triggers refuse to change or delete it. If a
 published level turns out broken, write a migration for it that
@@ -195,6 +232,32 @@ published level turns out broken, write a migration for it that
 4. rebuilds the type's row in `level_lists`, which holds copies: the two
    statements of `refresh` in `src/core/level-rows.ts`, with the type in place
    of `?1`.
+
+### Production database
+
+The owner does these steps by hand, in this order, with the `cloudflare`
+command:
+
+1. Give the site its address: a domain in `cloudflare.config.ts`, and
+   `https://` and that domain as `APP_ORIGIN`, in production only. The Worker
+   refuses every sign-in and every write from another origin.
+2. Create the database and put its id into the `DB` binding of
+   `cloudflare.config.ts`. Then run `pnpm db:local` again: with an id, the local
+   database may be a new, empty one.
+3. Apply the migrations in `migrations/`.
+4. Set up the mail: turn on Email Routing for the domain that sends, verify the
+   address that receives, and set `NOTICE_TO` and `NOTICE_FROM`.
+5. Rehearse the loader on a scratch database with the same migrations:
+   `pnpm levels:load` and `pnpm levels:export`, both with
+   `--remote <database-id>`. No test covers that way. Delete the scratch
+   database afterwards.
+6. Deploy a build made with `BRAINFUL_GENERATED=1` while the table is empty, and
+   keep the variable for every later deploy.
+7. Load the levels: first with `--dry-run`, then for real, then export a backup.
+   A published level stays for good.
+
+After a restore of the database, deploy the Worker again: a running one may
+still hold the list from before.
 
 ## Doors
 

@@ -1,13 +1,15 @@
 import type { ComponentType } from "preact";
-import { useEffect, useMemo, useState } from "preact/hooks";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { useLocation } from "preact-iso";
 import { isCreationId } from "../../core/creation.ts";
+import { GUEST_LEVELS, guestLocked } from "../../core/guest.ts";
 import {
   type Level as LevelData,
   type LevelEntry,
   LevelId,
 } from "../../core/level.ts";
 import type { LevelType } from "../../core/registry.ts";
+import { openSignIn } from "../account/SignIn";
 import { useAdmin } from "../admin.ts";
 import type { CommunityLevel } from "../community/data.ts";
 import type { EditCopy } from "../community/EditCopy";
@@ -20,11 +22,13 @@ import { FeedbackDialog } from "../level/FeedbackDialog";
 import { LevelShell } from "../level/LevelShell";
 import { RateRow } from "../level/RateRow";
 import { officialRun } from "../level/run-official.ts";
+import { Button } from "../ui/Button";
 import { TabTitle } from "../ui/TabTitle";
 import "../level/strings";
-import { account, game, useGame } from "../store/game.ts";
+import { account, game, useGame, useMe } from "../store/game.ts";
 import { usePrefs } from "../store/prefs.ts";
 import { easier, next as nextOf, openType, useSkill } from "../store/skill.ts";
+import { readText, storeKey } from "../store/storage.ts";
 import type { ClientType, ViewProps } from "../types/registry";
 import { LevelSkeleton } from "./LevelSkeleton";
 
@@ -150,7 +154,7 @@ export function Level({ id }: { id?: string }) {
     );
   }
   return (
-    <OfficialLevel
+    <GuestGate
       key={`${id} ${play} ${day}`}
       {...state}
       replay={play === "1"}
@@ -160,7 +164,48 @@ export function Level({ id }: { id?: string }) {
   );
 }
 
-/** Keyed by the level and how it is played: one run for each. */
+type OfficialProps = Official & {
+  replay: boolean;
+  dailyDay?: string;
+  admin: boolean;
+};
+
+/**
+ * A sign-in still being finished (the key is start.ts's): the player only
+ * looks like a guest until the server has said who it is.
+ */
+const signingIn = () => readText(storeKey("signingIn")) === "1";
+
+/**
+ * The board, or for a guest at the limit the way to sign in. Keyed by the
+ * level and how it is played: one run for each.
+ */
+function GuestGate(props: OfficialProps) {
+  const { level, siblings } = props;
+  const t = useT();
+  const me = useMe();
+  const { solves } = useGame();
+  // Once open it stays so: a solve, also in another tab, takes no board away.
+  const open = useRef(false);
+  open.current ||=
+    me !== null || !guestLocked(siblings, solves, level.id) || signingIn();
+  if (open.current) return <OfficialLevel {...props} />;
+  const title = t("level.signIn");
+  return (
+    <section class="page-body">
+      <TabTitle text={title} />
+      <h1 class="page-title">{title}</h1>
+      <div class="profile__guest">
+        <p>{t("level.signInText", { n: String(GUEST_LEVELS) })}</p>
+        <Button onClick={openSignIn}>{t("signIn.button")}</Button>
+      </div>
+      <a class="back" href="/">
+        {t("nav.home")}
+      </a>
+    </section>
+  );
+}
+
 function OfficialLevel({
   level,
   core,
@@ -171,7 +216,7 @@ function OfficialLevel({
   replay,
   dailyDay,
   admin,
-}: Official & { replay: boolean; dailyDay?: string; admin: boolean }) {
+}: OfficialProps) {
   const { difficulties } = usePrefs();
   const { solves } = useGame();
   useSkill(); // renders again when it moves: the picks below follow it

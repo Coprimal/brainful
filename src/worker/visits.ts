@@ -5,6 +5,7 @@ import { mismatch } from "../core/vote.ts";
 import { isAdmin } from "./admin.ts";
 import { badRequest, json, NO_STORE, parseBody } from "./api.ts";
 import { catalogue } from "./catalogue.ts";
+import { LOW_RESERVE } from "./release.ts";
 
 // Visit statistics: what the browser reports is added to totals of the UTC
 // day. No cookie and no ID; the IP address and the User-Agent are never
@@ -229,9 +230,11 @@ async function levelRows(env: Env, rows: LevelRow[]) {
 }
 
 /**
- * `GET /api/admin/visits` → `{ today, days, counts, plays, full, levels }`: the
- * totals of the last 30 days. `days`: visits a day; `full`: days out of budget;
- * `levels`: since the first day, at most 50.
+ * `GET /api/admin/visits` →
+ * `{ today, days, counts, plays, full, levels, reserve }`: the totals of the
+ * last 30 days. `days`: visits a day; `full`: days out of budget; `levels`:
+ * since the first day, at most 50; `reserve`: the types with generated levels
+ * that have `LOW_RESERVE` or fewer left to release, now.
  */
 export async function listVisits(
   request: Request,
@@ -243,7 +246,7 @@ export async function listVisits(
   const today = utcDay(Date.now());
   const since = (sql: string) =>
     env.DB.prepare(sql).bind(addDays(today, 1 - SHOWN_DAYS));
-  const [days, counts, plays, full, byLevel] = await env.DB.batch<
+  const [days, counts, plays, full, byLevel, reserve] = await env.DB.batch<
     Record<string, unknown>
   >([
     since(
@@ -280,6 +283,11 @@ export async function listVisits(
          FROM level_votes
        ) GROUP BY level_id, difficulty`,
     ),
+    // The row of the type '' is the catalogue's version.
+    env.DB.prepare(
+      `SELECT type, reserve AS "left" FROM level_lists
+       WHERE type <> '' AND reserve <= ${LOW_RESERVE} ORDER BY reserve, type`,
+    ),
   ]);
   const body = {
     today,
@@ -288,6 +296,7 @@ export async function listVisits(
     plays: plays?.results,
     full: full?.results.map((row) => row.day),
     levels: await levelRows(env, (byLevel?.results ?? []) as LevelRow[]),
+    reserve: reserve?.results,
   };
   return json(body, 200, NO_STORE);
 }

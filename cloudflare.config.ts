@@ -25,6 +25,11 @@ export default defineConfig(({ mode }) => ({
       GOOGLE_CLIENT_SECRET: bindings.secret(),
       GITHUB_CLIENT_ID: bindings.secret(),
       GITHUB_CLIENT_SECRET: bindings.secret(),
+      // Mail to the owner when a type's reserve of levels runs low
+      // (src/worker/release.ts): without both addresses none is sent.
+      NOTICES: bindings.sendEmail(),
+      NOTICE_TO: bindings.secret(),
+      NOTICE_FROM: bindings.secret(),
       // Sign-in as a test player, and admin mode without a password:
       // `pnpm dev` only, never in a build.
       ...(mode === "development"
