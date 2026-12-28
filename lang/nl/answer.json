@@ -1,0 +1,23 @@
+{
+  "answer.board|Mystery Number board. Type the missing number, Enter checks it; Backspace erases.": "Bord van Mysterieus getal. Typ het ontbrekende getal, Enter kijkt het na; Backspace wist.",
+  "answer.typed|Your number: {n}": "Jouw getal: {n}",
+  "answer.none|empty": "leeg",
+  "answer.wrong|Not the right number.": "Niet het goede getal.",
+  "answer.A|circle": "cirkel",
+  "answer.B|square": "vierkant",
+  "answer.C|triangle": "driehoek",
+  "answer.D|diamond": "ruit",
+  "answer.E|star": "ster",
+  "answer.F|hexagon": "zeshoek",
+  "answer.+|plus": "plus",
+  "answer.-|minus": "min",
+  "answer.×|times": "keer",
+  "answer.÷|divided by": "gedeeld door",
+  "answer.=|equals": "is",
+  "answer.?|what": "hoeveel",
+  "Work out each shape, type the missing number, then check it.": "Zoek uit welk getal elke vorm is, typ het ontbrekende getal en kijk het na.",
+  "Same shape, same whole number from 0 to 99: here, 4.": "Dezelfde vorm, hetzelfde hele getal van 0 tot en met 99: hier 4.",
+  "× and ÷ come before + and −.": "× en ÷ gaan voor + en −.",
+  "Check it": "Nakijken",
+  "Every shape is a number. Which number is missing?": "Elke vorm is een getal. Welk getal ontbreekt?"
+}

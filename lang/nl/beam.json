@@ -1,0 +1,17 @@
+{
+  "beam.board|Light Beam board. Arrow keys choose a pillar, Enter turns it.": "Bord van Lichtstraal. Pijltjestoetsen kiezen een zuil, Enter draait hem.",
+  "beam.at|Pillar in row {row}, column {col}.": "Zuil in rij {row}, kolom {col}.",
+  "beam.lit|Crystals lit: {lit} of {all}.": "Kristallen verlicht: {lit} van {all}.",
+  "Turn the pillars until the light reaches every crystal.": "Draai de zuilen tot het licht elk kristal bereikt.",
+  "Light goes into a tube and comes out of its other end.": "Licht gaat een buis in en komt er aan de andere kant uit.",
+  "A mirror bends light too; an upright one on both sides.": "Ook een spiegel buigt licht af; een rechtopstaande aan beide kanten.",
+  "A tube's side and a mirror's wooden back stop the light.": "De zijkant van een buis en de houten achterkant van een spiegel houden licht tegen.",
+  "A tap turns the whole pillar, with everything on it.": "Een tik draait de hele zuil, met alles erop.",
+  "Light up every crystal; the light goes on through it.": "Verlicht elk kristal; het licht gaat er dwars doorheen.",
+  "A faint line is light behind something or inside a tube.": "Een vage lijn is licht achter iets of in een buis.",
+  "Turn the board to look behind a pillar.": "Draai het bord om achter een zuil te kijken.",
+  "Choose a pillar": "Een zuil kiezen",
+  "Turn the pillar": "De zuil draaien",
+  "Turn the pillars until the light reaches the crystal.": "Draai de zuilen tot het licht het kristal bereikt.",
+  "Turn the pillars until the light reaches both crystals.": "Draai de zuilen tot het licht beide kristallen bereikt."
+}
