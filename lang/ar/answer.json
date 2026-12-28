@@ -1,0 +1,23 @@
+{
+  "answer.board|Mystery Number board. Type the missing number, Enter checks it; Backspace erases.": "لوحة العدد الغامض. اكتب العدد الناقص، وEnter للتحقق منه؛ وBackspace للمسح.",
+  "answer.typed|Your number: {n}": "عددك: {n}",
+  "answer.none|empty": "فارغ",
+  "answer.wrong|Not the right number.": "ليس العدد الصحيح.",
+  "answer.A|circle": "دائرة",
+  "answer.B|square": "مربع",
+  "answer.C|triangle": "مثلث",
+  "answer.D|diamond": "معين",
+  "answer.E|star": "نجمة",
+  "answer.F|hexagon": "شكل سداسي",
+  "answer.+|plus": "زائد",
+  "answer.-|minus": "ناقص",
+  "answer.×|times": "ضرب",
+  "answer.÷|divided by": "قسمة",
+  "answer.=|equals": "يساوي",
+  "answer.?|what": "كم",
+  "Work out each shape, type the missing number, then check it.": "أوجد عدد كل شكل، واكتب العدد الناقص، ثم تحقق منه.",
+  "Same shape, same whole number from 0 to 99: here, 4.": "لكل شكل عدد صحيح واحد من 0 إلى 99: هنا 4.",
+  "× and ÷ come before + and −.": "الضرب والقسمة قبل الجمع والطرح.",
+  "Check it": "التحقق من العدد",
+  "Every shape is a number. Which number is missing?": "كل شكل يمثل عددا. ما العدد الناقص؟"
+}
