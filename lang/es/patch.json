@@ -1,0 +1,11 @@
+{
+  "patch.board|Shapes board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "Tablero de Figuras. Una cifra elige una pieza, R la gira, las flechas la mueven, Enter la coloca, Delete la quita; Backspace deshace.",
+  "patch.count|{n} of {total} pieces in place": "Piezas colocadas: {n} de {total}",
+  "patch.at|Piece {k}, row {row}, column {col}": "Pieza {k}, fila {row}, columna {col}",
+  "patch.fits|fits": "encaja",
+  "patch.not|does not fit": "no encaja",
+  "patch.back|The rest could not be filled around that piece, so the hint took it off.": "Con esa pieza ahí no se podía rellenar el resto, así que la pista la quitó.",
+  "patch.other|The hint took a piece off to try another way.": "La pista quitó una pieza para probar de otra forma.",
+  "Fill the whole shape. Pieces never overlap.": "Rellena toda la figura. Las piezas nunca se superponen.",
+  "Fill the whole shape with the pieces.": "Rellena toda la figura con las piezas."
+}

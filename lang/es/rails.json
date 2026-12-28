@@ -1,0 +1,17 @@
+{
+  "rails.board|On Rails board. Arrow keys or W, A, S, D walk one step; {keys} sends a block to the other end of its rail; Backspace takes it back.": "Tablero de Sobre rieles. Las flechas o W, A, S, D dan un paso; con {keys}, un bloque va al otro extremo de su riel; Backspace lo deshace.",
+  "rails.walk|Walked. {at}": "Diste un paso. {at}",
+  "rails.gem|Took a gem, {n} left. {at}": "Recogiste una gema. Gemas restantes: {n}. {at}",
+  "rails.move|Block {n} moved. {at}": "El bloque {n} se movió. {at}",
+  "rails.stuck|Block {n} can't start: something is in its way.": "El bloque {n} no puede salir: algo bloquea su camino.",
+  "rails.at|Row {row}, column {col}, height {z}.": "Fila {row}, columna {col}, altura {z}.",
+  "Move the blocks along their rails, and reach the flag.": "Mueve los bloques por sus rieles y llega a la bandera.",
+  "Tap a block beside you to step onto it.": "Toca un bloque a tu lado para subirte a él.",
+  "To send a block beside you, tap its rail.": "Para mover un bloque a tu lado, toca su riel.",
+  "It stays if another block or you are in its way.": "Se queda quieto si en su camino hay otro bloque o estás tú.",
+  "Posts and rails never stop you; a block does, even high up.": "Los postes y los rieles nunca te frenan; un bloque sí, aunque esté en alto.",
+  "Move that block, even one beside you": "Mover ese bloque, aunque esté a tu lado",
+  "Ride the block along its rail to reach the flag.": "Súbete al bloque y viaja por su riel hasta la bandera.",
+  "Move the blocks along their rails. Take the gem, then reach the flag.": "Mueve los bloques por sus rieles. Recoge la gema y luego llega a la bandera.",
+  "Move the blocks along their rails. Take the gems, then reach the flag.": "Mueve los bloques por sus rieles. Recoge las gemas y luego llega a la bandera."
+}

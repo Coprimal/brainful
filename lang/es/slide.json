@@ -1,0 +1,12 @@
+{
+  "slide.board|Sliding tiles board. Arrow keys or W, A, S, D slide a tile that way into the gap; Backspace takes it back.": "Tablero de Puzle deslizante. Las flechas o W, A, S, D deslizan una ficha en esa dirección hacia el hueco; Backspace lo deshace.",
+  "slide.state|{rows}. {n} of {total} tiles in place": "{rows}. Fichas en su lugar: {n} de {total}",
+  "slide.gap|gap": "hueco",
+  "Tap a tile further away: all up to it slide.": "Toca una ficha más lejana: todas hasta ella se deslizan.",
+  "A colored tile is already in its place.": "Una ficha de color ya está en su lugar.",
+  "Tap tiles to slide them into the gap. Put them in order.": "Toca las fichas para deslizarlas al hueco. Ponlas en orden.",
+  "Slide a tile that way": "Deslizar una ficha en esa dirección",
+  "Slide a tile too": "También deslizar una ficha",
+  "Take the last slide back": "Deshacer la última jugada",
+  "Slide the tiles until the numbers are in order.": "Desliza las fichas hasta que los números queden en orden."
+}

@@ -1,0 +1,15 @@
+{
+  "pegs.board|Last Peg board. Arrow keys move, Space picks a peg up, then an arrow key jumps. Backspace takes the last jump back.": "Tablero de La última ficha. Las flechas recorren el tablero, Space elige una ficha y luego una flecha la hace saltar. Backspace deshace el último salto.",
+  "pegs.peg|peg": "ficha",
+  "pegs.hole|empty hole": "agujero vacío",
+  "pegs.left|{n} pegs left": "Quedan {n} fichas",
+  "pegs.leftOne|Just one peg left": "Solo queda una ficha",
+  "pegs.dead|No way to finish from here. Undo or reset.": "Desde aquí ya no se puede resolver. Deshaz o reinicia.",
+  "pegs.back|A single peg can't be left from there, so the hint went back.": "Desde ahí no se podía dejar una sola ficha, así que la pista retrocedió.",
+  "Jump a neighbor into the empty hole behind; it comes off.": "Salta sobre una ficha vecina hasta el agujero vacío de detrás para quitarla.",
+  "It jumps up, down, left or right. Tap a ring to choose.": "Puede saltar en cuatro direcciones. Toca un aro para elegir.",
+  "The last peg may stand anywhere.": "La última ficha puede quedar en cualquier lugar.",
+  "Tap a peg to jump over another. Leave just one.": "Toca una ficha para saltar sobre otra. Deja solo una.",
+  "Pick a peg up, then an arrow jumps": "Elegir una ficha y saltar con una flecha",
+  "Jump over pegs to take them off. Leave just one.": "Salta sobre las fichas para quitarlas. Deja solo una."
+}

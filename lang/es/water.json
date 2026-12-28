@@ -1,0 +1,17 @@
+{
+  "water.board|Water Level board. Arrow keys or W, A, S, D walk or swim one step; T, Enter or Space turns the valve you stand on; Backspace takes it back.": "Tablero de Nivel del agua. Las flechas o W, A, S, D caminan o nadan un paso; T, Enter o Space giran la válvula bajo tus pies; Backspace lo deshace.",
+  "water.walk|Walked. {at}": "Diste un paso. {at}",
+  "water.swim|Swimming. {at}": "Estás nadando. {at}",
+  "water.gem|Took a gem, {n} left. {at}": "Recogiste una gema. Gemas restantes: {n}. {at}",
+  "water.turn|Turned the valve: the water stands at {n}. {at}": "Giraste la válvula: el agua está a la altura {n}. {at}",
+  "water.at|Row {row}, column {col}, height {z}.": "Fila {row}, columna {col}, altura {z}.",
+  "water.on|Valve {n}.": "Válvula {n}.",
+  "Turn valves to set the water. Take every gem, reach the flag.": "Gira las válvulas para ajustar el agua. Recoge todas las gemas y llega a la bandera.",
+  "You walk level or down, never up.": "Caminas en llano o hacia abajo, nunca hacia arriba.",
+  "Tap the valve you stand on: water goes to its number.": "Toca la válvula bajo tus pies: el agua va hasta su número.",
+  "Rising water lifts you, and you swim over low floors.": "Si el agua sube, te levanta y nadas sobre los suelos bajos.",
+  "Under water, no gem, valve or flag can be used.": "Bajo el agua no se puede usar ninguna gema, válvula ni bandera.",
+  "The gauge shows how high the water stands now.": "El medidor muestra la altura del agua en este momento.",
+  "Walk or swim": "Caminar o nadar",
+  "Turn the valves to set the water. Take every gem, then reach the flag.": "Gira las válvulas para ajustar el nivel del agua. Recoge todas las gemas y luego llega a la bandera."
+}
