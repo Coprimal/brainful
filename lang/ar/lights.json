@@ -1,0 +1,23 @@
+{
+  "lights.board|Lanterns board": "لوحة الفوانيس",
+  "lights.cell|Row {row}, column {col}": "الصف {row}، العمود {col}",
+  "lights.lit|lit": "مضاء",
+  "lights.dark|dark": "مطفأ",
+  "lights.goalLit|goal lit": "الهدف: مضاء",
+  "lights.goalDark|goal dark": "الهدف: مطفأ",
+  "lights.goal|Goal": "الهدف",
+  "lights.taps|Taps: {n}": "الضغطات: {n}",
+  "lights.left|{n} taps left": "الضغطات المتبقية: {n}",
+  "lights.leftOne|1 tap left": "بقيت ضغطة واحدة",
+  "lights.cap|No taps left. Undo or reset to try again.": "نفدت الضغطات. تراجع أو ابدأ من جديد للمحاولة مرة أخرى.",
+  "lights.stuck|The goal can't be reached with the taps left. Undo or reset.": "لا يمكن الوصول إلى الهدف بالضغطات المتبقية. تراجع أو ابدأ من جديد.",
+  "A tap flips a lantern and its four neighbours": "الضغطة تبدل حالة الفانوس والفوانيس الأربعة المجاورة",
+  "Light the board to match the goal": "أضئ الفوانيس وأطفئها حتى تطابق الهدف",
+  "Tap a lantern to flip it and its neighbours.": "اضغط على فانوس لتبدل حالته وحالة الفوانيس المجاورة.",
+  "Move between lanterns": "التنقل بين الفوانيس",
+  "Flip the lantern": "تبديل حالة الفانوس",
+  "Take the last tap back": "التراجع عن آخر ضغطة",
+  "Switch every lantern off, like the picture.": "أطفئ كل الفوانيس، كما في الصورة.",
+  "Tap the lanterns until the board matches the picture, within the taps you have.": "اضغط على الفوانيس حتى تطابق اللوحة الصورة، ضمن عدد الضغطات المتاح لك.",
+  "Tap the lanterns until the board matches the picture.": "اضغط على الفوانيس حتى تطابق اللوحة الصورة."
+}

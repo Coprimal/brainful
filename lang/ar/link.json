@@ -1,0 +1,18 @@
+{
+  "link.board|Color Pairs board": "لوحة أزواج الألوان",
+  "link.cell|Row {row}, column {col}": "الصف {row}، العمود {col}",
+  "link.dot|dot of pair {n}": "نقطة من الزوج {n}",
+  "link.line|line of pair {n}": "خط الزوج {n}",
+  "link.empty|empty": "فارغة",
+  "link.left|{n} cells left": "الخانات المتبقية: {n}",
+  "link.leftOne|1 cell left": "بقيت خانة واحدة",
+  "link.done|Every cell is used": "كل الخانات مستخدمة",
+  "link.warn|Every cell must be used: {n} left": "يجب استخدام كل الخانات، المتبقي: {n}",
+  "Join the two dots of each pair, never diagonally": "صِل بين نقطتي كل زوج، ولا ترسم قطريا أبدا",
+  "Every cell must be used: go round if cells are left": "يجب استخدام كل الخانات: خذ طريقا أطول إذا بقيت خانات",
+  "Drag from dot to dot. A line drawn over another cuts it.": "اسحب من نقطة إلى نقطة. الخط المرسوم فوق خط آخر يقطعه.",
+  "Move, or draw the line": "التنقل أو رسم الخط",
+  "Take up a line, or let go": "الإمساك بخط أو تركه",
+  "Take back the last line": "التراجع عن آخر خط",
+  "Join each pair of dots with a line. Lines never meet, and every cell is used.": "صِل بين نقطتي كل زوج بخط. الخطوط لا تلتقي أبدا، ويجب استخدام كل الخانات."
+}

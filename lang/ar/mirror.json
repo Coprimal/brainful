@@ -1,0 +1,16 @@
+{
+  "mirror.board|Symmetry board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "لوحة التناظر. الأرقام لاختيار قطعة، وR لتدويرها، ومفاتيح الأسهم لتحريكها، وEnter لوضعها، وDelete لإزالتها؛ وBackspace للتراجع.",
+  "mirror.count|{n} of {total} pieces in place": "القطع في مكانها: {n} من {total}",
+  "mirror.wait|All pieces in place, no mirror line yet": "كل القطع في مكانها، ولا يوجد خط تناظر بعد",
+  "mirror.solved|The shape has a mirror line": "للشكل خط تناظر",
+  "mirror.at|Piece {k}, row {row}, column {col}": "القطعة {k}، الصف {row}، العمود {col}",
+  "mirror.fits|fits": "تناسب المكان",
+  "mirror.not|does not fit": "لا تناسب المكان",
+  "mirror.apart|Almost: every piece has to touch the others along a side.": "اقتربت من الحل: يجب أن تلامس كل قطعة القطع الأخرى عند ضلع.",
+  "mirror.back|With that piece there, no mirror line is possible, so the hint took it off.": "مع تلك القطعة هناك، لا يمكن أن يوجد خط تناظر، لذلك أزالها التلميح.",
+  "mirror.other|The hint took a piece off to try another way.": "أزال التلميح قطعة ليجرب طريقة أخرى.",
+  "A mirror line splits a shape into two matching halves.": "خط التناظر يقسم الشكل إلى نصفين متطابقين.",
+  "Use every piece. They touch along sides, not only at corners.": "استخدم كل القطع. تتلامس عند الأضلاع، لا عند الزوايا فقط.",
+  "One mirror line is enough: upright, flat or slanted.": "خط تناظر واحد يكفي: عمودي أو أفقي أو مائل.",
+  "Join all the pieces into one shape that has a mirror line.": "اجمع كل القطع في شكل واحد له خط تناظر."
+}

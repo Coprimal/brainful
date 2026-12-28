@@ -1,0 +1,20 @@
+{
+  "hanoi.board|Tower of Hanoi board. 1 to 3, or arrow keys and Space, pick a peg. Its top disc moves at once when it has one place to go to; with two, pick the peg to put it on. Escape puts it back, Backspace takes the last move back.": "لوحة أبراج هانوي. المفاتيح من 1 إلى 3، أو مفاتيح الأسهم وSpace، لاختيار وتد. ينتقل قرصه العلوي فورا إذا كان له مكان واحد يذهب إليه؛ وإذا كان له مكانان، فاختر الوتد الذي تضعه عليه. وEscape لإعادته، وBackspace للتراجع عن آخر حركة.",
+  "hanoi.peg|peg {peg}: {discs}": "الوتد {peg}: {discs}",
+  "hanoi.none|empty": "فارغ",
+  "hanoi.lifted|Disc {disc} is lifted.": "القرص {disc} مرفوع.",
+  "hanoi.refused|Disc {disc} can't lie on a smaller disc.": "لا يمكن وضع القرص {disc} فوق قرص أصغر.",
+  "hanoi.moves|Moves: {n}": "الحركات: {n}",
+  "hanoi.fewest|Fewest possible: {n}": "أقل عدد ممكن: {n}",
+  "hanoi.full|That is as many moves as fit. Take some back, or start over.": "بلغت الحد الأقصى للحركات. تراجع عن بعضها أو ابدأ من جديد.",
+  "hanoi.back|Too many moves by now, so the hint went back to the start.": "كثرت الحركات، لذلك عاد التلميح إلى البداية.",
+  "Only the top disc of a peg can move.": "يمكن تحريك القرص العلوي فقط من كل وتد.",
+  "A disc never lies on a smaller one.": "لا يوضع قرص أبدا فوق قرص أصغر منه.",
+  "Two places to go? Choose one of the dashed outlines.": "مكانان ممكنان؟ اختر أحد الإطارين المتقطعين.",
+  "A tick: this disc is in its place, as in the goal.": "علامة صح: هذا القرص في مكانه، كما في الهدف.",
+  "Tap or drag discs to other pegs until they match the goal.": "اضغط على الأقراص أو اسحبها إلى أوتاد أخرى حتى تطابق الهدف.",
+  "Move the top disc of that peg": "تحريك القرص العلوي من ذلك الوتد",
+  "Move the disc there": "تحريك القرص من هناك",
+  "Put the lifted disc back": "إعادة القرص المرفوع",
+  "Move the discs until they match the goal.": "حرك الأقراص حتى تطابق الهدف."
+}

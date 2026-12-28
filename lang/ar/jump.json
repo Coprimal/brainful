@@ -1,0 +1,17 @@
+{
+  "jump.board|Leaps board. Arrow keys or W, A, S, D leap that way; Backspace takes the last leap back.": "لوحة القفزات. مفاتيح الأسهم أو W, A, S, D للقفز في ذلك الاتجاه؛ وBackspace للتراجع عن آخر قفزة.",
+  "jump.here|Row {row}, column {col}. Leap length here: {n}.": "الصف {row}، العمود {col}. طول القفزة من هنا: {n}.",
+  "jump.goal|You are on the flag": "أنت على الراية",
+  "jump.way|Leap to row {row}, column {col}": "القفز إلى الصف {row}، العمود {col}",
+  "jump.dead|No way to finish from here. Undo or reset.": "لا يمكن إكمال المستوى من هنا. تراجع أو ابدأ من جديد.",
+  "jump.back|The flag can't be reached from there, so the hint went back.": "لا يمكن الوصول إلى الراية من هناك، لذلك عاد التلميح إلى الوراء.",
+  "The number on the piece says how many cells it leaps.": "العدد على القطعة يبين كم خانة تقفز.",
+  "It leaps over any cell. It can't land on an empty one.": "تقفز فوق أي خانة، لكنها لا تهبط على خانة فارغة.",
+  "It must land on the flag. Leaping over it does not count.": "يجب أن تهبط على الراية. القفز فوقها لا يحسب.",
+  "Cells you have used are tinted. You can use them again.": "الخانات التي استخدمتها ملونة. يمكنك استخدامها مرة أخرى.",
+  "Tap a marked cell to leap there. Reach the flag.": "اضغط على خانة مميزة لتقفز إليها. صِل إلى الراية.",
+  "Leap that way": "القفز في ذلك الاتجاه",
+  "The same": "مثل مفاتيح الأسهم",
+  "Take the last leap back": "التراجع عن آخر قفزة",
+  "Leap by the numbers to reach the flag.": "اقفز حسب الأعداد لتصل إلى الراية."
+}
