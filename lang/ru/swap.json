@@ -1,0 +1,14 @@
+{
+  "swap.board|Trading Places board. Arrow keys move over the cells, Space moves the piece there; with two ways, an arrow then chooses. Backspace takes the last move back.": "Поле \"Обмен местами\". Стрелки переходят по клеткам, Space двигает фишку в этой клетке; если пути два, выбирает стрелка. Backspace отменяет последний ход.",
+  "swap.a|ring piece": "фишка с кольцом",
+  "swap.b|dot piece": "фишка с точкой",
+  "swap.empty|empty": "пусто",
+  "swap.row|row {row}: {cells}": "ряд {row}: {cells}",
+  "swap.back|Too many moves by now, so the hint went back to the start.": "Ходов уже слишком много, поэтому подсказка вернулась к началу.",
+  "A piece steps into the empty cell beside it.": "Фишка шагает на пустую клетку рядом.",
+  "Or it jumps over one piece, of either kind. Nothing is taken.": "Или прыгает через одну любую фишку. Все остаются на поле.",
+  "A tick: this piece stands as in the goal.": "Галочка: фишка стоит так же, как в цели.",
+  "Tap a piece to move it. Make the board match the goal.": "Нажми на фишку, чтобы сдвинуть её. Поле должно совпасть с целью.",
+  "Move the piece there": "Сдвинуть фишку в этой клетке",
+  "Move the pieces until they match the goal.": "Двигай фишки, пока они не встанут как в цели."
+}

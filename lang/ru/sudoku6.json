@@ -1,0 +1,7 @@
+{
+  "sudoku6.board|Sudoku board": "Поле \"Судоку 6\"",
+  "Box": "Блок",
+  "Every row, column and 2×3 box holds 1 to 6 once.": "В каждом ряду, столбце и блоке 2×3 стоят все числа от 1 до 6.",
+  "Write a number": "Ввести число",
+  "Fill the grid so each row, column and 2×3 box holds 1 to 6 once.": "Заполни поле так, чтобы в каждом ряду, столбце и блоке 2×3 стояли все числа от 1 до 6."
+}

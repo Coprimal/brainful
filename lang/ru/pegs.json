@@ -1,0 +1,15 @@
+{
+  "pegs.board|Last Peg board. Arrow keys move, Space picks a peg up, then an arrow key jumps. Backspace takes the last jump back.": "Поле \"Последняя фишка\". Стрелки двигают метку, Space выбирает фишку, потом стрелка делает прыжок. Backspace отменяет последний прыжок.",
+  "pegs.peg|peg": "фишка",
+  "pegs.hole|empty hole": "пустая лунка",
+  "pegs.left|{n} pegs left": "Осталось фишек: {n}",
+  "pegs.leftOne|Just one peg left": "Осталась одна фишка",
+  "pegs.dead|No way to finish from here. Undo or reset.": "Отсюда уже не закончить. Отмени ход или начни заново.",
+  "pegs.back|A single peg can't be left from there, so the hint went back.": "Оттуда уже не прийти к одной фишке, поэтому подсказка вернулась назад.",
+  "Jump a neighbor into the empty hole behind; it comes off.": "Прыгни через соседнюю фишку в пустую лунку за ней, и соседка исчезнет.",
+  "It jumps up, down, left or right. Tap a ring to choose.": "Прыгать можно вверх, вниз, влево и вправо. Нажми на нужное кольцо.",
+  "The last peg may stand anywhere.": "Последняя фишка может стоять где угодно.",
+  "Tap a peg to jump over another. Leave just one.": "Нажми на фишку, чтобы прыгнуть через другую. Оставь только одну.",
+  "Pick a peg up, then an arrow jumps": "Выбрать фишку, потом прыгнуть стрелкой",
+  "Jump over pegs to take them off. Leave just one.": "Прыгай через фишки, чтобы убирать их. Оставь только одну."
+}

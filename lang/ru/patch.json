@@ -1,0 +1,11 @@
+{
+  "patch.board|Shapes board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "Поле \"Фигуры\". Цифра выбирает деталь, R поворачивает её, стрелки двигают, Enter ставит, Delete убирает, Backspace отменяет ход.",
+  "patch.count|{n} of {total} pieces in place": "Деталей на месте: {n} из {total}",
+  "patch.at|Piece {k}, row {row}, column {col}": "Деталь {k}, ряд {row}, столбец {col}",
+  "patch.fits|fits": "подходит",
+  "patch.not|does not fit": "не подходит",
+  "patch.back|The rest could not be filled around that piece, so the hint took it off.": "С этой деталью остальное не заполнить, поэтому подсказка её убрала.",
+  "patch.other|The hint took a piece off to try another way.": "Подсказка убрала деталь, чтобы попробовать по-другому.",
+  "Fill the whole shape. Pieces never overlap.": "Заполни всю фигуру. Детали не должны перекрываться.",
+  "Fill the whole shape with the pieces.": "Заполни всю фигуру деталями."
+}

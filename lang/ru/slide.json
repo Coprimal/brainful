@@ -1,0 +1,12 @@
+{
+  "slide.board|Sliding tiles board. Arrow keys or W, A, S, D slide a tile that way into the gap; Backspace takes it back.": "Поле \"Пятнашки\". Стрелки или клавиши W, A, S, D сдвигают плитку в ту сторону на пустое место, Backspace отменяет ход.",
+  "slide.state|{rows}. {n} of {total} tiles in place": "{rows}. Плиток на месте: {n} из {total}",
+  "slide.gap|gap": "пусто",
+  "Tap a tile further away: all up to it slide.": "Нажми на дальнюю плитку: сдвинутся она и все перед ней.",
+  "A colored tile is already in its place.": "Цветная плитка уже на своём месте.",
+  "Tap tiles to slide them into the gap. Put them in order.": "Нажимай на плитки, чтобы сдвигать их на пустое место. Расставь их по порядку.",
+  "Slide a tile that way": "Сдвинуть плитку в ту сторону",
+  "Slide a tile too": "Тоже сдвинуть плитку",
+  "Take the last slide back": "Отменить последний ход",
+  "Slide the tiles until the numbers are in order.": "Двигай плитки, пока числа не встанут по порядку."
+}

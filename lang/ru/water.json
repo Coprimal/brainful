@@ -1,0 +1,17 @@
+{
+  "water.board|Water Level board. Arrow keys or W, A, S, D walk or swim one step; T, Enter or Space turns the valve you stand on; Backspace takes it back.": "Поле \"Уровень воды\". Стрелки или клавиши W, A, S, D ведут тебя на один шаг, пешком или вплавь; T, Enter или Space поворачивает вентиль под тобой; Backspace отменяет ход.",
+  "water.walk|Walked. {at}": "Шаг сделан. {at}",
+  "water.swim|Swimming. {at}": "Вплавь. {at}",
+  "water.gem|Took a gem, {n} left. {at}": "Самоцвет взят, осталось: {n}. {at}",
+  "water.turn|Turned the valve: the water stands at {n}. {at}": "Вентиль повёрнут: уровень воды {n}. {at}",
+  "water.at|Row {row}, column {col}, height {z}.": "Ряд {row}, столбец {col}, высота {z}.",
+  "water.on|Valve {n}.": "Вентиль {n}.",
+  "Turn valves to set the water. Take every gem, reach the flag.": "Вентили задают уровень воды. Собери все самоцветы и дойди до флага.",
+  "You walk level or down, never up.": "Идти можно по ровному или вниз, но не вверх.",
+  "Tap the valve you stand on: water goes to its number.": "Нажми на вентиль под собой: уровень воды станет равен его числу.",
+  "Rising water lifts you, and you swim over low floors.": "Вода прибывает и поднимает тебя: плыви над низким полом.",
+  "Under water, no gem, valve or flag can be used.": "Под водой ни самоцвет, ни вентиль, ни флаг не работают.",
+  "The gauge shows how high the water stands now.": "Шкала показывает, как высоко сейчас вода.",
+  "Walk or swim": "Идти или плыть",
+  "Turn the valves to set the water. Take every gem, then reach the flag.": "Поворачивай вентили, чтобы задать уровень воды. Собери все самоцветы, потом дойди до флага."
+}
