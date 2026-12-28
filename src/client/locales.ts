@@ -15,6 +15,7 @@ export type Locale = (typeof LOCALES)[number];
 export const LANGUAGES = [
   { code: "en", name: "English", short: "EN" },
   { code: "vi", name: "Tiếng Việt", short: "VI" },
+  { code: "id", name: "Bahasa Indonesia", short: "ID" },
   { code: "de", name: "Deutsch", short: "DE" },
   { code: "es", name: "Español", short: "ES" },
   { code: "fr", name: "Français", short: "FR" },
@@ -22,7 +23,9 @@ export const LANGUAGES = [
   { code: "nl", name: "Nederlands", short: "NL" },
   { code: "pt", name: "Português", short: "PT" },
   { code: "ru", name: "Русский", short: "RU" },
+  { code: "ar", name: "العربية", short: "AR" },
   { code: "ja", name: "日本語", short: "JA" },
+  { code: "ko", name: "한국어", short: "KO" },
   { code: "zh-Hans", name: "简体中文", short: "简" },
   { code: "zh-Hant", name: "繁體中文", short: "繁" },
 ] as const;

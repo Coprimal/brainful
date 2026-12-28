@@ -6,6 +6,7 @@ describe("languages", () => {
     expect(LANGUAGES.map((l) => l.name)).toEqual([
       "English",
       "Tiếng Việt",
+      "Bahasa Indonesia",
       "Deutsch",
       "Español",
       "Français",
@@ -13,7 +14,9 @@ describe("languages", () => {
       "Nederlands",
       "Português",
       "Русский",
+      "العربية",
       "日本語",
+      "한국어",
       "简体中文",
       "繁體中文",
     ]);
@@ -30,7 +33,7 @@ describe("pickLanguage", () => {
     expect(pickLanguage("zh-Hant", "vi-VN")).toBe("zh-Hant");
     expect(pickLanguage(null, "vi-VN")).toBe("vi");
     expect(pickLanguage("xx", "fr-FR")).toBe("fr");
-    expect(pickLanguage(null, "ko-KR")).toBe("en");
+    expect(pickLanguage(null, "sv-SE")).toBe("en");
   });
 
   it.each([
@@ -52,6 +55,11 @@ describe("pickLanguage", () => {
     ["nl-BE", "nl"],
     ["ru", "ru"],
     ["ja-JP", "ja"],
+    ["ko-KR", "ko"],
+    ["ar", "ar"],
+    ["ar-EG", "ar"],
+    ["id-ID", "id"],
+    ["in", "id"],
   ])("reaches %s with %s", (browser, language) => {
     expect(pickLanguage(null, browser)).toBe(language);
   });

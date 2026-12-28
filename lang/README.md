@@ -62,7 +62,7 @@ Copy the lines without the comments (JSON has none) and without a comma after th
 **How it sounds**
 
 - Natural, short and friendly, as a good game speaks in that language. Translate what is meant, not the words. The Vietnamese is the second opinion: it often says which meaning it is.
-- The informal form of address where a game would use it: du, tú, tu, je, ты; Portuguese as in Brazil, with você; Japanese in です/ます; Chinese with 你, the traditional one as in Taiwan.
+- The informal form of address where a game would use it: du, tú, tu, je, ты; Portuguese as in Brazil, with você; Indonesian with kamu; Japanese in です/ます; Korean in 해요체 (-아요/-어요); Arabic in Modern Standard Arabic, a label as a verbal noun (مصدر) where that is natural and otherwise the masculine singular, as apps do; Chinese with 你, the traditional one as in Taiwan.
 - The player can be anybody: choose words without a gender where the language has them ("¡Estrénalo!" rather than "¡Sé el primero!").
 - One word for one thing, everywhere: the one in the glossary. A new word goes into the glossary.
 
@@ -86,6 +86,8 @@ Copy the lines without the comments (JSON has none) and without a comma after th
 - Straight double quotes, `\"` in JSON. Never guillemets, in no language. Japanese and Traditional Chinese use 「 」.
 - French: a no-break space (U+00A0) before `?`, `!`, `:` and `;`.
 - Japanese and Chinese: full-width signs, `，` `。` `？` `！` `：` `（` `）`; the Japanese comma is `、`. Chinese has a space between its characters and a number or a Latin word, Japanese has none.
+- Korean: the signs of English (`.` `,` `?` `!`), straight double quotes.
+- Arabic: its own signs `،` `؛` `؟`, straight double quotes, and the digits 0 to 9 (never ٠ to ٩): the boards show those.
 
 ## Who may edit what
 

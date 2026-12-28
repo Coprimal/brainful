@@ -272,6 +272,11 @@ html:lang(ja) {
   word-break: auto-phrase;
 }
 
+/* Its words have spaces: a line never ends inside one */
+html:lang(ko) {
+  word-break: keep-all;
+}
+
 ::selection {
   background: var(--sky-100);
   color: var(--ink);

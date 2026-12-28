@@ -752,7 +752,7 @@ To build it yourself, copy the type closest to yours and send the code in a **fi
 
 - `verify` is pure and bounded: the same answer always, no clock, no randomness, a cap on every size.
 - The type is named only in its own files and the two registries; `pnpm lint` checks that.
-- A text needs `en` and `vi`, whole sentences with placeholders, and shows through `t(...)`. The ten other languages catch up in [`lang/`](./lang/README.md); until then they show the English.
+- A text needs `en` and `vi`, whole sentences with placeholders, and shows through `t(...)`. The thirteen other languages catch up in [`lang/`](./lang/README.md); until then they show the English.
 - Animations follow `prefers-reduced-motion`, in code `lessMotion()`; the build applies the media query to the player's own "Less motion" switch too. It takes only a top-level `@media (prefers-reduced-motion: reduce)` with plain rules, the root written as a leading `:root`; a `no-preference` block stays as it is.
 
 ### Give a type an editor
