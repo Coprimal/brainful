@@ -1,0 +1,21 @@
+{
+  "fence.board|Loop board. Arrow keys move between cells; W, A, S, D mark the cell's top, left, bottom and right side: line, cross, empty. Backspace undoes.": "「ループ」の盤面です。矢印キーでマス間を移動し、W、A、S、Dキーでマスの上、左、下、右の辺を、線、バツ印、空きの順に切り替えます。Backspaceで元に戻します。",
+  "fence.cell|Row {row}, column {col}": "{row}行目、{col}列目",
+  "fence.clue|number {n}": "数字{n}",
+  "fence.lines|lines: {sides}": "線：{sides}",
+  "fence.crosses|crosses: {sides}": "バツ印：{sides}",
+  "fence.side0|top": "上",
+  "fence.side1|right": "右",
+  "fence.side2|bottom": "下",
+  "fence.side3|left": "左",
+  "fence.count|{n} of {total} numbers right": "数字{total}個中{n}個が正解",
+  "3 means three sides of that cell have a line.": "3なら、そのマスの3つの辺に線があります。",
+  "0: no lines around it. No number: any number of lines.": "0：まわりに線なし。数字なし：線の数は自由です。",
+  "Three lines at one dot is wrong: the loop never forks.": "1つの点に線が3本は間違いです。ループは枝分かれしません。",
+  "Tap a side to switch: line, ✕, empty.": "辺をタップすると、線、✕、空きの順に変わります。",
+  "✕ is only your note for \"no line\", never needed.": "✕は「線なし」のメモです。使わなくてもかまいません。",
+  "Tap or drag between dots to draw one closed loop.": "点の間をタップかドラッグして、閉じたループを1つ描きます。",
+  "Mark the top, left, bottom, right side": "上、左、下、右の辺に印をつける",
+  "Take the last mark back": "最後の印を戻す",
+  "Draw one closed loop. A number is how many sides of its cell are on it.": "閉じたループを1つ描きましょう。数字は、そのマスのまわりに引く線の数です。"
+}

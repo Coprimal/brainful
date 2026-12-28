@@ -1,0 +1,15 @@
+{
+  "labyrinth.board|Classic Maze board. Arrow keys or W, A, S, D draw the line; going back rubs it out; Backspace takes back the last move.": "「昔ながらの迷路」の盤面です。矢印キーかW、A、S、Dキーで線を引き、戻ると線が消えます。Backspaceで1手戻します。",
+  "labyrinth.at|Row {row}, column {col}. Open: {open}.": "{row}行目、{col}列目。進める方向：{open}。",
+  "labyrinth.U|up": "上",
+  "labyrinth.R|right": "右",
+  "labyrinth.D|down": "下",
+  "labyrinth.L|left": "左",
+  "Draw a line through the maze, from the entrance to the exit.": "迷路の入口から出口まで、線を引きます。",
+  "Go in where an arrow points in, out where one points out.": "内向きの矢印が入口、外向きの矢印が出口です。",
+  "Walls stop you. There is exactly one way through.": "壁は通れません。出口までの道は1本だけです。",
+  "A dead end? Go back, and the line rubs itself out.": "行き止まりに来たら戻ります。線は自動で消えます。",
+  "Tap a cell straight ahead to go there at once.": "まっすぐ先のマスをタップすると、一気に進みます。",
+  "One step; hold to go on": "1歩進む、長押しで進み続ける",
+  "Find the way from the entrance to the exit.": "入口から出口までの道を見つけましょう。"
+}

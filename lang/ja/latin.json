@@ -1,0 +1,13 @@
+{
+  "latin.board|More or Less board": "「不等号」の盤面",
+  "latin.more|larger than row {row}, column {col}": "{row}行目、{col}列目より大きい",
+  "latin.less|smaller than row {row}, column {col}": "{row}行目、{col}列目より小さい",
+  "Sign": "不等号",
+  "Every row and column holds each number once.": "どの行と列にも、それぞれの数字が1回ずつ入ります。",
+  "3 is larger than 1: the open side faces the larger number.": "3は1より大きい：開いた側が大きい数字を向きます。",
+  "2 is smaller than 4: the tip points at the smaller number.": "2は4より小さい：とがった側が小さい数字を指します。",
+  "Write a number, up to the board's size": "数字を入力（盤面の大きさまで）",
+  "Fill each row and column with 1 to 4 once, so that every sign is true.": "すべての不等号が成り立つように、どの行と列にも1〜4を1回ずつ入れましょう。",
+  "Fill each row and column with 1 to 6 once, so that every sign is true.": "すべての不等号が成り立つように、どの行と列にも1〜6を1回ずつ入れましょう。",
+  "Fill each row and column with 1 to 5 once, so that every sign is true.": "すべての不等号が成り立つように、どの行と列にも1〜5を1回ずつ入れましょう。"
+}

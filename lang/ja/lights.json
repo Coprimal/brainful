@@ -1,0 +1,23 @@
+{
+  "lights.board|Lanterns board": "「ランタン」の盤面",
+  "lights.cell|Row {row}, column {col}": "{row}行目、{col}列目",
+  "lights.lit|lit": "ついている",
+  "lights.dark|dark": "消えている",
+  "lights.goalLit|goal lit": "目標ではついている",
+  "lights.goalDark|goal dark": "目標では消えている",
+  "lights.goal|Goal": "目標",
+  "lights.taps|Taps: {n}": "タップ：{n}回",
+  "lights.left|{n} taps left": "残りタップ：{n}回",
+  "lights.leftOne|1 tap left": "残りタップ：1回",
+  "lights.cap|No taps left. Undo or reset to try again.": "もうタップできません。元に戻すか、リセットしてください。",
+  "lights.stuck|The goal can't be reached with the taps left. Undo or reset.": "残りの回数では目標と同じにできません。元に戻すか、リセットしてください。",
+  "A tap flips a lantern and its four neighbours": "タップすると、そのランタンと上下左右の4つが切り替わる",
+  "Light the board to match the goal": "明かりを目標と同じにする",
+  "Tap a lantern to flip it and its neighbours.": "ランタンをタップすると、となりも一緒に切り替わります。",
+  "Move between lanterns": "ランタン間を移動",
+  "Flip the lantern": "ランタンを切り替える",
+  "Take the last tap back": "最後のタップを戻す",
+  "Switch every lantern off, like the picture.": "ランタンをすべて消して、目標と同じにしましょう。",
+  "Tap the lanterns until the board matches the picture, within the taps you have.": "決められた回数のタップで、盤面を目標と同じにしましょう。",
+  "Tap the lanterns until the board matches the picture.": "ランタンをタップして、盤面を目標と同じにしましょう。"
+}

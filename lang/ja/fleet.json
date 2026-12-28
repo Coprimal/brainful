@@ -1,0 +1,20 @@
+{
+  "fleet.board|Fleet board": "「艦隊」の盤面",
+  "fleet.cell|Row {row}, column {col}": "{row}行目、{col}列目",
+  "fleet.number|number {n}": "数字{n}",
+  "fleet.ship|ship": "船",
+  "fleet.water|water": "海",
+  "fleet.empty|empty": "空き",
+  "fleet.clash|wrong": "間違い",
+  "fleet.list|Ships to find": "探す船",
+  "fleet.length|Ship of {n}": "{n}マスの船",
+  "fleet.found|found": "発見済み",
+  "Tap to mark ships; tap again to mark water.": "タップで船、もう一度タップで海の印をつけます。",
+  "A number counts the ship cells around it, and is water itself.": "数字は、まわりの船のマスの数です。数字のマス自体は海です。",
+  "Ships never touch each other, not even at a corner.": "船どうしは、ななめにも接しません。",
+  "Ships are straight. Find every one drawn under the board.": "船はまっすぐです。盤面の下に描かれた船をすべて見つけます。",
+  "A wave is only your note for water, never needed.": "波は海のメモです。使わなくてもかまいません。",
+  "Ship, water, then empty": "船、海、空きの順に切り替える",
+  "Mark the cell as water": "マスに海の印をつける",
+  "Find the ships. A number counts the ship cells around it.": "船を見つけましょう。数字は、まわりの船のマスの数です。"
+}

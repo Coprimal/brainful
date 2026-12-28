@@ -1,0 +1,16 @@
+{
+  "mirror.board|Symmetry board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "「対称」の盤面です。数字キーでピースを選び、Rキーで回し、矢印キーで動かし、Enterで置き、Deleteで外します。Backspaceで元に戻します。",
+  "mirror.count|{n} of {total} pieces in place": "置いたピース：{total}個中{n}個",
+  "mirror.wait|All pieces in place, no mirror line yet": "すべて置きましたが、対称軸がまだありません",
+  "mirror.solved|The shape has a mirror line": "図形に対称軸ができました",
+  "mirror.at|Piece {k}, row {row}, column {col}": "ピース{k}、{row}行目、{col}列目",
+  "mirror.fits|fits": "置けます",
+  "mirror.not|does not fit": "置けません",
+  "mirror.apart|Almost: every piece has to touch the others along a side.": "あと少し：どのピースも、ほかのピースと辺で接する必要があります。",
+  "mirror.back|With that piece there, no mirror line is possible, so the hint took it off.": "そのピースがそこにあると対称軸ができないので、ヒントで外しました。",
+  "mirror.other|The hint took a piece off to try another way.": "別の方法を試すため、ヒントでピースを1つ外しました。",
+  "A mirror line splits a shape into two matching halves.": "対称軸で折ると、図形の両側がぴったり重なります。",
+  "Use every piece. They touch along sides, not only at corners.": "ピースをすべて使い、辺どうしでつなげます。角だけではつながりません。",
+  "One mirror line is enough: upright, flat or slanted.": "対称軸は1本で十分です。縦でも横でもななめでもかまいません。",
+  "Join all the pieces into one shape that has a mirror line.": "すべてのピースをつなげて、対称軸のある1つの図形をつくりましょう。"
+}

@@ -1,0 +1,17 @@
+{
+  "jump.board|Leaps board. Arrow keys or W, A, S, D leap that way; Backspace takes the last leap back.": "「ジャンプ」の盤面です。矢印キーかW、A、S、Dキーでその方向へジャンプし、Backspaceで最後のジャンプを戻します。",
+  "jump.here|Row {row}, column {col}. Leap length here: {n}.": "{row}行目、{col}列目。ここからのジャンプは{n}マス。",
+  "jump.goal|You are on the flag": "旗に着きました",
+  "jump.way|Leap to row {row}, column {col}": "{row}行目、{col}列目へジャンプ",
+  "jump.dead|No way to finish from here. Undo or reset.": "ここからはクリアできません。元に戻すか、リセットしてください。",
+  "jump.back|The flag can't be reached from there, so the hint went back.": "そこからは旗に着けないので、ヒントで前に戻りました。",
+  "The number on the piece says how many cells it leaps.": "コマの数字は、ジャンプするマスの数です。",
+  "It leaps over any cell. It can't land on an empty one.": "どのマスも飛び越せますが、空きマスには着地できません。",
+  "It must land on the flag. Leaping over it does not count.": "旗にぴったり着地します。飛び越してもクリアになりません。",
+  "Cells you have used are tinted. You can use them again.": "使ったマスには色がつきます。もう一度使ってもかまいません。",
+  "Tap a marked cell to leap there. Reach the flag.": "枠のついたマスをタップしてジャンプし、旗まで進みます。",
+  "Leap that way": "その方向へジャンプ",
+  "The same": "矢印キーと同じ",
+  "Take the last leap back": "最後のジャンプを戻す",
+  "Leap by the numbers to reach the flag.": "数字の分だけジャンプして、旗まで進みましょう。"
+}

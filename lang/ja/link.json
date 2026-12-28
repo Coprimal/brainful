@@ -1,0 +1,18 @@
+{
+  "link.board|Color Pairs board": "「色つなぎ」の盤面",
+  "link.cell|Row {row}, column {col}": "{row}行目、{col}列目",
+  "link.dot|dot of pair {n}": "ペア{n}の点",
+  "link.line|line of pair {n}": "ペア{n}の線",
+  "link.empty|empty": "空き",
+  "link.left|{n} cells left": "残り{n}マス",
+  "link.leftOne|1 cell left": "残り1マス",
+  "link.done|Every cell is used": "すべてのマスを通りました",
+  "link.warn|Every cell must be used: {n} left": "すべてのマスを通ります：残り{n}マス",
+  "Join the two dots of each pair, never diagonally": "ペアの2つの点をつなぐ（ななめは不可）",
+  "Every cell must be used: go round if cells are left": "すべてのマスを通る：マスが残るなら遠回りする",
+  "Drag from dot to dot. A line drawn over another cuts it.": "点から点へドラッグします。ほかの線に重ねて引くと、その線は切れます。",
+  "Move, or draw the line": "移動、または線を引く",
+  "Take up a line, or let go": "線を持つ、または放す",
+  "Take back the last line": "最後の線を戻す",
+  "Join each pair of dots with a line. Lines never meet, and every cell is used.": "ペアの点を線でつなぎましょう。線どうしは交わらず、すべてのマスを通ります。"
+}
