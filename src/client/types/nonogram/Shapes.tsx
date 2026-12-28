@@ -1,6 +1,6 @@
 import type { ComponentChildren } from "preact";
 import type { NonogramData } from "../../../core/types/nonogram-sim.ts";
-import { GRID_PAD } from "../../board/size";
+import { CELL_FLOOR, fitWidth, GRID_PAD } from "../../board/size";
 import { GAP, type Layout, LINE, NEAR, numbersOf } from "./logic.ts";
 import "./shapes.css";
 
@@ -169,11 +169,18 @@ export function ClueFrame(props: {
   const { w, h, rows, cols } = props.data;
   const { font, left, top, maxWidth } = props.layout;
   const across = w + 2 * GRID_PAD;
+  const wide = left + across;
   return (
     <div
       class="pixel__board"
+      // The whole follows the room, so the numbers stay on their lines
+      data-fit=""
       style={{
-        maxWidth: `${maxWidth}px`,
+        maxWidth: fitWidth(
+          maxWidth,
+          CELL_FLOOR * wide,
+          wide / (top + h + 2 * GRID_PAD),
+        ),
         gridTemplateColumns: `minmax(0, ${left}fr) minmax(0, ${across}fr)`,
       }}
     >

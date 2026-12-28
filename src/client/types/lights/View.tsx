@@ -4,7 +4,7 @@ import type { LightsData } from "../../../core/types/lights-sim.ts";
 import { Grid as Board, type CellAttrs } from "../../board/Grid";
 import { useBoardKeys } from "../../board/keys";
 import { type Cell, useBoardPointer } from "../../board/pointer";
-import { boardSize } from "../../board/size";
+import { boardSize, CELL_FLOOR, fitWidth, GRID_PAD } from "../../board/size";
 import { addMessages, useT } from "../../i18n";
 import { toast } from "../../ui/Toast";
 import type { ViewProps } from "../registry";
@@ -285,14 +285,19 @@ export default function LightsView(props: ViewProps) {
     left === 1 ? t("lights.leftOne") : t("lights.left", { n: String(left) });
 
   const { cell } = boardSize(w, h, Number.POSITIVE_INFINITY);
-  const boardW = Math.round((w + 0.1) * cell);
+  // As wide as its Grid at any time, also when that follows the room
+  const boardW = fitWidth(
+    Math.round((w + 2 * GRID_PAD) * cell),
+    CELL_FLOOR * w,
+    (w + 2 * GRID_PAD) / (h + 2 * GRID_PAD),
+  );
 
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: key events bubble from the focusable cells inside
     <div
       class={shake ? "lights anim-shake" : "lights"}
       data-state={review ? "review" : "play"}
-      style={{ "--lights-board-w": `${boardW}px` }}
+      style={{ "--lights-board-w": boardW }}
       onKeyDown={onKeyDown}
       onAnimationEnd={(e) => {
         if (e.animationName === "shake") setShake(false);

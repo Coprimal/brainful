@@ -332,6 +332,7 @@ export default function NonogramView(props: ViewProps) {
         <Board
           w={w}
           h={h}
+          fit={false}
           label={t("nonogram.board")}
           rootRef={rootRef}
           renderCell={review ? undefined : renderCell}

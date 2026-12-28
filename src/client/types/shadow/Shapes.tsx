@@ -135,6 +135,7 @@ export function Plan(props: PlanProps) {
         w={w}
         h={h}
         cellMax={cellMax}
+        fit={false}
         cellProps={(x, y) => ({
           "data-tower": cubes(x, y) > 0 ? "" : undefined,
           "data-hl": isMarked?.(x, y) ? "sel" : undefined,
