@@ -1,0 +1,18 @@
+{
+  "stroke.board|One Stroke board. Arrow keys pick a dot, Enter starts there or draws the line to it, Backspace takes the last line back.": "Papan Sekali Gores. Tombol panah untuk memilih titik, Enter untuk mulai di sana atau membuat garis ke sana, Backspace untuk mengurungkan garis terakhir.",
+  "stroke.dot|Dot {n}, lines left: {left}": "Titik {n}, sisa garis: {left}",
+  "stroke.here|you are here": "kamu di sini",
+  "stroke.next|a line leads here": "ada garis ke sini",
+  "stroke.count|{n} of {total} lines drawn": "{n} dari {total} garis sudah dibuat",
+  "stroke.stuck|No way on from here. Undo or reset.": "Jalan buntu. Urungkan atau ulang dari awal.",
+  "stroke.back|The rest can't be finished from there, so the hint went back.": "Dari sana sisanya tidak bisa diselesaikan, jadi petunjuk mundur.",
+  "stroke.start|The figure can't be finished from that start, so the hint moved it.": "Dari titik awal itu gambarnya tidak bisa diselesaikan, jadi petunjuk memindahkannya.",
+  "Pass a dot as often as you like, a line only once.": "Titik boleh dilewati berkali-kali, garis hanya sekali.",
+  "No way on? Go back along the last line.": "Buntu? Mundur lewat garis terakhir.",
+  "Drag from dot to dot and draw every line in one go.": "Seret dari titik ke titik dan buat semua garis dalam sekali gores.",
+  "Pick a dot; press again for another": "Pilih titik; tekan lagi untuk yang lain",
+  "Start there, or draw to it": "Mulai di sana, atau buat garis ke sana",
+  "Take the last line back": "Urungkan garis terakhir",
+  "{n} lines to draw": "{n} garis yang harus dibuat",
+  "Draw every line once, without lifting your finger.": "Buat tiap garis satu kali, tanpa mengangkat jari."
+}

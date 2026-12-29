@@ -81,13 +81,13 @@ function Rule({ strip: { from, to, goal } }: { strip: Strip }) {
   );
 }
 
-export default function SwapGuide({ locale }: GuideProps) {
+export default function SwapGuide({ t }: GuideProps) {
   return (
     <>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS} bands={PAUSE}>
+      <TapDemo t={t} text={TEXT} taps={TAPS} bands={PAUSE}>
         <div class="swapg-demo">
-          <div class="swapg-goal">
-            <span>{locale === "vi" ? "Đích" : "Goal"}</span>
+          <div class="swapg-goal" dir="auto">
+            <span>{t({ en: "Goal", vi: "Đích" })}</span>
             <Picture b={B} s={B.goal} />
           </div>
           <div class="swapg-board" data-check-at>
@@ -131,7 +131,7 @@ export default function SwapGuide({ locale }: GuideProps) {
             <span class="swapg-strip" aria-hidden="true">
               <Rule strip={strip} />
             </span>
-            <span>{text[locale]}</span>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>

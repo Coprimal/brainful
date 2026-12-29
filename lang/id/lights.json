@@ -1,0 +1,23 @@
+{
+  "lights.board|Lanterns board": "Papan Lampion",
+  "lights.cell|Row {row}, column {col}": "Baris {row}, kolom {col}",
+  "lights.lit|lit": "menyala",
+  "lights.dark|dark": "padam",
+  "lights.goalLit|goal lit": "tujuan menyala",
+  "lights.goalDark|goal dark": "tujuan padam",
+  "lights.goal|Goal": "Tujuan",
+  "lights.taps|Taps: {n}": "Ketukan: {n}",
+  "lights.left|{n} taps left": "Sisa {n} ketukan",
+  "lights.leftOne|1 tap left": "Sisa 1 ketukan",
+  "lights.cap|No taps left. Undo or reset to try again.": "Ketukan habis. Urungkan atau ulang dari awal.",
+  "lights.stuck|The goal can't be reached with the taps left. Undo or reset.": "Sisa ketukan tidak cukup untuk mencapai tujuan. Urungkan atau ulang dari awal.",
+  "A tap flips a lantern and its four neighbours": "Satu ketukan mengubah lampion dan keempat tetangganya",
+  "Light the board to match the goal": "Samakan papan dengan gambar tujuan",
+  "Tap a lantern to flip it and its neighbours.": "Ketuk lampion untuk mengubah lampion itu dan tetangganya.",
+  "Move between lanterns": "Berpindah antarlampion",
+  "Flip the lantern": "Ubah lampion",
+  "Take the last tap back": "Urungkan ketukan terakhir",
+  "Switch every lantern off, like the picture.": "Padamkan semua lampion, seperti di gambar.",
+  "Tap the lanterns until the board matches the picture, within the taps you have.": "Ketuk lampion sampai papan sama dengan gambar, dengan ketukan yang kamu punya.",
+  "Tap the lanterns until the board matches the picture.": "Ketuk lampion sampai papan sama dengan gambar."
+}

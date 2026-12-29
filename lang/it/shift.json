@@ -1,0 +1,15 @@
+{
+  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "Tabellone di Righe scorrevoli. I tasti freccia spostano la cornice; con Shift spingono la sua riga o colonna. Backspace annulla l'ultima spinta.",
+  "shift.at|row {row}, column {col}": "riga {row}, colonna {col}",
+  "shift.r|Push row {i} right": "Spingi la riga {i} a destra",
+  "shift.l|Push row {i} left": "Spingi la riga {i} a sinistra",
+  "shift.d|Push column {i} down": "Spingi la colonna {i} in giù",
+  "shift.u|Push column {i} up": "Spingi la colonna {i} in su",
+  "What goes out on one side comes back on the other.": "Quello che esce da un lato rientra dall'altro.",
+  "Or tap an arrow: the line moves one cell that way.": "Oppure tocca una freccia: la fila si sposta di una casella da quella parte.",
+  "Drag a row or a column. Make the board match the goal.": "Trascina una riga o una colonna. Rendi il tabellone uguale all'obiettivo.",
+  "Move the frame": "Spostare la cornice",
+  "Push its row or column": "Spingere la sua riga o colonna",
+  "Take the last push back": "Annullare l'ultima spinta",
+  "Push rows and columns until they match the goal.": "Spingi righe e colonne fino a formare l'obiettivo."
+}

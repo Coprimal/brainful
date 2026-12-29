@@ -11,11 +11,12 @@ import { newLevel } from "../create/entries.ts";
 import { useOwner } from "../create/owner.ts";
 import { HelpDialog } from "../help/HelpDialog";
 import { TopFive } from "../home/Sections";
-import { addMessages, useLocale, useT } from "../i18n";
+import { addMessages, useT } from "../i18n";
 import { typeLevels } from "../level/data.ts";
 import { LevelCards, ListSkeleton, LoadFailed } from "../level/LevelList";
 import { TypeStats } from "../level/TypeStats";
 import { BLIND } from "../level/verdict.ts";
+import { LockedType, useTypeLocked } from "../shop/TypeOffer";
 import { useGame } from "../store/game.ts";
 import { usePrefs } from "../store/prefs.ts";
 import { next, openType, useSkill } from "../store/skill.ts";
@@ -75,6 +76,7 @@ const PAGE_SIZE = 24;
 export function Levels({ type = "" }: { type?: string }) {
   const t = useT();
   const client = clientType(type);
+  const locked = useTypeLocked();
   if (!client) {
     return (
       <section class="page-body">
@@ -86,12 +88,12 @@ export function Levels({ type = "" }: { type?: string }) {
       </section>
     );
   }
+  if (locked(type)) return <LockedType type={type} client={client} />;
   return <TypeLevels key={type} type={type} client={client} />;
 }
 
 function TypeLevels({ type, client }: { type: string; client: ClientType }) {
   const t = useT();
-  const locale = useLocale();
   const { query, route } = useLocation();
   const { solves } = useGame();
   const [levels, setLevels] = useState<LevelEntry[]>();
@@ -137,14 +139,14 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
 
   return (
     <section class={tab ? "page-body" : "page-body has-aside"}>
-      <TabTitle text={client.name[locale]} />
+      <TabTitle text={t(client.name)} />
       <header class="levels__head">
         <span class="lcard__art" style={{ "--card-accent": client.accent }}>
           <Art size={48} />
         </span>
         <div class="levels__title">
           <div class="levels__name">
-            <h1 class="page-title">{client.name[locale]}</h1>
+            <h1 class="page-title">{t(client.name)}</h1>
             {client.is3d && <ThreeDChip />}
           </div>
           <p class="note">
@@ -156,22 +158,24 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
               : "\u00a0"}
           </p>
         </div>
-        {client.editor && (
-          <CreateButton
-            type={type}
-            name={client.name[locale]}
-            editor={client.editor}
-          />
-        )}
-        <Button
-          variant="secondary"
-          size="sm"
-          class="levels__help"
-          onClick={() => setHelpOpen(true)}
-        >
-          <Icon name="help" size={20} />
-          <span>{t("level.help")}</span>
-        </Button>
+        <div class="levels__acts">
+          {client.editor && (
+            <CreateButton
+              type={type}
+              name={t(client.name)}
+              editor={client.editor}
+            />
+          )}
+          <Button
+            variant="secondary"
+            size="sm"
+            class="levels__help"
+            onClick={() => setHelpOpen(true)}
+          >
+            <Icon name="help" size={20} />
+            <span>{t("level.help")}</span>
+          </Button>
+        </div>
       </header>
       {client.editor && (
         <nav class="segments levels__tabs" aria-label={t("levels.tabs")}>

@@ -4,17 +4,18 @@ import type { ReportReason } from "../../core/creation.ts";
 import { adminStatus } from "../admin.ts";
 import { api, isStatus } from "../api.ts";
 import "../create/create.css";
-import "../home/home.css";
 import { addMessages, useLocale, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import { useModal } from "../modal";
 import "../shop/shop.css";
 import { clientType } from "../types/registry.ts";
+import { AdminCard, AdminTabs } from "../ui/AdminCard";
 import { Button } from "../ui/Button";
 import { DifficultyChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
 import { toast } from "../ui/Toast";
 import "./community.css";
+import { Pictures, usePictures } from "./Pictures";
 import { ReasonChoice } from "./ReportDialog";
 import {
   byCount,
@@ -26,6 +27,7 @@ import "./strings.ts";
 
 addMessages({
   en: {
+    "reports.title": "Moderation",
     "reports.open": "Reported levels",
     "reports.none": "Nothing reported.",
     "reports.gone": "Removed levels",
@@ -49,6 +51,7 @@ addMessages({
     "reports.ended": "Admin mode has ended. Please sign in again.",
   },
   vi: {
+    "reports.title": "Kiểm duyệt",
     "reports.open": "Màn bị báo cáo",
     "reports.none": "Không có báo cáo nào.",
     "reports.gone": "Màn đã gỡ",
@@ -90,9 +93,13 @@ function changed(lists: ReportLists, id: string, body: Change): ReportLists {
   };
 }
 
-/** On /admin: the levels players reported, and the removed ones. */
+/**
+ * On /admin: the levels players reported, the removed ones and the players'
+ * pictures, in a tab each.
+ */
 export function Reports() {
   const t = useT();
+  const pictures = usePictures();
   const [lists, setLists] = useState<ReportLists>();
   const [failed, setFailed] = useState(false);
   /** The levels being changed. */
@@ -148,52 +155,79 @@ export function Reports() {
     }
   };
 
-  const waiting = <li class="skel made__wait" />;
+  const tabs = [
+    {
+      name: t("reports.open"),
+      isLost: failed,
+      count: lists?.open.length,
+      none: t("reports.none"),
+      rows: (
+        <ul class="made">
+          {lists?.open.map((level) => (
+            <OpenRow
+              key={level.id}
+              level={level}
+              busy={busy.includes(level.id)}
+              onRemove={() => setRemoving(level)}
+              onDismiss={() => change(level.id, { action: "dismiss" })}
+            />
+          ))}
+        </ul>
+      ),
+    },
+    {
+      name: t("reports.gone"),
+      isLost: failed,
+      count: lists?.removed.length,
+      none: t("reports.noneGone"),
+      rows: (
+        <ul class="made">
+          {lists?.removed.map((level) => (
+            <RemovedRow
+              key={level.id}
+              level={level}
+              busy={busy.includes(level.id)}
+              onRestore={() => change(level.id, { action: "restore" })}
+            />
+          ))}
+        </ul>
+      ),
+    },
+    {
+      name: t("pictures.title"),
+      isLost: pictures.failed,
+      count: pictures.list?.length,
+      none: t("pictures.none"),
+      rows: <Pictures {...pictures} />,
+    },
+  ];
+  const retry = () => {
+    if (failed) load();
+    if (pictures.failed) pictures.load();
+  };
   return (
-    <div class="reports">
-      {failed && <LoadFailed onRetry={load} />}
-      {(lists || !failed) && (
-        <>
-          <section class="home__part">
-            <h2 class="section-title">
-              {t("reports.open")}
-              {lists && ` (${lists.open.length})`}
-            </h2>
-            {lists?.open.length === 0 ? (
-              <p class="note">{t("reports.none")}</p>
-            ) : (
-              <ul class="made" aria-busy={!lists}>
-                {lists?.open.map((level) => (
-                  <OpenRow
-                    key={level.id}
-                    level={level}
-                    busy={busy.includes(level.id)}
-                    onRemove={() => setRemoving(level)}
-                    onDismiss={() => change(level.id, { action: "dismiss" })}
-                  />
-                )) ?? waiting}
-              </ul>
-            )}
-          </section>
-          <section class="home__part">
-            <h2 class="section-title">{t("reports.gone")}</h2>
-            {lists?.removed.length === 0 ? (
-              <p class="note">{t("reports.noneGone")}</p>
-            ) : (
-              <ul class="made" aria-busy={!lists}>
-                {lists?.removed.map((level) => (
-                  <RemovedRow
-                    key={level.id}
-                    level={level}
-                    busy={busy.includes(level.id)}
-                    onRestore={() => change(level.id, { action: "restore" })}
-                  />
-                )) ?? waiting}
-              </ul>
-            )}
-          </section>
-        </>
-      )}
+    <AdminCard icon="flag" tone="sun" title={t("reports.title")}>
+      <AdminTabs
+        group="reports"
+        label={t("reports.title")}
+        tabs={tabs.map(({ name, isLost, count }) => ({
+          name,
+          count: isLost ? "!" : count,
+        }))}
+      >
+        {(i) => {
+          const { isLost, count, none, rows } = tabs[i];
+          return (
+            <>
+              {isLost && <LoadFailed onRetry={retry} />}
+              {!isLost && count === undefined && (
+                <div class="skel made__wait" aria-busy="true" />
+              )}
+              {count === 0 ? <p class="note">{none}</p> : count && rows}
+            </>
+          );
+        }}
+      </AdminTabs>
       {removing && (
         <RemoveDialog
           level={removing}
@@ -204,7 +238,7 @@ export function Reports() {
           onClose={() => setRemoving(null)}
         />
       )}
-    </div>
+    </AdminCard>
   );
 }
 

@@ -1,0 +1,17 @@
+{
+  "scales.board|Weights board. A letter picks a weight, arrow keys choose a pan, Enter puts it there, Delete takes it off; Backspace undoes.": "Plateau de Poids. Une lettre choisit un poids, les flèches un plateau de balance, Enter l'y pose, Delete l'enlève ; Backspace annule.",
+  "scales.sums|Scale {i}: {l} on the left, {r} on the right.": "Balance {i} : {l} à gauche, {r} à droite.",
+  "scales.at|Weight {n}: scale {i}, {pan} pan.": "Poids {n} : balance {i}, plateau {pan}.",
+  "scales.L|left": "gauche",
+  "scales.R|right": "droit",
+  "scales.back|The rest could not be balanced around that weight, so the hint took it off.": "Avec ce poids à cet endroit, impossible d'équilibrer le reste : l'indice l'a enlevé.",
+  "scales.other|The hint took a weight off to try another way.": "L'indice a enlevé un poids pour essayer autrement.",
+  "Drag a weight onto a pan, or tap it, then the pan.": "Fais glisser un poids sur un plateau, ou touche-le, puis le plateau.",
+  "The heavier side goes down. Each number below is a total.": "Le côté le plus lourd descend. Chaque nombre en dessous est un total.",
+  "Use every weight, and make every scale level.": "Utilise tous les poids, et mets chaque balance en équilibre.",
+  "Pick the weight with that letter": "Choisir le poids qui porte cette lettre",
+  "Choose a pan": "Choisir un plateau",
+  "Put the weight there": "Y poser le poids",
+  "Take the picked weight off": "Enlever le poids choisi",
+  "Use every weight to level all the scales.": "Utilise tous les poids pour mettre toutes les balances en équilibre."
+}

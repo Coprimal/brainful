@@ -1,0 +1,13 @@
+{
+  "roll.board|Rolling Die board. Arrow keys or W, A, S, D roll the die one cell; Backspace takes it back.": "\"주사위 굴리기\" 보드예요. 방향키나 W, A, S, D 키로 주사위를 한 칸 굴리고, Backspace로 되돌려요.",
+  "roll.die|{top} on top, {north} up, {south} down, {west} left, {east} right. {n} of {total} marks met.": "윗면 {top}, 위쪽 {north}, 아래쪽 {south}, 왼쪽 {west}, 오른쪽 {east}. 숫자를 맞춘 칸: {total}개 중 {n}개.",
+  "Roll right, and the left side comes up on top.": "오른쪽으로 굴리면 왼쪽 면이 위로 올라와요.",
+  "A mark counts only with its own number on top.": "표시된 칸은 그 칸의 숫자가 윗면에 있을 때만 인정돼요.",
+  "Opposite sides add up to 7, the hidden one too.": "마주 보는 두 면의 합은 7이에요. 보이지 않는 면도 마찬가지예요.",
+  "The die cannot roll onto a dark cell.": "어두운 칸으로는 굴릴 수 없어요.",
+  "Roll onto every mark, its number on top.": "표시된 칸마다 그 숫자가 윗면에 오도록 굴리세요.",
+  "Roll one cell": "한 칸 굴리기",
+  "Roll too": "똑같이 굴리기",
+  "Take the last roll back": "마지막 굴리기 되돌리기",
+  "Roll onto each mark, its number on top.": "표시된 칸마다 그 숫자가 윗면에 오도록 굴리세요."
+}

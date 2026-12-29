@@ -1,6 +1,6 @@
 import type { ComponentType } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import { useLocale, useT } from "../i18n";
+import { useT } from "../i18n";
 import { guideUrl } from "../level/feedback.ts";
 import { useModal } from "../modal";
 import type { ClientType, GuideModule, GuideProps } from "../types/registry";
@@ -43,7 +43,6 @@ export function HelpDialog({
   onClose,
 }: Props) {
   const t = useT();
-  const locale = useLocale();
   const ref = useRef<HTMLDivElement>(null);
   const [Guide, setGuide] = useState<ComponentType<GuideProps> | null>(null);
   const [keys, setKeys] = useState<GuideModule["keys"]>([]);
@@ -106,7 +105,7 @@ export function HelpDialog({
         <div class="dialog__body">
           {Guide ? (
             <StepsContext.Provider value={steps}>
-              <Guide locale={locale} data={data} />
+              <Guide t={t} data={data} />
             </StepsContext.Provider>
           ) : failed ? (
             <p class="help-placeholder" role="alert">
@@ -125,7 +124,7 @@ export function HelpDialog({
           <div class="help-tools">
             {Guide && rows.length > 0 && (
               // Shown on computers only (help.css): hover and a fine pointer.
-              <KeysPopover rows={rows} label={t("help.keys")} locale={locale} />
+              <KeysPopover rows={rows} label={t("help.keys")} t={t} />
             )}
             {Guide && !calm && (
               <Button

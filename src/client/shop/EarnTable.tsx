@@ -57,7 +57,9 @@ export function EarnTable() {
       </div>
       <div class="earn__row">
         <dt>{t("earn.daily")}</dt>
-        <dd>×{DAILY_FACTOR}</dd>
+        <dd>
+          <bdi>×{DAILY_FACTOR}</bdi>
+        </dd>
       </div>
       <div class="earn__row">
         <dt>{t("earn.trio")}</dt>

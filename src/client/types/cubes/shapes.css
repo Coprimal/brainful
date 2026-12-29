@@ -22,6 +22,12 @@
   fill: var(--board-clue-ink);
   font-size: var(--cubes-caption, 14px);
   font-variant-numeric: tabular-nums;
+  word-spacing: -0.1em; /* two of them side by side in the small demo */
+}
+
+/* "Layer 2: 5" is read as the page is */
+html[dir="rtl"] .cubes-caption {
+  direction: rtl;
 }
 
 .cubes-caption[data-counted] {

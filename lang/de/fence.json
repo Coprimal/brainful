@@ -1,0 +1,21 @@
+{
+  "fence.board|Loop board. Arrow keys move between cells; W, A, S, D mark the cell's top, left, bottom and right side: line, cross, empty. Backspace undoes.": "Spielfeld \"Schleife\". Mit den Pfeiltasten wechselst du zwischen den Feldern; W, A, S, D markieren die obere, linke, untere und rechte Seite des Felds: Linie, Kreuz, leer. Backspace nimmt den letzten Schritt zurück.",
+  "fence.cell|Row {row}, column {col}": "Zeile {row}, Spalte {col}",
+  "fence.clue|number {n}": "Zahl {n}",
+  "fence.lines|lines: {sides}": "Linien: {sides}",
+  "fence.crosses|crosses: {sides}": "Kreuze: {sides}",
+  "fence.side0|top": "oben",
+  "fence.side1|right": "rechts",
+  "fence.side2|bottom": "unten",
+  "fence.side3|left": "links",
+  "fence.count|{n} of {total} numbers right": "Richtige Zahlen: {n} von {total}",
+  "3 means three sides of that cell have a line.": "3 heißt: Drei Seiten dieses Felds haben eine Linie.",
+  "0: no lines around it. No number: any number of lines.": "0: ringsum keine Linie. Ohne Zahl: beliebig viele Linien.",
+  "Three lines at one dot is wrong: the loop never forks.": "Drei Linien an einem Punkt sind falsch: Die Schleife verzweigt sich nie.",
+  "Tap a side to switch: line, ✕, empty.": "Tippe auf eine Seite, um umzuschalten: Linie, ✕, leer.",
+  "✕ is only your note for \"no line\", never needed.": "✕ ist nur deine Notiz für \"keine Linie\" und nie nötig.",
+  "Tap or drag between dots to draw one closed loop.": "Tippe oder zieh zwischen Punkten und zeichne eine geschlossene Schleife.",
+  "Mark the top, left, bottom, right side": "Die Seite oben, links, unten, rechts markieren",
+  "Take the last mark back": "Die letzte Markierung zurücknehmen",
+  "Draw one closed loop. A number is how many sides of its cell are on it.": "Zeichne eine geschlossene Schleife. Jede Zahl sagt, wie viele Seiten ihres Felds dazugehören."
+}

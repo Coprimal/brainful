@@ -1,0 +1,22 @@
+{
+  "shadow.board|Shadows board. Arrow keys choose a tower, Enter adds a cube, a digit sets the height, Backspace takes one cube away.": "\"影子\"棋盘。按方向键选择塔，按 Enter 加一个方块，按数字键设置高度，按 Backspace 拿掉一个方块。",
+  "shadow.count|Cubes: {now} / {goal}": "方块：{now} / {goal}",
+  "shadow.over.one|Both shadows fit. Now do it with 1 cube fewer.": "两个影子都对上了。现在试试少用 1 个方块。",
+  "shadow.over.other|Both shadows fit. Now do it with {n} cubes fewer.": "两个影子都对上了。现在试试少用 {n} 个方块。",
+  "shadow.at|Row {row}, column {col}: {h}.": "第 {row} 行，第 {col} 列：{h}。",
+  "shadow.empty|stays empty": "留空",
+  "shadow.wants|Its row wants {side}, its column {front}.": "这一行需要 {side}，这一列需要 {front}。",
+  "Stack cubes until both shadows fill their outlines.": "堆放方块，让两个影子都填满轮廓。",
+  "The tallest tower of a line makes its shadow, on both walls.": "每行、每列最高的塔，在两面墙上投下影子。",
+  "Tap a tower for one more cube; a full one starts over.": "点一座塔就加一个方块；加满后再点，会变回一个。",
+  "Hold a tower, or Shift-click it, to take a cube away.": "长按一座塔，或按住 Shift 点它，就能拿掉一个方块。",
+  "Each tower keeps one cube or more; bare floor stays bare.": "每座塔至少留一个方块；空地要一直空着。",
+  "Use exactly as many cubes as the number above asks for.": "方块的数量要和上方的数字正好一样。",
+  "The small plan shows each tower's height. Tap it too.": "小平面图标出每座塔的高度，也可以点它。",
+  "Turn the board to look behind tall towers.": "转动棋盘，看看高塔后面。",
+  "Choose a tower": "选择一座塔",
+  "Add a cube": "加一个方块",
+  "Set the tower's height": "设置塔的高度",
+  "Take one cube away": "拿掉一个方块",
+  "Stack cubes until both shadows fill their outlines, with as few cubes as possible.": "堆放方块，让两个影子都填满轮廓，方块用得越少越好。"
+}

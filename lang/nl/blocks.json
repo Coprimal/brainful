@@ -1,0 +1,15 @@
+{
+  "blocks.board|Blocks board": "Bord van Blokken",
+  "blocks.cell|Row {row}, column {col}": "Rij {row}, kolom {col}",
+  "blocks.clue|number {n}": "getal {n}",
+  "blocks.free|not in a block": "niet in een blok",
+  "blocks.in|in a block of {n} cells": "in een blok met grootte {n}",
+  "blocks.clash|breaks a rule": "overtreedt een regel",
+  "blocks.anchor|first corner": "eerste hoek",
+  "Each block holds exactly one number": "In elk blok staat precies één getal",
+  "The number is the block's size in cells": "Het getal is het aantal vakjes van het blok",
+  "Blocks cover every cell": "De blokken bedekken alle vakjes",
+  "Drag across cells to draw a block; tap one to remove it.": "Sleep over vakjes om een blok te tekenen; tik erop om het weg te halen.",
+  "Remove the block": "Het blok weghalen",
+  "Split the grid into rectangles; each holds one number, equal to its area.": "Verdeel het bord in rechthoeken, elk met één getal: het aantal vakjes van die rechthoek."
+}

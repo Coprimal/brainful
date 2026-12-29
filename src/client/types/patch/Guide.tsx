@@ -9,7 +9,7 @@ export { KEYS as keys } from "./guide-data";
 // The "patch" guide: a small made-up shape and its tray (PiecesDemo). Under
 // it, how to turn a piece, and the goal.
 
-export default function PatchGuide({ locale }: GuideProps) {
+export default function PatchGuide({ t }: GuideProps) {
   return (
     <>
       <PiecesDemo
@@ -17,7 +17,7 @@ export default function PatchGuide({ locale }: GuideProps) {
         steps={STEPS}
         end={END}
         taps={TAPS}
-        locale={locale}
+        t={t}
         text={TEXT}
       />
       <ul class="guide-rules">
@@ -41,7 +41,7 @@ export default function PatchGuide({ locale }: GuideProps) {
               <Piece rows={lying(DEMO, 1, 1)} k={1} />
             </g>
           </svg>
-          <span>{RULES.turn[locale]}</span>
+          <span>{t(RULES.turn)}</span>
         </li>
         <li>
           <svg
@@ -65,7 +65,7 @@ export default function PatchGuide({ locale }: GuideProps) {
               })}
             </g>
           </svg>
-          <span>{RULES.fill[locale]}</span>
+          <span>{t(RULES.fill)}</span>
         </li>
       </ul>
     </>

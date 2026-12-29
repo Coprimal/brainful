@@ -1,0 +1,11 @@
+{
+  "twist.board|Turning Blocks board. Arrow keys move the frame from block to block; Enter turns the block clockwise, Shift and Enter the other way. Backspace takes the last turn back.": "Поле \"Вращай блоки\". Стрелки двигают рамку от блока к блоку, Enter поворачивает блок по часовой стрелке, Shift и Enter в другую сторону. Backspace отменяет последний поворот.",
+  "twist.at|block {row}, {col}": "блок {row}, {col}",
+  "twist.turn|Turn block {row}, {col} clockwise": "Повернуть блок {row}, {col} по часовой стрелке",
+  "Tap a dot: the four cells around it turn clockwise.": "Нажми на точку: четыре клетки вокруг неё повернутся по часовой стрелке.",
+  "Or drag around the dot to turn them either way.": "Или тяни вокруг точки, чтобы повернуть их в любую сторону.",
+  "Turn blocks of four cells. Make the board match the goal.": "Поворачивай блоки из четырёх клеток. Поле должно совпасть с целью.",
+  "Go to another block": "Перейти к другому блоку",
+  "Turn it clockwise": "Повернуть по часовой стрелке",
+  "Turn blocks of four until the board matches the goal.": "Поворачивай блоки из четырёх клеток, пока поле не совпадёт с целью."
+}

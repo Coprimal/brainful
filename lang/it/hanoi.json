@@ -1,0 +1,20 @@
+{
+  "hanoi.board|Tower of Hanoi board. 1 to 3, or arrow keys and Space, pick a peg. Its top disc moves at once when it has one place to go to; with two, pick the peg to put it on. Escape puts it back, Backspace takes the last move back.": "Tabellone di Torre di Hanoi. I tasti da 1 a 3, oppure i tasti freccia e Space, scelgono un piolo. Il disco superiore si sposta subito se può andare in un solo posto; se ne ha due, scegli il piolo su cui posarlo. Escape lo rimette giù, Backspace annulla l'ultima mossa.",
+  "hanoi.peg|peg {peg}: {discs}": "piolo {peg}: {discs}",
+  "hanoi.none|empty": "vuoto",
+  "hanoi.lifted|Disc {disc} is lifted.": "Il disco {disc} è sollevato.",
+  "hanoi.refused|Disc {disc} can't lie on a smaller disc.": "Il disco {disc} non può stare su uno più piccolo.",
+  "hanoi.moves|Moves: {n}": "Mosse: {n}",
+  "hanoi.fewest|Fewest possible: {n}": "Minimo possibile: {n}",
+  "hanoi.full|That is as many moves as fit. Take some back, or start over.": "Hai finito le mosse. Annullane qualcuna o ricomincia.",
+  "hanoi.back|Too many moves by now, so the hint went back to the start.": "Troppe mosse, quindi l'indizio è tornato all'inizio.",
+  "Only the top disc of a peg can move.": "Di ogni piolo si può spostare solo il disco superiore.",
+  "A disc never lies on a smaller one.": "Un disco non sta mai su uno più piccolo.",
+  "Two places to go? Choose one of the dashed outlines.": "Due posti possibili? Scegli uno dei contorni tratteggiati.",
+  "A tick: this disc is in its place, as in the goal.": "Una spunta: il disco è al suo posto, come nell'obiettivo.",
+  "Tap or drag discs to other pegs until they match the goal.": "Tocca o trascina i dischi su altri pioli fino a formare l'obiettivo.",
+  "Move the top disc of that peg": "Spostare il disco superiore di quel piolo",
+  "Move the disc there": "Spostare il disco di quel piolo",
+  "Put the lifted disc back": "Rimettere giù il disco sollevato",
+  "Move the discs until they match the goal.": "Sposta i dischi fino a formare l'obiettivo."
+}

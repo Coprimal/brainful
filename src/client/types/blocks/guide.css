@@ -61,7 +61,7 @@
   position: relative;
   font-size: var(--text-xs);
   line-height: var(--leading-tight);
-  text-align: left;
+  text-align: start;
 }
 
 /* Visually hidden, read by assistive tech */

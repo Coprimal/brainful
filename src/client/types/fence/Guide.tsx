@@ -103,10 +103,10 @@ function Strip({ rule }: { rule: (typeof RULES)[number] }) {
   );
 }
 
-export default function FenceGuide({ locale }: GuideProps) {
+export default function FenceGuide({ t }: GuideProps) {
   return (
     <>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS} bands={RESTS}>
+      <TapDemo t={t} text={TEXT} taps={TAPS} bands={RESTS}>
         <div class="fenceg" data-check-at>
           <Grid
             w={BOARD.w}
@@ -143,7 +143,7 @@ export default function FenceGuide({ locale }: GuideProps) {
             <span class="fenceg-strip" aria-hidden="true">
               <Strip rule={rule} />
             </span>
-            <span>{rule.text[locale]}</span>
+            <span>{t(rule.text)}</span>
           </li>
         ))}
       </ul>

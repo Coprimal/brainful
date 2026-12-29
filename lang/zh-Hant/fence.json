@@ -1,0 +1,21 @@
+{
+  "fence.board|Loop board. Arrow keys move between cells; W, A, S, D mark the cell's top, left, bottom and right side: line, cross, empty. Backspace undoes.": "「數回」盤面。方向鍵在格子間移動，W、A、S、D 鍵標記格子的上、左、下、右邊：線、叉、空白。Backspace 復原。",
+  "fence.cell|Row {row}, column {col}": "第 {row} 橫列，第 {col} 直行",
+  "fence.clue|number {n}": "數字 {n}",
+  "fence.lines|lines: {sides}": "線：{sides}",
+  "fence.crosses|crosses: {sides}": "叉：{sides}",
+  "fence.side0|top": "上邊",
+  "fence.side1|right": "右邊",
+  "fence.side2|bottom": "下邊",
+  "fence.side3|left": "左邊",
+  "fence.count|{n} of {total} numbers right": "符合的數字：{n}/{total}",
+  "3 means three sides of that cell have a line.": "3 表示這一格有三條邊要畫線。",
+  "0: no lines around it. No number: any number of lines.": "0：四周沒有線。沒有數字：幾條線都可以。",
+  "Three lines at one dot is wrong: the loop never forks.": "一個圓點連出三條線就錯了：迴圈不會分岔。",
+  "Tap a side to switch: line, ✕, empty.": "點一下格子的邊來切換：線、✕、空白。",
+  "✕ is only your note for \"no line\", never needed.": "✕ 只是「沒有線」的記號，不標也可以。",
+  "Tap or drag between dots to draw one closed loop.": "在圓點之間點一下或拖曳，畫出一個封閉的迴圈。",
+  "Mark the top, left, bottom, right side": "標記上、左、下、右邊",
+  "Take the last mark back": "退回上一次標記",
+  "Draw one closed loop. A number is how many sides of its cell are on it.": "畫出一個封閉的迴圈。數字表示那一格有幾條邊在迴圈上。"
+}

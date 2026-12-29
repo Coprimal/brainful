@@ -124,10 +124,10 @@ function Rule({ strip: { d, walk, path } }: { strip: Strip }) {
   );
 }
 
-export default function KnightGuide({ locale }: GuideProps) {
+export default function KnightGuide({ t }: GuideProps) {
   return (
     <>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS}>
+      <TapDemo t={t} text={TEXT} taps={TAPS}>
         <div class="knightg-demo">
           <Demo />
         </div>
@@ -138,7 +138,7 @@ export default function KnightGuide({ locale }: GuideProps) {
             <span class="knightg-strip" aria-hidden="true">
               <Rule strip={strip} />
             </span>
-            <span>{text[locale]}</span>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>

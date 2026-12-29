@@ -1,0 +1,17 @@
+{
+  "scales.board|Weights board. A letter picks a weight, arrow keys choose a pan, Enter puts it there, Delete takes it off; Backspace undoes.": "Поле \"Гирьки\". Буква выбирает гирьку, стрелки выбирают чашу, Enter ставит гирьку туда, Delete убирает её, Backspace отменяет ход.",
+  "scales.sums|Scale {i}: {l} on the left, {r} on the right.": "Весы {i}: слева {l}, справа {r}.",
+  "scales.at|Weight {n}: scale {i}, {pan} pan.": "Гирька {n}: весы {i}, {pan} чаша.",
+  "scales.L|left": "левая",
+  "scales.R|right": "правая",
+  "scales.back|The rest could not be balanced around that weight, so the hint took it off.": "С этой гирькой остальное не уравновесить, поэтому подсказка её убрала.",
+  "scales.other|The hint took a weight off to try another way.": "Подсказка убрала гирьку, чтобы попробовать по-другому.",
+  "Drag a weight onto a pan, or tap it, then the pan.": "Перетащи гирьку на чашу или нажми на неё, а потом на чашу.",
+  "The heavier side goes down. Each number below is a total.": "Тяжёлая сторона опускается. Число под чашей показывает общий вес.",
+  "Use every weight, and make every scale level.": "Используй все гирьки и уравновесь все весы.",
+  "Pick the weight with that letter": "Выбрать гирьку с этой буквой",
+  "Choose a pan": "Выбрать чашу",
+  "Put the weight there": "Поставить туда гирьку",
+  "Take the picked weight off": "Убрать выбранную гирьку",
+  "Use every weight to level all the scales.": "Используй все гирьки, чтобы уравновесить все весы."
+}

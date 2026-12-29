@@ -141,11 +141,11 @@ function Row({ strip: { row, been = [] } }: { strip: Strip }) {
   );
 }
 
-export default function JumpGuide({ locale }: GuideProps) {
+export default function JumpGuide({ t }: GuideProps) {
   const right = walkOf(B, RIGHT);
   return (
     <>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS} bands={RESTS}>
+      <TapDemo t={t} text={TEXT} taps={TAPS} bands={RESTS}>
         <div class="jumpg-demo">
           <svg class="jumpg-board" viewBox={viewOf(B)} aria-hidden="true">
             <Outline
@@ -198,7 +198,7 @@ export default function JumpGuide({ locale }: GuideProps) {
         {RULES.map(({ text, strip }) => (
           <li key={text.en}>
             <Row strip={strip} />
-            <span>{text[locale]}</span>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>

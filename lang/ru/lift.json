@@ -1,0 +1,17 @@
+{
+  "lift.board|Lifts board. Arrow keys or W, A, S, D walk one step and push; Backspace takes your last move back.": "Поле \"Лифты\". Стрелки или клавиши W, A, S, D делают один шаг и толкают, Backspace отменяет твой последний ход.",
+  "lift.walk|Walked.": "Шаг сделан.",
+  "lift.push|Pushed crate {n}.": "Ящик {n} сдвинут.",
+  "lift.p.up|The lifts with a diamond went up.": "Лифты с ромбом поднялись.",
+  "lift.p.down|The lifts with a diamond went down.": "Лифты с ромбом опустились.",
+  "lift.q.up|The lifts with a ring went up.": "Лифты с кольцом поднялись.",
+  "lift.q.down|The lifts with a ring went down.": "Лифты с кольцом опустились.",
+  "lift.at|You: row {row}, column {col}, height {z}.": "Ты: ряд {row}, столбец {col}, высота {z}.",
+  "On a plate you hold up the lifts with its sign.": "Пока ты на плите, лифты с её знаком подняты.",
+  "Step off the plate, and they sink again.": "Сойди с плиты, и они снова опустятся.",
+  "A crate on the plate holds them up for you.": "Ящик на плите удержит их наверху вместо тебя.",
+  "First you step, then the lifts move, you with them.": "Сначала твой шаг, потом едут лифты, и ты вместе с ними.",
+  "Each plate moves the lifts with its own sign only.": "Каждая плита двигает только лифты со своим знаком.",
+  "Here the lifts go up two steps at once.": "Здесь лифты поднимаются сразу на две ступеньки.",
+  "Keep something on a plate, and the lifts of its sign stay up. Reach the flag.": "Пока на плите что-то стоит, лифты с её знаком подняты. Дойди до флага."
+}

@@ -1,0 +1,13 @@
+{
+  "latin.board|More or Less board": "Tabellone di Maggiore o minore",
+  "latin.more|larger than row {row}, column {col}": "maggiore di riga {row}, colonna {col}",
+  "latin.less|smaller than row {row}, column {col}": "minore di riga {row}, colonna {col}",
+  "Sign": "Segno",
+  "Every row and column holds each number once.": "In ogni riga e colonna ogni numero compare una volta.",
+  "3 is larger than 1: the open side faces the larger number.": "3 è maggiore di 1: il lato aperto guarda il numero maggiore.",
+  "2 is smaller than 4: the tip points at the smaller number.": "2 è minore di 4: la punta indica il numero minore.",
+  "Write a number, up to the board's size": "Scrivere un numero, fino alla misura del tabellone",
+  "Fill each row and column with 1 to 4 once, so that every sign is true.": "Riempi ogni riga e colonna con i numeri da 1 a 4, ognuno una volta, rispettando tutti i segni.",
+  "Fill each row and column with 1 to 6 once, so that every sign is true.": "Riempi ogni riga e colonna con i numeri da 1 a 6, ognuno una volta, rispettando tutti i segni.",
+  "Fill each row and column with 1 to 5 once, so that every sign is true.": "Riempi ogni riga e colonna con i numeri da 1 a 5, ognuno una volta, rispettando tutti i segni."
+}

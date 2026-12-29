@@ -1,0 +1,15 @@
+{
+  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "Tabuleiro de Linhas deslizantes. As setas movem a moldura; com Shift, elas empurram a linha ou a coluna dela. Backspace desfaz o último empurrão.",
+  "shift.at|row {row}, column {col}": "linha {row}, coluna {col}",
+  "shift.r|Push row {i} right": "Empurrar a linha {i} para a direita",
+  "shift.l|Push row {i} left": "Empurrar a linha {i} para a esquerda",
+  "shift.d|Push column {i} down": "Empurrar a coluna {i} para baixo",
+  "shift.u|Push column {i} up": "Empurrar a coluna {i} para cima",
+  "What goes out on one side comes back on the other.": "O que sai por um lado volta pelo outro.",
+  "Or tap an arrow: the line moves one cell that way.": "Ou toque em uma seta: a linha ou coluna anda uma casa para esse lado.",
+  "Drag a row or a column. Make the board match the goal.": "Arraste uma linha ou uma coluna. Deixe o tabuleiro igual ao objetivo.",
+  "Move the frame": "Mover a moldura",
+  "Push its row or column": "Empurrar a linha ou a coluna dela",
+  "Take the last push back": "Desfazer o último empurrão",
+  "Push rows and columns until they match the goal.": "Empurre linhas e colunas até ficarem iguais ao objetivo."
+}

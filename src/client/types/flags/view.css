@@ -33,6 +33,10 @@
   transition: transform var(--dur-base) var(--ease-out);
 }
 
+html[dir="rtl"] .flags-bar > span {
+  transform-origin: right;
+}
+
 .flags-count {
   color: var(--muted);
   font-size: var(--text-sm);
@@ -51,6 +55,7 @@
   line-height: 1.25;
   text-align: center;
   text-wrap: balance;
+  overflow-wrap: anywhere; /* a Japanese name has no spaces */
 }
 
 .flags-shown {
@@ -228,4 +233,10 @@
   flex-direction: column;
   gap: var(--space-1);
   width: 76px;
+}
+
+/* Our own names are written to fit; the browser's have longer words */
+.flags-album:not(:lang(en), :lang(vi)) {
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }

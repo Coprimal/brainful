@@ -1,0 +1,15 @@
+{
+  "blocks.board|Blocks board": "Papan Blok",
+  "blocks.cell|Row {row}, column {col}": "Baris {row}, kolom {col}",
+  "blocks.clue|number {n}": "angka {n}",
+  "blocks.free|not in a block": "belum masuk blok",
+  "blocks.in|in a block of {n} cells": "dalam blok {n} petak",
+  "blocks.clash|breaks a rule": "melanggar aturan",
+  "blocks.anchor|first corner": "sudut pertama",
+  "Each block holds exactly one number": "Tiap blok berisi tepat satu angka",
+  "The number is the block's size in cells": "Angka menunjukkan banyaknya petak dalam blok",
+  "Blocks cover every cell": "Blok menutupi semua petak",
+  "Drag across cells to draw a block; tap one to remove it.": "Seret melewati petak untuk membuat blok; ketuk blok untuk menghapusnya.",
+  "Remove the block": "Hapus blok",
+  "Split the grid into rectangles; each holds one number, equal to its area.": "Bagi papan menjadi persegi panjang; masing-masing berisi satu angka, sama dengan luasnya."
+}

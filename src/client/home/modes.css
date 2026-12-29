@@ -67,7 +67,7 @@
 .mode__chip {
   position: absolute;
   top: var(--space-3);
-  left: var(--space-3);
+  inset-inline-start: var(--space-3);
   border-color: transparent;
   background: var(--surface);
 }
@@ -152,7 +152,7 @@
 .surprise__pieces {
   position: absolute;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   height: 100%;
   fill: color-mix(in oklab, var(--navy-600) 55%, var(--navy));
 }

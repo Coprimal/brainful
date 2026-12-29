@@ -1,0 +1,18 @@
+{
+  "stroke.board|One Stroke board. Arrow keys pick a dot, Enter starts there or draws the line to it, Backspace takes the last line back.": "Поле \"Одним росчерком\". Стрелки выбирают точку, Enter начинает с неё или ведёт к ней линию, Backspace отменяет последнюю линию.",
+  "stroke.dot|Dot {n}, lines left: {left}": "Точка {n}, осталось линий: {left}",
+  "stroke.here|you are here": "ты здесь",
+  "stroke.next|a line leads here": "сюда ведёт линия",
+  "stroke.count|{n} of {total} lines drawn": "Проведено линий: {n} из {total}",
+  "stroke.stuck|No way on from here. Undo or reset.": "Отсюда дальше не пройти. Отмени ход или начни заново.",
+  "stroke.back|The rest can't be finished from there, so the hint went back.": "Оттуда остальное не дорисовать, поэтому подсказка вернулась назад.",
+  "stroke.start|The figure can't be finished from that start, so the hint moved it.": "С такого начала фигуру не закончить, поэтому подсказка выбрала другое.",
+  "Pass a dot as often as you like, a line only once.": "Через точку проходи сколько угодно раз, по линии только один.",
+  "No way on? Go back along the last line.": "Дальше никак? Вернись по последней линии.",
+  "Drag from dot to dot and draw every line in one go.": "Веди от точки к точке и нарисуй все линии одним росчерком.",
+  "Pick a dot; press again for another": "Выбрать точку; нажать ещё раз, чтобы сменить",
+  "Start there, or draw to it": "Начать с неё или вести к ней",
+  "Take the last line back": "Отменить последнюю линию",
+  "{n} lines to draw": "Нужно провести линий: {n}",
+  "Draw every line once, without lifting your finger.": "Проведи каждую линию один раз, не отрывая пальца."
+}

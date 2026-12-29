@@ -1,0 +1,18 @@
+{
+  "sums.board|Sum Hunt board": "「找總和」盤面",
+  "sums.cell|Row {row}, column {col}, digit {n}": "第 {row} 橫列，第 {col} 直行，數字 {n}",
+  "sums.in|in {n} found": "在 {n} 個已找到的長方形中",
+  "sums.anchor|first corner": "第一個角",
+  "sums.target|Target": "目標",
+  "sums.left|{n} left to find": "還有 {n} 個沒找到",
+  "sums.leftOne|1 left to find": "還有 1 個沒找到",
+  "sums.all|All found": "全部找到了",
+  "sums.sum|Sum: {n}": "總和：{n}",
+  "Find every rectangle whose digits add up to the target": "找出數字總和等於目標的所有長方形",
+  "One cell on its own counts too": "單獨一格也算",
+  "Rectangles may share cells": "長方形可以共用格子",
+  "A wrong one shows its sum, then goes away": "找錯的會顯示總和，然後消失",
+  "Drag to outline a rectangle; tap for a single cell.": "拖曳來框出長方形；點一下選單獨一格。",
+  "Take back the last one found": "退回上一個找到的長方形",
+  "Find every rectangle whose digits add up to the target.": "找出數字總和等於目標的所有長方形。"
+}

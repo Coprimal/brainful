@@ -1,0 +1,17 @@
+{
+  "twins.board|Twins board. Arrow keys or W, A, S, D move everyone one step the same way; Backspace takes it back.": "Spielfeld \"Zwillinge\". Mit den Pfeiltasten oder W, A, S, D gehen alle einen Schritt in dieselbe Richtung; Backspace nimmt ihn zurück.",
+  "twins.at|Row {row}, column {col}, height {z}.": "Zeile {row}, Spalte {col}, Höhe {z}.",
+  "twins.flags|Flags taken: {n} of {all}.": "Erreichte Fahnen: {n} von {all}.",
+  "Everyone goes the same way at the same time.": "Alle gehen gleichzeitig in dieselbe Richtung.",
+  "Each climbs one step at most. Who can't go stays put.": "Hinauf geht es höchstens eine Stufe. Wer nicht weiterkann, bleibt stehen.",
+  "Any edge or wall holds one back. The other climbs on.": "Rand oder Wand hält eine Figur auf, die andere klettert auf sie.",
+  "Climb onto a head to get one step higher.": "Klettere auf einen Kopf, um eine Stufe höher zu kommen.",
+  "Whoever is below carries the one on top along.": "Die untere Figur nimmt die obere mit.",
+  "Anyone may take any flag, but not from a head.": "Jede Figur darf zu jeder Fahne, nur nicht von einem Kopf aus.",
+  "One can't climb a tower of two: it is two steps up.": "Eine Figur allein schafft keinen Zweierturm: Er ist zwei Stufen hoch.",
+  "A tower of two climbs onto one who is held back.": "Ein Zweierturm klettert auf eine Figur, die nicht weiterkann.",
+  "One press moves everyone at once. Bring each one to a flag.": "Alle gehen immer gemeinsam. Bring jede Figur zu einer Fahne.",
+  "Tower of three": "Dreierturm",
+  "The tower of two climbs the third one, not the reverse.": "Der Zweierturm klettert auf die dritte Figur, nicht umgekehrt.",
+  "Everyone goes one step": "Alle einen Schritt gehen lassen"
+}

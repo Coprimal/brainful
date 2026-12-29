@@ -322,6 +322,7 @@ export default function MazeEditor({
       {/* biome-ignore lint/a11y/noStaticElementInteractions: key events bubble from the board inside */}
       <div
         class="maze-edit__stage"
+        dir="ltr"
         style={{ maxWidth: `${BOARD_MAX}px` }}
         onKeyDown={keys.onKeyDown}
       >

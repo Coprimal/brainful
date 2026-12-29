@@ -1,0 +1,18 @@
+{
+  "stroke.board|One Stroke board. Arrow keys pick a dot, Enter starts there or draws the line to it, Backspace takes the last line back.": "Spielfeld \"In einem Zug\". Die Pfeiltasten wählen einen Punkt, Enter beginnt dort oder zeichnet die Linie dorthin, Backspace nimmt die letzte Linie zurück.",
+  "stroke.dot|Dot {n}, lines left: {left}": "Punkt {n}, übrige Linien: {left}",
+  "stroke.here|you are here": "du bist hier",
+  "stroke.next|a line leads here": "eine Linie führt hierher",
+  "stroke.count|{n} of {total} lines drawn": "{n} von {total} Linien gezeichnet",
+  "stroke.stuck|No way on from here. Undo or reset.": "Sackgasse. Zurücknehmen oder neu starten.",
+  "stroke.back|The rest can't be finished from there, so the hint went back.": "Von dort lässt sich der Rest nicht zeichnen, deshalb ist der Tipp zurückgegangen.",
+  "stroke.start|The figure can't be finished from that start, so the hint moved it.": "Von diesem Punkt aus lässt sich nicht alles zeichnen, deshalb beginnt der Tipp woanders.",
+  "Pass a dot as often as you like, a line only once.": "Über einen Punkt darfst du beliebig oft, über eine Linie nur einmal.",
+  "No way on? Go back along the last line.": "Kein Weg mehr? Geh auf der letzten Linie zurück.",
+  "Drag from dot to dot and draw every line in one go.": "Zieh von Punkt zu Punkt und zeichne alle Linien in einem Zug.",
+  "Pick a dot; press again for another": "Einen Punkt wählen; noch mal für einen anderen",
+  "Start there, or draw to it": "Dort anfangen oder dorthin zeichnen",
+  "Take the last line back": "Die letzte Linie zurücknehmen",
+  "{n} lines to draw": "Zu zeichnende Linien: {n}",
+  "Draw every line once, without lifting your finger.": "Zeichne jede Linie einmal, ohne den Finger abzusetzen."
+}

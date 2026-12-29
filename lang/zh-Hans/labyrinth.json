@@ -1,0 +1,15 @@
+{
+  "labyrinth.board|Classic Maze board. Arrow keys or W, A, S, D draw the line; going back rubs it out; Backspace takes back the last move.": "\"经典迷宫\"棋盘。按方向键或 W、A、S、D 画线，往回走会擦掉线，按 Backspace 撤销上一步。",
+  "labyrinth.at|Row {row}, column {col}. Open: {open}.": "第 {row} 行，第 {col} 列。可以走：{open}。",
+  "labyrinth.U|up": "上",
+  "labyrinth.R|right": "右",
+  "labyrinth.D|down": "下",
+  "labyrinth.L|left": "左",
+  "Draw a line through the maze, from the entrance to the exit.": "画一条线穿过迷宫，从入口到出口。",
+  "Go in where an arrow points in, out where one points out.": "箭头朝内的是入口，箭头朝外的是出口。",
+  "Walls stop you. There is exactly one way through.": "墙会挡住你。能走通的路线只有一条。",
+  "A dead end? Go back, and the line rubs itself out.": "走进死路了？往回走，线会自动擦掉。",
+  "Tap a cell straight ahead to go there at once.": "点同一直线上的格子，可以直接走到那里。",
+  "One step; hold to go on": "走一步，按住继续走",
+  "Find the way from the entrance to the exit.": "找出从入口到出口的路线。"
+}

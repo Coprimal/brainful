@@ -1,0 +1,10 @@
+{
+  "push.board|Crates board. Arrow keys or W, A, S, D walk one step and push a crate ahead; Backspace takes it back.": "\"推箱子\"棋盘。按方向键或 W、A、S、D 走一步，并推动前面的箱子，按 Backspace 撤销上一步。",
+  "push.count|{n} of {total} crates on a spot": "已推到目标点的箱子：{n}/{total}",
+  "push.back|The way on from there is unclear, so the hint went back to an earlier step.": "从那里看不出该怎么走下去，所以提示退回到了之前的一步。",
+  "push.dead|No way to finish from here. Undo or reset.": "从这里已经无法通关。请撤销或重来。",
+  "Two crates in a row do not move.": "两个箱子连成一排，就推不动。",
+  "A crate against a wall does not move.": "箱子前面是墙，就推不动。",
+  "Push every crate onto a spot. You cannot pull.": "把所有箱子都推到目标点上。只能推，不能拉。",
+  "Push every crate onto a marked spot.": "把所有箱子都推到目标点上。"
+}

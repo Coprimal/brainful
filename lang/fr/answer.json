@@ -1,0 +1,23 @@
+{
+  "answer.board|Mystery Number board. Type the missing number, Enter checks it; Backspace erases.": "Plateau de Nombre mystère. Saisis le nombre manquant, Enter le vérifie ; Backspace efface.",
+  "answer.typed|Your number: {n}": "Ton nombre : {n}",
+  "answer.none|empty": "vide",
+  "answer.wrong|Not the right number.": "Ce n'est pas le bon nombre.",
+  "answer.A|circle": "rond",
+  "answer.B|square": "carré",
+  "answer.C|triangle": "triangle",
+  "answer.D|diamond": "losange",
+  "answer.E|star": "étoile",
+  "answer.F|hexagon": "hexagone",
+  "answer.+|plus": "plus",
+  "answer.-|minus": "moins",
+  "answer.×|times": "fois",
+  "answer.÷|divided by": "divisé par",
+  "answer.=|equals": "égale",
+  "answer.?|what": "combien",
+  "Work out each shape, type the missing number, then check it.": "Trouve la valeur de chaque forme, saisis le nombre manquant, puis vérifie.",
+  "Same shape, same whole number from 0 to 99: here, 4.": "Même forme, même nombre entier de 0 à 99 : ici, 4.",
+  "× and ÷ come before + and −.": "× et ÷ passent avant + et −.",
+  "Check it": "Vérifier",
+  "Every shape is a number. Which number is missing?": "Chaque forme est un nombre. Quel nombre manque ?"
+}

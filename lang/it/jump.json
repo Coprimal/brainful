@@ -1,0 +1,17 @@
+{
+  "jump.board|Leaps board. Arrow keys or W, A, S, D leap that way; Backspace takes the last leap back.": "Tabellone di Salti. I tasti freccia o W, A, S, D fanno un salto da quella parte; Backspace annulla l'ultimo salto.",
+  "jump.here|Row {row}, column {col}. Leap length here: {n}.": "Riga {row}, colonna {col}. Lunghezza del salto da qui: {n}.",
+  "jump.goal|You are on the flag": "Sei sulla bandiera",
+  "jump.way|Leap to row {row}, column {col}": "Salta alla riga {row}, colonna {col}",
+  "jump.dead|No way to finish from here. Undo or reset.": "Da qui non si può più finire. Annulla o ricomincia.",
+  "jump.back|The flag can't be reached from there, so the hint went back.": "Da lì non si arriva alla bandiera, quindi l'indizio è tornato indietro.",
+  "The number on the piece says how many cells it leaps.": "Il numero sul pezzo dice di quante caselle salta.",
+  "It leaps over any cell. It can't land on an empty one.": "Scavalca qualsiasi casella. Non può atterrare su una vuota.",
+  "It must land on the flag. Leaping over it does not count.": "Deve atterrare sulla bandiera. Scavalcarla non vale.",
+  "Cells you have used are tinted. You can use them again.": "Le caselle già usate sono colorate. Puoi usarle di nuovo.",
+  "Tap a marked cell to leap there. Reach the flag.": "Tocca una casella evidenziata per saltarci. Raggiungi la bandiera.",
+  "Leap that way": "Saltare da quella parte",
+  "The same": "Come le frecce",
+  "Take the last leap back": "Annullare l'ultimo salto",
+  "Leap by the numbers to reach the flag.": "Salta seguendo i numeri per raggiungere la bandiera."
+}

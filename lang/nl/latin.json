@@ -1,0 +1,13 @@
+{
+  "latin.board|More or Less board": "Bord van Groter of kleiner",
+  "latin.more|larger than row {row}, column {col}": "groter dan rij {row}, kolom {col}",
+  "latin.less|smaller than row {row}, column {col}": "kleiner dan rij {row}, kolom {col}",
+  "Sign": "Teken",
+  "Every row and column holds each number once.": "In elke rij en kolom staat elk getal één keer.",
+  "3 is larger than 1: the open side faces the larger number.": "3 is groter dan 1: de open kant wijst naar het grotere getal.",
+  "2 is smaller than 4: the tip points at the smaller number.": "2 is kleiner dan 4: de punt wijst naar het kleinere getal.",
+  "Write a number, up to the board's size": "Een getal invullen, tot de grootte van het bord",
+  "Fill each row and column with 1 to 4 once, so that every sign is true.": "Vul elke rij en kolom met 1 tot en met 4, elk getal één keer, zodat elk teken klopt.",
+  "Fill each row and column with 1 to 6 once, so that every sign is true.": "Vul elke rij en kolom met 1 tot en met 6, elk getal één keer, zodat elk teken klopt.",
+  "Fill each row and column with 1 to 5 once, so that every sign is true.": "Vul elke rij en kolom met 1 tot en met 5, elk getal één keer, zodat elk teken klopt."
+}

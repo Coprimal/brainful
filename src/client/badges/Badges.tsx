@@ -5,7 +5,7 @@ import { type Badge, badgeCounts } from "../../core/economy/badges.ts";
 import { byLatest } from "../../core/economy/latest.ts";
 import { openSignIn } from "../account/SignIn";
 import { useAdmin, useAdminAnswer } from "../admin.ts";
-import { addMessages, useLocale, useT } from "../i18n";
+import { addMessages, useLanguage, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import { useLevels } from "../level/useLevels.ts";
 import { useGame, useMe } from "../store/game.ts";
@@ -14,6 +14,7 @@ import { Button } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
 import { Icon } from "../ui/Icon";
 import { Medal, MedalColors } from "./Medal";
+import { badgeName } from "./name.ts";
 import { SHAPES } from "./shapes";
 
 addMessages({
@@ -257,10 +258,10 @@ function Group({
 }
 
 /** "Dec 24", with the year when it is another one. */
-function dayOf(at: number, locale: string): string {
+function dayOf(at: number, language: string): string {
   const date = new Date(at);
   const thisYear = date.getFullYear() === new Date().getFullYear();
-  return date.toLocaleDateString(locale, {
+  return date.toLocaleDateString(language, {
     day: "numeric",
     month: "short",
     year: thisYear ? undefined : "numeric",
@@ -283,7 +284,7 @@ export function BadgeItem({
   full?: boolean;
 }) {
   const t = useT();
-  const locale = useLocale();
+  const language = useLanguage();
   const type = badge.type ? clientType(badge.type) : undefined;
   const done = count === undefined || count >= badge.goal;
   return (
@@ -293,17 +294,14 @@ export function BadgeItem({
         share={full || count === undefined ? 1 : count / badge.goal}
         number={badge.goal > 1 ? badge.goal : undefined}
       />
-      <span class="badges__name">
-        {type && `${type.name[locale]}: `}
-        {badge.name[locale]}
-      </span>
+      <span class="badges__name">{badgeName(badge, t)}</span>
       {count !== undefined && (
         <span class="badges__count">
           {!done
             ? `${count}/${badge.goal}`
             : at === undefined
               ? t("badges.earned")
-              : dayOf(at, locale)}
+              : dayOf(at, language)}
         </span>
       )}
     </li>

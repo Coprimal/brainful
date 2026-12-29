@@ -67,8 +67,13 @@ export function rate(data: unknown, budget = DRAWN_BUDGET): Rating | "unrated" {
     (GAP_POINTS * (w * h - 1)) / (clues.length - 1) +
     CHOICE_POINTS * choices +
     WALL_POINTS * walls.length;
-  return rateBy(Math.round(score), CUTS, {
-    en: `A path through ${w * h} cells and ${clues.length} numbers, with ${choices || "no"} real ${choices === 1 ? "choice" : "choices"} on the way`,
-    vi: `Đường đi qua ${w * h} ô và ${clues.length} số, ${choices ? `có ${choices}` : "không có"} chỗ phải chọn hướng`,
-  });
+  return rateBy(
+    Math.round(score),
+    CUTS,
+    {
+      en: "A path through {cells} cells and {numbers} numbers. Real choices on the way: {choices}.",
+      vi: "Đường đi qua {cells} ô và {numbers} số. Số chỗ phải chọn hướng: {choices}.",
+    },
+    { cells: w * h, numbers: clues.length, choices },
+  );
 }

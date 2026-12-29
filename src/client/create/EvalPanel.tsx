@@ -1,4 +1,4 @@
-import { useLocale, useT } from "../i18n";
+import { useT } from "../i18n";
 import { Button } from "../ui/Button";
 import { DifficultyChip } from "../ui/Chip";
 import { Icon } from "../ui/Icon";
@@ -29,15 +29,14 @@ export function EvalPanel({
   onRetry(): void;
 }) {
   const t = useT();
-  const locale = useLocale();
   const missing = "problems" in found ? found.problems : [];
   const notes = "problems" in found ? [] : (found.notes ?? []);
   const rating = result?.status === "fine" ? result.rating : undefined;
   const lines =
     missing.length > 0
-      ? missing.map((p) => p.text[locale])
+      ? missing.map((p) => t(p.text))
       : rating
-        ? [rating.reason[locale]]
+        ? [t(rating.reason, rating.params)]
         : result
           ? [
               t(`check.${result.status}`),
@@ -73,7 +72,7 @@ export function EvalPanel({
       ))}
       {notes.map((note) => (
         <p key={note.text.en} class="note">
-          {note.text[locale]}
+          {t(note.text)}
         </p>
       ))}
       {result?.status === "failed" && (

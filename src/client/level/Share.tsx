@@ -1,5 +1,5 @@
 import { useRef } from "preact/hooks";
-import { useT } from "../i18n";
+import { plain, useT } from "../i18n";
 import { useModal } from "../modal";
 import { Icon } from "../ui/Icon";
 import { toast } from "../ui/Toast";
@@ -17,7 +17,7 @@ export async function systemShare(
 ): Promise<"shared" | "closed" | "none"> {
   if (!navigator.share) return "none";
   try {
-    await navigator.share(data);
+    await navigator.share({ ...data, text: data.text && plain(data.text) });
     return "shared";
   } catch (e) {
     // InvalidStateError: a share is open already (a second tap).
@@ -59,7 +59,7 @@ export const SITES: { name: string; href(data: ShareData): string }[] = [
 
 /** Where there is no system share sheet: copy the text, or post it on a site. */
 export function ShareSheet({
-  data,
+  data: shared,
   onShared,
   onClose,
 }: {
@@ -68,6 +68,7 @@ export function ShareSheet({
   onClose(): void;
 }) {
   const t = useT();
+  const data = { ...shared, text: plain(shared.text) };
   const ref = useRef<HTMLDivElement>(null);
   const close = useModal(ref, onClose);
   const copy = async () => {
@@ -112,8 +113,8 @@ export function ShareSheet({
           </button>
         </div>
         <div class="dialog__body">
-          <p class="share__text">
-            {data.text}
+          <p class="share__text" dir="auto">
+            {shared.text}
             <br />
             {data.url}
           </p>

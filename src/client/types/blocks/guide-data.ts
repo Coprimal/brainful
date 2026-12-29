@@ -3,7 +3,6 @@ import type { Clue } from "../../../core/types/blocks-sim.ts";
 import type { Kind } from "../../help/drag.ts";
 import type { DemoText, KeyRow } from "../../help/script.ts";
 import type { Band } from "../../help/tap.ts";
-import type { Locale } from "../../i18n";
 import {
   type Block,
   blockAt,
@@ -200,17 +199,16 @@ export const BANDS: readonly Band[] = STRIPS.map((s, k) => ({
 }));
 
 /** Each rule in a few words, next to its board. */
-export const RULE_TEXT: Record<Locale, Record<Rule, string>> = {
-  en: {
-    one: "Each block holds exactly one number",
-    size: "The number is the block's size in cells",
-    cover: "Blocks cover every cell",
+export const RULE_TEXT: Record<Rule, DemoText> = {
+  one: {
+    en: "Each block holds exactly one number",
+    vi: "Mỗi khối chứa đúng một số",
   },
-  vi: {
-    one: "Mỗi khối chứa đúng một số",
-    size: "Số bằng số ô của khối",
-    cover: "Các khối phủ kín mọi ô",
+  size: {
+    en: "The number is the block's size in cells",
+    vi: "Số bằng số ô của khối",
   },
+  cover: { en: "Blocks cover every cell", vi: "Các khối phủ kín mọi ô" },
 };
 
 /** The instruction under the demo: how to draw and remove a block. */

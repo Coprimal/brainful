@@ -1,0 +1,23 @@
+{
+  "answer.board|Mystery Number board. Type the missing number, Enter checks it; Backspace erases.": "Papan Angka Misterius. Ketik angka yang hilang, Enter untuk memeriksa; Backspace untuk menghapus.",
+  "answer.typed|Your number: {n}": "Angkamu: {n}",
+  "answer.none|empty": "kosong",
+  "answer.wrong|Not the right number.": "Angkanya belum benar.",
+  "answer.A|circle": "lingkaran",
+  "answer.B|square": "persegi",
+  "answer.C|triangle": "segitiga",
+  "answer.D|diamond": "wajik",
+  "answer.E|star": "bintang",
+  "answer.F|hexagon": "segi enam",
+  "answer.+|plus": "tambah",
+  "answer.-|minus": "kurang",
+  "answer.×|times": "kali",
+  "answer.÷|divided by": "bagi",
+  "answer.=|equals": "sama dengan",
+  "answer.?|what": "berapa",
+  "Work out each shape, type the missing number, then check it.": "Cari angka tiap bentuk, ketik angka yang hilang, lalu periksa.",
+  "Same shape, same whole number from 0 to 99: here, 4.": "Bentuk sama, bilangan bulat sama (0 sampai 99): di sini 4.",
+  "× and ÷ come before + and −.": "× dan ÷ dihitung sebelum + dan −.",
+  "Check it": "Periksa",
+  "Every shape is a number. Which number is missing?": "Tiap bentuk mewakili satu angka. Angka berapa yang hilang?"
+}

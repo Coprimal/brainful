@@ -1,0 +1,13 @@
+{
+  "roll.board|Rolling Die board. Arrow keys or W, A, S, D roll the die one cell; Backspace takes it back.": "「サイコロころがし」の盤面です。矢印キーかW、A、S、Dキーでサイコロを1マスころがします。Backspaceで1手戻します。",
+  "roll.die|{top} on top, {north} up, {south} down, {west} left, {east} right. {n} of {total} marks met.": "上の面は{top}、奥は{north}、手前は{south}、左は{west}、右は{east}。数字のマスは{total}個中{n}個を達成。",
+  "Roll right, and the left side comes up on top.": "右にころがすと、左の面が上になります。",
+  "A mark counts only with its own number on top.": "数字のマスは、同じ数字が上になったときだけ達成です。",
+  "Opposite sides add up to 7, the hidden one too.": "向かい合う面の合計は7です。見えない面も同じです。",
+  "The die cannot roll onto a dark cell.": "暗いマスにはころがせません。",
+  "Roll onto every mark, its number on top.": "すべての数字のマスへ、同じ数字が上になるようにころがします。",
+  "Roll one cell": "1マスころがす",
+  "Roll too": "同じくころがす",
+  "Take the last roll back": "1手戻す",
+  "Roll onto each mark, its number on top.": "それぞれの数字のマスへ、同じ数字が上になるようにころがしましょう。"
+}

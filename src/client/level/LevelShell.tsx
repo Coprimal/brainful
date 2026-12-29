@@ -18,7 +18,7 @@ import { useBoardTheme } from "../admin.ts";
 import { setBoardDone } from "../badges/unlock.ts";
 import { usePlayCount } from "../count.ts";
 import { HelpDialog } from "../help/HelpDialog";
-import { type Locale, useLocale, useT } from "../i18n";
+import { useT } from "../i18n";
 import { usePrefs } from "../store/prefs.ts";
 import type { ClientType, ViewProps } from "../types/registry";
 import { Button } from "../ui/Button";
@@ -133,16 +133,16 @@ export function ShellTopBar(props: TopBarProps) {
           ))}
         {props.by ? (
           <span class="shell__made">
-            <span class="shell__made-title">{props.label}</span>
+            <bdi class="shell__made-title">{props.label}</bdi>
             <span class="shell__made-by">
               {chips}
               <span>{props.by.before}</span>
               {props.by.href ? (
-                <a class="shell__author" href={props.by.href}>
+                <a class="shell__author" href={props.by.href} dir="auto">
                   {props.by.name}
                 </a>
               ) : (
-                <span>{props.by.name}</span>
+                <bdi>{props.by.name}</bdi>
               )}
             </span>
           </span>
@@ -160,7 +160,7 @@ export function ShellTopBar(props: TopBarProps) {
                 <LevelNo no={props.no} />
               ) : (
                 props.typeName !== undefined &&
-                props.label && <span class="level-no">{props.label}</span>
+                props.label && <bdi class="level-no">{props.label}</bdi>
               )}
             </div>
             <div class="shell__chips">{chips}</div>
@@ -264,7 +264,7 @@ export type BoardApi = Pick<
   | "onHintIdle"
   | "onRestart"
   | "paused"
-> & { locale: Locale };
+>;
 
 /** The run's state; re-renders when it changes. */
 function useRun(run: Run): RunState {
@@ -339,7 +339,6 @@ export function LevelShell({
   children,
 }: ShellProps) {
   const t = useT();
-  const locale = useLocale();
   const { hearted, hintsTaken, balance, solvedBefore } = useRun(run);
   const theme = useBoardTheme();
   const { hideTimer, quickHint } = usePrefs();
@@ -649,7 +648,6 @@ export function LevelShell({
   // Stable between clock ticks, so the view does not re-render every second.
   const api = useMemo<BoardApi>(
     () => ({
-      locale,
       mode: done || showing ? "review" : "play",
       submission: done ? solved : revealed,
       revealed: showing,
@@ -665,7 +663,6 @@ export function LevelShell({
       paused,
     }),
     [
-      locale,
       done,
       solved,
       showing,
@@ -682,7 +679,7 @@ export function LevelShell({
   // For a payment's late answer: another board, or none that takes a hint.
   hintBoard.current = frozen || hintIdle ? null : resetKey;
   // With a `page` the level is unknown, and its type is not told either.
-  const name = run.page ? undefined : (typeName?.[locale] ?? level.type);
+  const name = run.page ? undefined : typeName ? t(typeName) : level.type;
   const title = name === undefined ? run.label : `${name} ${run.label}`;
 
   const shareLevel = async () => {
@@ -752,11 +749,12 @@ export function LevelShell({
       <TabTitle text={title} />
       {/* Levels have no names: the heading is "<Type> #n" (or a draft's title), for screen readers */}
       <h1 class="sr-only">{title}</h1>
-      {level.prompt && <p class="shell__prompt">{level.prompt[locale]}</p>}
+      {level.prompt && <p class="shell__prompt">{t(level.prompt)}</p>}
       <div class="shell__stage">
         <div
           ref={boardRef}
           class="shell__board"
+          dir="ltr" // a board is not mirrored, nor are its arrow keys
           data-board-theme={theme ?? undefined}
           data-hidden={timeUp ? "" : undefined}
           inert={timeUp}

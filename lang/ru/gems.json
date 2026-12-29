@@ -1,0 +1,17 @@
+{
+  "gems.board|Gems board": "Поле \"Самоцветы\"",
+  "gems.cell|Row {row}, column {col}, region {region}": "Ряд {row}, столбец {col}, область {region}",
+  "gems.empty|empty": "пусто",
+  "gems.dot|marked no gem": "отмечено: самоцвета нет",
+  "gems.gem|gem": "самоцвет",
+  "gems.clash|breaks a rule": "против правил",
+  "One gem in each row and each column": "По одному самоцвету в каждом ряду и столбце",
+  "One gem in each color region": "По одному самоцвету в каждой цветной области",
+  "Gems never touch, not even diagonally": "Самоцветы не касаются друг друга, даже по диагонали",
+  "Tap once for a dot (no gem), twice for a gem": "Одно нажатие: точка (самоцвета нет), два: самоцвет",
+  "Tap a cell to switch: empty, dot, gem; drag to mark dots.": "Нажимай на клетку: пусто, точка, самоцвет. Веди по клеткам, чтобы ставить точки.",
+  "Switch: empty, dot, gem": "Сменить: пусто, точка, самоцвет",
+  "Gem": "Самоцвет",
+  "Dot": "Точка",
+  "Place one gem in each row, column and color region; gems never touch, not even diagonally.": "Поставь по одному самоцвету в каждый ряд, столбец и цветную область. Самоцветы не касаются друг друга, даже по диагонали."
+}

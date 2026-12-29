@@ -1,0 +1,11 @@
+{
+  "wheel.board|Turntable board. Arrow keys or W, A, S, D walk one step; {keys} turns a turntable a quarter; Backspace takes it back.": "Plateau de Tourniquet. Les flèches ou W, A, S, D font un pas ; avec {keys}, tu tournes un tourniquet d'un quart de tour ; Backspace annule le coup.",
+  "wheel.walk|Walked. {at}": "Tu avances. {at}",
+  "wheel.gem|Took a gem, {n} left. {at}": "Une gemme prise. Encore à prendre : {n}. {at}",
+  "wheel.turn|Turned turntable {n}. {at}": "Le tourniquet {n} a tourné. {at}",
+  "wheel.at|Row {row}, column {col}, height {z}.": "Rangée {row}, colonne {col}, hauteur {z}.",
+  "Turn the turntable of that number": "Tourner le tourniquet qui a ce numéro",
+  "Turn the turntable to make a way. Reach the flag.": "Tourne le tourniquet pour ouvrir un chemin. Atteins le drapeau.",
+  "Turn the turntables to make a way. Take both gems, then reach the flag.": "Tourne les tourniquets pour ouvrir un chemin. Prends les deux gemmes, puis atteins le drapeau.",
+  "Turn the turntable to make a way. Take the gem, then reach the flag.": "Tourne le tourniquet pour ouvrir un chemin. Prends la gemme, puis atteins le drapeau."
+}

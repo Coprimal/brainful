@@ -1,0 +1,13 @@
+{
+  "roll.board|Rolling Die board. Arrow keys or W, A, S, D roll the die one cell; Backspace takes it back.": "لوحة النرد المتدحرج. مفاتيح الأسهم أو W, A, S, D لدحرجة النرد خانة واحدة؛ وBackspace للتراجع عنها.",
+  "roll.die|{top} on top, {north} up, {south} down, {west} left, {east} right. {n} of {total} marks met.": "الوجه العلوي {top}. نحو الأعلى {north}، نحو الأسفل {south}، نحو اليسار {west}، نحو اليمين {east}. الخانات المرقمة المنجزة: {n} من {total}.",
+  "Roll right, and the left side comes up on top.": "دحرج النرد إلى اليمين، فيصبح وجهه الأيسر في الأعلى.",
+  "A mark counts only with its own number on top.": "لا تحسب الخانة المرقمة إلا إذا كان رقمها في الأعلى.",
+  "Opposite sides add up to 7, the hidden one too.": "مجموع كل وجهين متقابلين 7، حتى مع الوجه المخفي.",
+  "The die cannot roll onto a dark cell.": "لا يمكن أن يتدحرج النرد إلى خانة داكنة.",
+  "Roll onto every mark, its number on top.": "دحرج النرد إلى كل خانة مرقمة، ورقمها في الأعلى.",
+  "Roll one cell": "الدحرجة خانة واحدة",
+  "Roll too": "الدحرجة أيضا",
+  "Take the last roll back": "التراجع عن آخر دحرجة",
+  "Roll onto each mark, its number on top.": "دحرج النرد إلى كل خانة مرقمة، ورقمها في الأعلى."
+}

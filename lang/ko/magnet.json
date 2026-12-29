@@ -1,0 +1,20 @@
+{
+  "magnet.board|Magnet board. Arrow keys or W, A, S, D walk one step; with Shift they use the magnet that way; Backspace takes it back.": "\"자석\" 보드예요. 방향키나 W, A, S, D 키로 한 걸음 걷고, Shift와 함께 누르면 그쪽으로 자석을 써요. Backspace로 되돌려요.",
+  "magnet.walk|Walked. {at}": "걸었어요. {at}",
+  "magnet.pulled|The block came to you. {at}": "블록이 내 쪽으로 왔어요. {at}",
+  "magnet.driven|The block flew away. {at}": "블록이 날아갔어요. {at}",
+  "magnet.none|The magnet moves nothing that way.": "그쪽에는 자석으로 움직일 것이 없어요.",
+  "magnet.hidden|Another block is in between.": "사이에 다른 블록이 있어요.",
+  "magnet.at|Row {row}, column {col}, height {z}.": "{row}행 {col}열, 높이 {z}.",
+  "Arrows pointing out: it flies off until something higher or an edge.": "화살표가 바깥쪽을 향하면, 블록이 더 높은 것이나 가장자리에 막힐 때까지 날아가요.",
+  "Beside you: tap the block to climb, its arrows to push.": "바로 옆에 있는 블록을 누르면 올라가고, 화살표를 누르면 밀어내요.",
+  "No block ever stops where the flag is.": "블록은 깃발이 있는 칸에는 멈추지 않아요.",
+  "It flies over pits and drops only where it stops.": "블록은 구덩이 위를 날아가고, 멈춘 곳에서만 떨어져요.",
+  "Anything higher in between stops it. Lower cells do not.": "사이에 더 높은 것이 있으면 막혀요. 낮은 칸은 괜찮아요.",
+  "Walk into a block to climb it. It never slides.": "블록 쪽으로 걸으면 그 위로 올라가요. 블록은 밀리지 않아요.",
+  "A block with another one on it can't be moved.": "위에 다른 블록이 있는 블록은 움직일 수 없어요.",
+  "Pull": "끌어당기기",
+  "Push away": "밀어내기",
+  "Move the metal block with your magnet and use it as a step. Reach the flag.": "자석으로 금속 블록을 옮겨 계단으로 쓰세요. 깃발까지 가세요.",
+  "Move the metal blocks with your magnet and use them as steps. Reach the flag.": "자석으로 금속 블록을 옮겨 계단으로 쓰세요. 깃발까지 가세요."
+}

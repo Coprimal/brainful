@@ -1,0 +1,20 @@
+{
+  "magnet.board|Magnet board. Arrow keys or W, A, S, D walk one step; with Shift they use the magnet that way; Backspace takes it back.": "Bord van Magneet. Met de pijltjestoetsen of W, A, S, D loop je één stap; met Shift erbij gebruik je de magneet die kant op; Backspace neemt dat terug.",
+  "magnet.walk|Walked. {at}": "Gelopen. {at}",
+  "magnet.pulled|The block came to you. {at}": "Het blok kwam naar je toe. {at}",
+  "magnet.driven|The block flew away. {at}": "Het blok vloog weg. {at}",
+  "magnet.none|The magnet moves nothing that way.": "Die kant op verplaatst de magneet niets.",
+  "magnet.hidden|Another block is in between.": "Er staat een ander blok tussen.",
+  "magnet.at|Row {row}, column {col}, height {z}.": "Rij {row}, kolom {col}, hoogte {z}.",
+  "Arrows pointing out: it flies off until something higher or an edge.": "Pijlen naar buiten: het blok vliegt weg tot iets hogers of een rand.",
+  "Beside you: tap the block to climb, its arrows to push.": "Naast je: tik op het blok om te klimmen, op de pijlen om te duwen.",
+  "No block ever stops where the flag is.": "Een blok stopt nooit op de plek van de vlag.",
+  "It flies over pits and drops only where it stops.": "Het vliegt over kuilen heen en valt pas waar het stopt.",
+  "Anything higher in between stops it. Lower cells do not.": "Iets hogers ertussen houdt de magneet tegen. Lagere vakjes niet.",
+  "Walk into a block to climb it. It never slides.": "Loop tegen een blok aan om erop te klimmen. Het schuift nooit weg.",
+  "A block with another one on it can't be moved.": "Een blok met een ander blok erop kun je niet verplaatsen.",
+  "Pull": "Trekken",
+  "Push away": "Wegduwen",
+  "Move the metal block with your magnet and use it as a step. Reach the flag.": "Verplaats het metalen blok met je magneet en gebruik het als trede. Bereik de vlag.",
+  "Move the metal blocks with your magnet and use them as steps. Reach the flag.": "Verplaats de metalen blokken met je magneet en gebruik ze als treden. Bereik de vlag."
+}

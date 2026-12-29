@@ -48,15 +48,16 @@ export const TEXT: DemoText = {
   vi: "Chạm để lên hoặc xuống thuyền, rồi chạm mũi tên để chèo.",
 };
 
-export const RULES: Record<"row" | "pair", DemoText> = {
+export const RULES: Record<"row" | "apart" | "pair", DemoText> = {
   row: {
     en: "The boat needs someone with an oar.",
     vi: "Thuyền phải có người cầm mái chèo.",
   },
-  // Starts with the label of the pairs under the board (`river.pairs`).
+  // The label of the pairs under the board (`river.pairs`), then their rule.
+  apart: { en: "Keep apart:", vi: "Không để riêng:" },
   pair: {
-    en: "Keep apart: never leave these two without a rower.",
-    vi: "Không để riêng: cặp này phải có người chèo ở cùng.",
+    en: "never leave these two without a rower.",
+    vi: "cặp này phải có người chèo ở cùng.",
   },
 };
 

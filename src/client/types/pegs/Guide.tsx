@@ -122,10 +122,10 @@ function Rule({ strip: { d, next, picked } }: { strip: Strip }) {
   );
 }
 
-export default function PegsGuide({ locale }: GuideProps) {
+export default function PegsGuide({ t }: GuideProps) {
   return (
     <>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS} bands={RESTS}>
+      <TapDemo t={t} text={TEXT} taps={TAPS} bands={RESTS}>
         <div class="pegsg-demo">
           <svg class="pegsg-board" viewBox={viewOf(B)} aria-hidden="true">
             <Outline b={B} draw={() => <Hole />} />
@@ -161,7 +161,7 @@ export default function PegsGuide({ locale }: GuideProps) {
             <span class="pegsg-strip" aria-hidden="true">
               <Rule strip={strip} />
             </span>
-            <span>{text[locale]}</span>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>

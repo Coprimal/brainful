@@ -1,0 +1,19 @@
+{
+  "recall.board|Flashback board": "Bord van Flashback",
+  "recall.cell|Row {row}, column {col}": "Rij {row}, kolom {col}",
+  "recall.round|Round {n} of {all}": "Ronde {n} van {all}",
+  "recall.watch|Watch": "Kijk goed",
+  "recall.turn|Your turn": "Jouw beurt",
+  "recall.right|Right!": "Goed!",
+  "recall.wrong|Not that one. Watch again.": "Niet dat vakje. Kijk nog eens.",
+  "recall.order|The last round, in order": "De laatste ronde, op volgorde",
+  "recall.wait|Watch first. A hint can help when it is your turn.": "Kijk eerst. Een hint helpt pas als jij aan de beurt bent.",
+  "Flat squares: watch them light up one by one.": "Platte vakjes: kijk hoe ze één voor één oplichten.",
+  "Raised squares: your turn. Tap in the same order.": "Verhoogde vakjes: jouw beurt. Tik in dezelfde volgorde.",
+  "Each round is a new order, one square longer.": "Elke ronde is er een nieuwe volgorde, één vakje langer.",
+  "A wrong tap shows the round again. The clock runs on.": "Tik je verkeerd, dan zie je de ronde nog eens. De klok loopt door.",
+  "Move between the squares": "Tussen vakjes bewegen",
+  "Tap the square": "Op het vakje tikken",
+  "See the round again": "De ronde nog eens bekijken",
+  "Tap the squares in the order they light up.": "Tik op de vakjes in de volgorde waarin ze oplichten."
+}

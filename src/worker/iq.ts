@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { addDays, utcDay, weekStart } from "../core/day.ts";
+import { typePrice } from "../core/economy/rules.ts";
 import {
   averageOf,
   boardFrom,
@@ -88,8 +89,13 @@ const closesAt = ({ startedAt }: Test) =>
 const endOf = (test: Test) => closesAt(test) ?? Number.POSITIVE_INFINITY;
 const isOver = (test: Test, now: number) => now > endOf(test) + GRACE_MS;
 
-/** Only these: `varies`, which `pickLevel` asks for, is slow. */
-const examLevels = allLevels.filter((l) => levelType(l.type)?.exam);
+/**
+ * Only these: `varies`, which `pickLevel` asks for, is slow. None of a type that
+ * has to be bought: the test is the same for everyone.
+ */
+const examLevels = allLevels.filter(
+  (l) => levelType(l.type)?.exam && typePrice(l.type) === undefined,
+);
 
 /** The level with its type's rules, or null when either is gone by now. */
 function playable({ levelId }: Puzzle) {

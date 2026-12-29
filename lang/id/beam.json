@@ -1,0 +1,17 @@
+{
+  "beam.board|Light Beam board. Arrow keys choose a pillar, Enter turns it.": "Papan Sinar Cahaya. Tombol panah untuk memilih pilar, Enter untuk memutarnya.",
+  "beam.at|Pillar in row {row}, column {col}.": "Pilar di baris {row}, kolom {col}.",
+  "beam.lit|Crystals lit: {lit} of {all}.": "Kristal menyala: {lit} dari {all}.",
+  "Turn the pillars until the light reaches every crystal.": "Putar pilar sampai cahaya mencapai semua kristal.",
+  "Light goes into a tube and comes out of its other end.": "Cahaya masuk ke tabung dan keluar dari ujung lainnya.",
+  "A mirror bends light too; an upright one on both sides.": "Cermin juga membelokkan cahaya; yang tegak bisa di kedua sisinya.",
+  "A tube's side and a mirror's wooden back stop the light.": "Sisi tabung dan punggung kayu cermin menghalangi cahaya.",
+  "A tap turns the whole pillar, with everything on it.": "Satu ketukan memutar seluruh pilar dan semua yang ada padanya.",
+  "Light up every crystal; the light goes on through it.": "Semua kristal harus menyala; cahaya terus menembusnya.",
+  "A faint line is light behind something or inside a tube.": "Garis samar: cahaya di balik sesuatu atau di dalam tabung.",
+  "Turn the board to look behind a pillar.": "Putar papan untuk melihat ke balik pilar.",
+  "Choose a pillar": "Pilih pilar",
+  "Turn the pillar": "Putar pilar",
+  "Turn the pillars until the light reaches the crystal.": "Putar pilar sampai cahaya mencapai kristalnya.",
+  "Turn the pillars until the light reaches both crystals.": "Putar pilar sampai cahaya mencapai kedua kristal."
+}

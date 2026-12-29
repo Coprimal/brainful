@@ -1,0 +1,11 @@
+{
+  "patch.board|Shapes board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "Plateau de Formes. Un chiffre choisit une pièce, R la tourne, les flèches la déplacent, Enter la pose, Delete l'enlève ; Backspace annule.",
+  "patch.count|{n} of {total} pieces in place": "Pièces posées : {n} sur {total}",
+  "patch.at|Piece {k}, row {row}, column {col}": "Pièce {k}, rangée {row}, colonne {col}",
+  "patch.fits|fits": "rentre ici",
+  "patch.not|does not fit": "ne rentre pas ici",
+  "patch.back|The rest could not be filled around that piece, so the hint took it off.": "Avec cette pièce à cet endroit, impossible de remplir le reste : l'indice l'a enlevée.",
+  "patch.other|The hint took a piece off to try another way.": "L'indice a enlevé une pièce pour essayer autrement.",
+  "Fill the whole shape. Pieces never overlap.": "Remplis toute la forme. Les pièces ne se recouvrent jamais.",
+  "Fill the whole shape with the pieces.": "Remplis toute la forme avec les pièces."
+}

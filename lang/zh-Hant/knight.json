@@ -1,0 +1,21 @@
+{
+  "knight.board|Knight's Tour board. Arrow keys go through the squares the knight can jump to, Enter jumps, Backspace takes the last jump back.": "「騎士巡遊」盤面。方向鍵切換騎士跳得到的格子，Enter 跳過去，Backspace 退回上一次跳躍。",
+  "knight.square|Row {row}, column {col}": "第 {row} 橫列，第 {col} 直行",
+  "knight.here|the knight is here": "騎士在這裡",
+  "knight.way|the knight can jump here": "騎士可以跳到這裡",
+  "knight.been|number {n} of the tour": "第 {n} 個到過的格子",
+  "knight.empty|not visited yet": "還沒到過",
+  "knight.left|{n} squares left": "還剩 {n} 格",
+  "knight.leftOne|1 square left": "還剩 1 格",
+  "knight.done|Every square is visited": "每一格都到過了",
+  "knight.stuck|No jump left from here. Undo or reset.": "已經無法再跳。請按「復原」或「重來」。",
+  "knight.back|The rest can't be reached from there, so the hint went back.": "從那裡到不了其餘的格子，所以提示退回了幾步。",
+  "The knight jumps two squares straight, then one to the side.": "騎士先直跳兩格，再往旁邊一格。",
+  "It jumps over a dark block, but never lands on it.": "它可以跳過深色方塊，但不能落在上面。",
+  "The dots are where it can jump. Land on each square once.": "圓點是它跳得到的地方。每一格只能到一次。",
+  "No dot, but squares left? Undo and try another way.": "沒有圓點，但還有格子沒到過？復原後換條路線試試。",
+  "Tap a dot to jump there. Visit every square.": "點圓點就能跳過去。每一格都要到過。",
+  "Go through the dots": "在圓點間切換",
+  "Jump there": "跳到那裡",
+  "Move the knight so that it lands on every square exactly once.": "移動騎士，每一格都要到過，而且只能到一次。"
+}

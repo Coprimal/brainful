@@ -1,0 +1,19 @@
+{
+  "pipes.board|Pipes board": "\"水管\"棋盘",
+  "pipes.cell|Row {row}, column {col}, open {sides}": "第 {row} 行，第 {col} 列，开口：{sides}",
+  "pipes.side0|up": "上",
+  "pipes.side1|right": "右",
+  "pipes.side2|down": "下",
+  "pipes.side3|left": "左",
+  "pipes.source|source": "水源",
+  "pipes.wet|has water": "有水",
+  "pipes.dry|dry": "没有水",
+  "pipes.leak|leaks": "漏水",
+  "pipes.count|{n} of {total} tiles have water": "有水的格子：{n}/{total}",
+  "Water runs where two open ends meet.": "两个管口对上，水就能流过去。",
+  "A red dot is a leak: that end meets nothing.": "红色圆点表示漏水：那个管口没有接上。",
+  "Tap a tile to turn it. Bring water to every tile.": "点水管就能旋转它。让水流到每个格子。",
+  "Move between tiles": "在格子间移动",
+  "Turn the tile": "旋转水管",
+  "Turn the pipes until water reaches every tile and no end is left open.": "旋转水管，让水流到每个格子，每个管口都要接上。"
+}

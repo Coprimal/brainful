@@ -1,0 +1,17 @@
+{
+  "water.board|Water Level board. Arrow keys or W, A, S, D walk or swim one step; T, Enter or Space turns the valve you stand on; Backspace takes it back.": "「水位」の盤面です。矢印キーかW、A、S、Dキーで1歩進むか、泳ぎます。Tキー、Enter、Spaceで足元のバルブを回します。Backspaceで1手戻します。",
+  "water.walk|Walked. {at}": "進みました。{at}",
+  "water.swim|Swimming. {at}": "泳いでいます。{at}",
+  "water.gem|Took a gem, {n} left. {at}": "宝石を取りました。残りは{n}個です。{at}",
+  "water.turn|Turned the valve: the water stands at {n}. {at}": "バルブを回しました。水位は{n}です。{at}",
+  "water.at|Row {row}, column {col}, height {z}.": "{row}行目、{col}列目、高さ{z}。",
+  "water.on|Valve {n}.": "バルブ{n}です。",
+  "Turn valves to set the water. Take every gem, reach the flag.": "バルブを回して水位を変えます。宝石をすべて取り、旗まで進みます。",
+  "You walk level or down, never up.": "歩けるのは同じ高さか下だけです。上には登れません。",
+  "Tap the valve you stand on: water goes to its number.": "足元のバルブをタップすると、水位がその数字になります。",
+  "Rising water lifts you, and you swim over low floors.": "水位が上がると一緒に浮き上がり、低い床の上を泳いで渡れます。",
+  "Under water, no gem, valve or flag can be used.": "宝石、バルブ、旗は、水の中にある間は使えません。",
+  "The gauge shows how high the water stands now.": "水位計は、今の水位を表します。",
+  "Walk or swim": "歩く、または泳ぐ",
+  "Turn the valves to set the water. Take every gem, then reach the flag.": "バルブを回して水位を変えます。宝石をすべて取ってから、旗まで進みましょう。"
+}

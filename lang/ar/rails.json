@@ -1,0 +1,17 @@
+{
+  "rails.board|On Rails board. Arrow keys or W, A, S, D walk one step; {keys} sends a block to the other end of its rail; Backspace takes it back.": "لوحة \"على السكة\". مفاتيح الأسهم أو W, A, S, D للمشي خطوة؛ واضغط على {keys} لإرسال كتلة إلى الطرف الآخر من سكتها؛ وBackspace للتراجع عن آخر حركة.",
+  "rails.walk|Walked. {at}": "مشيت. {at}",
+  "rails.gem|Took a gem, {n} left. {at}": "جمعت جوهرة، المتبقي: {n}. {at}",
+  "rails.move|Block {n} moved. {at}": "تحركت الكتلة {n}. {at}",
+  "rails.stuck|Block {n} can't start: something is in its way.": "لا تستطيع الكتلة {n} التحرك: شيء يسد طريقها.",
+  "rails.at|Row {row}, column {col}, height {z}.": "الصف {row}، العمود {col}، الارتفاع {z}.",
+  "Move the blocks along their rails, and reach the flag.": "حرك الكتل على سككها، ثم صِل إلى الراية.",
+  "Tap a block beside you to step onto it.": "اضغط على كتلة بجانبك لتصعد عليها.",
+  "To send a block beside you, tap its rail.": "لتحريك كتلة بجانبك، اضغط على سكتها.",
+  "It stays if another block or you are in its way.": "تبقى في مكانها إذا كنت أنت أو كتلة أخرى في طريقها.",
+  "Posts and rails never stop you; a block does, even high up.": "الدعامات والسكك لا توقفك أبدا؛ أما الكتلة فتوقفك، ولو كانت عالية.",
+  "Move that block, even one beside you": "تحريك تلك الكتلة، حتى لو كانت بجانبك",
+  "Ride the block along its rail to reach the flag.": "اركب الكتلة على سكتها لتصل إلى الراية.",
+  "Move the blocks along their rails. Take the gem, then reach the flag.": "حرك الكتل على سككها. اجمع الجوهرة، ثم صِل إلى الراية.",
+  "Move the blocks along their rails. Take the gems, then reach the flag.": "حرك الكتل على سككها. اجمع الجواهر، ثم صِل إلى الراية."
+}

@@ -1,0 +1,17 @@
+{
+  "scales.board|Weights board. A letter picks a weight, arrow keys choose a pan, Enter puts it there, Delete takes it off; Backspace undoes.": "Spielfeld \"Gewichte\". Ein Buchstabe wählt ein Gewicht, die Pfeiltasten wählen eine Schale, Enter legt es dort ab, Delete nimmt es weg; Backspace nimmt den letzten Schritt zurück.",
+  "scales.sums|Scale {i}: {l} on the left, {r} on the right.": "Waage {i}: links {l}, rechts {r}.",
+  "scales.at|Weight {n}: scale {i}, {pan} pan.": "Gewicht {n}: Waage {i}, {pan} Schale.",
+  "scales.L|left": "linke",
+  "scales.R|right": "rechte",
+  "scales.back|The rest could not be balanced around that weight, so the hint took it off.": "Mit diesem Gewicht dort ließ sich der Rest nicht ausgleichen, deshalb hat der Tipp es weggenommen.",
+  "scales.other|The hint took a weight off to try another way.": "Der Tipp hat ein Gewicht weggenommen, um es anders zu versuchen.",
+  "Drag a weight onto a pan, or tap it, then the pan.": "Zieh ein Gewicht auf eine Schale oder tippe nacheinander auf beide.",
+  "The heavier side goes down. Each number below is a total.": "Die schwerere Seite sinkt. Jede Zahl darunter ist eine Summe.",
+  "Use every weight, and make every scale level.": "Verwende alle Gewichte und bring jede Waage ins Gleichgewicht.",
+  "Pick the weight with that letter": "Das Gewicht mit diesem Buchstaben wählen",
+  "Choose a pan": "Eine Schale wählen",
+  "Put the weight there": "Das Gewicht dort ablegen",
+  "Take the picked weight off": "Das gewählte Gewicht wegnehmen",
+  "Use every weight to level all the scales.": "Bring mit allen Gewichten jede Waage ins Gleichgewicht."
+}

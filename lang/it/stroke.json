@@ -1,0 +1,18 @@
+{
+  "stroke.board|One Stroke board. Arrow keys pick a dot, Enter starts there or draws the line to it, Backspace takes the last line back.": "Tabellone di In un solo tratto. I tasti freccia scelgono un punto, Enter parte da lì o disegna la linea fin lì, Backspace annulla l'ultima linea.",
+  "stroke.dot|Dot {n}, lines left: {left}": "Punto {n}, linee rimaste: {left}",
+  "stroke.here|you are here": "sei qui",
+  "stroke.next|a line leads here": "una linea porta qui",
+  "stroke.count|{n} of {total} lines drawn": "Linee disegnate: {n} su {total}",
+  "stroke.stuck|No way on from here. Undo or reset.": "Da qui non si va avanti. Annulla o ricomincia.",
+  "stroke.back|The rest can't be finished from there, so the hint went back.": "Da lì non si può finire il resto, quindi l'indizio è tornato indietro.",
+  "stroke.start|The figure can't be finished from that start, so the hint moved it.": "Partendo da lì la figura non si può finire, quindi l'indizio ha spostato la partenza.",
+  "Pass a dot as often as you like, a line only once.": "Passa su un punto quante volte vuoi, su una linea una volta sola.",
+  "No way on? Go back along the last line.": "Non si va avanti? Torna indietro lungo l'ultima linea.",
+  "Drag from dot to dot and draw every line in one go.": "Trascina da un punto all'altro e disegna tutte le linee in un solo tratto.",
+  "Pick a dot; press again for another": "Scegliere un punto; premere ancora per un altro",
+  "Start there, or draw to it": "Partire da lì o disegnare fin lì",
+  "Take the last line back": "Annullare l'ultima linea",
+  "{n} lines to draw": "Linee da disegnare: {n}",
+  "Draw every line once, without lifting your finger.": "Disegna ogni linea una volta sola, senza staccare il dito."
+}

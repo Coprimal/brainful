@@ -67,11 +67,11 @@ function Rule({ d, walk }: { d: StrokeData; walk: Walk }) {
   );
 }
 
-export default function StrokeGuide({ locale }: GuideProps) {
+export default function StrokeGuide({ t }: GuideProps) {
   return (
     <>
       <div class="strokeg">
-        <TraceDemo locale={locale} text={TEXT} cells={CELLS} tints={false}>
+        <TraceDemo t={t} text={TEXT} cells={CELLS} tints={false}>
           {(layer) => (
             <Figure d={FIGURE}>
               {/* The demo walks through cell centres; the dots are on corners */}
@@ -86,7 +86,7 @@ export default function StrokeGuide({ locale }: GuideProps) {
             <span class="strokeg-strip" aria-hidden="true">
               <Rule d={figure} walk={walk} />
             </span>
-            <span>{text[locale]}</span>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>

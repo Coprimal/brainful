@@ -1,0 +1,20 @@
+{
+  "magnet.board|Magnet board. Arrow keys or W, A, S, D walk one step; with Shift they use the magnet that way; Backspace takes it back.": "Tabuleiro de Ímã. As setas ou W, A, S e D andam um passo; com Shift, elas usam o ímã para esse lado; Backspace desfaz.",
+  "magnet.walk|Walked. {at}": "Você andou. {at}",
+  "magnet.pulled|The block came to you. {at}": "O bloco veio até você. {at}",
+  "magnet.driven|The block flew away. {at}": "O bloco voou para longe. {at}",
+  "magnet.none|The magnet moves nothing that way.": "O ímã não move nada para esse lado.",
+  "magnet.hidden|Another block is in between.": "Há outro bloco no meio.",
+  "magnet.at|Row {row}, column {col}, height {z}.": "Linha {row}, coluna {col}, altura {z}.",
+  "Arrows pointing out: it flies off until something higher or an edge.": "Setas para fora: ele voa até algo mais alto ou até a borda.",
+  "Beside you: tap the block to climb, its arrows to push.": "Ao seu lado: toque no bloco para subir, nas setas dele para empurrar.",
+  "No block ever stops where the flag is.": "Um bloco nunca para na casa da bandeira.",
+  "It flies over pits and drops only where it stops.": "Ele voa por cima de buracos e só cai onde para.",
+  "Anything higher in between stops it. Lower cells do not.": "Algo mais alto no meio barra o caminho. Casas mais baixas, não.",
+  "Walk into a block to climb it. It never slides.": "Ande até um bloco para subir nele. Ele nunca desliza.",
+  "A block with another one on it can't be moved.": "Um bloco com outro em cima não pode ser movido.",
+  "Pull": "Puxar",
+  "Push away": "Empurrar",
+  "Move the metal block with your magnet and use it as a step. Reach the flag.": "Mova o bloco de metal com seu ímã e use-o como degrau. Chegue à bandeira.",
+  "Move the metal blocks with your magnet and use them as steps. Reach the flag.": "Mova os blocos de metal com seu ímã e use-os como degraus. Chegue à bandeira."
+}

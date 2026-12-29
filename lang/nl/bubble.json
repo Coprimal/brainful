@@ -1,0 +1,18 @@
+{
+  "bubble.board|Bubbles board. Arrow keys or W, A, S, D walk one step and push; {keys} blows or pops the bubble of a crate; Backspace takes it back.": "Bord van Bubbels. Met de pijltjestoetsen of W, A, S, D loop je één stap en duw je; met {keys} blaas je een bubbel om een krat of laat je hem knappen; Backspace neemt dat terug.",
+  "bubble.walk|Walked. {at}": "Gelopen. {at}",
+  "bubble.push|Pushed crate {n}. {at}": "Krat {n} geduwd. {at}",
+  "bubble.up|Crate {n} went up in a bubble. {at}": "Krat {n} ging omhoog in een bubbel. {at}",
+  "bubble.pop|The bubble popped, crate {n} is down. {at}": "De bubbel is geknapt, krat {n} is beneden. {at}",
+  "bubble.held|Another crate on top holds this one down.": "Er staat een andere krat op, dus deze kan niet omhoog.",
+  "bubble.last|The bubble can't pop: a crate stands on it.": "De bubbel kan niet knappen: er staat een krat op.",
+  "bubble.at|You: row {row}, column {col}, height {z}.": "Jij: rij {row}, kolom {col}, hoogte {z}.",
+  "Stand on a crate and you go up and down with it.": "Ga op een krat staan en je gaat mee omhoog en omlaag.",
+  "Crate beside you: tap its top to walk, its side to lift.": "Krat naast je: tik op de bovenkant om te lopen, op de zijkant voor de bubbel.",
+  "A burst sign on its side: tap there to pop the bubble.": "Een knalteken op de zijkant: tik daar om de bubbel te laten knappen.",
+  "Nobody can walk under a crate in the air.": "Niemand kan onder een zwevende krat door lopen.",
+  "There is only one bubble. A new one pops the last.": "Er is maar één bubbel. Een nieuwe laat de vorige knappen.",
+  "No sign: another crate holds it, it can't rise or drop.": "Geen teken: met een andere krat erop kan hij niet omhoog of omlaag.",
+  "Blow or pop that crate's bubble": "Die krat optillen of laten zakken",
+  "Lift the crates with a bubble, push them and climb them. Reach the flag.": "Til de kratten op met een bubbel, duw ze en klim erop. Bereik de vlag."
+}

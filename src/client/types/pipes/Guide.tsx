@@ -70,10 +70,10 @@ function renderCell(x: number, y: number) {
   );
 }
 
-export default function PipesGuide({ locale }: GuideProps) {
+export default function PipesGuide({ t }: GuideProps) {
   return (
     <>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS}>
+      <TapDemo t={t} text={TEXT} taps={TAPS}>
         <div class="pipesg" data-check-at>
           <Grid w={BOARD.w} h={BOARD.h} renderCell={renderCell} />
         </div>
@@ -97,7 +97,7 @@ export default function PipesGuide({ locale }: GuideProps) {
                 )}
               />
             </span>
-            <span>{text[locale]}</span>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>

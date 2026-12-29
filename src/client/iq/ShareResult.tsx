@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { Modes } from "../create/Modes";
-import { useLocale, useT } from "../i18n";
+import { plain, useLanguage, useT } from "../i18n";
 import { SITES, systemShare } from "../level/Share";
 import { useModal } from "../modal";
 import { Button } from "../ui/Button";
@@ -35,7 +35,7 @@ export function ShareResult({
   onClose(): void;
 }) {
   const t = useT();
-  const locale = useLocale();
+  const language = useLanguage();
   const ref = useRef<HTMLDivElement>(null);
   const close = useModal(ref, onClose);
   const [canShare] = useState(sharesFiles);
@@ -45,7 +45,8 @@ export function ShareResult({
   const [picture, setPicture] = useState<Picture | "failed" | null>(null);
   const { score, size, done } = result;
   const link = `${location.origin}/iq`;
-  const text = t("iq.shareText", { n: String(score) });
+  const words = t("iq.shareText", { n: String(score) });
+  const text = plain(words);
 
   // Drawn ahead: a share must start in the click itself.
   useEffect(() => {
@@ -74,7 +75,7 @@ export function ShareResult({
       live = false;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [ratio, locale, result, run]);
+  }, [ratio, language, result, run]);
 
   // Not the one of the ratio before, which is still there for a frame.
   const ready =
@@ -203,8 +204,8 @@ export function ShareResult({
             </Button>
           </div>
           <div class="iq-share__text">
-            <p>
-              {text}
+            <p dir="auto">
+              {words}
               <br />
               <span class="iq-share__link">{link}</span>
             </p>

@@ -1,0 +1,12 @@
+{
+  "slide.board|Sliding tiles board. Arrow keys or W, A, S, D slide a tile that way into the gap; Backspace takes it back.": "Bord van Schuifpuzzel. Met de pijltjestoetsen of W, A, S, D schuif je een tegel die kant op naar de lege plek; Backspace neemt die zet terug.",
+  "slide.state|{rows}. {n} of {total} tiles in place": "{rows}. Tegels op hun plek: {n} van {total}",
+  "slide.gap|gap": "lege plek",
+  "Tap a tile further away: all up to it slide.": "Tik op een tegel verderop: alles tot en met die tegel schuift mee.",
+  "A colored tile is already in its place.": "Een gekleurde tegel ligt al op zijn plek.",
+  "Tap tiles to slide them into the gap. Put them in order.": "Tik op tegels om ze naar de lege plek te schuiven. Zet ze op volgorde.",
+  "Slide a tile that way": "Een tegel die kant op schuiven",
+  "Slide a tile too": "Ook een tegel schuiven",
+  "Take the last slide back": "De laatste zet terugnemen",
+  "Slide the tiles until the numbers are in order.": "Schuif de tegels tot de getallen op volgorde staan."
+}

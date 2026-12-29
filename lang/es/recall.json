@@ -1,0 +1,19 @@
+{
+  "recall.board|Flashback board": "Tablero de Destellos",
+  "recall.cell|Row {row}, column {col}": "Fila {row}, columna {col}",
+  "recall.round|Round {n} of {all}": "Ronda {n} de {all}",
+  "recall.watch|Watch": "Mira",
+  "recall.turn|Your turn": "Tu turno",
+  "recall.right|Right!": "¡Correcto!",
+  "recall.wrong|Not that one. Watch again.": "Esa no es. Mira otra vez.",
+  "recall.order|The last round, in order": "La última ronda, en orden",
+  "recall.wait|Watch first. A hint can help when it is your turn.": "Primero mira. Una pista puede ayudarte cuando sea tu turno.",
+  "Flat squares: watch them light up one by one.": "Casillas planas: mira cómo se encienden una a una.",
+  "Raised squares: your turn. Tap in the same order.": "Casillas en relieve: tu turno. Tócalas en el mismo orden.",
+  "Each round is a new order, one square longer.": "Cada ronda trae un orden nuevo, con una casilla más.",
+  "A wrong tap shows the round again. The clock runs on.": "Si te equivocas, verás la ronda otra vez. El reloj sigue corriendo.",
+  "Move between the squares": "Moverse entre las casillas",
+  "Tap the square": "Tocar la casilla",
+  "See the round again": "Ver la ronda otra vez",
+  "Tap the squares in the order they light up.": "Toca las casillas en el orden en que se encienden."
+}

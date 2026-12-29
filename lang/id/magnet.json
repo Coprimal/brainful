@@ -1,0 +1,20 @@
+{
+  "magnet.board|Magnet board. Arrow keys or W, A, S, D walk one step; with Shift they use the magnet that way; Backspace takes it back.": "Papan Magnet. Tombol panah atau W, A, S, D untuk berjalan satu langkah; dengan Shift untuk memakai magnet ke arah itu; Backspace untuk mengurungkannya.",
+  "magnet.walk|Walked. {at}": "Berjalan. {at}",
+  "magnet.pulled|The block came to you. {at}": "Balok datang kepadamu. {at}",
+  "magnet.driven|The block flew away. {at}": "Balok terbang menjauh. {at}",
+  "magnet.none|The magnet moves nothing that way.": "Magnet tidak menggerakkan apa pun ke arah itu.",
+  "magnet.hidden|Another block is in between.": "Ada balok lain di antaranya.",
+  "magnet.at|Row {row}, column {col}, height {z}.": "Baris {row}, kolom {col}, tinggi {z}.",
+  "Arrows pointing out: it flies off until something higher or an edge.": "Panah ke luar: balok terbang menjauh sampai tertahan sesuatu yang lebih tinggi atau tepi.",
+  "Beside you: tap the block to climb, its arrows to push.": "Di sampingmu: ketuk balok untuk menaikinya, panahnya untuk mendorong.",
+  "No block ever stops where the flag is.": "Balok tidak pernah berhenti di tempat bendera.",
+  "It flies over pits and drops only where it stops.": "Balok terbang di atas lubang dan baru jatuh di tempatnya berhenti.",
+  "Anything higher in between stops it. Lower cells do not.": "Apa pun yang lebih tinggi di antaranya menghalangi. Petak yang lebih rendah tidak.",
+  "Walk into a block to climb it. It never slides.": "Berjalan ke arah balok untuk menaikinya. Baloknya tidak pernah bergeser.",
+  "A block with another one on it can't be moved.": "Balok yang ditindih balok lain tidak bisa dipindahkan.",
+  "Pull": "Tarik",
+  "Push away": "Dorong",
+  "Move the metal block with your magnet and use it as a step. Reach the flag.": "Pindahkan balok logam dengan magnetmu dan pakai sebagai pijakan. Capai bendera.",
+  "Move the metal blocks with your magnet and use them as steps. Reach the flag.": "Pindahkan balok logam dengan magnetmu dan pakai sebagai pijakan. Capai bendera."
+}

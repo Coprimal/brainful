@@ -1,0 +1,19 @@
+{
+  "recall.board|Flashback board": "\"闪光记忆\"棋盘",
+  "recall.cell|Row {row}, column {col}": "第 {row} 行，第 {col} 列",
+  "recall.round|Round {n} of {all}": "第 {n}/{all} 轮",
+  "recall.watch|Watch": "仔细看",
+  "recall.turn|Your turn": "轮到你了",
+  "recall.right|Right!": "答对了！",
+  "recall.wrong|Not that one. Watch again.": "不是这个。再看一遍。",
+  "recall.order|The last round, in order": "最后一轮的顺序",
+  "recall.wait|Watch first. A hint can help when it is your turn.": "先看完。轮到你时才能用提示。",
+  "Flat squares: watch them light up one by one.": "平的格子：看它们一个接一个亮起。",
+  "Raised squares: your turn. Tap in the same order.": "凸起的格子：轮到你了。按同样的顺序点一遍。",
+  "Each round is a new order, one square longer.": "每一轮都是新的顺序，比上一轮多一个格子。",
+  "A wrong tap shows the round again. The clock runs on.": "点错了，就会重播这一轮。计时不会停。",
+  "Move between the squares": "在格子间移动",
+  "Tap the square": "点格子",
+  "See the round again": "再看一遍这一轮",
+  "Tap the squares in the order they light up.": "按亮起的顺序点格子。"
+}

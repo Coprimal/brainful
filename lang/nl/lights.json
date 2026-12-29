@@ -1,0 +1,23 @@
+{
+  "lights.board|Lanterns board": "Bord van Lantaarns",
+  "lights.cell|Row {row}, column {col}": "Rij {row}, kolom {col}",
+  "lights.lit|lit": "aan",
+  "lights.dark|dark": "uit",
+  "lights.goalLit|goal lit": "doel: aan",
+  "lights.goalDark|goal dark": "doel: uit",
+  "lights.goal|Goal": "Doel",
+  "lights.taps|Taps: {n}": "Tikken: {n}",
+  "lights.left|{n} taps left": "Nog {n} tikken",
+  "lights.leftOne|1 tap left": "Nog 1 tik",
+  "lights.cap|No taps left. Undo or reset to try again.": "Geen tikken meer. Stap terug of begin opnieuw.",
+  "lights.stuck|The goal can't be reached with the taps left. Undo or reset.": "Met de tikken die over zijn, haal je het doel niet. Stap terug of begin opnieuw.",
+  "A tap flips a lantern and its four neighbours": "Een tik schakelt een lantaarn en zijn vier buren om",
+  "Light the board to match the goal": "Maak het bord gelijk aan het doel",
+  "Tap a lantern to flip it and its neighbours.": "Tik op een lantaarn om hem en zijn buren om te schakelen.",
+  "Move between lanterns": "Tussen lantaarns bewegen",
+  "Flip the lantern": "De lantaarn omschakelen",
+  "Take the last tap back": "De laatste tik terugnemen",
+  "Switch every lantern off, like the picture.": "Zet elke lantaarn uit, zoals op het plaatje.",
+  "Tap the lanterns until the board matches the picture, within the taps you have.": "Tik op de lantaarns tot het bord gelijk is aan het plaatje, met de tikken die je hebt.",
+  "Tap the lanterns until the board matches the picture.": "Tik op de lantaarns tot het bord gelijk is aan het plaatje."
+}

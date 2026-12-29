@@ -168,10 +168,8 @@ export const sampleGate = (kind: Kind, clock: number): Gate =>
   gateOf(kind === "until" ? UNTIL : FROM, clock) as Gate;
 export const AHEAD = FROM.from - 1;
 
-export const gateName = ({ label }: Gate): DemoText => ({
-  en: `Gate ${label}`,
-  vi: `Cổng ${label}`,
-});
+/** With the label of a gate. */
+export const GATE_NAME: DemoText = { en: "Gate {label}", vi: "Cổng {label}" };
 
 /** The steps that move the clock on in the tab on gates. */
 export const LANE = parseMaze({ rows: ["S.....E"] }) as Maze;
@@ -263,17 +261,22 @@ export function gateRulesOf(parts: Parts): Rule[] {
       clock: AHEAD,
       gates: [sampleGate("from", AHEAD)],
     });
-  const [en, vi] =
-    until && from
-      ? ["shuts or opens", "đóng hoặc mở"]
-      : until
-        ? ["shuts", "đóng"]
-        : ["opens", "mở"];
   out.push({
-    text: {
-      en: `Number in the corner: steps until the gate ${en}.`,
-      vi: `Số ở góc: còn bấy nhiêu bước nữa cổng ${vi}.`,
-    },
+    text:
+      until && from
+        ? {
+            en: "Number in the corner: steps until the gate shuts or opens.",
+            vi: "Số ở góc: còn bấy nhiêu bước nữa cổng đóng hoặc mở.",
+          }
+        : until
+          ? {
+              en: "Number in the corner: steps until the gate shuts.",
+              vi: "Số ở góc: còn bấy nhiêu bước nữa cổng đóng.",
+            }
+          : {
+              en: "Number in the corner: steps until the gate opens.",
+              vi: "Số ở góc: còn bấy nhiêu bước nữa cổng mở.",
+            },
     gates: kindsOf(parts).map((kind) => sampleGate(kind, 1)),
   });
   return out;

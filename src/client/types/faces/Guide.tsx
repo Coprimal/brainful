@@ -56,7 +56,7 @@ const Signs = () => (
   </svg>
 );
 
-export default function FacesGuide({ locale, data }: GuideProps) {
+export default function FacesGuide({ t, data }: GuideProps) {
   const isLarge = (data as FacesData | undefined)?.size !== 2;
   return (
     <div class="facesg">
@@ -68,10 +68,10 @@ export default function FacesGuide({ locale, data }: GuideProps) {
           frames={FRAMES}
           width={190}
         />
-        <p class="demo-text">{TEXT[locale]}</p>
+        <p class="demo-text">{t(TEXT)}</p>
       </div>
       <ul class="guide-rules isog-rules">
-        <RuleRow text={RULES.drag[locale]}>
+        <RuleRow text={t(RULES.drag)}>
           <LayerPicture
             shape={SMALL}
             skin={SKIN}
@@ -82,7 +82,7 @@ export default function FacesGuide({ locale, data }: GuideProps) {
             over={(look) => <PullArrow look={look} {...across(1)} />}
           />
         </RuleRow>
-        <RuleRow text={RULES.tap[locale]}>
+        <RuleRow text={t(RULES.tap)}>
           <LayerPicture
             shape={SMALL}
             skin={SKIN}
@@ -97,7 +97,7 @@ export default function FacesGuide({ locale, data }: GuideProps) {
           />
         </RuleRow>
         {isLarge && (
-          <RuleRow text={RULES.middle[locale]}>
+          <RuleRow text={t(RULES.middle)}>
             <LayerPicture
               shape={LARGE}
               skin={SKIN}
@@ -109,10 +109,10 @@ export default function FacesGuide({ locale, data }: GuideProps) {
             />
           </RuleRow>
         )}
-        <RuleRow text={RULES.look[locale]}>
+        <RuleRow text={t(RULES.look)}>
           <TurnSigns />
         </RuleRow>
-        <RuleRow text={RULES.back[locale]}>
+        <RuleRow text={t(RULES.back)}>
           <span class="facesg-pair">
             <LayerPicture
               shape={SMALL}
@@ -130,10 +130,10 @@ export default function FacesGuide({ locale, data }: GuideProps) {
             />
           </span>
         </RuleRow>
-        <RuleRow text={RULES.signs[locale]}>
+        <RuleRow text={t(RULES.signs)}>
           <Signs />
         </RuleRow>
-        <RuleRow text={RULES.done[locale]} isWide={isLarge}>
+        <RuleRow text={t(RULES.done)} isWide={isLarge}>
           <LayerPicture
             shape={SMALL}
             skin={SKIN}

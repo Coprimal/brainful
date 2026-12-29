@@ -1,0 +1,21 @@
+{
+  "knight.board|Knight's Tour board. Arrow keys go through the squares the knight can jump to, Enter jumps, Backspace takes the last jump back.": "「ナイトツアー」の盤面です。矢印キーでナイトがジャンプできるマスを順に選び、Enterでジャンプし、Backspaceで最後のジャンプを戻します。",
+  "knight.square|Row {row}, column {col}": "{row}行目、{col}列目",
+  "knight.here|the knight is here": "ナイトがここにいます",
+  "knight.way|the knight can jump here": "ナイトがジャンプできます",
+  "knight.been|number {n} of the tour": "{n}番目に通ったマス",
+  "knight.empty|not visited yet": "まだ通っていないマス",
+  "knight.left|{n} squares left": "残り{n}マス",
+  "knight.leftOne|1 square left": "残り1マス",
+  "knight.done|Every square is visited": "すべてのマスを通りました",
+  "knight.stuck|No jump left from here. Undo or reset.": "元に戻すかリセットしないとジャンプできません。",
+  "knight.back|The rest can't be reached from there, so the hint went back.": "そこからは残りのマスを通りきれないので、ヒントで前に戻りました。",
+  "The knight jumps two squares straight, then one to the side.": "ナイトは、まっすぐ2マス、そこから横に1マスの場所へジャンプします。",
+  "It jumps over a dark block, but never lands on it.": "濃い色のブロックは飛び越せますが、上には着地できません。",
+  "The dots are where it can jump. Land on each square once.": "点はジャンプできるマスです。どのマスにも1回だけ着地します。",
+  "No dot, but squares left? Undo and try another way.": "点がないのにマスが残っていたら、元に戻して別の道を試します。",
+  "Tap a dot to jump there. Visit every square.": "点をタップしてジャンプし、すべてのマスを通ります。",
+  "Go through the dots": "点を順に選ぶ",
+  "Jump there": "そこへジャンプ",
+  "Move the knight so that it lands on every square exactly once.": "ナイトを動かして、すべてのマスにちょうど1回ずつ着地しましょう。"
+}

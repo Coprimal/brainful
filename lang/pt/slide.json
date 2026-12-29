@@ -1,0 +1,12 @@
+{
+  "slide.board|Sliding tiles board. Arrow keys or W, A, S, D slide a tile that way into the gap; Backspace takes it back.": "Tabuleiro de Peças deslizantes. As setas ou W, A, S e D deslizam uma peça nessa direção para o espaço vazio; Backspace desfaz.",
+  "slide.state|{rows}. {n} of {total} tiles in place": "{rows}. Peças no lugar: {n} de {total}",
+  "slide.gap|gap": "vazio",
+  "Tap a tile further away: all up to it slide.": "Toque em uma peça mais longe: todas até ela deslizam.",
+  "A colored tile is already in its place.": "Uma peça colorida já está no lugar certo.",
+  "Tap tiles to slide them into the gap. Put them in order.": "Toque nas peças para deslizá-las até o espaço vazio. Coloque-as em ordem.",
+  "Slide a tile that way": "Deslizar uma peça para esse lado",
+  "Slide a tile too": "Deslizar uma peça também",
+  "Take the last slide back": "Desfazer a última jogada",
+  "Slide the tiles until the numbers are in order.": "Deslize as peças até os números ficarem em ordem."
+}

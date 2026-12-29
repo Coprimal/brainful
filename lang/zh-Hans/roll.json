@@ -1,0 +1,13 @@
+{
+  "roll.board|Rolling Die board. Arrow keys or W, A, S, D roll the die one cell; Backspace takes it back.": "\"滚骰子\"棋盘。按方向键或 W、A、S、D 把骰子滚动一格，按 Backspace 撤销上一步。",
+  "roll.die|{top} on top, {north} up, {south} down, {west} left, {east} right. {n} of {total} marks met.": "顶面 {top}，上侧 {north}，下侧 {south}，左侧 {west}，右侧 {east}。已完成的标记：{n}/{total}。",
+  "Roll right, and the left side comes up on top.": "向右滚，左边的面就会翻到顶上。",
+  "A mark counts only with its own number on top.": "顶面正好是标记上的数字，才算完成。",
+  "Opposite sides add up to 7, the hidden one too.": "相对两面的点数加起来是 7，看不见的底面也一样。",
+  "The die cannot roll onto a dark cell.": "骰子不能滚到深色的格子上。",
+  "Roll onto every mark, its number on top.": "滚到每个标记上，让标记上的数字在顶面。",
+  "Roll one cell": "滚动一格",
+  "Roll too": "也可以滚动",
+  "Take the last roll back": "撤销上一次滚动",
+  "Roll onto each mark, its number on top.": "滚到每个标记上，让标记上的数字在顶面。"
+}

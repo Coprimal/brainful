@@ -7,7 +7,8 @@ import {
   BOARD,
   DEMO,
   IDEA,
-  REACH,
+  REACH_AGES,
+  reachOf,
   rulesOf,
   SHOTS,
   TEXT,
@@ -190,7 +191,8 @@ describe("ink guide data", () => {
 
   it("says each thing in one short sentence", () => {
     const rules = rulesOf(undefined).map((r) => r.text);
-    for (const text of [TEXT, ...REACH, ...IDEA.map((i) => i.text), ...rules])
+    const reach = REACH_AGES.map(reachOf);
+    for (const text of [TEXT, ...reach, ...IDEA.map((i) => i.text), ...rules])
       expect(checkText(text)).toEqual([]);
   });
 });

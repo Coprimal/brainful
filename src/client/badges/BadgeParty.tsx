@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { useLocation } from "preact-iso";
 import type { Badge } from "../../core/economy/badges.ts";
-import { addMessages, useLocale, useT } from "../i18n";
+import { addMessages, useT } from "../i18n";
 import { useModal } from "../modal";
 import { clientType } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { isBoardPage } from "../ui/SiteNav";
 import { Medal, MedalColors } from "./Medal";
+import { badgeName } from "./name.ts";
 import { SHAPES } from "./shapes";
 import { hasPending, isBoardDone, onPending, takePending } from "./unlock.ts";
 import "./party.css";
@@ -79,7 +80,6 @@ function PartyDialog({
   onClose(): void;
 }) {
   const t = useT();
-  const locale = useLocale();
   const { route } = useLocation();
   const ref = useRef<HTMLDivElement>(null);
   const toProfile = useRef(false);
@@ -125,10 +125,7 @@ function PartyDialog({
                     number={badge.goal > 1 ? badge.goal : undefined}
                     assemble
                   />
-                  <span class="party__name">
-                    {type && `${type.name[locale]}: `}
-                    {badge.name[locale]}
-                  </span>
+                  <span class="party__name">{badgeName(badge, t)}</span>
                 </li>
               );
             })}

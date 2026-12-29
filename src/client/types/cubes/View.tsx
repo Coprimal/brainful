@@ -61,7 +61,7 @@ type Step = Pick<Play, "typed" | "at" | "over">;
 const NOTHING: never[] = [];
 
 export default function CubesView(props: ViewProps) {
-  const { level, locale, mode, onSubmit, resetKey, undoKey, onCanUndo } = props;
+  const { level, mode, onSubmit, resetKey, undoKey, onCanUndo } = props;
   const { hintKey, submission } = props;
   const d = level.data as CubesData;
   const t = useT();
@@ -201,12 +201,12 @@ export default function CubesView(props: ViewProps) {
     else if (!e.repeat) check();
   };
 
-  const question = questionOf(row)[locale];
+  const question = questionOf(row, t);
   const mine = typed[at] ?? "";
   const layers = isWhole
     ? ""
     : layersOf(row)
-        .map((n, z) => layerText(z, stage >= COUNTED ? n : null, locale))
+        .map((n, z) => layerText(z, stage >= COUNTED ? n : null, t))
         .join(". ");
   const isOver = over && mine !== "" && !review && !solved;
 
@@ -234,7 +234,7 @@ export default function CubesView(props: ViewProps) {
         tilts={TILTS_ALL_ROUND}
         name={t("cubes.board")}
         resetKey={resetKey}
-        say={`${at + 1}. ${question} ${buildingText(row, locale)} ${layers}`}
+        say={`${at + 1}. ${question} ${buildingText(row, t)} ${layers}`}
         review={review}
         onKey={onKey}
         back={(view) => (
@@ -247,7 +247,7 @@ export default function CubesView(props: ViewProps) {
             room={room}
             view={view}
             stage={stage}
-            text={(z, n) => layerText(z, n, locale)}
+            text={(z, n) => layerText(z, n, t)}
           />
         )}
       >

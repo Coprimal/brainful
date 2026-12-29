@@ -1,0 +1,18 @@
+{
+  "stroke.board|One Stroke board. Arrow keys pick a dot, Enter starts there or draws the line to it, Backspace takes the last line back.": "Plateau \"D'un seul trait\". Les flèches choisissent un point, Enter commence là ou trace le trait jusque-là, Backspace annule le dernier trait.",
+  "stroke.dot|Dot {n}, lines left: {left}": "Point {n}, traits restants : {left}",
+  "stroke.here|you are here": "tu es ici",
+  "stroke.next|a line leads here": "un trait mène ici",
+  "stroke.count|{n} of {total} lines drawn": "Traits tracés : {n} sur {total}",
+  "stroke.stuck|No way on from here. Undo or reset.": "D'ici, c'est une impasse. Annule ou recommence.",
+  "stroke.back|The rest can't be finished from there, so the hint went back.": "De là, impossible de finir le reste : l'indice est revenu en arrière.",
+  "stroke.start|The figure can't be finished from that start, so the hint moved it.": "Avec ce départ, impossible de finir la figure : l'indice l'a déplacé.",
+  "Pass a dot as often as you like, a line only once.": "Passe par un point autant que tu veux, sur un trait une seule fois.",
+  "No way on? Go back along the last line.": "Une impasse ? Reviens sur le dernier trait pour l'effacer.",
+  "Drag from dot to dot and draw every line in one go.": "Fais glisser de point en point et trace tous les traits d'une traite.",
+  "Pick a dot; press again for another": "Choisir un point ; appuyer encore pour un autre",
+  "Start there, or draw to it": "Commencer là, ou tracer jusque-là",
+  "Take the last line back": "Annuler le dernier trait",
+  "{n} lines to draw": "Traits à tracer : {n}",
+  "Draw every line once, without lifting your finger.": "Trace chaque trait une seule fois, sans lever le doigt."
+}

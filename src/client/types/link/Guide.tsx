@@ -55,11 +55,11 @@ function Strip({ strip: { d, lines }, mark }: { strip: Drawn; mark: boolean }) {
   );
 }
 
-export default function LinkGuide({ locale }: GuideProps) {
+export default function LinkGuide({ t }: GuideProps) {
   return (
     <>
       <TraceDemo
-        locale={locale}
+        t={t}
         text={TEXT}
         cells={CELLS}
         starts={STARTS}
@@ -79,7 +79,7 @@ export default function LinkGuide({ locale }: GuideProps) {
                 <Strip key={i} strip={strip} mark={strips.length > 1} />
               ))}
             </span>
-            <span>{text[locale]}</span>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>

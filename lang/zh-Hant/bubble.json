@@ -1,0 +1,18 @@
+{
+  "bubble.board|Bubbles board. Arrow keys or W, A, S, D walk one step and push; {keys} blows or pops the bubble of a crate; Backspace takes it back.": "「泡泡」盤面。方向鍵或 W、A、S、D 鍵走一步並推箱子，{keys} 鍵吹出或戳破箱子的泡泡，Backspace 退回上一步。",
+  "bubble.walk|Walked. {at}": "已走一步。{at}",
+  "bubble.push|Pushed crate {n}. {at}": "已推動 {n} 號箱子。{at}",
+  "bubble.up|Crate {n} went up in a bubble. {at}": "泡泡把 {n} 號箱子抬高了。{at}",
+  "bubble.pop|The bubble popped, crate {n} is down. {at}": "泡泡破掉，{n} 號箱子掉下來了。{at}",
+  "bubble.held|Another crate on top holds this one down.": "這個箱子被上面的箱子壓住了。",
+  "bubble.last|The bubble can't pop: a crate stands on it.": "泡泡戳不破：上面有箱子。",
+  "bubble.at|You: row {row}, column {col}, height {z}.": "你：第 {row} 橫列，第 {col} 直行，高度 {z}。",
+  "Stand on a crate and you go up and down with it.": "站在箱子上，你會跟著它一起升降。",
+  "Crate beside you: tap its top to walk, its side to lift.": "旁邊的箱子：點頂面就推它或爬上去，點側面就抬高它。",
+  "A burst sign on its side: tap there to pop the bubble.": "側面有破裂符號：點那裡就能戳破泡泡。",
+  "Nobody can walk under a crate in the air.": "箱子懸空時，誰都不能從下面走過。",
+  "There is only one bubble. A new one pops the last.": "泡泡只有一個。吹出新的，舊的就會破掉。",
+  "No sign: another crate holds it, it can't rise or drop.": "沒有符號：被別的箱子壓住，不能升也不能降。",
+  "Blow or pop that crate's bubble": "吹出或戳破那個箱子的泡泡",
+  "Lift the crates with a bubble, push them and climb them. Reach the flag.": "用泡泡抬高箱子，推動箱子再爬上去，走到旗子。"
+}

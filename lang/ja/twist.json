@@ -1,0 +1,11 @@
+{
+  "twist.board|Turning Blocks board. Arrow keys move the frame from block to block; Enter turns the block clockwise, Shift and Enter the other way. Backspace takes the last turn back.": "「ブロック回し」の盤面です。矢印キーで枠をブロックからブロックへ動かします。Enterでブロックを時計回りに、ShiftとEnterで逆向きに回します。Backspaceで最後の回転を戻します。",
+  "twist.at|block {row}, {col}": "{row}行目、{col}列目のブロック",
+  "twist.turn|Turn block {row}, {col} clockwise": "{row}行目、{col}列目のブロックを時計回りに回す",
+  "Tap a dot: the four cells around it turn clockwise.": "点をタップすると、まわりの4マスが時計回りに回ります。",
+  "Or drag around the dot to turn them either way.": "点のまわりをドラッグすると、どちら向きにも回せます。",
+  "Turn blocks of four cells. Make the board match the goal.": "4マスのブロックを回して、盤面を目標と同じにします。",
+  "Go to another block": "別のブロックへ移動",
+  "Turn it clockwise": "時計回りに回す",
+  "Turn blocks of four until the board matches the goal.": "4マスのブロックを回して、盤面を目標と同じにしましょう。"
+}

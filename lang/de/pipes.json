@@ -1,0 +1,19 @@
+{
+  "pipes.board|Pipes board": "Spielfeld \"Rohre\"",
+  "pipes.cell|Row {row}, column {col}, open {sides}": "Zeile {row}, Spalte {col}, offen nach {sides}",
+  "pipes.side0|up": "oben",
+  "pipes.side1|right": "rechts",
+  "pipes.side2|down": "unten",
+  "pipes.side3|left": "links",
+  "pipes.source|source": "Quelle",
+  "pipes.wet|has water": "mit Wasser",
+  "pipes.dry|dry": "trocken",
+  "pipes.leak|leaks": "undicht",
+  "pipes.count|{n} of {total} tiles have water": "Felder mit Wasser: {n} von {total}",
+  "Water runs where two open ends meet.": "Wasser fließt, wo sich zwei offene Enden treffen.",
+  "A red dot is a leak: that end meets nothing.": "Ein roter Punkt ist ein Leck: Das Ende führt ins Leere.",
+  "Tap a tile to turn it. Bring water to every tile.": "Tippe auf ein Rohr, um es zu drehen. Bring Wasser in jedes Feld.",
+  "Move between tiles": "Zwischen den Feldern wechseln",
+  "Turn the tile": "Das Rohr drehen",
+  "Turn the pipes until water reaches every tile and no end is left open.": "Drehe die Rohre, bis das Wasser jedes Feld erreicht und kein Ende offen bleibt."
+}

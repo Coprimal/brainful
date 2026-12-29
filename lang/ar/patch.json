@@ -1,0 +1,11 @@
+{
+  "patch.board|Shapes board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "لوحة تركيب الأشكال. الأرقام لاختيار قطعة، وR لتدويرها، ومفاتيح الأسهم لتحريكها، وEnter لوضعها، وDelete لإزالتها؛ وBackspace للتراجع.",
+  "patch.count|{n} of {total} pieces in place": "القطع في مكانها: {n} من {total}",
+  "patch.at|Piece {k}, row {row}, column {col}": "القطعة {k}، الصف {row}، العمود {col}",
+  "patch.fits|fits": "تناسب المكان",
+  "patch.not|does not fit": "لا تناسب المكان",
+  "patch.back|The rest could not be filled around that piece, so the hint took it off.": "لا يمكن ملء الباقي حول تلك القطعة، لذلك أزالها التلميح.",
+  "patch.other|The hint took a piece off to try another way.": "أزال التلميح قطعة ليجرب طريقة أخرى.",
+  "Fill the whole shape. Pieces never overlap.": "املأ الشكل كله. لا تتداخل القطع أبدا.",
+  "Fill the whole shape with the pieces.": "املأ الشكل كله بالقطع."
+}

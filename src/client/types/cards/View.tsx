@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { markKeys, useBoardKeys } from "../../board/keys";
-import { addMessages, useLocale, useT } from "../../i18n";
+import { addMessages, useT } from "../../i18n";
 import { Icon } from "../../ui/Icon";
 import { toast } from "../../ui/Toast";
 import type { ViewProps } from "../registry";
@@ -60,7 +60,6 @@ export default function CardsView(props: ViewProps) {
     props;
   const d = level.data as CardsData;
   const t = useT();
-  const locale = useLocale();
   const review = mode === "review";
   const [marks, setMarks] = useState<Marks>(() =>
     review ? reviewMarks(d, props.submission) : startOf(d),
@@ -157,7 +156,7 @@ export default function CardsView(props: ViewProps) {
       const card = d.cards[n - 1];
       if (!card) return "";
       const now = marks[n - 1];
-      const what = cardName(card.c, card.s, locale);
+      const what = cardName(card.c, card.s, t);
       return [
         t("cards.card", { n: String(n), what }),
         ...(now ? [t(`cards.${now}`)] : []),
@@ -188,7 +187,7 @@ export default function CardsView(props: ViewProps) {
 
   return (
     <div class={solved ? "fourcards is-solved" : "fourcards"}>
-      <ul class="fourcards__rules" aria-label={t("cards.rules")}>
+      <ul class="fourcards__rules" dir="auto" aria-label={t("cards.rules")}>
         {d.rules.map((rule, i) => {
           const wrong = broken.includes(i);
           return (
@@ -201,7 +200,7 @@ export default function CardsView(props: ViewProps) {
                   <Icon name={wrong ? "close" : "check"} size={14} />
                 )}
               </span>
-              {sentence(rule, locale)}
+              {sentence(rule, t)}
             </li>
           );
         })}
@@ -252,7 +251,7 @@ export default function CardsView(props: ViewProps) {
                   </span>
                 )}
               </span>
-              <span class="fourcards__nth">{placeName(i, locale)}</span>
+              <span class="fourcards__nth">{placeName(i, t)}</span>
             </li>
           );
         })}
@@ -263,7 +262,7 @@ export default function CardsView(props: ViewProps) {
           ` ${t("cards.broken", {
             list: d.rules
               .filter((_, i) => broken.includes(i))
-              .map((rule) => sentence(rule, locale))
+              .map((rule) => sentence(rule, t))
               .join(" "),
           })}`}
       </span>

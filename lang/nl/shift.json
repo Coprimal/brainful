@@ -1,0 +1,15 @@
+{
+  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "Bord van Schuivende rijen. De pijltjestoetsen verplaatsen het kader; met Shift verschuiven ze de rij of kolom ervan. Backspace neemt de laatste zet terug.",
+  "shift.at|row {row}, column {col}": "rij {row}, kolom {col}",
+  "shift.r|Push row {i} right": "Rij {i} naar rechts schuiven",
+  "shift.l|Push row {i} left": "Rij {i} naar links schuiven",
+  "shift.d|Push column {i} down": "Kolom {i} omlaag schuiven",
+  "shift.u|Push column {i} up": "Kolom {i} omhoog schuiven",
+  "What goes out on one side comes back on the other.": "Wat aan de ene kant verdwijnt, komt aan de andere kant terug.",
+  "Or tap an arrow: the line moves one cell that way.": "Of tik op een pijl: de rij of kolom schuift één vakje die kant op.",
+  "Drag a row or a column. Make the board match the goal.": "Sleep een rij of kolom. Maak het bord gelijk aan het doel.",
+  "Move the frame": "Het kader verplaatsen",
+  "Push its row or column": "De rij of kolom ervan verschuiven",
+  "Take the last push back": "De laatste zet terugnemen",
+  "Push rows and columns until they match the goal.": "Verschuif rijen en kolommen tot het bord gelijk is aan het doel."
+}

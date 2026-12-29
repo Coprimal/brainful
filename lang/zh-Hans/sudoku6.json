@@ -1,0 +1,7 @@
+{
+  "sudoku6.board|Sudoku board": "数独棋盘",
+  "Box": "宫",
+  "Every row, column and 2×3 box holds 1 to 6 once.": "每行、每列和每个 2×3 的宫里，1 到 6 各出现一次。",
+  "Write a number": "填入数字",
+  "Fill the grid so each row, column and 2×3 box holds 1 to 6 once.": "填满棋盘，让每行、每列和每个 2×3 的宫里，1 到 6 各出现一次。"
+}

@@ -1,0 +1,21 @@
+{
+  "knight.board|Knight's Tour board. Arrow keys go through the squares the knight can jump to, Enter jumps, Backspace takes the last jump back.": "Plateau de Tour du cavalier. Les flèches parcourent les cases où le cavalier peut sauter, Enter saute, Backspace annule le dernier saut.",
+  "knight.square|Row {row}, column {col}": "Rangée {row}, colonne {col}",
+  "knight.here|the knight is here": "le cavalier est ici",
+  "knight.way|the knight can jump here": "le cavalier peut sauter ici",
+  "knight.been|number {n} of the tour": "étape {n} du tour",
+  "knight.empty|not visited yet": "pas encore visitée",
+  "knight.left|{n} squares left": "Cases restantes : {n}",
+  "knight.leftOne|1 square left": "Plus qu'une case",
+  "knight.done|Every square is visited": "Toutes les cases sont visitées",
+  "knight.stuck|No jump left from here. Undo or reset.": "D'ici, plus aucun saut possible. Annule ou recommence.",
+  "knight.back|The rest can't be reached from there, so the hint went back.": "De là, impossible d'atteindre le reste : l'indice est revenu en arrière.",
+  "The knight jumps two squares straight, then one to the side.": "Le cavalier saute de deux cases tout droit, puis d'une sur le côté.",
+  "It jumps over a dark block, but never lands on it.": "Il saute par-dessus un bloc foncé, mais n'atterrit jamais dessus.",
+  "The dots are where it can jump. Land on each square once.": "Les points montrent où il peut sauter. Atterris une seule fois sur chaque case.",
+  "No dot, but squares left? Undo and try another way.": "Plus aucun point, mais il reste des cases ? Annule et essaie un autre chemin.",
+  "Tap a dot to jump there. Visit every square.": "Touche un point pour y sauter. Visite toutes les cases.",
+  "Go through the dots": "Passer d'un point à l'autre",
+  "Jump there": "Sauter sur ce point",
+  "Move the knight so that it lands on every square exactly once.": "Déplace le cavalier pour qu'il atterrisse sur chaque case exactement une fois."
+}

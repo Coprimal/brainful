@@ -1,0 +1,17 @@
+{
+  "jump.board|Leaps board. Arrow keys or W, A, S, D leap that way; Backspace takes the last leap back.": "「跳躍」盤面。方向鍵或 W、A、S、D 鍵往那個方向跳，Backspace 退回上一次跳躍。",
+  "jump.here|Row {row}, column {col}. Leap length here: {n}.": "第 {row} 橫列，第 {col} 直行。從這裡要跳 {n} 格。",
+  "jump.goal|You are on the flag": "你已經到達旗子",
+  "jump.way|Leap to row {row}, column {col}": "跳到第 {row} 橫列，第 {col} 直行",
+  "jump.dead|No way to finish from here. Undo or reset.": "從這裡已經無法過關。請按「復原」或「重來」。",
+  "jump.back|The flag can't be reached from there, so the hint went back.": "從那裡到不了旗子，所以提示退回了幾步。",
+  "The number on the piece says how many cells it leaps.": "棋子上的數字表示它要跳幾格。",
+  "It leaps over any cell. It can't land on an empty one.": "它可以跳過任何格子，但不能落在空格上。",
+  "It must land on the flag. Leaping over it does not count.": "必須正好落在旗子上，跳過去不算。",
+  "Cells you have used are tinted. You can use them again.": "用過的格子會變色，但還是可以再用。",
+  "Tap a marked cell to leap there. Reach the flag.": "點有標記的格子就能跳過去。跳到旗子就過關。",
+  "Leap that way": "往那個方向跳",
+  "The same": "和方向鍵相同",
+  "Take the last leap back": "退回上一次跳躍",
+  "Leap by the numbers to reach the flag.": "照著數字跳，到達旗子。"
+}

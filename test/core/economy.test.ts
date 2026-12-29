@@ -379,7 +379,10 @@ test("badges: none at the start, ids are unique", () => {
   const ids = badges(TYPES).map((b) => b.id);
   expect(new Set(ids).size).toBe(ids.length);
   for (const b of badges(TYPES)) {
-    expect(b.name.en + b.name.vi).not.toContain("{");
+    // The goals of one count tell themselves apart, in every language.
+    const [en, vi] = [b.name.en, b.name.vi].map((name) => name.includes("{n}"));
+    expect(vi).toBe(en);
+    expect(en && b.times).toBeFalsy();
   }
 });
 

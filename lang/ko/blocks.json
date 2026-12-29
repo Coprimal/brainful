@@ -1,0 +1,15 @@
+{
+  "blocks.board|Blocks board": "\"블록 나누기\" 보드",
+  "blocks.cell|Row {row}, column {col}": "{row}행 {col}열",
+  "blocks.clue|number {n}": "숫자 {n}",
+  "blocks.free|not in a block": "블록에 속하지 않음",
+  "blocks.in|in a block of {n} cells": "{n}칸짜리 블록 안",
+  "blocks.clash|breaks a rule": "규칙에 어긋남",
+  "blocks.anchor|first corner": "첫 모서리",
+  "Each block holds exactly one number": "블록마다 숫자가 딱 하나",
+  "The number is the block's size in cells": "숫자는 그 블록의 칸 수",
+  "Blocks cover every cell": "블록으로 모든 칸을 덮기",
+  "Drag across cells to draw a block; tap one to remove it.": "칸 위를 드래그하면 블록이 그려져요. 블록을 누르면 지워져요.",
+  "Remove the block": "블록 지우기",
+  "Split the grid into rectangles; each holds one number, equal to its area.": "보드를 직사각형으로 나누세요. 직사각형마다 숫자가 하나씩 있고, 그 숫자가 넓이와 같아야 해요."
+}

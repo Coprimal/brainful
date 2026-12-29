@@ -1,6 +1,6 @@
 import type { ComponentChildren } from "preact";
 import type { LevelEntry } from "../../core/level.ts";
-import { addMessages, useLocale, useT } from "../i18n";
+import { addMessages, useT } from "../i18n";
 import { useGame } from "../store/game.ts";
 import { clientType } from "../types/registry.ts";
 import { Button } from "../ui/Button";
@@ -79,7 +79,6 @@ function Mark({
  */
 export function LevelCards({ levels }: { levels: readonly LevelEntry[] }) {
   const t = useT();
-  const locale = useLocale();
   const { solves, hearts } = useGame();
   return (
     <ul class="lcards">
@@ -102,7 +101,7 @@ export function LevelCards({ levels }: { levels: readonly LevelEntry[] }) {
                 <span class="lcard__art">{Art && <Art size={48} />}</span>
                 <span class="lcard__meta">
                   <span class="lcard__type">
-                    {type && `${type.name[locale]} `}
+                    {type && `${t(type.name)} `}
                     <span class="lcard__no">{levelCode(level)}</span>
                   </span>
                   <span class="lcard__chips">

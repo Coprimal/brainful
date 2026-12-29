@@ -4,11 +4,11 @@ import { openSettings } from "../account/Settings";
 import { openSignIn } from "../account/SignIn";
 import { api } from "../api.ts";
 import { Board, BoardValue, boardHref, TABS } from "../boards/Board";
-import { addMessages, useLocale, useT } from "../i18n";
+import { addMessages, useT } from "../i18n";
 import type { Me } from "../store/account.ts";
 import { useMe } from "../store/game.ts";
 import { isRecord } from "../store/guest.ts";
-import { clientType, typesByName } from "../types/registry.ts";
+import { clientType, useTypesByName } from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { pageOf } from "../ui/Pager";
 import { TabTitle } from "../ui/TabTitle";
@@ -74,7 +74,6 @@ addMessages({
  */
 export function Leaderboards() {
   const t = useT();
-  const locale = useLocale();
   const me = useMe();
   const { query } = useLocation();
   const tab = Object.hasOwn(TABS, query.board ?? "") ? query.board : "week";
@@ -84,6 +83,7 @@ export function Leaderboards() {
   // way back.
   const typed = name === "stars-week" || name === "stars-all";
   const type = typed ? picked : undefined;
+  const client = type && clientType(type);
   const [rank, setRank] = useState<{
     of: string;
     rank: number | null;
@@ -128,7 +128,7 @@ export function Leaderboards() {
       <p class="note">
         {type
           ? t(`boards.${tab}TypeText`, {
-              type: clientType(type)?.name[locale] ?? "",
+              type: client ? t(client.name) : "",
             })
           : t(`boards.${tab}Text`)}
         {name === "iq" && (
@@ -186,7 +186,7 @@ export function Leaderboards() {
  */
 function Types({ tab, type }: { tab: string; type?: string }) {
   const t = useT();
-  const locale = useLocale();
+  const types = useTypesByName();
   const row = useRef<HTMLElement>(null);
   // On a phone the row scrolls sideways: the picked one is in view.
   useLayoutEffect(() => {
@@ -205,14 +205,14 @@ function Types({ tab, type }: { tab: string; type?: string }) {
       >
         {t("boards.allTypes")}
       </a>
-      {typesByName(locale).map(([id, { art: Art, name }]) => (
+      {types.map(([id, { art: Art, name }]) => (
         <a
           key={id}
           class="boards__type"
           href={boardHref(tab, id)}
           aria-current={id === type ? "true" : undefined}
-          aria-label={name[locale]}
-          data-tip={name[locale]}
+          aria-label={t(name)}
+          data-tip={t(name)}
         >
           <Art size={32} />
         </a>

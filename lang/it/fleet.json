@@ -1,0 +1,20 @@
+{
+  "fleet.board|Fleet board": "Tabellone di Flotta",
+  "fleet.cell|Row {row}, column {col}": "Riga {row}, colonna {col}",
+  "fleet.number|number {n}": "numero {n}",
+  "fleet.ship|ship": "nave",
+  "fleet.water|water": "acqua",
+  "fleet.empty|empty": "vuota",
+  "fleet.clash|wrong": "errore",
+  "fleet.list|Ships to find": "Navi da trovare",
+  "fleet.length|Ship of {n}": "Nave da {n}",
+  "fleet.found|found": "trovata",
+  "Tap to mark ships; tap again to mark water.": "Tocca per segnare una nave, tocca ancora per segnare l'acqua.",
+  "A number counts the ship cells around it, and is water itself.": "Un numero conta le caselle di nave intorno a sé; la sua è acqua.",
+  "Ships never touch each other, not even at a corner.": "Le navi non si toccano mai, nemmeno agli angoli.",
+  "Ships are straight. Find every one drawn under the board.": "Le navi sono dritte. Trova tutte quelle disegnate sotto il tabellone.",
+  "A wave is only your note for water, never needed.": "L'onda è solo un tuo appunto per l'acqua, mai obbligatorio.",
+  "Ship, water, then empty": "Nave, acqua, poi vuota",
+  "Mark the cell as water": "Segnare la casella come acqua",
+  "Find the ships. A number counts the ship cells around it.": "Trova le navi. Un numero conta le caselle di nave intorno a sé."
+}

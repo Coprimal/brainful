@@ -1,0 +1,11 @@
+{
+  "wheel.board|Turntable board. Arrow keys or W, A, S, D walk one step; {keys} turns a turntable a quarter; Backspace takes it back.": "Bord van Draaischijf. Met de pijltjestoetsen of W, A, S, D loop je één stap; met {keys} draai je een draaischijf een kwartslag; Backspace neemt dat terug.",
+  "wheel.walk|Walked. {at}": "Gelopen. {at}",
+  "wheel.gem|Took a gem, {n} left. {at}": "Edelsteen gepakt, nog {n}. {at}",
+  "wheel.turn|Turned turntable {n}. {at}": "Draaischijf {n} gedraaid. {at}",
+  "wheel.at|Row {row}, column {col}, height {z}.": "Rij {row}, kolom {col}, hoogte {z}.",
+  "Turn the turntable of that number": "De draaischijf met dat nummer draaien",
+  "Turn the turntable to make a way. Reach the flag.": "Draai de draaischijf om een weg te maken. Bereik de vlag.",
+  "Turn the turntables to make a way. Take both gems, then reach the flag.": "Draai de draaischijven om een weg te maken. Pak beide edelstenen en bereik dan de vlag.",
+  "Turn the turntable to make a way. Take the gem, then reach the flag.": "Draai de draaischijf om een weg te maken. Pak de edelsteen en bereik dan de vlag."
+}

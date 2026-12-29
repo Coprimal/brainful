@@ -1,0 +1,15 @@
+{
+  "blocks.board|Blocks board": "「分割方塊」盤面",
+  "blocks.cell|Row {row}, column {col}": "第 {row} 橫列，第 {col} 直行",
+  "blocks.clue|number {n}": "數字 {n}",
+  "blocks.free|not in a block": "不在方塊裡",
+  "blocks.in|in a block of {n} cells": "在 {n} 格的方塊裡",
+  "blocks.clash|breaks a rule": "違反規則",
+  "blocks.anchor|first corner": "第一個角",
+  "Each block holds exactly one number": "每個方塊正好包含一個數字",
+  "The number is the block's size in cells": "數字就是方塊的格數",
+  "Blocks cover every cell": "方塊要蓋滿所有格子",
+  "Drag across cells to draw a block; tap one to remove it.": "在格子上拖曳，畫出方塊；點一下方塊就能移除。",
+  "Remove the block": "移除方塊",
+  "Split the grid into rectangles; each holds one number, equal to its area.": "把盤面分割成長方形；每個長方形都包含一個數字，也就是它的面積。"
+}

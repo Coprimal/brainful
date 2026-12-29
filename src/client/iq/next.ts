@@ -1,4 +1,4 @@
-import { addMessages, useLocale, useT } from "../i18n";
+import { addMessages, useLanguage, useT } from "../i18n";
 
 // What the card on Home shares with the pages of the test: Home is in the first
 // bundle, so it does not load strings.ts, which brings a level's texts along.
@@ -17,9 +17,9 @@ addMessages({
 /** "Next test from January 4"; the weeks of the test are UTC weeks. */
 export function useNextOn() {
   const t = useT();
-  const locale = useLocale();
+  const language = useLanguage();
   return (day: string) => {
-    const date = new Date(day).toLocaleDateString(locale, {
+    const date = new Date(day).toLocaleDateString(language, {
       day: "numeric",
       month: "long",
       timeZone: "UTC",

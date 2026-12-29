@@ -1,0 +1,14 @@
+{
+  "swap.board|Trading Places board. Arrow keys move over the cells, Space moves the piece there; with two ways, an arrow then chooses. Backspace takes the last move back.": "Tablero de Cambio de lugar. Las flechas recorren las casillas, Space mueve la pieza que hay ahí; si hay dos caminos, una flecha elige. Backspace deshace la última jugada.",
+  "swap.a|ring piece": "pieza con aro",
+  "swap.b|dot piece": "pieza con punto",
+  "swap.empty|empty": "vacía",
+  "swap.row|row {row}: {cells}": "fila {row}: {cells}",
+  "swap.back|Too many moves by now, so the hint went back to the start.": "Ya son demasiadas jugadas, así que la pista volvió al principio.",
+  "A piece steps into the empty cell beside it.": "Una pieza pasa a la casilla vacía de al lado.",
+  "Or it jumps over one piece, of either kind. Nothing is taken.": "O salta sobre una pieza, de cualquier tipo. No se quita ninguna.",
+  "A tick: this piece stands as in the goal.": "Un ✓: esta pieza ya está como en la meta.",
+  "Tap a piece to move it. Make the board match the goal.": "Toca una pieza para moverla. Deja el tablero como en la meta.",
+  "Move the piece there": "Mover la pieza que hay ahí",
+  "Move the pieces until they match the goal.": "Mueve las piezas hasta que queden como en la meta."
+}

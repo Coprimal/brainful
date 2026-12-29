@@ -1,0 +1,21 @@
+{
+  "fence.board|Loop board. Arrow keys move between cells; W, A, S, D mark the cell's top, left, bottom and right side: line, cross, empty. Backspace undoes.": "Bord van Lus. Met de pijltjestoetsen beweeg je tussen vakjes; W, A, S, D markeren de boven-, linker-, onder- en rechterkant van het vakje: lijn, kruisje, leeg. Backspace gaat een stap terug.",
+  "fence.cell|Row {row}, column {col}": "Rij {row}, kolom {col}",
+  "fence.clue|number {n}": "getal {n}",
+  "fence.lines|lines: {sides}": "lijnen: {sides}",
+  "fence.crosses|crosses: {sides}": "kruisjes: {sides}",
+  "fence.side0|top": "boven",
+  "fence.side1|right": "rechts",
+  "fence.side2|bottom": "onder",
+  "fence.side3|left": "links",
+  "fence.count|{n} of {total} numbers right": "Getallen goed: {n} van {total}",
+  "3 means three sides of that cell have a line.": "3 betekent dat drie kanten van dat vakje een lijn hebben.",
+  "0: no lines around it. No number: any number of lines.": "0: geen lijnen eromheen. Geen getal: elk aantal lijnen mag.",
+  "Three lines at one dot is wrong: the loop never forks.": "Drie lijnen bij één stip is fout: de lus splitst zich nooit.",
+  "Tap a side to switch: line, ✕, empty.": "Tik op een kant om te wisselen: lijn, ✕, leeg.",
+  "✕ is only your note for \"no line\", never needed.": "✕ is alleen je eigen notitie voor \"geen lijn\", nooit verplicht.",
+  "Tap or drag between dots to draw one closed loop.": "Tik of sleep tussen de stippen om één gesloten lus te tekenen.",
+  "Mark the top, left, bottom, right side": "De kant boven, links, onder, rechts markeren",
+  "Take the last mark back": "De laatste markering terugnemen",
+  "Draw one closed loop. A number is how many sides of its cell are on it.": "Teken één gesloten lus. Een getal zegt hoeveel kanten van het vakje op de lus liggen."
+}

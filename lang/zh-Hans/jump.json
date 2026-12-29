@@ -1,0 +1,17 @@
+{
+  "jump.board|Leaps board. Arrow keys or W, A, S, D leap that way; Backspace takes the last leap back.": "\"跳跃\"棋盘。按方向键或 W、A、S、D 朝那个方向跳，按 Backspace 撤销上一次跳跃。",
+  "jump.here|Row {row}, column {col}. Leap length here: {n}.": "第 {row} 行，第 {col} 列。从这里要跳 {n} 格。",
+  "jump.goal|You are on the flag": "你已到达旗子",
+  "jump.way|Leap to row {row}, column {col}": "跳到第 {row} 行，第 {col} 列",
+  "jump.dead|No way to finish from here. Undo or reset.": "从这里已经无法通关。请撤销或重来。",
+  "jump.back|The flag can't be reached from there, so the hint went back.": "从那里到不了旗子，所以提示往回退了。",
+  "The number on the piece says how many cells it leaps.": "棋子上的数字表示它要跳几格。",
+  "It leaps over any cell. It can't land on an empty one.": "什么格子都能跳过，但不能落在空格子上。",
+  "It must land on the flag. Leaping over it does not count.": "必须正好落在旗子上，从上面跳过去不算。",
+  "Cells you have used are tinted. You can use them again.": "到过的格子会变色。你可以再次跳到那里。",
+  "Tap a marked cell to leap there. Reach the flag.": "点有标记的格子就能跳过去。到达旗子就能通关。",
+  "Leap that way": "朝那个方向跳",
+  "The same": "与方向键相同",
+  "Take the last leap back": "撤销上一次跳跃",
+  "Leap by the numbers to reach the flag.": "按数字跳跃，到达旗子。"
+}

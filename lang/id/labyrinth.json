@@ -1,0 +1,15 @@
+{
+  "labyrinth.board|Classic Maze board. Arrow keys or W, A, S, D draw the line; going back rubs it out; Backspace takes back the last move.": "Papan Labirin Klasik. Tombol panah atau W, A, S, D untuk membuat garis; mundur untuk menghapusnya; Backspace untuk mengurungkan langkah terakhir.",
+  "labyrinth.at|Row {row}, column {col}. Open: {open}.": "Baris {row}, kolom {col}. Terbuka: {open}.",
+  "labyrinth.U|up": "atas",
+  "labyrinth.R|right": "kanan",
+  "labyrinth.D|down": "bawah",
+  "labyrinth.L|left": "kiri",
+  "Draw a line through the maze, from the entrance to the exit.": "Buat garis melalui labirin, dari pintu masuk sampai pintu keluar.",
+  "Go in where an arrow points in, out where one points out.": "Masuk di panah yang mengarah ke dalam, keluar di panah yang mengarah ke luar.",
+  "Walls stop you. There is exactly one way through.": "Dinding menghalangimu. Hanya ada satu jalan yang tembus.",
+  "A dead end? Go back, and the line rubs itself out.": "Jalan buntu? Mundur, dan garisnya terhapus sendiri.",
+  "Tap a cell straight ahead to go there at once.": "Ketuk petak yang lurus di depan untuk langsung ke sana.",
+  "One step; hold to go on": "Satu langkah; tahan untuk terus maju",
+  "Find the way from the entrance to the exit.": "Temukan jalan dari pintu masuk ke pintu keluar."
+}

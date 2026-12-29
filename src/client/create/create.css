@@ -325,8 +325,7 @@ html:has(.edit__top) {
 /* What is missing takes more than a line: from the button's right edge, or the
    page gets wider */
 .edit__publish[data-tip]::before {
-  right: 0;
-  left: auto;
+  inset-inline: auto 0;
   width: max-content;
   max-width: 240px;
   text-align: start;

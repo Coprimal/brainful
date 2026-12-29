@@ -6,11 +6,10 @@ import type {
   Prop,
   Rule,
 } from "../../../core/types/matrix-solve.ts";
+import type { Translate } from "../../i18n.ts";
 
 // The rules in words, for the hint and the solution, and the pictures in
-// words, for screen readers. Pure: the locale is given.
-
-type Locale = keyof LocaleText;
+// words, for screen readers. Pure: the translate function is given.
 
 const AXIS: Record<Axis, LocaleText> = {
   rows: { en: "In each row", vi: "Ở mỗi hàng" },
@@ -84,9 +83,9 @@ const THIRD: Record<Exclude<Kind, "same" | "step" | "each">, LocaleText> = {
   },
 };
 
+/** With `n`, how many, and `deg`, how far the arrow turns. */
 function stepText(prop: Prop, by: number): LocaleText {
   const up = by > 0;
-  const n = Math.abs(by);
   if (prop === "fill")
     return up
       ? { en: "the filling grows", vi: "phần tô tăng dần" }
@@ -97,31 +96,33 @@ function stepText(prop: Prop, by: number): LocaleText {
       : { en: "the figures get smaller", vi: "hình nhỏ dần" };
   if (prop === "count")
     return up
-      ? { en: `${n} more each time`, vi: `mỗi lần thêm ${n} hình` }
-      : { en: `${n} fewer each time`, vi: `mỗi lần bớt ${n} hình` };
+      ? { en: "{n} more each time", vi: "mỗi lần thêm {n} hình" }
+      : { en: "{n} fewer each time", vi: "mỗi lần bớt {n} hình" };
   if (by === 4)
     return {
       en: "the arrow turns halfway round each time",
       vi: "mũi tên quay ngược lại mỗi lần",
     };
-  const deg = (by < 4 ? by : 8 - by) * 45;
   return by < 4
     ? {
-        en: `the arrow turns ${deg}° clockwise each time`,
-        vi: `mỗi lần mũi tên xoay ${deg}° theo chiều kim đồng hồ`,
+        en: "the arrow turns {deg}° clockwise each time",
+        vi: "mỗi lần mũi tên xoay {deg}° theo chiều kim đồng hồ",
       }
     : {
-        en: `the arrow turns ${deg}° counterclockwise each time`,
-        vi: `mỗi lần mũi tên xoay ${deg}° ngược chiều kim đồng hồ`,
+        en: "the arrow turns {deg}° counterclockwise each time",
+        vi: "mỗi lần mũi tên xoay {deg}° ngược chiều kim đồng hồ",
       };
 }
 
 /** How a check that failed went. */
-export const rightText = (n: number, all: number, locale: Locale): string =>
-  locale === "vi" ? `Đúng ${n}/${all} câu` : `${n} of ${all} right`;
+export const rightText = (n: number, all: number, t: Translate): string =>
+  t(
+    { en: "{n} of {all} right", vi: "Đúng {n}/{all} câu" },
+    { n: `${n}`, all: `${all}` },
+  );
 
 /** "In each row, the filling grows." */
-export function ruleText(rule: Rule, locale: Locale): string {
+export function ruleText(rule: Rule, t: Translate): string {
   const { prop, axis, kind, by = 0 } = rule;
   const what =
     kind === "same"
@@ -131,7 +132,14 @@ export function ruleText(rule: Rule, locale: Locale): string {
         : kind === "step"
           ? stepText(prop, by)
           : THIRD[kind];
-  return `${AXIS[axis][locale]}, ${what[locale]}.`;
+  const params = {
+    n: `${Math.abs(by)}`,
+    deg: `${(by < 4 ? by : 8 - by) * 45}`,
+  };
+  return t(
+    { en: "{where}, {what}.", vi: "{where}, {what}." },
+    { where: t(AXIS[axis]), what: t(what, params) },
+  );
 }
 
 const SHAPE: Record<Shape, LocaleText> = {
@@ -163,21 +171,23 @@ const TURN: readonly LocaleText[] = [
   { en: "pointing up left", vi: "chỉ lên bên trái" },
 ];
 
-const figureText = (p: Figure, locale: Locale): string =>
+const figureText = (p: Figure, t: Translate): string =>
   [
-    `${p.count === undefined ? "" : `${p.count} × `}${SHAPE[p.shape][locale]}`,
-    p.size !== undefined && SIZE[p.size]?.[locale],
-    p.fill !== undefined && FILL[p.fill]?.[locale],
-    p.turn !== undefined && TURN[p.turn]?.[locale],
+    `${p.count === undefined ? "" : `${p.count} × `}${t(SHAPE[p.shape])}`,
+    ...[
+      p.size !== undefined && SIZE[p.size],
+      p.fill !== undefined && FILL[p.fill],
+      p.turn !== undefined && TURN[p.turn],
+    ].map((text) => text && t(text)),
   ]
     .filter(Boolean)
     .join(", ");
 
 /** A picture for screen readers: "triangle, half filled". */
-export function pictureText(p: Picture, locale: Locale): string {
-  if (typeof p !== "string") return figureText(p, locale);
-  const on = [...p].flatMap((c, i) => (c === "*" ? [i + 1] : [])).join(", ");
-  if (locale === "vi")
-    return on ? `chấm được tô: ${on}` : "không chấm nào được tô";
-  return on ? `filled dots: ${on}` : "no dot filled";
+export function pictureText(p: Picture, t: Translate): string {
+  if (typeof p !== "string") return figureText(p, t);
+  const list = [...p].flatMap((c, i) => (c === "*" ? [i + 1] : [])).join(", ");
+  return list
+    ? t({ en: "filled dots: {list}", vi: "chấm được tô: {list}" }, { list })
+    : t({ en: "no dot filled", vi: "không chấm nào được tô" });
 }

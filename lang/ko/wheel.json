@@ -1,0 +1,11 @@
+{
+  "wheel.board|Turntable board. Arrow keys or W, A, S, D walk one step; {keys} turns a turntable a quarter; Backspace takes it back.": "\"회전판\" 보드예요. 방향키나 W, A, S, D 키로 한 걸음 걷고, {keys} 키로 회전판을 90도 돌리고, Backspace로 되돌려요.",
+  "wheel.walk|Walked. {at}": "걸었어요. {at}",
+  "wheel.gem|Took a gem, {n} left. {at}": "보석을 얻었어요. 남은 보석: {n}개. {at}",
+  "wheel.turn|Turned turntable {n}. {at}": "{n}번 회전판을 돌렸어요. {at}",
+  "wheel.at|Row {row}, column {col}, height {z}.": "{row}행 {col}열, 높이 {z}.",
+  "Turn the turntable of that number": "그 번호의 회전판 돌리기",
+  "Turn the turntable to make a way. Reach the flag.": "회전판을 돌려 길을 만드세요. 깃발까지 가세요.",
+  "Turn the turntables to make a way. Take both gems, then reach the flag.": "회전판을 돌려 길을 만드세요. 보석 두 개를 모두 모은 다음 깃발까지 가세요.",
+  "Turn the turntable to make a way. Take the gem, then reach the flag.": "회전판을 돌려 길을 만드세요. 보석을 얻은 다음 깃발까지 가세요."
+}

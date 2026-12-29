@@ -1,0 +1,17 @@
+{
+  "lift.board|Lifts board. Arrow keys or W, A, S, D walk one step and push; Backspace takes your last move back.": "Bord van Liften. Met de pijltjestoetsen of W, A, S, D loop je één stap en duw je; Backspace neemt je laatste zet terug.",
+  "lift.walk|Walked.": "Gelopen.",
+  "lift.push|Pushed crate {n}.": "Krat {n} geduwd.",
+  "lift.p.up|The lifts with a diamond went up.": "De liften met een ruit gingen omhoog.",
+  "lift.p.down|The lifts with a diamond went down.": "De liften met een ruit gingen omlaag.",
+  "lift.q.up|The lifts with a ring went up.": "De liften met een ring gingen omhoog.",
+  "lift.q.down|The lifts with a ring went down.": "De liften met een ring gingen omlaag.",
+  "lift.at|You: row {row}, column {col}, height {z}.": "Jij: rij {row}, kolom {col}, hoogte {z}.",
+  "On a plate you hold up the lifts with its sign.": "Op een plaat houd je de liften met hetzelfde teken omhoog.",
+  "Step off the plate, and they sink again.": "Stap van de plaat af en ze zakken weer.",
+  "A crate on the plate holds them up for you.": "Een krat op de plaat houdt ze voor je omhoog.",
+  "First you step, then the lifts move, you with them.": "Eerst stap jij, dan bewegen de liften, en jij gaat mee.",
+  "Each plate moves the lifts with its own sign only.": "Elke plaat beweegt alleen de liften met hetzelfde teken.",
+  "Here the lifts go up two steps at once.": "Hier gaan de liften twee treden tegelijk omhoog.",
+  "Keep something on a plate, and the lifts of its sign stay up. Reach the flag.": "Zolang er iets op een plaat staat, blijven de liften met hetzelfde teken omhoog. Bereik de vlag."
+}

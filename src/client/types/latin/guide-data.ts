@@ -1,7 +1,6 @@
 import type { Sign } from "../../../core/types/latin-sim.ts";
 import type { DemoText, KeyRow } from "../../help/script.ts";
 import type { Band } from "../../help/tap.ts";
-import type { Locale } from "../../i18n";
 
 // The pure part of the latin guide: a made-up 4 x 4 board (not a level),
 // solved but for four cells. The hand fills the two cells that a sign decides
@@ -45,9 +44,10 @@ export const BANDS: readonly Band[] = LIT.map(({ from, to }) => ({
 }));
 
 /** The small tag shown with each band. */
-export const UNIT_LABEL: Record<Locale, Record<Unit, string>> = {
-  en: { row: "Row", col: "Column", sign: "Sign" },
-  vi: { row: "Hàng", col: "Cột", sign: "Dấu" },
+export const UNIT_LABEL: Record<Unit, DemoText> = {
+  row: { en: "Row", vi: "Hàng" },
+  col: { en: "Column", vi: "Cột" },
+  sign: { en: "Sign", vi: "Dấu" },
 };
 
 /** The instruction: one short sentence under the demo. */

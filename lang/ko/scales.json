@@ -1,0 +1,17 @@
+{
+  "scales.board|Weights board. A letter picks a weight, arrow keys choose a pan, Enter puts it there, Delete takes it off; Backspace undoes.": "\"저울 맞추기\" 보드예요. 글자 키로 추를 고르고, 방향키로 접시를 고르고, Enter로 놓고, Delete로 빼고, Backspace로 되돌려요.",
+  "scales.sums|Scale {i}: {l} on the left, {r} on the right.": "{i}번 저울: 왼쪽 {l}, 오른쪽 {r}.",
+  "scales.at|Weight {n}: scale {i}, {pan} pan.": "무게가 {n}인 추: {i}번 저울, {pan} 접시.",
+  "scales.L|left": "왼쪽",
+  "scales.R|right": "오른쪽",
+  "scales.back|The rest could not be balanced around that weight, so the hint took it off.": "그 추를 거기 두면 나머지로 수평을 맞출 수 없어서 힌트가 그 추를 뺐어요.",
+  "scales.other|The hint took a weight off to try another way.": "다른 방법을 해 보려고 힌트가 추 하나를 뺐어요.",
+  "Drag a weight onto a pan, or tap it, then the pan.": "추를 접시로 드래그하거나, 추를 누른 다음 접시를 누르세요.",
+  "The heavier side goes down. Each number below is a total.": "무거운 쪽이 내려가요. 아래 숫자는 무게의 합계예요.",
+  "Use every weight, and make every scale level.": "추를 모두 써서 모든 저울을 수평으로 맞추세요.",
+  "Pick the weight with that letter": "그 글자의 추 고르기",
+  "Choose a pan": "접시 고르기",
+  "Put the weight there": "추 놓기",
+  "Take the picked weight off": "고른 추 빼기",
+  "Use every weight to level all the scales.": "추를 모두 써서 모든 저울을 수평으로 맞추세요."
+}

@@ -90,6 +90,6 @@ describe("sudoku6 guide data", () => {
   it("says it in one short sentence, and tags each band", () => {
     expect(checkText(TEXT)).toEqual([]);
     for (const l of ["en", "vi"] as const)
-      for (const f of FILLS) expect(UNIT_LABEL[l][f.unit]).not.toBe("");
+      for (const f of FILLS) expect(UNIT_LABEL[f.unit][l]).not.toBe("");
   });
 });

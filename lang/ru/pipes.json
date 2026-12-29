@@ -1,0 +1,19 @@
+{
+  "pipes.board|Pipes board": "Поле \"Трубы\"",
+  "pipes.cell|Row {row}, column {col}, open {sides}": "Ряд {row}, столбец {col}, открыто {sides}",
+  "pipes.side0|up": "вверх",
+  "pipes.side1|right": "вправо",
+  "pipes.side2|down": "вниз",
+  "pipes.side3|left": "влево",
+  "pipes.source|source": "источник",
+  "pipes.wet|has water": "с водой",
+  "pipes.dry|dry": "без воды",
+  "pipes.leak|leaks": "протекает",
+  "pipes.count|{n} of {total} tiles have water": "Плиток с водой: {n} из {total}",
+  "Water runs where two open ends meet.": "Вода течёт там, где встречаются два открытых конца.",
+  "A red dot is a leak: that end meets nothing.": "Красная точка показывает течь: этот конец ни с чем не соединён.",
+  "Tap a tile to turn it. Bring water to every tile.": "Нажми на плитку, чтобы повернуть её. Проведи воду ко всем плиткам.",
+  "Move between tiles": "Переходить по плиткам",
+  "Turn the tile": "Повернуть плитку",
+  "Turn the pipes until water reaches every tile and no end is left open.": "Поворачивай трубы, пока вода не дойдёт до каждой плитки и не останется открытых концов."
+}

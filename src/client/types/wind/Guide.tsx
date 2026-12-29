@@ -104,41 +104,37 @@ function Strip({ rule }: { rule: Rule }) {
   );
 }
 
-const lessonOf = (lesson: Lesson, locale: GuideProps["locale"]) => (
+const lessonOf = (lesson: Lesson, t: GuideProps["t"]) => (
   <>
     <div class="demo">
       {/* A new demo per tab: it starts from the beginning */}
       <Demo key={lesson.name.en} lesson={lesson} />
-      <p class="demo-text">{lesson.text[locale]}</p>
+      <p class="demo-text">{t(lesson.text)}</p>
     </div>
     <ul class="guide-rules isog-rules">
       {lesson.rules.map((rule) => (
-        <RuleRow key={rule.text.en} text={rule.text[locale]}>
+        <RuleRow key={rule.text.en} text={t(rule.text)}>
           <Strip rule={rule} />
         </RuleRow>
       ))}
-      <RuleRow text={TURN_BOARD[locale]} isWide={lesson.rules.length % 2 === 0}>
+      <RuleRow text={t(TURN_BOARD)} isWide={lesson.rules.length % 2 === 0}>
         <TurnSigns />
       </RuleRow>
     </ul>
   </>
 );
 
-export default function WindGuide({ locale, data }: GuideProps) {
+export default function WindGuide({ t, data }: GuideProps) {
   const lessons = useMemo(
     () => lessonsOf((parseCliff(data)?.still.length ?? 1) > 0),
     [data],
   );
   const [first] = lessons;
   if (!first) return null;
-  if (lessons.length === 1) return lessonOf(first, locale);
+  if (lessons.length === 1) return lessonOf(first, t);
   return (
-    <GuideTabs
-      id="windg"
-      names={lessons.map(({ name }) => name)}
-      locale={locale}
-    >
-      {(on) => lessonOf(lessons[on] ?? first, locale)}
+    <GuideTabs id="windg" names={lessons.map(({ name }) => name)} t={t}>
+      {(on) => lessonOf(lessons[on] ?? first, t)}
     </GuideTabs>
   );
 }

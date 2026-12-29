@@ -1,0 +1,18 @@
+{
+  "sums.board|Sum Hunt board": "Papan Buru Jumlah",
+  "sums.cell|Row {row}, column {col}, digit {n}": "Baris {row}, kolom {col}, digit {n}",
+  "sums.in|in {n} found": "dalam {n} persegi panjang yang ditemukan",
+  "sums.anchor|first corner": "sudut pertama",
+  "sums.target|Target": "Target",
+  "sums.left|{n} left to find": "Cari {n} lagi",
+  "sums.leftOne|1 left to find": "Cari 1 lagi",
+  "sums.all|All found": "Semua ditemukan",
+  "sums.sum|Sum: {n}": "Jumlah: {n}",
+  "Find every rectangle whose digits add up to the target": "Temukan semua persegi panjang yang jumlah digitnya sama dengan target",
+  "One cell on its own counts too": "Satu petak saja juga dihitung",
+  "Rectangles may share cells": "Persegi panjang boleh berbagi petak",
+  "A wrong one shows its sum, then goes away": "Yang salah menampilkan jumlahnya, lalu hilang",
+  "Drag to outline a rectangle; tap for a single cell.": "Seret untuk membuat persegi panjang; ketuk untuk satu petak.",
+  "Take back the last one found": "Urungkan temuan terakhir",
+  "Find every rectangle whose digits add up to the target.": "Temukan semua persegi panjang yang jumlah digitnya sama dengan target."
+}

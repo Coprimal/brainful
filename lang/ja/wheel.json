@@ -1,0 +1,11 @@
+{
+  "wheel.board|Turntable board. Arrow keys or W, A, S, D walk one step; {keys} turns a turntable a quarter; Backspace takes it back.": "「回転台」の盤面です。矢印キーかW、A、S、Dキーで1歩進みます。{keys}キーで回転台を90度回します。Backspaceで1手戻します。",
+  "wheel.walk|Walked. {at}": "進みました。{at}",
+  "wheel.gem|Took a gem, {n} left. {at}": "宝石を取りました。残りは{n}個です。{at}",
+  "wheel.turn|Turned turntable {n}. {at}": "回転台{n}を回しました。{at}",
+  "wheel.at|Row {row}, column {col}, height {z}.": "{row}行目、{col}列目、高さ{z}。",
+  "Turn the turntable of that number": "その番号の回転台を回す",
+  "Turn the turntable to make a way. Reach the flag.": "回転台を回して道をつくり、旗まで進みましょう。",
+  "Turn the turntables to make a way. Take both gems, then reach the flag.": "回転台を回して道をつくります。宝石を2つとも取ってから、旗まで進みましょう。",
+  "Turn the turntable to make a way. Take the gem, then reach the flag.": "回転台を回して道をつくります。宝石を取ってから、旗まで進みましょう。"
+}

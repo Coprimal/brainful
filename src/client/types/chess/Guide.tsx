@@ -3,7 +3,7 @@ import { useId } from "preact/hooks";
 import type { ChessData } from "../../../core/types/chess-sim.ts";
 import { TapDemo } from "../../help/TapDemo";
 import { usePopover } from "../../help/usePopover";
-import type { Locale } from "../../i18n";
+import type { Translate } from "../../i18n";
 import { Icon } from "../../ui/Icon";
 import type { GuideProps } from "../registry";
 import {
@@ -204,7 +204,7 @@ function Reach({ rows }: { rows: string[] }) {
 }
 
 /** A link that opens the pictures of how the pieces move. */
-function Moves({ locale, data }: { locale: Locale; data?: ChessData }) {
+function Moves({ t, data }: { t: Translate; data?: ChessData }) {
   const { open, toggle, button, pop } = usePopover();
   const id = useId();
   const pieces = PIECES.filter(({ of }) => hasPiece(data, of));
@@ -220,7 +220,7 @@ function Moves({ locale, data }: { locale: Locale; data?: ChessData }) {
         aria-controls={id}
         onClick={toggle}
       >
-        {MOVES[locale]}
+        {t(MOVES)}
       </button>
       {open && (
         <div ref={pop} id={id} class="help-pop">
@@ -228,7 +228,7 @@ function Moves({ locale, data }: { locale: Locale; data?: ChessData }) {
             {pieces.map(({ name, rows }) => (
               <li key={name.en}>
                 <Reach rows={rows} />
-                <span>{name[locale]}</span>
+                <span>{t(name)}</span>
               </li>
             ))}
           </ul>
@@ -238,11 +238,11 @@ function Moves({ locale, data }: { locale: Locale; data?: ChessData }) {
   );
 }
 
-export default function ChessGuide({ locale, data }: GuideProps) {
+export default function ChessGuide({ t, data }: GuideProps) {
   const level = data as ChessData | undefined;
   return (
     <>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS} bands={RESTS}>
+      <TapDemo t={t} text={TEXT} taps={TAPS} bands={RESTS}>
         <Demo />
       </TapDemo>
       <ul class="guide-rules">
@@ -264,12 +264,12 @@ export default function ChessGuide({ locale, data }: GuideProps) {
                   </>
                 )}
               </span>
-              <span>{text[locale]}</span>
+              <span>{t(text)}</span>
             </li>
           ),
         )}
       </ul>
-      <Moves locale={locale} data={level} />
+      <Moves t={t} data={level} />
     </>
   );
 }

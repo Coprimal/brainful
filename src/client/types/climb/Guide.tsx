@@ -87,20 +87,20 @@ function Strip({ rule }: { rule: Rule }) {
   );
 }
 
-export default function ClimbGuide({ locale }: GuideProps) {
+export default function ClimbGuide({ t }: GuideProps) {
   return (
     <>
       <div class="demo">
         <Demo />
-        <p class="demo-text">{TEXT[locale]}</p>
+        <p class="demo-text">{t(TEXT)}</p>
       </div>
       <ul class="guide-rules isog-rules">
         {RULES.map((rule) => (
-          <RuleRow key={rule.text.en} text={rule.text[locale]}>
+          <RuleRow key={rule.text.en} text={t(rule.text)}>
             <Strip rule={rule} />
           </RuleRow>
         ))}
-        <RuleRow text={TURN[locale]} isWide>
+        <RuleRow text={t(TURN)} isWide>
           <TurnSigns />
         </RuleRow>
       </ul>

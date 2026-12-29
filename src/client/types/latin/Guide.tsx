@@ -71,15 +71,15 @@ const BAND_CELLS = LIT.map(({ unit, from, to }) => {
   return FILLS.slice(from, to + 1);
 });
 
-export default function LatinGuide({ locale }: GuideProps) {
+export default function LatinGuide({ t }: GuideProps) {
   return (
     <>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS} bands={BANDS}>
+      <TapDemo t={t} text={TEXT} taps={TAPS} bands={BANDS}>
         <div class="lag">
           <div class="lag-tags">
             {LIT.map(({ unit }, k) => (
               <span key={unit} class="lag-tag" data-band={String(k)}>
-                {UNIT_LABEL[locale][unit]}
+                {t(UNIT_LABEL[unit])}
               </span>
             ))}
           </div>
@@ -128,7 +128,7 @@ export default function LatinGuide({ locale }: GuideProps) {
                 <SignMark s={{ x: 0, y: 0, side: "r", kind }} />
               </Grid>
             </span>
-            <span>{text[locale]}</span>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>

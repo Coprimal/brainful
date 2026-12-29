@@ -1,0 +1,10 @@
+{
+  "push.board|Crates board. Arrow keys or W, A, S, D walk one step and push a crate ahead; Backspace takes it back.": "\"상자 밀기\" 보드예요. 방향키나 W, A, S, D 키로 한 걸음 걷고 앞에 있는 상자를 밀어요. Backspace로 되돌려요.",
+  "push.count|{n} of {total} crates on a spot": "표시된 자리에 있는 상자: {total}개 중 {n}개",
+  "push.back|The way on from there is unclear, so the hint went back to an earlier step.": "거기서 어떻게 이어 갈지 분명하지 않아서 힌트가 이전 걸음으로 되돌아갔어요.",
+  "push.dead|No way to finish from here. Undo or reset.": "여기서는 끝낼 수 없어요. 되돌리거나 초기화하세요.",
+  "Two crates in a row do not move.": "상자 두 개가 붙어 있으면 한꺼번에 밀 수 없어요.",
+  "A crate against a wall does not move.": "벽에 막힌 상자는 밀 수 없어요.",
+  "Push every crate onto a spot. You cannot pull.": "모든 상자를 표시된 자리로 밀어 넣으세요. 당길 수는 없어요.",
+  "Push every crate onto a marked spot.": "모든 상자를 표시된 자리로 밀어 넣으세요."
+}

@@ -1,0 +1,11 @@
+{
+  "patch.board|Shapes board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "「かたちパズル」の盤面です。数字キーでピースを選び、Rキーで回し、矢印キーで動かし、Enterで置き、Deleteで外します。Backspaceで元に戻します。",
+  "patch.count|{n} of {total} pieces in place": "置いたピース：{total}個中{n}個",
+  "patch.at|Piece {k}, row {row}, column {col}": "ピース{k}、{row}行目、{col}列目",
+  "patch.fits|fits": "置けます",
+  "patch.not|does not fit": "置けません",
+  "patch.back|The rest could not be filled around that piece, so the hint took it off.": "そのピースがあると残りをうめられないので、ヒントで外しました。",
+  "patch.other|The hint took a piece off to try another way.": "別の方法を試すため、ヒントでピースを1つ外しました。",
+  "Fill the whole shape. Pieces never overlap.": "図形をすき間なくうめます。ピースは重ねられません。",
+  "Fill the whole shape with the pieces.": "ピースを使って、図形をすき間なくうめましょう。"
+}

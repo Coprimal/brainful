@@ -13,6 +13,8 @@ export type Rating = {
   difficulty: Difficulty;
   score: number;
   reason: LocaleText;
+  /** What goes in the `{places}` of the reason. */
+  params?: Readonly<Record<string, number>>;
 };
 
 /** `cuts`: the scores where medium and hard begin, each cut included. */
@@ -20,9 +22,10 @@ export function rateBy(
   score: number,
   cuts: readonly [medium: number, hard: number],
   reason: LocaleText,
+  params?: Rating["params"],
 ): Rating {
   const kept = Math.min(100, Math.max(0, score));
   const [medium, hard] = cuts;
   const difficulty = kept >= hard ? "hard" : kept >= medium ? "medium" : "easy";
-  return { difficulty, score: kept, reason };
+  return { difficulty, score: kept, reason, params };
 }

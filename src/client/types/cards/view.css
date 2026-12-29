@@ -31,7 +31,8 @@
   display: flex;
   align-items: flex-start;
   gap: var(--space-2);
-  padding: 1px var(--space-2) 1px 2px;
+  padding-block: 1px;
+  padding-inline: 2px var(--space-2);
   border-radius: var(--radius-sm);
   color: var(--board-ink);
   transition:

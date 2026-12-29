@@ -1,6 +1,5 @@
 import type { DemoText, KeyRow } from "../../help/script.ts";
 import type { Band } from "../../help/tap.ts";
-import type { Locale } from "../../i18n";
 
 // The pure part of the sudoku6 guide: a made-up board (not a level), solved
 // but for three cells, each the only empty cell of its row, its column or its
@@ -37,9 +36,10 @@ export const BANDS: readonly Band[] = FILLS.map((_, k) => ({
 }));
 
 /** The small tag shown with each band. */
-export const UNIT_LABEL: Record<Locale, Record<Unit, string>> = {
-  en: { row: "Row", col: "Column", box: "Box" },
-  vi: { row: "Hàng", col: "Cột", box: "Khối" },
+export const UNIT_LABEL: Record<Unit, DemoText> = {
+  row: { en: "Row", vi: "Hàng" },
+  col: { en: "Column", vi: "Cột" },
+  box: { en: "Box", vi: "Khối" },
 };
 
 /** The instruction: one short sentence under the demo. */

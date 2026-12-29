@@ -1,0 +1,18 @@
+{
+  "sums.board|Sum Hunt board": "\"합 찾기\" 보드",
+  "sums.cell|Row {row}, column {col}, digit {n}": "{row}행 {col}열, 숫자 {n}",
+  "sums.in|in {n} found": "찾은 직사각형 {n}개에 포함",
+  "sums.anchor|first corner": "첫 모서리",
+  "sums.target|Target": "목표 합",
+  "sums.left|{n} left to find": "남은 직사각형: {n}개",
+  "sums.leftOne|1 left to find": "남은 직사각형: 1개",
+  "sums.all|All found": "모두 찾음",
+  "sums.sum|Sum: {n}": "합: {n}",
+  "Find every rectangle whose digits add up to the target": "숫자의 합이 목표 합과 같은 직사각형을 모두 찾으세요",
+  "One cell on its own counts too": "한 칸만으로도 돼요",
+  "Rectangles may share cells": "직사각형끼리 칸이 겹쳐도 돼요",
+  "A wrong one shows its sum, then goes away": "틀린 직사각형은 합을 보여 준 뒤 사라져요",
+  "Drag to outline a rectangle; tap for a single cell.": "드래그해서 직사각형을 그리세요. 한 칸은 누르면 돼요.",
+  "Take back the last one found": "마지막으로 찾은 것 되돌리기",
+  "Find every rectangle whose digits add up to the target.": "숫자의 합이 목표 합과 같은 직사각형을 모두 찾으세요."
+}

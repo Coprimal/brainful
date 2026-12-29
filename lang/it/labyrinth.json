@@ -1,0 +1,15 @@
+{
+  "labyrinth.board|Classic Maze board. Arrow keys or W, A, S, D draw the line; going back rubs it out; Backspace takes back the last move.": "Tabellone di Labirinto classico. I tasti freccia o W, A, S, D disegnano la linea; tornando indietro la linea si cancella; Backspace annulla l'ultima mossa.",
+  "labyrinth.at|Row {row}, column {col}. Open: {open}.": "Riga {row}, colonna {col}. Aperto: {open}.",
+  "labyrinth.U|up": "su",
+  "labyrinth.R|right": "a destra",
+  "labyrinth.D|down": "giù",
+  "labyrinth.L|left": "a sinistra",
+  "Draw a line through the maze, from the entrance to the exit.": "Disegna una linea nel labirinto, dall'ingresso all'uscita.",
+  "Go in where an arrow points in, out where one points out.": "Entra dove una freccia punta dentro, esci dove una punta fuori.",
+  "Walls stop you. There is exactly one way through.": "I muri ti fermano. C'è un solo percorso possibile.",
+  "A dead end? Go back, and the line rubs itself out.": "Un vicolo cieco? Torna indietro e la linea si cancella da sola.",
+  "Tap a cell straight ahead to go there at once.": "Tocca una casella in linea retta per arrivarci subito.",
+  "One step; hold to go on": "Fare un passo; tenere premuto per continuare",
+  "Find the way from the entrance to the exit.": "Trova il percorso dall'ingresso all'uscita."
+}

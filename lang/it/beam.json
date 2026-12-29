@@ -1,0 +1,17 @@
+{
+  "beam.board|Light Beam board. Arrow keys choose a pillar, Enter turns it.": "Tabellone di Raggio di luce. I tasti freccia scelgono un pilastro, Enter lo gira.",
+  "beam.at|Pillar in row {row}, column {col}.": "Pilastro in riga {row}, colonna {col}.",
+  "beam.lit|Crystals lit: {lit} of {all}.": "Cristalli illuminati: {lit} su {all}.",
+  "Turn the pillars until the light reaches every crystal.": "Gira i pilastri fino a portare la luce a tutti i cristalli.",
+  "Light goes into a tube and comes out of its other end.": "La luce entra in un tubo ed esce dall'altro capo.",
+  "A mirror bends light too; an upright one on both sides.": "Anche uno specchio devia la luce; se è verticale, su entrambi i lati.",
+  "A tube's side and a mirror's wooden back stop the light.": "Il lato di un tubo e il retro in legno di uno specchio fermano la luce.",
+  "A tap turns the whole pillar, with everything on it.": "Un tocco gira l'intero pilastro, con tutto ciò che ha sopra.",
+  "Light up every crystal; the light goes on through it.": "Illumina ogni cristallo; la luce lo attraversa e prosegue.",
+  "A faint line is light behind something or inside a tube.": "Una linea sbiadita è luce dietro qualcosa o dentro un tubo.",
+  "Turn the board to look behind a pillar.": "Gira il tabellone per guardare dietro un pilastro.",
+  "Choose a pillar": "Scegliere un pilastro",
+  "Turn the pillar": "Girare il pilastro",
+  "Turn the pillars until the light reaches the crystal.": "Gira i pilastri fino a portare la luce al cristallo.",
+  "Turn the pillars until the light reaches both crystals.": "Gira i pilastri fino a portare la luce a entrambi i cristalli."
+}

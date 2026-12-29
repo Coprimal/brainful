@@ -94,7 +94,7 @@ const Signs = () => (
   </svg>
 );
 
-export default function TetraGuide({ locale }: GuideProps) {
+export default function TetraGuide({ t }: GuideProps) {
   const rows: readonly (readonly [keyof typeof RULES, JSX.Element])[] = [
     ["tip", <Turning key="tip" grip="0t" on={TIP} />],
     ["row", <Turning key="row" grip="0r" on={ROW} />],
@@ -151,11 +151,11 @@ export default function TetraGuide({ locale }: GuideProps) {
           frames={FRAMES}
           width={210}
         />
-        <p class="demo-text">{TEXT[locale]}</p>
+        <p class="demo-text">{t(TEXT)}</p>
       </div>
       <ul class="guide-rules isog-rules">
         {rows.map(([name, picture]) => (
-          <RuleRow key={name} text={RULES[name][locale]}>
+          <RuleRow key={name} text={t(RULES[name])}>
             {picture}
           </RuleRow>
         ))}

@@ -1,0 +1,22 @@
+{
+  "shadow.board|Shadows board. Arrow keys choose a tower, Enter adds a cube, a digit sets the height, Backspace takes one cube away.": "Поле \"Тени\". Стрелки выбирают башню, Enter добавляет кубик, цифра задаёт высоту, Backspace убирает один кубик.",
+  "shadow.count|Cubes: {now} / {goal}": "Кубики: {now} / {goal}",
+  "shadow.over.one|Both shadows fit. Now do it with 1 cube fewer.": "Обе тени подходят. Теперь то же самое, но кубиков на 1 меньше.",
+  "shadow.over.other|Both shadows fit. Now do it with {n} cubes fewer.": "Обе тени подходят. Теперь то же самое, но кубиков на {n} меньше.",
+  "shadow.at|Row {row}, column {col}: {h}.": "Ряд {row}, столбец {col}: {h}.",
+  "shadow.empty|stays empty": "остаётся пустой",
+  "shadow.wants|Its row wants {side}, its column {front}.": "Для ряда нужна высота {side}, для столбца {front}.",
+  "Stack cubes until both shadows fill their outlines.": "Ставь кубики друг на друга, пока обе тени не заполнят свои контуры.",
+  "The tallest tower of a line makes its shadow, on both walls.": "На обеих стенах тень каждой линии даёт её самая высокая башня.",
+  "Tap a tower for one more cube; a full one starts over.": "Нажми на башню, чтобы добавить кубик. Полная начнёт снова с одного.",
+  "Hold a tower, or Shift-click it, to take a cube away.": "Удерживай башню или нажми на неё с Shift, чтобы убрать кубик.",
+  "Each tower keeps one cube or more; bare floor stays bare.": "В каждой башне остаётся хотя бы один кубик, а пустой пол остаётся пустым.",
+  "Use exactly as many cubes as the number above asks for.": "Кубиков нужно ровно столько, сколько указано сверху.",
+  "The small plan shows each tower's height. Tap it too.": "Маленький план показывает высоту башен. На него тоже можно нажимать.",
+  "Turn the board to look behind tall towers.": "Поворачивай поле, чтобы заглянуть за высокие башни.",
+  "Choose a tower": "Выбрать башню",
+  "Add a cube": "Добавить кубик",
+  "Set the tower's height": "Задать высоту башни",
+  "Take one cube away": "Убрать один кубик",
+  "Stack cubes until both shadows fill their outlines, with as few cubes as possible.": "Ставь кубики друг на друга, пока обе тени не заполнят свои контуры. Кубиков возьми как можно меньше."
+}

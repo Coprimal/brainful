@@ -83,12 +83,12 @@ const Strip = ({ children }: { children: ComponentChildren }) => (
   </span>
 );
 
-export default function MinesGuide({ locale }: GuideProps) {
+export default function MinesGuide({ t }: GuideProps) {
   return (
     <>
       <div class="demo">
         <Demo />
-        <p class="demo-text">{TEXT[locale]}</p>
+        <p class="demo-text">{t(TEXT)}</p>
       </div>
       <ul class="guide-rules">
         <li>
@@ -102,7 +102,7 @@ export default function MinesGuide({ locale }: GuideProps) {
               ))}
             </Patch>
           </Strip>
-          <span>{RULES.number[locale]}</span>
+          <span>{t(RULES.number)}</span>
         </li>
         <li>
           <Strip>
@@ -120,7 +120,7 @@ export default function MinesGuide({ locale }: GuideProps) {
               ))}
             </Patch>
           </Strip>
-          <span>{RULES.safe[locale]}</span>
+          <span>{t(RULES.safe)}</span>
         </li>
         <li>
           <Strip>
@@ -132,7 +132,7 @@ export default function MinesGuide({ locale }: GuideProps) {
               ))}
             </Patch>
           </Strip>
-          <span>{RULES.blank[locale]}</span>
+          <span>{t(RULES.blank)}</span>
         </li>
         <li>
           <Strip>
@@ -144,7 +144,7 @@ export default function MinesGuide({ locale }: GuideProps) {
               </At>
             </Patch>
           </Strip>
-          <span>{RULES.flag[locale]}</span>
+          <span>{t(RULES.flag)}</span>
         </li>
         <li>
           <Strip>
@@ -155,7 +155,7 @@ export default function MinesGuide({ locale }: GuideProps) {
               </At>
             </Patch>
           </Strip>
-          <span>{RULES.mine[locale]}</span>
+          <span>{t(RULES.mine)}</span>
         </li>
       </ul>
     </>

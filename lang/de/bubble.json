@@ -1,0 +1,18 @@
+{
+  "bubble.board|Bubbles board. Arrow keys or W, A, S, D walk one step and push; {keys} blows or pops the bubble of a crate; Backspace takes it back.": "Spielfeld \"Seifenblasen\". Mit den Pfeiltasten oder W, A, S, D gehst du einen Schritt und schiebst; mit {keys} pustest du die Blase einer Kiste auf oder lässt sie platzen; Backspace nimmt den letzten Zug zurück.",
+  "bubble.walk|Walked. {at}": "Gegangen. {at}",
+  "bubble.push|Pushed crate {n}. {at}": "Kiste {n} geschoben. {at}",
+  "bubble.up|Crate {n} went up in a bubble. {at}": "Kiste {n} ist in einer Blase aufgestiegen. {at}",
+  "bubble.pop|The bubble popped, crate {n} is down. {at}": "Die Blase ist geplatzt, Kiste {n} ist unten. {at}",
+  "bubble.held|Another crate on top holds this one down.": "Auf dieser Kiste steht eine andere und hält sie unten.",
+  "bubble.last|The bubble can't pop: a crate stands on it.": "Die Blase kann nicht platzen: Eine Kiste steht darauf.",
+  "bubble.at|You: row {row}, column {col}, height {z}.": "Du: Zeile {row}, Spalte {col}, Höhe {z}.",
+  "Stand on a crate and you go up and down with it.": "Stehst du auf einer Kiste, geht es mit ihr hinauf und hinunter.",
+  "Crate beside you: tap its top to walk, its side to lift.": "Kiste neben dir: Tippe zum Gehen auf ihre Oberseite, zum Heben auf ihre Seite.",
+  "A burst sign on its side: tap there to pop the bubble.": "Zeichen mit Strahlen an der Seite: Tippe darauf, und die Blase platzt.",
+  "Nobody can walk under a crate in the air.": "Unter einer schwebenden Kiste kommt niemand durch.",
+  "There is only one bubble. A new one pops the last.": "Es gibt nur eine Blase. Eine neue lässt die alte platzen.",
+  "No sign: another crate holds it, it can't rise or drop.": "Kiste ohne Zeichen: Eine andere steht darauf, sie kann weder steigen noch fallen.",
+  "Blow or pop that crate's bubble": "Die Blase dieser Kiste aufpusten oder platzen lassen",
+  "Lift the crates with a bubble, push them and climb them. Reach the flag.": "Hebe die Kisten mit einer Blase, schiebe sie und klettere hinauf. Erreiche die Fahne."
+}

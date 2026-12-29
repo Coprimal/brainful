@@ -1,0 +1,15 @@
+{
+  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "Поле \"Сдвиг рядов\". Стрелки двигают рамку, вместе с Shift они сдвигают её ряд или столбец. Backspace отменяет последний сдвиг.",
+  "shift.at|row {row}, column {col}": "ряд {row}, столбец {col}",
+  "shift.r|Push row {i} right": "Сдвинуть ряд {i} вправо",
+  "shift.l|Push row {i} left": "Сдвинуть ряд {i} влево",
+  "shift.d|Push column {i} down": "Сдвинуть столбец {i} вниз",
+  "shift.u|Push column {i} up": "Сдвинуть столбец {i} вверх",
+  "What goes out on one side comes back on the other.": "Что уходит с одной стороны, возвращается с другой.",
+  "Or tap an arrow: the line moves one cell that way.": "Или нажми на стрелку: линия сдвинется в ту сторону на клетку.",
+  "Drag a row or a column. Make the board match the goal.": "Тяни ряд или столбец. Поле должно совпасть с целью.",
+  "Move the frame": "Передвинуть рамку",
+  "Push its row or column": "Сдвинуть её ряд или столбец",
+  "Take the last push back": "Отменить последний сдвиг",
+  "Push rows and columns until they match the goal.": "Сдвигай ряды и столбцы, пока поле не совпадёт с целью."
+}

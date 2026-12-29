@@ -1,0 +1,17 @@
+{
+  "rails.board|On Rails board. Arrow keys or W, A, S, D walk one step; {keys} sends a block to the other end of its rail; Backspace takes it back.": "Tabuleiro Nos trilhos. As setas ou W, A, S e D andam um passo; {keys} para levar um bloco até a outra ponta do trilho; Backspace desfaz.",
+  "rails.walk|Walked. {at}": "Você andou. {at}",
+  "rails.gem|Took a gem, {n} left. {at}": "Você pegou uma gema. Gemas restantes: {n}. {at}",
+  "rails.move|Block {n} moved. {at}": "O bloco {n} se moveu. {at}",
+  "rails.stuck|Block {n} can't start: something is in its way.": "O bloco {n} não sai do lugar: há algo no caminho.",
+  "rails.at|Row {row}, column {col}, height {z}.": "Linha {row}, coluna {col}, altura {z}.",
+  "Move the blocks along their rails, and reach the flag.": "Mova os blocos pelos trilhos e chegue à bandeira.",
+  "Tap a block beside you to step onto it.": "Toque em um bloco ao seu lado para subir nele.",
+  "To send a block beside you, tap its rail.": "Para mover um bloco ao seu lado, toque no trilho dele.",
+  "It stays if another block or you are in its way.": "Ele fica parado se outro bloco ou você estiver no caminho.",
+  "Posts and rails never stop you; a block does, even high up.": "Postes e trilhos nunca barram você; um bloco barra, mesmo lá no alto.",
+  "Move that block, even one beside you": "Mover esse bloco, mesmo ao seu lado",
+  "Ride the block along its rail to reach the flag.": "Pegue carona no bloco pelo trilho até a bandeira.",
+  "Move the blocks along their rails. Take the gem, then reach the flag.": "Mova os blocos pelos trilhos. Pegue a gema e depois chegue à bandeira.",
+  "Move the blocks along their rails. Take the gems, then reach the flag.": "Mova os blocos pelos trilhos. Pegue as gemas e depois chegue à bandeira."
+}

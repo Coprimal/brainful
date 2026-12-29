@@ -1,0 +1,12 @@
+{
+  "slide.board|Sliding tiles board. Arrow keys or W, A, S, D slide a tile that way into the gap; Backspace takes it back.": "Papan Geser Angka. Tombol panah atau W, A, S, D untuk menggeser ubin ke arah itu, ke tempat kosong; Backspace untuk mengurungkannya.",
+  "slide.state|{rows}. {n} of {total} tiles in place": "{rows}. {n} dari {total} ubin di tempatnya",
+  "slide.gap|gap": "kosong",
+  "Tap a tile further away: all up to it slide.": "Ketuk ubin yang lebih jauh: semua sampai ubin itu ikut bergeser.",
+  "A colored tile is already in its place.": "Ubin berwarna sudah di tempatnya.",
+  "Tap tiles to slide them into the gap. Put them in order.": "Ketuk ubin untuk menggesernya ke tempat kosong. Urutkan semuanya.",
+  "Slide a tile that way": "Geser ubin ke arah itu",
+  "Slide a tile too": "Juga untuk menggeser ubin",
+  "Take the last slide back": "Urungkan geseran terakhir",
+  "Slide the tiles until the numbers are in order.": "Geser ubin sampai angkanya berurutan."
+}

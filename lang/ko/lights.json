@@ -1,0 +1,23 @@
+{
+  "lights.board|Lanterns board": "\"등불\" 보드",
+  "lights.cell|Row {row}, column {col}": "{row}행 {col}열",
+  "lights.lit|lit": "켜짐",
+  "lights.dark|dark": "꺼짐",
+  "lights.goalLit|goal lit": "목표: 켜짐",
+  "lights.goalDark|goal dark": "목표: 꺼짐",
+  "lights.goal|Goal": "목표",
+  "lights.taps|Taps: {n}": "누른 횟수: {n}회",
+  "lights.left|{n} taps left": "남은 횟수: {n}회",
+  "lights.leftOne|1 tap left": "남은 횟수: 1회",
+  "lights.cap|No taps left. Undo or reset to try again.": "남은 횟수가 없어요. 되돌리거나 초기화하세요.",
+  "lights.stuck|The goal can't be reached with the taps left. Undo or reset.": "남은 횟수로는 목표를 만들 수 없어요. 되돌리거나 초기화하세요.",
+  "A tap flips a lantern and its four neighbours": "등불을 누르면 그 등불과 이웃 등불 네 개가 켜지거나 꺼져요",
+  "Light the board to match the goal": "등불을 켜고 꺼서 목표와 똑같이 만드세요",
+  "Tap a lantern to flip it and its neighbours.": "등불을 누르면 그 등불과 이웃 등불이 켜지거나 꺼져요.",
+  "Move between lanterns": "등불 사이 이동",
+  "Flip the lantern": "등불 켜고 끄기",
+  "Take the last tap back": "마지막 누르기 되돌리기",
+  "Switch every lantern off, like the picture.": "그림처럼 등불을 모두 끄세요.",
+  "Tap the lanterns until the board matches the picture, within the taps you have.": "정해진 횟수 안에 등불을 눌러 보드를 그림과 똑같이 만드세요.",
+  "Tap the lanterns until the board matches the picture.": "등불을 눌러 보드를 그림과 똑같이 만드세요."
+}

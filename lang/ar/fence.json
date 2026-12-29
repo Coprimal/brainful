@@ -1,0 +1,21 @@
+{
+  "fence.board|Loop board. Arrow keys move between cells; W, A, S, D mark the cell's top, left, bottom and right side: line, cross, empty. Backspace undoes.": "لوحة الحلقة المغلقة. مفاتيح الأسهم للتنقل بين الخانات؛ وW, A, S, D لتبديل ضلع الخانة العلوي والأيسر والسفلي والأيمن: خط، علامة ×، فارغ. وBackspace للتراجع.",
+  "fence.cell|Row {row}, column {col}": "الصف {row}، العمود {col}",
+  "fence.clue|number {n}": "العدد {n}",
+  "fence.lines|lines: {sides}": "خطوط: {sides}",
+  "fence.crosses|crosses: {sides}": "علامات ×: {sides}",
+  "fence.side0|top": "أعلى",
+  "fence.side1|right": "يمين",
+  "fence.side2|bottom": "أسفل",
+  "fence.side3|left": "يسار",
+  "fence.count|{n} of {total} numbers right": "الأعداد المكتملة: {n} من {total}",
+  "3 means three sides of that cell have a line.": "العدد 3 يعني أن ثلاثة من أضلاع خانته عليها خط.",
+  "0: no lines around it. No number: any number of lines.": "العدد 0: لا خطوط حوله. خانة بلا عدد: أي عدد من الخطوط.",
+  "Three lines at one dot is wrong: the loop never forks.": "ثلاثة خطوط عند نقطة واحدة خطأ: الحلقة لا تتفرع أبدا.",
+  "Tap a side to switch: line, ✕, empty.": "اضغط على ضلع للتبديل: خط، ✕، فارغ.",
+  "✕ is only your note for \"no line\", never needed.": "علامة ✕ مجرد ملاحظة لك تعني \"لا خط\"، وليست ضرورية أبدا.",
+  "Tap or drag between dots to draw one closed loop.": "اضغط أو اسحب بين النقاط لترسم حلقة مغلقة واحدة.",
+  "Mark the top, left, bottom, right side": "تبديل الضلع: أعلى، يسار، أسفل، يمين",
+  "Take the last mark back": "التراجع عن آخر علامة",
+  "Draw one closed loop. A number is how many sides of its cell are on it.": "ارسم حلقة مغلقة واحدة. كل عدد يبين كم ضلعا من خانته يقع على الحلقة."
+}

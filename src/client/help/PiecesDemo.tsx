@@ -11,7 +11,7 @@ import {
   SMALL,
   sizeOf,
 } from "../board/pieces.ts";
-import type { Locale } from "../i18n";
+import type { Translate } from "../i18n";
 import type { DemoTap } from "./pieces-demo.ts";
 import type { DemoText } from "./script";
 import { TapDemo } from "./TapDemo";
@@ -93,7 +93,7 @@ export function PiecesDemo({
   end,
   taps,
   bands,
-  locale,
+  t,
   text,
   checkAt = "board",
   children,
@@ -101,7 +101,7 @@ export function PiecesDemo({
   /** The steps' ids, and the bands: stable references (see TapDemo). */
   taps: readonly string[];
   bands?: readonly Band[];
-  locale: Locale;
+  t: Translate;
   text: DemoText;
   /** Where the check pops in at the end. */
   checkAt?: "board" | "tray";
@@ -111,7 +111,7 @@ export function PiecesDemo({
   const layout = layoutOf(d, 4);
   const box = `${-PAD} ${-PAD} ${layout.across + 2 * PAD} ${layout.down + 2 * PAD}`;
   return (
-    <TapDemo locale={locale} text={text} taps={taps} bands={bands}>
+    <TapDemo t={t} text={text} taps={taps} bands={bands}>
       <svg class="pieces-demo" viewBox={box} aria-hidden="true">
         <rect
           class="pieces-demo__tray"

@@ -1,0 +1,7 @@
+{
+  "sudoku6.board|Sudoku board": "لوحة سودوكو 6",
+  "Box": "المستطيل",
+  "Every row, column and 2×3 box holds 1 to 6 once.": "في كل صف وعمود ومستطيل 2×3 تظهر الأعداد من 1 إلى 6، كل عدد مرة واحدة.",
+  "Write a number": "كتابة عدد",
+  "Fill the grid so each row, column and 2×3 box holds 1 to 6 once.": "املأ اللوحة لتظهر في كل صف وعمود ومستطيل 2×3 الأعداد من 1 إلى 6، كل عدد مرة واحدة."
+}

@@ -1,0 +1,22 @@
+{
+  "shadow.board|Shadows board. Arrow keys choose a tower, Enter adds a cube, a digit sets the height, Backspace takes one cube away.": "لوحة الظلال. مفاتيح الأسهم لاختيار برج، وEnter لإضافة مكعب، والأرقام لتحديد الارتفاع، وBackspace لإزالة مكعب.",
+  "shadow.count|Cubes: {now} / {goal}": "المكعبات: {now} / {goal}",
+  "shadow.over.one|Both shadows fit. Now do it with 1 cube fewer.": "اكتمل الظلان. قلل عدد المكعبات بمقدار واحد.",
+  "shadow.over.other|Both shadows fit. Now do it with {n} cubes fewer.": "اكتمل الظلان. قلل عدد المكعبات بمقدار {n}.",
+  "shadow.at|Row {row}, column {col}: {h}.": "الصف {row}، العمود {col}: {h}.",
+  "shadow.empty|stays empty": "تبقى فارغة",
+  "shadow.wants|Its row wants {side}, its column {front}.": "يحتاج صفها إلى {side}، وعمودها إلى {front}.",
+  "Stack cubes until both shadows fill their outlines.": "كدّس المكعبات حتى يملأ الظلان إطاريهما.",
+  "The tallest tower of a line makes its shadow, on both walls.": "أعلى برج في كل صف وكل عمود يصنع الظل على الجدارين.",
+  "Tap a tower for one more cube; a full one starts over.": "اضغط على برج لإضافة مكعب؛ والبرج الممتلئ يبدأ من جديد.",
+  "Hold a tower, or Shift-click it, to take a cube away.": "اضغط مطولا على برج، أو اضغط عليه مع Shift، لإزالة مكعب.",
+  "Each tower keeps one cube or more; bare floor stays bare.": "يبقى في كل برج مكعب واحد على الأقل؛ والأرضية الفارغة تبقى فارغة.",
+  "Use exactly as many cubes as the number above asks for.": "استخدم عدد المكعبات المكتوب في الأعلى بالضبط.",
+  "The small plan shows each tower's height. Tap it too.": "يبين المخطط الصغير ارتفاع كل برج. يمكنك الضغط عليه أيضا.",
+  "Turn the board to look behind tall towers.": "أدر اللوحة لترى ما خلف الأبراج العالية.",
+  "Choose a tower": "اختيار برج",
+  "Add a cube": "إضافة مكعب",
+  "Set the tower's height": "تحديد ارتفاع البرج",
+  "Take one cube away": "إزالة مكعب",
+  "Stack cubes until both shadows fill their outlines, with as few cubes as possible.": "كدّس أقل عدد ممكن من المكعبات حتى يملأ الظلان إطاريهما."
+}

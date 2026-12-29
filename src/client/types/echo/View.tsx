@@ -351,7 +351,7 @@ function EchoBoard(props: ViewProps & { place: Place }) {
         if (e.animationName === "shake") setShake(false);
       }}
     >
-      <p class="echo__state">
+      <p class="echo__state" dir="auto">
         <span class="echo__self">
           {t("echo.self", { n: self, all: String(place.selves) })}
         </span>

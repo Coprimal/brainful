@@ -24,6 +24,7 @@ import {
 import { ruleText } from "../../src/client/types/sequence/words.ts";
 import { check, type SequenceData } from "../../src/core/types/sequence-sim.ts";
 import { fits, KINDS, type Kind } from "../../src/core/types/sequence-solve.ts";
+import { T } from "./t.ts";
 
 const LEVELS = [e01, m01, h01].map((l) => ({
   id: l.id,
@@ -130,7 +131,7 @@ describe("sequence words", () => {
       rows[kind].map((shown) => {
         const [rule] = fits(shown);
         expect(rule?.kind).toBe(kind);
-        return (["en", "vi"] as const).map((l) => rule && ruleText(rule, l));
+        return (["en", "vi"] as const).map((l) => rule && ruleText(rule, T[l]));
       }),
     );
     expect(texts.flat().every((t) => t && /^\S.+\.$/.test(t))).toBe(true);

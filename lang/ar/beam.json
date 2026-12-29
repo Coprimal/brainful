@@ -1,0 +1,17 @@
+{
+  "beam.board|Light Beam board. Arrow keys choose a pillar, Enter turns it.": "لوحة شعاع الضوء. مفاتيح الأسهم لاختيار عمود، وEnter لتدويره.",
+  "beam.at|Pillar in row {row}, column {col}.": "عمود دوار في الصف {row} والعمود {col} من اللوحة.",
+  "beam.lit|Crystals lit: {lit} of {all}.": "البلورات المضاءة: {lit} من {all}.",
+  "Turn the pillars until the light reaches every crystal.": "أدر الأعمدة حتى يصل الضوء إلى كل البلورات.",
+  "Light goes into a tube and comes out of its other end.": "يدخل الضوء في أنبوب ويخرج من طرفه الآخر.",
+  "A mirror bends light too; an upright one on both sides.": "المرآة أيضا تغير اتجاه الضوء، والمرآة العمودية من الوجهين.",
+  "A tube's side and a mirror's wooden back stop the light.": "جانب الأنبوب وظهر المرآة الخشبي يوقفان الضوء.",
+  "A tap turns the whole pillar, with everything on it.": "الضغط على عمود يديره كله بكل ما عليه.",
+  "Light up every crystal; the light goes on through it.": "أضئ كل بلورة؛ يمر الضوء عبرها ويواصل طريقه.",
+  "A faint line is light behind something or inside a tube.": "الخط الباهت ضوء خلف شيء أو داخل أنبوب.",
+  "Turn the board to look behind a pillar.": "أدر اللوحة لترى ما خلف الأعمدة.",
+  "Choose a pillar": "اختيار عمود",
+  "Turn the pillar": "تدوير العمود",
+  "Turn the pillars until the light reaches the crystal.": "أدر الأعمدة حتى يصل الضوء إلى البلورة.",
+  "Turn the pillars until the light reaches both crystals.": "أدر الأعمدة حتى يصل الضوء إلى البلورتين."
+}

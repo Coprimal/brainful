@@ -1,6 +1,6 @@
 # Contributing to Brainful
 
-Thanks for helping! The easiest way in is a new level: **one new JSON file**, nothing else to edit. A [new puzzle type](#add-a-puzzle-type) is code. Set the site up as in the [README](./README.md#run-it-locally).
+Thanks for helping! The easiest way in is a new level: **one new JSON file**, nothing else to edit. A [new puzzle type](#add-a-puzzle-type) is code. [Translations](./lang/README.md) have files of their own. Set the site up as in the [README](./README.md#run-it-locally).
 
 ## Ground rules
 
@@ -747,12 +747,15 @@ To build it yourself, copy the type closest to yours and send the code in a **fi
 | `src/client/types/<type>/Guide.tsx`, `guide-data.ts` | "How to play": a looping demo and the `keys` rows. Rules stand close together: use `.guide-rules`, and leave no empty room above or below a picture. A demo is small, about 125 px high: `fitStage` makes a higher one smaller, so give `.demo-stage` that ref where no shared demo is used. |
 | `src/client/types/<type>/Art.tsx` | The tile, never a real level, and the medal: one bold shape, white in a mask, cut into four puzzle pieces (see it on `/styleguide`). |
 | `src/core/registry.ts`, `src/client/types/registry.ts` | One import and one line in each. |
+| `src/core/economy/rules.ts` | One line in `TYPE_PRICES`, `<type>: TYPE_PRICE`: a new type is locked, and players buy it in the shop with their stars. The daily picks, the doors and the IQ test skip such a type. |
 | `test/core/<type>.test.ts`, `test/client/<type>-*.test.ts` | The rules, the solver and the board's logic. |
 
 - `verify` is pure and bounded: the same answer always, no clock, no randomness, a cap on every size.
 - The type is named only in its own files and the two registries; `pnpm lint` checks that.
 - It fits a phone: the board carries `data-fit` and keeps its ratio when it gets smaller (`fitWidth` in `src/client/board/size.ts`), and its controls are at least 40 px for a finger (`@media (pointer: coarse)`).
 - No information only in a tooltip (`data-tip`): a finger has no hover. The [mobile check](#mobile-check) measures the rest.
+- A text needs `en` and `vi`, whole sentences with placeholders, and shows through `t(...)`. The thirteen other languages catch up in [`lang/`](./lang/README.md); until then they show the English.
+- In Arabic the page reads from right to left, but a board and the pictures of its guide stay as they are. So on the page write `inset-inline-start`, `margin-inline-end` or `text-align: start`, never `left` or `right`, and put what a player wrote into `<bdi>`. In a view, a list or a row of words beside the board gets `dir="auto"`.
 - Animations follow `prefers-reduced-motion`, in code `lessMotion()`; the build applies the media query to the player's own "Less motion" switch too. It takes only a top-level `@media (prefers-reduced-motion: reduce)` with plain rules, the root written as a leading `:root`; a `no-preference` block stays as it is.
 
 ### Give a type an editor

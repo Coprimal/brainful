@@ -1,0 +1,17 @@
+{
+  "rails.board|On Rails board. Arrow keys or W, A, S, D walk one step; {keys} sends a block to the other end of its rail; Backspace takes it back.": "Spielfeld \"Auf Schienen\". Mit den Pfeiltasten oder W, A, S, D gehst du einen Schritt; mit {keys} fährt ein Block ans andere Ende seiner Schiene; Backspace nimmt den letzten Schritt zurück.",
+  "rails.walk|Walked. {at}": "Gegangen. {at}",
+  "rails.gem|Took a gem, {n} left. {at}": "Edelstein eingesammelt, noch {n} übrig. {at}",
+  "rails.move|Block {n} moved. {at}": "Block {n} ist gefahren. {at}",
+  "rails.stuck|Block {n} can't start: something is in its way.": "Block {n} kann nicht losfahren: Etwas ist im Weg.",
+  "rails.at|Row {row}, column {col}, height {z}.": "Zeile {row}, Spalte {col}, Höhe {z}.",
+  "Move the blocks along their rails, and reach the flag.": "Lass die Blöcke auf ihren Schienen fahren und erreiche die Fahne.",
+  "Tap a block beside you to step onto it.": "Tippe auf einen Block neben dir, um ihn zu betreten.",
+  "To send a block beside you, tap its rail.": "Soll ein Block neben dir fahren, tippe auf seine Schiene.",
+  "It stays if another block or you are in its way.": "Der Block bleibt stehen, wenn ein anderer im Weg ist oder du.",
+  "Posts and rails never stop you; a block does, even high up.": "Pfosten und Schienen halten dich nie auf, ein Block schon, auch hoch oben.",
+  "Move that block, even one beside you": "Diesen Block fahren lassen, auch direkt neben dir",
+  "Ride the block along its rail to reach the flag.": "Fahr mit dem Block auf seiner Schiene bis zur Fahne.",
+  "Move the blocks along their rails. Take the gem, then reach the flag.": "Lass die Blöcke auf ihren Schienen fahren. Sammle den Edelstein ein, dann erreiche die Fahne.",
+  "Move the blocks along their rails. Take the gems, then reach the flag.": "Lass die Blöcke auf ihren Schienen fahren. Sammle die Edelsteine ein, dann erreiche die Fahne."
+}

@@ -1,0 +1,10 @@
+{
+  "push.board|Crates board. Arrow keys or W, A, S, D walk one step and push a crate ahead; Backspace takes it back.": "Bord van Kratten. Met de pijltjestoetsen of W, A, S, D loop je één stap en duw je een krat voor je uit; Backspace neemt die stap terug.",
+  "push.count|{n} of {total} crates on a spot": "Kratten op een gemarkeerde plek: {n} van {total}",
+  "push.back|The way on from there is unclear, so the hint went back to an earlier step.": "Vanaf daar is de weg onduidelijk, dus de hint ging terug naar een eerdere stap.",
+  "push.dead|No way to finish from here. Undo or reset.": "Dit lukt niet meer. Stap terug of begin opnieuw.",
+  "Two crates in a row do not move.": "Twee kratten achter elkaar kun je niet duwen.",
+  "A crate against a wall does not move.": "Een krat tegen een muur kun je niet verder duwen.",
+  "Push every crate onto a spot. You cannot pull.": "Duw elke krat op een gemarkeerde plek. Trekken kan niet.",
+  "Push every crate onto a marked spot.": "Duw elke krat op een gemarkeerde plek."
+}

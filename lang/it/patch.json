@@ -1,0 +1,11 @@
+{
+  "patch.board|Shapes board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "Tabellone di Forme. Una cifra sceglie un pezzo, R lo gira, i tasti freccia lo spostano, Enter lo posa, Delete lo toglie; Backspace annulla.",
+  "patch.count|{n} of {total} pieces in place": "Pezzi posati: {n} su {total}",
+  "patch.at|Piece {k}, row {row}, column {col}": "Pezzo {k}, riga {row}, colonna {col}",
+  "patch.fits|fits": "ci sta",
+  "patch.not|does not fit": "non ci sta",
+  "patch.back|The rest could not be filled around that piece, so the hint took it off.": "Con quel pezzo lì non si poteva riempire il resto, quindi l'indizio l'ha tolto.",
+  "patch.other|The hint took a piece off to try another way.": "L'indizio ha tolto un pezzo per provare in un altro modo.",
+  "Fill the whole shape. Pieces never overlap.": "Riempi tutta la forma. I pezzi non si sovrappongono mai.",
+  "Fill the whole shape with the pieces.": "Riempi tutta la forma con i pezzi."
+}

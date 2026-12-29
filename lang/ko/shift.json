@@ -1,0 +1,15 @@
+{
+  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "\"줄 밀기\" 보드예요. 방향키로 테두리를 옮기고, Shift를 누른 채 방향키를 누르면 그 가로줄이나 세로줄을 밀어요. Backspace로 마지막 밀기를 되돌려요.",
+  "shift.at|row {row}, column {col}": "{row}행 {col}열",
+  "shift.r|Push row {i} right": "{i}행 오른쪽으로 밀기",
+  "shift.l|Push row {i} left": "{i}행 왼쪽으로 밀기",
+  "shift.d|Push column {i} down": "{i}열 아래로 밀기",
+  "shift.u|Push column {i} up": "{i}열 위로 밀기",
+  "What goes out on one side comes back on the other.": "한쪽으로 밀려 나간 것은 반대쪽으로 다시 들어와요.",
+  "Or tap an arrow: the line moves one cell that way.": "화살표를 눌러도 그 줄이 그쪽으로 한 칸 움직여요.",
+  "Drag a row or a column. Make the board match the goal.": "가로줄이나 세로줄을 드래그하세요. 보드를 목표와 똑같이 만드세요.",
+  "Move the frame": "테두리 옮기기",
+  "Push its row or column": "그 가로줄, 세로줄 밀기",
+  "Take the last push back": "마지막 밀기 되돌리기",
+  "Push rows and columns until they match the goal.": "가로줄과 세로줄을 밀어 목표와 똑같이 만드세요."
+}

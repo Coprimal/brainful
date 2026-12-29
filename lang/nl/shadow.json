@@ -1,0 +1,22 @@
+{
+  "shadow.board|Shadows board. Arrow keys choose a tower, Enter adds a cube, a digit sets the height, Backspace takes one cube away.": "Bord van Schaduwen. De pijltjestoetsen kiezen een toren, Enter zet er een kubus bij, een cijfer bepaalt de hoogte, Backspace haalt een kubus weg.",
+  "shadow.count|Cubes: {now} / {goal}": "Kubussen: {now} / {goal}",
+  "shadow.over.one|Both shadows fit. Now do it with 1 cube fewer.": "Beide schaduwen kloppen. Nu met 1 kubus minder.",
+  "shadow.over.other|Both shadows fit. Now do it with {n} cubes fewer.": "Beide schaduwen kloppen. Nu met {n} kubussen minder.",
+  "shadow.at|Row {row}, column {col}: {h}.": "Rij {row}, kolom {col}: {h}.",
+  "shadow.empty|stays empty": "blijft leeg",
+  "shadow.wants|Its row wants {side}, its column {front}.": "De rij moet {side} hoog worden, de kolom {front}.",
+  "Stack cubes until both shadows fill their outlines.": "Stapel kubussen tot beide schaduwen hun omlijning vullen.",
+  "The tallest tower of a line makes its shadow, on both walls.": "De hoogste toren van een rij of kolom bepaalt de schaduw, op beide muren.",
+  "Tap a tower for one more cube; a full one starts over.": "Tik op een toren voor een extra kubus; een volle begint weer bij één.",
+  "Hold a tower, or Shift-click it, to take a cube away.": "Houd een toren ingedrukt, of klik er met Shift op, om een kubus weg te halen.",
+  "Each tower keeps one cube or more; bare floor stays bare.": "Elke toren houdt minstens één kubus; lege vloer blijft leeg.",
+  "Use exactly as many cubes as the number above asks for.": "Gebruik precies zoveel kubussen als het getal boven het bord aangeeft.",
+  "The small plan shows each tower's height. Tap it too.": "De kleine plattegrond toont hoe hoog elke toren is. Ook daarop kun je tikken.",
+  "Turn the board to look behind tall towers.": "Draai het bord om achter hoge torens te kijken.",
+  "Choose a tower": "Een toren kiezen",
+  "Add a cube": "Een kubus toevoegen",
+  "Set the tower's height": "De hoogte van de toren bepalen",
+  "Take one cube away": "Eén kubus weghalen",
+  "Stack cubes until both shadows fill their outlines, with as few cubes as possible.": "Stapel kubussen tot beide schaduwen hun omlijning vullen, met zo weinig mogelijk kubussen."
+}

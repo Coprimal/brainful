@@ -1,0 +1,20 @@
+{
+  "magnet.board|Magnet board. Arrow keys or W, A, S, D walk one step; with Shift they use the magnet that way; Backspace takes it back.": "「磁石」の盤面です。矢印キーかW、A、S、Dキーで1歩進みます。Shiftも一緒に押すと、その方向へ磁石を使います。Backspaceで1手戻します。",
+  "magnet.walk|Walked. {at}": "進みました。{at}",
+  "magnet.pulled|The block came to you. {at}": "ブロックが飛んできました。{at}",
+  "magnet.driven|The block flew away. {at}": "ブロックが飛んでいきました。{at}",
+  "magnet.none|The magnet moves nothing that way.": "その方向には、磁石で動かせるものがありません。",
+  "magnet.hidden|Another block is in between.": "間に別のブロックがあります。",
+  "magnet.at|Row {row}, column {col}, height {z}.": "{row}行目、{col}列目、高さ{z}。",
+  "Arrows pointing out: it flies off until something higher or an edge.": "外向きの矢印：高いものか端に当たるまで、ブロックが飛んでいきます。",
+  "Beside you: tap the block to climb, its arrows to push.": "となりのブロック：本体をタップで登り、矢印をタップで飛ばします。",
+  "No block ever stops where the flag is.": "ブロックが旗のマスで止まることはありません。",
+  "It flies over pits and drops only where it stops.": "穴の上は飛び越えて、止まったところで落ちます。",
+  "Anything higher in between stops it. Lower cells do not.": "間に高いものがあるとブロックは通れません。低いマスなら通れます。",
+  "Walk into a block to climb it. It never slides.": "ブロックに向かって進むと登ります。歩いて押すことはできません。",
+  "A block with another one on it can't be moved.": "上に別のブロックがのっていると動かせません。",
+  "Pull": "引き寄せる",
+  "Push away": "飛ばす",
+  "Move the metal block with your magnet and use it as a step. Reach the flag.": "磁石で金属ブロックを動かして段にし、旗まで進みましょう。",
+  "Move the metal blocks with your magnet and use them as steps. Reach the flag.": "磁石で金属ブロックを動かして段にし、旗まで進みましょう。"
+}

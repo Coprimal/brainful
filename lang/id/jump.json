@@ -1,0 +1,17 @@
+{
+  "jump.board|Leaps board. Arrow keys or W, A, S, D leap that way; Backspace takes the last leap back.": "Papan Lompatan. Tombol panah atau W, A, S, D untuk melompat ke arah itu; Backspace untuk mengurungkan lompatan terakhir.",
+  "jump.here|Row {row}, column {col}. Leap length here: {n}.": "Baris {row}, kolom {col}. Jarak lompatan dari sini: {n}.",
+  "jump.goal|You are on the flag": "Kamu sudah di bendera",
+  "jump.way|Leap to row {row}, column {col}": "Lompat ke baris {row}, kolom {col}",
+  "jump.dead|No way to finish from here. Undo or reset.": "Jalan buntu. Urungkan atau ulang dari awal.",
+  "jump.back|The flag can't be reached from there, so the hint went back.": "Dari sana bendera tidak bisa dicapai, jadi petunjuk mundur.",
+  "The number on the piece says how many cells it leaps.": "Angka di bidak menunjukkan berapa petak lompatannya.",
+  "It leaps over any cell. It can't land on an empty one.": "Bidak bisa melompati petak apa pun. Di petak kosong, bidak tidak bisa mendarat.",
+  "It must land on the flag. Leaping over it does not count.": "Bidak harus mendarat di bendera. Melompatinya tidak dihitung.",
+  "Cells you have used are tinted. You can use them again.": "Petak yang sudah kamu pakai diberi warna. Kamu bisa memakainya lagi.",
+  "Tap a marked cell to leap there. Reach the flag.": "Ketuk petak bertanda untuk melompat ke sana. Capai bendera.",
+  "Leap that way": "Lompat ke arah itu",
+  "The same": "Sama seperti tombol panah",
+  "Take the last leap back": "Urungkan lompatan terakhir",
+  "Leap by the numbers to reach the flag.": "Lompat sesuai angkanya untuk mencapai bendera."
+}

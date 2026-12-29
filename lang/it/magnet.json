@@ -1,0 +1,20 @@
+{
+  "magnet.board|Magnet board. Arrow keys or W, A, S, D walk one step; with Shift they use the magnet that way; Backspace takes it back.": "Tabellone di Calamita. I tasti freccia o W, A, S, D fanno un passo; con Shift usano la calamita da quella parte; Backspace annulla.",
+  "magnet.walk|Walked. {at}": "Passo fatto. {at}",
+  "magnet.pulled|The block came to you. {at}": "Il blocco è venuto da te. {at}",
+  "magnet.driven|The block flew away. {at}": "Il blocco è volato via. {at}",
+  "magnet.none|The magnet moves nothing that way.": "Da quella parte la calamita non sposta niente.",
+  "magnet.hidden|Another block is in between.": "C'è un altro blocco in mezzo.",
+  "magnet.at|Row {row}, column {col}, height {z}.": "Riga {row}, colonna {col}, altezza {z}.",
+  "Arrows pointing out: it flies off until something higher or an edge.": "Frecce verso fuori: vola via fino a qualcosa di più alto o a un bordo.",
+  "Beside you: tap the block to climb, its arrows to push.": "Accanto a te: tocca il blocco per salirci, le sue frecce per spingerlo.",
+  "No block ever stops where the flag is.": "Nessun blocco si ferma mai dov'è la bandiera.",
+  "It flies over pits and drops only where it stops.": "Vola sopra le fosse e cade solo dove si ferma.",
+  "Anything higher in between stops it. Lower cells do not.": "Qualcosa di più alto in mezzo lo ferma. Le caselle più basse no.",
+  "Walk into a block to climb it. It never slides.": "Vai contro un blocco per salirci. Non scivola mai.",
+  "A block with another one on it can't be moved.": "Un blocco con un altro sopra non si può spostare.",
+  "Pull": "Attira",
+  "Push away": "Respingi",
+  "Move the metal block with your magnet and use it as a step. Reach the flag.": "Sposta il blocco di metallo con la calamita e usalo come gradino. Raggiungi la bandiera.",
+  "Move the metal blocks with your magnet and use them as steps. Reach the flag.": "Sposta i blocchi di metallo con la calamita e usali come gradini. Raggiungi la bandiera."
+}

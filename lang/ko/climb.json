@@ -1,0 +1,15 @@
+{
+  "climb.board|Step Up board. Arrow keys or W, A, S, D walk one step, climb or push; Backspace takes it back.": "\"딛고 오르기\" 보드예요. 방향키나 W, A, S, D 키로 한 걸음 걷거나, 올라가거나, 밀고, Backspace로 되돌려요.",
+  "climb.walk|Walked. {at}": "걸었어요. {at}",
+  "climb.up|Climbed up. {at}": "올라갔어요. {at}",
+  "climb.down|Went down. {at}": "내려갔어요. {at}",
+  "climb.push|Pushed a crate. {at}": "상자를 밀었어요. {at}",
+  "climb.at|Row {row}, column {col}, height {z}.": "{row}행 {col}열, 높이 {z}.",
+  "climb.back|No way on from there, so the hint went back a little.": "거기서는 길이 없어서 힌트가 조금 되돌아갔어요.",
+  "climb.dead|No way to finish from here. Undo or reset.": "여기서는 끝낼 수 없어요. 되돌리거나 초기화하세요.",
+  "Reach the flag. Push crates and use them as steps.": "깃발까지 가세요. 상자를 밀어 계단으로 쓰세요.",
+  "You can climb one step at a time, not two.": "한 번에 한 단만 올라갈 수 있어요. 두 단은 안 돼요.",
+  "A crate with room behind it is pushed.": "뒤에 빈자리가 있는 상자는 밀려요.",
+  "At an edge or a block it stops, and you climb it.": "가장자리나 블록에 막힌 상자는 밀리지 않아요. 그 위로 올라가요.",
+  "Walk, climb or push": "걷기, 올라가기, 밀기"
+}

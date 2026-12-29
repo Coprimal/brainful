@@ -120,7 +120,7 @@ function Strip({ rule }: { rule: Rule }) {
   );
 }
 
-export default function RecallGuide({ locale }: GuideProps) {
+export default function RecallGuide({ t }: GuideProps) {
   return (
     <>
       <Demo />
@@ -130,7 +130,7 @@ export default function RecallGuide({ locale }: GuideProps) {
             <span class="recallg-strip">
               <Strip rule={rule} />
             </span>
-            <span>{text[locale]}</span>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>

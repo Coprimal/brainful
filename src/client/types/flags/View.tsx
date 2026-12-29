@@ -17,7 +17,7 @@ import {
   startOf,
   undone,
 } from "./logic.ts";
-import { NAMES } from "./names.ts";
+import { useNames } from "./names.ts";
 import "./view.css";
 
 addMessages({
@@ -70,7 +70,7 @@ const deal = (d: FlagsData, round: Round): Play => {
 };
 
 export default function FlagsView(props: ViewProps) {
-  const { level, locale, mode, onSubmit, resetKey, undoKey, onCanUndo } = props;
+  const { level, mode, onSubmit, resetKey, undoKey, onCanUndo } = props;
   const { hintKey } = props;
   const d = level.data as FlagsData;
   const t = useT();
@@ -85,7 +85,7 @@ export default function FlagsView(props: ViewProps) {
   const isNames = d.show === "flag";
   const { round, answers, struck, picked } = play;
   const q = questionOf(d, round);
-  const nameOf = (code: string) => NAMES.get(code)?.[locale] ?? code;
+  const nameOf = useNames();
 
   const show = (next: Play) => {
     playRef.current = next;
@@ -219,11 +219,11 @@ export default function FlagsView(props: ViewProps) {
 
   return (
     <div class="flags" data-show={d.show}>
-      <div class="flags-top">
+      <div class="flags-top" dir="auto">
         <span class="flags-bar" aria-hidden="true">
           <span style={{ transform: `scaleX(${n / all})` }} />
         </span>
-        <span class="flags-count" aria-hidden="true">
+        <span class="flags-count" dir="ltr" aria-hidden="true">
           {n} / {all}
         </span>
         <span class="sr-only">

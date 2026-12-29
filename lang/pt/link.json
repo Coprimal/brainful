@@ -1,0 +1,18 @@
+{
+  "link.board|Color Pairs board": "Tabuleiro de Pares de cores",
+  "link.cell|Row {row}, column {col}": "Linha {row}, coluna {col}",
+  "link.dot|dot of pair {n}": "ponto do par {n}",
+  "link.line|line of pair {n}": "linha do par {n}",
+  "link.empty|empty": "vazia",
+  "link.left|{n} cells left": "Casas restantes: {n}",
+  "link.leftOne|1 cell left": "Resta 1 casa",
+  "link.done|Every cell is used": "Todas as casas foram usadas",
+  "link.warn|Every cell must be used: {n} left": "Use todas as casas. Restantes: {n}",
+  "Join the two dots of each pair, never diagonally": "Ligue os dois pontos de cada par, nunca na diagonal",
+  "Every cell must be used: go round if cells are left": "Todas as casas precisam ser usadas: dê a volta se sobrar alguma",
+  "Drag from dot to dot. A line drawn over another cuts it.": "Arraste de ponto em ponto. Uma linha por cima de outra corta a de baixo.",
+  "Move, or draw the line": "Percorrer as casas ou desenhar a linha",
+  "Take up a line, or let go": "Pegar ou soltar uma linha",
+  "Take back the last line": "Desfazer a última linha",
+  "Join each pair of dots with a line. Lines never meet, and every cell is used.": "Ligue cada par de pontos com uma linha. As linhas nunca se encontram, e todas as casas são usadas."
+}

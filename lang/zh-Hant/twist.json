@@ -1,0 +1,11 @@
+{
+  "twist.board|Turning Blocks board. Arrow keys move the frame from block to block; Enter turns the block clockwise, Shift and Enter the other way. Backspace takes the last turn back.": "「旋轉方塊」盤面。方向鍵把選取框移到別的方塊，Enter 把方塊順時針轉動，Shift 加 Enter 反方向轉動，Backspace 退回上一次轉動。",
+  "twist.at|block {row}, {col}": "第 {row} 橫列，第 {col} 個方塊",
+  "twist.turn|Turn block {row}, {col} clockwise": "把第 {row} 橫列第 {col} 個方塊順時針轉動",
+  "Tap a dot: the four cells around it turn clockwise.": "點一下圓點：周圍的四個格子會順時針轉動。",
+  "Or drag around the dot to turn them either way.": "或繞著圓點拖曳，兩個方向都能轉。",
+  "Turn blocks of four cells. Make the board match the goal.": "轉動四個格子組成的方塊，讓盤面和目標一樣。",
+  "Go to another block": "移到別的方塊",
+  "Turn it clockwise": "順時針轉動",
+  "Turn blocks of four until the board matches the goal.": "轉動四個格子組成的方塊，直到盤面和目標一樣。"
+}

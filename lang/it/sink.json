@@ -1,0 +1,11 @@
+{
+  "sink.board|Soft Ground board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "Tabellone di Terreno molle. I tasti freccia o W, A, S, D fanno un passo; Backspace annulla.",
+  "sink.walk|Walked.": "Passo fatto.",
+  "sink.gem|Took a gem, {n} left.": "Gemma presa, rimaste: {n}.",
+  "sink.sank|The cell you left sank to height {z}.": "La casella che hai lasciato si è abbassata all'altezza {z}.",
+  "sink.at|Row {row}, column {col}, height {z}.": "Riga {row}, colonna {col}, altezza {z}.",
+  "sink.soft|Soft cell.": "Casella con i puntini.",
+  "With no dots left it is flat and sinks no more.": "Senza più puntini è a terra e non si abbassa più.",
+  "You climb one step at most, never two.": "Sali al massimo di un gradino, mai di due.",
+  "Cells with dots sink a step each time you leave them. Take every gem, then reach the flag.": "Le caselle con i puntini si abbassano di un gradino ogni volta che le lasci. Prendi tutte le gemme, poi raggiungi la bandiera."
+}

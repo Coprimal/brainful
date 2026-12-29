@@ -1,0 +1,19 @@
+{
+  "pipes.board|Pipes board": "Bord van Buizen",
+  "pipes.cell|Row {row}, column {col}, open {sides}": "Rij {row}, kolom {col}, open: {sides}",
+  "pipes.side0|up": "boven",
+  "pipes.side1|right": "rechts",
+  "pipes.side2|down": "onder",
+  "pipes.side3|left": "links",
+  "pipes.source|source": "bron",
+  "pipes.wet|has water": "met water",
+  "pipes.dry|dry": "droog",
+  "pipes.leak|leaks": "lekt",
+  "pipes.count|{n} of {total} tiles have water": "Tegels met water: {n} van {total}",
+  "Water runs where two open ends meet.": "Water stroomt waar twee open uiteinden elkaar raken.",
+  "A red dot is a leak: that end meets nothing.": "Een rode stip is een lek: dat uiteinde raakt niets.",
+  "Tap a tile to turn it. Bring water to every tile.": "Tik op een tegel om hem te draaien. Breng water naar elke tegel.",
+  "Move between tiles": "Tussen tegels bewegen",
+  "Turn the tile": "De tegel draaien",
+  "Turn the pipes until water reaches every tile and no end is left open.": "Draai de buizen tot het water elke tegel bereikt en geen uiteinde meer open is."
+}

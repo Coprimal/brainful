@@ -1,0 +1,15 @@
+{
+  "climb.board|Step Up board. Arrow keys or W, A, S, D walk one step, climb or push; Backspace takes it back.": "\"步步登高\"棋盘。按方向键或 W、A、S、D 走一步，也可以爬或推箱子，按 Backspace 撤销上一步。",
+  "climb.walk|Walked. {at}": "走了一步。{at}",
+  "climb.up|Climbed up. {at}": "爬上去了。{at}",
+  "climb.down|Went down. {at}": "下来了。{at}",
+  "climb.push|Pushed a crate. {at}": "推了箱子。{at}",
+  "climb.at|Row {row}, column {col}, height {z}.": "第 {row} 行，第 {col} 列，高度 {z}。",
+  "climb.back|No way on from there, so the hint went back a little.": "从那里走不下去了，所以提示退回了一点。",
+  "climb.dead|No way to finish from here. Undo or reset.": "从这里已经无法通关。请撤销或重来。",
+  "Reach the flag. Push crates and use them as steps.": "到达旗子。推动箱子，把它们当台阶。",
+  "You can climb one step at a time, not two.": "一次只能爬一级，不能爬两级。",
+  "A crate with room behind it is pushed.": "箱子后面有空位，就会被推动。",
+  "At an edge or a block it stops, and you climb it.": "箱子靠边或靠着方块就推不动，你会爬上去。",
+  "Walk, climb or push": "走、爬或推"
+}

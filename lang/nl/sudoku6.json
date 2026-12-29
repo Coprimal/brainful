@@ -1,0 +1,7 @@
+{
+  "sudoku6.board|Sudoku board": "Bord van Sudoku 6",
+  "Box": "Blok",
+  "Every row, column and 2×3 box holds 1 to 6 once.": "In elke rij, elke kolom en elk blok van 2×3 staat 1 tot en met 6 één keer.",
+  "Write a number": "Een cijfer invullen",
+  "Fill the grid so each row, column and 2×3 box holds 1 to 6 once.": "Vul elke rij, elke kolom en elk blok van 2×3 met 1 tot en met 6, elk cijfer één keer."
+}

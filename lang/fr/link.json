@@ -1,0 +1,18 @@
+{
+  "link.board|Color Pairs board": "Plateau de Paires de couleurs",
+  "link.cell|Row {row}, column {col}": "Rangée {row}, colonne {col}",
+  "link.dot|dot of pair {n}": "point de la paire {n}",
+  "link.line|line of pair {n}": "trait de la paire {n}",
+  "link.empty|empty": "vide",
+  "link.left|{n} cells left": "Cases restantes : {n}",
+  "link.leftOne|1 cell left": "Plus qu'une case",
+  "link.done|Every cell is used": "Toutes les cases sont utilisées",
+  "link.warn|Every cell must be used: {n} left": "Il faut utiliser toutes les cases : il en reste {n}",
+  "Join the two dots of each pair, never diagonally": "Relie les deux points de chaque paire, jamais en diagonale",
+  "Every cell must be used: go round if cells are left": "Il faut utiliser toutes les cases : fais un détour s'il en reste",
+  "Drag from dot to dot. A line drawn over another cuts it.": "Fais glisser d'un point à l'autre. Un trait tracé sur un autre le coupe.",
+  "Move, or draw the line": "Se déplacer, ou tracer le trait",
+  "Take up a line, or let go": "Prendre un trait, ou le lâcher",
+  "Take back the last line": "Annuler le dernier trait",
+  "Join each pair of dots with a line. Lines never meet, and every cell is used.": "Relie chaque paire de points par un trait. Les traits ne se croisent jamais et passent par toutes les cases."
+}

@@ -1,0 +1,16 @@
+{
+  "mirror.board|Symmetry board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "「對稱」盤面。數字鍵選擇拼片，R 轉動，方向鍵移動，Enter 放下，Delete 取下，Backspace 復原。",
+  "mirror.count|{n} of {total} pieces in place": "已放好的拼片：{n}/{total}",
+  "mirror.wait|All pieces in place, no mirror line yet": "拼片都放好了，但還沒有對稱軸",
+  "mirror.solved|The shape has a mirror line": "圖形有對稱軸了",
+  "mirror.at|Piece {k}, row {row}, column {col}": "{k} 號拼片，第 {row} 橫列，第 {col} 直行",
+  "mirror.fits|fits": "放得下",
+  "mirror.not|does not fit": "放不下",
+  "mirror.apart|Almost: every piece has to touch the others along a side.": "就差一點：每塊拼片都必須和其他拼片邊貼著邊。",
+  "mirror.back|With that piece there, no mirror line is possible, so the hint took it off.": "那塊拼片放在那裡，就不可能有對稱軸，所以提示把它取下了。",
+  "mirror.other|The hint took a piece off to try another way.": "提示取下了一塊拼片，換個方法試試。",
+  "A mirror line splits a shape into two matching halves.": "對稱軸把圖形分成互相對稱的兩半。",
+  "Use every piece. They touch along sides, not only at corners.": "所有拼片都要用上。拼片要邊貼著邊，不能只有角相碰。",
+  "One mirror line is enough: upright, flat or slanted.": "只要一條對稱軸就夠了：直的、橫的或斜的都可以。",
+  "Join all the pieces into one shape that has a mirror line.": "把所有拼片拼成一個有對稱軸的圖形。"
+}

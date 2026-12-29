@@ -2,7 +2,7 @@ import { useState } from "preact/hooks";
 import { HINT_PRICE, THEMES, type Theme } from "../../core/economy/rules.ts";
 import type { Difficulty } from "../../core/level.ts";
 import { previewTheme, useAdmin, useBoardTheme } from "../admin.ts";
-import { addMessages, LOCALE_LIST, setLocale, useLocale, useT } from "../i18n";
+import { addMessages, LANGUAGES, useT } from "../i18n";
 import "../shop/strings.ts";
 import { game, useGame } from "../store/game.ts";
 import {
@@ -13,6 +13,7 @@ import {
   usePrefs,
 } from "../store/prefs.ts";
 import { Icon } from "../ui/Icon";
+import { useLanguagePick } from "../ui/LanguageMenu";
 import { toast } from "../ui/Toast";
 
 addMessages({
@@ -182,20 +183,24 @@ function Shown() {
 /** The same choice as the globe in the top bar. */
 function Language() {
   const t = useT();
-  const locale = useLocale();
+  const { picked, pick } = useLanguagePick();
   return (
     <section class="prefs__part">
       <h3 class="prefs__title">{t("nav.language")}</h3>
-      {/* biome-ignore lint/a11y/useSemanticElements: a fieldset cannot be this flex row */}
-      <div class="segments" role="group" aria-label={t("nav.language")}>
-        {LOCALE_LIST.map(({ code, name }) => (
+      {/* biome-ignore lint/a11y/useSemanticElements: a fieldset cannot be this grid */}
+      <div
+        class="segments prefs__languages"
+        role="group"
+        aria-label={t("nav.language")}
+      >
+        {LANGUAGES.map(({ code, name }) => (
           <button
             key={code}
             type="button"
             class="segments__item"
             lang={code}
-            aria-pressed={code === locale}
-            onClick={() => setLocale(code)}
+            aria-pressed={code === picked}
+            onClick={() => pick(code)}
           >
             {name}
           </button>

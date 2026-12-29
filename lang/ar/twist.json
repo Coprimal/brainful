@@ -1,0 +1,11 @@
+{
+  "twist.board|Turning Blocks board. Arrow keys move the frame from block to block; Enter turns the block clockwise, Shift and Enter the other way. Backspace takes the last turn back.": "لوحة تدوير المربعات. مفاتيح الأسهم لنقل الإطار من مربع إلى مربع، وEnter لتدوير المربع مع عقارب الساعة، وShift مع Enter في الاتجاه الآخر. وBackspace للتراجع عن آخر تدوير.",
+  "twist.at|block {row}, {col}": "المربع {row}، {col}",
+  "twist.turn|Turn block {row}, {col} clockwise": "تدوير المربع {row}، {col} مع عقارب الساعة",
+  "Tap a dot: the four cells around it turn clockwise.": "اضغط على نقطة: تدور الخانات الأربع حولها مع عقارب الساعة.",
+  "Or drag around the dot to turn them either way.": "أو اسحب حول النقطة لتدويرها في أي اتجاه.",
+  "Turn blocks of four cells. Make the board match the goal.": "أدر مربعات من أربع خانات. اجعل اللوحة تطابق الهدف.",
+  "Go to another block": "الانتقال إلى مربع آخر",
+  "Turn it clockwise": "تدويره مع عقارب الساعة",
+  "Turn blocks of four until the board matches the goal.": "أدر مربعات من أربع خانات حتى تطابق اللوحة الهدف."
+}

@@ -1,0 +1,18 @@
+{
+  "link.board|Color Pairs board": "Поле \"Цветные пары\"",
+  "link.cell|Row {row}, column {col}": "Ряд {row}, столбец {col}",
+  "link.dot|dot of pair {n}": "точка пары {n}",
+  "link.line|line of pair {n}": "линия пары {n}",
+  "link.empty|empty": "пусто",
+  "link.left|{n} cells left": "Осталось клеток: {n}",
+  "link.leftOne|1 cell left": "Осталась 1 клетка",
+  "link.done|Every cell is used": "Все клетки заняты",
+  "link.warn|Every cell must be used: {n} left": "Нужно занять все клетки, осталось: {n}",
+  "Join the two dots of each pair, never diagonally": "Соедини две точки каждой пары, но не по диагонали",
+  "Every cell must be used: go round if cells are left": "Нужно занять все клетки: если остались пустые, иди в обход",
+  "Drag from dot to dot. A line drawn over another cuts it.": "Веди от точки к точке. Линия поверх другой разрежет её.",
+  "Move, or draw the line": "Двигаться или вести линию",
+  "Take up a line, or let go": "Взять линию или отпустить",
+  "Take back the last line": "Отменить последнюю линию",
+  "Join each pair of dots with a line. Lines never meet, and every cell is used.": "Соедини линией каждую пару точек. Линии не пересекаются, и все клетки заняты."
+}

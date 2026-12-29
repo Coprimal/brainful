@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { openSignIn } from "../account/SignIn";
 import { HelpDialog } from "../help/HelpDialog";
-import { useLocale, useT } from "../i18n";
+import { useT } from "../i18n";
 import { formatClock } from "../level/Timer";
 import { clientType } from "../types/registry";
 import { Button } from "../ui/Button";
@@ -32,7 +32,6 @@ type Props = {
  */
 export function ReadyCard({ test, news, focus, onGone }: Props) {
   const t = useT();
-  const locale = useLocale();
   const { id, n, size, done, card } = test;
   const client = clientType(card.type);
   const Art = client?.art;
@@ -80,7 +79,7 @@ export function ReadyCard({ test, news, focus, onGone }: Props) {
         </h1>
         {Art && <Art size={72} />}
         <div id="iq-facts" class="iq-ready__facts">
-          <p class="card__title">{client?.name[locale] ?? card.type}</p>
+          <p class="card__title">{client ? t(client.name) : card.type}</p>
           <p class="iq-ready__limit">
             <Icon name="clock" size={16} />
             {t("iq.limit", { time: formatClock(card.limit) })}

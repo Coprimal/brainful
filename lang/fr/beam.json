@@ -1,0 +1,17 @@
+{
+  "beam.board|Light Beam board. Arrow keys choose a pillar, Enter turns it.": "Plateau de Rayon de lumière. Les flèches choisissent un pilier, Enter le tourne.",
+  "beam.at|Pillar in row {row}, column {col}.": "Pilier : rangée {row}, colonne {col}.",
+  "beam.lit|Crystals lit: {lit} of {all}.": "Cristaux éclairés : {lit} sur {all}.",
+  "Turn the pillars until the light reaches every crystal.": "Tourne les piliers pour que la lumière atteigne tous les cristaux.",
+  "Light goes into a tube and comes out of its other end.": "La lumière entre dans un tube et ressort à l'autre bout.",
+  "A mirror bends light too; an upright one on both sides.": "Un miroir dévie aussi la lumière ; debout, des deux côtés.",
+  "A tube's side and a mirror's wooden back stop the light.": "Le côté d'un tube et le dos en bois d'un miroir arrêtent la lumière.",
+  "A tap turns the whole pillar, with everything on it.": "Touche un pilier : il tourne en entier, avec tout ce qu'il porte.",
+  "Light up every crystal; the light goes on through it.": "Éclaire tous les cristaux ; la lumière les traverse et continue.",
+  "A faint line is light behind something or inside a tube.": "Un trait pâle : la lumière passe derrière quelque chose ou dans un tube.",
+  "Turn the board to look behind a pillar.": "Tourne le plateau pour voir derrière un pilier.",
+  "Choose a pillar": "Choisir un pilier",
+  "Turn the pillar": "Tourner le pilier",
+  "Turn the pillars until the light reaches the crystal.": "Tourne les piliers pour que la lumière atteigne le cristal.",
+  "Turn the pillars until the light reaches both crystals.": "Tourne les piliers pour que la lumière atteigne les deux cristaux."
+}

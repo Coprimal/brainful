@@ -2,7 +2,7 @@ import type { ComponentChildren } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { cleanText } from "../../core/nickname.ts";
 import { api, isStatus } from "../api.ts";
-import { addMessages, useLocale, useT } from "../i18n";
+import { addMessages, useLanguage, useT } from "../i18n";
 import type { Me } from "../store/account.ts";
 import { account } from "../store/game.ts";
 import { isRecord } from "../store/guest.ts";
@@ -176,7 +176,7 @@ type View =
  */
 export function Security({ me }: { me: Me }) {
   const t = useT();
-  const locale = useLocale();
+  const language = useLanguage();
   const signal = useUntilGone();
   const root = useRef<HTMLDivElement>(null);
   const [ways, setWays] = useState<Ways>();
@@ -412,13 +412,13 @@ export function Security({ me }: { me: Me }) {
         </li>
       );
     }
-    const date = new Date(createdAt).toLocaleDateString(locale, {
+    const date = new Date(createdAt).toLocaleDateString(language, {
       dateStyle: "medium",
     });
     return (
       <li key={id} class="ways__row">
         <span class="ways__text">
-          {name}
+          <bdi>{name}</bdi>
           <span class="note">{t("ways.added", { date })}</span>
         </span>
         {removing(id) ? (
@@ -479,7 +479,7 @@ export function Security({ me }: { me: Me }) {
         <h3 class="ways__title">{t("ways.passkeys")}</h3>
         <p class="note">{t(able ? "ways.passkeysNote" : "ways.unsupported")}</p>
         {passkeys.length > 0 && (
-          <ul class="ways__list">{passkeys.map(passkey)}</ul>
+          <ul class="ways__list ways__devices">{passkeys.map(passkey)}</ul>
         )}
         {able && full && (
           <p class="note">{t("ways.full", { n: String(MAX_PASSKEYS) })}</p>

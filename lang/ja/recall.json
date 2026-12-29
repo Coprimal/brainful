@@ -1,0 +1,19 @@
+{
+  "recall.board|Flashback board": "「フラッシュ記憶」の盤面",
+  "recall.cell|Row {row}, column {col}": "{row}行目、{col}列目",
+  "recall.round|Round {n} of {all}": "ラウンド{n}/{all}",
+  "recall.watch|Watch": "よく見てください",
+  "recall.turn|Your turn": "あなたの番です",
+  "recall.right|Right!": "正解！",
+  "recall.wrong|Not that one. Watch again.": "違うマスです。もう一度見てください。",
+  "recall.order|The last round, in order": "最終ラウンドの順番",
+  "recall.wait|Watch first. A hint can help when it is your turn.": "まず見てください。ヒントは、あなたの番になったら使えます。",
+  "Flat squares: watch them light up one by one.": "平らなマス：1つずつ光るのをよく見ます。",
+  "Raised squares: your turn. Tap in the same order.": "浮き出たマス：あなたの番です。同じ順番でタップします。",
+  "Each round is a new order, one square longer.": "ラウンドごとに新しい順番になり、1マスずつ増えます。",
+  "A wrong tap shows the round again. The clock runs on.": "間違えると、同じ順番をもう一度見ます。タイマーは止まりません。",
+  "Move between the squares": "マス間を移動",
+  "Tap the square": "マスをタップ",
+  "See the round again": "ラウンドをもう一度見る",
+  "Tap the squares in the order they light up.": "光った順番に、マスをタップしましょう。"
+}

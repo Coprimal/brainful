@@ -7,6 +7,7 @@ import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { z } from "zod";
+import { typePrice } from "../src/core/economy/rules.ts";
 import { type LevelFile, LevelSource } from "../src/core/level.ts";
 import { GENERATED_FROM, isGenerated } from "../src/core/level-id.ts";
 import { levelType } from "../src/core/registry.ts";
@@ -143,8 +144,10 @@ function loadLevels(): Loaded[] {
 function compareRating(path: string, level: LevelFile): void {
   const rating = levelType(level.type)?.rate?.(level.data) ?? "unrated";
   if (rating === "unrated" || rating.difficulty === level.difficulty) return;
+  const { difficulty, reason, params } = rating;
+  const why = reason.en.replace(/\{(\w+)\}/g, (_, name) => `${params?.[name]}`);
   notice(
-    `${path} is ${level.difficulty}, its type's estimate says ${rating.difficulty} (${rating.reason.en})`,
+    `${path} is ${level.difficulty}, its type's estimate says ${difficulty} (${why})`,
   );
 }
 
@@ -397,7 +400,10 @@ function checkDoors(levels: Loaded[]): void {
     }
   }
   const without = levels.filter(
-    ({ level }) => level.no !== undefined && !seen.has(level.id),
+    ({ level }) =>
+      level.no !== undefined &&
+      !seen.has(level.id) &&
+      typePrice(level.type) === undefined,
   ).length;
   if (without > 0) {
     notice(`${without} level(s) without a door: pnpm levels:stamp adds them`);

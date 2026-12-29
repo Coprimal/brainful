@@ -1,0 +1,17 @@
+{
+  "twins.board|Twins board. Arrow keys or W, A, S, D move everyone one step the same way; Backspace takes it back.": "Поле \"Близнецы\". Стрелки или клавиши W, A, S, D двигают всех на один шаг в одну сторону, Backspace отменяет его.",
+  "twins.at|Row {row}, column {col}, height {z}.": "Ряд {row}, столбец {col}, высота {z}.",
+  "twins.flags|Flags taken: {n} of {all}.": "Занято флагов: {n} из {all}.",
+  "Everyone goes the same way at the same time.": "Все идут одновременно и в одну сторону.",
+  "Each climbs one step at most. Who can't go stays put.": "Каждый залезает только на одну ступеньку. Кто не может идти, стоит на месте.",
+  "Any edge or wall holds one back. The other climbs on.": "Край или стена удержит одного, а другой залезет на него.",
+  "Climb onto a head to get one step higher.": "Залезь другому на голову, чтобы подняться на ступеньку выше.",
+  "Whoever is below carries the one on top along.": "Тот, кто снизу, везёт с собой того, кто сверху.",
+  "Anyone may take any flag, but not from a head.": "Любой может занять любой флаг, но не с чужой головы.",
+  "One can't climb a tower of two: it is two steps up.": "В одиночку на башню из двоих не залезть: это две ступеньки.",
+  "A tower of two climbs onto one who is held back.": "Башня из двоих залезет на того, кто стоит на месте.",
+  "One press moves everyone at once. Bring each one to a flag.": "Одно нажатие двигает сразу всех. Приведи каждого к флагу.",
+  "Tower of three": "Башня из трёх",
+  "The tower of two climbs the third one, not the reverse.": "Башня из двоих залезает на третьего, а не наоборот.",
+  "Everyone goes one step": "Сделать шаг всем вместе"
+}

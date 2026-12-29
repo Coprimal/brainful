@@ -25,8 +25,8 @@ addMessages({
     "level.timeLeft": "Time left",
     "level.elapsed": "Time",
     "level.solvedOn": "Solved on {date}",
-    "level.withHints": "With hints",
-    "level.withoutHints": "Without hints",
+    "level.withHints": "With hints.",
+    "level.withoutHints": "Without hints.",
     "level.practice":
       "Playing again is practice: only the first solve earns stars.",
     "level.moreTime": "+{n} s",
@@ -99,8 +99,8 @@ addMessages({
     "level.timeLeft": "Thời gian còn lại",
     "level.elapsed": "Thời gian",
     "level.solvedOn": "Đã giải ngày {date}",
-    "level.withHints": "Có dùng gợi ý",
-    "level.withoutHints": "Không dùng gợi ý",
+    "level.withHints": "Có dùng gợi ý.",
+    "level.withoutHints": "Không dùng gợi ý.",
     "level.practice":
       "Chơi lại là để luyện tập: chỉ lần giải đầu tiên mới được sao.",
     "level.moreTime": "+{n} giây",

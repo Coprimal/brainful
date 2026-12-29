@@ -1,0 +1,17 @@
+{
+  "lift.board|Lifts board. Arrow keys or W, A, S, D walk one step and push; Backspace takes your last move back.": "「リフト」の盤面です。矢印キーかW、A、S、Dキーで1歩進むか、箱を押します。Backspaceで1手戻します。",
+  "lift.walk|Walked.": "進みました。",
+  "lift.push|Pushed crate {n}.": "箱{n}を押しました。",
+  "lift.p.up|The lifts with a diamond went up.": "ひし形のリフトが上がりました。",
+  "lift.p.down|The lifts with a diamond went down.": "ひし形のリフトが下がりました。",
+  "lift.q.up|The lifts with a ring went up.": "丸のリフトが上がりました。",
+  "lift.q.down|The lifts with a ring went down.": "丸のリフトが下がりました。",
+  "lift.at|You: row {row}, column {col}, height {z}.": "あなた：{row}行目、{col}列目、高さ{z}。",
+  "On a plate you hold up the lifts with its sign.": "自分がスイッチにのると、同じ記号のリフトが上がります。",
+  "Step off the plate, and they sink again.": "スイッチから離れると、リフトはまた下がります。",
+  "A crate on the plate holds them up for you.": "スイッチに箱をのせておけば、リフトは上がったままです。",
+  "First you step, then the lifts move, you with them.": "1歩進んだあとでリフトが動き、のっている自分も一緒に動きます。",
+  "Each plate moves the lifts with its own sign only.": "スイッチで動くのは、同じ記号のリフトだけです。",
+  "Here the lifts go up two steps at once.": "このステージのリフトは、一度に2段上がります。",
+  "Keep something on a plate, and the lifts of its sign stay up. Reach the flag.": "スイッチに何かをのせておくと、同じ記号のリフトが上がったままになります。旗まで進みましょう。"
+}

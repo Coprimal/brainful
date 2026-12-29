@@ -1,0 +1,20 @@
+{
+  "hanoi.board|Tower of Hanoi board. 1 to 3, or arrow keys and Space, pick a peg. Its top disc moves at once when it has one place to go to; with two, pick the peg to put it on. Escape puts it back, Backspace takes the last move back.": "「ハノイの塔」の盤面です。1〜3のキー、または矢印キーとSpaceで棒を選びます。その棒の一番上の円盤は、行き先が1つならすぐに動きます。2つあるときは、置く棒を選びます。Escapeで円盤を戻し、Backspaceで1手戻します。",
+  "hanoi.peg|peg {peg}: {discs}": "棒{peg}：{discs}",
+  "hanoi.none|empty": "空き",
+  "hanoi.lifted|Disc {disc} is lifted.": "円盤{disc}を持ち上げています。",
+  "hanoi.refused|Disc {disc} can't lie on a smaller disc.": "円盤{disc}は、それより小さい円盤の上には置けません。",
+  "hanoi.moves|Moves: {n}": "手数：{n}",
+  "hanoi.fewest|Fewest possible: {n}": "最少手数：{n}",
+  "hanoi.full|That is as many moves as fit. Take some back, or start over.": "手数の上限に達しました。いくつか元に戻すか、リセットしてください。",
+  "hanoi.back|Too many moves by now, so the hint went back to the start.": "手数が多すぎるので、ヒントで最初の状態に戻りました。",
+  "Only the top disc of a peg can move.": "動かせるのは、棒の一番上の円盤だけです。",
+  "A disc never lies on a smaller one.": "円盤は、それより小さい円盤の上には置けません。",
+  "Two places to go? Choose one of the dashed outlines.": "行き先が2つあるときは、点線の枠のどちらかを選びます。",
+  "A tick: this disc is in its place, as in the goal.": "チェック印：その円盤は目標と同じ場所にあります。",
+  "Tap or drag discs to other pegs until they match the goal.": "円盤をタップかドラッグでほかの棒に移し、目標と同じ形にします。",
+  "Move the top disc of that peg": "その棒の一番上の円盤を動かす",
+  "Move the disc there": "選んだ棒の円盤を動かす",
+  "Put the lifted disc back": "持ち上げた円盤を戻す",
+  "Move the discs until they match the goal.": "円盤を動かして、目標と同じ形にしましょう。"
+}

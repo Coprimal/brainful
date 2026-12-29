@@ -128,7 +128,7 @@ const Asleep = () => (
 const Picture = ({ of }: Pick<Rule, "of">) =>
   of === "still" ? <Asleep /> : <Machine of={of} />;
 
-export default function GearsGuide({ locale, data }: GuideProps) {
+export default function GearsGuide({ t, data }: GuideProps) {
   const rules = useMemo(() => rulesOf(data as GearsData | undefined), [data]);
   return (
     <>
@@ -138,7 +138,7 @@ export default function GearsGuide({ locale, data }: GuideProps) {
           // The goal has the row for itself when the others are in pairs.
           <RuleRow
             key={of}
-            text={text[locale]}
+            text={t(text)}
             isWide={i === 0 && rules.length % 2 === 1}
           >
             <Picture of={of} />

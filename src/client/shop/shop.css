@@ -35,6 +35,11 @@
   border-radius: var(--radius-lg);
 }
 
+/* A place kept free */
+.shop__item--none {
+  border-style: dashed;
+}
+
 .shop__icon {
   display: grid;
   flex: none;

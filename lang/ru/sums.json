@@ -1,0 +1,18 @@
+{
+  "sums.board|Sum Hunt board": "Поле \"Охота за суммой\"",
+  "sums.cell|Row {row}, column {col}, digit {n}": "Ряд {row}, столбец {col}, цифра {n}",
+  "sums.in|in {n} found": "в найденных: {n}",
+  "sums.anchor|first corner": "первый угол",
+  "sums.target|Target": "Нужная сумма",
+  "sums.left|{n} left to find": "Осталось найти: {n}",
+  "sums.leftOne|1 left to find": "Осталось найти: 1",
+  "sums.all|All found": "Всё найдено",
+  "sums.sum|Sum: {n}": "Сумма: {n}",
+  "Find every rectangle whose digits add up to the target": "Найди все прямоугольники, где сумма цифр равна нужной",
+  "One cell on its own counts too": "Одна клетка тоже считается",
+  "Rectangles may share cells": "Прямоугольники могут пересекаться",
+  "A wrong one shows its sum, then goes away": "Неверный покажет свою сумму и исчезнет",
+  "Drag to outline a rectangle; tap for a single cell.": "Веди по клеткам, чтобы обвести прямоугольник; нажми, чтобы выбрать одну.",
+  "Take back the last one found": "Отменить последний найденный",
+  "Find every rectangle whose digits add up to the target.": "Найди все прямоугольники, где сумма цифр равна нужной."
+}

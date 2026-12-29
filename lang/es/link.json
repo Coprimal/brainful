@@ -1,0 +1,18 @@
+{
+  "link.board|Color Pairs board": "Tablero de Pares de colores",
+  "link.cell|Row {row}, column {col}": "Fila {row}, columna {col}",
+  "link.dot|dot of pair {n}": "punto del par {n}",
+  "link.line|line of pair {n}": "línea del par {n}",
+  "link.empty|empty": "vacía",
+  "link.left|{n} cells left": "Quedan {n} casillas",
+  "link.leftOne|1 cell left": "Queda 1 casilla",
+  "link.done|Every cell is used": "Todas las casillas usadas",
+  "link.warn|Every cell must be used: {n} left": "Hay que usar todas las casillas: quedan {n}",
+  "Join the two dots of each pair, never diagonally": "Une los dos puntos de cada par, nunca en diagonal",
+  "Every cell must be used: go round if cells are left": "Hay que usar todas las casillas: da un rodeo si quedan libres",
+  "Drag from dot to dot. A line drawn over another cuts it.": "Arrastra de un punto al otro. Una línea dibujada sobre otra la corta.",
+  "Move, or draw the line": "Moverse o dibujar la línea",
+  "Take up a line, or let go": "Tomar una línea o soltarla",
+  "Take back the last line": "Deshacer la última línea",
+  "Join each pair of dots with a line. Lines never meet, and every cell is used.": "Une cada par de puntos con una línea. Las líneas nunca se cruzan y hay que usar todas las casillas."
+}

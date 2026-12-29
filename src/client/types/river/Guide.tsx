@@ -76,14 +76,13 @@ const Face = ({ kind, rower }: { kind: Kind; rower?: boolean }) => (
   </svg>
 );
 
-export default function RiverGuide({ locale }: GuideProps) {
+export default function RiverGuide({ t }: GuideProps) {
   const wide = useWide();
   const l = layoutOf(DEMO, wide);
   const boat = (p: Play) => boatAt(l, p.at.boat);
-  const [label, rule] = RULES.pair[locale].split(/:(?= )/);
   return (
     <>
-      <TapDemo key={String(wide)} locale={locale} text={TEXT} taps={TAPS}>
+      <TapDemo key={String(wide)} t={t} text={TEXT} taps={TAPS}>
         <svg
           class={wide ? "riverg is-wide" : "riverg"}
           viewBox={`${-PAD} ${-PAD} ${l.w + 2 * PAD} ${l.h + 2 * PAD}`}
@@ -145,7 +144,7 @@ export default function RiverGuide({ locale }: GuideProps) {
           <span class="riverg-strip">
             <Face kind="man" rower />
           </span>
-          <span>{RULES.row[locale]}</span>
+          <span>{t(RULES.row)}</span>
         </li>
         <li>
           <span class="riverg-strip is-pair">
@@ -153,8 +152,8 @@ export default function RiverGuide({ locale }: GuideProps) {
             <Face kind="cabbage" />
           </span>
           <span>
-            <strong class="riverg-label">{label}:</strong>
-            {rule}
+            <strong class="riverg-label">{t(RULES.apart)}</strong>{" "}
+            {t(RULES.pair)}
           </span>
         </li>
       </ul>

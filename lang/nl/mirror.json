@@ -1,0 +1,16 @@
+{
+  "mirror.board|Symmetry board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "Bord van Symmetrie. Een cijfer kiest een stuk, R draait het, de pijltjestoetsen verplaatsen het, Enter legt het neer, Delete haalt het weg; Backspace gaat een stap terug.",
+  "mirror.count|{n} of {total} pieces in place": "Stukken geplaatst: {n} van {total}",
+  "mirror.wait|All pieces in place, no mirror line yet": "Alle stukken geplaatst, nog geen spiegellijn",
+  "mirror.solved|The shape has a mirror line": "De vorm heeft een spiegellijn",
+  "mirror.at|Piece {k}, row {row}, column {col}": "Stuk {k}, rij {row}, kolom {col}",
+  "mirror.fits|fits": "past",
+  "mirror.not|does not fit": "past niet",
+  "mirror.apart|Almost: every piece has to touch the others along a side.": "Bijna: elk stuk moet de andere langs een kant raken.",
+  "mirror.back|With that piece there, no mirror line is possible, so the hint took it off.": "Met dat stuk daar kon er geen spiegellijn komen, dus de hint haalde het weg.",
+  "mirror.other|The hint took a piece off to try another way.": "De hint haalde een stuk weg om het anders te proberen.",
+  "A mirror line splits a shape into two matching halves.": "Een spiegellijn verdeelt een vorm in twee gespiegelde helften.",
+  "Use every piece. They touch along sides, not only at corners.": "Gebruik alle stukken. Ze raken elkaar langs de kanten, niet alleen bij de hoeken.",
+  "One mirror line is enough: upright, flat or slanted.": "Eén spiegellijn is genoeg: verticaal, horizontaal of schuin.",
+  "Join all the pieces into one shape that has a mirror line.": "Leg alle stukken aan elkaar tot één vorm met een spiegellijn."
+}

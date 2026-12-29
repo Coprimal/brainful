@@ -1,0 +1,21 @@
+{
+  "fence.board|Loop board. Arrow keys move between cells; W, A, S, D mark the cell's top, left, bottom and right side: line, cross, empty. Backspace undoes.": "Поле \"Петля\". Стрелки переходят по клеткам; W, A, S, D отмечают верхнюю, левую, нижнюю и правую сторону клетки: линия, крестик, пусто. Backspace отменяет ход.",
+  "fence.cell|Row {row}, column {col}": "Ряд {row}, столбец {col}",
+  "fence.clue|number {n}": "число {n}",
+  "fence.lines|lines: {sides}": "линии: {sides}",
+  "fence.crosses|crosses: {sides}": "крестики: {sides}",
+  "fence.side0|top": "сверху",
+  "fence.side1|right": "справа",
+  "fence.side2|bottom": "снизу",
+  "fence.side3|left": "слева",
+  "fence.count|{n} of {total} numbers right": "Верных чисел: {n} из {total}",
+  "3 means three sides of that cell have a line.": "3 значит, что линии идут по трём сторонам этой клетки.",
+  "0: no lines around it. No number: any number of lines.": "0: вокруг нет линий. Нет числа: линий сколько угодно.",
+  "Three lines at one dot is wrong: the loop never forks.": "Трёх линий у одной точки быть не может: петля не ветвится.",
+  "Tap a side to switch: line, ✕, empty.": "Нажимай на сторону, чтобы сменить: линия, ✕, пусто.",
+  "✕ is only your note for \"no line\", never needed.": "Знаком ✕ можно отметить, что линии нет, но это не обязательно.",
+  "Tap or drag between dots to draw one closed loop.": "Нажимай или веди между точками: нужна одна замкнутая петля.",
+  "Mark the top, left, bottom, right side": "Отметить сторону: верх, лево, низ, право",
+  "Take the last mark back": "Отменить последнюю отметку",
+  "Draw one closed loop. A number is how many sides of its cell are on it.": "Нарисуй одну замкнутую петлю. Число показывает, сколько сторон его клетки лежит на петле."
+}

@@ -16,11 +16,11 @@ const DEMO_LAYOUT = layoutOf(DEMO.lines);
 const boxOf = (l: { w: number; h: number }) =>
   `${-PAD} ${-PAD} ${l.w + 2 * PAD} ${l.h + 2 * PAD}`;
 
-export default function AnswerGuide({ locale }: GuideProps) {
+export default function AnswerGuide({ t }: GuideProps) {
   const n = DEMO.answer.length;
   return (
     <>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS}>
+      <TapDemo t={t} text={TEXT} taps={TAPS}>
         <div class="ansg">
           <svg
             class="ansg-board"
@@ -90,7 +90,7 @@ export default function AnswerGuide({ locale }: GuideProps) {
                   <Lines l={l} />
                 </svg>
               </span>
-              <span>{text[locale]}</span>
+              <span>{t(text)}</span>
             </li>
           );
         })}

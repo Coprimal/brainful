@@ -1,5 +1,5 @@
 import { useId } from "preact/hooks";
-import type { Locale } from "../i18n";
+import type { Translate } from "../i18n";
 import { Icon } from "../ui/Icon";
 import type { KeyRow } from "./script";
 import { usePopover } from "./usePopover";
@@ -10,11 +10,11 @@ import { usePopover } from "./usePopover";
 export function KeysPopover({
   rows,
   label,
-  locale,
+  t,
 }: {
   rows: readonly KeyRow[];
   label: string;
-  locale: Locale;
+  t: Translate;
 }) {
   const { open, toggle, button, pop } = usePopover();
   const id = useId();
@@ -49,7 +49,7 @@ export function KeysPopover({
                     </kbd>
                   ))}
                 </span>
-                <span>{row.text[locale]}</span>
+                <span>{t(row.text)}</span>
               </li>
             ))}
           </ul>

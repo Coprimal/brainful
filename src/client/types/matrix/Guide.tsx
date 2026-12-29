@@ -48,7 +48,7 @@ const Marks = ({ on, at }: { on: readonly boolean[]; at?: number }) => (
   </span>
 );
 
-function Demo({ locale }: GuideProps) {
+function Demo({ t }: GuideProps) {
   const f = useFrame();
   const q = f && DEMO.questions[f.at];
   if (!q) return null;
@@ -61,7 +61,7 @@ function Demo({ locale }: GuideProps) {
           <Marks on={f.picks.map((p) => p !== null)} at={f.at} />
           {f.right !== null && (
             <span class="mxg-right">
-              {rightText(f.right, f.picks.length, locale)}
+              {rightText(f.right, f.picks.length, t)}
             </span>
           )}
         </div>
@@ -118,22 +118,22 @@ const Rule = (props: { text: string; children: ComponentChildren }) => (
   </li>
 );
 
-export default function MatrixGuide({ locale }: GuideProps) {
+export default function MatrixGuide({ t }: GuideProps) {
   return (
     <>
       <div class="demo">
-        <Demo locale={locale} />
-        <p class="demo-text">{TEXT[locale]}</p>
+        <Demo t={t} />
+        <p class="demo-text">{t(TEXT)}</p>
       </div>
       <ul class="guide-rules">
-        <Rule text={RULES.lines[locale]}>
+        <Rule text={t(RULES.lines)}>
           <svg class="mxg-lines" viewBox="0 0 3 3" aria-hidden="true">
             <path d="M1 0V3M2 0V3M0 1H3M0 2H3" />
             <rect x={0.1} y={2.1} width={2.8} height={0.8} rx={0.25} />
             <rect x={2.1} y={0.1} width={0.8} height={2.8} rx={0.25} />
           </svg>
         </Rule>
-        <Rule text={RULES.one[locale]}>
+        <Rule text={t(RULES.one)}>
           <Row
             list={[
               { shape: "star" },
@@ -144,15 +144,15 @@ export default function MatrixGuide({ locale }: GuideProps) {
             ]}
           />
         </Rule>
-        <Rule text={RULES.dots[locale]}>
+        <Rule text={t(RULES.dots)}>
           <span class="mxg-sum">
             <Tile p="**.." />+<Tile p="..*." />=<Tile p="***." />
           </span>
         </Rule>
-        <Rule text={RULES.check[locale]}>
-          <span class="mxg-right">{rightText(2, 3, locale)}</span>
+        <Rule text={t(RULES.check)}>
+          <span class="mxg-right">{rightText(2, 3, t)}</span>
         </Rule>
-        <Rule text={RULES.back[locale]}>
+        <Rule text={t(RULES.back)}>
           <Marks on={[true, true, true]} at={1} />
         </Rule>
       </ul>

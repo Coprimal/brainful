@@ -56,6 +56,6 @@ describe("lights guide data", () => {
     expect(new Set(ROWS.map((r) => r.rule)).size).toBe(2);
     expect(checkText(TEXT)).toEqual([]);
     for (const l of ["en", "vi"] as const)
-      for (const r of ROWS) expect(RULE_TEXT[l][r.rule]).not.toBe("");
+      for (const r of ROWS) expect(RULE_TEXT[r.rule][l]).not.toBe("");
   });
 });

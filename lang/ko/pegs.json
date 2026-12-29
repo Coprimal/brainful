@@ -1,0 +1,15 @@
+{
+  "pegs.board|Last Peg board. Arrow keys move, Space picks a peg up, then an arrow key jumps. Backspace takes the last jump back.": "\"마지막 하나\" 보드예요. 방향키로 이동하고, Space로 말을 집은 다음 방향키로 뛰어요. Backspace로 마지막 점프를 되돌려요.",
+  "pegs.peg|peg": "말",
+  "pegs.hole|empty hole": "빈 구멍",
+  "pegs.left|{n} pegs left": "남은 말: {n}개",
+  "pegs.leftOne|Just one peg left": "말 하나만 남음",
+  "pegs.dead|No way to finish from here. Undo or reset.": "여기서는 끝낼 수 없어요. 되돌리거나 초기화하세요.",
+  "pegs.back|A single peg can't be left from there, so the hint went back.": "거기서는 말을 하나만 남길 수 없어서 힌트가 되돌아갔어요.",
+  "Jump a neighbor into the empty hole behind; it comes off.": "옆의 말을 뛰어넘어 바로 뒤의 빈 구멍으로 가요. 뛰어넘은 말은 빠져요.",
+  "It jumps up, down, left or right. Tap a ring to choose.": "상하좌우로 뛰어요. 동그라미 표시를 눌러 갈 곳을 고르세요.",
+  "The last peg may stand anywhere.": "마지막 말은 어디에 남아도 돼요.",
+  "Tap a peg to jump over another. Leave just one.": "말을 눌러 다른 말을 뛰어넘으세요. 딱 하나만 남기면 돼요.",
+  "Pick a peg up, then an arrow jumps": "말 집기, 그다음 방향키로 뛰기",
+  "Jump over pegs to take them off. Leave just one.": "말을 뛰어넘으면 그 말이 빠져요. 딱 하나만 남기세요."
+}

@@ -30,6 +30,7 @@ export function WithGoal({
         class="with-goal__goal"
         role="img"
         aria-label={`${t("goal.name")}: ${alt}`}
+        dir="auto"
       >
         <figcaption>{t("goal.name")}</figcaption>
         <span style={{ width: `${width}px` }}>{picture}</span>

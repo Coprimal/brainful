@@ -1,4 +1,4 @@
-import { useLocale, useT } from "../i18n";
+import { useLanguage, useT } from "../i18n";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
 import { NextLevel } from "./NextLevel";
@@ -27,8 +27,8 @@ export function SolvedView({
   onShare,
 }: Props) {
   const t = useT();
-  const locale = useLocale();
-  const date = new Date(solve.at).toLocaleDateString(locale, {
+  const language = useLanguage();
+  const date = new Date(solve.at).toLocaleDateString(language, {
     dateStyle: "medium",
   });
   return (
@@ -68,7 +68,7 @@ export function SolvedView({
       {(card.hints || card.note) && (
         <p class="note">
           {card.hints &&
-            `${t(solve.hinted ? "level.withHints" : "level.withoutHints")}. `}
+            `${t(solve.hinted ? "level.withHints" : "level.withoutHints")} `}
           {card.note && t(card.note)}
         </p>
       )}

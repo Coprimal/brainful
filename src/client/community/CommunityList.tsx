@@ -2,7 +2,7 @@ import { useEffect, useState } from "preact/hooks";
 import type { Difficulty } from "../../core/level.ts";
 import { api } from "../api.ts";
 import "../create/strings.ts";
-import { addMessages, useLocale, useT } from "../i18n";
+import { addMessages, useT } from "../i18n";
 import { ListSkeleton, LoadFailed } from "../level/LevelList";
 import { clientType } from "../types/registry.ts";
 import { DifficultyChip } from "../ui/Chip";
@@ -144,7 +144,6 @@ export function CommunityList({
  */
 function Card({ entry, named }: { entry: Entry; named: boolean }) {
   const t = useT();
-  const locale = useLocale();
   const { id, title, difficulty, author, plays, solves } = entry;
   const client = clientType(entry.type);
   if (!client) return null; // a type this version does not know
@@ -161,13 +160,13 @@ function Card({ entry, named }: { entry: Entry; named: boolean }) {
             <Art size={48} />
           </span>
           <span class="lcard__meta">
-            <span class="lcard__type clist__line">
+            <bdi class="lcard__type clist__line">
               {title || t("create.untitled")}
-            </span>
+            </bdi>
             <span class="note clist__line">
               {named
                 ? t("clist.by", { name: author || t("made.deleted") })
-                : client.name[locale]}
+                : t(client.name)}
             </span>
           </span>
         </span>

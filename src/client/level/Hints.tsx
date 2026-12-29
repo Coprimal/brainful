@@ -138,8 +138,10 @@ export function Stars({ n, plus }: { n: number; plus?: boolean }) {
   const t = useT();
   return (
     <span class="stars">
-      {plus && "+"}
-      {n}
+      <bdi>
+        {plus && "+"}
+        {n}
+      </bdi>
       <Icon
         name="star"
         size={14}

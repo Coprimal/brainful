@@ -1,0 +1,7 @@
+{
+  "sudoku6.board|Sudoku board": "「ナンプレ6」の盤面",
+  "Box": "ブロック",
+  "Every row, column and 2×3 box holds 1 to 6 once.": "どの行、列、2×3のブロックにも、1〜6が1回ずつ入ります。",
+  "Write a number": "数字を入力",
+  "Fill the grid so each row, column and 2×3 box holds 1 to 6 once.": "どの行、列、2×3のブロックにも、1〜6を1回ずつ入れましょう。"
+}

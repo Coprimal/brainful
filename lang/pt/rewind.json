@@ -1,0 +1,20 @@
+{
+  "rewind.board|Rewind board. Arrow keys or W, A, S, D walk one step and push; {keys} sends a crate back to where its last push took it from; Backspace takes your last move back.": "Tabuleiro de Rebobinar. As setas ou W, A, S e D andam um passo e empurram; {keys} para fazer uma caixa voltar para onde estava antes do último empurrão; Backspace desfaz sua última jogada.",
+  "rewind.walk|Walked. {at}": "Você andou. {at}",
+  "rewind.push|Pushed crate {n}. {at}": "Você empurrou a caixa {n}. {at}",
+  "rewind.back|Crate {n} went back. {at}": "A caixa {n} voltou. {at}",
+  "rewind.ride|Crate {n} went back with you on it. {at}": "A caixa {n} voltou com você em cima. {at}",
+  "rewind.new|This crate has no push to go back from.": "Esta caixa não tem nenhum empurrão para rebobinar.",
+  "rewind.held|Another crate on top holds this one.": "Esta caixa está presa: há outra em cima.",
+  "rewind.taken|The old place of this crate is not free, or not as high as it was.": "O lugar antigo desta caixa não está livre ou não tem mais a mesma altura.",
+  "rewind.at|You: row {row}, column {col}, height {z}.": "Você: linha {row}, coluna {col}, altura {z}.",
+  "The faint copy: where its last push took the crate from.": "A cópia transparente: onde a caixa estava antes do último empurrão.",
+  "A crate that fell goes back up as well.": "Uma caixa que caiu também volta para cima.",
+  "Stand on it, and it takes you back with it.": "Fique em cima dela, e ela leva você junto na volta.",
+  "Pale arrow: the old place is taken, or has changed.": "Seta clara: o lugar antigo está ocupado ou mudou.",
+  "It goes back one push only, never two in a row.": "Ela volta só um empurrão, nunca dois seguidos.",
+  "Beside you: tap the top to walk, a side for back.": "Ao seu lado: toque em cima para andar, na lateral para rebobinar.",
+  "A crate below another one can't go back.": "Uma caixa embaixo de outra não pode voltar.",
+  "Send that crate back": "Rebobinar essa caixa",
+  "Send a crate back to where its last push took it from, and ride along. Reach the flag.": "Faça uma caixa voltar para onde estava antes do último empurrão e vá junto com ela. Chegue à bandeira."
+}

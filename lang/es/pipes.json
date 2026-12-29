@@ -1,0 +1,19 @@
+{
+  "pipes.board|Pipes board": "Tablero de Tuberías",
+  "pipes.cell|Row {row}, column {col}, open {sides}": "Fila {row}, columna {col}, abierta hacia {sides}",
+  "pipes.side0|up": "arriba",
+  "pipes.side1|right": "la derecha",
+  "pipes.side2|down": "abajo",
+  "pipes.side3|left": "la izquierda",
+  "pipes.source|source": "fuente",
+  "pipes.wet|has water": "con agua",
+  "pipes.dry|dry": "seca",
+  "pipes.leak|leaks": "con fuga",
+  "pipes.count|{n} of {total} tiles have water": "Piezas con agua: {n} de {total}",
+  "Water runs where two open ends meet.": "El agua pasa donde se juntan dos extremos abiertos.",
+  "A red dot is a leak: that end meets nothing.": "Un punto rojo es una fuga: ese extremo no conecta con nada.",
+  "Tap a tile to turn it. Bring water to every tile.": "Toca una pieza para girarla. Lleva agua a todas las piezas.",
+  "Move between tiles": "Moverse entre las piezas",
+  "Turn the tile": "Girar la pieza",
+  "Turn the pipes until water reaches every tile and no end is left open.": "Gira las tuberías hasta que el agua llegue a todas las piezas y no quede ningún extremo abierto."
+}

@@ -11,10 +11,10 @@ import type { GuideProps } from "../registry";
 import {
   CLOCK_TEXT,
   DEMOS,
+  GATE_NAME,
   GLASS_LANE,
   GLASS_SAYS,
   GLASS_SHOTS,
-  gateName,
   gateRulesOf,
   gateSay,
   glassRulesOf,
@@ -48,7 +48,7 @@ export { HELP_KEYS as keys } from "../../board/maze.ts";
 // first comes too late to a gate; the gates; the hourglass. Its pictures are
 // the game's own drawings.
 
-type Lang = Pick<GuideProps, "locale">;
+type Lang = Pick<GuideProps, "t">;
 
 /** A gate's name is never broken over two lines at its dash. */
 const whole = (text = "") => text.replaceAll("–", "\u2060–\u2060");
@@ -106,7 +106,7 @@ const GlassCell = ({ n }: { n: number }) => (
   </Cell>
 );
 
-const Rules = ({ rules, locale }: Lang & { rules: readonly Rule[] }) => (
+const Rules = ({ rules, t }: Lang & { rules: readonly Rule[] }) => (
   <ul class="guide-rules">
     {rules.map(({ text, clock, glass, gates }) => (
       <li key={text.en}>
@@ -117,7 +117,7 @@ const Rules = ({ rules, locale }: Lang & { rules: readonly Rule[] }) => (
             <GateCell key={gate.label} gate={gate} />
           ))}
         </span>
-        <span>{whole(text[locale])}</span>
+        <span>{whole(t(text))}</span>
       </li>
     ))}
   </ul>
@@ -140,7 +140,7 @@ const ICONS: Record<(typeof IDEAS)[number]["id"], ComponentChildren> = {
   key: <KeyToken k={0} />,
 };
 
-function Task({ locale, parts }: Lang & { parts: Parts }) {
+function Task({ t, parts }: Lang & { parts: Parts }) {
   const demo = DEMOS[parts.keys ? 1 : 0];
   const n = useFrame(demo.shots);
   const shot = demo.shots[n];
@@ -159,8 +159,8 @@ function Task({ locale, parts }: Lang & { parts: Parts }) {
             <svg viewBox="0 0 1 1" aria-hidden="true" focusable="false">
               <g class="gates-pieces">{ICONS[id]}</g>
             </svg>
-            <strong>{name[locale]}</strong>
-            <span>{text[locale]}</span>
+            <strong>{t(name)}</strong>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>
@@ -168,30 +168,31 @@ function Task({ locale, parts }: Lang & { parts: Parts }) {
         <Stage solved={shot?.isSolved}>
           {shot && <Scene maze={demo.maze} shot={shot} n={n} cell={32} />}
         </Stage>
-        <p class="demo-text">{CLOCK_TEXT[locale]}</p>
+        <p class="demo-text">{t(CLOCK_TEXT)}</p>
       </div>
     </>
   );
 }
 
 /** One clock and a gate of each kind, while the walker takes step after step. */
-function Gates({ locale, parts }: Lang & { parts: Parts }) {
+function Gates({ t, parts }: Lang & { parts: Parts }) {
   const n = useFrame(LANE_SHOTS);
   const { at, clock } = (LANE_SHOTS[n] as Shot).state;
   const kinds = kindsOf(parts);
+  const say = gateSay(kinds, clock);
   return (
     <>
       <div class="gtg-show">
         <div class="gtg-row" aria-hidden="true" inert>
           <figure>
-            <figcaption>{IDEAS[1]?.name[locale]}</figcaption>
+            <figcaption>{t(IDEAS[1]?.name)}</figcaption>
             <Clock n={clock} />
           </figure>
           {kinds.map((kind) => {
             const gate = sampleGate(kind, clock);
             return (
               <figure key={kind}>
-                <figcaption>{gateName(gate)[locale]}</figcaption>
+                <figcaption>{t(GATE_NAME, { label: gate.label })}</figcaption>
                 <GateCell gate={gate} />
               </figure>
             );
@@ -206,15 +207,16 @@ function Gates({ locale, parts }: Lang & { parts: Parts }) {
             <Walker w={LANE.w} at={at} />
           </Grid>
         </div>
-        <p>{whole(gateSay(kinds, clock)?.[locale])}</p>
+        <p>{whole(say && t(say))}</p>
       </div>
-      <Rules rules={gateRulesOf(parts)} locale={locale} />
+      <Rules rules={gateRulesOf(parts)} t={t} />
     </>
   );
 }
 
-function Hourglass({ locale, parts }: Lang & { parts: Parts }) {
+function Hourglass({ t, parts }: Lang & { parts: Parts }) {
   const n = useFrame(GLASS_SHOTS);
+  const say = GLASS_SAYS[Math.min(n, GLASS_SAYS.length - 1)];
   return (
     <>
       <div class="gtg-show">
@@ -226,16 +228,16 @@ function Hourglass({ locale, parts }: Lang & { parts: Parts }) {
             cell={42}
           />
         </div>
-        <p>{whole(GLASS_SAYS[Math.min(n, GLASS_SAYS.length - 1)]?.[locale])}</p>
+        <p>{whole(say && t(say))}</p>
       </div>
-      <Rules rules={glassRulesOf(parts)} locale={locale} />
+      <Rules rules={glassRulesOf(parts)} t={t} />
     </>
   );
 }
 
-export default function GatesGuide({ locale, data }: GuideProps) {
+export default function GatesGuide({ t, data }: GuideProps) {
   const parts = useMemo(() => partsOf(data), [data]);
-  const props = { locale, parts };
+  const props = { t, parts };
   const tabs = [
     { name: TABS.task, tab: <Task key="task" {...props} /> },
     ...(parts.until || parts.from
@@ -246,7 +248,7 @@ export default function GatesGuide({ locale, data }: GuideProps) {
       : []),
   ];
   return (
-    <GuideTabs id="gates" names={tabs.map(({ name }) => name)} locale={locale}>
+    <GuideTabs id="gates" names={tabs.map(({ name }) => name)} t={t}>
       {(on) => tabs[on]?.tab}
     </GuideTabs>
   );

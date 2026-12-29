@@ -1,0 +1,18 @@
+{
+  "link.board|Color Pairs board": "Papan Pasangan Warna",
+  "link.cell|Row {row}, column {col}": "Baris {row}, kolom {col}",
+  "link.dot|dot of pair {n}": "titik pasangan {n}",
+  "link.line|line of pair {n}": "garis pasangan {n}",
+  "link.empty|empty": "kosong",
+  "link.left|{n} cells left": "Sisa {n} petak",
+  "link.leftOne|1 cell left": "Sisa 1 petak",
+  "link.done|Every cell is used": "Semua petak terpakai",
+  "link.warn|Every cell must be used: {n} left": "Semua petak harus terpakai: sisa {n}",
+  "Join the two dots of each pair, never diagonally": "Hubungkan kedua titik tiap pasangan, jangan secara diagonal",
+  "Every cell must be used: go round if cells are left": "Semua petak harus terpakai: ambil jalan memutar kalau ada yang tersisa",
+  "Drag from dot to dot. A line drawn over another cuts it.": "Seret dari titik ke titik. Garis yang melewati garis lain memotongnya.",
+  "Move, or draw the line": "Berpindah, atau buat garis",
+  "Take up a line, or let go": "Ambil garis, atau lepaskan",
+  "Take back the last line": "Urungkan garis terakhir",
+  "Join each pair of dots with a line. Lines never meet, and every cell is used.": "Hubungkan tiap pasangan titik dengan satu garis. Garis tidak pernah bertemu, dan semua petak terpakai."
+}

@@ -1,0 +1,20 @@
+{
+  "hanoi.board|Tower of Hanoi board. 1 to 3, or arrow keys and Space, pick a peg. Its top disc moves at once when it has one place to go to; with two, pick the peg to put it on. Escape puts it back, Backspace takes the last move back.": "Tablero de Torres de Hanói. Las teclas 1 a 3, o las flechas y Space, eligen un poste. Su disco de arriba se mueve enseguida si solo puede ir a un lugar; si puede ir a dos, elige el poste donde colocarlo. Escape lo devuelve a su lugar, Backspace deshace la última jugada.",
+  "hanoi.peg|peg {peg}: {discs}": "poste {peg}: {discs}",
+  "hanoi.none|empty": "vacío",
+  "hanoi.lifted|Disc {disc} is lifted.": "El disco {disc} está levantado.",
+  "hanoi.refused|Disc {disc} can't lie on a smaller disc.": "El disco {disc} no puede ir sobre uno más pequeño.",
+  "hanoi.moves|Moves: {n}": "Jugadas: {n}",
+  "hanoi.fewest|Fewest possible: {n}": "Mínimo posible: {n}",
+  "hanoi.full|That is as many moves as fit. Take some back, or start over.": "Ya no caben más jugadas. Deshaz algunas o reinicia.",
+  "hanoi.back|Too many moves by now, so the hint went back to the start.": "Ya son demasiadas jugadas, así que la pista volvió al principio.",
+  "Only the top disc of a peg can move.": "Solo se puede mover el disco de arriba de cada poste.",
+  "A disc never lies on a smaller one.": "Un disco nunca va sobre otro más pequeño.",
+  "Two places to go? Choose one of the dashed outlines.": "¿Puede ir a dos lugares? Elige uno de los contornos punteados.",
+  "A tick: this disc is in its place, as in the goal.": "Un ✓: este disco ya está en su lugar, como en la meta.",
+  "Tap or drag discs to other pegs until they match the goal.": "Toca o arrastra los discos a otros postes hasta que queden como en la meta.",
+  "Move the top disc of that peg": "Mover el disco de arriba de ese poste",
+  "Move the disc there": "Mover el disco que hay ahí",
+  "Put the lifted disc back": "Devolver a su lugar el disco levantado",
+  "Move the discs until they match the goal.": "Mueve los discos hasta que queden como en la meta."
+}

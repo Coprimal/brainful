@@ -1,0 +1,22 @@
+{
+  "shadow.board|Shadows board. Arrow keys choose a tower, Enter adds a cube, a digit sets the height, Backspace takes one cube away.": "Papan Bayangan. Tombol panah untuk memilih menara, Enter untuk menambah satu kubus, tombol angka untuk mengatur tinggi, Backspace untuk melepas satu kubus.",
+  "shadow.count|Cubes: {now} / {goal}": "Kubus: {now} / {goal}",
+  "shadow.over.one|Both shadows fit. Now do it with 1 cube fewer.": "Kedua bayangan pas. Sekarang kurangi 1 kubus.",
+  "shadow.over.other|Both shadows fit. Now do it with {n} cubes fewer.": "Kedua bayangan pas. Sekarang kurangi {n} kubus.",
+  "shadow.at|Row {row}, column {col}: {h}.": "Baris {row}, kolom {col}: {h}.",
+  "shadow.empty|stays empty": "tetap kosong",
+  "shadow.wants|Its row wants {side}, its column {front}.": "Barisnya perlu {side}, kolomnya {front}.",
+  "Stack cubes until both shadows fill their outlines.": "Susun kubus sampai kedua bayangan memenuhi garis tepinya.",
+  "The tallest tower of a line makes its shadow, on both walls.": "Menara tertinggi tiap baris dan kolom membentuk bayangan di kedua dinding.",
+  "Tap a tower for one more cube; a full one starts over.": "Ketuk menara untuk menambah satu kubus; yang penuh kembali ke satu.",
+  "Hold a tower, or Shift-click it, to take a cube away.": "Tahan menara, atau Shift dan klik, untuk melepas satu kubus.",
+  "Each tower keeps one cube or more; bare floor stays bare.": "Tiap menara punya minimal satu kubus; lantai kosong tetap kosong.",
+  "Use exactly as many cubes as the number above asks for.": "Pakai kubus tepat sebanyak angka di atas papan.",
+  "The small plan shows each tower's height. Tap it too.": "Denah kecil menunjukkan tinggi tiap menara. Bisa diketuk juga.",
+  "Turn the board to look behind tall towers.": "Putar papan untuk melihat ke balik menara yang tinggi.",
+  "Choose a tower": "Pilih menara",
+  "Add a cube": "Tambah satu kubus",
+  "Set the tower's height": "Atur tinggi menara",
+  "Take one cube away": "Lepas satu kubus",
+  "Stack cubes until both shadows fill their outlines, with as few cubes as possible.": "Susun kubus sampai kedua bayangan memenuhi garis tepinya, dengan kubus sesedikit mungkin."
+}

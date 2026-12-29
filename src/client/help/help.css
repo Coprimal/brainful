@@ -45,7 +45,7 @@
 .help-keys__tip {
   position: absolute;
   bottom: calc(100% + 4px);
-  left: 0;
+  inset-inline-start: 0;
   z-index: 2;
   padding: 2px var(--space-2);
   border-radius: var(--radius-sm);
@@ -82,7 +82,7 @@
 .help-pop {
   position: absolute;
   bottom: calc(100% + var(--space-2));
-  left: 0;
+  inset-inline-start: 0;
   z-index: 2;
   width: max-content; /* not squeezed to the small button it hangs on */
   max-width: calc(100vw - 4 * var(--space-4));
@@ -120,9 +120,12 @@
   font-size: calc((var(--text-xs) + var(--text-sm)) / 2); /* 13px */
 }
 
+/* In the order of the keyboard, in every language */
 .help-keys__caps {
   display: flex;
   gap: var(--space-1);
+  justify-self: start;
+  direction: ltr;
 }
 
 .kbd {
@@ -144,6 +147,10 @@
 /* The one choice of Feedback: the whole popover is its link */
 .help-feedback .help-pop {
   padding: 0;
+}
+
+html[dir="rtl"] .help-pop {
+  transform-origin: bottom right;
 }
 
 /* On a phone it starts at the footer's left edge instead, to fit */
@@ -182,8 +189,16 @@
 .help-tools {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
-  margin-right: auto;
+  margin-inline-end: auto;
+}
+
+/* A small phone: three buttons on one row, where the words allow it */
+@media (max-width: 374px) {
+  .help-tools .btn {
+    padding-inline: var(--space-2);
+  }
 }
 
 /* Demo frame */
@@ -204,15 +219,16 @@
 /* A tab per mechanic (GuideTabs.tsx) */
 .guide-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 2px;
   padding: 3px;
   border-radius: var(--radius-md);
   background: var(--subtle);
 }
 
+/* Equal, but never narrower than its name; what does not fit is in a second row */
 .guide-tabs button {
   flex: 1;
-  min-width: 0;
   height: var(--control-h-sm);
   padding: 0 var(--space-1);
   border: 0;
@@ -267,7 +283,14 @@
   gap: var(--space-3);
   font-size: var(--text-xs);
   line-height: var(--leading-tight);
-  text-align: left;
+  text-align: start;
+}
+
+/* What is drawn keeps its sides where one reads from right to left: a demo,
+   but not rules that are its scene, and a rule's picture */
+.demo-stage > :not(ul),
+.guide-rules [aria-hidden="true"] {
+  direction: ltr;
 }
 
 .demo-stage {

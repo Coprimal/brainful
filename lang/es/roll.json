@@ -1,0 +1,13 @@
+{
+  "roll.board|Rolling Die board. Arrow keys or W, A, S, D roll the die one cell; Backspace takes it back.": "Tablero de Dado rodante. Las flechas o W, A, S, D hacen rodar el dado una casilla; Backspace lo deshace.",
+  "roll.die|{top} on top, {north} up, {south} down, {west} left, {east} right. {n} of {total} marks met.": "Encima: {top}. Arriba: {north}, abajo: {south}, izquierda: {west}, derecha: {east}. Casillas logradas: {n} de {total}.",
+  "Roll right, and the left side comes up on top.": "Si rueda a la derecha, la cara izquierda queda encima.",
+  "A mark counts only with its own number on top.": "Una casilla marcada solo cuenta con su número encima.",
+  "Opposite sides add up to 7, the hidden one too.": "Las caras opuestas suman 7, también la que no se ve.",
+  "The die cannot roll onto a dark cell.": "El dado no puede rodar a una casilla oscura.",
+  "Roll onto every mark, its number on top.": "Rueda hasta cada casilla marcada, con su número encima.",
+  "Roll one cell": "Rodar una casilla",
+  "Roll too": "También rodar",
+  "Take the last roll back": "Deshacer la última jugada",
+  "Roll onto each mark, its number on top.": "Rueda hasta cada casilla marcada, con su número encima."
+}

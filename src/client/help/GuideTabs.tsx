@@ -1,6 +1,6 @@
 import type { ComponentChildren } from "preact";
 import { useRef, useState } from "preact/hooks";
-import type { Locale } from "../i18n";
+import type { Translate } from "../i18n";
 import type { DemoText } from "./script";
 import "./help.css";
 
@@ -8,13 +8,13 @@ import "./help.css";
 export function GuideTabs({
   id,
   names,
-  locale,
+  t,
   children,
 }: {
   /** For the ids of the tabs: the type's name. */
   id: string;
   names: readonly DemoText[];
-  locale: Locale;
+  t: Translate;
   /** What tab `i` shows. */
   children(i: number): ComponentChildren;
 }) {
@@ -22,7 +22,8 @@ export function GuideTabs({
   const tabs = useRef<HTMLDivElement>(null);
   /** The arrow keys go through the tabs, around the ends. */
   const onKeyDown = (e: KeyboardEvent) => {
-    const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    const right = document.documentElement.dir === "rtl" ? -1 : 1;
+    const by = { ArrowLeft: -right, ArrowRight: right }[e.key];
     if (!by || e.altKey || e.ctrlKey || e.metaKey) return;
     e.preventDefault();
     const next = (on + by + names.length) % names.length;
@@ -49,7 +50,7 @@ export function GuideTabs({
             tabIndex={i === on ? 0 : -1}
             onClick={() => setOn(i)}
           >
-            {name[locale]}
+            {t(name)}
           </button>
         ))}
       </div>

@@ -1,0 +1,20 @@
+{
+  "rewind.board|Rewind board. Arrow keys or W, A, S, D walk one step and push; {keys} sends a crate back to where its last push took it from; Backspace takes your last move back.": "Papan Putar Mundur. Tombol panah atau W, A, S, D untuk berjalan satu langkah dan mendorong; {keys} untuk mengembalikan peti ke tempatnya sebelum dorongan terakhir; Backspace untuk mengurungkan langkah terakhirmu.",
+  "rewind.walk|Walked. {at}": "Berjalan. {at}",
+  "rewind.push|Pushed crate {n}. {at}": "Peti {n} didorong. {at}",
+  "rewind.back|Crate {n} went back. {at}": "Peti {n} kembali ke tempat lama. {at}",
+  "rewind.ride|Crate {n} went back with you on it. {at}": "Peti {n} kembali ke tempat lama, kamu ikut di atasnya. {at}",
+  "rewind.new|This crate has no push to go back from.": "Peti ini tidak punya tempat lama untuk kembali.",
+  "rewind.held|Another crate on top holds this one.": "Peti lain di atasnya menahan peti ini.",
+  "rewind.taken|The old place of this crate is not free, or not as high as it was.": "Tempat lama peti ini tidak kosong, atau tingginya sudah berubah.",
+  "rewind.at|You: row {row}, column {col}, height {z}.": "Kamu: baris {row}, kolom {col}, tinggi {z}.",
+  "The faint copy: where its last push took the crate from.": "Gambar samar: tempat peti sebelum dorongan terakhir.",
+  "A crate that fell goes back up as well.": "Peti yang jatuh juga bisa kembali ke atas.",
+  "Stand on it, and it takes you back with it.": "Berdiri di atasnya, dan peti membawamu kembali.",
+  "Pale arrow: the old place is taken, or has changed.": "Panah pucat: tempat lama sudah terisi, atau sudah berubah.",
+  "It goes back one push only, never two in a row.": "Peti hanya bisa kembali satu dorongan, tidak dua kali berturut-turut.",
+  "Beside you: tap the top to walk, a side for back.": "Di sampingmu: ketuk bagian atas untuk berjalan, sisinya untuk mengembalikan.",
+  "A crate below another one can't go back.": "Peti di bawah peti lain tidak bisa kembali.",
+  "Send that crate back": "Kembalikan peti itu",
+  "Send a crate back to where its last push took it from, and ride along. Reach the flag.": "Kembalikan peti ke tempatnya sebelum dorongan terakhir, dan ikut menumpang. Capai bendera."
+}

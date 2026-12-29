@@ -6,7 +6,7 @@ import {
   useRef,
   useState,
 } from "preact/hooks";
-import type { Locale } from "../i18n";
+import type { Translate } from "../i18n";
 import { Icon } from "../ui/Icon";
 import { gloveScale, type Kind } from "./drag.ts";
 import { fitStage } from "./fitStage";
@@ -40,14 +40,14 @@ const cellOf = (s: string | null): Pt => {
 const NO_BANDS: readonly Band[] = [];
 
 export function DragDemo({
-  locale,
+  t,
   text,
   taps,
   kinds,
   bands = NO_BANDS,
   children,
 }: {
-  locale: Locale;
+  t: Translate;
   text: DemoText;
   taps: readonly string[];
   kinds: readonly Kind[];
@@ -239,7 +239,7 @@ export function DragDemo({
           </span>
         </div>
       </div>
-      <p class="demo-text">{text[locale]}</p>
+      <p class="demo-text">{t(text)}</p>
     </div>
   );
 }

@@ -1,0 +1,15 @@
+{
+  "blocks.board|Blocks board": "Tabuleiro de Blocos",
+  "blocks.cell|Row {row}, column {col}": "Linha {row}, coluna {col}",
+  "blocks.clue|number {n}": "número {n}",
+  "blocks.free|not in a block": "em nenhum bloco",
+  "blocks.in|in a block of {n} cells": "em um bloco de tamanho {n}",
+  "blocks.clash|breaks a rule": "quebra uma regra",
+  "blocks.anchor|first corner": "primeiro canto",
+  "Each block holds exactly one number": "Cada bloco tem exatamente um número",
+  "The number is the block's size in cells": "O número diz quantas casas o bloco tem",
+  "Blocks cover every cell": "Os blocos cobrem todas as casas",
+  "Drag across cells to draw a block; tap one to remove it.": "Arraste pelas casas para desenhar um bloco; toque nele para remover.",
+  "Remove the block": "Remover o bloco",
+  "Split the grid into rectangles; each holds one number, equal to its area.": "Divida o tabuleiro em retângulos; cada um tem um só número, igual à área dele."
+}

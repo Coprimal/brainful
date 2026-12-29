@@ -1,0 +1,21 @@
+{
+  "knight.board|Knight's Tour board. Arrow keys go through the squares the knight can jump to, Enter jumps, Backspace takes the last jump back.": "Bord van Paardenronde. Met de pijltjestoetsen ga je langs de velden waar het paard heen kan springen, Enter springt, Backspace neemt de laatste sprong terug.",
+  "knight.square|Row {row}, column {col}": "Rij {row}, kolom {col}",
+  "knight.here|the knight is here": "hier staat het paard",
+  "knight.way|the knight can jump here": "het paard kan hierheen springen",
+  "knight.been|number {n} of the tour": "nummer {n} van de ronde",
+  "knight.empty|not visited yet": "nog niet bezocht",
+  "knight.left|{n} squares left": "Nog {n} velden",
+  "knight.leftOne|1 square left": "Nog 1 veld",
+  "knight.done|Every square is visited": "Elk veld is bezocht",
+  "knight.stuck|No jump left from here. Undo or reset.": "Vanaf hier kan het paard niet verder. Stap terug of begin opnieuw.",
+  "knight.back|The rest can't be reached from there, so the hint went back.": "Vanaf daar kon je de rest niet bereiken, dus de hint ging terug.",
+  "The knight jumps two squares straight, then one to the side.": "Het paard springt twee velden rechtuit en dan één opzij.",
+  "It jumps over a dark block, but never lands on it.": "Het springt over een donker blok heen, maar landt er nooit op.",
+  "The dots are where it can jump. Land on each square once.": "De stippen tonen waar het heen kan. Land één keer op elk veld.",
+  "No dot, but squares left? Undo and try another way.": "Geen stip, maar nog velden over? Stap terug en probeer een andere weg.",
+  "Tap a dot to jump there. Visit every square.": "Tik op een stip om erheen te springen. Bezoek elk veld.",
+  "Go through the dots": "Langs de stippen gaan",
+  "Jump there": "Erheen springen",
+  "Move the knight so that it lands on every square exactly once.": "Verplaats het paard zo dat het precies één keer op elk veld landt."
+}

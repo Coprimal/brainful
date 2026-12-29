@@ -1,0 +1,11 @@
+{
+  "twist.board|Turning Blocks board. Arrow keys move the frame from block to block; Enter turns the block clockwise, Shift and Enter the other way. Backspace takes the last turn back.": "\"블록 돌리기\" 보드예요. 방향키로 테두리를 블록에서 블록으로 옮기고, Enter로 블록을 시계 방향으로 돌리고, Shift를 함께 누르면 반대로 돌려요. Backspace로 마지막 회전을 되돌려요.",
+  "twist.at|block {row}, {col}": "{row}행 {col}열 블록",
+  "twist.turn|Turn block {row}, {col} clockwise": "{row}행 {col}열 블록을 시계 방향으로 돌리기",
+  "Tap a dot: the four cells around it turn clockwise.": "점을 누르면 주변의 네 칸이 시계 방향으로 돌아요.",
+  "Or drag around the dot to turn them either way.": "점 둘레로 드래그하면 어느 방향으로든 돌릴 수 있어요.",
+  "Turn blocks of four cells. Make the board match the goal.": "네 칸짜리 블록을 돌리세요. 보드를 목표와 똑같이 만드세요.",
+  "Go to another block": "다른 블록으로 이동",
+  "Turn it clockwise": "시계 방향으로 돌리기",
+  "Turn blocks of four until the board matches the goal.": "네 칸짜리 블록을 돌려 보드를 목표와 똑같이 만드세요."
+}

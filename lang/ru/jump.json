@@ -1,0 +1,17 @@
+{
+  "jump.board|Leaps board. Arrow keys or W, A, S, D leap that way; Backspace takes the last leap back.": "Поле \"Прыжки\". Стрелки или клавиши W, A, S, D делают прыжок в ту сторону, Backspace отменяет последний прыжок.",
+  "jump.here|Row {row}, column {col}. Leap length here: {n}.": "Ряд {row}, столбец {col}. Длина прыжка отсюда: {n}.",
+  "jump.goal|You are on the flag": "Ты на клетке с флагом",
+  "jump.way|Leap to row {row}, column {col}": "Прыгнуть в ряд {row}, столбец {col}",
+  "jump.dead|No way to finish from here. Undo or reset.": "Отсюда уже не закончить. Отмени ход или начни заново.",
+  "jump.back|The flag can't be reached from there, so the hint went back.": "Оттуда до флага не дойти, поэтому подсказка вернулась назад.",
+  "The number on the piece says how many cells it leaps.": "Число на фишке показывает, на сколько клеток она прыгает.",
+  "It leaps over any cell. It can't land on an empty one.": "Она перепрыгнет любую клетку, но встать на пустую не может.",
+  "It must land on the flag. Leaping over it does not count.": "Встать нужно точно на флаг. Прыжок через него не считается.",
+  "Cells you have used are tinted. You can use them again.": "Пройденные клетки окрашены. На них можно прыгать снова.",
+  "Tap a marked cell to leap there. Reach the flag.": "Нажми на отмеченную клетку, чтобы прыгнуть туда. Дойди до флага.",
+  "Leap that way": "Прыгнуть в ту сторону",
+  "The same": "То же, что стрелки",
+  "Take the last leap back": "Отменить последний прыжок",
+  "Leap by the numbers to reach the flag.": "Число показывает длину прыжка. Дойди до флага."
+}

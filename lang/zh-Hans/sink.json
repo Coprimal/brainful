@@ -1,0 +1,11 @@
+{
+  "sink.board|Soft Ground board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "\"松软地面\"棋盘。按方向键或 W、A、S、D 走一步，按 Backspace 撤销上一步。",
+  "sink.walk|Walked.": "走了一步。",
+  "sink.gem|Took a gem, {n} left.": "拿到一颗宝石，还剩 {n} 颗。",
+  "sink.sank|The cell you left sank to height {z}.": "你离开的格子下沉到了高度 {z}。",
+  "sink.at|Row {row}, column {col}, height {z}.": "第 {row} 行，第 {col} 列，高度 {z}。",
+  "sink.soft|Soft cell.": "松软的格子。",
+  "With no dots left it is flat and sinks no more.": "点用完后，格子就沉到底了，不会再下沉。",
+  "You climb one step at most, never two.": "往上最多爬一级，不能爬两级。",
+  "Cells with dots sink a step each time you leave them. Take every gem, then reach the flag.": "带点的格子，你每离开一次就下沉一级。先拿到所有宝石，再到达旗子。"
+}

@@ -48,7 +48,8 @@ export type SpendResult =
   | { ok: true }
   | { ok: false; reason: "stars" | "full" | "unknown-play" | "network" };
 
-export type ShopItem = "freeze" | "archive" | `theme:${Theme}`;
+export type ShopItem =
+  "freeze" | "archive" | `theme:${Theme}` | `type:${string}`;
 
 export interface GameBackend {
   /** The latest state; the same object until something changes. */

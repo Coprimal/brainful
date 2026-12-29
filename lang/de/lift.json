@@ -1,0 +1,17 @@
+{
+  "lift.board|Lifts board. Arrow keys or W, A, S, D walk one step and push; Backspace takes your last move back.": "Spielfeld \"Lifte\". Mit den Pfeiltasten oder W, A, S, D gehst du einen Schritt und schiebst; Backspace nimmt deinen letzten Zug zurück.",
+  "lift.walk|Walked.": "Gegangen.",
+  "lift.push|Pushed crate {n}.": "Kiste {n} geschoben.",
+  "lift.p.up|The lifts with a diamond went up.": "Die Lifte mit Raute sind hinaufgefahren.",
+  "lift.p.down|The lifts with a diamond went down.": "Die Lifte mit Raute sind hinuntergefahren.",
+  "lift.q.up|The lifts with a ring went up.": "Die Lifte mit Ring sind hinaufgefahren.",
+  "lift.q.down|The lifts with a ring went down.": "Die Lifte mit Ring sind hinuntergefahren.",
+  "lift.at|You: row {row}, column {col}, height {z}.": "Du: Zeile {row}, Spalte {col}, Höhe {z}.",
+  "On a plate you hold up the lifts with its sign.": "Auf einer Platte hältst du die Lifte mit ihrem Zeichen oben.",
+  "Step off the plate, and they sink again.": "Gehst du von der Platte, fahren sie wieder hinunter.",
+  "A crate on the plate holds them up for you.": "Eine Kiste auf der Platte hält sie für dich oben.",
+  "First you step, then the lifts move, you with them.": "Erst gehst du, dann fahren die Lifte, und du fährst mit.",
+  "Each plate moves the lifts with its own sign only.": "Jede Platte bewegt nur die Lifte mit ihrem eigenen Zeichen.",
+  "Here the lifts go up two steps at once.": "Hier fahren die Lifte gleich zwei Stufen hinauf.",
+  "Keep something on a plate, and the lifts of its sign stay up. Reach the flag.": "Solange etwas auf einer Platte steht, bleiben die Lifte mit ihrem Zeichen oben. Erreiche die Fahne."
+}

@@ -17,14 +17,14 @@ export { HELP_KEYS as keys } from "../../board/maze.ts";
 // on the real board; both reset when the loop restarts. Reduced motion
 // shows the solved still: key held, door open.
 
-export default function MazeGuide({ locale }: GuideProps) {
+export default function MazeGuide({ t }: GuideProps) {
   // Starts solved under reduced motion, so the still never fades in.
   const [n, setN] = useState(() => (prefersStill() ? PATH.length : 0));
   const cell = PATH[KEY_AT] ?? [0, 0];
   const key = MAZE.key[cell[1] * MAZE.w + cell[0]] ?? 0;
   const held = n > KEY_AT ? 1 << key : 0;
   return (
-    <TraceDemo locale={locale} text={TEXT} cells={PATH} onReach={setN}>
+    <TraceDemo t={t} text={TEXT} cells={PATH} onReach={setN}>
       {(layer) => (
         <div class="mzg">
           <Grid w={MAZE.w} h={MAZE.h}>

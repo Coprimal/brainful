@@ -100,21 +100,12 @@
 }
 
 /* The admin's lists on /admin (Reports.tsx): the rows of /create */
-.reports {
-  display: flex;
-  flex-direction: column;
-  align-self: stretch;
-  gap: var(--space-5);
-  min-width: 0;
-  margin-top: var(--space-2);
-}
-
-.reports .shop__text {
+.acard .shop__text {
   display: grid;
   gap: var(--space-1);
   overflow-wrap: anywhere;
 }
 
-.reports .made__what:empty {
+.acard .made__what:empty {
   display: none;
 }

@@ -1,0 +1,19 @@
+{
+  "recall.board|Flashback board": "Spielfeld \"Lichtfolge\"",
+  "recall.cell|Row {row}, column {col}": "Zeile {row}, Spalte {col}",
+  "recall.round|Round {n} of {all}": "Runde {n} von {all}",
+  "recall.watch|Watch": "Schau zu",
+  "recall.turn|Your turn": "Du bist dran",
+  "recall.right|Right!": "Richtig!",
+  "recall.wrong|Not that one. Watch again.": "Falsches Feld. Schau noch mal zu.",
+  "recall.order|The last round, in order": "Die letzte Runde, der Reihe nach",
+  "recall.wait|Watch first. A hint can help when it is your turn.": "Schau erst zu. Einen Tipp gibt es, wenn du dran bist.",
+  "Flat squares: watch them light up one by one.": "Flache Felder: Schau zu, wie sie nacheinander aufleuchten.",
+  "Raised squares: your turn. Tap in the same order.": "Erhöhte Felder: Du bist dran. Tippe in derselben Reihenfolge darauf.",
+  "Each round is a new order, one square longer.": "Jede Runde bringt eine neue Reihenfolge mit einem Feld mehr.",
+  "A wrong tap shows the round again. The clock runs on.": "Tippst du falsch, siehst du die Runde noch einmal. Die Uhr läuft weiter.",
+  "Move between the squares": "Zwischen den Feldern wechseln",
+  "Tap the square": "Auf das Feld tippen",
+  "See the round again": "Die Runde noch einmal ansehen",
+  "Tap the squares in the order they light up.": "Tippe auf die Felder in der Reihenfolge, in der sie aufleuchten."
+}

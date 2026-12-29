@@ -1,0 +1,18 @@
+{
+  "sums.board|Sum Hunt board": "Tabellone di Caccia alle somme",
+  "sums.cell|Row {row}, column {col}, digit {n}": "Riga {row}, colonna {col}, cifra {n}",
+  "sums.in|in {n} found": "rettangoli trovati qui: {n}",
+  "sums.anchor|first corner": "primo angolo",
+  "sums.target|Target": "Somma",
+  "sums.left|{n} left to find": "Da trovare: {n}",
+  "sums.leftOne|1 left to find": "Ne resta 1 da trovare",
+  "sums.all|All found": "Trovati tutti",
+  "sums.sum|Sum: {n}": "Totale: {n}",
+  "Find every rectangle whose digits add up to the target": "Trova tutti i rettangoli le cui cifre danno la somma richiesta",
+  "One cell on its own counts too": "Vale anche una casella da sola",
+  "Rectangles may share cells": "I rettangoli possono avere caselle in comune",
+  "A wrong one shows its sum, then goes away": "Uno sbagliato mostra il suo totale, poi sparisce",
+  "Drag to outline a rectangle; tap for a single cell.": "Trascina per disegnare un rettangolo; tocca per una sola casella.",
+  "Take back the last one found": "Annullare l'ultimo trovato",
+  "Find every rectangle whose digits add up to the target.": "Trova tutti i rettangoli le cui cifre danno la somma richiesta."
+}

@@ -30,6 +30,7 @@ import {
   SHAPES,
 } from "../../src/core/types/cards-sim.ts";
 import { unique } from "../../src/core/types/cards-solve.ts";
+import { T } from "./t.ts";
 
 const D = medium.data as CardsData;
 const tapped = (d: CardsData, ...numbers: number[]) =>
@@ -90,7 +91,7 @@ describe("cards rules in words", () => {
       ),
     ];
     for (const locale of ["en", "vi"] as const) {
-      const said = rules.map((rule) => sentence(rule, locale));
+      const said = rules.map((rule) => sentence(rule, T[locale]));
       expect(new Set(said).size).toBe(rules.length);
       expect(said.join(" ")).not.toMatch(/undefined| {2}|null/);
     }
@@ -120,8 +121,8 @@ describe("cards guide", () => {
       kinds.add(strip.rule.kind);
       const pick = ROW.map(({ n }) => n);
       expect(holds(cards, strip.rule, pick)).toBe(true);
-      expect(text.en.startsWith(sentence(strip.rule, "en"))).toBe(true);
-      expect(text.vi.startsWith(sentence(strip.rule, "vi"))).toBe(true);
+      expect(text.en.startsWith(sentence(strip.rule, T.en))).toBe(true);
+      expect(text.vi.startsWith(sentence(strip.rule, T.vi))).toBe(true);
     }
     expect([...kinds].sort()).toEqual(["at", "count", "span", "sum"]);
   });

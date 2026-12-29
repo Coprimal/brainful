@@ -1,0 +1,20 @@
+{
+  "hanoi.board|Tower of Hanoi board. 1 to 3, or arrow keys and Space, pick a peg. Its top disc moves at once when it has one place to go to; with two, pick the peg to put it on. Escape puts it back, Backspace takes the last move back.": "Papan Menara Hanoi. Tombol 1 sampai 3, atau tombol panah dan Space, untuk memilih tiang. Cakram teratasnya langsung berpindah kalau hanya ada satu tempat tujuan; kalau ada dua, pilih tiang tujuannya. Escape untuk mengembalikannya, Backspace untuk mengurungkan langkah terakhir.",
+  "hanoi.peg|peg {peg}: {discs}": "tiang {peg}: {discs}",
+  "hanoi.none|empty": "kosong",
+  "hanoi.lifted|Disc {disc} is lifted.": "Cakram {disc} diangkat.",
+  "hanoi.refused|Disc {disc} can't lie on a smaller disc.": "Cakram {disc} tidak boleh berada di atas cakram yang lebih kecil.",
+  "hanoi.moves|Moves: {n}": "Langkah: {n}",
+  "hanoi.fewest|Fewest possible: {n}": "Paling sedikit: {n}",
+  "hanoi.full|That is as many moves as fit. Take some back, or start over.": "Langkahmu sudah mencapai batas. Urungkan beberapa, atau ulang dari awal.",
+  "hanoi.back|Too many moves by now, so the hint went back to the start.": "Langkahmu sudah terlalu banyak, jadi petunjuk kembali ke awal.",
+  "Only the top disc of a peg can move.": "Hanya cakram teratas di tiang yang bisa dipindahkan.",
+  "A disc never lies on a smaller one.": "Cakram tidak boleh berada di atas cakram yang lebih kecil.",
+  "Two places to go? Choose one of the dashed outlines.": "Ada dua tempat tujuan? Pilih salah satu garis tepi putus-putus.",
+  "A tick: this disc is in its place, as in the goal.": "Centang: cakram ini sudah di tempatnya, seperti di gambar tujuan.",
+  "Tap or drag discs to other pegs until they match the goal.": "Ketuk atau seret cakram ke tiang lain sampai sama dengan gambar tujuan.",
+  "Move the top disc of that peg": "Pindahkan cakram teratas tiang itu",
+  "Move the disc there": "Pindahkan cakram di tiang itu",
+  "Put the lifted disc back": "Kembalikan cakram yang diangkat",
+  "Move the discs until they match the goal.": "Pindahkan cakram sampai sama dengan gambar tujuan."
+}

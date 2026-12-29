@@ -1,0 +1,17 @@
+{
+  "twins.board|Twins board. Arrow keys or W, A, S, D move everyone one step the same way; Backspace takes it back.": "\"쌍둥이\" 보드예요. 방향키나 W, A, S, D 키로 모두 같은 방향으로 한 걸음 걷고, Backspace로 되돌려요.",
+  "twins.at|Row {row}, column {col}, height {z}.": "{row}행 {col}열, 높이 {z}.",
+  "twins.flags|Flags taken: {n} of {all}.": "도착한 깃발: {all}개 중 {n}개.",
+  "Everyone goes the same way at the same time.": "모두 같은 방향으로 동시에 움직여요.",
+  "Each climbs one step at most. Who can't go stays put.": "각자 한 단까지만 올라가요. 갈 수 없으면 제자리에 있어요.",
+  "Any edge or wall holds one back. The other climbs on.": "하나가 가장자리나 벽에 막히면 다른 하나가 그 위로 올라가요.",
+  "Climb onto a head to get one step higher.": "머리 위로 올라가면 한 단 더 높아져요.",
+  "Whoever is below carries the one on top along.": "아래에 있는 캐릭터가 위에 있는 캐릭터를 태우고 가요.",
+  "Anyone may take any flag, but not from a head.": "누가 어느 깃발로 가도 돼요. 하지만 머리 위에 서서는 안 돼요.",
+  "One can't climb a tower of two: it is two steps up.": "2층 탑은 두 단 높이라서 혼자서는 올라갈 수 없어요.",
+  "A tower of two climbs onto one who is held back.": "2층 탑은 막혀서 멈춘 캐릭터 위로 올라갈 수 있어요.",
+  "One press moves everyone at once. Bring each one to a flag.": "한 번 누르면 모두 함께 움직여요. 캐릭터를 깃발마다 하나씩 데려가세요.",
+  "Tower of three": "3층 탑",
+  "The tower of two climbs the third one, not the reverse.": "2층 탑이 셋째 캐릭터 위로 올라가요. 그 반대는 안 돼요.",
+  "Everyone goes one step": "모두 한 걸음 걷기"
+}

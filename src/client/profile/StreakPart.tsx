@@ -3,7 +3,7 @@ import { addDays, utcDay } from "../../core/day.ts";
 import type { DaySolves } from "../../core/economy/daily.ts";
 import { STREAK_GOALS, STREAK_STARS } from "../../core/economy/rules.ts";
 import type { Streak } from "../../core/economy/streak.ts";
-import { addMessages, useLocale, useT } from "../i18n";
+import { addMessages, useLanguage, useT } from "../i18n";
 import { Stars } from "../level/Hints";
 import { EarnTable } from "../shop/EarnTable";
 import { Dialog } from "../ui/Dialog";
@@ -53,11 +53,11 @@ export function StreakPart({
   days: DaySolves;
 }) {
   const t = useT();
-  const locale = useLocale();
+  const language = useLanguage();
   const [earning, setEarning] = useState(false);
   const today = utcDay(Date.now());
   const format = (weekday: "narrow" | "long") =>
-    new Intl.DateTimeFormat(locale, { weekday, timeZone: "UTC" });
+    new Intl.DateTimeFormat(language, { weekday, timeZone: "UTC" });
   const short = format("narrow");
   const long = format("long");
   const next = STREAK_GOALS.find((goal) => goal > best);

@@ -23,10 +23,10 @@ import { useModal } from "../modal";
 import { clientTypes } from "../types/registry";
 import { Button } from "../ui/Button";
 import { DifficultyChip, LevelNo, ThreeDChip, TimedChip } from "../ui/Chip";
+import { Contents } from "../ui/Contents";
 import { ICON_NAMES, Icon } from "../ui/Icon";
 import { TabTitle } from "../ui/TabTitle";
 import { toast } from "../ui/Toast";
-import "../home/home.css"; // .aside
 import "./pages.css";
 
 addMessages({
@@ -937,59 +937,17 @@ const PARTS = [
   ["boardThemes", BoardThemes],
 ] as const;
 
-/** Under the top bar, with some room: a part whose top is above this is read. */
-const READ_LINE = 120;
-
-/** The part being read: the last one whose top went by, or the page's last. */
-function useReading(): string {
-  const [reading, setReading] = useState<string>(PARTS[0][0]);
-  useEffect(() => {
-    const look = () => {
-      const { scrollHeight } = document.documentElement;
-      const isEnd = innerHeight + scrollY >= scrollHeight - 2;
-      const gone = PARTS.filter(([id]) => {
-        const top = document.getElementById(id)?.getBoundingClientRect().top;
-        return top !== undefined && (isEnd || top < READ_LINE);
-      });
-      setReading((gone.at(-1) ?? PARTS[0])[0]);
-    };
-    // The page came after the address, so the browser found no part there yet.
-    document.getElementById(location.hash.slice(1))?.scrollIntoView();
-    look();
-    addEventListener("scroll", look, { passive: true });
-    return () => removeEventListener("scroll", look);
-  }, []);
-  return reading;
-}
-
-function Contents() {
-  const t = useT();
-  const reading = useReading();
-  return (
-    <aside class="aside aside--left">
-      <nav class="sg-toc" aria-label={t("styleguide.contents")}>
-        {PARTS.map(([id]) => (
-          <a
-            key={id}
-            class="sg-toc__link"
-            href={`#${id}`}
-            aria-current={id === reading ? "location" : undefined}
-          >
-            {t(`styleguide.${id}`)}
-          </a>
-        ))}
-      </nav>
-    </aside>
-  );
-}
-
 export function Styleguide() {
   const t = useT();
   return (
-    <div class="page-body styleguide has-aside">
+    // As the admin page: never in a language read from the right
+    <div class="page-body styleguide has-aside" dir="ltr">
       <TabTitle text={t("styleguide.title")} />
       <h1 class="page-title">{t("styleguide.title")}</h1>
-      <Contents />
+      <Contents
+        label={t("styleguide.contents")}
+        parts={PARTS.map(([id]) => ({ id, name: t(`styleguide.${id}`) }))}
+      />
       {PARTS.map(([id, Part]) => (
         <div key={id} id={id} class="sg-part">
           <Part />

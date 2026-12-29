@@ -1,0 +1,17 @@
+{
+  "gems.board|Gems board": "「寶石」盤面",
+  "gems.cell|Row {row}, column {col}, region {region}": "第 {row} 橫列，第 {col} 直行，區域 {region}",
+  "gems.empty|empty": "空白",
+  "gems.dot|marked no gem": "標記為沒有寶石",
+  "gems.gem|gem": "寶石",
+  "gems.clash|breaks a rule": "違反規則",
+  "One gem in each row and each column": "每個橫列和每個直行各有一顆寶石",
+  "One gem in each color region": "每個顏色區域各有一顆寶石",
+  "Gems never touch, not even diagonally": "寶石不能互相碰到，連斜向也不行",
+  "Tap once for a dot (no gem), twice for a gem": "點一下是圓點（沒有寶石），點兩下是寶石",
+  "Tap a cell to switch: empty, dot, gem; drag to mark dots.": "點格子來切換：空白、圓點、寶石；拖曳可標記多個圓點。",
+  "Switch: empty, dot, gem": "切換：空白、圓點、寶石",
+  "Gem": "寶石",
+  "Dot": "圓點",
+  "Place one gem in each row, column and color region; gems never touch, not even diagonally.": "在每個橫列、直行和顏色區域各放一顆寶石；寶石不能互相碰到，連斜向也不行。"
+}

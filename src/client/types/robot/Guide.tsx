@@ -1,6 +1,6 @@
 import { GuideTabs } from "../../help/GuideTabs";
 import { TapDemo } from "../../help/TapDemo";
-import type { Locale } from "../../i18n";
+import type { Translate } from "../../i18n";
 import { Icon } from "../../ui/Icon";
 import type { GuideProps } from "../registry";
 import { LESSONS, type Lesson, sceneOf } from "./guide-data";
@@ -35,7 +35,7 @@ const SCENES = LESSONS.map((lesson) => {
 const box = (w: number, h: number) =>
   `${-PAD} ${-PAD} ${w + 2 * PAD} ${h + 2 * PAD}`;
 
-function Demo({ index, locale }: { index: number; locale: Locale }) {
+function Demo({ index, t }: { index: number; t: Translate }) {
   const scene = SCENES[index];
   if (!scene) return null;
   const { lesson, taps, bands, film, ms, stars, css, rows, panel } = scene;
@@ -50,7 +50,7 @@ function Demo({ index, locale }: { index: number; locale: Locale }) {
     style: { "--run": `${id}-${name}`, "--run-ms": `${ms}ms`, transform },
   });
   return (
-    <TapDemo locale={locale} text={text} taps={taps} bands={bands}>
+    <TapDemo t={t} text={text} taps={taps} bands={bands}>
       <style>{css}</style>
       <div class="robotg">
         <svg
@@ -147,14 +147,14 @@ function Demo({ index, locale }: { index: number; locale: Locale }) {
         </svg>
         <span class="btn btn--primary btn--sm robotg-run" data-tap="run">
           <Icon name="play" size={14} />
-          {RUN_TEXT[locale]}
+          {t(RUN_TEXT)}
         </span>
       </div>
     </TapDemo>
   );
 }
 
-function Rules({ rules, locale }: { rules: Lesson["rules"]; locale: Locale }) {
+function Rules({ rules, t }: { rules: Lesson["rules"]; t: Translate }) {
   return (
     <ul class="guide-rules">
       {rules.map(({ codes, text }) => (
@@ -172,25 +172,21 @@ function Rules({ rules, locale }: { rules: Lesson["rules"]; locale: Locale }) {
               ))}
             </svg>
           </span>
-          <span>{text[locale]}</span>
+          <span>{t(text)}</span>
         </li>
       ))}
     </ul>
   );
 }
 
-export default function RobotGuide({ locale }: GuideProps) {
+export default function RobotGuide({ t }: GuideProps) {
   return (
-    <GuideTabs
-      id="robotg"
-      names={LESSONS.map(({ name }) => name)}
-      locale={locale}
-    >
+    <GuideTabs id="robotg" names={LESSONS.map(({ name }) => name)} t={t}>
       {(on) => (
         <>
           {/* A new demo per tab: it starts from the beginning */}
-          <Demo key={on} index={on} locale={locale} />
-          <Rules rules={LESSONS[on]?.rules ?? []} locale={locale} />
+          <Demo key={on} index={on} t={t} />
+          <Rules rules={LESSONS[on]?.rules ?? []} t={t} />
         </>
       )}
     </GuideTabs>

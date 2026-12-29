@@ -308,7 +308,7 @@ function ErasBoard(props: ViewProps & { place: Place }) {
     const word = t(`eras.${era}`);
     return (
       <div key={era} class="eras__time" data-here={isHere ? "" : undefined}>
-        <p class="eras__label">
+        <p class="eras__label" dir="auto">
           <span class="eras__word" data-word={word}>
             {word}
           </span>

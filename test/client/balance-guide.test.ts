@@ -69,6 +69,6 @@ describe("balance guide data", () => {
   it("says how to play in one short sentence, and words every rule", () => {
     expect(checkText(TEXT)).toEqual([]);
     for (const l of ["en", "vi"] as const)
-      for (const row of ROWS) expect(RULE_TEXT[l][row.rule]).not.toBe("");
+      for (const row of ROWS) expect(RULE_TEXT[row.rule][l]).not.toBe("");
   });
 });

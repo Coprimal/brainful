@@ -5,7 +5,7 @@ import { ADMIN_OWNER, MAX_PUBLISHED_A_DAY } from "../../core/creation.ts";
 import type { Difficulty } from "../../core/level.ts";
 import { adminStatus, useAdmin } from "../admin.ts";
 import { api } from "../api.ts";
-import { useLocale, useT } from "../i18n";
+import { useT } from "../i18n";
 import { type ShareData, ShareSheet, systemShare } from "../level/Share";
 import { useModal } from "../modal";
 import { removeText } from "../store/storage.ts";
@@ -78,7 +78,6 @@ export function PublishDialog(props: {
 }) {
   const { draft, id, owner, onClose, onReload } = props;
   const t = useT();
-  const locale = useLocale();
   const { route } = useLocation();
   // As it was when the player asked for it: nothing changes under the dialog.
   const [subject] = useState(props.subject);
@@ -176,13 +175,15 @@ export function PublishDialog(props: {
 
   const level = (
     <div class="publish__level">
-      <p class="made__title">{title || t("create.untitled")}</p>
+      <p class="made__title">
+        <bdi>{title || t("create.untitled")}</bdi>
+      </p>
       <DifficultyChip difficulty={difficulty} />
     </div>
   );
 
   if (step === "done") {
-    const data = challengeOf({ id, type, title, difficulty }, t, locale);
+    const data = challengeOf({ id, type, title, difficulty }, t);
     const share = async () => {
       if ((await systemShare(data)) === "none") setSharing(data);
     };
@@ -220,6 +221,7 @@ export function PublishDialog(props: {
 
   const busy = step === "busy";
   const same = refusal?.same;
+  const client = clientType(type);
   return (
     <Frame
       heading={t("edit.publish")}
@@ -266,7 +268,7 @@ export function PublishDialog(props: {
               <>
                 {" "}
                 <a href={`/play/${same.id}`}>
-                  {`${clientType(type)?.name[locale]} #${same.no}`}
+                  {client && t(client.name)} #{same.no}
                 </a>
               </>
             )}

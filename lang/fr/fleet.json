@@ -1,0 +1,20 @@
+{
+  "fleet.board|Fleet board": "Plateau de Flotte",
+  "fleet.cell|Row {row}, column {col}": "Rangée {row}, colonne {col}",
+  "fleet.number|number {n}": "chiffre {n}",
+  "fleet.ship|ship": "bateau",
+  "fleet.water|water": "eau",
+  "fleet.empty|empty": "vide",
+  "fleet.clash|wrong": "en conflit",
+  "fleet.list|Ships to find": "Bateaux à trouver",
+  "fleet.length|Ship of {n}": "Bateau de longueur {n}",
+  "fleet.found|found": "trouvé",
+  "Tap to mark ships; tap again to mark water.": "Touche pour marquer un bateau ; touche encore pour marquer de l'eau.",
+  "A number counts the ship cells around it, and is water itself.": "Un chiffre compte les cases de bateau autour de lui, et sa propre case est de l'eau.",
+  "Ships never touch each other, not even at a corner.": "Les bateaux ne se touchent jamais, même pas par un coin.",
+  "Ships are straight. Find every one drawn under the board.": "Les bateaux sont droits. Trouve tous ceux qui sont dessinés sous le plateau.",
+  "A wave is only your note for water, never needed.": "Une vague n'est qu'une note pour l'eau, jamais obligatoire.",
+  "Ship, water, then empty": "Bateau, eau, puis vide",
+  "Mark the cell as water": "Marquer la case comme de l'eau",
+  "Find the ships. A number counts the ship cells around it.": "Trouve les bateaux. Un chiffre compte les cases de bateau autour de lui."
+}

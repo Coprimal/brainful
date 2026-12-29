@@ -1,0 +1,10 @@
+{
+  "push.board|Crates board. Arrow keys or W, A, S, D walk one step and push a crate ahead; Backspace takes it back.": "「箱押し」の盤面です。矢印キーかW、A、S、Dキーで1歩進み、前の箱を押します。Backspaceで1手戻します。",
+  "push.count|{n} of {total} crates on a spot": "印のついたマスの箱：{total}個中{n}個",
+  "push.back|The way on from there is unclear, so the hint went back to an earlier step.": "そこから先の進み方がはっきりしないので、ヒントで前の手まで戻りました。",
+  "push.dead|No way to finish from here. Undo or reset.": "元に戻すかリセットしないとクリアできません。",
+  "Two crates in a row do not move.": "箱が2つ続いていると、押しても動きません。",
+  "A crate against a wall does not move.": "壁に当たった箱は、それ以上押せません。",
+  "Push every crate onto a spot. You cannot pull.": "箱をすべて、印のついたマスへ押します。引くことはできません。",
+  "Push every crate onto a marked spot.": "箱をすべて、印のついたマスへ押しましょう。"
+}

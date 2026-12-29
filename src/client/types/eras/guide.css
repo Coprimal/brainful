@@ -30,9 +30,11 @@
   transform: scale(0.86);
 }
 
-/* Over the two boards of the strips below: as wide as they are (Guide.tsx) */
+/* Over the two boards of the strips below: as wide as they are (Guide.tsx),
+   and in their order in every language */
 .erasg-head {
   display: flex;
+  direction: ltr;
   justify-content: space-between;
   width: 126px;
   margin: 0 0 var(--space-1);

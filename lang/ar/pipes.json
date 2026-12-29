@@ -1,0 +1,19 @@
+{
+  "pipes.board|Pipes board": "لوحة الأنابيب",
+  "pipes.cell|Row {row}, column {col}, open {sides}": "الصف {row}، العمود {col}، الجهات المفتوحة: {sides}",
+  "pipes.side0|up": "أعلى",
+  "pipes.side1|right": "يمين",
+  "pipes.side2|down": "أسفل",
+  "pipes.side3|left": "يسار",
+  "pipes.source|source": "هنا مصدر الماء",
+  "pipes.wet|has water": "فيها ماء",
+  "pipes.dry|dry": "جافة",
+  "pipes.leak|leaks": "فيها تسرب",
+  "pipes.count|{n} of {total} tiles have water": "القطع التي وصلها الماء: {n} من {total}",
+  "Water runs where two open ends meet.": "يجري الماء حيث يلتقي طرفان مفتوحان.",
+  "A red dot is a leak: that end meets nothing.": "النقطة الحمراء تعني تسربا: ذلك الطرف لا يتصل بشيء.",
+  "Tap a tile to turn it. Bring water to every tile.": "اضغط على قطعة لتدويرها. أوصل الماء إلى كل القطع.",
+  "Move between tiles": "التنقل بين القطع",
+  "Turn the tile": "تدوير القطعة",
+  "Turn the pipes until water reaches every tile and no end is left open.": "أدر الأنابيب حتى يصل الماء إلى كل القطع ولا يبقى أي طرف مفتوحا."
+}

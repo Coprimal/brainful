@@ -1,0 +1,17 @@
+{
+  "rails.board|On Rails board. Arrow keys or W, A, S, D walk one step; {keys} sends a block to the other end of its rail; Backspace takes it back.": "Поле \"На рельсах\". Стрелки или клавиши W, A, S, D делают один шаг, цифра ({keys}) отправляет блок на другой конец его рельса, Backspace отменяет ход.",
+  "rails.walk|Walked. {at}": "Шаг сделан. {at}",
+  "rails.gem|Took a gem, {n} left. {at}": "Самоцвет взят, осталось: {n}. {at}",
+  "rails.move|Block {n} moved. {at}": "Блок {n} проехал по рельсу. {at}",
+  "rails.stuck|Block {n} can't start: something is in its way.": "Блок {n} не поедет: что-то стоит у него на пути.",
+  "rails.at|Row {row}, column {col}, height {z}.": "Ряд {row}, столбец {col}, высота {z}.",
+  "Move the blocks along their rails, and reach the flag.": "Двигай блоки по рельсам и дойди до флага.",
+  "Tap a block beside you to step onto it.": "Нажми на блок рядом с тобой, чтобы шагнуть на него.",
+  "To send a block beside you, tap its rail.": "Блок рядом с тобой поедет, если нажать на его рельс.",
+  "It stays if another block or you are in its way.": "Блок не поедет, если на его пути другой блок или ты.",
+  "Posts and rails never stop you; a block does, even high up.": "Столбы и рельсы пройти не мешают, а блок мешает, даже если он высоко.",
+  "Move that block, even one beside you": "Отправить блок с этим номером, даже соседний",
+  "Ride the block along its rail to reach the flag.": "Прокатись на блоке по рельсу и дойди до флага.",
+  "Move the blocks along their rails. Take the gem, then reach the flag.": "Двигай блоки по рельсам. Возьми самоцвет, потом дойди до флага.",
+  "Move the blocks along their rails. Take the gems, then reach the flag.": "Двигай блоки по рельсам. Собери самоцветы, потом дойди до флага."
+}

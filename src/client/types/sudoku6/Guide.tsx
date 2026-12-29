@@ -111,14 +111,14 @@ const boxLines = [
   ),
 ];
 
-export default function Sudoku6Guide({ locale }: GuideProps) {
+export default function Sudoku6Guide({ t }: GuideProps) {
   return (
-    <TapDemo locale={locale} text={TEXT} taps={TAPS} bands={BANDS}>
+    <TapDemo t={t} text={TEXT} taps={TAPS} bands={BANDS}>
       <div class="s6g">
         <div class="s6g-tags">
           {FILLS.map((f, k) => (
             <span key={f.unit} class="s6g-tag" data-band={String(k)}>
-              {UNIT_LABEL[locale][f.unit]}
+              {t(UNIT_LABEL[f.unit])}
             </span>
           ))}
         </div>

@@ -1,0 +1,17 @@
+{
+  "twins.board|Twins board. Arrow keys or W, A, S, D move everyone one step the same way; Backspace takes it back.": "Plateau de Jumeaux. Avec les flèches ou W, A, S, D, tout le monde fait un pas dans le même sens ; Backspace annule le coup.",
+  "twins.at|Row {row}, column {col}, height {z}.": "Rangée {row}, colonne {col}, hauteur {z}.",
+  "twins.flags|Flags taken: {n} of {all}.": "Drapeaux atteints : {n} sur {all}.",
+  "Everyone goes the same way at the same time.": "Tout le monde va dans le même sens en même temps.",
+  "Each climbs one step at most. Who can't go stays put.": "Chacun grimpe d'une marche au plus. Qui est bloqué reste sur place.",
+  "Any edge or wall holds one back. The other climbs on.": "Un bord ou un mur retient l'un. L'autre grimpe sur sa tête.",
+  "Climb onto a head to get one step higher.": "Grimpe sur une tête pour gagner une marche.",
+  "Whoever is below carries the one on top along.": "Celui du dessous emporte celui du dessus.",
+  "Anyone may take any flag, but not from a head.": "Chacun peut aller à n'importe quel drapeau. Sur une tête, ça ne compte pas.",
+  "One can't climb a tower of two: it is two steps up.": "Un personnage ne grimpe pas sur une tour de deux : c'est deux marches.",
+  "A tower of two climbs onto one who is held back.": "Une tour de deux grimpe sur celui qui est retenu.",
+  "One press moves everyone at once. Bring each one to a flag.": "Chaque coup déplace tout le monde. Amène chacun à un drapeau.",
+  "Tower of three": "Tour de trois",
+  "The tower of two climbs the third one, not the reverse.": "La tour de deux grimpe sur le troisième, pas l'inverse.",
+  "Everyone goes one step": "Faire avancer tout le monde d'un pas"
+}

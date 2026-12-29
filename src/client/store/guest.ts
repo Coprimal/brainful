@@ -238,6 +238,8 @@ export function createGuest(deps: {
         if (freezes >= MAX_FREEZES) return { ok: false, reason: "full" };
         return spend(freezeSpend(freezes + 1, at));
       }
+      // Only accounts buy these: the page has the sign-in instead
+      if (item.startsWith("type:")) return { ok: false, reason: "network" };
       const theme = item.slice("theme:".length) as Theme;
       return spend(themeSpend(theme, at), { theme }); // bought: also chosen
     },

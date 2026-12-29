@@ -1,0 +1,21 @@
+{
+  "fence.board|Loop board. Arrow keys move between cells; W, A, S, D mark the cell's top, left, bottom and right side: line, cross, empty. Backspace undoes.": "Papan Garis Keliling. Tombol panah untuk berpindah antarpetak; W, A, S, D untuk menandai sisi atas, kiri, bawah, dan kanan petak: garis, silang, kosong. Backspace untuk mengurungkan.",
+  "fence.cell|Row {row}, column {col}": "Baris {row}, kolom {col}",
+  "fence.clue|number {n}": "angka {n}",
+  "fence.lines|lines: {sides}": "garis: {sides}",
+  "fence.crosses|crosses: {sides}": "silang: {sides}",
+  "fence.side0|top": "atas",
+  "fence.side1|right": "kanan",
+  "fence.side2|bottom": "bawah",
+  "fence.side3|left": "kiri",
+  "fence.count|{n} of {total} numbers right": "{n} dari {total} angka benar",
+  "3 means three sides of that cell have a line.": "3 berarti tiga sisi petak itu punya garis.",
+  "0: no lines around it. No number: any number of lines.": "0: tanpa garis di sekelilingnya. Tanpa angka: garisnya boleh berapa pun.",
+  "Three lines at one dot is wrong: the loop never forks.": "Tiga garis di satu titik itu salah: garis keliling tidak pernah bercabang.",
+  "Tap a side to switch: line, ✕, empty.": "Ketuk sisi untuk menggantinya: garis, ✕, kosong.",
+  "✕ is only your note for \"no line\", never needed.": "✕ hanya catatanmu untuk \"tanpa garis\", tidak wajib dipakai.",
+  "Tap or drag between dots to draw one closed loop.": "Ketuk atau seret di antara dua titik untuk membuat satu garis keliling tertutup.",
+  "Mark the top, left, bottom, right side": "Tandai sisi atas, kiri, bawah, kanan",
+  "Take the last mark back": "Urungkan tanda terakhir",
+  "Draw one closed loop. A number is how many sides of its cell are on it.": "Buat satu garis keliling tertutup. Angka menunjukkan berapa sisi petaknya yang dilalui garis itu."
+}

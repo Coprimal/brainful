@@ -1,0 +1,15 @@
+{
+  "blocks.board|Blocks board": "Spielfeld \"Blöcke\"",
+  "blocks.cell|Row {row}, column {col}": "Zeile {row}, Spalte {col}",
+  "blocks.clue|number {n}": "Zahl {n}",
+  "blocks.free|not in a block": "in keinem Block",
+  "blocks.in|in a block of {n} cells": "in einem Block der Größe {n}",
+  "blocks.clash|breaks a rule": "Regelverstoß",
+  "blocks.anchor|first corner": "erste Ecke",
+  "Each block holds exactly one number": "Jeder Block enthält genau eine Zahl",
+  "The number is the block's size in cells": "Die Zahl sagt, wie viele Felder der Block hat",
+  "Blocks cover every cell": "Die Blöcke bedecken alle Felder",
+  "Drag across cells to draw a block; tap one to remove it.": "Zieh über Felder, um einen Block zu zeichnen; tippe darauf, um ihn zu entfernen.",
+  "Remove the block": "Den Block entfernen",
+  "Split the grid into rectangles; each holds one number, equal to its area.": "Teile das Spielfeld in Rechtecke auf; jedes enthält eine Zahl, die seiner Fläche entspricht."
+}

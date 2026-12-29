@@ -1,0 +1,15 @@
+{
+  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "Papan Geser Baris. Tombol panah untuk memindahkan bingkai; dengan Shift untuk mendorong baris atau kolomnya. Backspace untuk mengurungkan dorongan terakhir.",
+  "shift.at|row {row}, column {col}": "baris {row}, kolom {col}",
+  "shift.r|Push row {i} right": "Dorong baris {i} ke kanan",
+  "shift.l|Push row {i} left": "Dorong baris {i} ke kiri",
+  "shift.d|Push column {i} down": "Dorong kolom {i} ke bawah",
+  "shift.u|Push column {i} up": "Dorong kolom {i} ke atas",
+  "What goes out on one side comes back on the other.": "Yang keluar di satu sisi masuk lagi dari sisi seberang.",
+  "Or tap an arrow: the line moves one cell that way.": "Atau ketuk panah: baris atau kolom bergeser satu petak ke arah itu.",
+  "Drag a row or a column. Make the board match the goal.": "Seret baris atau kolom. Samakan papan dengan gambar tujuan.",
+  "Move the frame": "Pindahkan bingkai",
+  "Push its row or column": "Dorong baris atau kolomnya",
+  "Take the last push back": "Urungkan dorongan terakhir",
+  "Push rows and columns until they match the goal.": "Dorong baris dan kolom sampai sama dengan gambar tujuan."
+}

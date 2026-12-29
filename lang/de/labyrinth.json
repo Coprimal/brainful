@@ -1,0 +1,15 @@
+{
+  "labyrinth.board|Classic Maze board. Arrow keys or W, A, S, D draw the line; going back rubs it out; Backspace takes back the last move.": "Spielfeld \"Irrgarten\". Mit den Pfeiltasten oder W, A, S, D zeichnest du die Linie; gehst du zurück, verschwindet sie wieder; Backspace nimmt den letzten Zug zurück.",
+  "labyrinth.at|Row {row}, column {col}. Open: {open}.": "Zeile {row}, Spalte {col}. Offen: {open}.",
+  "labyrinth.U|up": "oben",
+  "labyrinth.R|right": "rechts",
+  "labyrinth.D|down": "unten",
+  "labyrinth.L|left": "links",
+  "Draw a line through the maze, from the entrance to the exit.": "Zeichne eine Linie durch den Irrgarten, vom Eingang zum Ausgang.",
+  "Go in where an arrow points in, out where one points out.": "Geh hinein, wo ein Pfeil hineinzeigt, und hinaus, wo einer hinauszeigt.",
+  "Walls stop you. There is exactly one way through.": "Wände halten dich auf. Es gibt genau einen Weg hindurch.",
+  "A dead end? Go back, and the line rubs itself out.": "Eine Sackgasse? Geh zurück, und die Linie verschwindet wieder.",
+  "Tap a cell straight ahead to go there at once.": "Tippe auf ein Feld in gerader Linie, um sofort dorthin zu gehen.",
+  "One step; hold to go on": "Einen Schritt gehen; für mehr gedrückt halten",
+  "Find the way from the entrance to the exit.": "Finde den Weg vom Eingang zum Ausgang."
+}

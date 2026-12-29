@@ -1,0 +1,17 @@
+{
+  "water.board|Water Level board. Arrow keys or W, A, S, D walk or swim one step; T, Enter or Space turns the valve you stand on; Backspace takes it back.": "Spielfeld \"Wasserstand\". Mit den Pfeiltasten oder W, A, S, D gehst oder schwimmst du einen Schritt; T, Enter oder Space dreht das Ventil unter dir; Backspace nimmt den letzten Schritt zurück.",
+  "water.walk|Walked. {at}": "Gegangen. {at}",
+  "water.swim|Swimming. {at}": "Du schwimmst. {at}",
+  "water.gem|Took a gem, {n} left. {at}": "Edelstein eingesammelt, noch {n} übrig. {at}",
+  "water.turn|Turned the valve: the water stands at {n}. {at}": "Ventil gedreht: Das Wasser steht bei {n}. {at}",
+  "water.at|Row {row}, column {col}, height {z}.": "Zeile {row}, Spalte {col}, Höhe {z}.",
+  "water.on|Valve {n}.": "Ventil {n}.",
+  "Turn valves to set the water. Take every gem, reach the flag.": "Regle das Wasser mit den Ventilen. Sammle alle Edelsteine ein, erreiche die Fahne.",
+  "You walk level or down, never up.": "Zu Fuß geht es eben oder hinunter, nie hinauf.",
+  "Tap the valve you stand on: water goes to its number.": "Tippe auf das Ventil unter dir: Seine Zahl ist der neue Wasserstand.",
+  "Rising water lifts you, and you swim over low floors.": "Steigendes Wasser hebt dich, und du schwimmst über tiefe Stellen.",
+  "Under water, no gem, valve or flag can be used.": "Edelsteine, Ventile und Fahnen unter Wasser kannst du nicht nutzen.",
+  "The gauge shows how high the water stands now.": "Der Pegel zeigt, wie hoch das Wasser gerade steht.",
+  "Walk or swim": "Gehen oder schwimmen",
+  "Turn the valves to set the water. Take every gem, then reach the flag.": "Drehe die Ventile, um das Wasser zu regeln. Sammle alle Edelsteine ein, dann erreiche die Fahne."
+}

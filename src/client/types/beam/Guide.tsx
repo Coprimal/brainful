@@ -140,33 +140,33 @@ function Rule(props: {
   );
 }
 
-export default function BeamGuide({ locale }: GuideProps) {
+export default function BeamGuide({ t }: GuideProps) {
   return (
     <div class="beamg">
       <div class="demo">
         <Demo />
-        <p class="demo-text">{TEXT[locale]}</p>
+        <p class="demo-text">{t(TEXT)}</p>
       </div>
       <ul class="guide-rules isog-rules">
-        <RuleRow text={RULES.tube[locale]}>
+        <RuleRow text={t(RULES.tube)}>
           <Rule board={one("W", "t", [1])} />
         </RuleRow>
-        <RuleRow text={RULES.mirror[locale]}>
+        <RuleRow text={t(RULES.mirror)}>
           <Rule board={one("W", "T", [1])} />
         </RuleRow>
-        <RuleRow text={RULES.stop[locale]}>
+        <RuleRow text={t(RULES.stop)}>
           <Rule board={one("S", "U", [0])} />
         </RuleRow>
-        <RuleRow text={RULES.pillar[locale]}>
+        <RuleRow text={t(RULES.pillar)}>
           <Rule board={one("W", "ut", [3, 0])} levels={2} scale={0.68} />
         </RuleRow>
-        <RuleRow text={RULES.crystal[locale]}>
+        <RuleRow text={t(RULES.crystal)}>
           <Rule board={one("W", "", [])} />
         </RuleRow>
-        <RuleRow text={RULES.faint[locale]}>
+        <RuleRow text={t(RULES.faint)}>
           <Rule board={one("W", "u", [3])} />
         </RuleRow>
-        <RuleRow isWide text={RULES.turn[locale]}>
+        <RuleRow isWide text={t(RULES.turn)}>
           <TurnSigns />
         </RuleRow>
       </ul>

@@ -1,0 +1,7 @@
+{
+  "sudoku6.board|Sudoku board": "Tabuleiro de Sudoku",
+  "Box": "Bloco",
+  "Every row, column and 2×3 box holds 1 to 6 once.": "Cada linha, coluna e bloco 2×3 tem os números de 1 a 6, sem repetir.",
+  "Write a number": "Digitar um número",
+  "Fill the grid so each row, column and 2×3 box holds 1 to 6 once.": "Preencha o tabuleiro: cada linha, coluna e bloco 2×3 com os números de 1 a 6, sem repetir."
+}

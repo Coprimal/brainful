@@ -1,0 +1,17 @@
+{
+  "rails.board|On Rails board. Arrow keys or W, A, S, D walk one step; {keys} sends a block to the other end of its rail; Backspace takes it back.": "Tabellone di Sui binari. I tasti freccia o W, A, S, D fanno un passo; con {keys} mandi un blocco all'altro capo del suo binario; Backspace annulla.",
+  "rails.walk|Walked. {at}": "Passo fatto. {at}",
+  "rails.gem|Took a gem, {n} left. {at}": "Gemma presa, rimaste: {n}. {at}",
+  "rails.move|Block {n} moved. {at}": "Blocco {n} spostato. {at}",
+  "rails.stuck|Block {n} can't start: something is in its way.": "Il blocco {n} non può partire: c'è qualcosa in mezzo.",
+  "rails.at|Row {row}, column {col}, height {z}.": "Riga {row}, colonna {col}, altezza {z}.",
+  "Move the blocks along their rails, and reach the flag.": "Sposta i blocchi lungo i binari e raggiungi la bandiera.",
+  "Tap a block beside you to step onto it.": "Tocca un blocco accanto a te per salirci.",
+  "To send a block beside you, tap its rail.": "Per spostare un blocco accanto a te, tocca il suo binario.",
+  "It stays if another block or you are in its way.": "Resta fermo se in mezzo c'è un altro blocco o ci sei tu.",
+  "Posts and rails never stop you; a block does, even high up.": "Pali e binari non ti fermano mai; un blocco sì, anche in alto.",
+  "Move that block, even one beside you": "Spostare quel blocco, anche accanto a te",
+  "Ride the block along its rail to reach the flag.": "Fatti portare dal blocco lungo il binario e raggiungi la bandiera.",
+  "Move the blocks along their rails. Take the gem, then reach the flag.": "Sposta i blocchi lungo i binari. Prendi la gemma, poi raggiungi la bandiera.",
+  "Move the blocks along their rails. Take the gems, then reach the flag.": "Sposta i blocchi lungo i binari. Prendi le gemme, poi raggiungi la bandiera."
+}

@@ -90,16 +90,16 @@ function Strip({ row, k }: { row: RuleRow; k: number }) {
   );
 }
 
-export default function BalanceGuide({ locale }: GuideProps) {
+export default function BalanceGuide({ t }: GuideProps) {
   return (
     <>
       {/* The demo's scene is hidden from assistive tech: the rules in words */}
       <ul class="balg-sr">
         {ROWS.map((row) => (
-          <li key={row.rule}>{RULE_TEXT[locale][row.rule]}</li>
+          <li key={row.rule}>{t(RULE_TEXT[row.rule])}</li>
         ))}
       </ul>
-      <TapDemo locale={locale} text={TEXT} taps={TAPS} bands={BANDS}>
+      <TapDemo t={t} text={TEXT} taps={TAPS} bands={BANDS}>
         <ul class="balg" data-check-at>
           {ROWS.map((row, k) => (
             <li key={row.rule} class="balg-rule">
@@ -108,7 +108,7 @@ export default function BalanceGuide({ locale }: GuideProps) {
                 <span class="balg-rule__done" />
               </span>
               <Strip row={row} k={k} />
-              <span class="balg-rule__text">{RULE_TEXT[locale][row.rule]}</span>
+              <span class="balg-rule__text">{t(RULE_TEXT[row.rule])}</span>
             </li>
           ))}
         </ul>

@@ -1,0 +1,17 @@
+{
+  "twins.board|Twins board. Arrow keys or W, A, S, D move everyone one step the same way; Backspace takes it back.": "「雙胞胎」盤面。方向鍵或 W、A、S、D 鍵讓所有角色往同一個方向走一步，Backspace 退回上一步。",
+  "twins.at|Row {row}, column {col}, height {z}.": "第 {row} 橫列，第 {col} 直行，高度 {z}。",
+  "twins.flags|Flags taken: {n} of {all}.": "已走到的旗子：{n}/{all}。",
+  "Everyone goes the same way at the same time.": "所有角色會同時往同一個方向走。",
+  "Each climbs one step at most. Who can't go stays put.": "每個角色最多爬上一階。走不了的會留在原地。",
+  "Any edge or wall holds one back. The other climbs on.": "邊緣或牆會擋住其中一個，另一個就能爬上去。",
+  "Climb onto a head to get one step higher.": "爬到別的角色頭上，就能再高一階。",
+  "Whoever is below carries the one on top along.": "下面的角色走動時，會帶著頭上的一起走。",
+  "Anyone may take any flag, but not from a head.": "誰走到哪面旗子都可以，但站在別的角色頭上不算。",
+  "One can't climb a tower of two: it is two steps up.": "一個角色爬不上疊起來的兩個：那有兩階高。",
+  "A tower of two climbs onto one who is held back.": "疊起來的兩個，能爬到被擋住的角色頭上。",
+  "One press moves everyone at once. Bring each one to a flag.": "按一次，所有角色都會一起走。讓每個角色都走到一面旗子。",
+  "Tower of three": "疊成三層",
+  "The tower of two climbs the third one, not the reverse.": "讓疊起來的兩個爬上第三個，反過來不行。",
+  "Everyone goes one step": "所有角色走一步"
+}

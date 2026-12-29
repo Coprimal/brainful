@@ -1,0 +1,23 @@
+{
+  "lights.board|Lanterns board": "Tablero de Faroles",
+  "lights.cell|Row {row}, column {col}": "Fila {row}, columna {col}",
+  "lights.lit|lit": "encendido",
+  "lights.dark|dark": "apagado",
+  "lights.goalLit|goal lit": "meta: encendido",
+  "lights.goalDark|goal dark": "meta: apagado",
+  "lights.goal|Goal": "Meta",
+  "lights.taps|Taps: {n}": "Toques: {n}",
+  "lights.left|{n} taps left": "Quedan {n} toques",
+  "lights.leftOne|1 tap left": "Queda 1 toque",
+  "lights.cap|No taps left. Undo or reset to try again.": "No quedan toques. Deshaz o reinicia.",
+  "lights.stuck|The goal can't be reached with the taps left. Undo or reset.": "Con los toques que quedan ya no se puede llegar a la meta. Deshaz o reinicia.",
+  "A tap flips a lantern and its four neighbours": "Un toque cambia un farol y sus cuatro vecinos",
+  "Light the board to match the goal": "Deja el tablero como en la meta",
+  "Tap a lantern to flip it and its neighbours.": "Toca un farol para cambiarlo junto con sus vecinos.",
+  "Move between lanterns": "Moverse entre los faroles",
+  "Flip the lantern": "Cambiar el farol",
+  "Take the last tap back": "Deshacer el último toque",
+  "Switch every lantern off, like the picture.": "Apaga todos los faroles, como en la imagen.",
+  "Tap the lanterns until the board matches the picture, within the taps you have.": "Toca los faroles hasta que el tablero quede como en la imagen, sin pasarte de los toques que tienes.",
+  "Tap the lanterns until the board matches the picture.": "Toca los faroles hasta que el tablero quede como en la imagen."
+}

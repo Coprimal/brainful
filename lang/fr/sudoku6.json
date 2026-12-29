@@ -1,0 +1,7 @@
+{
+  "sudoku6.board|Sudoku board": "Grille de Sudoku",
+  "Box": "Bloc",
+  "Every row, column and 2×3 box holds 1 to 6 once.": "Chaque rangée, colonne et bloc 2×3 contient une fois chaque chiffre de 1 à 6.",
+  "Write a number": "Saisir un chiffre",
+  "Fill the grid so each row, column and 2×3 box holds 1 to 6 once.": "Remplis la grille : chaque rangée, colonne et bloc 2×3 contient une fois chaque chiffre de 1 à 6."
+}

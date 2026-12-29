@@ -1,0 +1,22 @@
+{
+  "shadow.board|Shadows board. Arrow keys choose a tower, Enter adds a cube, a digit sets the height, Backspace takes one cube away.": "Plateau d'Ombres. Les flèches choisissent une tour, Enter ajoute un cube, un chiffre règle la hauteur, Backspace enlève un cube.",
+  "shadow.count|Cubes: {now} / {goal}": "Cubes : {now} / {goal}",
+  "shadow.over.one|Both shadows fit. Now do it with 1 cube fewer.": "Les deux ombres sont bonnes. Maintenant, refais-les avec 1 cube de moins.",
+  "shadow.over.other|Both shadows fit. Now do it with {n} cubes fewer.": "Les deux ombres sont bonnes. Maintenant, refais-les avec {n} cubes de moins.",
+  "shadow.at|Row {row}, column {col}: {h}.": "Rangée {row}, colonne {col} : {h}.",
+  "shadow.empty|stays empty": "reste vide",
+  "shadow.wants|Its row wants {side}, its column {front}.": "Sa rangée demande {side}, sa colonne {front}.",
+  "Stack cubes until both shadows fill their outlines.": "Empile des cubes jusqu'à ce que les deux ombres remplissent leur contour.",
+  "The tallest tower of a line makes its shadow, on both walls.": "Sur les deux murs, l'ombre d'une ligne vient de sa plus haute tour.",
+  "Tap a tower for one more cube; a full one starts over.": "Touche une tour pour ajouter un cube ; une tour pleine repart à un.",
+  "Hold a tower, or Shift-click it, to take a cube away.": "Appui long sur une tour, ou Shift et clic : un cube en moins.",
+  "Each tower keeps one cube or more; bare floor stays bare.": "Chaque tour garde au moins un cube ; le sol vide reste vide.",
+  "Use exactly as many cubes as the number above asks for.": "Utilise exactement le nombre de cubes demandé en haut.",
+  "The small plan shows each tower's height. Tap it too.": "Le petit plan montre la hauteur de chaque tour. Tu peux aussi le toucher.",
+  "Turn the board to look behind tall towers.": "Tourne le plateau pour voir derrière les hautes tours.",
+  "Choose a tower": "Choisir une tour",
+  "Add a cube": "Ajouter un cube",
+  "Set the tower's height": "Régler la hauteur de la tour",
+  "Take one cube away": "Enlever un cube",
+  "Stack cubes until both shadows fill their outlines, with as few cubes as possible.": "Empile des cubes jusqu'à ce que les deux ombres remplissent leur contour, avec le moins de cubes possible."
+}

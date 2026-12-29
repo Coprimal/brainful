@@ -175,14 +175,17 @@ export type Rule = {
 
 export const REACH_AGES = [1, 2, 3];
 
-/** How far the ink of each of these drops goes: what one needs to find a cell. */
-export const REACH: readonly DemoText[] = REACH_AGES.map((n) => ({
-  en:
-    n > 1
-      ? `Drop ${n} fell ${n} days ago, so its ink went ${n} cells.`
-      : "Drop 1 fell 1 day ago, so its ink went 1 cell.",
-  vi: `Giọt số ${n} rơi cách đây ${n} ngày, loang xa ${n} ô.`,
-}));
+/** How far the ink of drop `n` goes: what one needs to find a cell. */
+export const reachOf = (n: number): DemoText =>
+  n > 1
+    ? {
+        en: "Drop {n} fell {n} days ago, so its ink went {n} cells.",
+        vi: "Giọt số {n} rơi cách đây {n} ngày, loang xa {n} ô.",
+      }
+    : {
+        en: "Drop 1 fell 1 day ago, so its ink went 1 cell.",
+        vi: "Giọt số 1 rơi cách đây 1 ngày, loang xa 1 ô.",
+      };
 
 /** Picture `k`: its ink has gone `days` cells, and drop `no` lies there. */
 type ReachShot = { k: number; days: number; no: number; ms: number };
@@ -200,10 +203,7 @@ export const REACH_SHOTS: readonly ReachShot[] = REACH_AGES.flatMap(
   ],
 );
 
-export const dayName = (n: number): DemoText => ({
-  en: `Day ${n}`,
-  vi: `Ngày ${n}`,
-});
+export const DAY: DemoText = { en: "Day {n}", vi: "Ngày {n}" };
 
 const RULES: readonly Rule[] = [
   {

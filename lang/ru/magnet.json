@@ -1,0 +1,20 @@
+{
+  "magnet.board|Magnet board. Arrow keys or W, A, S, D walk one step; with Shift they use the magnet that way; Backspace takes it back.": "Поле \"Магнит\". Стрелки или клавиши W, A, S, D делают один шаг, вместе с Shift применяют магнит в ту сторону, Backspace отменяет ход.",
+  "magnet.walk|Walked. {at}": "Шаг сделан. {at}",
+  "magnet.pulled|The block came to you. {at}": "Блок прилетел к тебе. {at}",
+  "magnet.driven|The block flew away. {at}": "Блок улетел прочь. {at}",
+  "magnet.none|The magnet moves nothing that way.": "В ту сторону магнит ничего не сдвинет.",
+  "magnet.hidden|Another block is in between.": "На пути стоит другой блок.",
+  "magnet.at|Row {row}, column {col}, height {z}.": "Ряд {row}, столбец {col}, высота {z}.",
+  "Arrows pointing out: it flies off until something higher or an edge.": "Стрелки наружу: блок улетит до края или до чего-то повыше.",
+  "Beside you: tap the block to climb, its arrows to push.": "Блок рядом: нажми на него, чтобы залезть, или на стрелки, чтобы оттолкнуть.",
+  "No block ever stops where the flag is.": "На клетке с флагом блок никогда не остановится.",
+  "It flies over pits and drops only where it stops.": "Он летит над ямами и падает только там, где остановится.",
+  "Anything higher in between stops it. Lower cells do not.": "Всё, что выше, закрывает ему путь. Клетки ниже не мешают.",
+  "Walk into a block to climb it. It never slides.": "Иди прямо на блок, чтобы залезть на него. Он не сдвинется.",
+  "A block with another one on it can't be moved.": "Блок, на котором стоит другой, не сдвинуть.",
+  "Pull": "Притянуть",
+  "Push away": "Оттолкнуть",
+  "Move the metal block with your magnet and use it as a step. Reach the flag.": "Двигай магнитом металлический блок и используй его как ступеньку. Дойди до флага.",
+  "Move the metal blocks with your magnet and use them as steps. Reach the flag.": "Двигай магнитом металлические блоки и используй их как ступеньки. Дойди до флага."
+}

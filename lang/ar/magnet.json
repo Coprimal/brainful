@@ -1,0 +1,20 @@
+{
+  "magnet.board|Magnet board. Arrow keys or W, A, S, D walk one step; with Shift they use the magnet that way; Backspace takes it back.": "لوحة المغناطيس. مفاتيح الأسهم أو W, A, S, D للمشي خطوة، ومع Shift لاستخدام المغناطيس في ذلك الاتجاه؛ وBackspace للتراجع عن آخر حركة.",
+  "magnet.walk|Walked. {at}": "مشيت. {at}",
+  "magnet.pulled|The block came to you. {at}": "جاءت الكتلة إليك. {at}",
+  "magnet.driven|The block flew away. {at}": "طارت الكتلة بعيدا. {at}",
+  "magnet.none|The magnet moves nothing that way.": "لا يحرك المغناطيس شيئا في ذلك الاتجاه.",
+  "magnet.hidden|Another block is in between.": "توجد كتلة أخرى بينكما.",
+  "magnet.at|Row {row}, column {col}, height {z}.": "الصف {row}، العمود {col}، الارتفاع {z}.",
+  "Arrows pointing out: it flies off until something higher or an edge.": "الأسهم إلى الخارج: تطير الكتلة بعيدا حتى يوقفها شيء أعلى أو حافة.",
+  "Beside you: tap the block to climb, its arrows to push.": "بجانبك: اضغط على الكتلة لتصعد عليها، وعلى أسهمها لتدفعها.",
+  "No block ever stops where the flag is.": "لا تتوقف أي كتلة أبدا في خانة الراية.",
+  "It flies over pits and drops only where it stops.": "تطير فوق الحفر، ولا تسقط إلا حيث تتوقف.",
+  "Anything higher in between stops it. Lower cells do not.": "أي شيء أعلى في الطريق يوقفها. الخانات المنخفضة لا توقفها.",
+  "Walk into a block to climb it. It never slides.": "امش نحو الكتلة لتصعد عليها. لا تنزلق أبدا.",
+  "A block with another one on it can't be moved.": "الكتلة التي فوقها كتلة أخرى لا يمكن تحريكها.",
+  "Pull": "السحب",
+  "Push away": "الدفع",
+  "Move the metal block with your magnet and use it as a step. Reach the flag.": "حرك الكتلة المعدنية بمغناطيسك واستخدمها درجة تصعد عليها. صِل إلى الراية.",
+  "Move the metal blocks with your magnet and use them as steps. Reach the flag.": "حرك الكتل المعدنية بمغناطيسك واستخدمها درجات تصعد عليها. صِل إلى الراية."
+}

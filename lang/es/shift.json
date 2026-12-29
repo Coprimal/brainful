@@ -1,0 +1,15 @@
+{
+  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "Tablero de Filas móviles. Las flechas mueven el marco; con Shift empujan su fila o columna. Backspace deshace el último empujón.",
+  "shift.at|row {row}, column {col}": "fila {row}, columna {col}",
+  "shift.r|Push row {i} right": "Empujar la fila {i} a la derecha",
+  "shift.l|Push row {i} left": "Empujar la fila {i} a la izquierda",
+  "shift.d|Push column {i} down": "Empujar la columna {i} hacia abajo",
+  "shift.u|Push column {i} up": "Empujar la columna {i} hacia arriba",
+  "What goes out on one side comes back on the other.": "Lo que sale por un lado vuelve por el otro.",
+  "Or tap an arrow: the line moves one cell that way.": "O toca una flecha: la línea se mueve una casilla en esa dirección.",
+  "Drag a row or a column. Make the board match the goal.": "Arrastra una fila o una columna. Deja el tablero como en la meta.",
+  "Move the frame": "Mover el marco",
+  "Push its row or column": "Empujar su fila o columna",
+  "Take the last push back": "Deshacer el último empujón",
+  "Push rows and columns until they match the goal.": "Empuja filas y columnas hasta que queden como en la meta."
+}

@@ -1,0 +1,15 @@
+{
+  "pegs.board|Last Peg board. Arrow keys move, Space picks a peg up, then an arrow key jumps. Backspace takes the last jump back.": "Tabuleiro de A última peça. As setas percorrem o tabuleiro, Space pega uma peça e depois uma seta salta com ela. Backspace desfaz o último salto.",
+  "pegs.peg|peg": "peça",
+  "pegs.hole|empty hole": "casa vazia",
+  "pegs.left|{n} pegs left": "Peças restantes: {n}",
+  "pegs.leftOne|Just one peg left": "Só resta uma peça",
+  "pegs.dead|No way to finish from here. Undo or reset.": "Daqui não dá mais. Desfaça ou recomece.",
+  "pegs.back|A single peg can't be left from there, so the hint went back.": "Dali não dava para terminar com uma só peça, então a dica voltou.",
+  "Jump a neighbor into the empty hole behind; it comes off.": "Salte sobre a peça vizinha até a casa vazia atrás dela; a vizinha sai.",
+  "It jumps up, down, left or right. Tap a ring to choose.": "A peça salta para os quatro lados. Toque em um anel para escolher.",
+  "The last peg may stand anywhere.": "A última peça pode ficar em qualquer lugar.",
+  "Tap a peg to jump over another. Leave just one.": "Toque em uma peça para saltar sobre outra. Deixe só uma.",
+  "Pick a peg up, then an arrow jumps": "Pegar uma peça, depois saltar com uma seta",
+  "Jump over pegs to take them off. Leave just one.": "Salte sobre as peças para tirá-las. Deixe só uma."
+}

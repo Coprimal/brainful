@@ -1,0 +1,11 @@
+{
+  "sink.board|Soft Ground board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "Bord van Zachte grond. Met de pijltjestoetsen of W, A, S, D loop je één stap; Backspace neemt die terug.",
+  "sink.walk|Walked.": "Gelopen.",
+  "sink.gem|Took a gem, {n} left.": "Edelsteen gepakt, nog {n}.",
+  "sink.sank|The cell you left sank to height {z}.": "Het vakje dat je verliet, zakte naar hoogte {z}.",
+  "sink.at|Row {row}, column {col}, height {z}.": "Rij {row}, kolom {col}, hoogte {z}.",
+  "sink.soft|Soft cell.": "Zacht vakje.",
+  "With no dots left it is flat and sinks no more.": "Zonder stippen ligt een vakje vlak en zakt het niet meer.",
+  "You climb one step at most, never two.": "Je klimt hoogstens één trede, nooit twee.",
+  "Cells with dots sink a step each time you leave them. Take every gem, then reach the flag.": "Vakjes met stippen zakken één trede, telkens als je ze verlaat. Pak alle edelstenen en bereik dan de vlag."
+}

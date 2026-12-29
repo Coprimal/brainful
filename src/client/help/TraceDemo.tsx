@@ -8,7 +8,7 @@ import {
   useState,
 } from "preact/hooks";
 import { mixStyle } from "../board/pathStyle.ts";
-import type { Locale } from "../i18n";
+import type { Translate } from "../i18n";
 import { Icon } from "../ui/Icon";
 import { fitStage } from "./fitStage";
 import { type DemoText, prefersStill } from "./script";
@@ -32,7 +32,7 @@ import "./help.css";
 type Cell = readonly [number, number];
 
 export function TraceDemo({
-  locale,
+  t,
   text,
   cells,
   starts,
@@ -42,7 +42,7 @@ export function TraceDemo({
   children,
   onReach,
 }: {
-  locale: Locale;
+  t: Translate;
   text: DemoText;
   /** The walk, one cell after another (board cells). */
   cells: readonly Cell[];
@@ -215,7 +215,7 @@ export function TraceDemo({
           </span>
         </div>
       </div>
-      <p class="demo-text">{text[locale]}</p>
+      <p class="demo-text">{t(text)}</p>
     </div>
   );
 }

@@ -1,0 +1,18 @@
+{
+  "stroke.board|One Stroke board. Arrow keys pick a dot, Enter starts there or draws the line to it, Backspace takes the last line back.": "「一筆畫」盤面。方向鍵選擇圓點，Enter 從那裡開始或畫線過去，Backspace 退回上一條線。",
+  "stroke.dot|Dot {n}, lines left: {left}": "{n} 號圓點，剩餘的線：{left}",
+  "stroke.here|you are here": "你在這裡",
+  "stroke.next|a line leads here": "有線通到這裡",
+  "stroke.count|{n} of {total} lines drawn": "已畫的線：{n}/{total}",
+  "stroke.stuck|No way on from here. Undo or reset.": "走不下去了。請按「復原」或「重來」。",
+  "stroke.back|The rest can't be finished from there, so the hint went back.": "從那裡無法畫完其餘的線，所以提示退回了幾步。",
+  "stroke.start|The figure can't be finished from that start, so the hint moved it.": "從那個起點無法畫完圖形，所以提示換了起點。",
+  "Pass a dot as often as you like, a line only once.": "圓點可以經過好幾次，每條線只能畫一次。",
+  "No way on? Go back along the last line.": "走不下去了？沿著上一條線退回去。",
+  "Drag from dot to dot and draw every line in one go.": "從圓點拖曳到圓點，一筆畫完所有的線。",
+  "Pick a dot; press again for another": "選擇圓點，再按一次換另一個",
+  "Start there, or draw to it": "從那裡開始，或畫到那裡",
+  "Take the last line back": "退回上一條線",
+  "{n} lines to draw": "要畫 {n} 條線",
+  "Draw every line once, without lifting your finger.": "每條線都只畫一次，手指不要離開盤面。"
+}

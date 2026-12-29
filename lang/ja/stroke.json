@@ -1,0 +1,18 @@
+{
+  "stroke.board|One Stroke board. Arrow keys pick a dot, Enter starts there or draws the line to it, Backspace takes the last line back.": "「一筆書き」の盤面です。矢印キーで点を選び、Enterでそこから始めるか、そこまで線を引きます。Backspaceで最後の線を戻します。",
+  "stroke.dot|Dot {n}, lines left: {left}": "点{n}、残りの線：{left}本",
+  "stroke.here|you are here": "ここにいます",
+  "stroke.next|a line leads here": "ここまで線を引けます",
+  "stroke.count|{n} of {total} lines drawn": "引いた線：{total}本中{n}本",
+  "stroke.stuck|No way on from here. Undo or reset.": "元に戻すかリセットしないと先へ進めません。",
+  "stroke.back|The rest can't be finished from there, so the hint went back.": "そこからは残りの線を引ききれないので、ヒントで前に戻りました。",
+  "stroke.start|The figure can't be finished from that start, so the hint moved it.": "その点から始めると最後まで描けないので、ヒントで最初の点を変えました。",
+  "Pass a dot as often as you like, a line only once.": "点は何回通ってもかまいません。線を通れるのは1回だけです。",
+  "No way on? Go back along the last line.": "先へ進めないときは、最後の線を逆にたどって戻します。",
+  "Drag from dot to dot and draw every line in one go.": "点から点へドラッグして、すべての線を一筆で描きます。",
+  "Pick a dot; press again for another": "点を選ぶ（もう一度押すと別の点）",
+  "Start there, or draw to it": "そこから始める、または線を引く",
+  "Take the last line back": "最後の線を戻す",
+  "{n} lines to draw": "引く線：{n}本",
+  "Draw every line once, without lifting your finger.": "指を離さずに、すべての線を1回ずつ引きましょう。"
+}

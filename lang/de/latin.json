@@ -1,0 +1,13 @@
+{
+  "latin.board|More or Less board": "Spielfeld \"Mehr oder weniger\"",
+  "latin.more|larger than row {row}, column {col}": "größer als Zeile {row}, Spalte {col}",
+  "latin.less|smaller than row {row}, column {col}": "kleiner als Zeile {row}, Spalte {col}",
+  "Sign": "Zeichen",
+  "Every row and column holds each number once.": "Jede Zeile und jede Spalte enthält jede Zahl einmal.",
+  "3 is larger than 1: the open side faces the larger number.": "3 ist größer als 1: Die offene Seite zeigt zur größeren Zahl.",
+  "2 is smaller than 4: the tip points at the smaller number.": "2 ist kleiner als 4: Die Spitze zeigt auf die kleinere Zahl.",
+  "Write a number, up to the board's size": "Eine Zahl eintragen, bis zur Größe des Spielfelds",
+  "Fill each row and column with 1 to 4 once, so that every sign is true.": "Fülle jede Zeile und jede Spalte mit 1 bis 4, je einmal, sodass jedes Zeichen stimmt.",
+  "Fill each row and column with 1 to 6 once, so that every sign is true.": "Fülle jede Zeile und jede Spalte mit 1 bis 6, je einmal, sodass jedes Zeichen stimmt.",
+  "Fill each row and column with 1 to 5 once, so that every sign is true.": "Fülle jede Zeile und jede Spalte mit 1 bis 5, je einmal, sodass jedes Zeichen stimmt."
+}

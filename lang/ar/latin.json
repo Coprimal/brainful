@@ -1,0 +1,13 @@
+{
+  "latin.board|More or Less board": "لوحة \"أكبر أم أصغر\"",
+  "latin.more|larger than row {row}, column {col}": "أكبر من الصف {row}، العمود {col}",
+  "latin.less|smaller than row {row}, column {col}": "أصغر من الصف {row}، العمود {col}",
+  "Sign": "الإشارة",
+  "Every row and column holds each number once.": "في كل صف وكل عمود يظهر كل عدد مرة واحدة.",
+  "3 is larger than 1: the open side faces the larger number.": "العدد 3 أكبر من 1: الجهة المفتوحة نحو العدد الأكبر.",
+  "2 is smaller than 4: the tip points at the smaller number.": "العدد 2 أصغر من 4: الرأس يشير إلى العدد الأصغر.",
+  "Write a number, up to the board's size": "كتابة عدد، حتى حجم اللوحة",
+  "Fill each row and column with 1 to 4 once, so that every sign is true.": "املأ كل صف وكل عمود بالأعداد من 1 إلى 4، كل عدد مرة واحدة، حتى تصح كل الإشارات.",
+  "Fill each row and column with 1 to 6 once, so that every sign is true.": "املأ كل صف وكل عمود بالأعداد من 1 إلى 6، كل عدد مرة واحدة، حتى تصح كل الإشارات.",
+  "Fill each row and column with 1 to 5 once, so that every sign is true.": "املأ كل صف وكل عمود بالأعداد من 1 إلى 5، كل عدد مرة واحدة، حتى تصح كل الإشارات."
+}

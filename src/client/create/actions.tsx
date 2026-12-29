@@ -3,7 +3,7 @@ import { useLocation } from "preact-iso";
 import { MAX_DRAFTS } from "../../core/creation.ts";
 import type { Difficulty } from "../../core/level.ts";
 import { api, isStatus } from "../api.ts";
-import { type Locale, type Translate, useT } from "../i18n";
+import { type Translate, useT } from "../i18n";
 import type { ShareData } from "../level/Share";
 import { useModal } from "../modal";
 import { isRecord } from "../store/guest.ts";
@@ -58,10 +58,10 @@ export function challengeOf(
     difficulty: Difficulty | null;
   },
   t: Translate,
-  locale: Locale,
 ): ShareData {
   const { id, type, title, difficulty } = level;
-  const name = clientType(type)?.name[locale] ?? type;
+  const client = clientType(type);
+  const name = client ? t(client.name) : type;
   return {
     text: t("share.challenge", {
       level: `${name} ${title || t("create.untitled")}`,

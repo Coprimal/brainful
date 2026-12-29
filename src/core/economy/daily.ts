@@ -1,9 +1,11 @@
 import { addDays, monthStart, weekStart } from "../day.ts";
 import type { Difficulty, LevelEntry } from "../level.ts";
+import { typePrice } from "./rules.ts";
 
 // The daily, weekly and monthly picks: the same for everyone, worked out from
 // the date alone. A pick only looks at levels added before its period starts,
-// so publishing a level never changes a pick already made.
+// so publishing a level never changes a pick already made. No pick is of a puzzle
+// type that has to be bought: they are for everyone.
 
 type Pickable = Pick<LevelEntry, "id" | "type" | "difficulty" | "added">;
 
@@ -50,7 +52,9 @@ function poolFor<T extends Pickable>(
   difficulty?: Difficulty,
 ): T[] {
   const all = byId(levels).filter(
-    (l) => difficulty === undefined || l.difficulty === difficulty,
+    (l) =>
+      (difficulty === undefined || l.difficulty === difficulty) &&
+      typePrice(l.type) === undefined,
   );
   const before = all.filter((l) => l.added < start);
   if (before.length > 0) return before;

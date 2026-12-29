@@ -81,7 +81,7 @@ function Board(props: ViewProps & { maze: Maze }) {
       marks={<ClockMarks maze={maze} clock={shown.clock} />}
     >
       <div class="gates__under">
-        <div class="gates__clock">
+        <div class="gates__clock" dir="auto">
           <span aria-hidden="true">{t("gates.clock")}</span>
           <span class="sr-only" aria-live="polite">
             {t("gates.clock.at", { n: String(shown.clock) })}

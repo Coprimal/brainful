@@ -51,6 +51,8 @@ addMessages({
     "ink.day.0": "Today",
     "ink.day.1": "1 day ago",
     "ink.day.n": "{n} days ago",
+    "ink.far.1": "1 cell",
+    "ink.far.n": "{n} cells",
     "ink.drops": "Drops to place",
     "ink.pick.chosen": "Drop that fell {when}, chosen",
     "ink.pick.open": "Drop that fell {when}, not placed yet",
@@ -85,6 +87,8 @@ addMessages({
     "ink.day.0": "Hôm nay",
     "ink.day.1": "1 ngày trước",
     "ink.day.n": "{n} ngày trước",
+    "ink.far.1": "1 ô",
+    "ink.far.n": "{n} ô",
     "ink.drops": "Các giọt mực cần đặt",
     "ink.pick.chosen": "Giọt rơi cách đây {n} ngày, đang chọn",
     "ink.pick.open": "Giọt rơi cách đây {n} ngày, chưa đặt",
@@ -119,7 +123,7 @@ const LIFT = 0.8;
 const ago = (t: Translate, n: number) => ({
   when: t(n > 1 ? "ink.day.n" : `ink.day.${n}`, { n: String(n) }),
   n: String(n),
-  far: n > 1 ? `${n} cells` : "1 cell",
+  far: t(n > 1 ? "ink.far.n" : "ink.far.1", { n: String(n) }),
 });
 
 /** A press on drop `k`; `hold`: from the pointer to the middle of the drop. */
@@ -506,7 +510,7 @@ function InkBoard(props: ViewProps & { paper: Paper }) {
           <Scene paper={paper} setup={shownSetup} ago={shownAgo} />
         </Grid>
       </div>
-      <p class="ink-view__say" role="status">
+      <p class="ink-view__say" dir="auto" role="status">
         {words()}
       </p>
       <div class="ink-days" style={{ "--ink-slot": `${100 / (oldest + 1)}%` }}>

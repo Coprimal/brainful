@@ -1,0 +1,15 @@
+{
+  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "لوحة إزاحة الصفوف. مفاتيح الأسهم لنقل الإطار، ومع Shift لإزاحة صفه أو عموده. وBackspace للتراجع عن آخر إزاحة.",
+  "shift.at|row {row}, column {col}": "الصف {row}، العمود {col}",
+  "shift.r|Push row {i} right": "إزاحة الصف {i} إلى اليمين",
+  "shift.l|Push row {i} left": "إزاحة الصف {i} إلى اليسار",
+  "shift.d|Push column {i} down": "إزاحة العمود {i} إلى الأسفل",
+  "shift.u|Push column {i} up": "إزاحة العمود {i} إلى الأعلى",
+  "What goes out on one side comes back on the other.": "ما يخرج من جهة يعود من الجهة الأخرى.",
+  "Or tap an arrow: the line moves one cell that way.": "أو اضغط على سهم: يتحرك الصف أو العمود خانة في ذلك الاتجاه.",
+  "Drag a row or a column. Make the board match the goal.": "اسحب صفا أو عمودا. اجعل اللوحة تطابق الهدف.",
+  "Move the frame": "نقل الإطار",
+  "Push its row or column": "إزاحة صفه أو عموده",
+  "Take the last push back": "التراجع عن آخر إزاحة",
+  "Push rows and columns until they match the goal.": "أزح الصفوف والأعمدة حتى تطابق الهدف."
+}

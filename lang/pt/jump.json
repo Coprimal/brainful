@@ -1,0 +1,17 @@
+{
+  "jump.board|Leaps board. Arrow keys or W, A, S, D leap that way; Backspace takes the last leap back.": "Tabuleiro de Saltos. As setas ou W, A, S e D saltam para esse lado; Backspace desfaz o último salto.",
+  "jump.here|Row {row}, column {col}. Leap length here: {n}.": "Linha {row}, coluna {col}. Tamanho do salto daqui: {n}.",
+  "jump.goal|You are on the flag": "Você está na bandeira",
+  "jump.way|Leap to row {row}, column {col}": "Saltar para a linha {row}, coluna {col}",
+  "jump.dead|No way to finish from here. Undo or reset.": "Daqui não dá mais. Desfaça ou recomece.",
+  "jump.back|The flag can't be reached from there, so the hint went back.": "Dali não dava para chegar à bandeira, então a dica voltou.",
+  "The number on the piece says how many cells it leaps.": "O número na peça diz quantas casas ela salta.",
+  "It leaps over any cell. It can't land on an empty one.": "Ela salta por cima de qualquer casa. Só não pode parar em uma vazia.",
+  "It must land on the flag. Leaping over it does not count.": "Ela precisa parar na bandeira. Saltar por cima não conta.",
+  "Cells you have used are tinted. You can use them again.": "As casas já usadas ficam coloridas. Você pode usá-las de novo.",
+  "Tap a marked cell to leap there. Reach the flag.": "Toque em uma casa marcada para saltar até ela. Chegue à bandeira.",
+  "Leap that way": "Saltar para esse lado",
+  "The same": "O mesmo que as setas",
+  "Take the last leap back": "Desfazer o último salto",
+  "Leap by the numbers to reach the flag.": "Salte conforme os números para chegar à bandeira."
+}

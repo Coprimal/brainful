@@ -1,0 +1,21 @@
+{
+  "knight.board|Knight's Tour board. Arrow keys go through the squares the knight can jump to, Enter jumps, Backspace takes the last jump back.": "لوحة جولة الحصان. مفاتيح الأسهم للتنقل بين الخانات التي يمكن للحصان القفز إليها، وEnter للقفز، وBackspace للتراجع عن آخر قفزة.",
+  "knight.square|Row {row}, column {col}": "الصف {row}، العمود {col}",
+  "knight.here|the knight is here": "الحصان هنا",
+  "knight.way|the knight can jump here": "يمكن للحصان القفز إلى هنا",
+  "knight.been|number {n} of the tour": "رقم {n} في الجولة",
+  "knight.empty|not visited yet": "لم يصل إليها الحصان بعد",
+  "knight.left|{n} squares left": "الخانات المتبقية: {n}",
+  "knight.leftOne|1 square left": "بقيت خانة واحدة",
+  "knight.done|Every square is visited": "وصل الحصان إلى كل الخانات",
+  "knight.stuck|No jump left from here. Undo or reset.": "لا قفزة ممكنة من هنا. تراجع أو ابدأ من جديد.",
+  "knight.back|The rest can't be reached from there, so the hint went back.": "لا يمكن الوصول إلى الباقي من هناك، لذلك عاد التلميح إلى الوراء.",
+  "The knight jumps two squares straight, then one to the side.": "يقفز الحصان خانتين في خط مستقيم، ثم خانة إلى الجانب.",
+  "It jumps over a dark block, but never lands on it.": "يقفز فوق الكتلة الداكنة، لكنه لا يهبط عليها أبدا.",
+  "The dots are where it can jump. Land on each square once.": "تبين النقاط أين يمكنه القفز. اهبط على كل خانة مرة واحدة.",
+  "No dot, but squares left? Undo and try another way.": "لا نقاط، وبقيت خانات؟ تراجع وجرب طريقا آخر.",
+  "Tap a dot to jump there. Visit every square.": "اضغط على نقطة لتقفز إليها. اهبط على كل الخانات.",
+  "Go through the dots": "التنقل بين النقاط",
+  "Jump there": "القفز إلى هناك",
+  "Move the knight so that it lands on every square exactly once.": "حرك الحصان حتى يهبط على كل خانة مرة واحدة بالضبط."
+}

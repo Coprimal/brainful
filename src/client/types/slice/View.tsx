@@ -64,7 +64,7 @@ type Step = Pick<Play, "picks" | "at">;
 const NOTHING: never[] = [];
 
 export default function SliceView(props: ViewProps) {
-  const { level, locale, mode, onSubmit, resetKey, undoKey, onCanUndo } = props;
+  const { level, mode, onSubmit, resetKey, undoKey, onCanUndo } = props;
   const { hintKey, submission } = props;
   const d = level.data as SliceData;
   const t = useT();
@@ -210,7 +210,7 @@ export default function SliceView(props: ViewProps) {
         items={NOTHING}
         name={t("slice.board")}
         resetKey={resetKey}
-        say={`${at + 1}. ${solidText(row.solid, row.cut, stage, locale)}`}
+        say={`${at + 1}. ${solidText(row.solid, row.cut, stage, t)}`}
         review={review}
         onKey={onKey}
         over={(view) => (
@@ -237,7 +237,7 @@ export default function SliceView(props: ViewProps) {
               aria-pressed={picks[at] === i}
               aria-label={t("slice.option", {
                 n: `${i + 1}`,
-                text: shapeText(shape, locale),
+                text: shapeText(shape, t),
               })}
               onClick={() => pick(i)}
             >

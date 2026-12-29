@@ -24,7 +24,7 @@ export { KEYS as keys } from "./guide-data";
 // (guide-data.ts). Under it the rules, each with a tiny picture. Reduced
 // motion shows the solved still.
 
-export default function RollGuide({ locale }: GuideProps) {
+export default function RollGuide({ t }: GuideProps) {
   // Starts solved under reduced motion, so the still never moves.
   const [n, setN] = useState(() => (prefersStill() ? PATH.length : 1));
   const state = STATES[Math.min(Math.max(n, 1), STATES.length) - 1];
@@ -33,13 +33,7 @@ export default function RollGuide({ locale }: GuideProps) {
   const met = state.met[0] ?? false;
   return (
     <>
-      <TraceDemo
-        locale={locale}
-        text={TEXT}
-        cells={PATH}
-        slow={2.5}
-        onReach={setN}
-      >
+      <TraceDemo t={t} text={TEXT} cells={PATH} slow={2.5} onReach={setN}>
         {(layer) => (
           <div class="rollg">
             <Grid w={BOARD.w} h={BOARD.h} cellMax={80}>
@@ -61,7 +55,7 @@ export default function RollGuide({ locale }: GuideProps) {
             <span class="rollg-strip" aria-hidden="true">
               <Strip id={id} />
             </span>
-            <span>{text[locale]}</span>
+            <span>{t(text)}</span>
           </li>
         ))}
       </ul>

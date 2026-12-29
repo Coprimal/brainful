@@ -1,0 +1,18 @@
+{
+  "sums.board|Sum Hunt board": "Bord van Sommenjacht",
+  "sums.cell|Row {row}, column {col}, digit {n}": "Rij {row}, kolom {col}, cijfer {n}",
+  "sums.in|in {n} found": "in gevonden rechthoeken: {n}",
+  "sums.anchor|first corner": "eerste hoek",
+  "sums.target|Target": "Doel",
+  "sums.left|{n} left to find": "Nog {n} te vinden",
+  "sums.leftOne|1 left to find": "Nog 1 te vinden",
+  "sums.all|All found": "Alles gevonden",
+  "sums.sum|Sum: {n}": "Som: {n}",
+  "Find every rectangle whose digits add up to the target": "Vind elke rechthoek waarvan de som gelijk is aan het doel",
+  "One cell on its own counts too": "Eén los vakje telt ook",
+  "Rectangles may share cells": "Rechthoeken mogen vakjes delen",
+  "A wrong one shows its sum, then goes away": "Een foute rechthoek toont zijn som en verdwijnt dan",
+  "Drag to outline a rectangle; tap for a single cell.": "Sleep om een rechthoek te tekenen; tik voor één los vakje.",
+  "Take back the last one found": "De laatst gevonden rechthoek terugnemen",
+  "Find every rectangle whose digits add up to the target.": "Vind elke rechthoek waarvan de som gelijk is aan het doel."
+}

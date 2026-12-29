@@ -1,0 +1,11 @@
+{
+  "twist.board|Turning Blocks board. Arrow keys move the frame from block to block; Enter turns the block clockwise, Shift and Enter the other way. Backspace takes the last turn back.": "Papan Putar Blok. Tombol panah untuk memindahkan bingkai dari blok ke blok; Enter untuk memutar blok searah jarum jam, Shift dan Enter ke arah sebaliknya. Backspace untuk mengurungkan putaran terakhir.",
+  "twist.at|block {row}, {col}": "blok {row}, {col}",
+  "twist.turn|Turn block {row}, {col} clockwise": "Putar blok {row}, {col} searah jarum jam",
+  "Tap a dot: the four cells around it turn clockwise.": "Ketuk titik: empat petak di sekelilingnya berputar searah jarum jam.",
+  "Or drag around the dot to turn them either way.": "Atau seret mengitari titik untuk memutarnya ke arah mana pun.",
+  "Turn blocks of four cells. Make the board match the goal.": "Putar blok empat petak. Samakan papan dengan gambar tujuan.",
+  "Go to another block": "Pindah ke blok lain",
+  "Turn it clockwise": "Putar searah jarum jam",
+  "Turn blocks of four until the board matches the goal.": "Putar blok empat petak sampai papan sama dengan gambar tujuan."
+}

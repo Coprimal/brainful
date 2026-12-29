@@ -86,3 +86,8 @@
 .pixel-edit__upright .icon {
   transform: rotate(90deg);
 }
+
+/* The arrows keep their sides, their name is where a line starts */
+html[dir="rtl"] .pixel-edit__moves > span {
+  order: 1;
+}

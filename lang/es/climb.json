@@ -1,0 +1,15 @@
+{
+  "climb.board|Step Up board. Arrow keys or W, A, S, D walk one step, climb or push; Backspace takes it back.": "Tablero de Escalones. Las flechas o W, A, S, D dan un paso, suben o empujan; Backspace lo deshace.",
+  "climb.walk|Walked. {at}": "Diste un paso. {at}",
+  "climb.up|Climbed up. {at}": "Subiste. {at}",
+  "climb.down|Went down. {at}": "Bajaste. {at}",
+  "climb.push|Pushed a crate. {at}": "Empujaste una caja. {at}",
+  "climb.at|Row {row}, column {col}, height {z}.": "Fila {row}, columna {col}, altura {z}.",
+  "climb.back|No way on from there, so the hint went back a little.": "Desde ahí no se podía seguir, así que la pista retrocedió un poco.",
+  "climb.dead|No way to finish from here. Undo or reset.": "Ya no tiene solución. Deshaz o reinicia.",
+  "Reach the flag. Push crates and use them as steps.": "Llega a la bandera. Empuja las cajas y úsalas como escalones.",
+  "You can climb one step at a time, not two.": "Puedes subir un escalón de una vez, no dos.",
+  "A crate with room behind it is pushed.": "Si hay espacio detrás de la caja, la empujas.",
+  "At an edge or a block it stops, and you climb it.": "Junto a un borde o un bloque se detiene, y subes a ella.",
+  "Walk, climb or push": "Caminar, subir o empujar"
+}

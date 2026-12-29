@@ -1,0 +1,15 @@
+{
+  "pegs.board|Last Peg board. Arrow keys move, Space picks a peg up, then an arrow key jumps. Backspace takes the last jump back.": "Papan Pasak Terakhir. Tombol panah untuk berpindah, Space untuk mengambil pasak, lalu tombol panah untuk melompat. Backspace untuk mengurungkan lompatan terakhir.",
+  "pegs.peg|peg": "pasak",
+  "pegs.hole|empty hole": "lubang kosong",
+  "pegs.left|{n} pegs left": "Sisa {n} pasak",
+  "pegs.leftOne|Just one peg left": "Tinggal satu pasak",
+  "pegs.dead|No way to finish from here. Undo or reset.": "Jalan buntu. Urungkan atau ulang dari awal.",
+  "pegs.back|A single peg can't be left from there, so the hint went back.": "Dari sana tidak mungkin tersisa satu pasak saja, jadi petunjuk mundur.",
+  "Jump a neighbor into the empty hole behind; it comes off.": "Lompati pasak tetangga ke lubang kosong di baliknya; pasak itu lepas.",
+  "It jumps up, down, left or right. Tap a ring to choose.": "Lompat ke atas, bawah, kiri, atau kanan. Ketuk cincin untuk memilih.",
+  "The last peg may stand anywhere.": "Pasak terakhir boleh berdiri di mana saja.",
+  "Tap a peg to jump over another. Leave just one.": "Ketuk pasak untuk melompati pasak lain. Sisakan satu saja.",
+  "Pick a peg up, then an arrow jumps": "Ambil pasak, lalu lompat dengan panah",
+  "Jump over pegs to take them off. Leave just one.": "Lompati pasak untuk melepasnya. Sisakan satu saja."
+}

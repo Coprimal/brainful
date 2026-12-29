@@ -103,33 +103,33 @@ const Towers = (props: { row: readonly number[]; isStep?: boolean }) => (
   />
 );
 
-export default function ShadowGuide({ locale }: GuideProps) {
+export default function ShadowGuide({ t }: GuideProps) {
   return (
     <div class="shadowg">
       <div class="demo">
         <Demo />
-        <p class="demo-text">{TEXT[locale]}</p>
+        <p class="demo-text">{t(TEXT)}</p>
       </div>
       <ul class="guide-rules isog-rules">
-        <RuleRow text={RULES.tower[locale]}>
+        <RuleRow text={t(RULES.tower)}>
           <Room board={ONE} heights={[3]} scale={0.36} />
         </RuleRow>
-        <RuleRow text={RULES.tap[locale]}>
+        <RuleRow text={t(RULES.tap)}>
           <Towers row={[1, 0, 2]} isStep />
         </RuleRow>
-        <RuleRow text={RULES.take[locale]}>
+        <RuleRow text={t(RULES.take)}>
           <Towers row={[2, 0, 1]} isStep />
         </RuleRow>
-        <RuleRow text={RULES.floor[locale]}>
+        <RuleRow text={t(RULES.floor)}>
           <Towers row={[2, 0, 1]} />
         </RuleRow>
-        <RuleRow text={RULES.count[locale]}>
+        <RuleRow text={t(RULES.count)}>
           <span class="shadowg-count">13 / 13</span>
         </RuleRow>
-        <RuleRow text={RULES.plan[locale]}>
+        <RuleRow text={t(RULES.plan)}>
           <Plan w={3} h={2} cellMax={22} cubes={(x, y) => PLAN[y]?.[x] ?? 0} />
         </RuleRow>
-        <RuleRow isWide text={RULES.turn[locale]}>
+        <RuleRow isWide text={t(RULES.turn)}>
           <TurnSigns />
         </RuleRow>
       </ul>

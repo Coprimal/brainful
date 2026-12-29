@@ -1,0 +1,11 @@
+{
+  "wheel.board|Turntable board. Arrow keys or W, A, S, D walk one step; {keys} turns a turntable a quarter; Backspace takes it back.": "Поле \"Вертушка\". Стрелки или клавиши W, A, S, D делают один шаг, цифра ({keys}) поворачивает вертушку на четверть, Backspace отменяет ход.",
+  "wheel.walk|Walked. {at}": "Шаг сделан. {at}",
+  "wheel.gem|Took a gem, {n} left. {at}": "Самоцвет взят, осталось: {n}. {at}",
+  "wheel.turn|Turned turntable {n}. {at}": "Вертушка {n} повёрнута. {at}",
+  "wheel.at|Row {row}, column {col}, height {z}.": "Ряд {row}, столбец {col}, высота {z}.",
+  "Turn the turntable of that number": "Повернуть вертушку с этим номером",
+  "Turn the turntable to make a way. Reach the flag.": "Поворачивай вертушку, чтобы проложить путь. Дойди до флага.",
+  "Turn the turntables to make a way. Take both gems, then reach the flag.": "Поворачивай вертушки, чтобы проложить путь. Собери оба самоцвета, потом дойди до флага.",
+  "Turn the turntable to make a way. Take the gem, then reach the flag.": "Поворачивай вертушку, чтобы проложить путь. Возьми самоцвет, потом дойди до флага."
+}

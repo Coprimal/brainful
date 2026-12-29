@@ -1,0 +1,7 @@
+{
+  "sudoku6.board|Sudoku board": "\"스도쿠 6\" 보드",
+  "Box": "박스",
+  "Every row, column and 2×3 box holds 1 to 6 once.": "가로줄, 세로줄, 2×3 박스마다 1~6이 한 번씩 들어가요.",
+  "Write a number": "숫자 입력",
+  "Fill the grid so each row, column and 2×3 box holds 1 to 6 once.": "가로줄, 세로줄, 2×3 박스마다 1~6이 한 번씩 들어가도록 칸을 채우세요."
+}

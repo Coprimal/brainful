@@ -22,11 +22,16 @@ import "../create/create.css";
 import "../create/strings.ts";
 import { HelpDialog } from "../help/HelpDialog";
 import "../home/home.css";
-import { useLocale, useT } from "../i18n";
+import { useLanguage, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import { type ShareData, ShareSheet, systemShare } from "../level/Share";
 import "../shop/shop.css";
-import { type ClientType, clientType, typesByName } from "../types/registry.ts";
+import { useTypeLocked } from "../shop/TypeOffer";
+import {
+  type ClientType,
+  clientType,
+  useTypesByName,
+} from "../types/registry.ts";
 import { Button } from "../ui/Button";
 import { DifficultyChip } from "../ui/Chip";
 import type { IconName } from "../ui/Icon";
@@ -60,7 +65,6 @@ export function Create() {
 /** /create?added=…&no=…: the admin has just added a main level (Edit.tsx). */
 function AddedLine() {
   const t = useT();
-  const locale = useLocale();
   const admin = useAdmin();
   const { query } = useLocation();
   const added = admin ? readAdded(query.added, query.no) : null;
@@ -69,7 +73,7 @@ function AddedLine() {
   if (!type) return null;
   return (
     <p class="create__added" role="status">
-      {t("create.added", { level: `${type.name[locale]} #${added.no}` })}{" "}
+      {t("create.added", { level: `${t(type.name)} #${added.no}` })}{" "}
       <a href={`/play/${added.id}`}>{t("create.look")}</a>
     </p>
   );
@@ -114,12 +118,12 @@ function useMyLevels(player: string) {
 
 function MyLevels({ player }: { player: string }) {
   const t = useT();
-  const locale = useLocale();
   const { entries, failed, load, change } = useMyLevels(player);
   const { busy, make } = useNewDraft();
   const word = t("create.untitled");
-  const editable = typesByName(locale).flatMap(([id, { editor, ...type }]) =>
-    editor ? [{ id, editor, ...type }] : [],
+  const locked = useTypeLocked();
+  const editable = useTypesByName().flatMap(([id, { editor, ...type }]) =>
+    editor && !locked(id) ? [{ id, editor, ...type }] : [],
   );
   const [deleting, setDeleting] = useState<Entry | null>(null);
   const [takingDown, setTakingDown] = useState<Entry | null>(null);
@@ -128,7 +132,7 @@ function MyLevels({ player }: { player: string }) {
   const [helping, setHelping] = useState<ClientType>();
 
   const share = async (entry: Entry) => {
-    const data = challengeOf(entry, t, locale);
+    const data = challengeOf(entry, t);
     if ((await systemShare(data)) === "none") setSharing(data);
   };
 
@@ -180,7 +184,7 @@ function MyLevels({ player }: { player: string }) {
                   <span class="tcard__art">
                     <Art size={48} />
                   </span>
-                  <span class="tcard__name">{name[locale]}</span>
+                  <span class="tcard__name">{t(name)}</span>
                   {busy === id && (
                     <span class="wait create__wait">
                       <span class="spinner" />
@@ -192,7 +196,7 @@ function MyLevels({ player }: { player: string }) {
                   size="sm"
                   icon="help"
                   class="create__help"
-                  label={`${t("level.help")}: ${name[locale]}`}
+                  label={`${t("level.help")}: ${t(name)}`}
                   data-tip={t("level.help")}
                   onClick={() => setHelping(clientType(id))}
                 />
@@ -279,11 +283,11 @@ function Made({
   onTakeDown(): void;
 }) {
   const t = useT();
-  const locale = useLocale();
+  const language = useLanguage();
   const type = clientType(entry.type);
   const Art = type?.art;
   const title = entry.title || t("create.untitled");
-  const date = new Date(entry.at).toLocaleDateString(locale, {
+  const date = new Date(entry.at).toLocaleDateString(language, {
     dateStyle: "medium",
   });
   const { status, plays, solves, removedReason } = entry;
@@ -323,9 +327,11 @@ function Made({
         {Art && <Art size={48} />}
       </span>
       <div class="shop__text">
-        <h3 class="made__title">{title}</h3>
+        <h3 class="made__title">
+          <bdi>{title}</bdi>
+        </h3>
         <p class="note made__what">
-          {type ? type.name[locale] : entry.type} · {date}
+          {type ? t(type.name) : entry.type} · {date}
           {entry.difficulty && <DifficultyChip difficulty={entry.difficulty} />}
         </p>
         {state && <p class="note">{state}</p>}

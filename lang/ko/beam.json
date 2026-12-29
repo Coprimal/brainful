@@ -1,0 +1,17 @@
+{
+  "beam.board|Light Beam board. Arrow keys choose a pillar, Enter turns it.": "\"빛줄기\" 보드예요. 방향키로 기둥을 고르고, Enter로 돌려요.",
+  "beam.at|Pillar in row {row}, column {col}.": "{row}행 {col}열의 기둥.",
+  "beam.lit|Crystals lit: {lit} of {all}.": "밝힌 크리스털: {all}개 중 {lit}개.",
+  "Turn the pillars until the light reaches every crystal.": "모든 크리스털에 빛이 닿을 때까지 기둥을 돌리세요.",
+  "Light goes into a tube and comes out of its other end.": "빛은 관의 한쪽 끝으로 들어가서 다른 쪽 끝으로 나와요.",
+  "A mirror bends light too; an upright one on both sides.": "거울도 빛을 꺾어요. 똑바로 선 거울은 양쪽 면으로 꺾어요.",
+  "A tube's side and a mirror's wooden back stop the light.": "관의 옆면과 거울의 나무 뒷면은 빛을 막아요.",
+  "A tap turns the whole pillar, with everything on it.": "누르면 기둥 전체가 위에 있는 것과 함께 돌아요.",
+  "Light up every crystal; the light goes on through it.": "크리스털을 모두 밝히세요. 빛은 크리스털을 지나 계속 나아가요.",
+  "A faint line is light behind something or inside a tube.": "흐린 선은 무언가에 가려졌거나 관 안에 있는 빛이에요.",
+  "Turn the board to look behind a pillar.": "보드를 돌리면 기둥 뒤를 볼 수 있어요.",
+  "Choose a pillar": "기둥 고르기",
+  "Turn the pillar": "기둥 돌리기",
+  "Turn the pillars until the light reaches the crystal.": "크리스털에 빛이 닿을 때까지 기둥을 돌리세요.",
+  "Turn the pillars until the light reaches both crystals.": "두 크리스털 모두에 빛이 닿을 때까지 기둥을 돌리세요."
+}

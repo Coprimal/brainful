@@ -1,0 +1,20 @@
+{
+  "fleet.board|Fleet board": "لوحة الأسطول",
+  "fleet.cell|Row {row}, column {col}": "الصف {row}، العمود {col}",
+  "fleet.number|number {n}": "العدد {n}",
+  "fleet.ship|ship": "سفينة",
+  "fleet.water|water": "ماء",
+  "fleet.empty|empty": "فارغة",
+  "fleet.clash|wrong": "خاطئة",
+  "fleet.list|Ships to find": "السفن المطلوبة",
+  "fleet.length|Ship of {n}": "سفينة طولها {n}",
+  "fleet.found|found": "تم العثور عليها",
+  "Tap to mark ships; tap again to mark water.": "اضغط لوضع سفينة، واضغط مرة أخرى لوضع ماء.",
+  "A number counts the ship cells around it, and is water itself.": "كل عدد يبين كم خانة حوله فيها سفينة، وخانته نفسها ماء.",
+  "Ships never touch each other, not even at a corner.": "لا تتلامس السفن أبدا، ولا حتى عند الزوايا.",
+  "Ships are straight. Find every one drawn under the board.": "السفن مستقيمة. اعثر على كل السفن المرسومة تحت اللوحة.",
+  "A wave is only your note for water, never needed.": "الموجة مجرد ملاحظة لك تعني \"ماء\"، وليست ضرورية أبدا.",
+  "Ship, water, then empty": "سفينة، ثم ماء، ثم فارغة",
+  "Mark the cell as water": "وضع ماء في الخانة",
+  "Find the ships. A number counts the ship cells around it.": "اعثر على السفن. كل عدد يبين كم خانة حوله فيها سفينة."
+}

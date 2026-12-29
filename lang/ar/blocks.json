@@ -1,0 +1,15 @@
+{
+  "blocks.board|Blocks board": "لوحة المستطيلات",
+  "blocks.cell|Row {row}, column {col}": "الصف {row}، العمود {col}",
+  "blocks.clue|number {n}": "العدد {n}",
+  "blocks.free|not in a block": "خارج أي مستطيل",
+  "blocks.in|in a block of {n} cells": "في مستطيل عدد خاناته {n}",
+  "blocks.clash|breaks a rule": "يخالف القواعد",
+  "blocks.anchor|first corner": "الزاوية الأولى",
+  "Each block holds exactly one number": "في كل مستطيل عدد واحد بالضبط",
+  "The number is the block's size in cells": "العدد يبين كم خانة في المستطيل",
+  "Blocks cover every cell": "المستطيلات تغطي كل الخانات",
+  "Drag across cells to draw a block; tap one to remove it.": "اسحب فوق الخانات لترسم مستطيلا؛ اضغط على مستطيل لتزيله.",
+  "Remove the block": "إزالة المستطيل",
+  "Split the grid into rectangles; each holds one number, equal to its area.": "قسّم اللوحة إلى مستطيلات؛ في كل منها عدد واحد يساوي مساحته."
+}

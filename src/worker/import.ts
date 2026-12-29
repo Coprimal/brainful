@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { isDay, utcDay } from "../core/day.ts";
 import { DOOR_HINTS, doorNo } from "../core/doors.ts";
-import { mergeImported, solveEarn } from "../core/economy/ledger.ts";
+import { hasType, mergeImported, solveEarn } from "../core/economy/ledger.ts";
 import { earnFor } from "../core/economy/stars.ts";
 import { LevelId } from "../core/level.ts";
 import { levelType } from "../core/registry.ts";
@@ -44,7 +44,8 @@ const PastHints = z.object({
  * `POST /api/progress/import` →
  * `{ accepted, refused, droppedSpends }`. The client splits the progress over
  * several calls, solves first: the spends need their stars, the day solves
- * need the solves. A door is taken only when it is the account's next one; its
+ * need the solves. A level of a puzzle type that the account has not bought is
+ * refused. A door is taken only when it is the account's next one; its
  * solve is also one of the level behind it, which the answer never names.
  */
 export async function importProgress({ request, env, player }: Call) {
@@ -78,7 +79,7 @@ export async function importProgress({ request, env, player }: Call) {
       accepted.push(id); // the account's own solve stays
     } else if (
       level &&
-      (no === null || no === opened + 1) &&
+      (no === null ? hasType(ledger, level.type) : no === opened + 1) &&
       levelType(level.type)?.verify(level, solve.submission).ok
     ) {
       accepted.push(id);

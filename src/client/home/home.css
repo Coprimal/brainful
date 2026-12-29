@@ -147,6 +147,10 @@
     clip-path: inset(0);
   }
 
+  html[dir="rtl"] .home__search:not([data-open="true"]) {
+    clip-path: inset(0 100% 0 0);
+  }
+
   .home__search .input {
     height: var(--control-h-sm);
     margin-top: 0;
@@ -206,15 +210,14 @@
   .aside {
     position: absolute;
     inset-block: 0;
-    left: calc(100% + var(--aside-gap));
+    inset-inline-start: calc(100% + var(--aside-gap));
     /* What fits beside the 688px column: half the window less half the column,
        the gap and 32px for the edge and a scrollbar */
     width: clamp(200px, calc(50vw - 344px - var(--aside-gap) - 32px), 232px);
   }
 
   .aside--left {
-    right: calc(100% + var(--aside-gap));
-    left: auto;
+    inset-inline: auto calc(100% + var(--aside-gap));
   }
 
   .aside > * {
@@ -298,6 +301,9 @@
 }
 
 .tcard__count {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
   /* Level with its neighbours' beside a name of two lines */
   margin-top: auto;
   color: var(--muted);
@@ -324,6 +330,10 @@
   transition: transform var(--dur-slow) var(--ease-out);
 }
 
+html[dir="rtl"] .tcard__bar::after {
+  transform-origin: right;
+}
+
 /* On the card's edge: a narrow card has no room beside the art */
 .tcard__new {
   position: absolute;
@@ -345,7 +355,7 @@
 /* Its tooltip is long: lines of its own, from the card's left edge as the card
    is the first of its row */
 .tcard--add[data-tip]::before {
-  left: 0;
+  inset-inline: 0 auto;
   width: 240px;
   text-align: start;
   white-space: normal;
@@ -521,9 +531,8 @@
     margin: 0;
   }
 
-  /* One line: a block, as a flex box's own text gets no "..." */
-  .aside .board__name {
-    display: block;
+  /* One line. Not on the flex box around it, whose own text gets no "..." */
+  .aside .board__name > bdi {
     overflow: hidden;
     font-weight: var(--weight-regular);
     text-overflow: ellipsis;

@@ -1,0 +1,20 @@
+{
+  "rewind.board|Rewind board. Arrow keys or W, A, S, D walk one step and push; {keys} sends a crate back to where its last push took it from; Backspace takes your last move back.": "Tablero de Rebobinar. Las flechas o W, A, S, D dan un paso y empujan; con {keys}, una caja vuelve adonde estaba antes de su último empujón; Backspace deshace tu última jugada.",
+  "rewind.walk|Walked. {at}": "Diste un paso. {at}",
+  "rewind.push|Pushed crate {n}. {at}": "Empujaste la caja {n}. {at}",
+  "rewind.back|Crate {n} went back. {at}": "La caja {n} volvió. {at}",
+  "rewind.ride|Crate {n} went back with you on it. {at}": "La caja {n} volvió contigo encima. {at}",
+  "rewind.new|This crate has no push to go back from.": "Esta caja no tiene ningún empujón que rebobinar.",
+  "rewind.held|Another crate on top holds this one.": "Esta caja tiene otra encima y no puede volver.",
+  "rewind.taken|The old place of this crate is not free, or not as high as it was.": "El lugar anterior de esta caja no está libre o ya no tiene la misma altura.",
+  "rewind.at|You: row {row}, column {col}, height {z}.": "Tú: fila {row}, columna {col}, altura {z}.",
+  "The faint copy: where its last push took the crate from.": "La copia tenue: donde estaba la caja antes del último empujón.",
+  "A crate that fell goes back up as well.": "Una caja que cayó también vuelve a subir.",
+  "Stand on it, and it takes you back with it.": "Súbete a ella y te lleva consigo al volver.",
+  "Pale arrow: the old place is taken, or has changed.": "Flecha pálida: su lugar anterior está ocupado o ha cambiado.",
+  "It goes back one push only, never two in a row.": "Solo vuelve atrás un empujón, nunca dos seguidos.",
+  "Beside you: tap the top to walk, a side for back.": "A tu lado: toca arriba para caminar o un lado para que vuelva.",
+  "A crate below another one can't go back.": "Una caja con otra encima no puede volver.",
+  "Send that crate back": "Hacer volver esa caja",
+  "Send a crate back to where its last push took it from, and ride along. Reach the flag.": "Haz que una caja vuelva adonde estaba antes de su último empujón y viaja encima. Llega a la bandera."
+}

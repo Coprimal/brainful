@@ -1,0 +1,11 @@
+{
+  "sink.board|Soft Ground board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "لوحة الأرض الرخوة. مفاتيح الأسهم أو W, A, S, D للمشي خطوة؛ وBackspace للتراجع عنها.",
+  "sink.walk|Walked.": "مشيت.",
+  "sink.gem|Took a gem, {n} left.": "جمعت جوهرة، المتبقي: {n}.",
+  "sink.sank|The cell you left sank to height {z}.": "انخفضت الخانة التي غادرتها إلى الارتفاع {z}.",
+  "sink.at|Row {row}, column {col}, height {z}.": "الصف {row}، العمود {col}، الارتفاع {z}.",
+  "sink.soft|Soft cell.": "خانة منقطة.",
+  "With no dots left it is flat and sinks no more.": "إذا انتهت نقاطها، تصبح مسطحة ولا تنخفض بعد ذلك.",
+  "You climb one step at most, never two.": "تصعد درجة واحدة على الأكثر، لا درجتين أبدا.",
+  "Cells with dots sink a step each time you leave them. Take every gem, then reach the flag.": "الخانات المنقطة تنخفض درجة كلما غادرتها. اجمع كل الجواهر، ثم صِل إلى الراية."
+}

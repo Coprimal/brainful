@@ -107,7 +107,7 @@
   --line: #e5e5e5;
   --line-strong: #d4d4d4;
   --muted: #737373;
-  --ink: #0a0a0a;
+  --ink: #262626;
   /* Behind every modal */
   --scrim: rgb(0 0 0 / 0.4);
   /* Status: a countdown's last seconds */
@@ -266,6 +266,22 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* No spaces between its words: the lines end between phrases, in the browsers
+   that can tell them */
+html:lang(ja) {
+  word-break: auto-phrase;
+}
+
+/* Its words have spaces: a line never ends inside one */
+html:lang(ko) {
+  word-break: keep-all;
+}
+
+/* Its letters are joined: spacing would tear its words apart */
+html:lang(ar) :lang(ar) {
+  letter-spacing: 0;
+}
+
 ::selection {
   background: var(--sky-100);
   color: var(--ink);
@@ -299,6 +315,18 @@ img,
 svg {
   display: block;
   max-width: 100%;
+}
+
+/* A drawing is addressed by x, its texts too */
+svg {
+  direction: ltr;
+}
+
+/* What a player wrote reads by its own letters, on the side the page starts */
+bdi {
+  text-align: -webkit-match-parent;
+  /* biome-ignore lint/suspicious/noDuplicateProperties: Chrome knows only the first */
+  text-align: match-parent;
 }
 
 /* No ring as Tab goes through the page, the browser's own neither. A board

@@ -1,0 +1,11 @@
+{
+  "wheel.board|Turntable board. Arrow keys or W, A, S, D walk one step; {keys} turns a turntable a quarter; Backspace takes it back.": "Tablero de Carrusel. Las flechas o W, A, S, D dan un paso; con {keys}, un carrusel gira un cuarto de vuelta; Backspace lo deshace.",
+  "wheel.walk|Walked. {at}": "Diste un paso. {at}",
+  "wheel.gem|Took a gem, {n} left. {at}": "Recogiste una gema. Gemas restantes: {n}. {at}",
+  "wheel.turn|Turned turntable {n}. {at}": "Giraste el carrusel {n}. {at}",
+  "wheel.at|Row {row}, column {col}, height {z}.": "Fila {row}, columna {col}, altura {z}.",
+  "Turn the turntable of that number": "Girar el carrusel con ese número",
+  "Turn the turntable to make a way. Reach the flag.": "Gira el carrusel para abrir un camino. Llega a la bandera.",
+  "Turn the turntables to make a way. Take both gems, then reach the flag.": "Gira los carruseles para abrir un camino. Recoge las dos gemas y luego llega a la bandera.",
+  "Turn the turntable to make a way. Take the gem, then reach the flag.": "Gira el carrusel para abrir un camino. Recoge la gema y luego llega a la bandera."
+}

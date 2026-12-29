@@ -1,0 +1,14 @@
+{
+  "swap.board|Trading Places board. Arrow keys move over the cells, Space moves the piece there; with two ways, an arrow then chooses. Backspace takes the last move back.": "Tabellone di Scambio di posto. I tasti freccia cambiano casella, Space sposta il pezzo che c'è lì; se può andare in due posti, una freccia sceglie quale. Backspace annulla l'ultima mossa.",
+  "swap.a|ring piece": "pezzo con il cerchio",
+  "swap.b|dot piece": "pezzo con il punto",
+  "swap.empty|empty": "vuota",
+  "swap.row|row {row}: {cells}": "riga {row}: {cells}",
+  "swap.back|Too many moves by now, so the hint went back to the start.": "Troppe mosse, quindi l'indizio è tornato all'inizio.",
+  "A piece steps into the empty cell beside it.": "Un pezzo va nella casella vuota accanto.",
+  "Or it jumps over one piece, of either kind. Nothing is taken.": "Oppure ne scavalca uno, di qualsiasi tipo. Nessun pezzo viene tolto.",
+  "A tick: this piece stands as in the goal.": "Una spunta: il pezzo è al suo posto, come nell'obiettivo.",
+  "Tap a piece to move it. Make the board match the goal.": "Tocca un pezzo per spostarlo. Rendi il tabellone uguale all'obiettivo.",
+  "Move the piece there": "Spostare il pezzo che c'è lì",
+  "Move the pieces until they match the goal.": "Sposta i pezzi fino a formare l'obiettivo."
+}

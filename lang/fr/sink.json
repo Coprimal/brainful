@@ -1,0 +1,11 @@
+{
+  "sink.board|Soft Ground board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "Plateau de Sol mou. Les flèches ou W, A, S, D font un pas ; Backspace annule le coup.",
+  "sink.walk|Walked.": "Tu avances.",
+  "sink.gem|Took a gem, {n} left.": "Une gemme prise. Encore à prendre : {n}.",
+  "sink.sank|The cell you left sank to height {z}.": "La case que tu as quittée s'est enfoncée jusqu'à la hauteur {z}.",
+  "sink.at|Row {row}, column {col}, height {z}.": "Rangée {row}, colonne {col}, hauteur {z}.",
+  "sink.soft|Soft cell.": "Case à points.",
+  "With no dots left it is flat and sinks no more.": "Sans points, elle est à plat et ne s'enfonce plus.",
+  "You climb one step at most, never two.": "Tu grimpes d'une marche au plus, jamais de deux.",
+  "Cells with dots sink a step each time you leave them. Take every gem, then reach the flag.": "Les cases à points s'enfoncent d'une marche chaque fois que tu les quittes. Prends toutes les gemmes, puis atteins le drapeau."
+}

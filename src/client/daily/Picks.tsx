@@ -11,7 +11,7 @@ import {
 } from "../../core/economy/daily.ts";
 import { DAILY_FACTOR, TRIO_STARS } from "../../core/economy/rules.ts";
 import type { LevelEntry } from "../../core/level.ts";
-import { addMessages, useLocale, useT } from "../i18n";
+import { addMessages, useT } from "../i18n";
 import { levelCode } from "../level/code.ts";
 import { Stars } from "../level/Hints";
 import { BLIND } from "../level/verdict.ts";
@@ -106,7 +106,6 @@ export function NextDay() {
 /** Today's puzzle, large; a shape of the same size until the levels load. */
 export function DayCard({ levels }: { levels: Levels }) {
   const t = useT();
-  const locale = useLocale();
   const { daySolves, solves } = useGame();
   const today = useToday();
   const playHref = usePlayHref();
@@ -127,7 +126,7 @@ export function DayCard({ levels }: { levels: Levels }) {
       <span class="day__text">
         <span class="day__label">{t("daily.day")}</span>
         <span class="day__name">
-          {type?.name[locale]} <span class="day__no">{levelCode(level)}</span>
+          {type && t(type.name)} <span class="day__no">{levelCode(level)}</span>
         </span>
         <span class="day__chips">
           <DifficultyChip difficulty={level.difficulty} />
@@ -166,7 +165,6 @@ export function Pick({
   done: boolean;
 }) {
   const t = useT();
-  const locale = useLocale();
   const playHref = usePlayHref();
   const type = clientType(level.type);
   const Art = type?.art;
@@ -184,7 +182,7 @@ export function Pick({
       <span class="pick__text">
         <span class="pick__label">{label}</span>
         <span class="pick__name">
-          {type?.name[locale]} <span class="day__no">{levelCode(level)}</span>
+          {type && t(type.name)} <span class="day__no">{levelCode(level)}</span>
         </span>
       </span>
       {done ? (

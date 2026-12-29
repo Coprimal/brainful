@@ -1,0 +1,17 @@
+{
+  "water.board|Water Level board. Arrow keys or W, A, S, D walk or swim one step; T, Enter or Space turns the valve you stand on; Backspace takes it back.": "\"물높이\" 보드예요. 방향키나 W, A, S, D 키로 한 걸음 걷거나 헤엄치고, T, Enter, Space 키로 발밑의 밸브를 돌리고, Backspace로 되돌려요.",
+  "water.walk|Walked. {at}": "걸었어요. {at}",
+  "water.swim|Swimming. {at}": "헤엄치고 있어요. {at}",
+  "water.gem|Took a gem, {n} left. {at}": "보석을 얻었어요. 남은 보석: {n}개. {at}",
+  "water.turn|Turned the valve: the water stands at {n}. {at}": "밸브를 돌렸어요. 물높이: {n}. {at}",
+  "water.at|Row {row}, column {col}, height {z}.": "{row}행 {col}열, 높이 {z}.",
+  "water.on|Valve {n}.": "밸브 {n}.",
+  "Turn valves to set the water. Take every gem, reach the flag.": "밸브를 돌려 물높이를 맞추세요. 보석을 모두 모으고 깃발까지 가세요.",
+  "You walk level or down, never up.": "같은 높이나 아래로만 걸어요. 위로는 못 가요.",
+  "Tap the valve you stand on: water goes to its number.": "발밑의 밸브를 누르면 물이 그 숫자까지 차오르거나 빠져요.",
+  "Rising water lifts you, and you swim over low floors.": "물이 차오르면 몸이 떠올라서 낮은 바닥 위를 헤엄쳐 가요.",
+  "Under water, no gem, valve or flag can be used.": "물에 잠긴 보석, 밸브, 깃발은 쓸 수 없어요.",
+  "The gauge shows how high the water stands now.": "눈금은 지금의 물높이를 보여 줘요.",
+  "Walk or swim": "걷기, 헤엄치기",
+  "Turn the valves to set the water. Take every gem, then reach the flag.": "밸브를 돌려 물높이를 맞추세요. 보석을 모두 모은 다음 깃발까지 가세요."
+}

@@ -1,0 +1,18 @@
+{
+  "link.board|Color Pairs board": "Bord van Kleurparen",
+  "link.cell|Row {row}, column {col}": "Rij {row}, kolom {col}",
+  "link.dot|dot of pair {n}": "stip van paar {n}",
+  "link.line|line of pair {n}": "lijn van paar {n}",
+  "link.empty|empty": "leeg",
+  "link.left|{n} cells left": "Nog {n} vakjes",
+  "link.leftOne|1 cell left": "Nog 1 vakje",
+  "link.done|Every cell is used": "Elk vakje is gebruikt",
+  "link.warn|Every cell must be used: {n} left": "Gebruik elk vakje: nog {n}",
+  "Join the two dots of each pair, never diagonally": "Verbind de twee stippen van elk paar, nooit schuin",
+  "Every cell must be used: go round if cells are left": "Gebruik elk vakje: maak een omweg als er vakjes overblijven",
+  "Drag from dot to dot. A line drawn over another cuts it.": "Sleep van stip naar stip. Een lijn over een andere heen knipt die door.",
+  "Move, or draw the line": "Bewegen, of de lijn tekenen",
+  "Take up a line, or let go": "Een lijn oppakken, of loslaten",
+  "Take back the last line": "De laatste lijn terugnemen",
+  "Join each pair of dots with a line. Lines never meet, and every cell is used.": "Verbind elk paar stippen met een lijn. Lijnen kruisen elkaar nooit en elk vakje wordt gebruikt."
+}

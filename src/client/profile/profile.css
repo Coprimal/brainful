@@ -62,7 +62,7 @@
   .hero__in .btn {
     position: absolute;
     top: 0;
-    right: var(--space-3);
+    inset-inline-end: var(--space-3);
   }
 }
 
@@ -271,7 +271,8 @@ button.more {
   gap: var(--space-3) 0;
   margin: 0;
   /* The last piece's tab */
-  padding: 0 14px 0 0;
+  padding-block: 0;
+  padding-inline: 0 14px;
   list-style: none;
 }
 
@@ -293,6 +294,11 @@ button.more {
   width: 100%;
   height: 52px;
   overflow: visible;
+}
+
+/* The tab reaches into the next piece */
+html[dir="rtl"] .goals__piece {
+  scale: -1 1;
 }
 
 .goals__piece path {

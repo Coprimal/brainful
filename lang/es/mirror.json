@@ -1,0 +1,16 @@
+{
+  "mirror.board|Symmetry board. A digit picks a piece, R turns it, arrow keys move it, Enter puts it down, Delete takes it off; Backspace undoes.": "Tablero de Simetría. Una cifra elige una pieza, R la gira, las flechas la mueven, Enter la coloca, Delete la quita; Backspace deshace.",
+  "mirror.count|{n} of {total} pieces in place": "Piezas colocadas: {n} de {total}",
+  "mirror.wait|All pieces in place, no mirror line yet": "Todas las piezas colocadas, todavía sin eje de simetría",
+  "mirror.solved|The shape has a mirror line": "La figura tiene un eje de simetría",
+  "mirror.at|Piece {k}, row {row}, column {col}": "Pieza {k}, fila {row}, columna {col}",
+  "mirror.fits|fits": "encaja",
+  "mirror.not|does not fit": "no encaja",
+  "mirror.apart|Almost: every piece has to touch the others along a side.": "Casi: las piezas deben tocarse por los lados, no solo por las esquinas.",
+  "mirror.back|With that piece there, no mirror line is possible, so the hint took it off.": "Con esa pieza ahí no puede haber un eje de simetría, así que la pista la quitó.",
+  "mirror.other|The hint took a piece off to try another way.": "La pista quitó una pieza para probar de otra forma.",
+  "A mirror line splits a shape into two matching halves.": "Un eje de simetría divide una figura en dos mitades, como un espejo.",
+  "Use every piece. They touch along sides, not only at corners.": "Usa todas las piezas. Se tocan por los lados, no solo por las esquinas.",
+  "One mirror line is enough: upright, flat or slanted.": "Basta con un eje de simetría: vertical, horizontal o diagonal.",
+  "Join all the pieces into one shape that has a mirror line.": "Une todas las piezas en una sola figura que tenga un eje de simetría."
+}

@@ -46,7 +46,7 @@ function handAt(tap: Tap): string {
   return `translate(calc((var(--k) + 5px) * ${i % 6} + var(--k) * 0.5), calc((var(--k) + 5px) * ${Math.floor(i / 6)} + var(--k) * 0.6))`;
 }
 
-function Demo({ locale }: GuideProps) {
+function Demo({ t }: GuideProps) {
   const f = useFrame();
   if (!f) return null;
   return (
@@ -69,7 +69,7 @@ function Demo({ locale }: GuideProps) {
           ))}
         </div>
         <p class="sqg-right">
-          {f.right !== null && rightText(f.right, DEMO.rows.length, locale)}
+          {f.right !== null && rightText(f.right, DEMO.rows.length, t)}
         </p>
         <div class="sqg-pad">
           {PAD.map((key) => (
@@ -113,30 +113,30 @@ const Steps = ({ shown }: { shown: readonly number[] }) => (
   <RowLine shown={shown} text="" places={shown.length} steps={stepsOf(shown)} />
 );
 
-export default function SequenceGuide({ locale }: GuideProps) {
+export default function SequenceGuide({ t }: GuideProps) {
   return (
     <>
       <div class="demo">
-        <Demo locale={locale} />
-        <p class="demo-text">{TEXT[locale]}</p>
+        <Demo t={t} />
+        <p class="demo-text">{t(TEXT)}</p>
       </div>
       <ul class="guide-rules">
-        <Rule text={RULES.steps[locale]}>
+        <Rule text={t(RULES.steps)}>
           <Steps shown={[2, 5, 8]} />
         </Rule>
-        <Rule text={RULES.change[locale]}>
+        <Rule text={t(RULES.change)}>
           <Steps shown={[1, 2, 4, 7]} />
         </Rule>
-        <Rule text={RULES.other[locale]}>
+        <Rule text={t(RULES.other)}>
           <span class="sqg-sum">2 + 3 = 5</span>
         </Rule>
-        <Rule text={RULES.mixed[locale]}>
+        <Rule text={t(RULES.mixed)}>
           <span class="sqg-mixed">
             <b>1</b>9<b>2</b>8<b>3</b>7
           </span>
         </Rule>
-        <Rule text={RULES.check[locale]}>
-          <span class="sqg-count">{rightText(2, 3, locale)}</span>
+        <Rule text={t(RULES.check)}>
+          <span class="sqg-count">{rightText(2, 3, t)}</span>
         </Rule>
       </ul>
     </>

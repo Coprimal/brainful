@@ -1,0 +1,17 @@
+{
+  "gems.board|Gems board": "لوحة الجواهر",
+  "gems.cell|Row {row}, column {col}, region {region}": "الصف {row}، العمود {col}، المنطقة {region}",
+  "gems.empty|empty": "فارغة",
+  "gems.dot|marked no gem": "عليها علامة: لا جوهرة",
+  "gems.gem|gem": "جوهرة",
+  "gems.clash|breaks a rule": "تخالف القواعد",
+  "One gem in each row and each column": "جوهرة واحدة في كل صف وكل عمود",
+  "One gem in each color region": "جوهرة واحدة في كل منطقة ملونة",
+  "Gems never touch, not even diagonally": "لا تتلامس الجواهر أبدا، ولا حتى قطريا",
+  "Tap once for a dot (no gem), twice for a gem": "ضغطة واحدة لنقطة (لا جوهرة)، وضغطتان لجوهرة",
+  "Tap a cell to switch: empty, dot, gem; drag to mark dots.": "اضغط على خانة للتبديل: فارغة، نقطة، جوهرة؛ واسحب لوضع نقاط.",
+  "Switch: empty, dot, gem": "التبديل: فارغة، نقطة، جوهرة",
+  "Gem": "جوهرة",
+  "Dot": "نقطة",
+  "Place one gem in each row, column and color region; gems never touch, not even diagonally.": "ضع جوهرة واحدة في كل صف وكل عمود وكل منطقة ملونة؛ لا تتلامس الجواهر أبدا، ولا حتى قطريا."
+}

@@ -46,7 +46,7 @@ export { KEYS as keys } from "./guide-data";
 /** The demo's width in px. */
 const DEMO_PX = 200;
 
-function Demo({ locale }: Pick<GuideProps, "locale">) {
+function Demo({ t }: Pick<GuideProps, "t">) {
   const [calm] = useState(prefersStill);
   const { replay } = useContext(StepsContext);
   const svg = useRef<SVGSVGElement>(null);
@@ -132,7 +132,7 @@ function Demo({ locale }: Pick<GuideProps, "locale">) {
           </span>
         </div>
       </div>
-      <p class="demo-text">{TEXT[locale]}</p>
+      <p class="demo-text">{t(TEXT)}</p>
     </div>
   );
 }
@@ -276,15 +276,15 @@ const PICTURES: Record<
   },
 };
 
-export default function PinGuide({ locale, data }: GuideProps) {
+export default function PinGuide({ t, data }: GuideProps) {
   return (
     <>
-      <Demo locale={locale} />
+      <Demo t={t} />
       <ul class="guide-rules">
         {rulesOf(data as PinData | undefined).map(({ of, text }) => {
           const { box, isRoom, draw } = PICTURES[of];
           return (
-            <RuleRow key={of} text={text[locale]}>
+            <RuleRow key={of} text={t(text)}>
               <svg
                 class={`pin-scene${isRoom ? " ping__room" : ""}`}
                 viewBox={box}

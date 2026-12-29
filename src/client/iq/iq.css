@@ -455,13 +455,12 @@
 /* At the card's edges it starts, or ends, with its mark; `translate` cancels
    the centring */
 .iq-mark:first-child::before {
-  left: 0;
+  inset-inline: 0 auto;
   translate: 50% 0;
 }
 
 .iq-mark:last-child::before {
-  right: 0;
-  left: auto;
+  inset-inline: auto 0;
   translate: 50% 0;
 }
 
@@ -471,13 +470,12 @@
   }
 
   .iq-mark:nth-child(4n + 1)::before {
-    left: 0;
+    inset-inline: 0 auto;
     translate: 50% 0;
   }
 
   .iq-mark:nth-child(4n)::before {
-    right: 0;
-    left: auto;
+    inset-inline: auto 0;
     translate: 50% 0;
   }
 }

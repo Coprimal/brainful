@@ -1,0 +1,17 @@
+{
+  "gems.board|Gems board": "「宝石」の盤面",
+  "gems.cell|Row {row}, column {col}, region {region}": "{row}行目、{col}列目、エリア{region}",
+  "gems.empty|empty": "空き",
+  "gems.dot|marked no gem": "宝石なしの印",
+  "gems.gem|gem": "宝石",
+  "gems.clash|breaks a rule": "ルール違反",
+  "One gem in each row and each column": "どの行と列にも宝石は1つ",
+  "One gem in each color region": "どの色のエリアにも宝石は1つ",
+  "Gems never touch, not even diagonally": "宝石どうしは、ななめにも接しない",
+  "Tap once for a dot (no gem), twice for a gem": "1回タップで点（宝石なし）、2回で宝石",
+  "Tap a cell to switch: empty, dot, gem; drag to mark dots.": "タップで空き、点、宝石の順に変わり、ドラッグで点をまとめてつけられます。",
+  "Switch: empty, dot, gem": "空き、点、宝石の順に切り替える",
+  "Gem": "宝石",
+  "Dot": "点",
+  "Place one gem in each row, column and color region; gems never touch, not even diagonally.": "どの行、列、色のエリアにも宝石を1つずつ置きましょう。宝石どうしは、ななめにも接しません。"
+}

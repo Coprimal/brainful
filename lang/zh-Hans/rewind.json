@@ -1,0 +1,20 @@
+{
+  "rewind.board|Rewind board. Arrow keys or W, A, S, D walk one step and push; {keys} sends a crate back to where its last push took it from; Backspace takes your last move back.": "\"倒带\"棋盘。按方向键或 W、A、S、D 走一步或推箱子，按 {keys} 让箱子回到上一次被推之前的位置，按 Backspace 撤销你的上一步。",
+  "rewind.walk|Walked. {at}": "走了一步。{at}",
+  "rewind.push|Pushed crate {n}. {at}": "推了 {n} 号箱子。{at}",
+  "rewind.back|Crate {n} went back. {at}": "{n} 号箱子回去了。{at}",
+  "rewind.ride|Crate {n} went back with you on it. {at}": "{n} 号箱子带着你一起回去了。{at}",
+  "rewind.new|This crate has no push to go back from.": "要先推这个箱子，它才能回去。",
+  "rewind.held|Another crate on top holds this one.": "上面的箱子压住了这个箱子。",
+  "rewind.taken|The old place of this crate is not free, or not as high as it was.": "这个箱子原来的位置被占了，或者高度变了。",
+  "rewind.at|You: row {row}, column {col}, height {z}.": "你：第 {row} 行，第 {col} 列，高度 {z}。",
+  "The faint copy: where its last push took the crate from.": "淡淡的箱子：它上一次被推之前的位置。",
+  "A crate that fell goes back up as well.": "掉下去的箱子也能回到高处。",
+  "Stand on it, and it takes you back with it.": "站在箱子上，它会带着你一起回去。",
+  "Pale arrow: the old place is taken, or has changed.": "箭头变淡：原来的位置被占了，或者已经变了。",
+  "It goes back one push only, never two in a row.": "它只能退回一次推动，不能连着退两次。",
+  "Beside you: tap the top to walk, a side for back.": "箱子在你旁边：点顶面推它或爬上去，点侧面让它回去。",
+  "A crate below another one can't go back.": "被别的箱子压着的箱子回不去。",
+  "Send that crate back": "让对应编号的箱子回去",
+  "Send a crate back to where its last push took it from, and ride along. Reach the flag.": "让箱子回到上一次被推之前的位置，你也站在上面一起回去。到达旗子。"
+}

@@ -1,0 +1,23 @@
+{
+  "lights.board|Lanterns board": "「燈籠」盤面",
+  "lights.cell|Row {row}, column {col}": "第 {row} 橫列，第 {col} 直行",
+  "lights.lit|lit": "亮",
+  "lights.dark|dark": "暗",
+  "lights.goalLit|goal lit": "目標：亮",
+  "lights.goalDark|goal dark": "目標：暗",
+  "lights.goal|Goal": "目標",
+  "lights.taps|Taps: {n}": "已點 {n} 次",
+  "lights.left|{n} taps left": "還能點 {n} 次",
+  "lights.leftOne|1 tap left": "還能點 1 次",
+  "lights.cap|No taps left. Undo or reset to try again.": "次數用完了。請按「復原」或「重來」。",
+  "lights.stuck|The goal can't be reached with the taps left. Undo or reset.": "剩下的次數已經無法達成目標。請按「復原」或「重來」。",
+  "A tap flips a lantern and its four neighbours": "點一盞燈籠，它和相鄰的四盞都會切換明暗",
+  "Light the board to match the goal": "讓盤面的燈籠和目標一樣",
+  "Tap a lantern to flip it and its neighbours.": "點一盞燈籠，它和相鄰的燈籠都會切換明暗。",
+  "Move between lanterns": "在燈籠間移動",
+  "Flip the lantern": "切換燈籠的明暗",
+  "Take the last tap back": "退回上一次點擊",
+  "Switch every lantern off, like the picture.": "把所有燈籠都熄滅，和圖中一樣。",
+  "Tap the lanterns until the board matches the picture, within the taps you have.": "點燈籠，直到盤面和圖中一樣，而且不能超過可點的次數。",
+  "Tap the lanterns until the board matches the picture.": "點燈籠，直到盤面和圖中一樣。"
+}

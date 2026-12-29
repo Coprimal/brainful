@@ -1,0 +1,15 @@
+{
+  "labyrinth.board|Classic Maze board. Arrow keys or W, A, S, D draw the line; going back rubs it out; Backspace takes back the last move.": "لوحة المتاهة الكلاسيكية. مفاتيح الأسهم أو W, A, S, D لرسم الخط؛ والرجوع يمسحه؛ وBackspace للتراجع عن آخر حركة.",
+  "labyrinth.at|Row {row}, column {col}. Open: {open}.": "الصف {row}، العمود {col}. الاتجاهات المفتوحة: {open}.",
+  "labyrinth.U|up": "أعلى",
+  "labyrinth.R|right": "يمين",
+  "labyrinth.D|down": "أسفل",
+  "labyrinth.L|left": "يسار",
+  "Draw a line through the maze, from the entrance to the exit.": "ارسم خطا عبر المتاهة، من المدخل إلى المخرج.",
+  "Go in where an arrow points in, out where one points out.": "ادخل حيث يشير السهم إلى الداخل، واخرج حيث يشير إلى الخارج.",
+  "Walls stop you. There is exactly one way through.": "الجدران توقفك. لا يوجد إلا طريق واحد.",
+  "A dead end? Go back, and the line rubs itself out.": "طريق مسدود؟ ارجع، فيمسح الخط نفسه.",
+  "Tap a cell straight ahead to go there at once.": "اضغط على خانة أمامك في خط مستقيم لتصل إليها فورا.",
+  "One step; hold to go on": "خطوة واحدة؛ وضغطة مطولة للمتابعة",
+  "Find the way from the entrance to the exit.": "أوجد الطريق من المدخل إلى المخرج."
+}

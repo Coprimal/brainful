@@ -1,0 +1,18 @@
+{
+  "bubble.board|Bubbles board. Arrow keys or W, A, S, D walk one step and push; {keys} blows or pops the bubble of a crate; Backspace takes it back.": "「シャボン玉」の盤面です。矢印キーかW、A、S、Dキーで1歩進むか、箱を押します。{keys}キーで箱のシャボン玉を出すか割り、Backspaceで1手戻します。",
+  "bubble.walk|Walked. {at}": "進みました。{at}",
+  "bubble.push|Pushed crate {n}. {at}": "箱{n}を押しました。{at}",
+  "bubble.up|Crate {n} went up in a bubble. {at}": "箱{n}がシャボン玉で浮きました。{at}",
+  "bubble.pop|The bubble popped, crate {n} is down. {at}": "シャボン玉が割れ、箱{n}が落ちました。{at}",
+  "bubble.held|Another crate on top holds this one down.": "上に別の箱がのっているので、この箱は浮きません。",
+  "bubble.last|The bubble can't pop: a crate stands on it.": "上に箱がのっているので、このシャボン玉は割れません。",
+  "bubble.at|You: row {row}, column {col}, height {z}.": "あなた：{row}行目、{col}列目、高さ{z}。",
+  "Stand on a crate and you go up and down with it.": "箱の上にのると、箱と一緒に上がったり下がったりします。",
+  "Crate beside you: tap its top to walk, its side to lift.": "となりの箱：上の面をタップで進み、横の面をタップで浮かせます。",
+  "A burst sign on its side: tap there to pop the bubble.": "横の面に割れるマーク：そこをタップするとシャボン玉が割れます。",
+  "Nobody can walk under a crate in the air.": "浮いている箱の下は通れません。",
+  "There is only one bubble. A new one pops the last.": "シャボン玉は1つだけです。新しく出すと、前のものは割れます。",
+  "No sign: another crate holds it, it can't rise or drop.": "マークなし：上に別の箱がのっていて、浮きも落ちもしません。",
+  "Blow or pop that crate's bubble": "その箱のシャボン玉を出す、または割る",
+  "Lift the crates with a bubble, push them and climb them. Reach the flag.": "シャボン玉で箱を浮かせ、押したり登ったりして、旗まで進みましょう。"
+}

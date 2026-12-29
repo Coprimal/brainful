@@ -71,22 +71,16 @@ function Board({ strip, k }: { strip: Strip; k: number }) {
   );
 }
 
-export default function BlocksGuide({ locale }: GuideProps) {
+export default function BlocksGuide({ t }: GuideProps) {
   return (
     <>
       {/* The demo's scene is hidden from assistive tech: the rules in words */}
       <ul class="blkg-sr">
         {STRIPS.map((s) => (
-          <li key={s.rule}>{RULE_TEXT[locale][s.rule]}</li>
+          <li key={s.rule}>{t(RULE_TEXT[s.rule])}</li>
         ))}
       </ul>
-      <DragDemo
-        locale={locale}
-        text={TEXT}
-        taps={TAPS}
-        kinds={KINDS}
-        bands={BANDS}
-      >
+      <DragDemo t={t} text={TEXT} taps={TAPS} kinds={KINDS} bands={BANDS}>
         <ul class="blkg" data-check-at>
           {STRIPS.map((s, k) => (
             <li key={s.rule} class="blkg-rule">
@@ -95,7 +89,7 @@ export default function BlocksGuide({ locale }: GuideProps) {
                 <span class="blkg-rule__done" />
               </span>
               <Board strip={s} k={k} />
-              <span class="blkg-rule__text">{RULE_TEXT[locale][s.rule]}</span>
+              <span class="blkg-rule__text">{t(RULE_TEXT[s.rule])}</span>
             </li>
           ))}
         </ul>
