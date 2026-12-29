@@ -1,5 +1,5 @@
 {
-  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "Plateau de Rangs mobiles. Les flèches déplacent le cadre ; avec Shift, elles poussent sa rangée ou sa colonne. Backspace annule le dernier coup.",
+  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "Plateau de Pousse-rangées. Les flèches déplacent le cadre ; avec Shift, elles poussent sa rangée ou sa colonne. Backspace annule le dernier coup.",
   "shift.at|row {row}, column {col}": "rangée {row}, colonne {col}",
   "shift.r|Push row {i} right": "Pousser la rangée {i} vers la droite",
   "shift.l|Push row {i} left": "Pousser la rangée {i} vers la gauche",
