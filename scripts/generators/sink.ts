@@ -85,6 +85,9 @@ const WALKS = 20;
 const LONG = 15;
 const DEEP = 7;
 
+/** The owner found medium rooms below it too easy (2026-12-29); sk-m01 has 24. */
+const MEDIUM_EFFORT = 26;
+
 type Way = { moves: number; sinks: number; most: number; sunk: Set<number> };
 
 /** The fewest moves that win and what sinks on them. */
@@ -291,6 +294,7 @@ function bestTurn(data: SinkData): (Solved & { isHome: boolean }) | null {
 function refusal(
   aim: Difficulty,
   { moves, sinks }: Way,
+  effort: number,
   isHome: boolean,
   isDirect: boolean,
 ): string | undefined {
@@ -299,7 +303,8 @@ function refusal(
     return isDirect ? undefined : "not direct";
   }
   if (aim === "medium") {
-    if (isDirect || moves < 6) return "too short";
+    if (isDirect) return "too short";
+    if (effort < MEDIUM_EFFORT) return "too plain";
     return moves > 14 || sinks > 6 ? "too long" : undefined;
   }
   return moves >= LONG || sinks >= DEEP ? undefined : "too short";
@@ -337,7 +342,8 @@ export const sink: Generator = {
     const best = bestTurn(drawn);
     if (!best) return { no: "hidden" };
     const { data, room, way, isHome } = best;
-    const no = refusal(aim, way, isHome, direct(data));
+    const effort = effortFrom(way, room.gems.length);
+    const no = refusal(aim, way, effort, isHome, direct(data));
     if (no) return { no };
     // The board says when nothing can be won any more, and is only certain of
     // it within this many positions. Last, since few rooms come this far.
@@ -345,7 +351,7 @@ export const sink: Generator = {
     if (positions > HINT_BUDGET) return { no: "too large" };
     return {
       data,
-      effort: effortFrom(way, room.gems.length),
+      effort,
       facts: {
         size: room.w,
         gems: room.gems.length,
