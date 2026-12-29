@@ -279,6 +279,31 @@ html:has(.edit__top) {
   }
 }
 
+/* A finger's 40px each: on a small phone the buttons look as they do, 8px
+   apart; on the smallest the word "Saved" needs the type's room (the page's
+   heading has it) */
+@media (max-width: 720px) and (pointer: coarse) {
+  .edit__top .btn::after {
+    inset: -4px -5px;
+  }
+}
+
+@media (max-width: 420px) and (pointer: coarse) {
+  .edit__top {
+    gap: 8px;
+  }
+
+  .edit__saved {
+    margin-inline: 0;
+  }
+}
+
+@media (max-width: 360px) and (pointer: coarse) {
+  .edit__type {
+    display: none;
+  }
+}
+
 /* A click still says what is missing, and its tooltip is not faded */
 .edit__publish[aria-disabled="true"] {
   color: color-mix(in oklab, var(--ink) 50%, transparent);

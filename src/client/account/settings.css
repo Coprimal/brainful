@@ -121,6 +121,13 @@
   font-weight: var(--weight-semibold);
 }
 
+/* The items below lie over a hit area */
+@media (pointer: coarse) {
+  .picker__head {
+    min-height: 40px;
+  }
+}
+
 .picker__grid {
   --cell: 40px;
   display: grid;

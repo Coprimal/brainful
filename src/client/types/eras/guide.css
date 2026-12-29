@@ -84,3 +84,15 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
+
+@media (pointer: coarse) {
+  .erasg-more {
+    position: relative;
+  }
+
+  .erasg-more::after {
+    content: "";
+    position: absolute;
+    inset: -7px 0;
+  }
+}

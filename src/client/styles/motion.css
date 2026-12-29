@@ -131,7 +131,9 @@
     animation-duration: 0.01ms !important;
     /* biome-ignore lint/complexity/noImportantStyles: reduced-motion catch-all */
     animation-iteration-count: 1 !important;
+    /* 0, not a little: every element has "all" for its property, and a size
+       read right after a change would be the old one (level/fit.ts) */
     /* biome-ignore lint/complexity/noImportantStyles: reduced-motion catch-all */
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important;
   }
 }

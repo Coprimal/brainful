@@ -183,3 +183,15 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
+
+@media (pointer: coarse) {
+  .echog-more > button {
+    position: relative;
+  }
+
+  .echog-more > button::after {
+    content: "";
+    position: absolute;
+    inset: -7px 0;
+  }
+}
