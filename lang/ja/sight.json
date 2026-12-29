@@ -18,7 +18,7 @@
   "Match every shape at the edge.": "端の図形すべてに合うように、図形を置きます。",
   "An edge shape is the first one seen; empty cells block nothing.": "端の図形は、そこから最初に見える図形です。空きマスの先は見えます。",
   "Each row and column has every shape once; other cells stay empty.": "どの行と列にも、それぞれの図形が1つずつ入ります。残りは空きです。",
-  "× is only your note for an empty cell, never needed.": "×は空きマスのメモです。使わなくてもかまいません。",
+  "× is only your note for an empty cell, never needed.": "×は空きマスのメモで、なくてもかまいません。",
   "Put down a shape, in the keys' order": "図形を置く（ボタンの並び順）",
   "Mark the cell as empty": "マスに空きの印をつける",
   "Place the shapes to match those at the edges.": "端の図形に合うように、図形を置きましょう。"

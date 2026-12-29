@@ -13,7 +13,7 @@
   "acorn.gone|The acorn is gone": "どんぐりがなくなりました",
   "acorn.lost|Undo goes back only to where it last hung still.": "「元に戻す」で戻れるのは、最後に止まっていた時点までです。",
   "acorn.back|Back to where the acorn last hung still.": "どんぐりが最後に止まっていた時点に戻りました。",
-  "acorn.over|A play can't get any longer, so it went back. Undo some more, or reset.": "1回のプレイが長くなりすぎたので、前の時点に戻りました。さらに元に戻すか、リセットしてください。",
+  "acorn.over|A play can't get any longer, so it went back. Undo some more, or reset.": "長くなりすぎたので、少し前に戻りました。さらに元に戻すか、リセットしてください。",
   "acorn.looks|Looking for a way...": "方法を探しています…",
   "acorn.wait|Just wait: the acorn is on its way into the basket.": "そのまま待ちましょう。どんぐりはかごに向かっています。",
   "acorn.now|Now {do}.": "今、{do}。",

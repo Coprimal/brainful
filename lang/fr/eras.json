@@ -13,7 +13,7 @@
   "eras.in.now|Now you are in the present.": "Te voilà dans le présent.",
   "eras.remade|That push changed the present.": "Cette poussée a changé le présent.",
   "eras.back|No way on from there, so the hint went back a little.": "C'était une impasse : l'indice est revenu un peu en arrière.",
-  "eras.dead|No way to finish from here. Undo or reset.": "D'ici, impossible de finir. Annule ou recommence.",
+  "eras.dead|No way to finish from here. Undo or reset.": "Impasse. Annule ou recommence.",
   "Push crates in the past to reach the flag in the present.": "Pousse des caisses dans le passé pour atteindre le drapeau dans le présent.",
   "Then": "Passé",
   "Tap the other board: you land on the same cell, if free.": "Touche l'autre plateau : tu arrives sur la même case, si elle est libre.",

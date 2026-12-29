@@ -10,7 +10,7 @@
   "lights.left|{n} taps left": "Noch {n} Züge",
   "lights.leftOne|1 tap left": "Noch 1 Zug",
   "lights.cap|No taps left. Undo or reset to try again.": "Keine Züge mehr. Nimm einige zurück oder starte neu.",
-  "lights.stuck|The goal can't be reached with the taps left. Undo or reset.": "Mit den übrigen Zügen ist das Ziel nicht mehr erreichbar. Zurücknehmen oder neu starten.",
+  "lights.stuck|The goal can't be reached with the taps left. Undo or reset.": "Mit den übrigen Zügen ist das Ziel nicht mehr erreichbar. Rückgängig oder neu starten.",
   "A tap flips a lantern and its four neighbours": "Tippen schaltet eine Laterne und ihre vier Nachbarn um",
   "Light the board to match the goal": "Schalte die Laternen um, bis alles aussieht wie das Ziel",
   "Tap a lantern to flip it and its neighbours.": "Tippe auf eine Laterne, um sie und ihre Nachbarn umzuschalten.",

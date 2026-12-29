@@ -8,7 +8,7 @@
   "knight.left|{n} squares left": "Cases restantes : {n}",
   "knight.leftOne|1 square left": "Plus qu'une case",
   "knight.done|Every square is visited": "Toutes les cases sont visitées",
-  "knight.stuck|No jump left from here. Undo or reset.": "D'ici, plus aucun saut possible. Annule ou recommence.",
+  "knight.stuck|No jump left from here. Undo or reset.": "Plus aucun saut. Annule ou recommence.",
   "knight.back|The rest can't be reached from there, so the hint went back.": "De là, impossible d'atteindre le reste : l'indice est revenu en arrière.",
   "The knight jumps two squares straight, then one to the side.": "Le cavalier saute de deux cases tout droit, puis d'une sur le côté.",
   "It jumps over a dark block, but never lands on it.": "Il saute par-dessus un bloc foncé, mais n'atterrit jamais dessus.",

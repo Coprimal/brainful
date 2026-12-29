@@ -13,7 +13,7 @@
   "acorn.gone|The acorn is gone": "Lá se foi a bolota",
   "acorn.lost|Undo goes back only to where it last hung still.": "\"Desfazer\" só volta à última vez em que ela ficou parada.",
   "acorn.back|Back to where the acorn last hung still.": "De volta à última vez em que a bolota ficou parada.",
-  "acorn.over|A play can't get any longer, so it went back. Undo some more, or reset.": "A partida chegou à duração máxima, então voltou um pouco. Desfaça mais ou recomece.",
+  "acorn.over|A play can't get any longer, so it went back. Undo some more, or reset.": "A partida chegou ao limite e voltou um pouco. Desfaça mais ou recomece.",
   "acorn.looks|Looking for a way...": "Procurando um jeito...",
   "acorn.wait|Just wait: the acorn is on its way into the basket.": "É só esperar: a bolota está a caminho da cesta.",
   "acorn.now|Now {do}.": "Agora {do}.",

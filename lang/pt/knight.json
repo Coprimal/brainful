@@ -8,7 +8,7 @@
   "knight.left|{n} squares left": "Casas restantes: {n}",
   "knight.leftOne|1 square left": "Resta 1 casa",
   "knight.done|Every square is visited": "Todas as casas foram visitadas",
-  "knight.stuck|No jump left from here. Undo or reset.": "Não há mais saltos. Desfaça ou recomece.",
+  "knight.stuck|No jump left from here. Undo or reset.": "Sem mais saltos. Desfaça ou recomece.",
   "knight.back|The rest can't be reached from there, so the hint went back.": "Dali não dava para chegar às outras casas, então a dica voltou.",
   "The knight jumps two squares straight, then one to the side.": "O cavalo salta duas casas em linha reta e depois uma para o lado.",
   "It jumps over a dark block, but never lands on it.": "Ele salta por cima de um bloco escuro, mas nunca para nele.",

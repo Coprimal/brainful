@@ -13,7 +13,7 @@
   "acorn.gone|The acorn is gone": "Hai perso la ghianda",
   "acorn.lost|Undo goes back only to where it last hung still.": "\"Annulla\" torna solo all'ultimo momento in cui era ferma.",
   "acorn.back|Back to where the acorn last hung still.": "Di nuovo all'ultimo momento in cui la ghianda era ferma.",
-  "acorn.over|A play can't get any longer, so it went back. Undo some more, or reset.": "Una partita non può durare di più, quindi il gioco è tornato indietro. Annulla ancora o ricomincia.",
+  "acorn.over|A play can't get any longer, so it went back. Undo some more, or reset.": "La partita era troppo lunga ed è tornata indietro. Annulla ancora o ricomincia.",
   "acorn.looks|Looking for a way...": "Cerco una soluzione...",
   "acorn.wait|Just wait: the acorn is on its way into the basket.": "Basta aspettare: la ghianda sta già andando nel cesto.",
   "acorn.now|Now {do}.": "Ora {do}.",

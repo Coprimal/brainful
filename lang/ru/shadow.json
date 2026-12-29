@@ -1,8 +1,8 @@
 {
   "shadow.board|Shadows board. Arrow keys choose a tower, Enter adds a cube, a digit sets the height, Backspace takes one cube away.": "Поле \"Тени\". Стрелки выбирают башню, Enter добавляет кубик, цифра задаёт высоту, Backspace убирает один кубик.",
   "shadow.count|Cubes: {now} / {goal}": "Кубики: {now} / {goal}",
-  "shadow.over.one|Both shadows fit. Now do it with 1 cube fewer.": "Обе тени подходят. Теперь то же самое, но кубиков на 1 меньше.",
-  "shadow.over.other|Both shadows fit. Now do it with {n} cubes fewer.": "Обе тени подходят. Теперь то же самое, но кубиков на {n} меньше.",
+  "shadow.over.one|Both shadows fit. Now do it with 1 cube fewer.": "Тени подходят. Теперь на 1 кубик меньше.",
+  "shadow.over.other|Both shadows fit. Now do it with {n} cubes fewer.": "Тени подходят. Теперь кубиков на {n} меньше.",
   "shadow.at|Row {row}, column {col}: {h}.": "Ряд {row}, столбец {col}: {h}.",
   "shadow.empty|stays empty": "остаётся пустой",
   "shadow.wants|Its row wants {side}, its column {front}.": "Для ряда нужна высота {side}, для столбца {front}.",

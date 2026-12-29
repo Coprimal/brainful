@@ -8,7 +8,7 @@
   "knight.left|{n} squares left": "Осталось клеток: {n}",
   "knight.leftOne|1 square left": "Осталась 1 клетка",
   "knight.done|Every square is visited": "Все клетки пройдены",
-  "knight.stuck|No jump left from here. Undo or reset.": "Отсюда прыгнуть некуда. Отмени ход или начни заново.",
+  "knight.stuck|No jump left from here. Undo or reset.": "Тупик. Отмени ход или начни заново.",
   "knight.back|The rest can't be reached from there, so the hint went back.": "Оттуда остальные клетки не обойти, поэтому подсказка вернулась назад.",
   "The knight jumps two squares straight, then one to the side.": "Конь прыгает на две клетки прямо и на одну вбок.",
   "It jumps over a dark block, but never lands on it.": "Он перепрыгивает тёмный блок, но не встаёт на него.",

@@ -13,7 +13,7 @@
   "mines.wrong|That flag was in the wrong place.": "Esa bandera no iba en ese lugar.",
   "mines.tap|A tap": "Un toque",
   "mines.opens|Opens": "Abre",
-  "mines.flags|Flags": "Pone bandera",
+  "mines.flags|Flags": "Bandera",
   "Open every colored cell, except the mines.": "Abre todas las casillas de color, menos las minas.",
   "A number counts the mines in the cells around it.": "Un número cuenta las minas que hay a su alrededor.",
   "Its mines are all known? The other cells around it are safe.": "¿Ya conoces todas sus minas? Las demás casillas a su alrededor son seguras.",

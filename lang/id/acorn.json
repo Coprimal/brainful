@@ -13,7 +13,7 @@
   "acorn.gone|The acorn is gone": "Biji eknya hilang",
   "acorn.lost|Undo goes back only to where it last hung still.": "\"Urungkan\" hanya kembali ke saat terakhir biji ek diam.",
   "acorn.back|Back to where the acorn last hung still.": "Kembali ke saat terakhir biji ek diam.",
-  "acorn.over|A play can't get any longer, so it went back. Undo some more, or reset.": "Permainan mencapai batas, jadi mundur. Urungkan lagi, atau ulang dari awal.",
+  "acorn.over|A play can't get any longer, so it went back. Undo some more, or reset.": "Permainan mencapai batas, jadi mundur. Urungkan lagi, atau mulai ulang.",
   "acorn.looks|Looking for a way...": "Mencari cara...",
   "acorn.wait|Just wait: the acorn is on its way into the basket.": "Tunggu saja: biji ek sedang menuju keranjang.",
   "acorn.now|Now {do}.": "Sekarang {do}.",

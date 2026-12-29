@@ -13,7 +13,7 @@
   "eras.in.now|Now you are in the present.": "Теперь ты в настоящем.",
   "eras.remade|That push changed the present.": "Этот толчок изменил настоящее.",
   "eras.back|No way on from there, so the hint went back a little.": "Оттуда дальше не пройти, поэтому подсказка вернулась немного назад.",
-  "eras.dead|No way to finish from here. Undo or reset.": "Отсюда уже не закончить. Отмени ход или начни заново.",
+  "eras.dead|No way to finish from here. Undo or reset.": "Тупик. Отмени ход или начни заново.",
   "Push crates in the past to reach the flag in the present.": "Толкай ящики в прошлом, чтобы дойти до флага в настоящем.",
   "Then": "Тогда",
   "Tap the other board: you land on the same cell, if free.": "Нажми на другое поле: попадёшь на ту же клетку, если она свободна.",

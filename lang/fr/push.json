@@ -2,7 +2,7 @@
   "push.board|Crates board. Arrow keys or W, A, S, D walk one step and push a crate ahead; Backspace takes it back.": "Plateau de Caisses. Les flèches ou W, A, S, D font un pas et poussent la caisse devant toi ; Backspace annule le coup.",
   "push.count|{n} of {total} crates on a spot": "Caisses en place : {n} sur {total}",
   "push.back|The way on from there is unclear, so the hint went back to an earlier step.": "De là, la suite n'était pas claire : l'indice est revenu à un coup précédent.",
-  "push.dead|No way to finish from here. Undo or reset.": "D'ici, impossible de finir. Annule ou recommence.",
+  "push.dead|No way to finish from here. Undo or reset.": "Impasse. Annule ou recommence.",
   "Two crates in a row do not move.": "Deux caisses à la suite ne bougent pas.",
   "A crate against a wall does not move.": "Une caisse contre un mur ne bouge pas.",
   "Push every crate onto a spot. You cannot pull.": "Pousse chaque caisse sur une case marquée. Tu ne peux pas tirer.",

@@ -14,7 +14,7 @@
   "robot.g|on green": "auf Grün",
   "robot.b|on blue": "auf Blau",
   "robot.crashed|The robot fell off the floor.": "Der Roboter ist über den Rand gefallen.",
-  "robot.stopped|The program is over, but a star is left.": "Das Programm ist zu Ende, aber es fehlt noch ein Stern.",
+  "robot.stopped|The program is over, but a star is left.": "Programm zu Ende, aber ein Stern fehlt.",
   "robot.endless|The robot would go on like this for ever.": "So würde der Roboter ewig weiterlaufen.",
   "Fill the slots, then press Run: the robot must take every star.": "Fülle die Plätze und drücke \"Starten\": Der Roboter muss alle Sterne einsammeln.",
   "Go one cell ahead; do not leave the floor.": "Ein Feld vorwärts, aber nicht über den Rand.",

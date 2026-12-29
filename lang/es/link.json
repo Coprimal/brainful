@@ -7,7 +7,7 @@
   "link.left|{n} cells left": "Quedan {n} casillas",
   "link.leftOne|1 cell left": "Queda 1 casilla",
   "link.done|Every cell is used": "Todas las casillas usadas",
-  "link.warn|Every cell must be used: {n} left": "Hay que usar todas las casillas: quedan {n}",
+  "link.warn|Every cell must be used: {n} left": "Usa todas las casillas: quedan {n}",
   "Join the two dots of each pair, never diagonally": "Une los dos puntos de cada par, nunca en diagonal",
   "Every cell must be used: go round if cells are left": "Hay que usar todas las casillas: da un rodeo si quedan libres",
   "Drag from dot to dot. A line drawn over another cuts it.": "Arrastra de un punto al otro. Una línea dibujada sobre otra la corta.",

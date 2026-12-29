@@ -17,7 +17,7 @@
   "chess.leftOne|Checkmate with this move": "Мат этим ходом",
   "chess.mate|Checkmate": "Шах и мат",
   "chess.draw|Black can't move but is not in check. Undo or reset.": "У чёрных нет ходов, но и шаха нет. Отмени ход или начни заново.",
-  "chess.over|The king got away. Undo or reset.": "Король ушёл. Отмени ход или начни заново.",
+  "chess.over|The king got away. Undo or reset.": "Мата нет. Отмени ход или начни заново.",
   "chess.back|There was no mate in time from there, so the hint went back.": "Оттуда мат вовремя не поставить, поэтому подсказка вернулась назад.",
   "Check: your piece could take the king next.": "Шах: следующим ходом твоя фигура может взять короля.",
   "Checkmate: it is in check and nothing saves it.": "Мат: король под шахом, и ничто его не спасёт.",

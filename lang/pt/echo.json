@@ -11,7 +11,7 @@
   "echo.hint.back|No way on from there, so the hint went back a little.": "Dali não dava para seguir, então a dica voltou um pouco.",
   "echo.hint.way|In round {n} you have to go another way from here.": "Na rodada {n}, você precisa ir por outro caminho a partir daqui.",
   "echo.hint.more|That was too soon for a new round: in round {n} you have to go on from here.": "Foi cedo demais para uma nova rodada: na rodada {n}, você precisa continuar a partir daqui.",
-  "echo.dead|No way to finish from here. Undo or reset.": "Daqui não dá mais. Desfaça ou recomece.",
+  "echo.dead|No way to finish from here. Undo or reset.": "Beco sem saída. Desfaça ou recomece.",
   "You": "Você",
   "The main character. Your task: reach the flag.": "Personagem principal. Sua missão: chegar à bandeira.",
   "Your copy": "Sua cópia",

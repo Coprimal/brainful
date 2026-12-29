@@ -4,7 +4,7 @@
   "pegs.hole|empty hole": "пустая лунка",
   "pegs.left|{n} pegs left": "Осталось фишек: {n}",
   "pegs.leftOne|Just one peg left": "Осталась одна фишка",
-  "pegs.dead|No way to finish from here. Undo or reset.": "Отсюда уже не закончить. Отмени ход или начни заново.",
+  "pegs.dead|No way to finish from here. Undo or reset.": "Тупик. Отмени ход или начни заново.",
   "pegs.back|A single peg can't be left from there, so the hint went back.": "Оттуда уже не прийти к одной фишке, поэтому подсказка вернулась назад.",
   "Jump a neighbor into the empty hole behind; it comes off.": "Прыгни через соседнюю фишку в пустую лунку за ней, и соседка исчезнет.",
   "It jumps up, down, left or right. Tap a ring to choose.": "Прыгать можно вверх, вниз, влево и вправо. Нажми на нужное кольцо.",

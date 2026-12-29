@@ -11,7 +11,7 @@
   "echo.hint.back|No way on from there, so the hint went back a little.": "そこからは先へ進めないので、ヒントで少し前に戻りました。",
   "echo.hint.way|In round {n} you have to go another way from here.": "ラウンド{n}では、ここから別の道を進む必要があります。",
   "echo.hint.more|That was too soon for a new round: in round {n} you have to go on from here.": "新しいラウンドには早すぎました。ラウンド{n}では、ここからさらに進む必要があります。",
-  "echo.dead|No way to finish from here. Undo or reset.": "元に戻すかリセットしないとクリアできません。",
+  "echo.dead|No way to finish from here. Undo or reset.": "手詰まりです。元に戻すかリセットを。",
   "You": "あなた",
   "The main character. Your task: reach the flag.": "主人公です。旗まで進めばクリアです。",
   "Your copy": "あなたの分身",

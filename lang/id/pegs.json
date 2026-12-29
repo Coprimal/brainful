@@ -4,7 +4,7 @@
   "pegs.hole|empty hole": "lubang kosong",
   "pegs.left|{n} pegs left": "Sisa {n} pasak",
   "pegs.leftOne|Just one peg left": "Tinggal satu pasak",
-  "pegs.dead|No way to finish from here. Undo or reset.": "Jalan buntu. Urungkan atau ulang dari awal.",
+  "pegs.dead|No way to finish from here. Undo or reset.": "Jalan buntu. Urungkan atau mulai ulang.",
   "pegs.back|A single peg can't be left from there, so the hint went back.": "Dari sana tidak mungkin tersisa satu pasak saja, jadi petunjuk mundur.",
   "Jump a neighbor into the empty hole behind; it comes off.": "Lompati pasak tetangga ke lubang kosong di baliknya; pasak itu lepas.",
   "It jumps up, down, left or right. Tap a ring to choose.": "Lompat ke atas, bawah, kiri, atau kanan. Ketuk cincin untuk memilih.",

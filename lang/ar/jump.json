@@ -3,7 +3,7 @@
   "jump.here|Row {row}, column {col}. Leap length here: {n}.": "الصف {row}، العمود {col}. طول القفزة من هنا: {n}.",
   "jump.goal|You are on the flag": "أنت على الراية",
   "jump.way|Leap to row {row}, column {col}": "القفز إلى الصف {row}، العمود {col}",
-  "jump.dead|No way to finish from here. Undo or reset.": "لا يمكن إكمال المستوى من هنا. تراجع أو ابدأ من جديد.",
+  "jump.dead|No way to finish from here. Undo or reset.": "لا يمكن الإكمال من هنا. تراجع أو ابدأ من جديد.",
   "jump.back|The flag can't be reached from there, so the hint went back.": "لا يمكن الوصول إلى الراية من هناك، لذلك عاد التلميح إلى الوراء.",
   "The number on the piece says how many cells it leaps.": "العدد على القطعة يبين كم خانة تقفز.",
   "It leaps over any cell. It can't land on an empty one.": "تقفز فوق أي خانة، لكنها لا تهبط على خانة فارغة.",

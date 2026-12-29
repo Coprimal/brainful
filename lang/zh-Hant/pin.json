@@ -14,7 +14,7 @@
   "pin.taken|Gem taken.": "拿到一顆寶石。",
   "pin.back|One pull taken back.": "已退回一步。",
   "pin.hint|Pull the marked pin.": "拔出有標記的插銷。",
-  "pin.noway|No way on from here. Undo to go back.": "從這裡已經無法過關。請按「復原」退回。",
+  "pin.noway|No way on from here. Undo to go back.": "已經無法過關。請按「復原」退回。",
   "pin.burnt|The acorn burned": "橡實燒掉了",
   "pin.basket|The basket burned": "籃子燒掉了",
   "pin.gone|The acorn is gone": "橡實不見了",

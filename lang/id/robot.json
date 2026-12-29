@@ -14,7 +14,7 @@
   "robot.g|on green": "di petak hijau",
   "robot.b|on blue": "di petak biru",
   "robot.crashed|The robot fell off the floor.": "Robot jatuh dari lantai.",
-  "robot.stopped|The program is over, but a star is left.": "Program selesai, tetapi masih ada bintang.",
+  "robot.stopped|The program is over, but a star is left.": "Program habis, tetapi masih ada bintang.",
   "robot.endless|The robot would go on like this for ever.": "Robot akan terus seperti ini selamanya.",
   "Fill the slots, then press Run: the robot must take every star.": "Isi kotaknya, lalu tekan \"Jalankan\": robot harus mengambil semua bintang.",
   "Go one cell ahead; do not leave the floor.": "Maju satu petak; jangan sampai keluar dari lantai.",

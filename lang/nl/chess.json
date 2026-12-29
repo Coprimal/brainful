@@ -17,7 +17,7 @@
   "chess.leftOne|Checkmate with this move": "Schaakmat met deze zet",
   "chess.mate|Checkmate": "Schaakmat",
   "chess.draw|Black can't move but is not in check. Undo or reset.": "Zwart kan niet meer zetten, maar staat niet schaak. Stap terug of begin opnieuw.",
-  "chess.over|The king got away. Undo or reset.": "De koning is ontsnapt. Stap terug of begin opnieuw.",
+  "chess.over|The king got away. Undo or reset.": "Geen mat. Stap terug of begin opnieuw.",
   "chess.back|There was no mate in time from there, so the hint went back.": "Vanaf daar lukte schaakmat niet meer op tijd, dus de hint ging terug.",
   "Check: your piece could take the king next.": "Schaak: je stuk kan de koning hierna slaan.",
   "Checkmate: it is in check and nothing saves it.": "Schaakmat: de koning staat schaak en niets redt hem.",

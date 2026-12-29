@@ -14,7 +14,7 @@
   "robot.g|on green": "op groen",
   "robot.b|on blue": "op blauw",
   "robot.crashed|The robot fell off the floor.": "De robot is van de vloer gevallen.",
-  "robot.stopped|The program is over, but a star is left.": "Het programma is klaar, maar er is nog een ster.",
+  "robot.stopped|The program is over, but a star is left.": "Programma klaar, maar er is nog een ster.",
   "robot.endless|The robot would go on like this for ever.": "De robot zou eeuwig zo doorgaan.",
   "Fill the slots, then press Run: the robot must take every star.": "Vul de plekken en druk op \"Start\": de robot moet alle sterren pakken.",
   "Go one cell ahead; do not leave the floor.": "Ga één vakje vooruit; blijf op de vloer.",

@@ -14,7 +14,7 @@
   "pin.taken|Gem taken.": "Gemme prise.",
   "pin.back|One pull taken back.": "Un coup annulé.",
   "pin.hint|Pull the marked pin.": "Tire la goupille marquée.",
-  "pin.noway|No way on from here. Undo to go back.": "D'ici, c'est une impasse. Annule pour revenir en arrière.",
+  "pin.noway|No way on from here. Undo to go back.": "Impasse. Annule pour revenir en arrière.",
   "pin.burnt|The acorn burned": "La noisette a brûlé",
   "pin.basket|The basket burned": "Le panier a brûlé",
   "pin.gone|The acorn is gone": "La noisette est perdue",

@@ -14,7 +14,7 @@
   "robot.g|on green": "на зелёном",
   "robot.b|on blue": "на синем",
   "robot.crashed|The robot fell off the floor.": "Робот упал за край пола.",
-  "robot.stopped|The program is over, but a star is left.": "Программа закончилась, но собраны не все звёзды.",
+  "robot.stopped|The program is over, but a star is left.": "Конец программы, а звёзды ещё есть.",
   "robot.endless|The robot would go on like this for ever.": "Так робот будет ходить вечно.",
   "Fill the slots, then press Run: the robot must take every star.": "Заполни ячейки и нажми \"Пуск\": робот должен собрать все звёзды.",
   "Go one cell ahead; do not leave the floor.": "Вперёд на одну клетку, но не за край пола.",

@@ -1,8 +1,8 @@
 {
   "shadow.board|Shadows board. Arrow keys choose a tower, Enter adds a cube, a digit sets the height, Backspace takes one cube away.": "Tabellone di Ombre. I tasti freccia scelgono una torre, Enter aggiunge un cubo, una cifra imposta l'altezza, Backspace toglie un cubo.",
   "shadow.count|Cubes: {now} / {goal}": "Cubi: {now} / {goal}",
-  "shadow.over.one|Both shadows fit. Now do it with 1 cube fewer.": "Le due ombre sono giuste. Ora prova con 1 cubo in meno.",
-  "shadow.over.other|Both shadows fit. Now do it with {n} cubes fewer.": "Le due ombre sono giuste. Ora prova con {n} cubi in meno.",
+  "shadow.over.one|Both shadows fit. Now do it with 1 cube fewer.": "Ombre giuste. Ora prova con 1 cubo in meno.",
+  "shadow.over.other|Both shadows fit. Now do it with {n} cubes fewer.": "Ombre giuste. Ora prova con {n} cubi in meno.",
   "shadow.at|Row {row}, column {col}: {h}.": "Riga {row}, colonna {col}: {h}.",
   "shadow.empty|stays empty": "resta vuota",
   "shadow.wants|Its row wants {side}, its column {front}.": "La sua riga vuole {side}, la sua colonna {front}.",

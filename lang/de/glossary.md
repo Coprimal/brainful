@@ -111,6 +111,7 @@ A text that names one uses exactly these words, in quotes.
 | Wait (Past Self) | Warten |
 | Invert / Clear (editors) | Umkehren / Leeren |
 | Go on | Weitermachen |
+| Replay / Got it (in a guide) | Noch mal / Klar |
 | Next / Back, Previous | Weiter / Zurück (never for Undo) |
 | Try again | Noch einmal versuchen |
 | View, Review, Look at it | Ansehen |
@@ -278,8 +279,8 @@ A text that names one uses exactly these words, in quotes.
 | The same as the arrows (keys) | Genau wie die Pfeiltasten |
 | Take the last step / move / jump back | Den letzten Schritt / Zug / Sprung zurücknehmen |
 | Take the last turn back | Die letzte Drehung zurücknehmen |
-| Undo or reset. | Zurücknehmen oder neu starten. |
-| No way to finish from here. No way on from here. No way to the exit from here. | Sackgasse. (short, so that it fits one line on a phone together with "Zurücknehmen oder neu starten.") |
+| Undo or reset. | Rückgängig oder neu starten. |
+| No way to finish from here. No way on from here. No way to the exit from here. | Sackgasse. (short, so that it fits one line on a phone together with "Rückgängig oder neu starten.") |
 | Undo some, or reset. | Nimm einige zurück oder starte neu. |
 | No way on from there, so the hint went back a little. | Von dort geht es nicht weiter, deshalb ist der Tipp ein Stück zurückgegangen. |
 | … so the hint went back to the start. | … deshalb ist der Tipp an den Anfang zurückgegangen. |

@@ -4,7 +4,7 @@
   "pegs.hole|empty hole": "leeg gat",
   "pegs.left|{n} pegs left": "Nog {n} pionnen over",
   "pegs.leftOne|Just one peg left": "Nog maar één pion over",
-  "pegs.dead|No way to finish from here. Undo or reset.": "Dit lukt niet meer. Stap terug of begin opnieuw.",
+  "pegs.dead|No way to finish from here. Undo or reset.": "Je zit vast. Stap terug of begin opnieuw.",
   "pegs.back|A single peg can't be left from there, so the hint went back.": "Vanaf daar houd je altijd meer dan één pion over, dus de hint ging terug.",
   "Jump a neighbor into the empty hole behind; it comes off.": "Spring over een buur in het lege gat erachter; die gaat eraf.",
   "It jumps up, down, left or right. Tap a ring to choose.": "Springen kan omhoog, omlaag, naar links of rechts. Tik op een ring om te kiezen.",

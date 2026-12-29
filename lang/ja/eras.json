@@ -13,7 +13,7 @@
   "eras.in.now|Now you are in the present.": "今に戻りました。",
   "eras.remade|That push changed the present.": "その一押しで、今の部屋が変わりました。",
   "eras.back|No way on from there, so the hint went back a little.": "そこからは先へ進めないので、ヒントで少し前に戻りました。",
-  "eras.dead|No way to finish from here. Undo or reset.": "元に戻すかリセットしないとクリアできません。",
+  "eras.dead|No way to finish from here. Undo or reset.": "手詰まりです。元に戻すかリセットを。",
   "Push crates in the past to reach the flag in the present.": "昔の部屋で箱を押し、今の部屋の旗まで進みます。",
   "Then": "昔",
   "Tap the other board: you land on the same cell, if free.": "もう一方の盤面をタップすると、同じマスが空いていれば移れます。",

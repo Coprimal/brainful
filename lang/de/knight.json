@@ -8,7 +8,7 @@
   "knight.left|{n} squares left": "Noch {n} Felder",
   "knight.leftOne|1 square left": "Noch 1 Feld",
   "knight.done|Every square is visited": "Alle Felder sind besucht",
-  "knight.stuck|No jump left from here. Undo or reset.": "Sackgasse. Zurücknehmen oder neu starten.",
+  "knight.stuck|No jump left from here. Undo or reset.": "Sackgasse. Rückgängig oder neu starten.",
   "knight.back|The rest can't be reached from there, so the hint went back.": "Von dort ist der Rest nicht erreichbar, deshalb ist der Tipp zurückgegangen.",
   "The knight jumps two squares straight, then one to the side.": "Der Springer springt zwei Felder geradeaus, dann eins zur Seite.",
   "It jumps over a dark block, but never lands on it.": "Er springt über einen dunklen Block, landet aber nie darauf.",

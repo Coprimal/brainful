@@ -8,7 +8,7 @@
   "knight.left|{n} squares left": "残り{n}マス",
   "knight.leftOne|1 square left": "残り1マス",
   "knight.done|Every square is visited": "すべてのマスを通りました",
-  "knight.stuck|No jump left from here. Undo or reset.": "元に戻すかリセットしないとジャンプできません。",
+  "knight.stuck|No jump left from here. Undo or reset.": "手詰まりです。元に戻すかリセットを。",
   "knight.back|The rest can't be reached from there, so the hint went back.": "そこからは残りのマスを通りきれないので、ヒントで前に戻りました。",
   "The knight jumps two squares straight, then one to the side.": "ナイトは、まっすぐ2マス、そこから横に1マスの場所へジャンプします。",
   "It jumps over a dark block, but never lands on it.": "濃い色のブロックは飛び越せますが、上には着地できません。",

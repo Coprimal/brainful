@@ -100,9 +100,10 @@ The words of this language: use the same one everywhere. The rules for all langu
 | stats | statistiche |
 | a player's page | pagina |
 | report (a level) | segnalare, segnalazione |
-| feedback | opinione |
+| feedback | parere |
 | result | risultato |
 | score | punteggio |
+| best score | record |
 | score level | fascia |
 | average | media |
 | range / margin (of a score) | intervallo / margine |
@@ -142,9 +143,9 @@ A text that names a button uses these words, in quotes.
 | Hide solution | Nascondi la soluzione |
 | Back | Indietro |
 | Close | Chiudi |
-| Got it | Ho capito |
+| Got it | OK |
 | Copy | Copia |
-| Feedback | La tua opinione |
+| Feedback | Parere |
 | Sign in | Accedi |
 | Sign out | Esci |
 | Play as guest | Gioca senza account |
@@ -157,7 +158,7 @@ A text that names a button uses these words, in quotes.
 | Use | Usa |
 | New level | Nuovo livello |
 | Test play | Prova |
-| Exit test | Esci dalla prova |
+| Exit test | Termina |
 | Publish | Pubblica |
 | Duplicate | Duplica |
 | Take down | Ritira |
@@ -205,6 +206,7 @@ A text that names a button uses these words, in quotes.
 | start / exit / entrance | inizio / uscita / ingresso |
 | corner / edge | angolo / bordo |
 | height | altezza |
+| Width / Height (of a level one makes) | Colonne / Righe |
 | floor / low floors | pavimento / zone basse |
 | piece | pezzo |
 | thing (what a room has: a spring, a fan, ...) | oggetto ("l'oggetto con quel numero") |
@@ -250,9 +252,7 @@ A text that names a button uses these words, in quotes.
 | pit | fossa |
 | drop (a lower place) | dislivello |
 | way, ways | percorso, percorsi |
-| no way to finish from here | da qui non si può più finire |
-| no way on from here | da qui non si va avanti |
-| no way to the exit from here | da qui non si esce più |
+| no way to finish from here / no way on from here / no way to the exit from here | vicolo cieco ("Vicolo cieco. Annulla o ricomincia.", one line on a phone) |
 | goal (the picture to match) | obiettivo |
 | tick (this one is right) | spunta |
 | digit | cifra |

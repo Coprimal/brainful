@@ -2,7 +2,7 @@
   "push.board|Crates board. Arrow keys or W, A, S, D walk one step and push a crate ahead; Backspace takes it back.": "Spielfeld \"Kisten\". Mit den Pfeiltasten oder W, A, S, D gehst du einen Schritt und schiebst dabei eine Kiste vor dir her; Backspace nimmt ihn zurück.",
   "push.count|{n} of {total} crates on a spot": "Kisten auf markierten Feldern: {n} von {total}",
   "push.back|The way on from there is unclear, so the hint went back to an earlier step.": "Von dort ist unklar, wie es weitergeht, deshalb ist der Tipp zu einem früheren Schritt zurückgegangen.",
-  "push.dead|No way to finish from here. Undo or reset.": "Sackgasse. Zurücknehmen oder neu starten.",
+  "push.dead|No way to finish from here. Undo or reset.": "Sackgasse. Rückgängig oder neu starten.",
   "Two crates in a row do not move.": "Zwei Kisten hintereinander bewegen sich nicht.",
   "A crate against a wall does not move.": "Eine Kiste vor einer Wand bewegt sich nicht.",
   "Push every crate onto a spot. You cannot pull.": "Schiebe jede Kiste auf ein markiertes Feld. Ziehen geht nicht.",

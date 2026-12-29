@@ -3,7 +3,7 @@
   "jump.here|Row {row}, column {col}. Leap length here: {n}.": "Rangée {row}, colonne {col}. Longueur du bond ici : {n}.",
   "jump.goal|You are on the flag": "Tu es sur le drapeau",
   "jump.way|Leap to row {row}, column {col}": "Bondir à la rangée {row}, colonne {col}",
-  "jump.dead|No way to finish from here. Undo or reset.": "D'ici, impossible de finir. Annule ou recommence.",
+  "jump.dead|No way to finish from here. Undo or reset.": "Impasse. Annule ou recommence.",
   "jump.back|The flag can't be reached from there, so the hint went back.": "De là, impossible d'atteindre le drapeau : l'indice est revenu en arrière.",
   "The number on the piece says how many cells it leaps.": "Le chiffre sur la pièce dit de combien de cases elle bondit.",
   "It leaps over any cell. It can't land on an empty one.": "Elle bondit par-dessus n'importe quelle case, mais n'atterrit jamais sur une case vide.",

@@ -4,7 +4,7 @@
   "pegs.hole|empty hole": "空格",
   "pegs.left|{n} pegs left": "還剩 {n} 顆棋子",
   "pegs.leftOne|Just one peg left": "只剩一顆棋子",
-  "pegs.dead|No way to finish from here. Undo or reset.": "從這裡已經無法過關。請按「復原」或「重來」。",
+  "pegs.dead|No way to finish from here. Undo or reset.": "已經無法過關。請按「復原」或「重來」。",
   "pegs.back|A single peg can't be left from there, so the hint went back.": "從那裡已經無法只留下一顆棋子，所以提示退回了幾步。",
   "Jump a neighbor into the empty hole behind; it comes off.": "跳過旁邊的棋子，落在它後面的空格，那顆棋子就會被拿掉。",
   "It jumps up, down, left or right. Tap a ring to choose.": "可以往上、下、左、右跳。點一下圓圈來選擇。",

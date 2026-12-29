@@ -2,7 +2,7 @@
   "push.board|Crates board. Arrow keys or W, A, S, D walk one step and push a crate ahead; Backspace takes it back.": "Поле \"Ящики\". Стрелки или клавиши W, A, S, D делают один шаг и толкают ящик впереди, Backspace отменяет шаг.",
   "push.count|{n} of {total} crates on a spot": "Ящиков на месте: {n} из {total}",
   "push.back|The way on from there is unclear, so the hint went back to an earlier step.": "Неясно, как идти оттуда дальше, поэтому подсказка вернулась к более раннему шагу.",
-  "push.dead|No way to finish from here. Undo or reset.": "Отсюда уже не закончить. Отмени ход или начни заново.",
+  "push.dead|No way to finish from here. Undo or reset.": "Тупик. Отмени ход или начни заново.",
   "Two crates in a row do not move.": "Два ящика подряд не сдвинуть.",
   "A crate against a wall does not move.": "Ящик, который упёрся в стену, не сдвинуть.",
   "Push every crate onto a spot. You cannot pull.": "Затолкай все ящики на отмеченные клетки. Тянуть их нельзя.",

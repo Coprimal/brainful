@@ -9,7 +9,7 @@
   "gears.wall|No room: this gear would go over the edge.": "Pas de place : cet engrenage dépasserait du plateau.",
   "gears.gear|No room: this gear would lie on another one.": "Pas de place : cet engrenage en recouvrirait un autre.",
   "gears.none|No gear fits here.": "Aucun engrenage ne rentre ici.",
-  "gears.again|Tap another peg to move it, tap the gear again to put it away.": "Touche un autre axe pour y déplacer l'engrenage, ou touche-le encore pour le ranger.",
+  "gears.again|Tap another peg to move it, tap the gear again to put it away.": "Touche un autre axe pour le déplacer, ou encore l'engrenage pour le ranger.",
   "gears.back|This gear was in the wrong place: back to the tray.": "Cet engrenage était mal placé : il retourne dans la réserve.",
   "gears.peg|Peg {n}: {gear}.": "Axe {n} : {gear}.",
   "gears.size.none|empty": "vide",

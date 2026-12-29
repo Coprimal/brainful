@@ -264,7 +264,7 @@ Also in many types: wall стена, floor пол, room комната, water в
 
 ## The buttons
 
-Undo: Отменить. Redo: Вернуть. Reset: Заново. Start over: Начать сначала. Hint: Подсказка. Check: Проверить. Help: Помощь. Favorite: Избранное. Share: Поделиться. Play: Играть. Play again: Сыграть ещё раз. Next level: Следующий уровень. Review, View: Посмотреть. Replay: Повторить. Show solution: Показать решение. Sign in: Войти. Feedback: Отзыв. Report: Пожаловаться. Save: Сохранить. Copy: Копировать. Delete, Remove: Удалить. Cancel: Отмена. Close: Закрыть. Back: Назад. Next: Далее. Got it: Понятно. Go on: Продолжить. Try again: Попробовать снова (in a sentence: "Попробуй ещё раз."). Open: Открыть. Buy: Купить. Use: Выбрать. Unlock: Разблокировать. Test play: Пробная игра. Exit test: Закончить пробу. Publish: Опубликовать.
+Undo: Отменить. Redo: Вернуть. Reset: Заново. Start over: Начать сначала. Hint: Подсказка. Check: Проверить. Help: Помощь. Favorite: Избранное. Share: Поделиться. Play: Играть. Play again: Сыграть ещё раз. Next level: Следующий уровень. Review, View: Посмотреть. Replay: Ещё раз. Show solution: Показать решение. Sign in: Войти. Feedback: Отзыв. Report: Жалоба. Save: Сохранить. Copy: Копировать. Delete, Remove: Удалить. Cancel: Отмена. Close: Закрыть. Back: Назад. Next: Далее. Got it: Понятно. Go on: Продолжить. Try again: Попробовать снова (in a sentence: "Попробуй ещё раз."). Open: Открыть. Buy: Купить. Use: Выбрать. Unlock: Разблокировать. Test play: Пробная игра. Exit test: Закончить. Publish: Опубликовать.
 
 In single types: Run / Stop / Step: Пуск / Стоп / Шаг. Wait: Ждать. Let go: Отпустить. Clear: Очистить. Erase: Стереть.
 
@@ -295,7 +295,7 @@ Always an infinitive, and these words for what many types share:
 | Row {row}, column {col} | Ряд {row}, столбец {col} |
 | Count the Cubes board. | Поле "Сосчитай кубики". |
 | Arrow keys or W, A, S, D walk one step; Backspace takes it back. | Стрелки или клавиши W, A, S, D делают один шаг, Backspace отменяет его. |
-| No way to finish from here. Undo or reset. | Отсюда уже не закончить. Отмени ход или начни заново. |
+| No way to finish from here. Undo or reset. | Тупик. Отмени ход или начни заново. (One line on a phone.) |
 | No way on from there, so the hint went back a little. | Оттуда дальше не пройти, поэтому подсказка вернулась немного назад. |
 | Undone. | Отменено. |
 | Take every gem first, then go to the flag. | Сначала собери все самоцветы, потом иди к флагу. |

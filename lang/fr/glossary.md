@@ -266,5 +266,5 @@ A text that names a button uses its exact words, in quotes.
 | match the goal / level the scales | reproduire l'objectif / mettre en équilibre |
 | {n} of {all} right | Juste : {n} sur {all} |
 | that way, this way | par là |
-| No way to finish from here. Undo or reset. | D'ici, impossible de finir. Annule ou recommence. |
+| No way to finish from here. Undo or reset. | Impasse. Annule ou recommence. (One line on a phone.) |
 | No way on from there, so the hint went back a little. | C'était une impasse : l'indice est revenu un peu en arrière. |

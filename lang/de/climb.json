@@ -6,7 +6,7 @@
   "climb.push|Pushed a crate. {at}": "Kiste geschoben. {at}",
   "climb.at|Row {row}, column {col}, height {z}.": "Zeile {row}, Spalte {col}, Höhe {z}.",
   "climb.back|No way on from there, so the hint went back a little.": "Von dort geht es nicht weiter, deshalb ist der Tipp ein Stück zurückgegangen.",
-  "climb.dead|No way to finish from here. Undo or reset.": "Sackgasse. Zurücknehmen oder neu starten.",
+  "climb.dead|No way to finish from here. Undo or reset.": "Sackgasse. Rückgängig oder neu starten.",
   "Reach the flag. Push crates and use them as steps.": "Erreiche die Fahne. Schiebe Kisten und nutze sie als Stufen.",
   "You can climb one step at a time, not two.": "Hinauf schaffst du immer nur eine Stufe, nicht zwei.",
   "A crate with room behind it is pushed.": "Ist hinter einer Kiste Platz, schiebst du sie.",

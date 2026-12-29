@@ -9,7 +9,7 @@
   "gears.wall|No room: this gear would go over the edge.": "Geen ruimte: dit tandwiel zou over de rand steken.",
   "gears.gear|No room: this gear would lie on another one.": "Geen ruimte: dit tandwiel zou op een ander tandwiel liggen.",
   "gears.none|No gear fits here.": "Hier past geen tandwiel.",
-  "gears.again|Tap another peg to move it, tap the gear again to put it away.": "Tik op een andere as om het te verplaatsen, of nog eens op het tandwiel om het weg te leggen.",
+  "gears.again|Tap another peg to move it, tap the gear again to put it away.": "Tik op een as om het te verplaatsen, of op het tandwiel om het weg te leggen.",
   "gears.back|This gear was in the wrong place: back to the tray.": "Dit tandwiel zat op de verkeerde plek: terug in het bakje.",
   "gears.peg|Peg {n}: {gear}.": "As {n}: {gear}.",
   "gears.size.none|empty": "leeg",

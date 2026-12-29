@@ -17,7 +17,7 @@
   "chess.leftOne|Checkmate with this move": "Échec et mat en un coup",
   "chess.mate|Checkmate": "Échec et mat",
   "chess.draw|Black can't move but is not in check. Undo or reset.": "Les Noirs sont bloqués, mais pas en échec. Annule ou recommence.",
-  "chess.over|The king got away. Undo or reset.": "Le roi s'est échappé. Annule ou recommence.",
+  "chess.over|The king got away. Undo or reset.": "Le roi s'échappe. Annule ou recommence.",
   "chess.back|There was no mate in time from there, so the hint went back.": "Le mat n'était plus possible à temps : l'indice est revenu en arrière.",
   "Check: your piece could take the king next.": "Échec : ta pièce pourrait prendre le roi au coup suivant.",
   "Checkmate: it is in check and nothing saves it.": "Échec et mat : le roi est en échec et rien ne le sauve.",

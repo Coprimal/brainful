@@ -9,7 +9,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 - Any number: "Estrelas: {n}", "Certas: {n} de {all}", "Casas restantes: {n}". With a number that is always 2 or more, "{n} níveis" is fine. A label that stands behind a bare number: "estrela(s)", "resolvido(s)".
 - A button named in a text stands in quotes: "Conferir". Pages do not: Configurações, Ranking.
 - The names of keys stay as on the keys: Space, Enter, Shift, Backspace, Delete, Esc.
-- The line under a board that says a try is lost has room for one line on a phone, about 40 letters: "Daqui não dá mais. Desfaça ou recomece."
+- The line under a board that says a try is lost has room for one line on a phone, about 40 letters: "Beco sem saída. Desfaça ou recomece."
 - Labels, buttons and rows of keys are infinitives ("Girar a peça"); rules and invitations speak to the player ("Gire o tabuleiro", "Entre para jogar mais níveis").
 - "Not possible" is "não dá para …", an error is "Não foi possível …".
 
@@ -57,6 +57,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | goal of a streak | meta |
 | day streak (a number of days) | dias seguidos |
 | score / average | pontuação / média |
+| best score | recorde |
 | score level (IQ test) | faixa |
 | brain power | poder cerebral |
 | test play (in the editor) | testar, teste |
@@ -128,18 +129,18 @@ The words of this language: use the same one everywhere. The rules for all langu
 | Publish / Take down | Publicar / Tirar do ar |
 | Report (a level of the Community) | Denunciar, denúncia |
 | Report a problem | Relatar um problema |
-| Feedback | Sua opinião |
+| Feedback | Opinião |
 | Sign in / Sign out | Entrar / Sair |
 | Link / Unlink (an account) | Vincular / Desvincular |
 | Close / Cancel | Fechar / Cancelar |
-| Got it / Replay (in the guide) | Entendi / Ver de novo |
+| Got it / Replay (in the guide) | OK / Repetir |
 | Show me (a hint) | Mostrar a dica |
 | Show / Hide (the wind, the ways) | Mostrar / Esconder |
 | Go (one step) | Ir |
 | Add / Edit / Edit a copy | Adicionar / Editar / Editar uma cópia |
 | Send | Enviar |
 | Exit test (in the editor) | Sair do teste |
-| Too easy / About right / Too hard | Fácil demais / Na medida / Difícil demais |
+| Too easy / About right / Too hard | Fácil demais / Ideal / Difícil demais |
 | All / Any (a filter) | Todos / Qualquer |
 | Random unsolved | Aleatório, sem resolver |
 | Surprise me | Me surpreenda |

@@ -14,7 +14,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 - Counters: 個 (箱, 宝石, バネ, 積み木, スター), 本 (旗, 鍵, ペグ, 線, 道), 枚 (カード, タイル, 扉), 人 (walkers), 回 (ヒント, タップ), 問 (questions), 件 (things in a list), 通 (挑戦状), and マス, 歩, 段, 手.
 - We (on /privacy and /terms): 当サイト, or left out.
 - The label of a board, for screen readers: 「<name of the type>」の盤面です。 and then its keys, as in `cubes.json`; without keys only 「<name of the type>」の盤面. `{name}` holds such a whole sentence, so the next one follows it without a space: {name}Q、E、R、Fキーで盤面を回します。
-- A message under a board has one line on a phone: at most 23 signs, 22 beside an icon. "No way to finish from here. Undo or reset." is 元に戻すかリセットしないとクリアできません。, and the like (…出口に行けません。, …先へ進めません。).
+- A message under a board has one line on a phone: at most 20 signs, 19 beside an icon (320 px). "No way to finish from here. Undo or reset." and the like are 手詰まりです。元に戻すかリセットを。
 
 ## Pages and modes
 
@@ -108,6 +108,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | --- | --- |
 | IQ test, test | IQテスト, テスト (take it: 受ける) |
 | score | スコア |
+| best score | 最高点 |
 | result | 結果 |
 | brain power | 脳パワー |
 | puzzle {n} of {size} | {size}問中{n}問目 |
@@ -135,7 +136,7 @@ Exactly these words, in 「」, when a text names one.
 | Show solution / Hide solution | 答えを見る / 答えを隠す |
 | Next / Back | 次へ / 戻る |
 | Previous / Next (page) | 前へ / 次へ |
-| Replay / Got it (in How to play) | もう一度見る / わかりました |
+| Replay / Got it (in How to play) | もう一度見る / OK |
 | Start / Skip / Go on | スタート / スキップ / 続ける |
 | Try again | もう一度試す |
 | Close / Cancel / Save / Delete / Send | 閉じる / キャンセル / 保存 / 削除 / 送信 |

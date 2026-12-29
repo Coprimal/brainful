@@ -14,7 +14,7 @@
   "pin.taken|Gem taken.": "Самоцвет взят.",
   "pin.back|One pull taken back.": "Последний ход отменён.",
   "pin.hint|Pull the marked pin.": "Вытащи отмеченный штырь.",
-  "pin.noway|No way on from here. Undo to go back.": "Отсюда уже не закончить. Отмени ход, чтобы вернуться.",
+  "pin.noway|No way on from here. Undo to go back.": "Тупик. Отмени ход, чтобы вернуться.",
   "pin.burnt|The acorn burned": "Жёлудь сгорел",
   "pin.basket|The basket burned": "Корзина сгорела",
   "pin.gone|The acorn is gone": "Жёлудь пропал",

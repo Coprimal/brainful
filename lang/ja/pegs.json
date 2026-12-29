@@ -4,7 +4,7 @@
   "pegs.hole|empty hole": "空いた穴",
   "pegs.left|{n} pegs left": "残り{n}本",
   "pegs.leftOne|Just one peg left": "残り1本だけ",
-  "pegs.dead|No way to finish from here. Undo or reset.": "元に戻すかリセットしないとクリアできません。",
+  "pegs.dead|No way to finish from here. Undo or reset.": "手詰まりです。元に戻すかリセットを。",
   "pegs.back|A single peg can't be left from there, so the hint went back.": "そこからは残り1本にできないので、ヒントで前に戻りました。",
   "Jump a neighbor into the empty hole behind; it comes off.": "となりのペグを飛び越して、その先の穴へ。飛び越したペグは外れます。",
   "It jumps up, down, left or right. Tap a ring to choose.": "上下左右にジャンプできます。輪をタップして行き先を選びます。",

@@ -7,7 +7,7 @@
   "wind.fan|Over a fan.": "ファンの上です。",
   "wind.swap|The other fans blow now.": "別のファンが風を送り始めました。",
   "Off a higher edge you glide, one step lower each cell.": "2段以上高い端からは滑空し、1マスごとに1段下がります。",
-  "Dashes show each glide, faint behind blocks; tap where it ends.": "点線は滑空する道です（ブロックのうしろではうすい）。その先をタップします。",
+  "Dashes show each glide, faint behind blocks; tap where it ends.": "点線は滑空する道です（ブロックのうしろはうすい）。その先をタップします。",
   "A higher block in the way: you drop just before it.": "途中に高いブロックがあると、その手前で落ちます。",
   "Fly over a gem and you don't take it. Land there.": "上を飛ぶだけでは宝石は取れません。そのマスに着地します。",
   "Glide into a fan and it catches and lifts you again.": "滑空してファンに入ると、そこで止まり、また上がります。",

@@ -15,7 +15,7 @@
   "trail.suggest|Suggest a number": "数字を提案",
   "trail.random|Random path": "ランダムな道",
   "trail.clear|Clear": "すべて消す",
-  "There is no line yet. Press a cell and drag through all the others.": "道がまだありません。マスを押したまま、ほかのすべてのマスを通るようにドラッグしてください。",
+  "There is no line yet. Press a cell and drag through all the others.": "道がまだありません。すべてのマスを通るようにドラッグしてください。",
   "The line must go through every cell. Some are still left.": "道はすべてのマスを通る必要があります。まだ通っていないマスがあります。",
   "Connect the numbers in order and fill every cell.": "数字を順番につなぎ、すべてのマスを通ります。",
   "Extend the path from its end": "道を先へのばす",

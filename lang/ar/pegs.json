@@ -4,7 +4,7 @@
   "pegs.hole|empty hole": "ثقب فارغ",
   "pegs.left|{n} pegs left": "الأوتاد المتبقية: {n}",
   "pegs.leftOne|Just one peg left": "بقي وتد واحد فقط",
-  "pegs.dead|No way to finish from here. Undo or reset.": "لا يمكن إكمال المستوى من هنا. تراجع أو ابدأ من جديد.",
+  "pegs.dead|No way to finish from here. Undo or reset.": "لا يمكن الإكمال من هنا. تراجع أو ابدأ من جديد.",
   "pegs.back|A single peg can't be left from there, so the hint went back.": "من هناك لا يمكن ترك وتد واحد فقط، لذلك عاد التلميح إلى الوراء.",
   "Jump a neighbor into the empty hole behind; it comes off.": "اقفز فوق وتد مجاور إلى الثقب الفارغ خلفه، فتزيله.",
   "It jumps up, down, left or right. Tap a ring to choose.": "يقفز الوتد إلى الأعلى أو الأسفل أو اليسار أو اليمين. اضغط على حلقة للاختيار.",

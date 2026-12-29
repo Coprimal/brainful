@@ -8,7 +8,7 @@
   "knight.left|{n} squares left": "Sisa {n} petak",
   "knight.leftOne|1 square left": "Sisa 1 petak",
   "knight.done|Every square is visited": "Semua petak sudah dikunjungi",
-  "knight.stuck|No jump left from here. Undo or reset.": "Kuda terjebak. Urungkan atau ulang dari awal.",
+  "knight.stuck|No jump left from here. Undo or reset.": "Kuda terjebak. Urungkan atau mulai ulang.",
   "knight.back|The rest can't be reached from there, so the hint went back.": "Dari sana sisa petaknya tidak bisa dicapai, jadi petunjuk mundur.",
   "The knight jumps two squares straight, then one to the side.": "Kuda melompat dua petak lurus, lalu satu petak ke samping.",
   "It jumps over a dark block, but never lands on it.": "Kuda bisa melompati balok gelap, tetapi tidak pernah mendarat di atasnya.",

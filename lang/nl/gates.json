@@ -7,7 +7,7 @@
   "gates.shuts|Gate {label}: open, steps until it shuts: {n}": "Poort {label}: open, stappen tot hij dichtgaat: {n}",
   "gates.opens|Gate {label}: shut, steps until it opens: {n}": "Poort {label}: dicht, stappen tot hij opengaat: {n}",
   "gates.glass|Hourglass: sets the clock to {n}": "Zandloper: zet de klok op {n}",
-  "gates.dead|No way to the exit from here. Undo or reset.": "Je kunt de uitgang niet meer bereiken. Stap terug of begin opnieuw.",
+  "gates.dead|No way to the exit from here. Undo or reset.": "Je zit vast. Stap terug of begin opnieuw.",
   "Gates": "Poorten",
   "Hourglass": "Zandloper",
   "You are the dot. Reach the flag to win.": "Jij bent de stip. Bereik de vlag om te winnen.",

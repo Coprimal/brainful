@@ -8,7 +8,7 @@
   "knight.left|{n} squares left": "Nog {n} velden",
   "knight.leftOne|1 square left": "Nog 1 veld",
   "knight.done|Every square is visited": "Elk veld is bezocht",
-  "knight.stuck|No jump left from here. Undo or reset.": "Vanaf hier kan het paard niet verder. Stap terug of begin opnieuw.",
+  "knight.stuck|No jump left from here. Undo or reset.": "Je zit vast. Stap terug of begin opnieuw.",
   "knight.back|The rest can't be reached from there, so the hint went back.": "Vanaf daar kon je de rest niet bereiken, dus de hint ging terug.",
   "The knight jumps two squares straight, then one to the side.": "Het paard springt twee velden rechtuit en dan één opzij.",
   "It jumps over a dark block, but never lands on it.": "Het springt over een donker blok heen, maar landt er nooit op.",

@@ -6,7 +6,7 @@
   "hanoi.refused|Disc {disc} can't lie on a smaller disc.": "Cakram {disc} tidak boleh berada di atas cakram yang lebih kecil.",
   "hanoi.moves|Moves: {n}": "Langkah: {n}",
   "hanoi.fewest|Fewest possible: {n}": "Paling sedikit: {n}",
-  "hanoi.full|That is as many moves as fit. Take some back, or start over.": "Langkahmu sudah mencapai batas. Urungkan beberapa, atau ulang dari awal.",
+  "hanoi.full|That is as many moves as fit. Take some back, or start over.": "Langkahmu sudah mencapai batas. Urungkan beberapa, atau mulai ulang.",
   "hanoi.back|Too many moves by now, so the hint went back to the start.": "Langkahmu sudah terlalu banyak, jadi petunjuk kembali ke awal.",
   "Only the top disc of a peg can move.": "Hanya cakram teratas di tiang yang bisa dipindahkan.",
   "A disc never lies on a smaller one.": "Cakram tidak boleh berada di atas cakram yang lebih kecil.",

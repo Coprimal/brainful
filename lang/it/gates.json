@@ -7,7 +7,7 @@
   "gates.shuts|Gate {label}: open, steps until it shuts: {n}": "Cancello {label}: aperto, passi prima che si chiuda: {n}",
   "gates.opens|Gate {label}: shut, steps until it opens: {n}": "Cancello {label}: chiuso, passi prima che si apra: {n}",
   "gates.glass|Hourglass: sets the clock to {n}": "Clessidra: porta l'orologio a {n}",
-  "gates.dead|No way to the exit from here. Undo or reset.": "Da qui non si esce più. Annulla o ricomincia.",
+  "gates.dead|No way to the exit from here. Undo or reset.": "Vicolo cieco. Annulla o ricomincia.",
   "Gates": "Cancelli",
   "Hourglass": "Clessidra",
   "You are the dot. Reach the flag to win.": "Sei il pallino. Raggiungi la bandiera per vincere.",

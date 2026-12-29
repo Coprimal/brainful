@@ -8,7 +8,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 - Headings, rules and tips that speak to the player are imperatives: "Toca una caja", "Inicia sesión para abrir más puertas".
 - The player has no gender: "persona", "otra persona", "el resto", "todo el mundo", "quienes juegan". Never "jugador" or "usuario".
 - A number that may be 1 stands after a colon or a "×": "Puertas abiertas: {n}", "Estrellas ×{n}".
-- A button, a tab or a page named in a sentence has its exact words in quotes: "Tu opinión", "Empezar", "Comunidad", "Ajustes".
+- A button, a tab or a page named in a sentence has its exact words in quotes: "Opinión", "Empezar", "Comunidad", "Ajustes".
 - The keys have the names on the caps that the page shows: Space, Enter, Backspace, Shift. Never "barra espaciadora".
 - "todavía", not "aún". "solo" without an accent. A percent sign right behind its number (63%), as the code writes it.
 
@@ -104,9 +104,9 @@ The words of this language: use the same one everywhere. The rules for all langu
 | Show / Hide (a switch: the ways, the wind) | Mostrar / Ocultar |
 | Review (a solved level) / Replay (a demo) | Repasar / Repetir |
 | Buy / Use | Comprar / Usar |
-| Got it | Entendido |
+| Got it | Listo |
 | Surprise me | Sorpréndeme |
-| Feedback | Tu opinión |
+| Feedback | Opinión |
 | Run / Stop / Step (Robot) | Ejecutar / Detener / Un paso |
 | Wait (Past Self) | Espera (a noun: "Esperar" is too wide for the button in the guide) |
 
@@ -153,6 +153,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | --- | --- |
 | test | test ("hacer el test") |
 | score / result | puntuación / resultado |
+| best score | récord |
 | brain power | potencia cerebral |
 | hand in | entregar |
 | skip / skipped | saltar / saltado |
@@ -317,7 +318,7 @@ Most of these sentences are in `site.json`. A type that says nearly the same use
 | No way on from here. | Ya no se puede seguir. |
 | ... so the hint went back a little. | ... así que la pista retrocedió un poco. |
 | {n} of {all} right | {n} de {all} bien |
-| Basics / Your task / Way back (tabs of a guide) | Lo básico / Tu misión / Regreso |
+| Basics / Your task / Way back (tabs of a guide) | Lo básico / Misión / Regreso |
 | Turn the board left or right (a row of keys) | Girar el tablero a izquierda o derecha |
 | Walked. / Took a gem, {n} left. | Diste un paso. / Recogiste una gema. Gemas restantes: {n}. |
 | only your note, never needed | es solo tu nota: nunca hace falta |

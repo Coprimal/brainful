@@ -131,11 +131,11 @@ The words of this language: use the same one everywhere. The rules for all langu
 | Show solution / Hide solution | Oplossing tonen / Oplossing verbergen |
 | Show me (the hint) | Hint tonen |
 | Show / Hide | tonen / verbergen |
-| View / Review (a solved level) / Replay (a demo) | Bekijken / Terugkijken / Nog een keer |
+| View / Review (a solved level) / Replay (a demo) | Bekijken / Terugkijken / Nog eens |
 | Open / Close / Cancel | Openen / Sluiten / Annuleren |
 | Save / Copy / Send | Opslaan / Kopiëren / Versturen |
 | Unlock / Buy / Use | Ontgrendelen / Kopen / Gebruiken |
-| Got it | Begrepen |
+| Got it | Oké |
 | Surprise me | Verras me |
 | Feedback | Feedback |
 | Ways / Wind (switches on a 3D board) | Routes / Wind |
@@ -341,7 +341,7 @@ Written the same way in each.
 | Gem taken. / Took a gem, {n} left. | Edelsteen gepakt. / Edelsteen gepakt, nog {n}. |
 | The cell you left sank to height {z}. | Het vakje dat je verliet, zakte naar hoogte {z}. |
 | Undo or reset. | Stap terug of begin opnieuw. |
-| No way to finish from here. Undo or reset. | Dit lukt niet meer. Stap terug of begin opnieuw. |
+| No way to finish from here. Undo or reset. | Je zit vast. Stap terug of begin opnieuw. (One line on a phone.) |
 | No way on from there, so the hint went back a little. | Vanaf daar kon je niet verder, dus de hint ging een stukje terug. |
 | …, so the hint took it off. / sent it back. | …, dus de hint haalde het weg. / stuurde het terug. |
 | Too many moves by now. Undo some, or reset. | Te veel zetten gedaan. Ga een paar stappen terug of begin opnieuw. |

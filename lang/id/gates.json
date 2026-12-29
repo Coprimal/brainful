@@ -7,7 +7,7 @@
   "gates.shuts|Gate {label}: open, steps until it shuts: {n}": "Gerbang {label}: terbuka, {n} langkah lagi tertutup",
   "gates.opens|Gate {label}: shut, steps until it opens: {n}": "Gerbang {label}: tertutup, {n} langkah lagi terbuka",
   "gates.glass|Hourglass: sets the clock to {n}": "Jam pasir: mengubah jam menjadi {n}",
-  "gates.dead|No way to the exit from here. Undo or reset.": "Jalan buntu. Urungkan atau ulang dari awal.",
+  "gates.dead|No way to the exit from here. Undo or reset.": "Jalan buntu. Urungkan atau mulai ulang.",
   "Gates": "Gerbang",
   "Hourglass": "Jam pasir",
   "You are the dot. Reach the flag to win.": "Kamu adalah titiknya. Capai bendera untuk menang.",

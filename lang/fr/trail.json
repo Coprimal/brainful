@@ -15,7 +15,7 @@
   "trail.suggest|Suggest a number": "Proposer un numéro",
   "trail.random|Random path": "Chemin au hasard",
   "trail.clear|Clear": "Tout vider",
-  "There is no line yet. Press a cell and drag through all the others.": "Il n'y a pas encore de chemin. Appuie sur une case et fais glisser à travers toutes les autres.",
+  "There is no line yet. Press a cell and drag through all the others.": "Pas encore de chemin. Pars d'une case et glisse sur toutes les autres.",
   "The line must go through every cell. Some are still left.": "Le chemin doit passer par toutes les cases. Il en reste encore.",
   "Connect the numbers in order and fill every cell.": "Relie les numéros dans l'ordre et remplis toutes les cases.",
   "Extend the path from its end": "Prolonger le chemin depuis son bout",

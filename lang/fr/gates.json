@@ -7,7 +7,7 @@
   "gates.shuts|Gate {label}: open, steps until it shuts: {n}": "Portail {label} : ouvert, se ferme dans {n} pas",
   "gates.opens|Gate {label}: shut, steps until it opens: {n}": "Portail {label} : fermé, s'ouvre dans {n} pas",
   "gates.glass|Hourglass: sets the clock to {n}": "Sablier : met l'horloge à {n}",
-  "gates.dead|No way to the exit from here. Undo or reset.": "D'ici, impossible d'atteindre la sortie. Annule ou recommence.",
+  "gates.dead|No way to the exit from here. Undo or reset.": "Impasse. Annule ou recommence.",
   "Gates": "Portails",
   "Hourglass": "Sablier",
   "You are the dot. Reach the flag to win.": "Tu es le point. Atteins le drapeau pour gagner.",

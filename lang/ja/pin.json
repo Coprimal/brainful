@@ -14,7 +14,7 @@
   "pin.taken|Gem taken.": "宝石を取りました。",
   "pin.back|One pull taken back.": "最後に抜いたピンを戻しました。",
   "pin.hint|Pull the marked pin.": "印のついたピンを抜きましょう。",
-  "pin.noway|No way on from here. Undo to go back.": "ここからは先へ進めません。元に戻してください。",
+  "pin.noway|No way on from here. Undo to go back.": "手詰まりです。元に戻してください。",
   "pin.burnt|The acorn burned": "どんぐりが燃えてしまいました",
   "pin.basket|The basket burned": "かごが燃えてしまいました",
   "pin.gone|The acorn is gone": "どんぐりがなくなりました",

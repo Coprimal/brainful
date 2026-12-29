@@ -7,7 +7,7 @@
   "link.left|{n} cells left": "Cases restantes : {n}",
   "link.leftOne|1 cell left": "Plus qu'une case",
   "link.done|Every cell is used": "Toutes les cases sont utilisées",
-  "link.warn|Every cell must be used: {n} left": "Il faut utiliser toutes les cases : il en reste {n}",
+  "link.warn|Every cell must be used: {n} left": "Utilise toutes les cases : il en reste {n}",
   "Join the two dots of each pair, never diagonally": "Relie les deux points de chaque paire, jamais en diagonale",
   "Every cell must be used: go round if cells are left": "Il faut utiliser toutes les cases : fais un détour s'il en reste",
   "Drag from dot to dot. A line drawn over another cuts it.": "Fais glisser d'un point à l'autre. Un trait tracé sur un autre le coupe.",

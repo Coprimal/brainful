@@ -45,7 +45,7 @@
   "Ink spreads up, down, left and right, never diagonally.": "Tinte breitet sich nach oben, unten, links und rechts aus, nie diagonal.",
   "Walls hold the ink back, so it goes round them.": "Wände halten die Tinte auf, deshalb läuft sie außen herum.",
   "Ink from two drops can cover the same cell.": "Die Tinte von zwei Tropfen kann dasselbe Feld bedecken.",
-  "Pull the knob to look back; your answer stays the same.": "Zieh am Regler, um zurückzuschauen; deine Antwort bleibt gleich.",
+  "Pull the knob to look back; your answer stays the same.": "Schau mit dem Regler zurück; deine Antwort bleibt gleich.",
   "Place a drop, or take it back": "Einen Tropfen setzen oder zurücknehmen",
   "Choose a drop by its days": "Einen Tropfen nach seinen Tagen wählen",
   "Here is today's ink. Each day, a drop spreads by one cell up, down, left and right. Find the cell where each drop fell.": "Das ist die Tinte von heute. Jeden Tag breitet sich ein Tropfen um ein Feld nach oben, unten, links und rechts aus. Finde für jeden Tropfen das Feld, auf das er fiel.",

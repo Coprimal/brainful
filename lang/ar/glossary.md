@@ -413,7 +413,7 @@ The names of keys stay Latin, as the caps in How to play show them: Enter, Space
 | Turn the board left or right | تدوير اللوحة إلى اليسار أو اليمين |
 | Turn the board to look behind high blocks. | أدر اللوحة لترى ما خلف الكتل العالية. |
 | Undo or reset. | تراجع أو ابدأ من جديد. |
-| No way to finish from here. | لا يمكن إكمال المستوى من هنا. |
+| No way to finish from here. | لا يمكن الإكمال من هنا. |
 | No way on from there, so the hint went back a little. | لا طريق من هناك، لذلك عاد التلميح قليلا إلى الوراء. |
 | Too many moves by now, so the hint went back to the start. | كثرت الحركات، لذلك عاد التلميح إلى البداية. |
 | Take every gem first, then go to the flag. | اجمع كل الجواهر أولا، ثم اذهب إلى الراية. |

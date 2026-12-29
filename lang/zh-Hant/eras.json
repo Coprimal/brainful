@@ -13,7 +13,7 @@
   "eras.in.now|Now you are in the present.": "你來到了現在。",
   "eras.remade|That push changed the present.": "這一推改變了現在。",
   "eras.back|No way on from there, so the hint went back a little.": "從那裡走不下去，所以提示退回了幾步。",
-  "eras.dead|No way to finish from here. Undo or reset.": "從這裡已經無法過關。請按「復原」或「重來」。",
+  "eras.dead|No way to finish from here. Undo or reset.": "已經無法過關。請按「復原」或「重來」。",
   "Push crates in the past to reach the flag in the present.": "在過去推動箱子，就能走到現在的旗子。",
   "Then": "過去",
   "Tap the other board: you land on the same cell, if free.": "點一下另一個盤面：你會跳到同一格，只要那一格是空的。",

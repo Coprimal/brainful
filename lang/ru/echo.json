@@ -11,7 +11,7 @@
   "echo.hint.back|No way on from there, so the hint went back a little.": "Оттуда дальше не пройти, поэтому подсказка вернулась немного назад.",
   "echo.hint.way|In round {n} you have to go another way from here.": "В раунде {n} отсюда нужно идти другим путём.",
   "echo.hint.more|That was too soon for a new round: in round {n} you have to go on from here.": "Новый раунд начался слишком рано: в раунде {n} нужно идти отсюда дальше.",
-  "echo.dead|No way to finish from here. Undo or reset.": "Отсюда уже не закончить. Отмени ход или начни заново.",
+  "echo.dead|No way to finish from here. Undo or reset.": "Тупик. Отмени ход или начни заново.",
   "You": "Ты",
   "The main character. Your task: reach the flag.": "Главный персонаж. Твоя задача: дойти до флага.",
   "Your copy": "Твоя копия",

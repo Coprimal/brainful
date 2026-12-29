@@ -3,7 +3,7 @@
   "jump.here|Row {row}, column {col}. Leap length here: {n}.": "Rij {row}, kolom {col}. Spronglengte hier: {n}.",
   "jump.goal|You are on the flag": "Je staat op de vlag",
   "jump.way|Leap to row {row}, column {col}": "Naar rij {row}, kolom {col} springen",
-  "jump.dead|No way to finish from here. Undo or reset.": "Dit lukt niet meer. Stap terug of begin opnieuw.",
+  "jump.dead|No way to finish from here. Undo or reset.": "Je zit vast. Stap terug of begin opnieuw.",
   "jump.back|The flag can't be reached from there, so the hint went back.": "Vanaf daar kon je de vlag niet bereiken, dus de hint ging terug.",
   "The number on the piece says how many cells it leaps.": "Het getal op je speelstuk zegt hoeveel vakjes je springt.",
   "It leaps over any cell. It can't land on an empty one.": "Je springt over elk vakje heen, maar op een leeg vakje kun je niet landen.",

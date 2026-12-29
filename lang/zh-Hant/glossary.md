@@ -313,5 +313,5 @@ The words of this language: use the same one everywhere. The rules for all langu
 | number pad | 數字鍵盤 |
 | The same as the arrows | 和方向鍵相同 |
 | Basics / Your task (tabs of a guide) | 基本 / 任務 |
-| No way to finish from here. Undo or reset. | 從這裡已經無法過關。請按「復原」或「重來」。 |
+| No way to finish from here. Undo or reset. | 已經無法過關。請按「復原」或「重來」。 |
 | No way on from there, so the hint went back a little. | 從那裡走不下去，所以提示退回了幾步。 |

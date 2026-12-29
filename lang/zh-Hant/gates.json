@@ -7,7 +7,7 @@
   "gates.shuts|Gate {label}: open, steps until it shuts: {n}": "閘門 {label}：開著，再走 {n} 步就會關閉",
   "gates.opens|Gate {label}: shut, steps until it opens: {n}": "閘門 {label}：關著，再走 {n} 步就會打開",
   "gates.glass|Hourglass: sets the clock to {n}": "沙漏：把時鐘設為 {n}",
-  "gates.dead|No way to the exit from here. Undo or reset.": "從這裡已經到不了出口。請按「復原」或「重來」。",
+  "gates.dead|No way to the exit from here. Undo or reset.": "已經到不了出口。請按「復原」或「重來」。",
   "Gates": "閘門",
   "Hourglass": "沙漏",
   "You are the dot. Reach the flag to win.": "你是那個圓點。走到旗子就過關。",

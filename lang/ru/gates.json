@@ -7,7 +7,7 @@
   "gates.shuts|Gate {label}: open, steps until it shuts: {n}": "Ворота {label}: открыты, шагов до закрытия: {n}",
   "gates.opens|Gate {label}: shut, steps until it opens: {n}": "Ворота {label}: закрыты, шагов до открытия: {n}",
   "gates.glass|Hourglass: sets the clock to {n}": "Песочные часы: переводят часы на {n}",
-  "gates.dead|No way to the exit from here. Undo or reset.": "Отсюда до выхода уже не дойти. Отмени ход или начни заново.",
+  "gates.dead|No way to the exit from here. Undo or reset.": "Тупик. Отмени ход или начни заново.",
   "Gates": "Ворота",
   "Hourglass": "Песочные часы",
   "You are the dot. Reach the flag to win.": "Ты играешь за точку. Дойди до флага, чтобы победить.",

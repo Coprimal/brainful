@@ -2,7 +2,7 @@
   "push.board|Crates board. Arrow keys or W, A, S, D walk one step and push a crate ahead; Backspace takes it back.": "Papan Dorong Peti. Tombol panah atau W, A, S, D untuk berjalan satu langkah dan mendorong peti di depan; Backspace untuk mengurungkannya.",
   "push.count|{n} of {total} crates on a spot": "{n} dari {total} peti di petak bertanda",
   "push.back|The way on from there is unclear, so the hint went back to an earlier step.": "Jalan dari sana tidak jelas, jadi petunjuk kembali ke langkah yang lebih awal.",
-  "push.dead|No way to finish from here. Undo or reset.": "Jalan buntu. Urungkan atau ulang dari awal.",
+  "push.dead|No way to finish from here. Undo or reset.": "Jalan buntu. Urungkan atau mulai ulang.",
   "Two crates in a row do not move.": "Dua peti berderet tidak bisa didorong.",
   "A crate against a wall does not move.": "Peti yang terhalang dinding tidak bisa didorong.",
   "Push every crate onto a spot. You cannot pull.": "Dorong semua peti ke petak bertanda. Peti tidak bisa ditarik.",

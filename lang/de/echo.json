@@ -11,7 +11,7 @@
   "echo.hint.back|No way on from there, so the hint went back a little.": "Von dort geht es nicht weiter, deshalb ist der Tipp ein Stück zurückgegangen.",
   "echo.hint.way|In round {n} you have to go another way from here.": "In Runde {n} musst du von hier aus einen anderen Weg gehen.",
   "echo.hint.more|That was too soon for a new round: in round {n} you have to go on from here.": "Das war zu früh für eine neue Runde: In Runde {n} musst du von hier aus weitergehen.",
-  "echo.dead|No way to finish from here. Undo or reset.": "Sackgasse. Zurücknehmen oder neu starten.",
+  "echo.dead|No way to finish from here. Undo or reset.": "Sackgasse. Rückgängig oder neu starten.",
   "You": "Du",
   "The main character. Your task: reach the flag.": "Die Hauptfigur. Deine Aufgabe: Erreiche die Fahne.",
   "Your copy": "Deine Kopie",

@@ -365,7 +365,7 @@
   "moves.picked|picked up": "已拿起",
   "moves.way|it can go here": "可以移到這裡",
   "room.back|No way on from there, so the hint went back a little.": "從那裡走不下去，所以提示退回了幾步。",
-  "room.dead|No way to finish from here. Undo or reset.": "從這裡已經無法過關。請按「復原」或「重來」。",
+  "room.dead|No way to finish from here. Undo or reset.": "已經無法過關。請按「復原」或「重來」。",
   "room.gems|Gems taken: {n} of {all}": "已拿到的寶石：{n}/{all}",
   "goal.name|Goal": "目標",
   "Walk one step": "走一步",

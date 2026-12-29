@@ -6,7 +6,7 @@
   "climb.push|Pushed a crate. {at}": "Tu pousses une caisse. {at}",
   "climb.at|Row {row}, column {col}, height {z}.": "Rangée {row}, colonne {col}, hauteur {z}.",
   "climb.back|No way on from there, so the hint went back a little.": "C'était une impasse : l'indice est revenu un peu en arrière.",
-  "climb.dead|No way to finish from here. Undo or reset.": "D'ici, impossible de finir. Annule ou recommence.",
+  "climb.dead|No way to finish from here. Undo or reset.": "Impasse. Annule ou recommence.",
   "Reach the flag. Push crates and use them as steps.": "Atteins le drapeau. Pousse des caisses pour en faire des marches.",
   "You can climb one step at a time, not two.": "Tu peux grimper d'une marche à la fois, pas de deux.",
   "A crate with room behind it is pushed.": "S'il y a de la place derrière une caisse, tu la pousses.",

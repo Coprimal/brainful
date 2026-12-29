@@ -4,7 +4,7 @@
   "pegs.hole|empty hole": "leeres Loch",
   "pegs.left|{n} pegs left": "Noch {n} Steine",
   "pegs.leftOne|Just one peg left": "Nur noch ein Stein",
-  "pegs.dead|No way to finish from here. Undo or reset.": "Sackgasse. Zurücknehmen oder neu starten.",
+  "pegs.dead|No way to finish from here. Undo or reset.": "Sackgasse. Rückgängig oder neu starten.",
   "pegs.back|A single peg can't be left from there, so the hint went back.": "Von dort aus bleibt nie ein einzelner Stein übrig, deshalb ist der Tipp zurückgegangen.",
   "Jump a neighbor into the empty hole behind; it comes off.": "Spring über einen Nachbarstein ins leere Loch dahinter: Er kommt weg.",
   "It jumps up, down, left or right. Tap a ring to choose.": "Ein Stein springt nach oben, unten, links oder rechts. Tippe auf einen Ring.",

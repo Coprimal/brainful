@@ -4,7 +4,7 @@
   "pegs.hole|empty hole": "trou vide",
   "pegs.left|{n} pegs left": "Pions restants : {n}",
   "pegs.leftOne|Just one peg left": "Plus qu'un pion",
-  "pegs.dead|No way to finish from here. Undo or reset.": "D'ici, impossible de finir. Annule ou recommence.",
+  "pegs.dead|No way to finish from here. Undo or reset.": "Impasse. Annule ou recommence.",
   "pegs.back|A single peg can't be left from there, so the hint went back.": "De là, impossible de ne garder qu'un pion : l'indice est revenu en arrière.",
   "Jump a neighbor into the empty hole behind; it comes off.": "Saute par-dessus un voisin, dans le trou vide derrière lui : il est enlevé.",
   "It jumps up, down, left or right. Tap a ring to choose.": "Il saute vers le haut, le bas, la gauche ou la droite. Touche un anneau pour choisir.",

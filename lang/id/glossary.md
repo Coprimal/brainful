@@ -13,7 +13,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 - "tombol" is three things. A button of the site is named in quotes: Tekan "Periksa". A key of the keyboard is "tombol panah" or just its name. A button on a board is "tombol" with its color or its place.
 - Keys have the names on the caps that the page shows: Enter, Backspace, Space, Shift, Delete, Escape. Never "spasi".
 - A percent sign stands right behind its number (63%), as the code writes it. Digits are 0 to 9.
-- The line under a board that says the play is lost has room for one line: about 43 letters on a phone of 360 px or wider, two lines at 320 px: "Jalan buntu. Urungkan atau ulang dari awal."
+- The line under a board that says the play is lost has room for one line, about 39 letters on a phone of 320 px: "Jalan buntu. Urungkan atau mulai ulang."
 
 ## The site
 
@@ -121,7 +121,7 @@ A text that names one uses exactly these words, in quotes.
 | Start (the clock of the IQ test) | Mulai |
 | Go on | Lanjutkan |
 | Next / Back / Previous | Berikutnya / Kembali / Sebelumnya |
-| Got it / Replay | Mengerti / Putar ulang |
+| Got it / Replay | Mengerti / Ulangi |
 | Show me (a hint) | Tunjukkan |
 | Show / Hide | Tampilkan / Sembunyikan |
 | Show all | Lihat semua |
@@ -434,7 +434,7 @@ Up to about 9 letters, and only the first one is a capital (the name of a type k
 | you are here | kamu di sini |
 | Take the last step / move back | Urungkan langkah terakhir |
 | Take the last jump / turn / push / line back | Urungkan lompatan / putaran / dorongan / garis terakhir |
-| Undo or reset. | Urungkan atau ulang dari awal. |
+| Undo or reset. | Urungkan atau mulai ulang. |
 | No way to finish / No way to the exit / No way on from here. | Jalan buntu. |
 | No way on from there, so the hint went back a little. | Dari sana jalannya buntu, jadi petunjuk mundur sedikit. |
 | … so the hint went back to the start. | … jadi petunjuk kembali ke awal. |

@@ -1,8 +1,8 @@
 {
   "shadow.board|Shadows board. Arrow keys choose a tower, Enter adds a cube, a digit sets the height, Backspace takes one cube away.": "Spielfeld \"Schatten\". Die Pfeiltasten wählen einen Turm, Enter fügt einen Würfel hinzu, eine Ziffer legt die Höhe fest, Backspace nimmt einen Würfel weg.",
   "shadow.count|Cubes: {now} / {goal}": "Würfel: {now} / {goal}",
-  "shadow.over.one|Both shadows fit. Now do it with 1 cube fewer.": "Beide Schatten passen. Schaff es jetzt mit 1 Würfel weniger.",
-  "shadow.over.other|Both shadows fit. Now do it with {n} cubes fewer.": "Beide Schatten passen. Schaff es jetzt mit {n} Würfeln weniger.",
+  "shadow.over.one|Both shadows fit. Now do it with 1 cube fewer.": "Beide Schatten passen. Jetzt 1 Würfel weniger.",
+  "shadow.over.other|Both shadows fit. Now do it with {n} cubes fewer.": "Beide Schatten passen. Jetzt {n} Würfel weniger.",
   "shadow.at|Row {row}, column {col}: {h}.": "Zeile {row}, Spalte {col}: {h}.",
   "shadow.empty|stays empty": "bleibt leer",
   "shadow.wants|Its row wants {side}, its column {front}.": "Seine Zeile braucht {side}, seine Spalte {front}.",
