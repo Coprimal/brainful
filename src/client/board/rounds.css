@@ -69,10 +69,14 @@
 }
 
 @media (pointer: coarse) {
+  .rounds__marks {
+    gap: 14px;
+  }
+
   .rounds__mark::after {
     content: "";
     position: absolute;
-    inset: -9px -3px;
+    inset: -7px;
   }
 }
 

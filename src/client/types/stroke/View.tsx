@@ -366,6 +366,7 @@ export default function StrokeView(props: ViewProps) {
                   onFocus: () => setFocus(i),
                 })}
           >
+            <circle class="stroke-dot__hit" cx={p.x} cy={p.y} r={0.5} />
             <circle class="stroke-dot__ring" cx={p.x} cy={p.y} r={0.34} />
             <Spot at={p} />
           </g>

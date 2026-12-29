@@ -48,6 +48,15 @@
   line-height: 1;
 }
 
+@media (pointer: coarse) {
+  /* 40px to tap. A border, as the wrapped name would show in a padding */
+  .brand {
+    min-width: 40px;
+    height: 40px;
+    border-block: 4px solid transparent;
+  }
+}
+
 /* Site navigation: links in the bar; on a phone, tabs fixed at the bottom */
 .nav {
   display: flex;
@@ -128,6 +137,28 @@
   .nav__link:hover .nav__label {
     opacity: 1;
     transform: translate(-50%, 0);
+  }
+}
+
+/* No hover on a tablet: the name stands under the icon */
+@media (min-width: 721px) and (pointer: coarse) {
+  .nav__link {
+    flex-direction: column;
+    gap: 2px;
+    width: auto;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 var(--space-1);
+  }
+
+  .nav__label,
+  .nav__link:focus-visible .nav__label {
+    position: static;
+    padding: 0;
+    background: none;
+    color: inherit;
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -254,6 +285,41 @@
   }
 }
 
+/* The bar keeps its height: from its bottom edge, the end of the screen, a
+   link can be tapped up to 40px, so 3px above the bar */
+@media (min-width: 721px) and (pointer: coarse) {
+  .site-footer a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+  }
+
+  .site-footer a::after {
+    content: "";
+    position: absolute;
+    inset-block: -4px 0;
+    left: 50%;
+    width: max(100%, 40px);
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 720px) and (pointer: coarse) {
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  /* The link in it is as tall as a row */
+  .site-footer__in > :not(.site-footer__links) {
+    padding-block: 0;
+  }
+}
+
 .page {
   flex: 1 0 auto;
   width: 100%;
@@ -316,6 +382,12 @@
 @media (hover: hover) and (pointer: fine) {
   .back:hover {
     color: var(--ink);
+  }
+}
+
+@media (pointer: coarse) {
+  .back {
+    min-height: 40px;
   }
 }
 
@@ -830,6 +902,12 @@
   }
 }
 
+@media (max-width: 480px) and (pointer: coarse) {
+  .levels__create + .levels__help::after {
+    inset: -6px;
+  }
+}
+
 .levels__tools {
   display: flex;
   flex-wrap: wrap;
@@ -1233,6 +1311,19 @@ code {
   }
 }
 
+@media (pointer: coarse) {
+  /* :where, as the hint's own is absolute (level/shell.css) */
+  :where(.dialog__close) {
+    position: relative;
+  }
+
+  .dialog__close::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+}
+
 .dialog__body {
   display: flex;
   flex-direction: column;
@@ -1474,6 +1565,12 @@ code {
   font-weight: var(--weight-medium);
   font-variant-numeric: tabular-nums;
   text-decoration: none;
+}
+
+@media (pointer: coarse) {
+  .player__link {
+    min-height: 40px;
+  }
 }
 
 /* On a phone the button is only its icon beside the stars, else only text */
@@ -1752,4 +1849,10 @@ code {
 
 .switch input:checked::after {
   transform: translateX(16px);
+}
+
+@media (pointer: coarse) {
+  .switch {
+    min-height: 40px;
+  }
 }

@@ -239,6 +239,12 @@
   }
 }
 
+@media (pointer: coarse) {
+  .guide-tabs button {
+    height: 40px;
+  }
+}
+
 .guide-lesson {
   display: flex;
   flex-direction: column;

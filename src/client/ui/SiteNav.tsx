@@ -48,7 +48,7 @@ const tabOf = (path: string) => {
   return path.startsWith("/create/") ? "/create" : path;
 };
 
-/** Icons in the top bar, named on hover; on a phone, tabs at the bottom (a level has its tools there). */
+/** Icons in the top bar, named on hover (by touch, always); on a phone, tabs at the bottom (a level has its tools there). */
 export function SiteNav() {
   const t = useT();
   const location = useLocation();

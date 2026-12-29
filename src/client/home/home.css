@@ -119,6 +119,13 @@
   }
 }
 
+/* The switch leaves the button its 40px to tap */
+@media (max-width: 360px) and (pointer: coarse) {
+  .home__search-button {
+    margin-inline-end: var(--space-2);
+  }
+}
+
 @media (min-width: 560px) {
   .home__types {
     flex-wrap: nowrap;
@@ -160,6 +167,16 @@
 @media (hover: hover) and (pointer: fine) {
   a.more:hover {
     color: var(--ink);
+  }
+}
+
+/* The title gets no taller */
+@media (pointer: coarse) {
+  a.more {
+    justify-content: flex-end;
+    min-width: 40px;
+    min-height: 40px;
+    margin-block: calc(var(--space-2) * -1);
   }
 }
 

@@ -59,6 +59,18 @@
   opacity: 0.13;
 }
 
+/* All the room of an arrow, for a finger */
+.shift-press .shift-press__hit {
+  fill: none;
+  pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  .shift-board[data-state="play"] .shift-press__hit {
+    pointer-events: fill;
+  }
+}
+
 /* The cell the keys are on */
 .shift-frame {
   fill: none;

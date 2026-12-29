@@ -86,10 +86,18 @@
 }
 
 @media (pointer: coarse) {
+  .matrix__top {
+    max-width: max(calc(var(--cell) * 3.1), 286px);
+  }
+
+  .matrix__marks {
+    gap: 14px;
+  }
+
   .matrix__mark::after {
     content: "";
     position: absolute;
-    inset: -9px -3px;
+    inset: -7px;
   }
 }
 

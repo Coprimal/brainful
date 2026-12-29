@@ -40,6 +40,18 @@
   fill: var(--board-path-2);
 }
 
+/* For a finger; dots are at least 1 apart */
+.stroke-dot__hit {
+  fill: none;
+  pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  .stroke-board[data-state="play"] .stroke-dot__hit {
+    pointer-events: fill;
+  }
+}
+
 /* The dot under the mouse, and the one the keyboard is on */
 .stroke-dot__ring {
   fill: transparent;

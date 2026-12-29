@@ -121,6 +121,35 @@
   font-weight: var(--weight-semibold);
 }
 
+/* No 40px fit around the name alone: a tap on the whole title block opens its
+   link. The difficulty lies under that; a chip with a tip lies above it, never
+   in the first 40px. */
+@media (pointer: coarse) {
+  .shell__title {
+    position: relative;
+  }
+
+  a.shell__type::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    min-width: 40px;
+    height: 40px;
+    transform: translateY(-50%);
+  }
+
+  .shell__chips [data-tip] {
+    z-index: 1;
+  }
+
+  .shell__chips > :not([data-tip]) {
+    justify-content: center;
+    min-width: 40px;
+  }
+}
+
 /* A player's level: its title over its maker, both cut before anything else
    gives way. On one row at every width, so the board stays where it is. */
 .shell__bar-row:has(> .shell__made) {

@@ -153,6 +153,31 @@
   }
 }
 
+/* The same without a hover, once a tap opened it (tip.ts). No more specific
+   than above, for the rules that place some of them. A long one wraps, or it
+   is wider than a phone. */
+@media (hover: none) {
+  :where([data-tip-open])[data-tip]::before {
+    content: attr(data-tip) / "";
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+    z-index: 2;
+    width: max-content;
+    max-width: 200px;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-tight);
+    pointer-events: none;
+    transform: translate(-50%, 0);
+    animation: fade-in var(--dur-fast) var(--ease-out);
+  }
+}
+
 /* Chip (badge) */
 .chip {
   display: inline-flex;
