@@ -323,10 +323,10 @@
   align-self: flex-start;
 }
 
-/* Too many languages for one row */
+/* Too many languages for one row; "Bahasa Indonesia" is 122px wide */
 .prefs__part .prefs__languages {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
   align-self: stretch;
 }
 

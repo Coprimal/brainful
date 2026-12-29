@@ -54,6 +54,7 @@
 .inkg-far svg {
   width: 100%;
   max-width: 288px;
+  overflow: visible; /* the first day may be wider than its picture */
 }
 
 /* The day over its picture, there once that one starts */

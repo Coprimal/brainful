@@ -452,6 +452,21 @@
   }
 }
 
+/* The six Russian words need 355px at that size: smaller, and each as wide as
+   it is, so that what is left goes between them */
+@media (max-width: 359px) {
+  .shell__actions:lang(ru) {
+    grid-auto-columns: auto;
+    justify-content: stretch;
+  }
+
+  .shell__actions:lang(ru) .btn {
+    padding: 0;
+    font-size: 0.625rem;
+    letter-spacing: -0.03em;
+  }
+}
+
 /* Tablets: the same, with the toolbar under the board. A phone held sideways
    is lower than 500px and has no room to share out */
 @media (min-width: 561px) and (min-height: 500px) and (pointer: coarse) {

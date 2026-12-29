@@ -82,6 +82,14 @@
   white-space: nowrap;
 }
 
+/* The words of most languages are wider than a sixth of a narrow phone */
+@media (max-width: 360px) {
+  .maze-edit__tools
+    .modes__item:not(:lang(en), :lang(ar), :lang(ko), :lang(zh)) {
+    font-size: 0.625rem;
+  }
+}
+
 /* Two lines high, whatever it says */
 .maze-edit__text {
   display: grid;

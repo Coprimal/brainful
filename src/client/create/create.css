@@ -366,6 +366,13 @@ html:has(.edit__top) {
   gap: var(--space-3);
 }
 
+/* With long words both sides are as wide as the screen */
+@media (max-width: 359px) {
+  .size {
+    gap: var(--space-1);
+  }
+}
+
 /* The number keeps its room, so the buttons stay under the finger */
 .size__value {
   min-width: 28px;

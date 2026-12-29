@@ -47,3 +47,8 @@
   background: var(--subtle);
   font-size: var(--text-xs);
 }
+
+/* The day's number stands beside the stars' there, with no word between them */
+html[dir="rtl"] .earn__goal {
+  gap: var(--space-2);
+}

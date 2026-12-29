@@ -368,9 +368,19 @@
     content: attr(data-tip) / "";
     position: static;
     order: 1;
+    min-width: 0; /* a word wider than the tile stays in its middle */
     font-size: 0.6875rem;
     line-height: 1.2;
     text-align: center;
+  }
+
+  /* Our own names are written to fit; other languages have longer words, which
+     take the tile's whole width before they break */
+  .boards__type[data-tip]:not(:lang(en), :lang(vi))::before {
+    max-width: 68px;
+    hyphens: auto;
+    hyphenate-limit-chars: 9 3 3;
+    overflow-wrap: break-word;
   }
 }
 
@@ -385,9 +395,9 @@
   background: var(--sky-50);
 }
 
+/* Never narrower than its longest word: what stands beside it takes two lines */
 .boards__say {
   flex: 1;
-  min-width: 0;
 }
 
 .boards__hide {

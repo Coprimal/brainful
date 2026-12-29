@@ -1065,6 +1065,8 @@
 /* The words take the free room, so both buttons sit together at the end */
 .banner__in p {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere; /* or a long word makes every page wider */
 }
 
 /* Styleguide */
@@ -1816,6 +1818,13 @@ code {
 .public__types span {
   flex: 1;
   min-width: 0;
+}
+
+/* Our own names are written to fit; other languages have longer words */
+.public__types span:not(:lang(en), :lang(vi)) {
+  hyphens: auto;
+  hyphenate-limit-chars: 9 3 3;
+  overflow-wrap: anywhere;
 }
 
 .public__types b {

@@ -29,6 +29,13 @@
   justify-content: space-between;
 }
 
+/* A long word takes two lines, not the next tile's room */
+.iq-stats dt {
+  hyphens: auto;
+  hyphenate-limit-chars: 10 3 3;
+  overflow-wrap: anywhere;
+}
+
 .iq-stats__margin {
   color: var(--muted);
   font-size: var(--text-xs);

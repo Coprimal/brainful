@@ -300,6 +300,15 @@
   font-weight: var(--weight-medium);
 }
 
+/* Our own names are written to fit; other languages have longer words, which
+   take the card's padding too before they break */
+.tcard__name:not(:lang(en), :lang(vi)) {
+  max-width: calc(100% + 2 * var(--space-2));
+  hyphens: auto;
+  hyphenate-limit-chars: 9 3 3;
+  overflow-wrap: break-word;
+}
+
 .tcard__count {
   display: inline-flex;
   align-items: center;

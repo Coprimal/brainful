@@ -65,6 +65,19 @@
   font-weight: var(--weight-medium);
 }
 
+/* The longest words would lie on the names beside them. Only those: `balance`
+   breaks every word that may have a hyphen. */
+@media (max-width: 359px) {
+  .badges__name {
+    hyphens: auto;
+    hyphenate-limit-chars: 14 3 3;
+  }
+
+  .badges__name:lang(ja) {
+    overflow-wrap: anywhere;
+  }
+}
+
 .badges__count {
   font-variant-numeric: tabular-nums;
 }
