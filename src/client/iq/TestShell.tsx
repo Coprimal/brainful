@@ -10,6 +10,7 @@ import type { VerifyResult } from "../../core/types/common.ts";
 import { useBoardTheme } from "../admin.ts";
 import { HelpDialog } from "../help/HelpDialog";
 import { useLocale, useT } from "../i18n";
+import { useFit } from "../level/fit.ts";
 import { usePageKeys } from "../level/page-keys.ts";
 import { ResetDialog } from "../level/ResetDialog";
 import { clientType } from "../types/registry";
@@ -97,6 +98,7 @@ export function TestShell(props: Props) {
   const asks = phase.is === "round" && phase.asks;
   const outcome = phase.is === "closed" ? phase.outcome : undefined;
   usePageKeys(boardRef, isPlay);
+  useFit(boardRef, `${n}.${board.key}`, { isDone: !isPlay });
 
   const reset = () => {
     setResetKey((k) => k + 1);

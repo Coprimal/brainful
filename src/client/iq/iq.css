@@ -260,6 +260,21 @@
     padding-bottom: calc(124px + env(safe-area-inset-bottom));
   }
 
+  /* The room for the boards, as in shell.css, over both */
+  .shell.iq .shell__board {
+    --fit-h: calc(
+      (
+        100svh -
+        var(--stage-top) -
+        124px -
+        env(safe-area-inset-bottom) -
+        var(--fit-rest)
+      ) /
+      var(--fit-n)
+    );
+    --fit-max-h: none;
+  }
+
   .iq__say {
     position: fixed;
     right: 0;

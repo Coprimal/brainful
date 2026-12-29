@@ -790,3 +790,51 @@
   left: auto;
   translate: 50% 0; /* cancels the centring */
 }
+
+/* No tooltip under a finger: what no sign says stands there in words, the flag
+   and, in a player's level, the type's art */
+@media (pointer: coarse) {
+  .shell:not(.iq) .shell__bar-row > .btn:last-child,
+  a.shell__art {
+    align-items: center;
+    gap: 2px;
+    width: auto;
+    min-width: 40px;
+    margin-inline-end: 0;
+  }
+
+  .shell:not(.iq) .shell__bar-row > .btn[data-tip]:last-child::before,
+  a.shell__art[data-tip]::before {
+    content: attr(data-tip) / "";
+    position: static;
+    order: 1;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: 0.6875rem;
+    font-weight: var(--weight-medium);
+    line-height: 1.2;
+    white-space: nowrap;
+    translate: none;
+  }
+
+  a.shell__art {
+    flex-direction: column;
+    justify-content: center;
+    min-height: 40px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a.shell__art svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 560px) and (pointer: coarse) {
+  .shell:not(.iq) .shell__bar-row > .btn:last-child {
+    flex-direction: column;
+    margin-inline-end: calc(var(--space-2) * -1);
+  }
+}
