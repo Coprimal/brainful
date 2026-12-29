@@ -24,6 +24,7 @@
     "lang:list": "node scripts/lang-list.ts",
     "levels:check": "node scripts/check-levels.ts",
     "levels:export": "node scripts/export-levels.ts",
+    "levels:generate": "node scripts/generate-levels.ts",
     "levels:load": "node scripts/load-levels.ts",
     "levels:stamp": "node scripts/stamp-levels.ts",
     "levels:verdicts": "node scripts/list-verdicts.ts",
