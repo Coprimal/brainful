@@ -219,11 +219,11 @@ export default function FlagsView(props: ViewProps) {
 
   return (
     <div class="flags" data-show={d.show}>
-      <div class="flags-top">
+      <div class="flags-top" dir="auto">
         <span class="flags-bar" aria-hidden="true">
           <span style={{ transform: `scaleX(${n / all})` }} />
         </span>
-        <span class="flags-count" aria-hidden="true">
+        <span class="flags-count" dir="ltr" aria-hidden="true">
           {n} / {all}
         </span>
         <span class="sr-only">

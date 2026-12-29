@@ -4,6 +4,11 @@
   flex: none;
 }
 
+/* Where one reads from right to left, but not in what stays left to right */
+html[dir="rtl"] .icon[data-turns]:not([dir="ltr"] *) {
+  scale: -1 1;
+}
+
 /* Button: 36px (md) / 32px (sm); a coarse pointer gets a 44px hit area from ::after */
 .btn {
   position: relative;
@@ -210,7 +215,7 @@
 /* On the lower corner of an art tile; the tile is its positioned parent */
 .corner-3d {
   position: absolute;
-  right: -8px;
+  inset-inline-end: -8px;
   bottom: -5px;
   display: flex;
 }
@@ -254,10 +259,10 @@
   white-space: nowrap;
 }
 
-/* Toast: bottom-right, stacks upward; full width minus margins on narrow screens */
+/* Toast: in the bottom corner where lines end, stacks upward; full width minus margins on narrow screens */
 .toaster {
   position: fixed;
-  right: max(var(--space-4), env(safe-area-inset-right));
+  inset-inline-end: max(var(--space-4), env(safe-area-inset-right));
   bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
   z-index: 100;
   display: flex;
@@ -270,7 +275,7 @@
 
 @media (max-width: 480px) {
   .toaster {
-    left: max(var(--space-4), env(safe-area-inset-left));
+    inset-inline-start: max(var(--space-4), env(safe-area-inset-left));
     width: auto;
   }
 }
@@ -316,7 +321,7 @@
 .menu__panel {
   position: absolute;
   top: calc(100% + var(--space-1));
-  right: 0;
+  inset-inline-end: 0;
   z-index: 60;
   min-width: 160px;
   /* A long list below the top bar of a low screen */
@@ -330,6 +335,10 @@
   box-shadow: var(--shadow-md);
   transform-origin: top right;
   animation: menu-in var(--dur-fast) var(--ease-out) both;
+}
+
+html[dir="rtl"] .menu__panel {
+  transform-origin: top left;
 }
 
 @keyframes menu-in {

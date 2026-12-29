@@ -102,7 +102,7 @@ export function Goal({
 }) {
   return (
     <div class="sums__goal">
-      <p class="sums__target">
+      <p class="sums__target" dir="auto">
         <span class="sums__target-label">{label}</span>
         <strong class="sums__target-num">{target}</strong>
       </p>

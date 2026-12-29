@@ -22,7 +22,8 @@ export function GuideTabs({
   const tabs = useRef<HTMLDivElement>(null);
   /** The arrow keys go through the tabs, around the ends. */
   const onKeyDown = (e: KeyboardEvent) => {
-    const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    const right = document.documentElement.dir === "rtl" ? -1 : 1;
+    const by = { ArrowLeft: -right, ArrowRight: right }[e.key];
     if (!by || e.altKey || e.ctrlKey || e.metaKey) return;
     e.preventDefault();
     const next = (on + by + names.length) % names.length;

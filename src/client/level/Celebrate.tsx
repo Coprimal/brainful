@@ -67,7 +67,7 @@ export function Celebrate({
               <span class="celebrate__bonuses">
                 {BONUSES.filter((k) => earned[k] > 0).map((k) => (
                   <span key={k}>
-                    {t(`bonus.${k}`)} +{earned[k]}
+                    {t(`bonus.${k}`)} <bdi>+{earned[k]}</bdi>
                   </span>
                 ))}
               </span>

@@ -5,7 +5,7 @@ import { type Badge, badgeCounts } from "../../core/economy/badges.ts";
 import { byLatest } from "../../core/economy/latest.ts";
 import { openSignIn } from "../account/SignIn";
 import { useAdmin, useAdminAnswer } from "../admin.ts";
-import { addMessages, type Language, useLanguage, useT } from "../i18n";
+import { addMessages, useLanguage, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import { useLevels } from "../level/useLevels.ts";
 import { useGame, useMe } from "../store/game.ts";
@@ -258,7 +258,7 @@ function Group({
 }
 
 /** "Dec 24", with the year when it is another one. */
-function dayOf(at: number, language: Language): string {
+function dayOf(at: number, language: string): string {
   const date = new Date(at);
   const thisYear = date.getFullYear() === new Date().getFullYear();
   return date.toLocaleDateString(language, {

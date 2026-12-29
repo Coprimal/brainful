@@ -184,7 +184,7 @@ export function BoardRows({
           <span class="board__rank">{row.rank}</span>
           <Avatar id={row.avatar} />
           <span class="board__name" data-anonymous={!row.nickname || undefined}>
-            {shownName(row, t)}
+            <bdi>{shownName(row, t)}</bdi>
             {isMine(row, mine) && <span class="chip">{t("boards.you")}</span>}
           </span>
           <BoardValue name={name} value={row.value} />
@@ -221,14 +221,14 @@ function Podium({
             <Avatar id={row.avatar} size={row.rank === 1 ? 52 : 40} />
           </span>
           {isMine(row, mine) && <span class="chip">{t("boards.you")}</span>}
-          <span class="podium__who" data-tip={shownName(row, t)}>
+          <bdi class="podium__who" data-tip={shownName(row, t)}>
             <span
               class="podium__name"
               data-anonymous={!row.nickname || undefined}
             >
               {shownName(row, t)}
             </span>
-          </span>
+          </bdi>
           <BoardValue name={name} value={row.value} />
           <span class="podium__step">{row.rank}</span>
         </li>

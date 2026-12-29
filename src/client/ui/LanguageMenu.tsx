@@ -6,6 +6,7 @@ import {
   usePicked,
   useT,
 } from "../i18n";
+import { intlTag } from "../locales";
 import { Menu } from "./Menu";
 import { toast } from "./Toast";
 
@@ -27,7 +28,7 @@ export function LanguageMenu() {
       icon="globe"
       text={LANGUAGES.find(({ code }) => code === picked)?.short}
       label={t("nav.language")}
-      busy={picked !== useLanguage()}
+      busy={intlTag(picked) !== useLanguage()}
       items={LANGUAGES.map(({ code, name }) => ({
         key: code,
         text: name,

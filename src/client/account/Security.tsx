@@ -418,7 +418,7 @@ export function Security({ me }: { me: Me }) {
     return (
       <li key={id} class="ways__row">
         <span class="ways__text">
-          {name}
+          <bdi>{name}</bdi>
           <span class="note">{t("ways.added", { date })}</span>
         </span>
         {removing(id) ? (

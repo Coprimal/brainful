@@ -431,7 +431,7 @@ export default function MinesView(props: ViewProps) {
         />
       </div>
       {!review && !solved && (
-        <div class="mines__switch">
+        <div class="mines__switch" dir="auto">
           <span id="mines-tap">{t("mines.tap")}</span>
           <fieldset aria-labelledby="mines-tap">
             {[false, true].map((on) => (

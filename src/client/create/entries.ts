@@ -1,6 +1,7 @@
 import { REPORT_REASONS, type ReportReason } from "../../core/creation.ts";
 import type { Difficulty } from "../../core/level.ts";
 import { api } from "../api.ts";
+import { plain } from "../i18n.ts";
 import { isRecord } from "../store/guest.ts";
 import type { ClientType } from "../types/registry.ts";
 import { creationsPath, draftsClosing } from "./draft.ts";
@@ -72,7 +73,7 @@ export async function newLevel(
 ): Promise<unknown> {
   // The list as it is now: the page's may be older.
   const [{ blank }, all] = await Promise.all([editor(), fetchEntries(player)]);
-  const title = nextUntitled(titlesOf(all), word);
+  const title = nextUntitled(titlesOf(all), plain(word));
   const body = { type, title, doc: { level: blank() } };
   return api("POST", creationsPath(player), body);
 }
@@ -89,9 +90,10 @@ export async function copyLevel(
   await draftsClosing(); // its last edit belongs in the copy
   const all = await fetchEntries(player);
   const title = all.find((e) => e.id === id)?.title ?? shown;
+  const untitled = plain(word);
   const body =
-    untitledNumber(title, word) === undefined
+    untitledNumber(title, untitled) === undefined
       ? {}
-      : { title: nextUntitled(titlesOf(all), word) };
+      : { title: nextUntitled(titlesOf(all), untitled) };
   return api("POST", creationsPath(player, `/${id}/copy`), body);
 }

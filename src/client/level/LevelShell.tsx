@@ -132,16 +132,16 @@ export function ShellTopBar(props: TopBarProps) {
           ))}
         {props.by ? (
           <span class="shell__made">
-            <span class="shell__made-title">{props.label}</span>
+            <bdi class="shell__made-title">{props.label}</bdi>
             <span class="shell__made-by">
               {chips}
               <span>{props.by.before}</span>
               {props.by.href ? (
-                <a class="shell__author" href={props.by.href}>
+                <a class="shell__author" href={props.by.href} dir="auto">
                   {props.by.name}
                 </a>
               ) : (
-                <span>{props.by.name}</span>
+                <bdi>{props.by.name}</bdi>
               )}
             </span>
           </span>
@@ -159,7 +159,7 @@ export function ShellTopBar(props: TopBarProps) {
                 <LevelNo no={props.no} />
               ) : (
                 props.typeName !== undefined &&
-                props.label && <span class="level-no">{props.label}</span>
+                props.label && <bdi class="level-no">{props.label}</bdi>
               )}
             </div>
             <div class="shell__chips">{chips}</div>
@@ -749,6 +749,7 @@ export function LevelShell({
         <div
           ref={boardRef}
           class="shell__board"
+          dir="ltr" // a board is not mirrored, nor are its arrow keys
           data-board-theme={theme ?? undefined}
           data-hidden={timeUp ? "" : undefined}
           inert={timeUp}

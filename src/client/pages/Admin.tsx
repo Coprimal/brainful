@@ -134,7 +134,8 @@ export function Admin() {
 
   const canLeave = setUp !== undefined && !local;
   return (
-    <section class="page-body admin has-aside">
+    // In English or Vietnamese whatever the page's language, so left to right
+    <section class="page-body admin has-aside" dir="ltr">
       <TabTitle text={t("admin.title")} />
       <h1 class="page-title">{t("admin.title")}</h1>
       {setUp === undefined && !admin && (

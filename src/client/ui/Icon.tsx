@@ -181,6 +181,9 @@ const PATHS = {
 
 export type IconName = keyof typeof PATHS;
 
+/** These point along the line, and an Arabic question mark is one turned: ui.css. */
+const TURNS: IconName[] = ["back", "next", "send", "sign-out", "help"];
+
 /** Every icon, for the styleguide. */
 export const ICON_NAMES = Object.keys(PATHS) as IconName[];
 
@@ -215,6 +218,7 @@ export function Icon({
       role={title ? "img" : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : "true"}
+      data-turns={TURNS.includes(name) || undefined}
       focusable="false"
     >
       <path d={PATHS[name]} />

@@ -19,7 +19,7 @@ function Demo({ t }: GuideProps) {
     <div class="cardsg">
       {/* Room beside the rules: the check hides no card there */}
       <span class="cardsg__check" data-check-at />
-      <ul class="cardsg__rules">
+      <ul class="cardsg__rules" dir="auto">
         {d.rules.map((rule, i) => (
           <li key={i}>{sentence(rule, t)}</li>
         ))}

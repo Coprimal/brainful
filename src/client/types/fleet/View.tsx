@@ -370,7 +370,7 @@ export default function FleetView(props: ViewProps) {
           ) : null,
         )}
       </Grid>
-      <div class="fleet__list">
+      <div class="fleet__list" dir="auto">
         <span>{t("fleet.list")}</span>
         <ul>
           {data.ships.map((n, k) => (

@@ -259,7 +259,7 @@ export default function RecallView(props: ViewProps) {
       style={`--recall-w:${cell * size}px`}
       onKeyDown={onKeyDown}
     >
-      <div class="recall__top">
+      <div class="recall__top" dir="auto">
         <span class="recall__round">
           {t("recall.round", {
             n: `${play.round + 1}`,

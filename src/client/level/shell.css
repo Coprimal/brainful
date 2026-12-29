@@ -553,7 +553,7 @@
 .hint__balance {
   position: absolute;
   top: var(--space-3);
-  left: var(--space-3);
+  inset-inline-start: var(--space-3);
   padding: 2px var(--space-2);
   border-radius: var(--radius-full);
   background: var(--surface);
@@ -564,7 +564,7 @@
 .hint__close {
   position: absolute;
   top: var(--space-3);
-  right: var(--space-3);
+  inset-inline-end: var(--space-3);
 }
 
 .hint__bulb {
@@ -704,7 +704,6 @@
 
 /* Its tooltip ends at the button's end, to stay inside a narrow window */
 .shell__bar-row > .btn[data-tip]:last-child::before {
-  right: 0;
-  left: auto;
+  inset-inline: auto 0;
   translate: 50% 0; /* cancels the centring */
 }

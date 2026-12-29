@@ -2,6 +2,8 @@ import { useEffect, useState } from "preact/hooks";
 import type { LocaleText } from "../core/level.ts";
 import {
   addressesOf,
+  dirOf,
+  intlTag,
   isLocale,
   LANGUAGES,
   type Language,
@@ -138,6 +140,7 @@ async function show(language: Language): Promise<void> {
   }
   shown = { language, words };
   document.documentElement.lang = language;
+  document.documentElement.dir = dirOf(language);
   tell();
 }
 
@@ -183,8 +186,8 @@ function useNow<T>(read: () => T): T {
   return value;
 }
 
-/** The page's language: for dates, numbers and the alphabet. */
-export const useLanguage = (): Language => useNow(() => shown).language;
+/** The page's language, for `Intl`: dates, numbers and the alphabet. */
+export const useLanguage = (): string => intlTag(useNow(() => shown).language);
 
 /** The language chosen, from the click on: for a list to choose from. */
 export const usePicked = (): Language => useNow(() => picked);
@@ -204,6 +207,30 @@ export type Translate = (
   params?: Readonly<Record<string, string | number>>,
 ) => string;
 
+// Unicode's marks around a run of text with a direction of its own, which
+// nobody sees: LTR, RTL, or the one of its first letter (AUTO).
+const [LTR, RTL, AUTO, END] = ["\u2066", "\u2067", "\u2068", "\u2069"];
+
+/** Without the marks: for a text that leaves the page, to be stored or sent. */
+export const plain = (text: string): string =>
+  text.replace(/[\u2066-\u2069]/g, "");
+
+/** A number with its signs, as a board has them: "#2", "5+", "87%", "2 × 3". */
+const NUMBER =
+  /(?:(^|[^\p{L}\d])([#+×−-]))?(\d+(?:[.,:]\d+)*(?: ?[+×/–−-] ?\d+(?:[.,:]\d+)*)*[%°+]?)/gu;
+
+/**
+ * Each line of a text as a run of its own direction, for a language that reads
+ * from right to left. So a text still in English keeps its full stop at its
+ * end, and one in Arabic reads right on a board too, which stays left to right.
+ */
+const asRuns = (text: string, dir: string): string =>
+  text
+    .replace(NUMBER, (all, before = "", sign = "", number: string) =>
+      sign || /\D/.test(number) ? `${before}${LTR}${sign}${number}${END}` : all,
+    )
+    .replace(/.+/g, (line) => `${dir}${line}${END}`);
+
 /** English where there is no translation; a key only when nobody added it. */
 export const translator =
   ({ language, words }: Shown): Translate =>
@@ -216,9 +243,16 @@ export const translator =
       : addressesOf({ en, vi }, isKey ? text : undefined)
           .map((address) => words[address])
           .find(Boolean);
-    return (said ?? en).replace(/\{(\w+)\}/g, (match, name: string) =>
-      params && Object.hasOwn(params, name) ? String(params[name]) : match,
-    );
+    const isRtl = dirOf(language) === "rtl";
+    const filled = (said ?? en).replace(/\{(\w+)\}/g, (match, name: string) => {
+      if (!params || !Object.hasOwn(params, name)) return match;
+      const value = String(params[name]);
+      // A name, such as a player's: one from here has its marks already.
+      return isRtl && /\p{L}/u.test(value) && plain(value) === value
+        ? `${AUTO}${value}${END}`
+        : value;
+    });
+    return isRtl ? asRuns(filled, said ? RTL : LTR) : filled;
   };
 
 /** The translate function of the page's language; re-renders on a switch. */

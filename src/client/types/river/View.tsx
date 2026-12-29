@@ -375,7 +375,7 @@ export default function RiverView(props: ViewProps) {
         </svg>
       </div>
       {d.unsafe.length > 0 && (
-        <div class="river__pairs">
+        <div class="river__pairs" dir="auto">
           <span>{t("river.pairs")}</span>
           <ul>
             {d.unsafe.map((pair) => (

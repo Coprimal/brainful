@@ -1,5 +1,5 @@
 import { BOARD_TESTS, BOARD_WEEKS, rangeOf } from "../../core/iq.ts";
-import { type Language, useLanguage, useT } from "../i18n";
+import { useLanguage, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import { Icon } from "../ui/Icon";
 import { useNextOn } from "./next.ts";
@@ -13,7 +13,7 @@ type Ready = Extract<IqState, { kind: "ready" }>;
 const SHOWN = 26;
 
 /** As the weeks of the test: in UTC. `dated`: with a year that is not this one. */
-function dateOf({ at }: PastTest, language: Language, dated = false): string {
+function dateOf({ at }: PastTest, language: string, dated = false): string {
   const date = new Date(at);
   const old = date.getUTCFullYear() !== new Date().getUTCFullYear();
   return date.toLocaleDateString(language, {
@@ -66,10 +66,12 @@ function Past({ state: { history, average, trend } }: { state: Ready }) {
               : t("iq.averageNone", { n: String(BOARD_WEEKS) })}
           </dt>
           <dd>
-            {average ? `${average.score}%` : "–"}
-            {average && (
-              <span class="iq-stats__margin"> ± {average.margin}</span>
-            )}
+            <bdi>
+              {average ? `${average.score}%` : "–"}
+              {average && (
+                <span class="iq-stats__margin"> ± {average.margin}</span>
+              )}
+            </bdi>
           </dd>
         </div>
         <div class="stats__item">
@@ -96,7 +98,10 @@ function Past({ state: { history, average, trend } }: { state: Ready }) {
   );
 }
 
-/** Only for the eye: `Numbers` has the same for everyone. */
+/**
+ * Only for the eye: `Numbers` has the same for everyone. Its time runs from
+ * left to right in every language; its words read as theirs do.
+ */
 function Chart({ tests }: { tests: PastTest[] }) {
   const t = useT();
   const language = useLanguage();
@@ -108,8 +113,13 @@ function Chart({ tests }: { tests: PastTest[] }) {
   const hasLine = line.length > 1;
   const ends = tests.length > 1 ? [tests[0], tests[tests.length - 1]] : tests;
   return (
-    <div class="iq-chart" style={{ "--n": tests.length }} aria-hidden="true">
-      <ul class="iq-chart__legend">
+    <div
+      class="iq-chart"
+      style={{ "--n": tests.length }}
+      dir="ltr"
+      aria-hidden="true"
+    >
+      <ul class="iq-chart__legend" dir="auto">
         <li>
           <span class="iq-chart__dot" />
           {t("iq.legendScore")}
@@ -170,7 +180,9 @@ function Chart({ tests }: { tests: PastTest[] }) {
       </div>
       <div class="iq-chart__dates">
         {ends.map((test) => (
-          <span key={test.at}>{dateOf(test, language)}</span>
+          <span key={test.at} dir="auto">
+            {dateOf(test, language)}
+          </span>
         ))}
       </div>
     </div>
@@ -197,7 +209,9 @@ function Numbers({ tests }: { tests: PastTest[] }) {
             <tr key={test.at}>
               <th scope="row">{dateOf(test, language, true)}</th>
               <td>{test.score}%</td>
-              <td>{rangeText(test)}</td>
+              <td>
+                <bdi>{rangeText(test)}</bdi>
+              </td>
               <td>{test.average === null ? "–" : `${test.average}%`}</td>
             </tr>
           ))}

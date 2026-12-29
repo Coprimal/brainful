@@ -57,6 +57,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  direction: ltr;
 }
 
 .lgtg-board {
@@ -68,7 +69,7 @@
   position: relative;
   font-size: var(--text-xs);
   line-height: var(--leading-tight);
-  text-align: left;
+  text-align: start;
 }
 
 /* A tap target: clear, with the game's soft hover tint while pressed */

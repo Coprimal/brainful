@@ -129,6 +129,8 @@ export async function pictureOf(ratio: Ratio, shown: Shown): Promise<Blob> {
   if (!c) throw new Error("no canvas");
 
   const css = getComputedStyle(document.documentElement);
+  // Safari reads the marks of a run (i18n.ts) on the page, but not in a canvas
+  c.direction = css.direction as CanvasDirection;
   const color = (name: string) => css.getPropertyValue(`--${name}`).trim();
   const family = css.getPropertyValue("--font-sans");
   const font = (weight: number, size: number) =>
@@ -244,7 +246,7 @@ export async function pictureOf(ratio: Ratio, shown: Shown): Promise<Blob> {
   line(shown.of, text.x, text.of, 600, 50, color("ink"));
 
   // One dot per puzzle, in the colors of the test's own (iq.css)
-  const gap = 46;
+  const gap = css.direction === "rtl" ? -46 : 46;
   shown.outcomes.forEach((outcome, i) => {
     c.fillStyle = color(
       outcome === 0 ? "navy-200" : outcome === 1 ? "mint" : "success",

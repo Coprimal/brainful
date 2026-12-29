@@ -11,7 +11,10 @@ import type { LocaleText } from "../core/level.ts";
 export const LOCALES = ["en", "vi"] as const;
 export type Locale = (typeof LOCALES)[number];
 
-/** `name` is shown in the language itself, `short` on the button of the menu. */
+/**
+ * `name` is shown in the language itself, `short` on the button of the menu;
+ * `dir` is there when it reads from right to left.
+ */
 export const LANGUAGES = [
   { code: "en", name: "English", short: "EN" },
   { code: "vi", name: "Tiếng Việt", short: "VI" },
@@ -23,13 +26,21 @@ export const LANGUAGES = [
   { code: "nl", name: "Nederlands", short: "NL" },
   { code: "pt", name: "Português", short: "PT" },
   { code: "ru", name: "Русский", short: "RU" },
-  { code: "ar", name: "العربية", short: "AR" },
+  { code: "ar", name: "العربية", short: "AR", dir: "rtl" },
   { code: "ja", name: "日本語", short: "JA" },
   { code: "ko", name: "한국어", short: "KO" },
   { code: "zh-Hans", name: "简体中文", short: "简" },
   { code: "zh-Hant", name: "繁體中文", short: "繁" },
 ] as const;
 export type Language = (typeof LANGUAGES)[number]["code"];
+
+/** The way a language reads, which the whole page follows but the boards. */
+export const dirOf = (language: Language): "ltr" | "rtl" =>
+  LANGUAGES.some((l) => l.code === language && "dir" in l) ? "rtl" : "ltr";
+
+/** For `Intl`: the digits are 0 to 9 in Arabic too, in every browser. */
+export const intlTag = (language: Language): string =>
+  language === "ar" ? "ar-u-nu-latn" : language;
 
 export const isLocale = (value: unknown): value is Locale =>
   LOCALES.includes(value as Locale);

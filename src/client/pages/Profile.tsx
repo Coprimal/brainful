@@ -65,7 +65,7 @@ export function Profile() {
             <Avatar id={me?.avatar ?? ""} size={80} />
           </span>
           <h1 class="page-title">
-            {me?.nickname ?? (admin ? "Admin" : t("profile.guest"))}
+            <bdi>{me?.nickname ?? (admin ? "Admin" : t("profile.guest"))}</bdi>
           </h1>
           <Button
             variant="secondary"

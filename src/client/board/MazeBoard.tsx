@@ -287,7 +287,7 @@ export function HeldKeys({ play }: { play: MazePlay }) {
   if (keys.length === 0) return null;
   const held = keys.filter((k) => (state.held & (1 << k)) !== 0).length;
   return (
-    <div class="maze__held">
+    <div class="maze__held" dir="auto">
       <span class="maze__held-label" aria-hidden="true">
         {t("maze.keys")}
       </span>

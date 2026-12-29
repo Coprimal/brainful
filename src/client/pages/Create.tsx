@@ -327,7 +327,9 @@ function Made({
         {Art && <Art size={48} />}
       </span>
       <div class="shop__text">
-        <h3 class="made__title">{title}</h3>
+        <h3 class="made__title">
+          <bdi>{title}</bdi>
+        </h3>
         <p class="note made__what">
           {type ? t(type.name) : entry.type} · {date}
           {entry.difficulty && <DifficultyChip difficulty={entry.difficulty} />}

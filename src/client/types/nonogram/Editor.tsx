@@ -174,6 +174,7 @@ export default function NonogramEditor({
       {/* biome-ignore lint/a11y/noStaticElementInteractions: key events bubble from the board inside */}
       <div
         class="pixel-edit__stage"
+        dir="ltr"
         style={{ maxWidth: `${BOARD_MAX}px` }}
         onKeyDown={keys.onKeyDown}
       >
@@ -240,7 +241,7 @@ export default function NonogramEditor({
       </p>
       <div class="pixel-edit__tools">
         <div class="pixel-edit__row">
-          <div class="pixel-edit__moves">
+          <div class="pixel-edit__moves" dir="ltr">
             <span aria-hidden="true">{t("nonogram.move")}</span>
             {MOVES.map(({ name, icon, dx, dy }) => (
               <Button

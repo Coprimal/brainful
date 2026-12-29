@@ -940,7 +940,8 @@ const PARTS = [
 export function Styleguide() {
   const t = useT();
   return (
-    <div class="page-body styleguide has-aside">
+    // As the admin page: never in a language read from the right
+    <div class="page-body styleguide has-aside" dir="ltr">
       <TabTitle text={t("styleguide.title")} />
       <h1 class="page-title">{t("styleguide.title")}</h1>
       <Contents

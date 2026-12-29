@@ -68,7 +68,7 @@
 }
 
 .ink-view__say:has(.ink-view__reach) {
-  text-align: left;
+  text-align: start;
 }
 
 /* ---- the drops, each above its day ---- */

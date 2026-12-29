@@ -160,9 +160,9 @@ function Card({ entry, named }: { entry: Entry; named: boolean }) {
             <Art size={48} />
           </span>
           <span class="lcard__meta">
-            <span class="lcard__type clist__line">
+            <bdi class="lcard__type clist__line">
               {title || t("create.untitled")}
-            </span>
+            </bdi>
             <span class="note clist__line">
               {named
                 ? t("clist.by", { name: author || t("made.deleted") })

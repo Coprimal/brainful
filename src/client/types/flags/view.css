@@ -33,6 +33,10 @@
   transition: transform var(--dur-base) var(--ease-out);
 }
 
+html[dir="rtl"] .flags-bar > span {
+  transform-origin: right;
+}
+
 .flags-count {
   color: var(--muted);
   font-size: var(--text-sm);

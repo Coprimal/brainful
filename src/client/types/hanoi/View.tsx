@@ -567,7 +567,7 @@ export default function HanoiView(props: ViewProps) {
             })}
           </svg>
         </div>
-        <p class="hanoi__note">
+        <p class="hanoi__note" dir="auto">
           <span>{t("hanoi.moves", { n: String(shown.length) })}</span>
           <span>
             {t("hanoi.fewest", {

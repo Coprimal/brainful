@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { isLocale, LANGUAGES, pickLanguage } from "../../src/client/locales.ts";
+import {
+  dirOf,
+  intlTag,
+  isLocale,
+  LANGUAGES,
+  pickLanguage,
+} from "../../src/client/locales.ts";
 
 describe("languages", () => {
   it("lists each with a name in the language itself", () => {
@@ -24,6 +30,19 @@ describe("languages", () => {
 
   it("has only English and Vietnamese in the code", () => {
     expect(LANGUAGES.map((l) => l.code).filter(isLocale)).toEqual(["en", "vi"]);
+  });
+
+  it("reads only Arabic from right to left", () => {
+    const codes = LANGUAGES.map((l) => l.code);
+    expect(codes.filter((code) => dirOf(code) === "rtl")).toEqual(["ar"]);
+  });
+
+  it("asks for the digits 0 to 9 where a language has its own", () => {
+    expect(intlTag("ar")).toBe("ar-u-nu-latn");
+    expect(new Intl.NumberFormat(intlTag("ar")).format(1234567890)).toMatch(
+      /^[\d,.]+$/,
+    );
+    expect(intlTag("zh-Hant")).toBe("zh-Hant");
   });
 });
 

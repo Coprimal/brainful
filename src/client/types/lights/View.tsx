@@ -305,7 +305,7 @@ export default function LightsView(props: ViewProps) {
           <figcaption class="lights__goal-label">{t("lights.goal")}</figcaption>
         </figure>
         {!review && (
-          <div class="lights__status">
+          <div class="lights__status" dir="auto">
             <p class="lights__count" aria-live="polite">
               {t("lights.taps", { n: String(taps.length) })}
               {capped && <span class="lights__left">{remaining}</span>}

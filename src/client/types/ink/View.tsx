@@ -500,7 +500,7 @@ function InkBoard(props: ViewProps & { paper: Paper }) {
           <Scene paper={paper} setup={shownSetup} ago={shownAgo} />
         </Grid>
       </div>
-      <p class="ink-view__say" role="status">
+      <p class="ink-view__say" dir="auto" role="status">
         {words()}
       </p>
       <div class="ink-days" style={{ "--ink-slot": `${100 / (oldest + 1)}%` }}>

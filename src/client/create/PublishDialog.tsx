@@ -175,7 +175,9 @@ export function PublishDialog(props: {
 
   const level = (
     <div class="publish__level">
-      <p class="made__title">{title || t("create.untitled")}</p>
+      <p class="made__title">
+        <bdi>{title || t("create.untitled")}</bdi>
+      </p>
       <DifficultyChip difficulty={difficulty} />
     </div>
   );

@@ -86,7 +86,7 @@ export default function SwapGuide({ t }: GuideProps) {
     <>
       <TapDemo t={t} text={TEXT} taps={TAPS} bands={PAUSE}>
         <div class="swapg-demo">
-          <div class="swapg-goal">
+          <div class="swapg-goal" dir="auto">
             <span>{t({ en: "Goal", vi: "Đích" })}</span>
             <Picture b={B} s={B.goal} />
           </div>

@@ -231,6 +231,7 @@ export function TestShell(props: Props) {
           <div
             ref={boardRef}
             class="shell__board"
+            dir="ltr" // as in LevelShell.tsx
             data-board-theme={theme ?? undefined}
             data-dim={isDim ? "" : undefined}
             data-hidden={standing ? "" : undefined}

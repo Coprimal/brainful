@@ -187,7 +187,7 @@ export default function CardsView(props: ViewProps) {
 
   return (
     <div class={solved ? "fourcards is-solved" : "fourcards"}>
-      <ul class="fourcards__rules" aria-label={t("cards.rules")}>
+      <ul class="fourcards__rules" dir="auto" aria-label={t("cards.rules")}>
         {d.rules.map((rule, i) => {
           const wrong = broken.includes(i);
           return (

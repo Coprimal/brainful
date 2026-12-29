@@ -56,6 +56,7 @@
   position: relative;
   display: flex;
   justify-content: flex-end;
+  direction: ltr;
 }
 
 /* The numbers and the board, in the board's own cell units */
@@ -69,7 +70,7 @@
   position: relative;
   font-size: var(--text-xs);
   line-height: var(--leading-tight);
-  text-align: left;
+  text-align: start;
 }
 
 /* A tile the hand fills: it settles in (from a slight dip, never from

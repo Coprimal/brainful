@@ -80,7 +80,9 @@ function PublicPage({ id }: { id: string }) {
   return (
     <section class="page-body profile">
       {player && <TabTitle text={player.nickname} />}
-      <h1 class="page-title public__name">{player?.nickname ?? "\u00a0"}</h1>
+      <h1 class="page-title public__name">
+        <bdi>{player?.nickname ?? "\u00a0"}</bdi>
+      </h1>
       <Totals stats={stats} />
       <section class="profile__part">
         <h2 class="section-title">
