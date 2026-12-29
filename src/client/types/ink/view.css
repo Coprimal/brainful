@@ -121,6 +121,17 @@
   inset: -5px;
 }
 
+/* Two in a day of 82px, and the next day's: 40px each, 41px apart */
+@media (pointer: coarse) {
+  .ink-days__day {
+    column-gap: 5px;
+  }
+
+  .ink-pick::after {
+    inset: -3px;
+  }
+}
+
 .ink-pick:disabled {
   cursor: default;
 }
@@ -148,6 +159,21 @@
   .ink-pick.is-open:hover:not(:disabled),
   .ink-pick.is-used:hover:not(:disabled) {
     background: color-mix(in oklab, var(--board-ink) 6%, var(--board-cell));
+  }
+}
+
+/* Where the board follows the room (level/shell.css), both rows are as wide as
+   it, or as what they hold needs, for a row that wraps would make it smaller:
+   the words fit beside the picture, and a day has 82px, for two drops side by
+   side and its name on one line */
+@media (max-width: 560px),
+  (min-width: 561px) and (min-height: 500px) and (pointer: coarse) {
+  .ink-view__say {
+    max-width: max(300px, var(--ink-board-w));
+  }
+
+  .ink-days {
+    max-width: max(min(342px, 82px * var(--ink-slots)), var(--ink-board-w));
   }
 }
 

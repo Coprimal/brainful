@@ -14,7 +14,7 @@ import { Grid } from "../../board/Grid";
 import { tick } from "../../board/haptic";
 import { useReplay } from "../../board/replay";
 import { createHints, reviewMoves, stateOf } from "../../board/room.ts";
-import { CELL_MAX, GRID_PAD } from "../../board/size";
+import { CELL_FLOOR, CELL_MAX, fitWidth, GRID_PAD } from "../../board/size";
 import { DELTA, type Dir, dirOfKey, target } from "../../board/steps";
 import { WallBlocks } from "../../board/WallBlocks";
 import { type StepResult, useWalk, type WalkOptions } from "../../board/walk";
@@ -292,8 +292,13 @@ function ErasBoard(props: ViewProps & { place: Place }) {
   const push = bumped?.dir ? { n: bumped.n, dir: bumped.dir } : null;
   const [nx, ny] = push ? DELTA[push.dir] : [0, 0];
 
+  // As wide as its Grid at any time, also when that follows the room
   const widthAt = (cell: number) =>
-    `${Math.round((w + 2 * GRID_PAD) * cell)}px`;
+    fitWidth(
+      Math.round((w + 2 * GRID_PAD) * cell),
+      CELL_FLOOR * w,
+      (w + 2 * GRID_PAD) / (h + 2 * GRID_PAD),
+    );
   const narrow = Math.min(CELL_MAX, Math.floor(NARROW_MAX / h));
   const goal = otherEra(state.era);
   const walls = place.cells.map((c) => c === "#");

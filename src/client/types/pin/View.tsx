@@ -377,7 +377,7 @@ export default function PinView(props: ViewProps) {
 
   return (
     <div class="pin">
-      <div class="pin__stage">
+      <div class="pin__stage" data-fit="">
         <div
           ref={boardRef}
           tabIndex={review ? undefined : 0}

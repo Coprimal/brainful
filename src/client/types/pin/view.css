@@ -10,10 +10,16 @@
   width: 100%;
 }
 
+/* At most 380px (BOARD_MAX) wide, or as tall as the room leaves it
+   (level/shell.css), but not under 232px: the rings of two pins are 46.6 units
+   apart where they are nearest, 30px then */
 .pin__stage {
   position: relative;
   width: 100%;
-  max-width: 380px; /* BOARD_MAX */
+  max-width: min(
+    380px,
+    max(232px, calc(var(--fit-h, var(--pin-h, 100000px)) * 0.75))
+  );
 }
 
 .pin .pin__svg {
@@ -255,9 +261,9 @@
   opacity: 1;
 }
 
-/* Short phones: the line stays above the toolbar */
+/* Low windows where no room is measured: 300px wide */
 @media (max-height: 700px) {
   .pin__stage {
-    max-width: 300px;
+    --pin-h: 400px;
   }
 }

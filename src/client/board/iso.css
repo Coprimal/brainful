@@ -52,6 +52,18 @@
     position: absolute;
     inset: -8px -4px;
   }
+
+  /* No tooltip under a finger: its name stands there */
+  .iso__ways[data-tip]::before {
+    content: attr(aria-label) / "";
+    position: static;
+    order: 1;
+    font-size: var(--text-xs);
+  }
+
+  .iso__ways-track {
+    order: 2;
+  }
 }
 
 .iso__ways-track {

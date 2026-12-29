@@ -4,7 +4,13 @@ import { complete } from "../../../core/types/scales-solve.ts";
 import { tick } from "../../board/haptic";
 import { type Point, useBoardPointer } from "../../board/pointer";
 import { useReplay } from "../../board/replay";
-import { BOARD_MAX, CELL_MAX, GRID_PAD } from "../../board/size";
+import {
+  BOARD_MAX,
+  CELL_FLOOR,
+  CELL_MAX,
+  fitWidth,
+  GRID_PAD,
+} from "../../board/size";
 import { dirOfKey } from "../../board/steps";
 import { addMessages, useT } from "../../i18n";
 import { toast } from "../../ui/Toast";
@@ -333,13 +339,21 @@ export default function ScalesView(props: ViewProps) {
   const down = review && !props.revealed ? tray.y : downOf(d);
   const [bw, bh] = [W + 2 * GRID_PAD, down + 2 * GRID_PAD];
   const unit = Math.min(CELL_MAX, BOARD_MAX / W);
+  // Of the picture with its tray, also once that is gone: no jump at the solve.
+  // The least is for a weight in the tray; on a full pan they are smaller.
+  const boardW = fitWidth(
+    Math.round(bw * unit),
+    Math.ceil((CELL_FLOOR / slotOf(d, 0).size) * bw),
+    bw / (downOf(d) + 2 * GRID_PAD),
+  );
   const shift = (p: Point) => ({ transform: `translate(${p.x}px, ${p.y}px)` });
 
   return (
-    <div class="scales" style={{ "--scales-w": `${Math.round(bw * unit)}px` }}>
+    <div class="scales" style={{ "--scales-w": boardW }}>
       <div
         ref={boardRef}
         class="scales__board"
+        data-fit=""
         tabIndex={review ? undefined : 0}
         role="application"
         aria-label={t("scales.board")}

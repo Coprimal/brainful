@@ -10,10 +10,16 @@
   width: 100%;
 }
 
+/* At most 380px (BOARD_MAX) wide, or as tall as the room leaves it
+   (level/shell.css), but not under 270px: a rope takes a finger 40 units wide,
+   30px then */
 .acorn__stage {
   position: relative;
   width: 100%;
-  max-width: 380px; /* BOARD_MAX */
+  max-width: min(
+    380px,
+    max(270px, calc(var(--fit-h, var(--acorn-h, 100000px)) * 0.75))
+  );
 }
 
 /* What falls out of the board is cut off at its round corners */
@@ -349,9 +355,9 @@
   }
 }
 
-/* Short phones: the line stays above the toolbar */
+/* Low windows where no room is measured: 300px wide */
 @media (max-height: 700px) {
   .acorn__stage {
-    max-width: 300px;
+    --acorn-h: 400px;
   }
 }

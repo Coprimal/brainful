@@ -489,7 +489,7 @@ export default function AcornView(props: ViewProps) {
 
   return (
     <div class="acorn">
-      <div class="acorn__stage">
+      <div class="acorn__stage" data-fit="">
         <div
           ref={boardRef}
           class="acorn__board"

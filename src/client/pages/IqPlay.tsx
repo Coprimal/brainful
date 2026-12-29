@@ -51,7 +51,7 @@ function Play() {
         </div>
       </section>
     ) : (
-      <LevelSkeleton />
+      <LevelSkeleton iq />
     );
   }
   if (kind === "ready") {

@@ -27,6 +27,7 @@ import { Icon } from "../ui/Icon";
 import { TabTitle } from "../ui/TabTitle";
 import { toast } from "../ui/Toast";
 import { Celebrate } from "./Celebrate";
+import { useFit } from "./fit.ts";
 import { HintSheet, Stars } from "./Hints";
 import { usePageKeys, useUndoKey } from "./page-keys.ts";
 import { dropHint, keepHint, keptHint } from "./paid-hint.ts";
@@ -406,6 +407,10 @@ export function LevelShell({
   });
   const boardRef = useRef<HTMLDivElement>(null);
   usePageKeys(boardRef, playing && !timeUp);
+  useFit(boardRef, level.id, {
+    sellsTime: !!run.extendTime && limit !== undefined,
+    isDone: done || showing,
+  });
   const undo = () => canUndo && setUndoKey((k) => k + 1);
   useUndoKey(undo, playing && !timeUp);
   const play = useRef<Promise<string>>(undefined);

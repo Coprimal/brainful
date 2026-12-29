@@ -752,6 +752,8 @@ To build it yourself, copy the type closest to yours and send the code in a **fi
 
 - `verify` is pure and bounded: the same answer always, no clock, no randomness, a cap on every size.
 - The type is named only in its own files and the two registries; `pnpm lint` checks that.
+- It fits a phone: the board carries `data-fit` and keeps its ratio when it gets smaller (`fitWidth` in `src/client/board/size.ts`), and its controls are at least 40 px for a finger (`@media (pointer: coarse)`).
+- No information only in a tooltip (`data-tip`): a finger has no hover. The [mobile check](#mobile-check) measures the rest.
 - A text needs `en` and `vi`, whole sentences with placeholders, and shows through `t(...)`. The thirteen other languages catch up in [`lang/`](./lang/README.md); until then they show the English.
 - In Arabic the page reads from right to left, but a board and the pictures of its guide stay as they are. So on the page write `inset-inline-start`, `margin-inline-end` or `text-align: start`, never `left` or `right`, and put what a player wrote into `<bdi>`. In a view, a list or a row of words beside the board gets `dir="auto"`.
 - Animations follow `prefers-reduced-motion`, in code `lessMotion()`; the build applies the media query to the player's own "Less motion" switch too. It takes only a top-level `@media (prefers-reduced-motion: reduce)` with plain rules, the root written as a leading `:root`; a `no-preference` block stays as it is.
@@ -796,6 +798,23 @@ pnpm install --frozen-lockfile && pnpm lint && pnpm build && pnpm typecheck && p
 ```
 
 `pnpm levels:check` compares with your last commit; `BASE_REF=origin/main pnpm levels:check` compares with `main`, as CI does.
+
+### Mobile check
+
+`pnpm mobile:check` opens the first and last level of every type, the site's pages, and what stands behind a click (dialogs, editors, an IQ test) at phone, tablet and desktop sizes. It says what does not fit the screen, overflows sideways, loses its ratio, or is too small for a finger, and whether the desktop layout moved. It is not part of `pnpm test` or CI, and a real phone still has the last word.
+
+It uses the Chrome installed on your computer, and a dev server without admin mode, best on a database of its own:
+
+```sh
+export BRAINFUL_STATE=.cloudflare/mobile
+pnpm db:local && pnpm db:seed && BRAINFUL_ADMIN=0 BRAINFUL_PORT=5176 pnpm dev
+```
+
+Then, in a second terminal:
+
+- `pnpm mobile:check --baseline` keeps the desktop layout as it is now. Run it before you edit: `DESKTOP` compares with it.
+- `pnpm mobile:check` runs everything. Narrow it with `--only FIT,TAP` (rules), `--types maze,cubes`, `--viewports 360x640,1024x698`, `--part levels` (or `pages`, `states`) and `--locale vi-VN`. `--url` takes another address than `http://localhost:5176`; in prod mode it skips the states, which need the dev sign-in.
+- A failing row is one line, `RULE viewport target detail`; a line that starts with `info` never fails. Exit 1: a row fails. Exit 2: the flags, the server or a page is not as it must be.
 
 ## Local site tips
 

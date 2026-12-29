@@ -9,11 +9,13 @@ import { allLevels } from "./level/data.ts";
 import { account, game } from "./store/game.ts";
 import { startPrefs } from "./store/prefs.ts";
 import { clientTypes } from "./types/registry.ts";
+import { startTips } from "./ui/tip.ts";
 import "./styles/tokens.css";
 import "./styles/motion.css";
 import "./styles/themes.css";
 
 startPrefs();
+startTips();
 const root = document.getElementById("app");
 // Never with `await`: what it loads may import this very file.
 startLanguage().then(() => {

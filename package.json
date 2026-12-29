@@ -26,7 +26,8 @@
     "levels:export": "node scripts/export-levels.ts",
     "levels:load": "node scripts/load-levels.ts",
     "levels:stamp": "node scripts/stamp-levels.ts",
-    "levels:verdicts": "node scripts/list-verdicts.ts"
+    "levels:verdicts": "node scripts/list-verdicts.ts",
+    "mobile:check": "node scripts/mobile-check.ts"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "5.3.1",
@@ -45,6 +46,7 @@
     "@types/node": "^22.20.7",
     "cf": "1.1.0",
     "miniflare": "5.20261210.1",
+    "playwright-core": "^1.66.1",
     "typescript": "^7.0.2",
     "vite": "^7.3.8",
     "vitest": "^5.1.2"

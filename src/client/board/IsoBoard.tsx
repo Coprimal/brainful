@@ -22,7 +22,7 @@ import { Drawing, hiddenOf, type Scene, useBoxes } from "./IsoPicture";
 import { useIsoPointer } from "./isoInput";
 import type { Clock } from "./isoTurn";
 import { markKeys } from "./keys";
-import { BOARD_MAX } from "./size";
+import { BOARD_MAX, fitWidth } from "./size";
 import { DELTA, dirOfKey } from "./steps";
 import "./board.css";
 import "./iso.css";
@@ -304,6 +304,9 @@ const dragTurn = (
   },
 });
 
+/** The least width of a board that follows the room, in px. */
+const STAGE_FLOOR = 240;
+
 export function IsoBoard(props: Props) {
   const { w, h, top, items, review, mark, tilts = TILTS } = props;
   const t = useT();
@@ -434,9 +437,15 @@ export function IsoBoard(props: Props) {
     <div
       class="iso"
       data-side={props.children ? "" : undefined}
-      style={{ "--iso-w": `${Math.round(size.px)}px` }}
+      style={{
+        "--iso-w": fitWidth(
+          Math.round(size.px),
+          STAGE_FLOOR,
+          size.width / size.height,
+        ),
+      }}
     >
-      <div ref={stageRef} class="iso__stage">
+      <div ref={stageRef} class="iso__stage" data-fit="">
         <svg
           ref={rootRef}
           class="bf-grid iso__board"

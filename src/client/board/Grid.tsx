@@ -2,7 +2,7 @@ import type { ComponentChildren, JSX, Ref, SVGAttributes } from "preact";
 import { useId } from "preact/hooks";
 import { markKeys } from "./keys";
 import { type RegionMap, Regions } from "./Regions.tsx";
-import { boardSize } from "./size";
+import { boardSize, CELL_FLOOR, fitWidth } from "./size";
 import "./board.css";
 
 export type GridWall = { x: number; y: number; side: "r" | "d" };
@@ -31,6 +31,11 @@ type GridProps = {
   pad?: number;
   /** The widest a cell gets, in px (default: boardSize's). */
   cellMax?: number;
+  /**
+   * In a level it follows the room that the screen leaves (level/fit.ts). False
+   * for a grid that only goes with the board.
+   */
+  fit?: boolean;
   class?: string;
 };
 
@@ -50,9 +55,13 @@ export function Grid(props: GridProps): JSX.Element {
     children,
     over,
     pad = PAD,
+    fit = true,
   } = props;
   const clip = useId();
   const cell = props.cellMax ?? boardSize(w, h, Number.POSITIVE_INFINITY).cell;
+  const across = w + 2 * pad;
+  const down = h + 2 * pad;
+  const px = Math.round(across * cell);
   const xs = Array.from({ length: w }, (_, i) => i);
   const ys = Array.from({ length: h }, (_, i) => i);
   const rid = (x: number, y: number) => regions?.[y]?.[x];
@@ -76,11 +85,12 @@ export function Grid(props: GridProps): JSX.Element {
     <svg
       ref={rootRef}
       class={props.class ? `bf-grid ${props.class}` : "bf-grid"}
-      viewBox={`${-pad} ${-pad} ${w + 2 * pad} ${h + 2 * pad}`}
+      viewBox={`${-pad} ${-pad} ${across} ${down}`}
       style={{
-        aspectRatio: `${w + 2 * pad} / ${h + 2 * pad}`,
-        maxWidth: `${Math.round((w + 2 * pad) * cell)}px`,
+        aspectRatio: `${across} / ${down}`,
+        maxWidth: fit ? fitWidth(px, CELL_FLOOR * w, across / down) : `${px}px`,
       }}
+      data-fit={fit ? "" : undefined}
       role="application"
       aria-label={label}
       data-cols={w}

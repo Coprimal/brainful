@@ -70,9 +70,10 @@
 
 /* Phones: the box between the turn buttons, the pad below all three */
 @media (max-width: 639px) {
-  /* On a low one the picture gets smaller: the pad stays above the toolbar */
+  /* On a low one the picture gets smaller: the pad stays above the toolbar.
+     Where the room is measured (level/shell.css) the board follows that */
   .cubes .iso__board {
-    max-height: max(180px, calc(100svh - 456px));
+    max-height: var(--fit-max-h, max(180px, calc(100svh - 456px)));
   }
 
   .cubes .iso__turn {

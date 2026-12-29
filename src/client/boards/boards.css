@@ -296,6 +296,7 @@
   .boards__tabs .segments__item {
     flex: auto;
     justify-content: center;
+    min-width: 40px;
     padding: 0 var(--space-1);
     font-size: var(--text-xs);
     text-align: center;
@@ -304,7 +305,7 @@
   }
 }
 
-/* Every type as its tile; on a phone one row that scrolls sideways */
+/* Every type as its tile; on a phone or tablet one row that scrolls sideways */
 .boards__types {
   position: relative;
   display: flex;
@@ -345,11 +346,31 @@
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 720px), (pointer: coarse) {
   .boards__types {
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
+  }
+}
+
+/* No tooltip under a finger: each name stands under its tile */
+@media (pointer: coarse) {
+  .boards__type[data-tip] {
+    gap: 2px;
+    align-content: start;
+    width: 68px;
+    height: auto;
+    padding: var(--space-1) 2px;
+  }
+
+  .boards__type[data-tip]::before {
+    content: attr(data-tip) / "";
+    position: static;
+    order: 1;
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    text-align: center;
   }
 }
 
@@ -378,6 +399,18 @@
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+@media (pointer: coarse) {
+  .boards__hide {
+    position: relative;
+  }
+
+  .boards__hide::after {
+    content: "";
+    position: absolute;
+    inset: -10px 0;
+  }
 }
 
 /* Two classes: a link's hover and focus take the underline off */

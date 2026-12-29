@@ -233,6 +233,21 @@
   height: 44px;
 }
 
+/* Where the board follows the room (level/shell.css), the rows are as wide as
+   it; the two buttons need 200px */
+@media (max-width: 560px),
+  (min-width: 561px) and (min-height: 500px) and (pointer: coarse) {
+  .echo__board {
+    max-width: var(--echo-board-w);
+  }
+
+  .echo__state,
+  .echo-strips,
+  .echo__buttons {
+    max-width: max(208px, var(--echo-board-w));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .echo-strips__now > span,
   .echo[data-back] .echo__tick {

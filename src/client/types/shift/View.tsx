@@ -39,8 +39,8 @@ addMessages({
   },
 });
 
-/** Room for the arrows around the cells, in cell units. */
-const EDGE = 0.72;
+/** Room for the arrows around the cells, in cell units: for a finger 40px. */
+const edgeNow = () => (matchMedia("(pointer: coarse)").matches ? 0.98 : 0.72);
 /** One cell of the goal's picture, in px. */
 const GOAL_CELL = 21;
 /** A drag has chosen its line after this much, in cells. */
@@ -59,6 +59,7 @@ export default function ShiftView(props: ViewProps) {
   const { n } = b;
   const cells = useMemo(() => cellsOf(n), [n]);
   const t = useT();
+  const [edge] = useState(edgeNow);
   const clip = useId();
   // The cell the keys are on.
   const [at, setAt] = useState(0);
@@ -102,7 +103,7 @@ export default function ShiftView(props: ViewProps) {
   useBoardPointer(rootRef, {
     cols: n,
     rows: n,
-    pad: EDGE,
+    pad: edge,
     enabled: !review,
     onDown: ({ x, y }, kind, p) => {
       drop();
@@ -173,8 +174,8 @@ export default function ShiftView(props: ViewProps) {
         <svg
           ref={rootRef}
           class="bf-grid shift-board"
-          viewBox={`${-EDGE} ${-EDGE} ${n + 2 * EDGE} ${n + 2 * EDGE}`}
-          style={{ maxWidth: `${Math.round((n + 2 * EDGE) * cell)}px` }}
+          viewBox={`${-edge} ${-edge} ${n + 2 * edge} ${n + 2 * edge}`}
+          style={{ maxWidth: `${Math.round((n + 2 * edge) * cell)}px` }}
           role="application"
           aria-label={t("shift.board")}
           tabindex={review ? undefined : 0}
@@ -215,7 +216,8 @@ export default function ShiftView(props: ViewProps) {
           <g class="shift-arrows">
             {WAYS.flatMap(({ k, by, word }) =>
               Array.from({ length: n }, (_, i) => {
-                const out = by > 0 ? n + (PAD + EDGE) / 2 : -(PAD + EDGE) / 2;
+                const out = by > 0 ? n + (PAD + edge) / 2 : -(PAD + edge) / 2;
+                const [w, h] = k === "r" ? [edge - PAD, 1] : [1, edge - PAD];
                 const [x, y] = k === "r" ? [out, i + 0.5] : [i + 0.5, out];
                 return (
                   <g
@@ -237,6 +239,13 @@ export default function ShiftView(props: ViewProps) {
                           },
                         })}
                   >
+                    <rect
+                      class="shift-press__hit"
+                      x={-w / 2}
+                      y={-h / 2}
+                      width={w}
+                      height={h}
+                    />
                     <rect
                       x={-0.26}
                       y={-0.26}

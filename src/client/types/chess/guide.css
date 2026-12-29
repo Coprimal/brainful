@@ -64,6 +64,18 @@
   cursor: pointer;
 }
 
+@media (pointer: coarse) {
+  .chessg-more {
+    position: relative;
+  }
+
+  .chessg-more::after {
+    content: "";
+    position: absolute;
+    inset: -7px 0;
+  }
+}
+
 .chessg-pieces {
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 96px));

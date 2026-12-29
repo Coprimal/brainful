@@ -71,10 +71,16 @@
   padding-inline: var(--space-2);
 }
 
-/* No gaps: all in one row from 375px on */
+/* No gaps: all in one row from 375px on (with 40px each for a finger, later) */
 .pixel-edit__moves {
   display: flex;
   align-items: center;
+}
+
+@media (pointer: coarse) {
+  .pixel-edit__moves .btn {
+    width: 40px;
+  }
 }
 
 .pixel-edit__upright .icon {

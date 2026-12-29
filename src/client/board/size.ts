@@ -35,6 +35,18 @@ export function boardSize(
   };
 }
 
+/** The least width of a cell that follows the room, in px: a finger's. */
+export const CELL_FLOOR = 30;
+
+/**
+ * A board's max-width: `px`, or less where `--fit-h` (level/shell.css) says how
+ * tall it may be; never less than `floor`, unless `px` is. `ratio` is its width
+ * over its height, so it keeps its shape. Without `--fit-h` it is `px`.
+ */
+export function fitWidth(px: number, floor: number, ratio: number): string {
+  return `min(${px}px, max(${floor}px, calc(var(--fit-h, 100000px) * ${ratio})))`;
+}
+
 /** Room around a Grid, in cell units (keep equal to PAD in Grid.tsx). */
 export const GRID_PAD = 0.05;
 

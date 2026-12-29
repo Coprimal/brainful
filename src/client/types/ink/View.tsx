@@ -11,6 +11,7 @@ import { tick } from "../../board/haptic";
 import { useBoardKeys } from "../../board/keys";
 import { boardPoint, type Point, useBoardPointer } from "../../board/pointer";
 import { useReplay } from "../../board/replay";
+import { boardSize, CELL_FLOOR, fitWidth, GRID_PAD } from "../../board/size";
 import { prefersStill } from "../../help/script.ts";
 import { addMessages, type Translate, useT } from "../../i18n";
 import { toast } from "../../ui/Toast";
@@ -459,11 +460,20 @@ function InkBoard(props: ViewProps & { paper: Paper }) {
     return missing.length > 0 ? t("ink.say.pale") : "";
   };
 
+  const { cell } = boardSize(w, h, Number.POSITIVE_INFINITY);
+  // As wide as its Grid at any time, also when that follows the room
+  const boardW = fitWidth(
+    Math.round((w + 2 * GRID_PAD) * cell),
+    CELL_FLOOR * w,
+    (w + 2 * GRID_PAD) / (h + 2 * GRID_PAD),
+  );
+
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: key events bubble from the focusable cells inside
     <div
       class={shake ? "ink-view anim-shake" : "ink-view"}
       data-review={review ? "" : undefined}
+      style={{ "--ink-board-w": boardW, "--ink-slots": oldest + 1 }}
       onKeyDown={onKeyDown}
       onAnimationEnd={(e) => {
         if (e.animationName === "shake") setShake(false);

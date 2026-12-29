@@ -13,6 +13,7 @@ import { DeadLine } from "../../board/DeadLine";
 import { Grid } from "../../board/Grid";
 import { tick } from "../../board/haptic";
 import { useReplay } from "../../board/replay";
+import { CELL_FLOOR, fitWidth, GRID_PAD } from "../../board/size";
 import { type Dir, dirOfKey, target } from "../../board/steps";
 import { type StepResult, useWalk } from "../../board/walk";
 import { addMessages, useT } from "../../i18n";
@@ -334,11 +335,18 @@ function EchoBoard(props: ViewProps & { place: Place }) {
   const play = useMemo(() => playOf(place, shown), [place, shown]);
   const now = play.past.length;
   const self = String(now + 1);
+  // As wide as its Grid at any time, also when that follows the room
+  const boardW = fitWidth(
+    Math.round((w + 2 * GRID_PAD) * CELL_MAX),
+    CELL_FLOOR * w,
+    (w + 2 * GRID_PAD) / (h + 2 * GRID_PAD),
+  );
 
   return (
     <div
       class={shake ? "echo anim-shake" : "echo"}
       data-back={isBack ? "" : undefined}
+      style={{ "--echo-board-w": boardW }}
       onAnimationEnd={(e) => {
         if (e.animationName === "shake") setShake(false);
       }}

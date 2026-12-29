@@ -2,7 +2,7 @@ import type { RefObject } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { useBoardPointer } from "../../board/pointer";
 import { useReplay } from "../../board/replay";
-import { CELL_MAX, GRID_PAD } from "../../board/size";
+import { CELL_FLOOR, CELL_MAX, fitWidth, GRID_PAD } from "../../board/size";
 import { addMessages, useT } from "../../i18n";
 import { toast } from "../../ui/Toast";
 import type { ViewProps } from "../registry";
@@ -24,6 +24,7 @@ import {
   reviewPlay,
   type Scene,
   scenesOf,
+  seatX,
   startOf,
   submissionOf,
   targetAt,
@@ -277,6 +278,13 @@ export default function RiverView(props: ViewProps) {
   };
 
   const [bw, bh] = [layout.w + 2 * GRID_PAD, layout.h + 2 * GRID_PAD];
+  // A finger takes someone by a seat's width, the narrowest target here.
+  const seat = seatX(d, 1) - seatX(d, 0);
+  const boardW = fitWidth(
+    Math.round(bw * (CELL_MAX + 8)),
+    Math.ceil((CELL_FLOOR / seat) * bw),
+    bw / bh,
+  );
   const shift = (p: Point) => ({ transform: `translate(${p.x}px, ${p.y}px)` });
   const boat = shift(boatAt(layout, scene.at.boat));
   // Two animations that look the same, so that the next one starts afresh.
@@ -292,13 +300,14 @@ export default function RiverView(props: ViewProps) {
     <div
       class="river"
       style={{
-        "--river-w": `${Math.round(bw * (CELL_MAX + 8))}px`,
+        "--river-w": boardW,
         "--river-out": layout.wide ? `${out}px, 0px` : `0px, ${-out}px`,
       }}
     >
       <div
         ref={boardRef}
         class="river__board"
+        data-fit=""
         tabIndex={review ? undefined : 0}
         role="application"
         aria-label={t("river.board")}
