@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   addMessages,
+  copyPlain,
   plain,
   setLanguage,
   translate,
@@ -104,5 +105,21 @@ describe("a language read from right to left", () => {
 
   it("takes the marks out of a text that leaves the page", () => {
     expect(plain(say("{a}, {b}", { a: "Zig", b: "87%" }))).toBe("Zig، 87%");
+  });
+
+  it("takes the marks out of what is copied, and leaves other copies alone", () => {
+    const copy = (selected: string, field: object | null = null) => {
+      vi.stubGlobal("getSelection", () => selected);
+      const setData = vi.fn();
+      const preventDefault = vi.fn();
+      const target = { closest: () => field };
+      const event = { target, clipboardData: { setData }, preventDefault };
+      copyPlain(event as unknown as ClipboardEvent);
+      expect(preventDefault).toHaveBeenCalledTimes(setData.mock.calls.length);
+      return setData.mock.calls[0];
+    };
+    expect(copy(`"${auto("Zig")}"`)).toEqual(["text/plain", '"Zig"']);
+    expect(copy('"Zig"')).toBeUndefined();
+    expect(copy(auto("Zig"), {})).toBeUndefined();
   });
 });

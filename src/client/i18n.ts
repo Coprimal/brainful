@@ -215,6 +215,20 @@ const [LTR, RTL, AUTO, END] = ["\u2066", "\u2067", "\u2068", "\u2069"];
 export const plain = (text: string): string =>
   text.replace(/[\u2066-\u2069]/g, "");
 
+/**
+ * What is copied from a page goes without the marks too: a field for a name
+ * refuses them. The browser copies all else on its own, also from a field.
+ */
+export function copyPlain(e: ClipboardEvent): void {
+  // Firefox may name a text node, which has no `closest`
+  if ((e.target as Partial<Element>).closest?.("input, textarea")) return;
+  const selected = String(getSelection());
+  const text = plain(selected);
+  if (text === selected || !e.clipboardData) return;
+  e.clipboardData.setData("text/plain", text);
+  e.preventDefault();
+}
+
 /** A number with its signs, as a board has them: "#2", "5+", "87%", "2 × 3". */
 const NUMBER =
   /(?:(^|[^\p{L}\d])([#+×−-]))?(\d+(?:[.,:]\d+)*(?: ?[+×/–−-] ?\d+(?:[.,:]\d+)*)*[%°+]?)/gu;

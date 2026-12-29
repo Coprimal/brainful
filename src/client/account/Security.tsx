@@ -2,7 +2,7 @@ import type { ComponentChildren } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { cleanText } from "../../core/nickname.ts";
 import { api, isStatus } from "../api.ts";
-import { addMessages, useLanguage, useT } from "../i18n";
+import { addMessages, plain, useLanguage, useT } from "../i18n";
 import type { Me } from "../store/account.ts";
 import { account } from "../store/game.ts";
 import { isRecord } from "../store/guest.ts";
@@ -598,9 +598,12 @@ function Rename({
   );
 }
 
-/** The same name, however it was typed: upper case, or accents on their own. */
+/**
+ * The same name, however it was typed: upper case, accents on their own, or
+ * pasted with the marks around it.
+ */
 const sameName = (a: string, b: string) =>
-  a.trim().normalize("NFC").toLowerCase() ===
+  plain(a).trim().normalize("NFC").toLowerCase() ===
   b.trim().normalize("NFC").toLowerCase();
 
 /**

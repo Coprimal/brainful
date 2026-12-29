@@ -4,7 +4,7 @@ import { isNoAdmin } from "./admin.ts";
 import { App } from "./app";
 import { celebrate, watchBadges } from "./badges/unlock.ts";
 import { countVisit } from "./count.ts";
-import { startLanguage } from "./i18n";
+import { copyPlain, startLanguage } from "./i18n";
 import { allLevels } from "./level/data.ts";
 import { account, game } from "./store/game.ts";
 import { startPrefs } from "./store/prefs.ts";
@@ -16,6 +16,7 @@ import "./styles/themes.css";
 
 startPrefs();
 startTips();
+document.addEventListener("copy", copyPlain);
 const root = document.getElementById("app");
 // Never with `await`: what it loads may import this very file.
 startLanguage().then(() => {
