@@ -306,7 +306,16 @@
   max-width: calc(100% + 2 * var(--space-2));
   hyphens: auto;
   hyphenate-limit-chars: 9 3 3;
+  -webkit-hyphenate-limit-before: 3; /* Safari before 27.3 knows only these two */
+  -webkit-hyphenate-limit-after: 3;
   overflow-wrap: break-word;
+}
+
+/* Safari breaks the last word of a line even where it fits whole on the next
+   one: in a name of several words only a very long one may break */
+.tcard__name[data-name*=" "] {
+  -webkit-hyphenate-limit-before: 4;
+  -webkit-hyphenate-limit-after: 7;
 }
 
 .tcard__count {

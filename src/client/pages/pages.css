@@ -1824,7 +1824,15 @@ code {
 .public__types span:not(:lang(en), :lang(vi)) {
   hyphens: auto;
   hyphenate-limit-chars: 9 3 3;
+  -webkit-hyphenate-limit-before: 3; /* Safari before 27.3 knows only these two */
+  -webkit-hyphenate-limit-after: 3;
   overflow-wrap: anywhere;
+}
+
+/* In Safari, as .tcard__name (home.css) */
+.public__types span[data-name*=" "] {
+  -webkit-hyphenate-limit-before: 4;
+  -webkit-hyphenate-limit-after: 7;
 }
 
 .public__types b {

@@ -184,7 +184,9 @@ function MyLevels({ player }: { player: string }) {
                   <span class="tcard__art">
                     <Art size={48} />
                   </span>
-                  <span class="tcard__name">{t(name)}</span>
+                  <span class="tcard__name" data-name={t(name)}>
+                    {t(name)}
+                  </span>
                   {busy === id && (
                     <span class="wait create__wait">
                       <span class="spinner" />

@@ -380,7 +380,15 @@
     max-width: 68px;
     hyphens: auto;
     hyphenate-limit-chars: 9 3 3;
+    -webkit-hyphenate-limit-before: 3; /* Safari before 27.3 knows only these two */
+    -webkit-hyphenate-limit-after: 3;
     overflow-wrap: break-word;
+  }
+
+  /* In Safari, as .tcard__name (home.css) */
+  .boards__type[data-tip*=" "]:not(:lang(en), :lang(vi))::before {
+    -webkit-hyphenate-limit-before: 4;
+    -webkit-hyphenate-limit-after: 7;
   }
 }
 

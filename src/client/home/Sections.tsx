@@ -252,7 +252,9 @@ export function TypeCards({ levels }: { levels: Levels }) {
               data-tip={t("home.addTypeTip")}
             >
               <Icon name="plus" size={28} />
-              <span class="tcard__name">{t("home.addType")}</span>
+              <span class="tcard__name" data-name={t("home.addType")}>
+                {t("home.addType")}
+              </span>
             </a>
           </li>
         )}
@@ -280,7 +282,9 @@ export function TypeCards({ levels }: { levels: Levels }) {
                   <Art size={48} />
                   {type.is3d && <ThreeDChip corner />}
                 </span>
-                <span class="tcard__name">{t(type.name)}</span>
+                <span class="tcard__name" data-name={t(type.name)}>
+                  {t(type.name)}
+                </span>
                 <span class="tcard__count">
                   {locked(id) ? (
                     <>

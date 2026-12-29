@@ -33,6 +33,8 @@
 .iq-stats dt {
   hyphens: auto;
   hyphenate-limit-chars: 10 3 3;
+  -webkit-hyphenate-limit-before: 5; /* 10 letters for Safari before 27.3 */
+  -webkit-hyphenate-limit-after: 5;
   overflow-wrap: anywhere;
 }
 

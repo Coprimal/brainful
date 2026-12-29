@@ -172,7 +172,7 @@ function ByType({ solved }: { solved: NonNullable<Stats["solved"]> }) {
           <li key={type}>
             <a href={`/type/${type}`}>
               <Art size={32} />
-              <span>{t(name)}</span>
+              <span data-name={t(name)}>{t(name)}</span>
               <b>{n}</b>
             </a>
           </li>
