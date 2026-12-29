@@ -1,7 +1,8 @@
 # Brainful
 
 Puzzle games for brain training: small, calm levels you play in the browser, in
-English and Vietnamese, with thirteen more languages on the way.
+fifteen languages: English, Vietnamese and thirteen more, Arabic from right to
+left among them.
 
 - More than 60 puzzle types on flat and 3D boards, in three difficulties
 - Daily, weekly and monthly puzzles, doors to open one by one, a weekly IQ test

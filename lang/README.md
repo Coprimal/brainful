@@ -87,7 +87,7 @@ Copy the lines without the comments (JSON has none) and without a comma after th
 - French: a no-break space (U+00A0) before `?`, `!`, `:` and `;`.
 - Japanese and Chinese: full-width signs, `，` `。` `？` `！` `：` `（` `）`; the Japanese comma is `、`. Chinese has a space between its characters and a number or a Latin word, Japanese has none.
 - Korean: the signs of English (`.` `,` `?` `!`), straight double quotes.
-- Arabic: its own signs `،` `؛` `؟`, straight double quotes, and the digits 0 to 9 (never ٠ to ٩): the boards show those.
+- Arabic: its own signs `،` `؛` `؟`, straight double quotes, and the digits 0 to 9 (never ٠ to ٩): the boards show those. Never a direction mark (U+200E, U+200F, U+2066 to U+2069) in a text: the page sets them itself around each line, number and name.
 
 ## Who may edit what
 
