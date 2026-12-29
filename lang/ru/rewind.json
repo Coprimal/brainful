@@ -1,5 +1,5 @@
 {
-  "rewind.board|Rewind board. Arrow keys or W, A, S, D walk one step and push; {keys} sends a crate back to where its last push took it from; Backspace takes your last move back.": "Поле \"Перемотка назад\". Стрелки или клавиши W, A, S, D делают шаг и толкают, цифра ({keys}) возвращает ящик туда, откуда его толкнули в последний раз, Backspace отменяет твой последний ход.",
+  "rewind.board|Rewind board. Arrow keys or W, A, S, D walk one step and push; {keys} sends a crate back to where its last push took it from; Backspace takes your last move back.": "Поле \"Перемотка\". Стрелки или клавиши W, A, S, D делают шаг и толкают, цифра ({keys}) возвращает ящик туда, откуда его толкнули в последний раз, Backspace отменяет твой последний ход.",
   "rewind.walk|Walked. {at}": "Шаг сделан. {at}",
   "rewind.push|Pushed crate {n}. {at}": "Ящик {n} сдвинут. {at}",
   "rewind.back|Crate {n} went back. {at}": "Ящик {n} вернулся. {at}",

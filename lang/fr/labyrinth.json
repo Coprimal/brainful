@@ -1,5 +1,5 @@
 {
-  "labyrinth.board|Classic Maze board. Arrow keys or W, A, S, D draw the line; going back rubs it out; Backspace takes back the last move.": "Plateau de Labyrinthe classique. Les flèches ou W, A, S, D tracent le trait ; revenir en arrière l'efface ; Backspace annule le dernier coup.",
+  "labyrinth.board|Classic Maze board. Arrow keys or W, A, S, D draw the line; going back rubs it out; Backspace takes back the last move.": "Plateau de Dédale. Les flèches ou W, A, S, D tracent le trait ; revenir en arrière l'efface ; Backspace annule le dernier coup.",
   "labyrinth.at|Row {row}, column {col}. Open: {open}.": "Rangée {row}, colonne {col}. Passages : {open}.",
   "labyrinth.U|up": "haut",
   "labyrinth.R|right": "droite",

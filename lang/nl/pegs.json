@@ -1,5 +1,5 @@
 {
-  "pegs.board|Last Peg board. Arrow keys move, Space picks a peg up, then an arrow key jumps. Backspace takes the last jump back.": "Bord van De laatste pion. Met de pijltjestoetsen beweeg je over het bord, Space pakt een pion op en met een pijltje spring je. Backspace neemt de laatste sprong terug.",
+  "pegs.board|Last Peg board. Arrow keys move, Space picks a peg up, then an arrow key jumps. Backspace takes the last jump back.": "Bord van Laatste pion. Met de pijltjestoetsen beweeg je over het bord, Space pakt een pion op en met een pijltje spring je. Backspace neemt de laatste sprong terug.",
   "pegs.peg|peg": "pion",
   "pegs.hole|empty hole": "leeg gat",
   "pegs.left|{n} pegs left": "Nog {n} pionnen over",

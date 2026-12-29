@@ -1,6 +1,6 @@
 {
-  "combo.board|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "Tabellone di Stanze delle sfide. I tasti freccia o W, A, S, D fanno un passo; Backspace annulla.",
-  "combo.keys|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; {keys} uses the thing with that number; Backspace takes it back.": "Tabellone di Stanze delle sfide. I tasti freccia o W, A, S, D fanno un passo; con {keys} usi l'oggetto con quel numero; Backspace annulla.",
+  "combo.board|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "Tabellone di Stanze sfida. I tasti freccia o W, A, S, D fanno un passo; Backspace annulla.",
+  "combo.keys|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; {keys} uses the thing with that number; Backspace takes it back.": "Tabellone di Stanze sfida. I tasti freccia o W, A, S, D fanno un passo; con {keys} usi l'oggetto con quel numero; Backspace annulla.",
   "combo.shift|With Shift the arrow keys use the magnet that way.": "Con Shift i tasti freccia usano la calamita da quella parte.",
   "combo.valves|T, Enter or Space turns the valve you stand on.": "T, Enter o Space gira la valvola sotto i tuoi piedi.",
   "combo.both|Each step key moves both walkers the same way.": "Ogni tasto muove entrambi i gemelli dalla stessa parte.",
@@ -55,7 +55,7 @@
   "Rising water lifts you.": "L'acqua che sale ti alza.",
   "Water": "Acqua",
   "Turn a valve: the water lifts you near the flag.": "Gira una valvola: l'acqua ti alza vicino alla bandiera.",
-  "Unlike in Water Level, you can climb here: one step at most, also out of the water.": "A differenza di \"Livello dell'acqua\", qui puoi salire: al massimo di un gradino, anche uscendo dall'acqua.",
+  "Unlike in Water Level, you can climb here: one step at most, also out of the water.": "A differenza di \"Livello d'acqua\", qui puoi salire: al massimo di un gradino, anche uscendo dall'acqua.",
   "Stand on a valve and tap yourself: the water goes to its number.": "Mettiti su una valvola e toccala: l'acqua va al suo numero.",
   "Under water, {things} do nothing until they are dry again.": "Sott'acqua {things} non si possono usare finché non tornano all'asciutto.",
   "One press moves both. Bring each one to a flag.": "Si muovono sempre insieme. Porta ognuno a una bandiera.",

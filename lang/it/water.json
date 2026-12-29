@@ -1,5 +1,5 @@
 {
-  "water.board|Water Level board. Arrow keys or W, A, S, D walk or swim one step; T, Enter or Space turns the valve you stand on; Backspace takes it back.": "Tabellone di Livello dell'acqua. I tasti freccia o W, A, S, D fanno un passo, anche a nuoto; T, Enter o Space gira la valvola sotto i tuoi piedi; Backspace annulla.",
+  "water.board|Water Level board. Arrow keys or W, A, S, D walk or swim one step; T, Enter or Space turns the valve you stand on; Backspace takes it back.": "Tabellone di Livello d'acqua. I tasti freccia o W, A, S, D fanno un passo, anche a nuoto; T, Enter o Space gira la valvola sotto i tuoi piedi; Backspace annulla.",
   "water.walk|Walked. {at}": "Passo fatto. {at}",
   "water.swim|Swimming. {at}": "Stai nuotando. {at}",
   "water.gem|Took a gem, {n} left. {at}": "Gemma presa, rimaste: {n}. {at}",

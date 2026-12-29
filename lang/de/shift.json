@@ -1,5 +1,5 @@
 {
-  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "Spielfeld \"Reihen schieben\". Die Pfeiltasten bewegen den Rahmen; mit Shift schieben sie seine Zeile oder Spalte. Backspace nimmt den letzten Zug zurück.",
+  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "Spielfeld \"Schiebereihen\". Die Pfeiltasten bewegen den Rahmen; mit Shift schieben sie seine Zeile oder Spalte. Backspace nimmt den letzten Zug zurück.",
   "shift.at|row {row}, column {col}": "Zeile {row}, Spalte {col}",
   "shift.r|Push row {i} right": "Zeile {i} nach rechts schieben",
   "shift.l|Push row {i} left": "Zeile {i} nach links schieben",

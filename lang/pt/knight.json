@@ -1,5 +1,5 @@
 {
-  "knight.board|Knight's Tour board. Arrow keys go through the squares the knight can jump to, Enter jumps, Backspace takes the last jump back.": "Tabuleiro de Passeio do cavalo. As setas percorrem as casas para onde o cavalo pode saltar, Enter salta, Backspace desfaz o último salto.",
+  "knight.board|Knight's Tour board. Arrow keys go through the squares the knight can jump to, Enter jumps, Backspace takes the last jump back.": "Tabuleiro de Salto do cavalo. As setas percorrem as casas para onde o cavalo pode saltar, Enter salta, Backspace desfaz o último salto.",
   "knight.square|Row {row}, column {col}": "Linha {row}, coluna {col}",
   "knight.here|the knight is here": "o cavalo está aqui",
   "knight.way|the knight can jump here": "o cavalo pode saltar para cá",

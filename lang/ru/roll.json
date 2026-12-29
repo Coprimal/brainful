@@ -1,5 +1,5 @@
 {
-  "roll.board|Rolling Die board. Arrow keys or W, A, S, D roll the die one cell; Backspace takes it back.": "Поле \"Катящийся кубик\". Стрелки или клавиши W, A, S, D катят кубик на одну клетку, Backspace отменяет ход.",
+  "roll.board|Rolling Die board. Arrow keys or W, A, S, D roll the die one cell; Backspace takes it back.": "Поле \"Кати кубик\". Стрелки или клавиши W, A, S, D катят кубик на одну клетку, Backspace отменяет ход.",
   "roll.die|{top} on top, {north} up, {south} down, {west} left, {east} right. {n} of {total} marks met.": "На верхней грани {top}, вверху {north}, внизу {south}, слева {west}, справа {east}. Засчитано клеток: {n} из {total}.",
   "Roll right, and the left side comes up on top.": "Покати вправо, и левая грань окажется сверху.",
   "A mark counts only with its own number on top.": "Клетка засчитана, только если сверху её число.",

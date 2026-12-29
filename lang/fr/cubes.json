@@ -1,5 +1,5 @@
 {
-  "cubes.board|Count the Cubes board. Digits type the number, Backspace erases, Enter checks, left and right change the question.": "Plateau de Compte les cubes. Les chiffres écrivent le nombre, Backspace efface, Enter vérifie, gauche et droite changent de question.",
+  "cubes.board|Count the Cubes board. Digits type the number, Backspace erases, Enter checks, left and right change the question.": "Plateau de Compte-cubes. Les chiffres écrivent le nombre, Backspace efface, Enter vérifie, gauche et droite changent de question.",
   "cubes.number|Your number": "Ton nombre",
   "cubes.none|empty": "vide",
   "Count": "Compter",

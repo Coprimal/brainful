@@ -1,5 +1,5 @@
 {
-  "answer.board|Mystery Number board. Type the missing number, Enter checks it; Backspace erases.": "Tabuleiro de Número misterioso. Digite o número que falta, Enter confere; Backspace apaga.",
+  "answer.board|Mystery Number board. Type the missing number, Enter checks it; Backspace erases.": "Tabuleiro de Número secreto. Digite o número que falta, Enter confere; Backspace apaga.",
   "answer.typed|Your number: {n}": "Seu número: {n}",
   "answer.none|empty": "vazio",
   "answer.wrong|Not the right number.": "Não é o número certo.",

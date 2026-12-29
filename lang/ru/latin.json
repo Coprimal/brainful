@@ -1,5 +1,5 @@
 {
-  "latin.board|More or Less board": "Поле \"Больше или меньше\"",
+  "latin.board|More or Less board": "Поле \"Больше-меньше\"",
   "latin.more|larger than row {row}, column {col}": "больше, чем ряд {row}, столбец {col}",
   "latin.less|smaller than row {row}, column {col}": "меньше, чем ряд {row}, столбец {col}",
   "Sign": "Знак",

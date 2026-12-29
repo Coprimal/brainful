@@ -1,5 +1,5 @@
 {
-  "beam.board|Light Beam board. Arrow keys choose a pillar, Enter turns it.": "Plateau de Rayon de lumière. Les flèches choisissent un pilier, Enter le tourne.",
+  "beam.board|Light Beam board. Arrow keys choose a pillar, Enter turns it.": "Plateau de Rayon lumineux. Les flèches choisissent un pilier, Enter le tourne.",
   "beam.at|Pillar in row {row}, column {col}.": "Pilier : rangée {row}, colonne {col}.",
   "beam.lit|Crystals lit: {lit} of {all}.": "Cristaux éclairés : {lit} sur {all}.",
   "Turn the pillars until the light reaches every crystal.": "Tourne les piliers pour que la lumière atteigne tous les cristaux.",

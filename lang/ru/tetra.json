@@ -1,5 +1,5 @@
 {
-  "tetra.board|Color Pyramid board. Arrow keys move the mark from sticker to sticker, 1, 2 and 3 turn the three parts it lies in, with Shift the other way, Backspace takes the last turn back.": "Поле \"Цветная пирамида\". Стрелки двигают метку по наклейкам, 1, 2 и 3 поворачивают три части, в которых она стоит, с Shift в другую сторону, Backspace отменяет последний поворот.",
+  "tetra.board|Color Pyramid board. Arrow keys move the mark from sticker to sticker, 1, 2 and 3 turn the three parts it lies in, with Shift the other way, Backspace takes the last turn back.": "Поле \"Пирамида цвета\". Стрелки двигают метку по наклейкам, 1, 2 и 3 поворачивают три части, в которых она стоит, с Shift в другую сторону, Backspace отменяет последний поворот.",
   "tetra.corner0|top corner": "верхнего угла",
   "tetra.corner1|front corner": "переднего угла",
   "tetra.corner2|left corner": "левого угла",

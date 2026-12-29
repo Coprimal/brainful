@@ -1,5 +1,5 @@
 {
-  "labyrinth.board|Classic Maze board. Arrow keys or W, A, S, D draw the line; going back rubs it out; Backspace takes back the last move.": "Tabuleiro de Labirinto clássico. As setas ou W, A, S e D desenham a linha; voltar apaga a linha; Backspace desfaz a última jogada.",
+  "labyrinth.board|Classic Maze board. Arrow keys or W, A, S, D draw the line; going back rubs it out; Backspace takes back the last move.": "Tabuleiro de Dédalo. As setas ou W, A, S e D desenham a linha; voltar apaga a linha; Backspace desfaz a última jogada.",
   "labyrinth.at|Row {row}, column {col}. Open: {open}.": "Linha {row}, coluna {col}. Aberta: {open}.",
   "labyrinth.U|up": "para cima",
   "labyrinth.R|right": "para a direita",

@@ -1,6 +1,6 @@
 {
-  "combo.board|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "Papan Ruang Tantangan. Tombol panah atau W, A, S, D untuk berjalan satu langkah; Backspace untuk mengurungkannya.",
-  "combo.keys|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; {keys} uses the thing with that number; Backspace takes it back.": "Papan Ruang Tantangan. Tombol panah atau W, A, S, D untuk berjalan satu langkah; {keys} untuk memakai benda dengan nomor itu; Backspace untuk mengurungkannya.",
+  "combo.board|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "Papan Ruang Uji. Tombol panah atau W, A, S, D untuk berjalan satu langkah; Backspace untuk mengurungkannya.",
+  "combo.keys|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; {keys} uses the thing with that number; Backspace takes it back.": "Papan Ruang Uji. Tombol panah atau W, A, S, D untuk berjalan satu langkah; {keys} untuk memakai benda dengan nomor itu; Backspace untuk mengurungkannya.",
   "combo.shift|With Shift the arrow keys use the magnet that way.": "Dengan Shift, tombol panah untuk memakai magnet ke arah itu.",
   "combo.valves|T, Enter or Space turns the valve you stand on.": "T, Enter, atau Space untuk memutar katup di bawah kakimu.",
   "combo.both|Each step key moves both walkers the same way.": "Tiap tombol langkah menggerakkan kedua tokoh ke arah yang sama.",

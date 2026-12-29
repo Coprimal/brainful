@@ -1,5 +1,5 @@
 {
-  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "Tabuleiro de Linhas deslizantes. As setas movem a moldura; com Shift, elas empurram a linha ou a coluna dela. Backspace desfaz o último empurrão.",
+  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "Tabuleiro de Deslize as linhas. As setas movem a moldura; com Shift, elas empurram a linha ou a coluna dela. Backspace desfaz o último empurrão.",
   "shift.at|row {row}, column {col}": "linha {row}, coluna {col}",
   "shift.r|Push row {i} right": "Empurrar a linha {i} para a direita",
   "shift.l|Push row {i} left": "Empurrar a linha {i} para a esquerda",

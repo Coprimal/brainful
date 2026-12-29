@@ -1,5 +1,5 @@
 {
-  "sequence.board|Next Number board. Up and down choose a row, digits type its next number, Backspace erases, Enter checks.": "Papan Angka Berikutnya. Tombol atas dan bawah untuk memilih deret, ketik digit untuk mengisi angka berikutnya, Backspace untuk menghapus, Enter untuk memeriksa.",
+  "sequence.board|Next Number board. Up and down choose a row, digits type its next number, Backspace erases, Enter checks.": "Papan Angka Berikut. Tombol atas dan bawah untuk memilih deret, ketik digit untuk mengisi angka berikutnya, Backspace untuk menghapus, Enter untuk memeriksa.",
   "sequence.row|Row {n}: {list}. Next number: {typed}": "Deret {n}: {list}. Angka berikutnya: {typed}",
   "sequence.none|empty": "kosong",
   "Find the rule of each row and type the next number.": "Cari pola tiap deret, lalu ketik angka berikutnya.",

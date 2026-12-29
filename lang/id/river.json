@@ -1,5 +1,5 @@
 {
-  "river.board|River board. A digit gets someone in or out of the boat, the arrow keys row it over; Backspace undoes.": "Papan Seberangi Sungai. Tombol angka untuk menaikkan atau menurunkan penumpang, tombol panah untuk mendayung ke tepi yang lain; Backspace untuk mengurungkan.",
+  "river.board|River board. A digit gets someone in or out of the boat, the arrow keys row it over; Backspace undoes.": "Papan Lintas Sungai. Tombol angka untuk menaikkan atau menurunkan penumpang, tombol panah untuk mendayung ke tepi yang lain; Backspace untuk mengurungkan.",
   "river.pairs|Keep apart:": "Jangan berdua saja:",
   "river.near|The boat is at the near bank.": "Perahu ada di tepi sini.",
   "river.far|The boat is at the far bank.": "Perahu ada di tepi seberang.",

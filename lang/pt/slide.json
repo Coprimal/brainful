@@ -1,5 +1,5 @@
 {
-  "slide.board|Sliding tiles board. Arrow keys or W, A, S, D slide a tile that way into the gap; Backspace takes it back.": "Tabuleiro de Peças deslizantes. As setas ou W, A, S e D deslizam uma peça nessa direção para o espaço vazio; Backspace desfaz.",
+  "slide.board|Sliding tiles board. Arrow keys or W, A, S, D slide a tile that way into the gap; Backspace takes it back.": "Tabuleiro de Peças móveis. As setas ou W, A, S e D deslizam uma peça nessa direção para o espaço vazio; Backspace desfaz.",
   "slide.state|{rows}. {n} of {total} tiles in place": "{rows}. Peças no lugar: {n} de {total}",
   "slide.gap|gap": "vazio",
   "Tap a tile further away: all up to it slide.": "Toque em uma peça mais longe: todas até ela deslizam.",

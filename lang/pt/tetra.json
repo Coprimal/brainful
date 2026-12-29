@@ -1,5 +1,5 @@
 {
-  "tetra.board|Color Pyramid board. Arrow keys move the mark from sticker to sticker, 1, 2 and 3 turn the three parts it lies in, with Shift the other way, Backspace takes the last turn back.": "Tabuleiro de Pirâmide colorida. As setas levam a marca de um triângulo a outro, 1, 2 e 3 giram as três partes em que ela está, com Shift para o outro lado, Backspace desfaz o último giro.",
+  "tetra.board|Color Pyramid board. Arrow keys move the mark from sticker to sticker, 1, 2 and 3 turn the three parts it lies in, with Shift the other way, Backspace takes the last turn back.": "Tabuleiro de Pirâmide de cor. As setas levam a marca de um triângulo a outro, 1, 2 e 3 giram as três partes em que ela está, com Shift para o outro lado, Backspace desfaz o último giro.",
   "tetra.corner0|top corner": "canto de cima",
   "tetra.corner1|front corner": "canto da frente",
   "tetra.corner2|left corner": "canto da esquerda",

@@ -1,5 +1,5 @@
 {
-  "acorn.board|Acorn Drop board. Left and right choose a rope, the bubble or a fan. Space or Enter cuts, pops or blows at that very moment. Backspace goes back to where the acorn last hung still.": "Plateau de Noisette au panier. Gauche et droite choisissent une corde, la bulle ou un ventilateur. Space ou Enter coupe la corde, éclate la bulle ou allume le ventilateur, à cet instant précis. Backspace revient au dernier moment où la noisette pendait sans bouger.",
+  "acorn.board|Acorn Drop board. Left and right choose a rope, the bubble or a fan. Space or Enter cuts, pops or blows at that very moment. Backspace goes back to where the acorn last hung still.": "Plateau de La noisette. Gauche et droite choisissent une corde, la bulle ou un ventilateur. Space ou Enter coupe la corde, éclate la bulle ou allume le ventilateur, à cet instant précis. Backspace revient au dernier moment où la noisette pendait sans bouger.",
   "acorn.rope|Rope {n}": "Corde {n}",
   "acorn.fan|Fan {n}": "Ventilateur {n}",
   "acorn.bubble|Bubble": "Bulle",

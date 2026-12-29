@@ -1,5 +1,5 @@
 {
-  "sink.board|Soft Ground board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "Spielfeld \"Weicher Boden\". Mit den Pfeiltasten oder W, A, S, D gehst du einen Schritt; Backspace nimmt ihn zurück.",
+  "sink.board|Soft Ground board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "Spielfeld \"Weichboden\". Mit den Pfeiltasten oder W, A, S, D gehst du einen Schritt; Backspace nimmt ihn zurück.",
   "sink.walk|Walked.": "Gegangen.",
   "sink.gem|Took a gem, {n} left.": "Edelstein eingesammelt, noch {n} übrig.",
   "sink.sank|The cell you left sank to height {z}.": "Das verlassene Feld ist auf Höhe {z} eingesunken.",

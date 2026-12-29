@@ -1,5 +1,5 @@
 {
-  "link.board|Color Pairs board": "Plateau de Paires de couleurs",
+  "link.board|Color Pairs board": "Plateau de Paires colorées",
   "link.cell|Row {row}, column {col}": "Rangée {row}, colonne {col}",
   "link.dot|dot of pair {n}": "point de la paire {n}",
   "link.line|line of pair {n}": "trait de la paire {n}",

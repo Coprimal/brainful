@@ -1,5 +1,5 @@
 {
-  "sequence.board|Next Number board. Up and down choose a row, digits type its next number, Backspace erases, Enter checks.": "Bord van Volgende getal. Met omhoog en omlaag kies je een rij, met de cijfers typ je het volgende getal, Backspace wist, Enter kijkt na.",
+  "sequence.board|Next Number board. Up and down choose a row, digits type its next number, Backspace erases, Enter checks.": "Bord van Volgend getal. Met omhoog en omlaag kies je een rij, met de cijfers typ je het volgende getal, Backspace wist, Enter kijkt na.",
   "sequence.row|Row {n}: {list}. Next number: {typed}": "Rij {n}: {list}. Volgende getal: {typed}",
   "sequence.none|empty": "leeg",
   "Find the rule of each row and type the next number.": "Vind de regel van elke rij en typ het volgende getal.",

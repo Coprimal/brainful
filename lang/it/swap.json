@@ -1,5 +1,5 @@
 {
-  "swap.board|Trading Places board. Arrow keys move over the cells, Space moves the piece there; with two ways, an arrow then chooses. Backspace takes the last move back.": "Tabellone di Scambio di posto. I tasti freccia cambiano casella, Space sposta il pezzo che c'è lì; se può andare in due posti, una freccia sceglie quale. Backspace annulla l'ultima mossa.",
+  "swap.board|Trading Places board. Arrow keys move over the cells, Space moves the piece there; with two ways, an arrow then chooses. Backspace takes the last move back.": "Tabellone di Cambio di posto. I tasti freccia cambiano casella, Space sposta il pezzo che c'è lì; se può andare in due posti, una freccia sceglie quale. Backspace annulla l'ultima mossa.",
   "swap.a|ring piece": "pezzo con il cerchio",
   "swap.b|dot piece": "pezzo con il punto",
   "swap.empty|empty": "vuota",

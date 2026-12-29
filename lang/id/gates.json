@@ -1,5 +1,5 @@
 {
-  "gates.board|Timed Gates board.": "Papan Gerbang Berwaktu.",
+  "gates.board|Timed Gates board.": "Papan Gerbang Waktu.",
   "gates.clock|Clock": "Jam",
   "gates.clock.at|The clock shows {n}": "Jam menunjukkan {n}",
   "gates.open|Gate {label}: open": "Gerbang {label}: terbuka",

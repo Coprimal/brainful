@@ -1,5 +1,5 @@
 {
-  "acorn.board|Acorn Drop board. Left and right choose a rope, the bubble or a fan. Space or Enter cuts, pops or blows at that very moment. Backspace goes back to where the acorn last hung still.": "Поле \"Падающий жёлудь\". Влево и вправо выбирают верёвку, пузырь или вентилятор. Space или Enter в тот же миг перерезает верёвку, лопает пузырь или включает вентилятор. Backspace возвращает туда, где жёлудь в последний раз висел неподвижно.",
+  "acorn.board|Acorn Drop board. Left and right choose a rope, the bubble or a fan. Space or Enter cuts, pops or blows at that very moment. Backspace goes back to where the acorn last hung still.": "Поле \"Урони жёлудь\". Влево и вправо выбирают верёвку, пузырь или вентилятор. Space или Enter в тот же миг перерезает верёвку, лопает пузырь или включает вентилятор. Backspace возвращает туда, где жёлудь в последний раз висел неподвижно.",
   "acorn.rope|Rope {n}": "Верёвка {n}",
   "acorn.fan|Fan {n}": "Вентилятор {n}",
   "acorn.bubble|Bubble": "Пузырь",

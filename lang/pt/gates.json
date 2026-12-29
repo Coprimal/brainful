@@ -1,5 +1,5 @@
 {
-  "gates.board|Timed Gates board.": "Tabuleiro de Portões com relógio.",
+  "gates.board|Timed Gates board.": "Tabuleiro de Portão e relógio.",
   "gates.clock|Clock": "Relógio",
   "gates.clock.at|The clock shows {n}": "O relógio marca {n}",
   "gates.open|Gate {label}: open": "Portão {label}: aberto",

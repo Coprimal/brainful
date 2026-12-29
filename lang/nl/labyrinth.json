@@ -1,5 +1,5 @@
 {
-  "labyrinth.board|Classic Maze board. Arrow keys or W, A, S, D draw the line; going back rubs it out; Backspace takes back the last move.": "Bord van Klassiek doolhof. Met de pijltjestoetsen of W, A, S, D teken je de lijn; teruggaan wist hem; Backspace neemt de laatste zet terug.",
+  "labyrinth.board|Classic Maze board. Arrow keys or W, A, S, D draw the line; going back rubs it out; Backspace takes back the last move.": "Bord van Dwaaltuin. Met de pijltjestoetsen of W, A, S, D teken je de lijn; teruggaan wist hem; Backspace neemt de laatste zet terug.",
   "labyrinth.at|Row {row}, column {col}. Open: {open}.": "Rij {row}, kolom {col}. Open: {open}.",
   "labyrinth.U|up": "boven",
   "labyrinth.R|right": "rechts",

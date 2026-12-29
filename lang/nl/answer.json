@@ -1,5 +1,5 @@
 {
-  "answer.board|Mystery Number board. Type the missing number, Enter checks it; Backspace erases.": "Bord van Mysterieus getal. Typ het ontbrekende getal, Enter kijkt het na; Backspace wist.",
+  "answer.board|Mystery Number board. Type the missing number, Enter checks it; Backspace erases.": "Bord van Geheim getal. Typ het ontbrekende getal, Enter kijkt het na; Backspace wist.",
   "answer.typed|Your number: {n}": "Jouw getal: {n}",
   "answer.none|empty": "leeg",
   "answer.wrong|Not the right number.": "Niet het goede getal.",

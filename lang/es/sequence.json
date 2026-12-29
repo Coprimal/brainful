@@ -1,5 +1,5 @@
 {
-  "sequence.board|Next Number board. Up and down choose a row, digits type its next number, Backspace erases, Enter checks.": "Tablero de Número siguiente. Arriba y abajo eligen una serie, las cifras escriben su número siguiente, Backspace borra, Enter comprueba.",
+  "sequence.board|Next Number board. Up and down choose a row, digits type its next number, Backspace erases, Enter checks.": "Tablero de Sigue la serie. Arriba y abajo eligen una serie, las cifras escriben su número siguiente, Backspace borra, Enter comprueba.",
   "sequence.row|Row {n}: {list}. Next number: {typed}": "Serie {n}: {list}. Número siguiente: {typed}",
   "sequence.none|empty": "vacío",
   "Find the rule of each row and type the next number.": "Descubre la regla de cada serie y escribe el número siguiente.",

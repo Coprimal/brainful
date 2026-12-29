@@ -1,5 +1,5 @@
 {
-  "twist.board|Turning Blocks board. Arrow keys move the frame from block to block; Enter turns the block clockwise, Shift and Enter the other way. Backspace takes the last turn back.": "Tablero de Bloques giratorios. Las flechas mueven el marco de un bloque a otro; Enter gira el bloque en sentido horario, Shift y Enter en sentido contrario. Backspace deshace el último giro.",
+  "twist.board|Turning Blocks board. Arrow keys move the frame from block to block; Enter turns the block clockwise, Shift and Enter the other way. Backspace takes the last turn back.": "Tablero de Gira los bloques. Las flechas mueven el marco de un bloque a otro; Enter gira el bloque en sentido horario, Shift y Enter en sentido contrario. Backspace deshace el último giro.",
   "twist.at|block {row}, {col}": "bloque {row}, {col}",
   "twist.turn|Turn block {row}, {col} clockwise": "Girar el bloque {row}, {col} en sentido horario",
   "Tap a dot: the four cells around it turn clockwise.": "Toca un punto: sus cuatro casillas giran en sentido horario.",

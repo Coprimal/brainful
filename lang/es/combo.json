@@ -1,6 +1,6 @@
 {
-  "combo.board|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "Tablero de Salas de desafíos. Las flechas o W, A, S, D dan un paso; Backspace lo deshace.",
-  "combo.keys|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; {keys} uses the thing with that number; Backspace takes it back.": "Tablero de Salas de desafíos. Las flechas o W, A, S, D dan un paso; con {keys} usas lo que tiene ese número; Backspace lo deshace.",
+  "combo.board|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "Tablero de Salas de desafío. Las flechas o W, A, S, D dan un paso; Backspace lo deshace.",
+  "combo.keys|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; {keys} uses the thing with that number; Backspace takes it back.": "Tablero de Salas de desafío. Las flechas o W, A, S, D dan un paso; con {keys} usas lo que tiene ese número; Backspace lo deshace.",
   "combo.shift|With Shift the arrow keys use the magnet that way.": "Con Shift, las flechas usan el imán en esa dirección.",
   "combo.valves|T, Enter or Space turns the valve you stand on.": "T, Enter o Space giran la válvula bajo tus pies.",
   "combo.both|Each step key moves both walkers the same way.": "Cada paso mueve a los dos en la misma dirección.",

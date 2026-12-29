@@ -1,5 +1,5 @@
 {
-  "pyramid.board|Number Pyramid board. Arrow keys go through the blocks, Enter puts one in the framed row or sends it back, a number key chooses the row; Backspace undoes.": "Поле \"Числовая пирамида\". Стрелки переходят по блокам, Enter ставит блок в ряд с рамкой или возвращает его, цифра выбирает ряд, Backspace отменяет ход.",
+  "pyramid.board|Number Pyramid board. Arrow keys go through the blocks, Enter puts one in the framed row or sends it back, a number key chooses the row; Backspace undoes.": "Поле \"Пирамида чисел\". Стрелки переходят по блокам, Enter ставит блок в ряд с рамкой или возвращает его, цифра выбирает ряд, Backspace отменяет ход.",
   "pyramid.target|Target": "Цель",
   "pyramid.now|Now": "Сейчас",
   "pyramid.row|Row {i}: target {n}, now {v}.": "Ряд {i}: цель {n}, сейчас {v}.",

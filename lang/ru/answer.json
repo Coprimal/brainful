@@ -1,5 +1,5 @@
 {
-  "answer.board|Mystery Number board. Type the missing number, Enter checks it; Backspace erases.": "Поле \"Загадочное число\". Цифры вводят недостающее число, Enter проверяет его, Backspace стирает.",
+  "answer.board|Mystery Number board. Type the missing number, Enter checks it; Backspace erases.": "Поле \"Тайное число\". Цифры вводят недостающее число, Enter проверяет его, Backspace стирает.",
   "answer.typed|Your number: {n}": "Твоё число: {n}",
   "answer.none|empty": "пусто",
   "answer.wrong|Not the right number.": "Число неверное.",

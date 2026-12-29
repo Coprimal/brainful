@@ -1,5 +1,5 @@
 {
-  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "Bord van Schuivende rijen. De pijltjestoetsen verplaatsen het kader; met Shift verschuiven ze de rij of kolom ervan. Backspace neemt de laatste zet terug.",
+  "shift.board|Shifting Rows board. Arrow keys move the frame; with Shift they push its row or column. Backspace takes the last push back.": "Bord van Rijen schuiven. De pijltjestoetsen verplaatsen het kader; met Shift verschuiven ze de rij of kolom ervan. Backspace neemt de laatste zet terug.",
   "shift.at|row {row}, column {col}": "rij {row}, kolom {col}",
   "shift.r|Push row {i} right": "Rij {i} naar rechts schuiven",
   "shift.l|Push row {i} left": "Rij {i} naar links schuiven",

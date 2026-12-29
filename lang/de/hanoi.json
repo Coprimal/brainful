@@ -1,5 +1,5 @@
 {
-  "hanoi.board|Tower of Hanoi board. 1 to 3, or arrow keys and Space, pick a peg. Its top disc moves at once when it has one place to go to; with two, pick the peg to put it on. Escape puts it back, Backspace takes the last move back.": "Spielfeld \"Türme von Hanoi\". Mit 1 bis 3 oder mit den Pfeiltasten und Space wählst du einen Stab. Gibt es nur einen Platz für seine oberste Scheibe, bewegt sie sich sofort dorthin; bei zweien wählst du den Stab, auf den sie soll. Escape legt sie zurück, Backspace nimmt den letzten Zug zurück.",
+  "hanoi.board|Tower of Hanoi board. 1 to 3, or arrow keys and Space, pick a peg. Its top disc moves at once when it has one place to go to; with two, pick the peg to put it on. Escape puts it back, Backspace takes the last move back.": "Spielfeld \"Hanoi-Türme\". Mit 1 bis 3 oder mit den Pfeiltasten und Space wählst du einen Stab. Gibt es nur einen Platz für seine oberste Scheibe, bewegt sie sich sofort dorthin; bei zweien wählst du den Stab, auf den sie soll. Escape legt sie zurück, Backspace nimmt den letzten Zug zurück.",
   "hanoi.peg|peg {peg}: {discs}": "Stab {peg}: {discs}",
   "hanoi.none|empty": "leer",
   "hanoi.lifted|Disc {disc} is lifted.": "Scheibe {disc} ist angehoben.",

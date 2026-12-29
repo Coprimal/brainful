@@ -1,6 +1,6 @@
 {
-  "combo.board|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "Поле \"Комнаты испытаний\". Стрелки или клавиши W, A, S, D делают один шаг, Backspace отменяет его.",
-  "combo.keys|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; {keys} uses the thing with that number; Backspace takes it back.": "Поле \"Комнаты испытаний\". Стрелки или клавиши W, A, S, D делают один шаг, цифра ({keys}) применяет предмет с этим номером, Backspace отменяет ход.",
+  "combo.board|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; Backspace takes it back.": "Поле \"Залы испытаний\". Стрелки или клавиши W, A, S, D делают один шаг, Backspace отменяет его.",
+  "combo.keys|Challenge Rooms board. Arrow keys or W, A, S, D walk one step; {keys} uses the thing with that number; Backspace takes it back.": "Поле \"Залы испытаний\". Стрелки или клавиши W, A, S, D делают один шаг, цифра ({keys}) применяет предмет с этим номером, Backspace отменяет ход.",
   "combo.shift|With Shift the arrow keys use the magnet that way.": "С Shift стрелки применяют магнит в ту сторону.",
   "combo.valves|T, Enter or Space turns the valve you stand on.": "T, Enter или Space поворачивает вентиль под тобой.",
   "combo.both|Each step key moves both walkers the same way.": "Каждая клавиша шага двигает обоих близнецов в одну сторону.",

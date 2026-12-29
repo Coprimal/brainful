@@ -1,5 +1,5 @@
 {
-  "latin.board|More or Less board": "Spielfeld \"Mehr oder weniger\"",
+  "latin.board|More or Less board": "Spielfeld \"Größer/kleiner\"",
   "latin.more|larger than row {row}, column {col}": "größer als Zeile {row}, Spalte {col}",
   "latin.less|smaller than row {row}, column {col}": "kleiner als Zeile {row}, Spalte {col}",
   "Sign": "Zeichen",

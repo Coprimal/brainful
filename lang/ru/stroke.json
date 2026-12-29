@@ -1,5 +1,5 @@
 {
-  "stroke.board|One Stroke board. Arrow keys pick a dot, Enter starts there or draws the line to it, Backspace takes the last line back.": "Поле \"Одним росчерком\". Стрелки выбирают точку, Enter начинает с неё или ведёт к ней линию, Backspace отменяет последнюю линию.",
+  "stroke.board|One Stroke board. Arrow keys pick a dot, Enter starts there or draws the line to it, Backspace takes the last line back.": "Поле \"Одной линией\". Стрелки выбирают точку, Enter начинает с неё или ведёт к ней линию, Backspace отменяет последнюю линию.",
   "stroke.dot|Dot {n}, lines left: {left}": "Точка {n}, осталось линий: {left}",
   "stroke.here|you are here": "ты здесь",
   "stroke.next|a line leads here": "сюда ведёт линия",

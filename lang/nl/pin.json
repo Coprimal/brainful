@@ -1,5 +1,5 @@
 {
-  "pin.board|Pull the Pin board. Left and right choose a pin, Space or Enter pulls it. Backspace takes back the last pull.": "Bord van Trek de pin eruit. Links en rechts kiezen een pin, Space of Enter trekt hem eruit. Backspace zet de laatste pin terug.",
+  "pin.board|Pull the Pin board. Left and right choose a pin, Space or Enter pulls it. Backspace takes back the last pull.": "Bord van Trek de pin. Links en rechts kiezen een pin, Space of Enter trekt hem eruit. Backspace zet de laatste pin terug.",
   "pin.d|Pin {n}, in the floor. In its room: {things}.": "Pin {n}, in de vloer. In de kamer: {things}.",
   "pin.l|Pin {n}, to the left. In its room: {things}.": "Pin {n}, links. In de kamer: {things}.",
   "pin.r|Pin {n}, to the right. In its room: {things}.": "Pin {n}, rechts. In de kamer: {things}.",

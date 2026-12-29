@@ -1,5 +1,5 @@
 {
-  "hanoi.board|Tower of Hanoi board. 1 to 3, or arrow keys and Space, pick a peg. Its top disc moves at once when it has one place to go to; with two, pick the peg to put it on. Escape puts it back, Backspace takes the last move back.": "Bord van Torens van Hanoi. Met 1 tot en met 3, of met de pijltjestoetsen en Space, kies je een paal. De bovenste schijf verhuist meteen als die maar naar één plek kan; zijn er twee, kies dan de paal waar hij op moet. Esc legt hem terug, Backspace neemt de laatste zet terug.",
+  "hanoi.board|Tower of Hanoi board. 1 to 3, or arrow keys and Space, pick a peg. Its top disc moves at once when it has one place to go to; with two, pick the peg to put it on. Escape puts it back, Backspace takes the last move back.": "Bord van Hanoi-torens. Met 1 tot en met 3, of met de pijltjestoetsen en Space, kies je een paal. De bovenste schijf verhuist meteen als die maar naar één plek kan; zijn er twee, kies dan de paal waar hij op moet. Esc legt hem terug, Backspace neemt de laatste zet terug.",
   "hanoi.peg|peg {peg}: {discs}": "paal {peg}: {discs}",
   "hanoi.none|empty": "leeg",
   "hanoi.lifted|Disc {disc} is lifted.": "Schijf {disc} is opgetild.",

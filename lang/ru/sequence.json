@@ -1,5 +1,5 @@
 {
-  "sequence.board|Next Number board. Up and down choose a row, digits type its next number, Backspace erases, Enter checks.": "Поле \"Следующее число\". Вверх и вниз выбирают ряд, цифры вводят его следующее число, Backspace стирает, Enter проверяет.",
+  "sequence.board|Next Number board. Up and down choose a row, digits type its next number, Backspace erases, Enter checks.": "Поле \"Продолжи ряд\". Вверх и вниз выбирают ряд, цифры вводят его следующее число, Backspace стирает, Enter проверяет.",
   "sequence.row|Row {n}: {list}. Next number: {typed}": "Ряд {n}: {list}. Следующее число: {typed}",
   "sequence.none|empty": "пусто",
   "Find the rule of each row and type the next number.": "Найди правило каждого ряда и введи следующее число.",

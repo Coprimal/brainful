@@ -1,5 +1,5 @@
 {
-  "pyramid.board|Number Pyramid board. Arrow keys go through the blocks, Enter puts one in the framed row or sends it back, a number key chooses the row; Backspace undoes.": "Bord van Getallenpiramide. Met de pijltjestoetsen ga je langs de blokken, Enter zet een blok in de omkaderde rij of stuurt het terug, een cijfertoets kiest de rij; Backspace gaat een stap terug.",
+  "pyramid.board|Number Pyramid board. Arrow keys go through the blocks, Enter puts one in the framed row or sends it back, a number key chooses the row; Backspace undoes.": "Bord van Rekenpiramide. Met de pijltjestoetsen ga je langs de blokken, Enter zet een blok in de omkaderde rij of stuurt het terug, een cijfertoets kiest de rij; Backspace gaat een stap terug.",
   "pyramid.target|Target": "Doel",
   "pyramid.now|Now": "Nu",
   "pyramid.row|Row {i}: target {n}, now {v}.": "Rij {i}: doel {n}, nu {v}.",

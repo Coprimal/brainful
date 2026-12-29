@@ -1,5 +1,5 @@
 {
-  "hanoi.board|Tower of Hanoi board. 1 to 3, or arrow keys and Space, pick a peg. Its top disc moves at once when it has one place to go to; with two, pick the peg to put it on. Escape puts it back, Backspace takes the last move back.": "Поле \"Ханойская башня\". Клавиши от 1 до 3 или стрелки и Space выбирают стержень. Его верхний диск переходит сразу, если место для него одно; если их два, выбери стержень, на который его надеть. Escape кладёт диск обратно, Backspace отменяет последний ход.",
+  "hanoi.board|Tower of Hanoi board. 1 to 3, or arrow keys and Space, pick a peg. Its top disc moves at once when it has one place to go to; with two, pick the peg to put it on. Escape puts it back, Backspace takes the last move back.": "Поле \"Башня Ханоя\". Клавиши от 1 до 3 или стрелки и Space выбирают стержень. Его верхний диск переходит сразу, если место для него одно; если их два, выбери стержень, на который его надеть. Escape кладёт диск обратно, Backspace отменяет последний ход.",
   "hanoi.peg|peg {peg}: {discs}": "стержень {peg}: {discs}",
   "hanoi.none|empty": "пусто",
   "hanoi.lifted|Disc {disc} is lifted.": "Диск {disc} поднят.",

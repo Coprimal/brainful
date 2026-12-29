@@ -1,5 +1,5 @@
 {
-  "sums.board|Sum Hunt board": "Tabellone di Caccia alle somme",
+  "sums.board|Sum Hunt board": "Tabellone di Trova la somma",
   "sums.cell|Row {row}, column {col}, digit {n}": "Riga {row}, colonna {col}, cifra {n}",
   "sums.in|in {n} found": "rettangoli trovati qui: {n}",
   "sums.anchor|first corner": "primo angolo",

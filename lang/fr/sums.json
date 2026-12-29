@@ -1,5 +1,5 @@
 {
-  "sums.board|Sum Hunt board": "Plateau de Chasse aux sommes",
+  "sums.board|Sum Hunt board": "Plateau de Somme cible",
   "sums.cell|Row {row}, column {col}, digit {n}": "Rangée {row}, colonne {col}, chiffre {n}",
   "sums.in|in {n} found": "rectangles trouvés ici : {n}",
   "sums.anchor|first corner": "premier coin",

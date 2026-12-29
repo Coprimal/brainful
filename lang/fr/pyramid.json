@@ -1,5 +1,5 @@
 {
-  "pyramid.board|Number Pyramid board. Arrow keys go through the blocks, Enter puts one in the framed row or sends it back, a number key chooses the row; Backspace undoes.": "Plateau de Pyramide de nombres. Les flèches parcourent les blocs, Enter en met un dans la rangée encadrée ou le renvoie, un chiffre choisit la rangée ; Backspace annule.",
+  "pyramid.board|Number Pyramid board. Arrow keys go through the blocks, Enter puts one in the framed row or sends it back, a number key chooses the row; Backspace undoes.": "Plateau de Pyramide. Les flèches parcourent les blocs, Enter en met un dans la rangée encadrée ou le renvoie, un chiffre choisit la rangée ; Backspace annule.",
   "pyramid.target|Target": "Cible",
   "pyramid.now|Now": "Actuel",
   "pyramid.row|Row {i}: target {n}, now {v}.": "Rangée {i} : cible {n}, actuel {v}.",

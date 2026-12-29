@@ -44,7 +44,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | guide / demo (in How to play) | Anleitung / Demo |
 | Basics (tab of a guide) | Basics |
 | Together (tab of a guide: how two things work on each other) | Im Zusammenspiel |
-| Soft ground (tab of a guide) | Weichboden (the name of the type, Weicher Boden, is too long for a tab) |
+| Soft ground (tab of a guide) | Weichboden (as the name of the type) |
 | Your task | Deine Aufgabe |
 
 ## Pages and modes

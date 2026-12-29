@@ -1,5 +1,5 @@
 {
-  "roll.board|Rolling Die board. Arrow keys or W, A, S, D roll the die one cell; Backspace takes it back.": "Spielfeld \"Rollender Würfel\". Mit den Pfeiltasten oder W, A, S, D rollst du den Würfel ein Feld weiter; Backspace nimmt den letzten Zug zurück.",
+  "roll.board|Rolling Die board. Arrow keys or W, A, S, D roll the die one cell; Backspace takes it back.": "Spielfeld \"Würfel rollen\". Mit den Pfeiltasten oder W, A, S, D rollst du den Würfel ein Feld weiter; Backspace nimmt den letzten Zug zurück.",
   "roll.die|{top} on top, {north} up, {south} down, {west} left, {east} right. {n} of {total} marks met.": "Obenauf {top}; nach oben zeigt {north}, nach unten {south}, nach links {west}, nach rechts {east}. Erfüllte Markierungen: {n} von {total}.",
   "Roll right, and the left side comes up on top.": "Rollst du nach rechts, kommt die linke Seite nach oben.",
   "A mark counts only with its own number on top.": "Eine Markierung zählt nur, wenn ihre Zahl oben liegt.",
