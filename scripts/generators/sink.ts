@@ -22,6 +22,7 @@ import {
 import {
   type Ground,
   gameOf,
+  MAX_SOFT,
   parseGround,
 } from "../../src/core/types/sink-sim.ts";
 import { shuffler, TURNS, type Turn, turnRows } from "../../src/core/vary.ts";
@@ -39,8 +40,8 @@ type Shape = {
   plateaus: Range;
   /** Moves of a random walk. */
   walk: Range;
-  /** Ways to put the gems and the flag that are tried in a room. */
-  layouts: number;
+  /** Changes tried on a room to make it harder. */
+  steps: number;
 };
 
 const SHAPES: Readonly<Record<Difficulty, Shape>> = {
@@ -50,7 +51,7 @@ const SHAPES: Readonly<Record<Difficulty, Shape>> = {
     soft: [2, 4],
     plateaus: [2, 4],
     walk: [10, 20],
-    layouts: 1,
+    steps: 0,
   },
   medium: {
     side: [4, 5],
@@ -58,7 +59,7 @@ const SHAPES: Readonly<Record<Difficulty, Shape>> = {
     soft: [4, 7],
     plateaus: [3, 6],
     walk: [20, 50],
-    layouts: 1,
+    steps: 0,
   },
   hard: {
     side: [5, 6],
@@ -66,7 +67,7 @@ const SHAPES: Readonly<Record<Difficulty, Shape>> = {
     soft: [7, 8],
     plateaus: [5, 9],
     walk: [30, 70],
-    layouts: 8,
+    steps: 1000,
   },
 };
 
@@ -81,7 +82,12 @@ const ONTO_SOFT = 0.7;
 /** Walks tried in a room: most of them end in a pit without a way out. */
 const WALKS = 20;
 
-/** A hard room is long or deep: this many moves, or this many sinks. */
+/** The owner called 50 a lowest or middle hard room (2026-12-29); sk-h01 has 66. */
+const HARD_EFFORT = 48;
+/** A hard room is made harder up to an effort drawn from these. */
+const HARD_TARGET: Range = [50, 75];
+
+/** For the report, long or deep: this many moves, or this many sinks. */
 const LONG = 15;
 const DEEP = 7;
 
@@ -127,6 +133,24 @@ const turned = ({ ground, items, soft }: SinkData, turn: Turn): SinkData => ({
 /** A whole number from least to most. */
 const between = (next: () => number, [least, most]: Range): number =>
   least + Math.floor(next() * (most - least + 1));
+
+const dataOf = ({
+  w,
+  h,
+  ground,
+  items,
+  soft,
+}: Omit<Ground, "gems">): SinkData => {
+  const rows = (cells: readonly (string | number)[]) =>
+    Array.from({ length: h }, (_, y) =>
+      cells.slice(y * w, (y + 1) * w).join(""),
+    );
+  return {
+    ground: rows(ground),
+    items: rows(items),
+    soft: rows(ground.map((_, i) => (soft.includes(i) ? "#" : "."))),
+  };
+};
 
 /** A room that the walk it was drawn from wins, or why there is none. */
 function draw(next: () => number, shape: Shape): SinkData | { no: string } {
@@ -210,38 +234,13 @@ function draw(next: () => number, shape: Shape): SinkData | { no: string } {
     });
   });
   const most = Math.max(...ends.map((end) => end.worth));
-  const layouts = shuffled(ends.filter(({ worth }) => worth === most))
-    .slice(0, most > 0 ? shape.layouts : 1)
-    .map(({ flag, spots, needy }) => {
-      const others = spots.filter((i) => !needy.includes(i));
-      const order = [...shuffled(needy), ...shuffled(others)];
-      return { flag, gems: order.slice(0, gems) };
-    });
-  // Of several the longest is taken: few rooms are long by chance. Where no gem
-  // needs the sinking there is one: such a room is nearly always thrown away.
-  const lengthOf = (layout: (typeof layouts)[number]) => {
-    const way = wayOf({ ...room, ...layout, soft });
-    return typeof way === "string" ? 0 : way.moves;
-  };
-  const [layout] =
-    layouts.length > 1
-      ? layouts
-          .map((l) => ({ ...l, length: lengthOf(l) }))
-          .sort((a, b) => b.length - a.length)
-      : layouts;
-  if (!layout) return { no: "too short" };
-  items[layout.flag] = "F";
-  for (const i of layout.gems) items[i] = "G";
-
-  const rows = (cells: readonly (string | number)[]) =>
-    Array.from({ length: side }, (_, y) =>
-      cells.slice(y * side, (y + 1) * side).join(""),
-    );
-  return {
-    ground: rows(high),
-    items: rows(items),
-    soft: rows(high.map((_, i) => (soft.includes(i) ? "#" : "."))),
-  };
+  const end = shuffled(ends.filter(({ worth }) => worth === most))[0];
+  if (!end) return { no: "too short" };
+  const others = end.spots.filter((i) => !end.needy.includes(i));
+  const order = [...shuffled(end.needy), ...shuffled(others)];
+  items[end.flag] = "F";
+  for (const i of order.slice(0, gems)) items[i] = "G";
+  return dataOf({ ...room, soft });
 }
 
 type Solved = { data: SinkData; room: Ground; way: Way };
@@ -307,7 +306,7 @@ function refusal(
     if (effort < MEDIUM_EFFORT) return "too plain";
     return moves > 14 || sinks > 6 ? "too long" : undefined;
   }
-  return moves >= LONG || sinks >= DEEP ? undefined : "too short";
+  return effort < HARD_EFFORT ? "too plain" : undefined;
 }
 
 /**
@@ -330,6 +329,150 @@ function positionsOf(room: Ground): number {
   return found.size;
 }
 
+// The tables of `quickWay`. Each call fills them anew and is done with them
+// before the next one starts, so nothing stays from one room to another.
+const SLOTS = 1 << 15;
+const table = new Int32Array(SLOTS);
+const queue = new Int32Array(HINT_BUDGET);
+const parents = new Int32Array(HINT_BUDGET);
+
+/**
+ * What `wayOf` finds, some thirty times as fast, for the many rooms `improve`
+ * looks at; null without a way or above HINT_BUDGET positions. The order is
+ * that of `search`, so the way is the same. A position is one number: the
+ * walker's cell, the gems left, and two bits for the height of each soft cell.
+ * The largest room needs 36 cells x 2^3 gems x 4^8 heights, below 2^25.
+ */
+function quickWay(room: Ground): Way | null {
+  const { ground, soft, gems, start, flag } = room;
+  const n = ground.length;
+  const near = ground.map((_, i) =>
+    DIRS.map((dir) => beside(room, i, dir)).filter((to) => to >= 0),
+  );
+  const softAt = ground.map((_, i) => soft.indexOf(i));
+  const gemAt = ground.map((_, i) => gems.indexOf(i));
+  const unit = n << gems.length;
+  const highOf = (tops: number, i: number) => {
+    const k = softAt[i] as number;
+    return k < 0 ? (ground[i] as number) : (tops >> (2 * k)) & 3;
+  };
+  const asDrawn = soft.reduce(
+    (sum, i, k) => sum | ((ground[i] ?? 0) << (2 * k)),
+    0,
+  );
+  const all = (1 << gems.length) - 1;
+  table.fill(-1);
+  let size = 0;
+  /** False when the position is new and there is no room for it. */
+  const add = (key: number, parent: number): boolean => {
+    let slot = Math.imul(key, 0x9e3779b1) >>> 17;
+    for (; table[slot] !== -1; slot = (slot + 1) % SLOTS) {
+      if (table[slot] === key) return true;
+    }
+    if (size === HINT_BUDGET) return false;
+    table[slot] = key;
+    queue[size] = key;
+    parents[size++] = parent;
+    return true;
+  };
+  add(start + n * all + unit * asDrawn, -1);
+  let won: { from: number; tops: number } | null = null;
+  for (let q = 0; q < size; q++) {
+    const key = queue[q] as number;
+    const at = key % n;
+    const left = Math.floor(key / n) & all;
+    const tops = Math.floor(key / unit);
+    const high = highOf(tops, at);
+    const k = softAt[at] as number;
+    const worn = k >= 0 && high > 0 ? tops - (1 << (2 * k)) : tops;
+    for (const to of near[at] as number[]) {
+      if (!canWalk(high, highOf(tops, to))) continue;
+      const g = gemAt[to] as number;
+      const rest = g < 0 ? left : left & ~(1 << g);
+      if (!add(to + n * rest + unit * worn, q)) return null;
+      if (!won && rest === 0 && to === flag) won = { from: q, tops: worn };
+    }
+  }
+  if (!won) return null;
+  let moves = 1;
+  for (let q = won.from; parents[q] !== -1; q = parents[q] as number) moves++;
+  const { tops } = won;
+  const drops = soft.map((i) => (ground[i] ?? 0) - highOf(tops, i));
+  return {
+    moves,
+    sinks: drops.reduce((sum, d) => sum + d, 0),
+    most: Math.max(...drops),
+    sunk: new Set(soft.filter((_, k) => (drops[k] ?? 0) > 0)),
+  };
+}
+
+/** The room with one cell changed, or null when that cell cannot be. */
+function changed(next: () => number, room: Ground): Ground | null {
+  const { ground, items, soft } = room;
+  const i = between(next, [0, ground.length - 1]);
+  const isFree = items[i] === "." && !soft.includes(i);
+  const kind = next();
+  if (kind < 0.2) {
+    // The start, the flag or a gem goes to another cell.
+    const signs = items.flatMap((c, k) => (c === "." ? [] : [k]));
+    const from = signs[between(next, [0, signs.length - 1])] ?? 0;
+    if (!isFree) return null;
+    const moved = items.map((c, k) =>
+      k === i ? (items[from] ?? ".") : k === from ? "." : c,
+    );
+    return {
+      ...room,
+      items: moved,
+      start: moved.indexOf("S"),
+      flag: moved.indexOf("F"),
+      gems: moved.flatMap((c, k) => (c === "G" ? [k] : [])),
+    };
+  }
+  const z = between(next, [0, 3]);
+  const high = ground.map((old, k) => (k === i ? z : old));
+  if (kind < 0.5) {
+    if (!isFree || z === 0 || soft.length >= MAX_SOFT) return null;
+    return { ...room, ground: high, soft: [...soft, i] };
+  }
+  if (z === ground[i] || (z === 0 && soft.includes(i))) return null;
+  return { ...room, ground: high };
+}
+
+/**
+ * Makes a fair room harder: small changes, each kept when the effort rises and
+ * the room, without decoys, is still fair as it lies.
+ */
+function improve(
+  next: () => number,
+  from: { room: Ground; way: Way },
+  steps: number,
+): SinkData {
+  let { room, way } = from;
+  const effort = (w: Way) => effortFrom(w, room.gems.length);
+  const target = between(next, HARD_TARGET);
+  for (let n = 0; n < steps && effort(way) < target; n++) {
+    let tried: Ground | null = room;
+    for (let k = between(next, [1, 3]); k > 0 && tried; k--) {
+      tried = changed(next, tried);
+    }
+    if (!tried) continue;
+    let quick = quickWay(tried);
+    while (tried.soft.some((i) => quick && !quick.sunk.has(i))) {
+      const { sunk } = quick as Way;
+      tried = { ...tried, soft: tried.soft.filter((i) => sunk.has(i)) };
+      quick = quickWay(tried);
+    }
+    if (!quick || effort(quick) <= effort(way)) continue;
+    const data = dataOf(tried);
+    if (idle(data) || isLost(data)) continue;
+    const sight = seen(data);
+    if (sight !== "home" && sight !== "turned") continue;
+    room = tried;
+    way = quick;
+  }
+  return dataOf(room);
+}
+
 export const sink: Generator = {
   make(next, aim) {
     const drawn = draw(next, SHAPES[aim]);
@@ -339,7 +482,9 @@ export const sink: Generator = {
     if (first === "none") return { no: "no way" };
     if (first === "unknown") return { no: "unknown" };
     if (idle(drawn)) return { no: "idle" };
-    const best = bestTurn(drawn);
+    const { steps } = SHAPES[aim];
+    let best = bestTurn(drawn);
+    if (best && steps > 0) best = bestTurn(improve(next, best, steps));
     if (!best) return { no: "hidden" };
     const { data, room, way, isHome } = best;
     const effort = effortFrom(way, room.gems.length);
