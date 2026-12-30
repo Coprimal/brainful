@@ -2,6 +2,7 @@
 // `pnpm levels:generate`.
 import type { Generator } from "../level-generator.ts";
 import { sink } from "./sink.ts";
+import { slide } from "./slide.ts";
 import { sudoku6 } from "./sudoku6.ts";
 
 /**
@@ -10,5 +11,6 @@ import { sudoku6 } from "./sudoku6.ts";
  */
 export const generators: Readonly<Record<string, () => Generator>> = {
   sink: () => ({ ...sink }),
+  slide: () => ({ ...slide }),
   sudoku6: () => ({ ...sudoku6 }),
 };
