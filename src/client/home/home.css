@@ -398,65 +398,69 @@ html[dir="rtl"] .tcard__bar::after {
   }
 }
 
-/* Solved per difficulty */
-.rings {
+/* Solved per difficulty: the bars share their columns, so they line up */
+.tally {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: var(--space-3);
-}
-
-.ring {
-  --ring-color: var(--mint);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2) var(--space-3);
   padding: var(--space-3);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
 }
 
-.ring[data-difficulty="medium"] {
-  --ring-color: var(--sun);
-}
-
-.ring[data-difficulty="hard"] {
-  --ring-color: var(--coral);
-}
-
-.ring__svg {
-  width: 44px;
-  height: 44px;
-  transform: rotate(-90deg);
-}
-
-.ring__svg circle {
-  fill: none;
-  stroke-width: 5;
-}
-
-.ring__all {
-  stroke: var(--subtle);
-}
-
-.ring__done {
-  stroke: var(--ring-color);
-  stroke-linecap: round;
-}
-
-.ring__text {
-  display: flex;
-  flex-direction: column;
+.tally__row {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
   color: var(--muted);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
 }
 
-.ring__text strong {
+.tally__row strong {
   color: var(--ink);
-  font-size: var(--text-base);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* The whole rainbow, pale; what is solved uncovers it in full color */
+.tally__bar {
+  --rainbow: linear-gradient(
+    90deg in oklab,
+    var(--coral),
+    var(--orange),
+    var(--sun),
+    var(--mint),
+    var(--sky)
+  );
+  position: relative;
+  height: 8px;
+}
+
+html[dir="rtl"] .tally__bar {
+  transform: scaleX(-1);
+}
+
+.tally__bar::before,
+.tally__done {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  background: var(--rainbow);
+}
+
+.tally__bar::before {
+  content: "";
+  opacity: 0.22;
+}
+
+/* Never less than a dot: one level of many still shows */
+.tally__done {
+  clip-path: inset(
+    0 calc(100% - max(8px, var(--done) * 100%)) 0 0 round var(--radius-full)
+  );
+  transition: clip-path var(--dur-slow) var(--ease-out);
 }
 
 /* Beside the column: small, quiet lines in one card per list, so that the page
@@ -485,34 +489,15 @@ html[dir="rtl"] .tcard__bar::after {
     margin: var(--space-2) var(--space-3);
   }
 
-  .aside .rings {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-
-  .aside .ring {
-    flex-wrap: nowrap;
-    gap: var(--space-2);
-    min-height: 28px;
+  .aside .tally {
+    gap: 0 var(--space-2);
     padding: 0;
     border: 0;
   }
 
-  .aside .ring__svg {
-    flex: none;
-    width: 18px;
-    height: 18px;
-  }
-
-  .aside .ring__text {
-    flex: 1;
-    flex-direction: row-reverse;
-    justify-content: space-between;
-  }
-
-  .aside .ring__text strong {
-    font-size: inherit;
-    font-weight: var(--weight-medium);
+  .aside .tally__row {
+    min-height: 28px;
+    font-size: var(--text-xs);
   }
 
   .aside .board {

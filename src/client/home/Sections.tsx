@@ -313,9 +313,7 @@ export function TypeCards({ levels }: { levels: Levels }) {
   );
 }
 
-const RING = 2 * Math.PI * 15;
-
-/** A ring per difficulty; nothing before the first solve. */
+/** A bar per difficulty; nothing before the first solve. */
 export function Progress({ levels }: { levels: Levels }) {
   const t = useT();
   const { solves } = useGame();
@@ -323,31 +321,24 @@ export function Progress({ levels }: { levels: Levels }) {
   return (
     <section class="home__part">
       <h2 class="section-title">{t("home.progress")}</h2>
-      <div class="rings">
+      <div class="tally">
         {(["easy", "medium", "hard"] as const).map((difficulty) => {
           const all = levels.filter((l) => l.difficulty === difficulty);
           const done = all.filter((l) => Object.hasOwn(solves, l.id)).length;
-          const share = all.length > 0 ? done / all.length : 0;
           return (
-            <div key={difficulty} class="ring" data-difficulty={difficulty}>
-              <svg viewBox="0 0 36 36" class="ring__svg" aria-hidden="true">
-                <circle class="ring__all" cx="18" cy="18" r="15" />
+            <div key={difficulty} class="tally__row">
+              <span>{t(`difficulty.${difficulty}`)}</span>
+              <span class="tally__bar" aria-hidden="true">
                 {done > 0 && (
-                  <circle
-                    class="ring__done"
-                    cx="18"
-                    cy="18"
-                    r="15"
-                    stroke-dasharray={`${share * RING} ${RING}`}
+                  <span
+                    class="tally__done"
+                    style={{ "--done": done / all.length }}
                   />
                 )}
-              </svg>
-              <span class="ring__text">
-                <strong>
-                  {done}/{all.length}
-                </strong>
-                {t(`difficulty.${difficulty}`)}
               </span>
+              <strong>
+                {done}/{all.length}
+              </strong>
             </div>
           );
         })}
