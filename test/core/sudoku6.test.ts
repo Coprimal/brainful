@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
+import e01 from "../../levels/sudoku6/s-e01.json";
 import type { Level } from "../../src/core/level.ts";
-import { unique, verify } from "../../src/core/types/sudoku6.ts";
+import { direct, unique, verify } from "../../src/core/types/sudoku6.ts";
 import { levelProblem } from "../../src/core/types/sudoku6-sim.ts";
-import { solve } from "../../src/core/types/sudoku6-solve.ts";
+import { ladder, solve } from "../../src/core/types/sudoku6-solve.ts";
 
 // A valid 6x6 grid (boxes 2 rows x 3 columns).
 const VALID = ["123456", "456123", "231564", "564231", "312645", "645312"];
@@ -105,5 +106,34 @@ describe("sudoku6 solver", () => {
     const none = ["12345.", "......", ".....6", "......", "......", "......"];
     expect(solve({ givens: none })).toBeNull();
     expect(solve({ givens: VALID })).toBeNull();
+  });
+});
+
+describe("sudoku6 direct", () => {
+  it("calls the hand-made easy board direct", () => {
+    expect(direct(e01.data)).toBe(true);
+  });
+
+  it("needs 18 givens, however plain the steps are", () => {
+    // s-e01 with three givens less, then with one more taken away.
+    const rest = [".24.53", "....4.", "2513.4", "4.651."];
+    const at18 = { givens: ["5.....", ".421..", ...rest] };
+    const at17 = { givens: ["5.....", "..21..", ...rest] };
+    expect([at18, at17].map((d) => ladder(d, 2).finished)).toEqual([
+      true,
+      true,
+    ]);
+    expect([at18, at17].map(direct)).toEqual([true, false]);
+  });
+
+  it("allows no scan of a row or column", () => {
+    // 19 givens, and no box has a digit with one place left. The 6 of the top
+    // row does: column 1 has its 6, so it goes in column 5.
+    const givens = [".542.3", "...5.4", "..2..6", "6....2", "...431", "413625"];
+    expect(ladder({ givens }, 2)).toEqual({ finished: false, steps: [] });
+    const { finished, steps } = ladder({ givens }, 3);
+    expect(finished).toBe(true);
+    expect(steps[0]).toEqual({ kind: 3, open: 1 });
+    expect(direct({ givens })).toBe(false);
   });
 });

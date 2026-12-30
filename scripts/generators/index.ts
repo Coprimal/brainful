@@ -2,6 +2,7 @@
 // `pnpm levels:generate`.
 import type { Generator } from "../level-generator.ts";
 import { sink } from "./sink.ts";
+import { sudoku6 } from "./sudoku6.ts";
 
 /**
  * A maker per type, called once for each batch: a generator may remember what
@@ -9,4 +10,5 @@ import { sink } from "./sink.ts";
  */
 export const generators: Readonly<Record<string, () => Generator>> = {
   sink: () => ({ ...sink }),
+  sudoku6: () => ({ ...sudoku6 }),
 };

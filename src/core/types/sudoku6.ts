@@ -3,9 +3,9 @@ import type { Level } from "../level.ts";
 import { type Exam, relabel, turnRows } from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./sudoku6-sim.ts";
-import { check, levelProblem, SIZE } from "./sudoku6-sim.ts";
+import { check, EMPTY, levelProblem, SIZE } from "./sudoku6-sim.ts";
 
-import { solve } from "./sudoku6-solve.ts";
+import { ladder, solve } from "./sudoku6-solve.ts";
 
 export { unique } from "./sudoku6-solve.ts";
 
@@ -46,6 +46,19 @@ export function verify(level: Level, submission: unknown): VerifyResult {
 export function solution(data: unknown): Sudoku6Submission | null {
   const grid = solve(data);
   return grid ? { grid } : null;
+}
+
+/** The fewest digits an easy level gives. */
+const EASY_GIVENS = 18;
+
+/**
+ * Easy: last cells and one box at a time fill it, and enough is given. The
+ * steps alone say little: the hand-made hard level, of 11 givens, has no others.
+ */
+export function direct(data: unknown): boolean {
+  if (!ladder(data, 2).finished) return false;
+  const given = [...(data as Sudoku6Data).givens.join("")];
+  return given.filter((ch) => ch !== EMPTY).length >= EASY_GIVENS;
 }
 
 export const exam: Exam = {
