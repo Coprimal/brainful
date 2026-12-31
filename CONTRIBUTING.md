@@ -60,7 +60,7 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 - **Super hard** (`superhard`): tens of minutes of thinking, and still never a blind guess. Only in a type that [has such levels](#a-type-with-super-hard-levels), so far `slide`.
 
-A super hard level never has a `timeLimit` and is in no IQ test, no daily pick and no door. The site offers it ("All", "Next level", the random buttons) only to a player who turned super hard levels on; the type's page always has a tab for them. `pnpm levels:check` refuses one in a type without such levels, and one with a `timeLimit`.
+A super hard level never has a `timeLimit` and is in no IQ test, no daily pick and no door. The site offers it ("All", "Next level", the random buttons) to every player who has not turned super hard levels off in the preferences; the type's page always has a tab for them. `pnpm levels:check` refuses one in a type without such levels, and one with a `timeLimit`.
 
 A small board alone does not make a level easy: solve it yourself first. Most types can prove it, and `pnpm levels:check` then refuses an easy level that needs a guess. For `stroke`, `trail`, `nonogram` and `maze` it also prints a notice when your label is not its estimate: a hint to look again, never a failure.
 

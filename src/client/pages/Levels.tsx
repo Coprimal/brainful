@@ -59,7 +59,7 @@ addMessages({
     "levels.noneShown": "Chưa có màn nào ở các độ khó đang hiện.",
     "levels.hidden": "Một số độ khó đang ẩn",
     "levels.superhardOff":
-      "Màn siêu khó chưa nằm trong các màn được gợi ý cho bạn.",
+      "Màn siêu khó không nằm trong các màn được gợi ý cho bạn.",
     "levels.superhardOn": "Bật trong Tuỳ chọn",
     "levels.create": "Tạo màn",
     "levels.createTip": "Tự vẽ một màn {type} của bạn và chơi thử",

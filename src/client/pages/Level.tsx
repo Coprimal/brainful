@@ -232,9 +232,9 @@ function OfficialLevel({
   const place = siblings.findIndex((l) => l.id === level.id);
   const picks = !dailyDay && place >= 0;
   const pickFrom = [level.type, siblings, solves, bands] as const;
-  // From the archive: the one after it, but a super hard one (they follow the
-  // hard ones) only for a player who turned them on. Without the list: the
-  // file's own next.
+  // From the archive: the one after it, but no super hard one (they follow the
+  // hard ones) for a player who turned them off. Without the list: the file's
+  // own next.
   const after =
     place >= 0
       ? siblings

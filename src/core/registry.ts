@@ -79,7 +79,7 @@ export type LevelType = {
   timed?: readonly Ranked[];
   /**
    * Its levels may be super hard: such a level has no time limit, is in no test
-   * and no daily pick, and is offered only to a player who turned it on.
+   * and no daily pick, and is offered unless the player turned it off.
    */
   superhard?: true;
   /** The shortest `timeLimit` a level with this data may have. */

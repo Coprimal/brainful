@@ -26,7 +26,10 @@ export type Prefs = Readonly<Record<Switch, boolean>> & {
   readonly difficulties: readonly Difficulty[];
 };
 
-/** Whatever cannot be read is off; without a known difficulty all are shown. */
+/**
+ * Whatever cannot be read is off, but super hard, which is on unless turned off;
+ * without a known difficulty all are shown.
+ */
 export function parsePrefs(text: string | null | undefined): Prefs {
   const raw = parseJson(text) as Record<string, unknown> | null | undefined;
   const kept = raw?.difficulties;
@@ -35,7 +38,10 @@ export function parsePrefs(text: string | null | undefined): Prefs {
   );
   return {
     ...(Object.fromEntries(
-      SWITCHES.map((name) => [name, raw?.[name] === true]),
+      SWITCHES.map((name) => [
+        name,
+        name === "superhard" ? raw?.[name] !== false : raw?.[name] === true,
+      ]),
     ) as Record<Switch, boolean>),
     difficulties: shown.length > 0 ? shown : DIFFICULTIES,
   };
@@ -75,8 +81,8 @@ export function setPrefs(change: Partial<Prefs>): void {
 
 /**
  * What lists, random levels and "Next level" offer: the difficulties shown, and
- * super hard only for a player who turned it on. Can be a new array at each
- * call, so no memo may depend on it.
+ * super hard unless the player turned it off. Can be a new array at each call,
+ * so no memo may depend on it.
  */
 export const offered = ({
   difficulties,
