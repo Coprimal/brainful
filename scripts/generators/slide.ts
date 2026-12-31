@@ -42,14 +42,23 @@ const SIZES: readonly Size[] = [
 const SHAPES: Readonly<Record<Exclude<Ranked, "easy">, Shape>> = {
   medium: { sizes: SIZES, walk: [6, 8], moves: 6, notHome: 2 },
   hard: {
-    sizes: SIZES.filter(([, columns]) => columns > 2),
-    // Long enough to mix 4x4 well; both an odd and an even number, since each
-    // reaches only half of the boards.
+    sizes: [[3, 3]],
+    // Long enough to mix 4x4 well (SUPER_HARD); both an odd and an even number,
+    // since each reaches only half of the boards.
     walk: [1000, 1001],
     // `solution` is the shortest way up to NEAR moves: so there is none.
     moves: NEAR + 1,
     notHome: Number.POSITIVE_INFINITY,
   },
+};
+
+/** As the hard ones, on the boards that take tens of minutes. */
+const SUPER_HARD: Shape = {
+  ...SHAPES.hard,
+  sizes: [
+    [4, 3],
+    [4, 4],
+  ],
 };
 
 /** How many moves the gap goes back from the goal on an easy board. */
@@ -137,26 +146,34 @@ function notHomeOf(data: SlideData, moves: readonly number[]): number {
   return count;
 }
 
+/** The board with its effort, or why it is not of the shape. */
+function rated(
+  data: SlideData,
+  shape: Shape | null,
+): ReturnType<Generator["make"]> {
+  const way = solution(data);
+  if (!way) return { no: "no way" };
+  const moves = way.moves.length;
+  const notHome = notHomeOf(data, way.moves);
+  if (shape && moves < shape.moves) return { no: "too short" };
+  if (shape && notHome > shape.notHome) return { no: "too roundabout" };
+  return {
+    data,
+    effort: moves + PER_NOT_HOME * notHome,
+    facts: {
+      cells: boardOf(data).length,
+      moves,
+      "moves not home": notHome,
+    },
+  };
+}
+
 export const slide: Generator = {
   make(next, aim) {
     const shape = aim === "easy" ? null : SHAPES[aim];
-    const data = shape ? mixed(next, shape) : pick(next, EASY);
-    const way = solution(data);
-    if (!way) return { no: "no way" };
-    const moves = way.moves.length;
-    const notHome = notHomeOf(data, way.moves);
-    if (shape && moves < shape.moves) return { no: "too short" };
-    if (shape && notHome > shape.notHome) return { no: "too roundabout" };
-    return {
-      data,
-      effort: moves + PER_NOT_HOME * notHome,
-      facts: {
-        cells: boardOf(data).length,
-        moves,
-        "moves not home": notHome,
-      },
-    };
+    return rated(shape ? mixed(next, shape) : pick(next, EASY), shape);
   },
+  superhard: (next) => rated(mixed(next, SUPER_HARD), SUPER_HARD),
   same,
   pool: () => ({ "easy pool": EASY.length }),
 };

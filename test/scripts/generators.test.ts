@@ -7,7 +7,7 @@ import { generators } from "../../scripts/generators/index.ts";
 import { withBands } from "../../scripts/level-files.ts";
 import { makeBatch } from "../../scripts/level-generator.ts";
 import { random } from "../../src/core/economy/daily.ts";
-import { LevelSource } from "../../src/core/level.ts";
+import { Difficulty, LevelSource, Ranked } from "../../src/core/level.ts";
 import { levelType } from "../../src/core/registry.ts";
 import { shuffler, TURNS } from "../../src/core/vary.ts";
 
@@ -44,11 +44,11 @@ describe("generators", () => {
         expect(checkLevel(level, files[i]), level.id).toEqual([]);
       }
       const bands = levels.map((level) => level.difficulty);
+      const hasSuperhard = levelType(type)?.superhard === true;
+      const names = hasSuperhard ? Difficulty.options : Ranked.options;
       expect(
-        ["easy", "medium", "hard"].map(
-          (band) => bands.filter((b) => b === band).length,
-        ),
-      ).toEqual([2, 5, 3]);
+        names.map((band) => bands.filter((b) => b === band).length),
+      ).toEqual(hasSuperhard ? [2, 5, 2, 1] : [2, 5, 3]);
 
       const boards = files.map((file) => generator.same(file.data));
       expect(new Set(boards).size).toBe(10);

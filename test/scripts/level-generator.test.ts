@@ -54,6 +54,45 @@ const lightsBatch = (more: Partial<Parameters<typeof makeBatch>[0]> = {}) =>
     ...more,
   });
 
+/** Three rows of tiles, a few moves from the goal or many. */
+const tiles = (next: () => number, isNear: boolean) => {
+  let board: readonly number[] = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+  for (let n = isNear ? 4 : 40; n > 0; n--) {
+    const tile = 1 + Math.floor(next() * 8);
+    board = slide(board, 3, tile) ?? board;
+  }
+  if (isSolved(board)) return { no: "solved" };
+  const data = {
+    rows: [0, 3, 6].map((from) => board.slice(from, from + 3)),
+  };
+  // The wrong way round: the driver has to put it right.
+  return { data, effort: direct(data) ? 9999 : 0 };
+};
+/** `slide` has super hard levels. */
+const slideBatch = (count: number, more: Partial<Generator> = {}) =>
+  makeBatch({
+    type: "slide",
+    generator: {
+      make: (next, aim) => tiles(next, aim === "easy" || next() < 0.5),
+      superhard: (next) => tiles(next, false),
+      same: canonical,
+      ...more,
+    },
+    seed: "test",
+    count,
+    start: 1,
+    handMade: [
+      handMade("slide", {
+        rows: [
+          [1, 2, 3],
+          [4, 5, 6],
+          [7, 0, 8],
+        ],
+      }),
+    ],
+    known: [],
+  });
+
 describe("makeBatch", () => {
   it("gives the same files again, and the same boards from another start", () => {
     const first = lightsBatch();
@@ -127,39 +166,7 @@ describe("makeBatch", () => {
   });
 
   it("ranks a board that may not be easy above all that may", () => {
-    const { files } = makeBatch({
-      type: "slide",
-      generator: {
-        make(next, aim) {
-          const isNear = aim === "easy" || next() < 0.5;
-          let board: readonly number[] = [1, 2, 3, 4, 5, 6, 7, 8, 0];
-          for (let n = isNear ? 4 : 40; n > 0; n--) {
-            const tile = 1 + Math.floor(next() * 8);
-            board = slide(board, 3, tile) ?? board;
-          }
-          if (isSolved(board)) return { no: "solved" };
-          const data = {
-            rows: [0, 3, 6].map((from) => board.slice(from, from + 3)),
-          };
-          // The wrong way round: the driver has to put it right.
-          return { data, effort: direct(data) ? 9999 : 0 };
-        },
-        same: canonical,
-      },
-      seed: "test",
-      count: 20,
-      start: 1,
-      handMade: [
-        handMade("slide", {
-          rows: [
-            [1, 2, 3],
-            [4, 5, 6],
-            [7, 0, 8],
-          ],
-        }),
-      ],
-      known: [],
-    });
+    const { files } = slideBatch(20);
     const efforts = (isEasy: boolean) =>
       files
         .filter((file) => (allowedBand(file, "easy") === "easy") === isEasy)
@@ -169,6 +176,34 @@ describe("makeBatch", () => {
     expect(efforts(false).length).toBeGreaterThan(0);
     expect(Math.min(...efforts(false))).toBeGreaterThan(
       Math.max(...efforts(true)),
+    );
+  });
+
+  it("marks the boards of the fourth recipe and ranks them above all others", () => {
+    const { files, summary } = slideBatch(10);
+    expect(summary).toBe(
+      "slide: 10 levels (2 easy, 5 medium, 2 hard, 1 superhard)",
+    );
+    const efforts = (isMarked: boolean) =>
+      files
+        .filter((file) => (file.difficulty === "superhard") === isMarked)
+        .map((file) => file.effort);
+    expect(efforts(true)).toHaveLength(1);
+    expect(Math.min(...efforts(true))).toBeGreaterThan(
+      Math.max(...efforts(false)),
+    );
+  });
+
+  it("wants a fourth recipe for exactly the types with super hard levels", () => {
+    expect(() =>
+      lightsBatch({
+        generator: { ...lights(4, 3), superhard: () => ({ no: "none" }) },
+      }),
+    ).toThrow(
+      "lights: its generator has a super hard recipe, but the type has no such levels",
+    );
+    expect(() => slideBatch(10, { superhard: undefined })).toThrow(
+      "slide: the type has super hard levels, but its generator has no recipe for them",
     );
   });
 });

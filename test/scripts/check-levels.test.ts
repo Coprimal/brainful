@@ -396,6 +396,25 @@ export const idle = (data: unknown) =>
     );
   });
 
+  it("refuses a timeLimit on a super hard level", () => {
+    const dir = fixture();
+    const path = join(dir, "levels", "slide", "d-h01.json");
+    const raw = JSON.parse(readFileSync(path, "utf8"));
+    raw.difficulty = "superhard";
+    raw.timeLimit = 600;
+    writeFileSync(path, JSON.stringify(raw));
+    const r = check(dir);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain(
+      "levels/slide/d-h01.json: [time-limit] a super hard level never has a timeLimit",
+    );
+
+    delete raw.timeLimit;
+    writeFileSync(path, JSON.stringify(raw));
+    const without = check(dir);
+    expect(without.status, without.stderr).toBe(0);
+  });
+
   it("wants a timeLimit on exactly the timed difficulties of a type", () => {
     const dir = fixture();
     const set = (id: string, timeLimit: number | undefined) => {

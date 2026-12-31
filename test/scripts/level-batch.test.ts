@@ -107,4 +107,51 @@ describe("planBatch", () => {
     ]);
     expect(refused).toEqual([]);
   });
+
+  it("keeps the mark of a super hard level, and ranks the others as ever", () => {
+    const levels = batch(1, 20);
+    const bands = (rows: ReturnType<typeof plan>["rows"]) =>
+      new Map(rows.map((row) => [row.id, row.difficulty]));
+    const ranks = bands(plan({ levels }).rows);
+    const { rows, refused } = plan({
+      levels: [
+        ...levels.slice(0, 18),
+        level(19, { difficulty: "superhard" }),
+        level(20, { difficulty: "superhard" }),
+      ],
+    });
+    expect(refused).toEqual([]);
+    expect(rows).toHaveLength(20);
+    expect(bands(rows)).toEqual(
+      new Map([
+        ...ranks,
+        ["gen-lights-0019", "superhard"],
+        ["gen-lights-0020", "superhard"],
+      ]),
+    );
+  });
+
+  it("refuses a super hard level that does not rank as hard", () => {
+    const { rows, refused } = plan({
+      levels: [level(1, { difficulty: "superhard" }), ...batch(2, 20)],
+    });
+    expect(rows).toHaveLength(19);
+    expect(refused).toEqual([
+      {
+        id: "gen-lights-0001",
+        reason: "marked super hard, but its effort ranks it easy",
+      },
+    ]);
+  });
+
+  it("keeps the mark of a super hard level in a second batch", () => {
+    const { rows, refused } = plan({
+      levels: [...batch(21, 39), level(40, { difficulty: "superhard" })],
+      earlier: plan({ levels: batch(1, 20) }).rows,
+    });
+    expect(refused).toEqual([]);
+    expect(rows).toHaveLength(20);
+    const marked = rows.filter((row) => row.difficulty === "superhard");
+    expect(marked.map((row) => row.id)).toEqual(["gen-lights-0040"]);
+  });
 });

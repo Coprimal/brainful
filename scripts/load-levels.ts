@@ -21,7 +21,8 @@ const USAGE = `Usage:
   pnpm levels:load <folder> [--publish <n>] [--remote <database-id>] [--dry-run]
 
 Loads <folder>/levels/<type>/gen-<type>-<4 digits>.json. A file has an
-\`effort\` and no \`no\`, \`added\`, \`difficulty\` or \`hints\`.`;
+\`effort\` and no \`no\`, \`added\` or \`hints\`. Its \`difficulty\` can only be
+"superhard"; without one, its band comes from its \`effort\`.`;
 
 /** Rows in one call to the database. */
 const CHUNK = 25;
@@ -64,15 +65,18 @@ function options() {
 
 // ---- files -----------------------------------------------------------------
 
-/** What a generator may write: the loader sets the band, number and day. */
-const GeneratedFile = z.strictObject(
-  LevelSource.omit({
+/**
+ * What a generator may write: the loader sets the number, the day and the band,
+ * but for a level that its generator marks as super hard.
+ */
+const GeneratedFile = z.strictObject({
+  ...LevelSource.omit({
     no: true,
     added: true,
-    difficulty: true,
     hints: true,
   }).required({ effort: true }).shape,
-);
+  difficulty: z.literal("superhard").optional(),
+});
 type Loaded = {
   path: string;
   raw: unknown;
@@ -158,10 +162,12 @@ FROM levels WHERE type = ?1`,
   const { rows, skipped, refused } = batch;
   const count = (band: string) =>
     rows.filter((row) => row.difficulty === band).length;
+  const supers = count("superhard");
+  const fourth = supers > 0 ? `, ${supers} superhard` : "";
   const numbers =
     rows.length > 0 ? `, no ${rows[0].no} to ${rows[rows.length - 1].no}` : "";
   console.log(
-    `${type}: ${rows.length} new (${count("easy")} easy, ${count("medium")} medium, ${count("hard")} hard)${numbers}; ${skipped.length} skipped, ${refused.length} refused`,
+    `${type}: ${rows.length} new (${count("easy")} easy, ${count("medium")} medium, ${count("hard")} hard${fourth})${numbers}; ${skipped.length} skipped, ${refused.length} refused`,
   );
   if (skipped.length > 0) console.log(`  skipped: ${skipped.join(", ")}`);
 

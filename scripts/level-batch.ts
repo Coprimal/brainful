@@ -3,7 +3,7 @@
 // files and writes the database.
 import { createHash } from "node:crypto";
 import { random } from "../src/core/economy/daily.ts";
-import { type LevelSource, Ranked } from "../src/core/level.ts";
+import { type LevelSource, Ranked, ranked } from "../src/core/level.ts";
 import { GENERATED_FROM } from "../src/core/level-id.ts";
 import type { LevelRow } from "../src/core/level-rows.ts";
 import { bandOf, guesses } from "../src/core/skill.ts";
@@ -24,7 +24,10 @@ type Batch = {
   refused: { id: string; reason: string }[];
 };
 
-/** How much of a run of released levels is of each band (`bandOf`). */
+/**
+ * How much of a run of released levels is of each band (`bandOf`); a super hard
+ * level counts as hard.
+ */
 const SHARE: Readonly<Record<Ranked, number>> = {
   easy: 0.2,
   medium: 0.5,
@@ -84,23 +87,31 @@ export function planBatch({
     ...earlier.map((row) => ({ ...row, type: seed })),
     ...fresh.map(({ file: { id, effort } }) => ({ id, effort, type: seed })),
   ]);
-  const planned = fresh.map(({ file, key }) => {
+  const planned = fresh.flatMap(({ file, key }) => {
     const ofLevel = guess.get(file.id) ?? 0;
-    return {
-      file,
-      key,
-      guess: Math.round(ofLevel * 100) / 100,
-      difficulty: allowedBand(file, bandOf(ofLevel)),
-      // Hangs on the ID alone: the rest of a load that stopped half way keeps
-      // its order within its band.
-      luck: random(`${seed} ${file.id}`)(),
-    };
+    const band = bandOf(ofLevel);
+    if (file.difficulty === "superhard" && band !== "hard") {
+      const reason = `marked super hard, but its effort ranks it ${band}`;
+      refused.push({ id: file.id, reason });
+      return [];
+    }
+    return [
+      {
+        file,
+        key,
+        guess: Math.round(ofLevel * 100) / 100,
+        difficulty: file.difficulty ?? allowedBand(file, band),
+        // Hangs on the ID alone: the rest of a load that stopped half way keeps
+        // its order within its band.
+        luck: random(`${seed} ${file.id}`)(),
+      },
+    ];
   });
   // Each band spread evenly over the release: its i-th level comes where that
   // many of its share are due.
   const order = Ranked.options.flatMap((band) =>
     planned
-      .filter((level) => level.difficulty === band)
+      .filter((level) => (ranked(level) ? level.difficulty : "hard") === band)
       .sort((a, b) => a.luck - b.luck)
       .map((level, i) => ({ ...level, due: (i + 0.5) / SHARE[band] })),
   );

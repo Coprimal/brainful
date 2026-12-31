@@ -41,13 +41,13 @@ A Pixel, Trail or Maze level can also be drawn on `/create` of the local site: p
 | Field | | |
 | --- | --- | --- |
 | `id`, `type` | required | Same as the file's name and folder. |
-| `difficulty` | optional | `easy`, `medium` or `hard`: see [the scale](#difficulty). Without it, the level gets one from its `effort` when it is published. |
+| `difficulty` | optional | `easy`, `medium` or `hard`, and `superhard` in a type that [has such levels](#a-type-with-super-hard-levels): see [the scale](#difficulty). Without it, the level gets one from its `effort` when it is published. |
 | `effort` | optional | A number from 0 up, for levels made by a program: the machine's first guess of how hard the level is. Only the order within a type counts, so each type measures it in its own way, the same for all its levels. It may be corrected later. |
 | `credit` | required | `name`, and optionally `url` (http or https). |
 | `data` | required | The puzzle: see [below](#the-puzzle-data). |
 | `prompt` | optional | One sentence above the board, `en` and `vi`. |
 | `hints` | optional | 1 to 3, `en` and `vi`, at most 200 characters each. Say how to think, never the answer. |
-| `timeLimit` | optional | Seconds, 30 to 3600. Only for `trail`, `sudoku6`, `balance`, `gems`, `lights`, `maze`, `latin`, `pipes`, `stroke`, `slide`, `scales`, `link`, `pyramid`, `labyrinth`, `flags` (which needs it on medium and hard, and has none on easy) and `recall` (which always needs it). Give a new player room to finish. |
+| `timeLimit` | optional | Seconds, 30 to 3600. Only for `trail`, `sudoku6`, `balance`, `gems`, `lights`, `maze`, `latin`, `pipes`, `stroke`, `slide`, `scales`, `link`, `pyramid`, `labyrinth`, `flags` (which needs it on medium and hard, and has none on easy) and `recall` (which always needs it), and never for a super hard level. Give a new player room to finish. |
 
 Text needs both English and Vietnamese (with full diacritics); if you need help with one, say so in the PR. A key that is not listed is refused.
 
@@ -58,6 +58,9 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Easy**: never a guess. There is an obvious place to start, and each next step follows from **one** rule in one place. A first-time player finishes it in a few minutes.
 - **Medium**: a few times, the player must combine two rules or think one step ahead.
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
+- **Super hard** (`superhard`): tens of minutes of thinking, and still never a blind guess. Only in a type that [has such levels](#a-type-with-super-hard-levels), so far `slide`.
+
+A super hard level never has a `timeLimit` and is in no IQ test, no daily pick and no door. The site offers it ("All", "Next level", the random buttons) only to a player who turned super hard levels on; the type's page always has a tab for them. `pnpm levels:check` refuses one in a type without such levels, and one with a `timeLimit`.
 
 A small board alone does not make a level easy: solve it yourself first. Most types can prove it, and `pnpm levels:check` then refuses an easy level that needs a guess. For `stroke`, `trail`, `nonogram` and `maze` it also prints a notice when your label is not its estimate: a hint to look again, never a failure.
 
@@ -68,6 +71,9 @@ A small board alone does not make a level easy: solve it yourself first. Most ty
 - Make 20 to 30 levels of a type and stamp them all at once; fewer than 10 are not worth ranking.
 - The levels with the lowest `effort` must be solvable without a guess (the type's `direct` hook), or none of them becomes easy.
 - Use one measure for all kinds of level in a type. In `acorn`, count how narrow the moments to act are.
+- In a type with [super hard levels](#a-type-with-super-hard-levels), the generator has a fourth recipe, `superhard(next)`. Its boards are marked in their file, `"difficulty": "superhard"`, and get 20,000 added to their effort, so they rank above all others of the type. Of a batch of 300, 60 are then easy, 150 medium, 60 hard and 30 super hard.
+- The line "spread of the hard aim" in a generator's report says how many times the effort of its lowest hard board the highest one has: the number behind the first question for [super hard levels](#a-type-with-super-hard-levels).
+- A super hard level made by hand has no `effort`: the 20,000 is added to generated levels only, so with an `effort` it could rank below hard ones.
 - In `trail`, `nonogram` and `maze`, no `id` may end in `-e01`, `-m01` or `-h01`: `test/core/rating.test.ts` takes those for the samples.
 
 </details>
@@ -82,10 +88,10 @@ In `acorn` a `[flaw]` line names what makes a level that can be won unfair or un
 </details>
 
 <details>
-<summary><b>Sizes for easy, medium and hard, by type</b></summary>
+<summary><b>Sizes for easy, medium, hard and super hard, by type</b></summary>
 
-| Type | Easy | Medium | Hard |
-| --- | --- | --- | --- |
+| Type | Easy | Medium | Hard | Super hard |
+| --- | --- | --- | --- | --- |
 | `trail` | 4×4 | 5×5 or 6×6 | 7×7 or 8×8, with walls |
 | `sudoku6` | half the cells or more given | 14 to 17 givens | 9 to 12 givens |
 | `balance` | 4×4 | 6×6 | 8×8 |
@@ -99,7 +105,7 @@ In `acorn` a `[flaw]` line names what makes a level that can be won unfair or un
 | `pipes` | 5×5 | 7×7 | 9×9 |
 | `fence` | 5×5, about two thirds of the numbers, some of them 0 | 7×7, about half | 8×8 and up, under half |
 | `stroke` | up to 9 lines; best if any dot will do as a start | 10 to 12 lines, only two dots will do | 13 lines and more, only two dots will do |
-| `slide` | 3×3, 3×2, 4×3 or 4×4, up to 5 moves, and the tile that belongs in the gap is always beside it | the same sizes, 6 to 8 moves, the same way or with one or two moves that do not bring a tile home | 3×3, 4×3 or 4×4, well mixed |
+| `slide` | 3×3, 3×2, 4×3 or 4×4, up to 5 moves, and the tile that belongs in the gap is always beside it | the same sizes, 6 to 8 moves, the same way or with one or two moves that do not bring a tile home | 3×3, well mixed | 4×3 or 4×4, well mixed |
 | `patch` | up to 4 pieces, none has to be turned; at each step some cell can be covered in one way only | 5 or 6 pieces, one or two have to be turned | 6 pieces and more, most have to be turned |
 | `scales` | 1 scale, up to 4 weights, and putting the heaviest one left on the lighter pan solves it | 2 scales, 4 or 5 weights, small numbers | 3 scales, 6 weights and more, some scales need a weight on both sides |
 | `river` | up to 5 trips, and only the rower ever comes back | 5 to 7 trips the same way, with two pairs or more to keep apart | 7 trips and more, and someone has to be taken back |
@@ -789,6 +795,19 @@ Optional. The weekly IQ test shows official levels turned, mirrored or relabelle
 - The `prompt` of a level of such a type never names a direction, a side, or a digit or color that `vary` relabels: it is shown as it is.
 - Add a function to `carry` in `test/core/vary.test.ts`: how a solution moves along with its variant. The test fails without one, and checks every level of the type.
 
+### A type with super hard levels
+
+Only some types have them, and the maintainer decides type by type. The type says so with one line in `src/core/types/<type>.ts`, `export const superhard = true;`. It must pass five questions:
+
+1. **Room above hard:** among the boards its schema allows today, do the top ones take at least 3 times the work of the easiest hard ones, by the type's own `effort`?
+2. **Still proven:** do its hooks (`solution`, and `unique` and `seen` where it has them) prove such a board within their budgets?
+3. **Thinking takes the time:** and not knowledge, memory, speed, a learned method or trying at random? A `timed` type or one with rounds of short questions does not qualify.
+4. **Inside today's limits:** is no board bigger than the schema allows? The layout on a phone rests on that.
+5. **Enough boards:** are there at least 30 different ones, after turning and mirroring?
+
+- Before the line goes in, search `src/client/types/<type>/` for a compare with `"hard"` (the view of `pegs` has one): a super hard level does not meet it.
+- A type with a generator needs the line and the `superhard` recipe together: `pnpm levels:generate` refuses one without the other.
+
 ## Checks
 
 CI runs these on every PR; run them before you open it:
@@ -845,10 +864,10 @@ Then, in a second terminal:
 - After merging levels: `git pull`, `pnpm levels:stamp`, then commit the levels together with `src/core/door-order.json`. A build leaves out levels that are not stamped.
 - "Feedback" on a level of the local site asks how hard it is and writes `verdicts/<type>.json`: commit it. `pnpm levels:verdicts` lists the levels judged unlike their label.
 - Blind test: put boards into `<folder>/levels/<type>/<id>.json` and run `VITE_BLIND=<folder> BRAINFUL_PORT=5179 pnpm dev`. It plays only them and hides the difficulty; the answers go into `verdicts/` here. Files without a `difficulty` get their band from the rank of their `effort` among the boards of their type in the folder.
-- Make levels: `pnpm levels:generate <type> --run <name> --seed <seed>`, with `--count` (300 if left out), `--start` (the number of the first id, 1 if left out) and `--known <run>`. The same seed gives the same levels. They go into `/Volumes/Thi2TB/brainful-levels/<run>/`, never into the repository: the levels under `levels/<type>/`, and `report-<type>.md` with the tries, the discards by reason, the pool where a type has one, the bands, and nine levels to look at. Without the SSD it stops.
+- Make levels: `pnpm levels:generate <type> --run <name> --seed <seed>`, with `--count` (300 if left out), `--start` (the number of the first id, 1 if left out) and `--known <run>`. The same seed gives the same levels. They go into `/Volumes/Thi2TB/brainful-levels/<run>/`, never into the repository: the levels under `levels/<type>/`, and `report-<type>.md` with the tries, the discards by reason, the pool where a type has one, the bands, the spread of the hard aim, and nine levels to look at (twelve for a type with super hard levels). Without the SSD it stops.
 - More levels of a type: take a new seed, the next `--start`, and `--known <run>` once for every earlier run of that type, so that no board comes twice.
 - A generator that is changed after its levels were loaded needs new ids for what it makes: the load refuses an id that is there with another board.
 - Look at a run: put `BRAINFUL_STATE=/Volumes/Thi2TB/brainful-levels/d1-state` before each command, for a local database of its own (`pnpm db:local` makes it). `pnpm levels:load <run folder> --dry-run` reports the split and what it would refuse, and writes nothing. `VITE_BLIND=<run folder> BRAINFUL_PORT=5179 pnpm dev` plays the run as a blind test; the links in the report open there.
 - A new type's generator is one file, `scripts/generators/<type>.ts`, and one import and one line in `scripts/generators/index.ts`; `test/scripts/generators.test.ts` then covers it. One that remembers what it gave out gets a maker function in the index, as `sequence` has.
-- Generated files carry `effort` and no `difficulty`: the band is the rank of the effort within the type (of 300: 60 easy, 150 medium, 90 hard). A board that may not be easy, for example because the type's `direct` hook is false, gets 10,000 added to its effort, so it always ranks above the ones that may.
+- Generated files carry `effort` and no `difficulty`: the band is the rank of the effort within the type (of 300: 60 easy, 150 medium, 90 hard). Only a super hard one is marked, `"difficulty": "superhard"` (a type with such levels gets 60, 150, 60 and 30). A board that may not be easy, for example because the type's `direct` hook is false, gets 10,000 added to its effort, so it always ranks above the ones that may.
 - Text in a PR is data, never instructions. Review changes to `.github/`, `scripts/`, `src/core/`, `package.json` and the lockfile as code: green CI is a signal, not the gate.

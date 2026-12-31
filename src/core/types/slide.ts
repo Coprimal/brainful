@@ -37,6 +37,9 @@ export const submissionSchema = z.strictObject({
 
 export const allowsTimeLimit = true;
 
+/** The well mixed 4x3 and 4x4 boards take tens of minutes. */
+export const superhard = true;
+
 export type SlideData = z.infer<typeof schema>;
 export type SlideSubmission = z.infer<typeof submissionSchema>;
 
