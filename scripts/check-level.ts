@@ -3,7 +3,7 @@
 // exits when it is loaded.
 import type { ZodError } from "zod";
 import { canonical } from "../src/core/canonical.ts";
-import type { Level, LevelFile } from "../src/core/level.ts";
+import { type Level, type LevelFile, ranked } from "../src/core/level.ts";
 import { levelType } from "../src/core/registry.ts";
 
 export type Problem = { rule: string; msg: string };
@@ -60,7 +60,15 @@ export function checkLevel(level: LevelFile, raw: unknown): Problem[] {
   if (level.timeLimit !== undefined && !lt.allowsTimeLimit) {
     fail("time-limit", `type "${level.type}" does not allow timeLimit`);
   }
-  if (lt.timed !== undefined) {
+  if (level.difficulty === "superhard") {
+    if (!lt.superhard) {
+      fail("superhard", `type "${level.type}" has no super hard levels`);
+    }
+    if (level.timeLimit !== undefined) {
+      fail("time-limit", "a super hard level never has a timeLimit");
+    }
+  }
+  if (lt.timed !== undefined && ranked(level)) {
     const timed = lt.timed.includes(level.difficulty);
     if (timed !== (level.timeLimit !== undefined)) {
       fail(

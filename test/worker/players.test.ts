@@ -70,6 +70,7 @@ it("shows a player's stats, and nothing else of the account", async () => {
         easy: count((l) => l.difficulty === "easy"),
         medium: count((l) => l.difficulty === "medium"),
         hard: count((l) => l.difficulty === "hard"),
+        superhard: count((l) => l.difficulty === "superhard"),
         types,
       },
       doors: 1,

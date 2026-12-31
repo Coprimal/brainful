@@ -77,6 +77,11 @@ export type LevelType = {
   allowsTimeLimit: boolean;
   /** Levels of these difficulties need a time limit, the others have none. */
   timed?: readonly Ranked[];
+  /**
+   * Its levels may be super hard: such a level has no time limit, is in no test
+   * and no daily pick, and is offered only to a player who turned it on.
+   */
+  superhard?: true;
   /** The shortest `timeLimit` a level with this data may have. */
   minSeconds?(data: unknown): number;
   /** A submission `verify` accepts, for admin mode; null when none is found. */

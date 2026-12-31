@@ -382,6 +382,20 @@ export const idle = (data: unknown) =>
     );
   });
 
+  it("fails a super hard level of a type that has none", () => {
+    const dir = fixture();
+    const path = join(dir, "levels", "sudoku6", "s-h01.json");
+    const raw = JSON.parse(readFileSync(path, "utf8"));
+    raw.difficulty = "superhard";
+    delete raw.timeLimit;
+    writeFileSync(path, JSON.stringify(raw));
+    const r = check(dir);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain(
+      'levels/sudoku6/s-h01.json: [superhard] type "sudoku6" has no super hard levels',
+    );
+  });
+
   it("wants a timeLimit on exactly the timed difficulties of a type", () => {
     const dir = fixture();
     const set = (id: string, timeLimit: number | undefined) => {

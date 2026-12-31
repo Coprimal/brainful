@@ -23,12 +23,13 @@ export const Hint = z.object({
 /** The bands a rank by effort can give. */
 export const Ranked = z.enum(["easy", "medium", "hard"]);
 
-export const Difficulty = Ranked;
+export const Difficulty = z.enum([...Ranked.options, "superhard"]);
 
 export const DIFFICULTY_ORDER: Readonly<Record<Difficulty, number>> = {
   easy: 0,
   medium: 1,
   hard: 2,
+  superhard: 3,
 };
 
 /** "YYYY-MM-DD" that is a real calendar date (rejects 2026-02-31). */

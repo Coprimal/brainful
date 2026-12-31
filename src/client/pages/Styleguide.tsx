@@ -395,6 +395,7 @@ function Chips() {
         <DifficultyChip difficulty="easy" />
         <DifficultyChip difficulty="medium" />
         <DifficultyChip difficulty="hard" />
+        <DifficultyChip difficulty="superhard" />
         <ThreeDChip />
         <TimedChip />
         <TimedChip seconds={90} />

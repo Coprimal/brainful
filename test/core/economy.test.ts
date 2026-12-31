@@ -52,6 +52,7 @@ test("stars: difficulty, a bonus without hints, double for the daily", () => {
   expect(earnFor({ ...solve, difficulty: "easy" }).solve).toBe(1);
   expect(earnFor({ ...solve, difficulty: "medium" }).solve).toBe(2);
   expect(earnFor({ ...solve, difficulty: "hard" }).solve).toBe(3);
+  expect(earnFor({ ...solve, difficulty: "superhard" }).solve).toBe(5);
   expect(
     earnFor({
       difficulty: "hard",
@@ -489,6 +490,25 @@ test("badges: habits count days, weeks and picks once each", () => {
   });
   const late = state.levels.map((l) => ({ ...l, added: "2026-02-23" }));
   expect(counts({ ...state, levels: late })).toMatchObject({ fresh: 0 });
+});
+
+test("badges: a super hard solve does not block easy to hard in a type", () => {
+  const levels = (["easy", "medium", "hard", "superhard"] as const).map(
+    (difficulty): LevelEntry => ({
+      id: `gems-${difficulty}`,
+      type: "gems",
+      no: 1,
+      difficulty,
+      added: "2026-01-01",
+    }),
+  );
+  const solves = Object.fromEntries(
+    levels.map((l) => [l.id, { ms: 90_000, hinted: false }]),
+  );
+  const ladder = badgeCounts({ ...NOBODY, levels, solves }, TYPES).find(
+    ({ badge }) => badge.id === "ladder",
+  );
+  expect(ladder?.count).toBe(1);
 });
 
 test("badges: stars, themes, a freeze and the archive from the ledger", () => {

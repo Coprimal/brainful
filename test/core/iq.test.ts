@@ -20,7 +20,7 @@ import {
   scoreOf,
   unplayed,
 } from "../../src/core/iq.ts";
-import type { Level, Ranked } from "../../src/core/level.ts";
+import { type Level, type Ranked, ranked } from "../../src/core/level.ts";
 import { levelType } from "../../src/core/registry.ts";
 import { limitOf, varies } from "../../src/core/vary.ts";
 
@@ -88,7 +88,7 @@ test("today's levels give a test of as many types, at most one of them long", ()
   const levels = stamp(
     readLevelFiles(ROOT).map((l) => l.file),
     "2026-12-24",
-  );
+  ).filter(ranked);
   const known = new Map<string, boolean>();
   const canVary = (level: Level): boolean => {
     const exam = levelType(level.type)?.exam;
@@ -97,7 +97,7 @@ test("today's levels give a test of as many types, at most one of them long", ()
     return can;
   };
 
-  const longOne = (level: Level): boolean => {
+  const longOne = (level: Level & { difficulty: Ranked }): boolean => {
     const exam = levelType(level.type)?.exam;
     return !!exam && isLong(limitOf(exam, level));
   };

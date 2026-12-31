@@ -19,6 +19,7 @@ const MIDDLE: Readonly<Record<Difficulty, number>> = {
   easy: -0.68,
   medium: 0,
   hard: 0.68,
+  superhard: 1.2,
 };
 
 /** Inverse of the standard normal distribution (Acklam), for 0 < p < 1. */

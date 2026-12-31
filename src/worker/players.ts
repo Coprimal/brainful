@@ -45,7 +45,13 @@ async function statsOf(env: Env, id: string): Promise<Stats> {
   ];
   const { ledger, daySolves } = game;
   const today = utcDay(Date.now());
-  const solved: Stats["solved"] = { easy: 0, medium: 0, hard: 0, types: {} };
+  const solved: Stats["solved"] = {
+    easy: 0,
+    medium: 0,
+    hard: 0,
+    superhard: 0,
+    types: {},
+  };
   for (const { level_id } of solves) {
     const level = published.byId.get(level_id);
     if (!level) continue;

@@ -7,6 +7,7 @@ export const SOLVE_STARS: Readonly<Record<Difficulty, number>> = {
   easy: 1,
   medium: 2,
   hard: 3,
+  superhard: 5,
 };
 /** Added to a first solve that took no hint. */
 export const NO_HINT_STARS = 1;

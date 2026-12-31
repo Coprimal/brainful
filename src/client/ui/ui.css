@@ -218,6 +218,11 @@ html[dir="rtl"] .icon[data-turns]:not([dir="ltr"] *) {
   border-color: var(--coral-200);
 }
 
+.chip--superhard {
+  background: var(--navy-50);
+  border-color: var(--navy-200);
+}
+
 /* A level's number after its type's name, plain as on the cards */
 .level-no {
   color: var(--muted);
