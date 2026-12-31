@@ -34,6 +34,9 @@ addMessages({
     "prefs.shownNote":
       "For level lists, random levels and the next level. Daily puzzles stay the same.",
     "prefs.oneStays": "At least one stays on.",
+    "prefs.superhard": "Super hard levels",
+    "prefs.superhardNote":
+      "They take a long time and never have a time limit. Only some puzzle types have them.",
     "prefs.here": "These settings stay in this browser.",
     "prefs.themes": "Board theme",
   },
@@ -53,6 +56,9 @@ addMessages({
     "prefs.shownNote":
       "Áp dụng cho danh sách màn, màn ngẫu nhiên và màn tiếp theo. Câu đố hằng ngày không đổi.",
     "prefs.oneStays": "Luôn giữ ít nhất một mức.",
+    "prefs.superhard": "Màn siêu khó",
+    "prefs.superhardNote":
+      "Cần nhiều thời gian suy nghĩ và không bao giờ tính giờ. Chỉ một số loại trò chơi có.",
     "prefs.here": "Các cài đặt này chỉ lưu trong trình duyệt này.",
     "prefs.themes": "Chủ đề bàn chơi",
   },
@@ -176,6 +182,11 @@ function Shown() {
       <p id="shown-note" class="note note--small">
         {t("prefs.shownNote")}
       </p>
+      <PrefSwitch
+        name="superhard"
+        label={t("prefs.superhard")}
+        note={t("prefs.superhardNote")}
+      />
     </section>
   );
 }

@@ -27,7 +27,7 @@ import { Button } from "../ui/Button";
 import { TabTitle } from "../ui/TabTitle";
 import "../level/strings";
 import { account, game, useGame, useMe } from "../store/game.ts";
-import { usePrefs } from "../store/prefs.ts";
+import { offered, usePrefs } from "../store/prefs.ts";
 import { easier, next as nextOf, openType, useSkill } from "../store/skill.ts";
 import { readText, storeKey } from "../store/storage.ts";
 import type { ClientType, ViewProps } from "../types/registry";
@@ -222,7 +222,8 @@ function OfficialLevel({
   dailyDay,
   admin,
 }: OfficialProps) {
-  const { difficulties } = usePrefs();
+  const prefs = usePrefs();
+  const bands = offered(prefs);
   const { solves } = useGame();
   useSkill(); // renders again when it moves: the picks below follow it
   useEffect(() => {
@@ -230,9 +231,16 @@ function OfficialLevel({
   }, [solves]);
   const place = siblings.findIndex((l) => l.id === level.id);
   const picks = !dailyDay && place >= 0;
-  const pickFrom = [level.type, siblings, solves, difficulties] as const;
-  // From the archive: the one after it. Without the list: the file's own next.
-  const after = place >= 0 ? siblings[place + 1]?.id : next;
+  const pickFrom = [level.type, siblings, solves, bands] as const;
+  // From the archive: the one after it, but a super hard one (they follow the
+  // hard ones) only for a player who turned them on. Without the list: the
+  // file's own next.
+  const after =
+    place >= 0
+      ? siblings
+          .slice(place + 1)
+          .find((l) => prefs.superhard || l.difficulty !== "superhard")?.id
+      : next;
   const following = picks ? nextOf(...pickFrom, level.id) : after;
   const lighter =
     picks && !Object.hasOwn(solves, level.id)

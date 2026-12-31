@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { parsePrefs } from "../../src/client/store/prefs.ts";
+import { offered, parsePrefs } from "../../src/client/store/prefs.ts";
 
 const OFF = {
   hideTimer: false,
@@ -10,6 +10,7 @@ const OFF = {
   only3d: false,
   hideWays: false,
   hideAir: false,
+  superhard: false,
   difficulties: ["easy", "medium", "hard"],
 };
 
@@ -33,4 +34,20 @@ it("shows the known difficulties that were kept, in order; without one, all", ()
   for (const kept of [[], ["odd"], "easy", null, { easy: true }]) {
     expect(shown(kept), JSON.stringify(kept)).toEqual(OFF.difficulties);
   }
+});
+
+it("offers super hard only to a player who turned it on, after the ones shown", () => {
+  const offers = (kept: unknown) => offered(parsePrefs(JSON.stringify(kept)));
+  expect(offered(parsePrefs(null))).toEqual(["easy", "medium", "hard"]);
+  expect(offers({ superhard: true })).toEqual([
+    "easy",
+    "medium",
+    "hard",
+    "superhard",
+  ]);
+  expect(offers({ difficulties: ["hard", "easy"], superhard: true })).toEqual([
+    "easy",
+    "hard",
+    "superhard",
+  ]);
 });

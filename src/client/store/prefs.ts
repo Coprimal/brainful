@@ -16,12 +16,13 @@ const SWITCHES = [
   "only3d",
   "hideWays",
   "hideAir",
+  "superhard",
 ] as const;
 export type Switch = (typeof SWITCHES)[number];
 /** Easy to hard; the ones shown are always in this order. */
 export const DIFFICULTIES = ["easy", "medium", "hard"] as const;
 export type Prefs = Readonly<Record<Switch, boolean>> & {
-  /** What lists, random levels and "Next level" offer; never empty. */
+  /** The ones shown, of the three; never empty. */
   readonly difficulties: readonly Difficulty[];
 };
 
@@ -71,6 +72,17 @@ export function setPrefs(change: Partial<Prefs>): void {
   show({ ...current, ...change });
   writeText(KEY, JSON.stringify(current));
 }
+
+/**
+ * What lists, random levels and "Next level" offer: the difficulties shown, and
+ * super hard only for a player who turned it on. Can be a new array at each
+ * call, so no memo may depend on it.
+ */
+export const offered = ({
+  difficulties,
+  superhard,
+}: Prefs): readonly Difficulty[] =>
+  superhard ? [...difficulties, "superhard"] : difficulties;
 
 /** Outside components: as of now. */
 export const prefs = (): Prefs => current;

@@ -18,7 +18,7 @@ import { TypeStats } from "../level/TypeStats";
 import { BLIND } from "../level/verdict.ts";
 import { LockedType, useTypeLocked } from "../shop/TypeOffer";
 import { useGame } from "../store/game.ts";
-import { usePrefs } from "../store/prefs.ts";
+import { offered, usePrefs } from "../store/prefs.ts";
 import { next, openType, useSkill } from "../store/skill.ts";
 import { type ClientType, clientType } from "../types/registry.ts";
 import { Button } from "../ui/Button";
@@ -37,6 +37,9 @@ addMessages({
     "levels.none": "No levels here yet.",
     "levels.noneShown": "No levels of the shown difficulties yet.",
     "levels.hidden": "Some difficulties hidden",
+    "levels.superhardOff":
+      "Super hard levels are not among the levels offered to you.",
+    "levels.superhardOn": "Turn on in Preferences",
     "levels.create": "Create",
     "levels.createTip": "Draw your own {type} level and test play it",
     "levels.tabs": "Whose levels",
@@ -55,6 +58,9 @@ addMessages({
     "levels.none": "Chưa có màn nào.",
     "levels.noneShown": "Chưa có màn nào ở các độ khó đang hiện.",
     "levels.hidden": "Một số độ khó đang ẩn",
+    "levels.superhardOff":
+      "Màn siêu khó chưa nằm trong các màn được gợi ý cho bạn.",
+    "levels.superhardOn": "Bật trong Tuỳ chọn",
     "levels.create": "Tạo màn",
     "levels.createTip": "Tự vẽ một màn {type} của bạn và chơi thử",
     "levels.tabs": "Màn của ai",
@@ -105,15 +111,23 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
   };
   useEffect(load, []);
 
-  // One the player has hidden counts as All, which is what they show.
-  const { difficulties } = usePrefs();
-  const some = difficulties.length < FILTERS.length;
-  const difficulty = difficulties.find((d) => d === query.difficulty);
-  const wanted = difficulty ? [difficulty] : difficulties;
-  const shown = (levels ?? []).filter((l) => wanted.includes(l.difficulty));
-  const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
   const tab =
     client.editor && query.tab === "community" ? "community" : undefined;
+  const prefs = usePrefs();
+  const { difficulties } = prefs;
+  const some = difficulties.length < FILTERS.length;
+  // Super hard has its tab also while it is off, so that it can be found; the
+  // players' own levels are never super hard.
+  const bands =
+    !tab && levels?.some((l) => l.difficulty === "superhard")
+      ? [...difficulties, "superhard" as const]
+      : difficulties;
+  // One without a tab counts as All, which is what the player is offered.
+  const difficulty = bands.find((d) => d === query.difficulty);
+  const all = tab ? difficulties : offered(prefs);
+  const wanted = difficulty ? [difficulty] : all;
+  const shown = (levels ?? []).filter((l) => wanted.includes(l.difficulty));
+  const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
   const sort = tab && query.sort === "played" ? "played" : undefined;
   const asked = pageOf(query.page);
   const page = tab ? asked : Math.min(pages, asked);
@@ -134,7 +148,7 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
   }, [levels, solves]);
   const playId = levels?.some((l) => l.id === open && !solved.has(l.id))
     ? open
-    : next(type, levels ?? [], solves, difficulties);
+    : next(type, levels ?? [], solves, offered(prefs));
   const Art = client.art;
 
   return (
@@ -193,9 +207,9 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
       )}
       <div class="levels__tools">
         <div class="levels__filter">
-          {!BLIND && difficulties.length > 1 && (
+          {!BLIND && bands.length > 1 && (
             <nav class="segments" aria-label={t("levels.filter")}>
-              {[undefined, ...difficulties].map((d) => (
+              {[undefined, ...bands].map((d) => (
                 <a
                   key={d ?? "all"}
                   class="segments__item"
@@ -261,6 +275,18 @@ function TypeLevels({ type, client }: { type: string; client: ClientType }) {
         />
       ) : (
         <>
+          {difficulty === "superhard" && !prefs.superhard && (
+            <p class="note">
+              {t("levels.superhardOff")}{" "}
+              <button
+                type="button"
+                class="levels__hidden"
+                onClick={() => openSettings("preferences")}
+              >
+                {t("levels.superhardOn")}
+              </button>
+            </p>
+          )}
           {!levels && !failed && <ListSkeleton count={6} />}
           {failed && <LoadFailed onRetry={load} />}
           {levels && shown.length === 0 && (

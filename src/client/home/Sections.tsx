@@ -317,12 +317,19 @@ export function TypeCards({ levels }: { levels: Levels }) {
 export function Progress({ levels }: { levels: Levels }) {
   const t = useT();
   const { solves } = useGame();
+  const { superhard } = usePrefs();
   if (BLIND || !levels || Object.keys(solves).length === 0) return null;
+  // Super hard only for a player who turned it on, and never as 0/0.
+  const bands = (["easy", "medium", "hard", "superhard"] as const).filter(
+    (d) =>
+      d !== "superhard" ||
+      (superhard && levels.some((l) => l.difficulty === d)),
+  );
   return (
     <section class="home__part">
       <h2 class="section-title">{t("home.progress")}</h2>
       <div class="tally">
-        {(["easy", "medium", "hard"] as const).map((difficulty) => {
+        {bands.map((difficulty) => {
           const all = levels.filter((l) => l.difficulty === difficulty);
           const done = all.filter((l) => Object.hasOwn(solves, l.id)).length;
           return (

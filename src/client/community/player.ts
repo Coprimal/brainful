@@ -13,6 +13,7 @@ const Answer = z.object({
         easy: count,
         medium: count,
         hard: count,
+        superhard: count.default(0), // an older server does not send it
         types: z.record(z.string(), count),
       })
       .optional(),

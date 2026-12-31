@@ -6,7 +6,7 @@ import { addMessages, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
 import { useLevels } from "../level/useLevels.ts";
 import { useGame } from "../store/game.ts";
-import { usePrefs } from "../store/prefs.ts";
+import { offered, usePrefs } from "../store/prefs.ts";
 import { Icon } from "../ui/Icon";
 import { TabTitle } from "../ui/TabTitle";
 
@@ -70,23 +70,27 @@ function RandomLevel({
 }) {
   const t = useT();
   const { solves } = useGame();
-  const { difficulties } = usePrefs();
+  const all = offered(usePrefs());
+  // Only some types have super hard levels: no choice without one.
+  const choices = all.filter(
+    (d) => d !== "superhard" || levels?.some((l) => l.difficulty === d),
+  );
   const [asked, setDifficulty] = useState<Difficulty>();
-  const difficulty = difficulties.find((d) => d === asked);
+  const difficulty = choices.find((d) => d === asked);
   const none = levels?.every(
     (l) =>
       Object.hasOwn(solves, l.id) ||
-      !(difficulty ? [difficulty] : difficulties).includes(l.difficulty),
+      !(difficulty ? [difficulty] : all).includes(l.difficulty),
   );
   return (
     <section class="daily__part">
       <h2 class="section-title">{t("daily.random")}</h2>
       <p class="note">{t(none ? "daily.allDone" : "daily.randomText")}</p>
       <div class="levels__tools">
-        {difficulties.length > 1 && (
+        {choices.length > 1 && (
           // biome-ignore lint/a11y/useSemanticElements: a fieldset cannot be this flex row
           <div class="segments" role="group" aria-label={t("daily.random")}>
-            {[undefined, ...difficulties].map((d) => (
+            {[undefined, ...choices].map((d) => (
               <button
                 key={d ?? "any"}
                 type="button"

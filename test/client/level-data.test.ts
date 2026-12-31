@@ -88,6 +88,18 @@ describe("level lists", () => {
     ]);
   });
 
+  it("end with a type's super hard levels, whatever their number", async () => {
+    const superhard = entry("gen-slide-0006", 4, "superhard");
+    answer = () =>
+      Response.json({ version: 3, levels: [superhard, ...ANSWER.levels] });
+    const { typeLevels } = await open();
+    expect(ids(await typeLevels("slide")).slice(-3)).toEqual([
+      "s-2",
+      "gen-slide-0003",
+      "gen-slide-0006",
+    ]);
+  });
+
   it("ask once for all types, and not again while the list is new", async () => {
     const { allLevels, typeLevels } = await open();
     const [all] = await Promise.all([allLevels(), allLevels()]);

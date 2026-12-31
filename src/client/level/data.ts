@@ -169,7 +169,7 @@ async function merge(
   return { levels: list.levels, at };
 }
 
-const BANDS = ["easy", "medium", "hard"] as const;
+const BANDS = ["easy", "medium", "hard", "superhard"] as const;
 
 /** A type's levels, easy to hard, then by number. */
 export async function typeLevels(type: string): Promise<LevelEntry[]> {

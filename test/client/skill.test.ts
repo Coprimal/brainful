@@ -98,3 +98,35 @@ it("counts a level just won once, also when its solve is saved", async () => {
     lost: [],
   });
 });
+
+it("never gives a super hard level uninvited", async () => {
+  const superhard = (id: string, guess: number): LevelEntry => ({
+    ...LEVELS[2],
+    id,
+    difficulty: "superhard",
+    guess,
+  });
+  // One that a strong player suits best, one easier than the hard level.
+  const levels = [...LEVELS, superhard("super", 2), superhard("light", 0.5)];
+  const four = [...ALL, "superhard"] as const;
+  const rest = { easy: {}, medium: {}, hard: {} };
+  for (const plays of [0, 9]) {
+    for (let skill = -3; skill <= 3; skill += 0.5) {
+      const at = `skill ${skill}, ${plays} plays`;
+      const kept = { maze: { skill, plays, lost: [] } };
+      localStorage.setItem(KEY, JSON.stringify(kept));
+      const { next, easier } = await page();
+      expect(ALL, at).toContain(next("maze", levels, {}, ALL));
+      expect(next("maze", levels, rest, ALL), at).toBeUndefined();
+      for (const playing of ["hard", "super"]) {
+        expect(ALL, at).toContain(easier("maze", levels, {}, ALL, playing));
+        expect(easier("maze", levels, rest, ALL, playing), at).toBeUndefined();
+        // Both are there to be given: only the bands keep them out.
+        expect(easier("maze", levels, rest, four, playing), at).toBe("light");
+      }
+      expect(["super", "light"], at).toContain(
+        next("maze", levels, rest, four),
+      );
+    }
+  }
+});

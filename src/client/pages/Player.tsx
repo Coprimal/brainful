@@ -124,7 +124,7 @@ function Totals({ stats }: { stats: Stats | undefined }) {
     [
       "check",
       "public.solved",
-      solved && solved.easy + solved.medium + solved.hard,
+      solved && solved.easy + solved.medium + solved.hard + solved.superhard,
     ],
     ["flag", "public.doors", doors],
     ["flame", "public.streak", streak?.current],
@@ -166,6 +166,12 @@ function ByType({ solved }: { solved: NonNullable<Stats["solved"]> }) {
             {solved[d]}
           </li>
         ))}
+        {solved.superhard > 0 && (
+          <li>
+            <DifficultyChip difficulty="superhard" />
+            {solved.superhard}
+          </li>
+        )}
       </ul>
       <ul class="public__types">
         {types.map(({ type, n, client: { art: Art, name } }) => (
