@@ -5,7 +5,7 @@ Thanks for helping! The easiest way in is a new level: **one new JSON file**, no
 ## Ground rules
 
 - **Original only:** no puzzles, names or art copied from other games, books or apps, or from a generator whose output you may not share. Flags come from [flag-icons](https://github.com/lipis/flag-icons) (MIT).
-- **A published level stays:** never delete it or change its `id`, `type`, `no`, `added` or `difficulty`. Fixing a typo in its text is fine.
+- **A published level stays:** never delete it or change its `id`, `type`, `no`, `added` or `difficulty`. Fixing a typo in its text is fine. The one exception is `d-h01`, which the maintainer made super hard on 2026-12-31, before the site was public.
 - **Levels and code in separate PRs:** CI checks levels with `main`'s own checker, so the type has to be on `main` first.
 
 ## Add a level
@@ -60,7 +60,7 @@ Judge it by someone who has played the type a few times, and compare with the le
 - **Hard**: thinking one step ahead is needed often. Still never a blind guess.
 - **Super hard** (`superhard`): tens of minutes of thinking, and still never a blind guess. Only in a type that [has such levels](#a-type-with-super-hard-levels), so far `slide`.
 
-A super hard level never has a `timeLimit` and is in no IQ test, no daily pick and no door. The site offers it ("All", "Next level", the random buttons) to every player who has not turned super hard levels off in the preferences; the type's page always has a tab for them. `pnpm levels:check` refuses one in a type without such levels, and one with a `timeLimit`.
+A super hard level never has a `timeLimit` and is in no IQ test, no daily pick and no door (but for `d-h01`, which was a door before it became super hard and stays door 71). The site offers it ("All", "Next level", the random buttons) to every player who has not turned super hard levels off in the preferences; the type's page always has a tab for them. `pnpm levels:check` refuses one in a type without such levels, and one with a `timeLimit`.
 
 A small board alone does not make a level easy: solve it yourself first. Most types can prove it, and `pnpm levels:check` then refuses an easy level that needs a guess. For `stroke`, `trail`, `nonogram` and `maze` it also prints a notice when your label is not its estimate: a hint to look again, never a failure.
 

@@ -63,12 +63,12 @@ exports[`the picks of the days gone by never change 1`] = `
     "week": "t-h01",
   },
   "2026-12-26": {
-    "daily": "q-m01",
+    "daily": "r-e01",
     "month": "t-h01",
     "trio": [
       "wh-e01",
       "n-m01",
-      "l-h01",
+      "lf-h01",
     ],
     "week": "t-h01",
   },

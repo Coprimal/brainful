@@ -4,6 +4,10 @@
 //
 // A red run is a stop for the owner: find out what moved the pick. Never
 // update the snapshot to make this test pass.
+//
+// One exception: on 2026-12-31, before the site was public, the owner made
+// `d-h01` super hard. That took it out of the pool and moved two picks of
+// 2026-12-26 (the daily one and the trio's hard one).
 import { fileURLToPath } from "node:url";
 import { expect, test } from "vitest";
 import { readLevelFiles } from "../../scripts/level-files.ts";

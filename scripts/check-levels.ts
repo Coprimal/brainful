@@ -42,7 +42,8 @@ level shows every cell in the first view; no level can be solved without
 what its type is about (an \`idle\` hook); nothing a type's \`flaw\` hook
 finds unfair or unclear; hints (optional) are 1-3 {en, vi}
 of at most 200 characters each; against the base, no level is removed and a
-stamped level keeps its type, \`no\`, \`added\` and \`difficulty\`; no level id
+stamped level keeps its type, \`no\`, \`added\` and \`difficulty\` (but for the
+one relabel named in checkBase); no level id
 starts with "door-"; the doors (${DOORS}) are a list of stamped levels, none
 of them twice, that begins with the base's doors, unchanged. A stamped level
 without a door is only a notice (\`pnpm levels:stamp\` adds it), and the
@@ -335,6 +336,11 @@ function readBaseLevels(): BaseLevel[] | null {
   });
 }
 
+// The one published label that changed, by level id: the owner made d-h01 super
+// hard on 2026-12-31, before the site was public. Nothing is added here without
+// the owner's word.
+const RELABELLED: Readonly<Record<string, string>> = { "d-h01": "superhard" };
+
 function checkBase(levels: Loaded[]): void {
   const base = readBaseLevels();
   if (base === null) return;
@@ -354,6 +360,8 @@ function checkBase(levels: Loaded[]): void {
     for (const key of ["type", "no", "added", "difficulty"] as const) {
       if (key === "difficulty" && was.difficulty === undefined) continue;
       if (now.file[key] !== was[key]) {
+        const to = key === "difficulty" ? RELABELLED[was.id] : undefined;
+        if (to !== undefined && now.file[key] === to) continue;
         fail(
           now.path,
           "base-changed",

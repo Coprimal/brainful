@@ -536,6 +536,33 @@ describe("levels:check base", () => {
     expect(r.stderr).not.toContain("t-h01");
   });
 
+  it("lets d-h01 alone become super hard", () => {
+    const dir = fixture();
+    const label = (id: string, difficulty: string, timeLimit?: number) => {
+      const path = join(dir, "levels", "slide", `${id}.json`);
+      const raw = JSON.parse(readFileSync(path, "utf8"));
+      writeFileSync(path, JSON.stringify({ ...raw, difficulty, timeLimit }));
+    };
+    label("d-h01", "hard", 600);
+    commitBase(dir);
+    label("d-h01", "superhard");
+    const r = check(dir, { BASE_REF: "HEAD" });
+    expect(r.status, r.stderr).toBe(0);
+
+    label("d-m01", "superhard");
+    const other = check(dir, { BASE_REF: "HEAD" });
+    expect(other.status).toBe(1);
+    expect(other.stderr).toContain(
+      "d-m01.json: [base-changed] difficulty was medium, now superhard",
+    );
+    expect(other.stderr).not.toContain("d-h01");
+
+    label("d-h01", "medium");
+    expect(check(dir, { BASE_REF: "HEAD" }).stderr).toContain(
+      "d-h01.json: [base-changed] difficulty was hard, now medium",
+    );
+  });
+
   it("passes a new level, then its stamp", () => {
     const dir = fixture();
     trail(dir, "t-new1", { no: undefined, added: undefined });
