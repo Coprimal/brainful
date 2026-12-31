@@ -424,18 +424,33 @@ html[dir="rtl"] .tcard__bar::after {
   text-align: end;
 }
 
-/* The whole rainbow, pale; what is solved uncovers it in full color */
+/* Each difficulty's own gradient, pale; what is solved uncovers it in full color */
 .tally__bar {
-  --rainbow: linear-gradient(
-    90deg in oklab,
-    var(--coral),
-    var(--orange),
-    var(--sun),
-    var(--mint),
-    var(--sky)
-  );
   position: relative;
   height: 8px;
+}
+
+.tally__bar--easy {
+  --fill: linear-gradient(90deg in oklab, var(--lime), var(--mint));
+}
+
+.tally__bar--medium {
+  --fill: linear-gradient(90deg in oklab, var(--cyan), var(--sky-600));
+}
+
+.tally__bar--hard {
+  --fill: linear-gradient(90deg in oklab, var(--orange), var(--coral-600));
+}
+
+/* Gold, with a light band as on metal */
+.tally__bar--superhard {
+  --fill: linear-gradient(
+    90deg in oklab,
+    var(--sun-600),
+    var(--sun) 40%,
+    var(--sun-200) 60%,
+    var(--sun-600)
+  );
 }
 
 html[dir="rtl"] .tally__bar {
@@ -447,7 +462,7 @@ html[dir="rtl"] .tally__bar {
   position: absolute;
   inset: 0;
   border-radius: var(--radius-full);
-  background: var(--rainbow);
+  background: var(--fill);
 }
 
 .tally__bar::before {

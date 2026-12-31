@@ -332,7 +332,10 @@ export function Progress({ levels }: { levels: Levels }) {
           return (
             <div key={difficulty} class="tally__row">
               <span>{t(`difficulty.${difficulty}`)}</span>
-              <span class="tally__bar" aria-hidden="true">
+              <span
+                class={`tally__bar tally__bar--${difficulty}`}
+                aria-hidden="true"
+              >
                 {done > 0 && (
                   <span
                     class="tally__done"
