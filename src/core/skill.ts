@@ -1,4 +1,4 @@
-import type { Difficulty } from "./level.ts";
+import type { Difficulty, Ranked } from "./level.ts";
 import type { Answer } from "./vote.ts";
 
 // How hard a level is, as a number: 0 is the middle of its type, more is
@@ -214,7 +214,7 @@ export function fitLevels(
   );
 }
 
-export function bandOf(guess: number): Difficulty {
+export function bandOf(guess: number): Ranked {
   if (guess < EASY_BELOW) return "easy";
   return guess > HARD_ABOVE ? "hard" : "medium";
 }

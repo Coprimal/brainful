@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import type { Difficulty, Level } from "./level.ts";
+import type { Level, Ranked } from "./level.ts";
 import type { Rating } from "./rating.ts";
 import * as acorn from "./types/acorn.ts";
 import * as answer from "./types/answer.ts";
@@ -76,7 +76,7 @@ export type LevelType = {
   verify(level: Level, submission: unknown): VerifyResult;
   allowsTimeLimit: boolean;
   /** Levels of these difficulties need a time limit, the others have none. */
-  timed?: readonly Difficulty[];
+  timed?: readonly Ranked[];
   /** The shortest `timeLimit` a level with this data may have. */
   minSeconds?(data: unknown): number;
   /** A submission `verify` accepts, for admin mode; null when none is found. */

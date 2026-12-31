@@ -1,6 +1,6 @@
 import { canonical } from "./canonical.ts";
 import { random } from "./economy/daily.ts";
-import type { Level } from "./level.ts";
+import type { Level, Ranked } from "./level.ts";
 import type { Cell } from "./rect.ts";
 
 // Variants for the test: the same puzzle turned and relabelled, so that a
@@ -166,7 +166,10 @@ export function variantOf(exam: Exam, level: Level, seed: string): Level {
 }
 
 /** The test's time limit for the level, in seconds. */
-export function limitOf(exam: Exam, level: Level): number {
+export function limitOf(
+  exam: Exam,
+  level: Level & { difficulty: Ranked },
+): number {
   const [easy, medium, hard] = exam.seconds;
   return { easy, medium, hard }[level.difficulty];
 }

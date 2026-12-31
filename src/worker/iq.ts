@@ -20,7 +20,7 @@ import {
   trendOf,
   unplayed,
 } from "../core/iq.ts";
-import type { Difficulty } from "../core/level.ts";
+import { type Ranked, ranked } from "../core/level.ts";
 import { levelType } from "../core/registry.ts";
 import { limitOf, variantOf, varies } from "../core/vary.ts";
 import { localAdmin } from "./admin.ts";
@@ -63,7 +63,7 @@ type Puzzle = {
   n: number;
   levelId: string;
   type: string;
-  label: Difficulty;
+  label: Ranked;
   difficulty: number;
   seed: string;
   limitS: number;
@@ -93,15 +93,20 @@ const isOver = (test: Test, now: number) => now > endOf(test) + GRACE_MS;
  * Only these: `varies`, which `pickLevel` asks for, is slow. None of a type that
  * has to be bought: the test is the same for everyone.
  */
-const examLevels = allLevels.filter(
-  (l) => levelType(l.type)?.exam && typePrice(l.type) === undefined,
-);
+const examLevels = allLevels
+  .filter(ranked)
+  .filter((l) => levelType(l.type)?.exam && typePrice(l.type) === undefined);
 
-/** The level with its type's rules, or null when either is gone by now. */
+/**
+ * The level with its type's rules, or null when either is gone by now, or the
+ * level is no longer in one of the test's bands.
+ */
 function playable({ levelId }: Puzzle) {
   const level = levels.get(levelId);
   const type = level && levelType(level.type);
-  return level && type?.exam ? { level, type, exam: type.exam } : null;
+  return level && ranked(level) && type?.exam
+    ? { level, type, exam: type.exam }
+    : null;
 }
 
 type Found = {

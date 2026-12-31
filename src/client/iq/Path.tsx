@@ -1,6 +1,6 @@
 import type { ComponentChildren } from "preact";
 import { nextStep, type Outcome, SIZE } from "../../core/iq.ts";
-import type { Difficulty } from "../../core/level.ts";
+import type { Ranked } from "../../core/level.ts";
 import { useT } from "../i18n";
 import { type ClientType, clientTypes } from "../types/registry";
 import { Icon } from "../ui/Icon";
@@ -8,7 +8,7 @@ import { useMark } from "./Result";
 import type { Done } from "./state.ts";
 import "./page.css";
 
-const ROWS: readonly Difficulty[] = ["hard", "medium", "easy"];
+const ROWS: readonly Ranked[] = ["hard", "medium", "easy"];
 
 /** A test with some of everything, for those who have not taken one. */
 const SAMPLE: readonly Outcome[] = [2, 0, 0, 1, 3, 1, 0];
@@ -16,7 +16,7 @@ const SAMPLE_TYPES: ClientType[] = Object.values(clientTypes).slice(0, SIZE);
 
 /** The row of each puzzle, by the rule that chose it (nextStep of core/iq.ts). */
 function rowsOf(outcomes: readonly (Outcome | undefined)[]): number[] {
-  let label: Difficulty = "medium";
+  let label: Ranked = "medium";
   return outcomes.map((outcome) => {
     const row = ROWS.indexOf(label);
     label = nextStep(label, outcome ?? 0);

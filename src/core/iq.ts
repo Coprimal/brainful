@@ -1,5 +1,5 @@
 import { addDays, weekStart } from "./day.ts";
-import type { Difficulty, Level } from "./level.ts";
+import type { Level, Ranked } from "./level.ts";
 
 // The IQ test's rules: which puzzle comes next, and what the outcomes are
 // worth. The browser bundles this file, so it takes only types from level.ts
@@ -44,13 +44,13 @@ export type Finished = {
 };
 
 /** Where each label sits on the scale of theta. */
-export const DIFFICULTY: Readonly<Record<Difficulty, number>> = {
+export const DIFFICULTY: Readonly<Record<Ranked, number>> = {
   easy: -1.3,
   medium: 0,
   hard: 1.3,
 };
 
-const LABELS: readonly Difficulty[] = ["easy", "medium", "hard"];
+const LABELS: readonly Ranked[] = ["easy", "medium", "hard"];
 
 /** How much harder than solving at all the outcomes 1, 2 and 3 are. */
 const STEPS = [0, 0.6, 1.2];
@@ -72,7 +72,7 @@ const within = (score: number): number => Math.min(100, Math.max(0, score));
 /** Math.round without its -0. */
 const whole = (x: number): number => Math.round(x) + 0;
 
-export const difficultyOf = (level: Pick<Level, "difficulty">): number =>
+export const difficultyOf = (level: { difficulty: Ranked }): number =>
   DIFFICULTY[level.difficulty];
 
 /** Whether a puzzle with this time limit is a long one. */
@@ -168,7 +168,7 @@ export const rangeOf = (
 ];
 
 /** The label after a puzzle: one harder when solved, else one easier. */
-export function nextStep(label: Difficulty, outcome: Outcome): Difficulty {
+export function nextStep(label: Ranked, outcome: Outcome): Ranked {
   const i = LABELS.indexOf(label) + (outcome > 0 ? 1 : -1);
   return LABELS[Math.min(LABELS.length - 1, Math.max(0, i))];
 }
@@ -178,10 +178,10 @@ export function nextStep(label: Difficulty, outcome: Outcome): Difficulty {
  * is the last closed puzzle; without one the test starts with medium.
  */
 export function unplayed(
-  last: { label: Difficulty; outcome: Outcome } | undefined,
+  last: { label: Ranked; outcome: Outcome } | undefined,
   count: number,
-): Difficulty[] {
-  const labels: Difficulty[] = [];
+): Ranked[] {
+  const labels: Ranked[] = [];
   let label = last ? nextStep(last.label, last.outcome) : "medium";
   while (labels.length < count) {
     labels.push(label);
@@ -191,8 +191,8 @@ export function unplayed(
 }
 
 /** The labels by distance from `wanted`, the harder of two equally near first. */
-function nearest(wanted: Difficulty): Difficulty[] {
-  const away = (label: Difficulty) =>
+function nearest(wanted: Ranked): Ranked[] {
+  const away = (label: Ranked) =>
     Math.abs(LABELS.indexOf(label) - LABELS.indexOf(wanted));
   return [...LABELS].reverse().sort((a, b) => away(a) - away(b));
 }
@@ -212,10 +212,10 @@ const HELD: ReadonlySet<string> = new Set(["l-m01"]);
  * has at most one long puzzle. A level that is `HELD` never comes.
  */
 export function pickLevel<
-  T extends Pick<Level, "id" | "type" | "difficulty">,
+  T extends Pick<Level, "id" | "type"> & { difficulty: Ranked },
 >(options: {
   levels: readonly T[];
-  wanted: Difficulty;
+  wanted: Ranked;
   /** The types this test has had. */
   usedTypes: ReadonlySet<string>;
   /** Level id -> when its clock last started in a test of this player (ms). */

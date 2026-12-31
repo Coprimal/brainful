@@ -1,9 +1,8 @@
+import type { Difficulty } from "../../core/level.ts";
 import { useT } from "../i18n";
 import { BLIND } from "../level/verdict.ts";
 import { Icon } from "./Icon";
 import "./ui.css";
-
-export type Difficulty = "easy" | "medium" | "hard";
 
 export function DifficultyChip({ difficulty }: { difficulty: Difficulty }) {
   const t = useT();

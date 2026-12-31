@@ -1,4 +1,4 @@
-import type { Difficulty, LocaleText } from "./level.ts";
+import type { LocaleText, Ranked } from "./level.ts";
 
 // Only the estimate of `stroke` has been tested against verdicts (verdicts/);
 // the others are guesses. Those verdicts came mostly from looking at a solution,
@@ -10,7 +10,7 @@ import type { Difficulty, LocaleText } from "./level.ts";
  * answers "unrated" instead when its budget is spent.
  */
 export type Rating = {
-  difficulty: Difficulty;
+  difficulty: Ranked;
   score: number;
   reason: LocaleText;
   /** What goes in the `{places}` of the reason. */

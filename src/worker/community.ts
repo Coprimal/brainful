@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { isCreationId, REPORT_REASONS } from "../core/creation.ts";
 import { utcDay } from "../core/day.ts";
-import { Difficulty, type Level, type LevelFile } from "../core/level.ts";
+import { type Level, type LevelFile, Ranked } from "../core/level.ts";
 import { levelType } from "../core/registry.ts";
 import {
   badRequest,
@@ -35,7 +35,7 @@ type Entry = {
   id: string;
   type: string;
   title: string;
-  difficulty: Difficulty;
+  difficulty: Ranked;
   author: string;
   publishedAt: number;
   plays: number;
@@ -56,10 +56,10 @@ export async function listCommunity(
   const type = searchParams.get("type");
   const wanted = searchParams.get("difficulty")?.split(",");
   if (type !== null && !levelType(type)?.creatable) return notFound();
-  if (wanted?.some((d) => !Difficulty.safeParse(d).success)) return notFound();
+  if (wanted?.some((d) => !Ranked.safeParse(d).success)) return notFound();
   // In one order and each once, so the same ones share an answer.
-  const some = Difficulty.options.filter((d) => wanted?.includes(d) ?? true);
-  const difficulties = some.length < Difficulty.options.length ? some : null;
+  const some = Ranked.options.filter((d) => wanted?.includes(d) ?? true);
+  const difficulties = some.length < Ranked.options.length ? some : null;
   const by = searchParams.get("player");
   if (by !== null && !z.uuid().safeParse(by).success) {
     return json({ entries: [], total: 0 }, 200, NO_STORE);
@@ -218,7 +218,7 @@ export async function solveCommunity({ request, env, player, id }: Call) {
      WHERE id = ? AND status = 'published'`,
   )
     .bind(id)
-    .first<{ type: string; difficulty: Difficulty; data: string }>();
+    .first<{ type: string; difficulty: Ranked; data: string }>();
   if (!row || !(await ownsType(env, player.id, row.type))) return notFound();
   const now = Date.now();
   const level: Level = {

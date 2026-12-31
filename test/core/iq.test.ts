@@ -20,7 +20,7 @@ import {
   scoreOf,
   unplayed,
 } from "../../src/core/iq.ts";
-import type { Difficulty, Level } from "../../src/core/level.ts";
+import type { Level, Ranked } from "../../src/core/level.ts";
 import { levelType } from "../../src/core/registry.ts";
 import { limitOf, varies } from "../../src/core/vary.ts";
 
@@ -36,9 +36,9 @@ const always = (outcome: Outcome, count = SIZE): Outcome[] =>
   new Array<Outcome>(count).fill(outcome);
 
 /** The labels a test with these outcomes gives, one after the other. */
-function stair(outcomes: readonly Outcome[]): Difficulty[] {
-  const labels: Difficulty[] = [];
-  let label: Difficulty = "medium";
+function stair(outcomes: readonly Outcome[]): Ranked[] {
+  const labels: Ranked[] = [];
+  let label: Ranked = "medium";
   for (const outcome of outcomes) {
     labels.push(label);
     label = nextStep(label, outcome);
@@ -46,7 +46,7 @@ function stair(outcomes: readonly Outcome[]): Difficulty[] {
   return labels;
 }
 
-const rate = (labels: readonly Difficulty[], outcomes: readonly Outcome[]) =>
+const rate = (labels: readonly Ranked[], outcomes: readonly Outcome[]) =>
   estimate(
     labels.map((label, i) => ({
       difficulty: DIFFICULTY[label],
@@ -108,7 +108,7 @@ test("today's levels give a test of as many types, at most one of them long", ()
     const next = random(`picks:${seed}`);
     for (const outcomes of [always(0), always(3), drawn(next, SIZE)]) {
       const usedTypes = new Set<string>();
-      let wanted: Difficulty = "medium";
+      let wanted: Ranked = "medium";
       let long = 0;
       for (const [i, outcome] of outcomes.entries()) {
         const at = `seed ${seed}, outcomes ${outcomes}, puzzle ${i + 1}`;
@@ -234,7 +234,7 @@ test("a held level is in no test, even as the only one left", () => {
 });
 
 test("a barred level comes only when no other level is left", () => {
-  const level = (id: string, difficulty: Difficulty) => ({
+  const level = (id: string, difficulty: Ranked) => ({
     id,
     type: id,
     difficulty,

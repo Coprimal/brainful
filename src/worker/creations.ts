@@ -10,7 +10,7 @@ import {
   newCreationId,
 } from "../core/creation.ts";
 import { utcDay } from "../core/day.ts";
-import { Difficulty, type Level } from "../core/level.ts";
+import { type Level, Ranked } from "../core/level.ts";
 import { levelType } from "../core/registry.ts";
 import { json, NO_STORE, parseBody, sha256 } from "./api.ts";
 import type { Call } from "./play.ts";
@@ -203,7 +203,7 @@ const Publish = z.object({
   rev: z.int().min(1),
   data: Flat,
   submission: Flat,
-  difficulty: Difficulty,
+  difficulty: Ranked,
 });
 
 // What stops a draft from being published. The UPDATE and the look for the

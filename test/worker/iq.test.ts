@@ -11,7 +11,7 @@ import {
   SIZE,
   unplayed,
 } from "../../src/core/iq.ts";
-import type { Difficulty, Level } from "../../src/core/level.ts";
+import type { Level, Ranked } from "../../src/core/level.ts";
 import { levelType } from "../../src/core/registry.ts";
 import worker from "../../src/worker/index.ts";
 import { allLevels } from "../../src/worker/levels.ts";
@@ -360,7 +360,7 @@ describe("the end of a test", () => {
     await view(cookie);
 
     type Kept = {
-      label: Difficulty;
+      label: Ranked;
       difficulty: number;
       outcome: Outcome;
       limit_s: number;

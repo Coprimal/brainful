@@ -1,6 +1,6 @@
 import { addDays, isDay, monthStart, weekStart } from "../day.ts";
 import { doorsOpened } from "../doors.ts";
-import type { Difficulty, LevelEntry, LocaleText } from "../level.ts";
+import type { LevelEntry, LocaleText, Ranked } from "../level.ts";
 import {
   type DaySolves,
   puzzleOfDay,
@@ -133,13 +133,13 @@ const bought = (s: PlayerState, reason: LedgerEntry["reason"]) =>
 const noHint = (s: PlayerState) =>
   solvedLevels(s).filter((l) => !s.solves[l.id].hinted);
 
-const DIFFICULTY_NAMES: Readonly<Record<Difficulty, LocaleText>> = {
+const DIFFICULTY_NAMES: Readonly<Record<Ranked, LocaleText>> = {
   easy: { en: "{n} easy levels", vi: "{n} màn dễ" },
   medium: { en: "{n} medium levels", vi: "{n} màn vừa" },
   hard: { en: "{n} hard levels", vi: "{n} màn khó" },
 };
 
-const DIFFICULTY_ICONS: Readonly<Record<Difficulty, string>> = {
+const DIFFICULTY_ICONS: Readonly<Record<Ranked, string>> = {
   easy: "leaf",
   medium: "bolt",
   hard: "mountain",
@@ -312,7 +312,9 @@ export function badges(types: readonly string[]): Badge[] {
           (type) =>
             new Set(
               solvedLevels(s)
-                .filter((l) => l.type === type)
+                .filter(
+                  (l) => l.type === type && l.difficulty in DIFFICULTY_NAMES,
+                )
                 .map((l) => l.difficulty),
             ).size === 3,
         ).length,

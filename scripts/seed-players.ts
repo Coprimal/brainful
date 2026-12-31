@@ -22,7 +22,7 @@ import {
   reach,
   SIZE,
 } from "../src/core/iq.ts";
-import type { Difficulty } from "../src/core/level.ts";
+import { type Ranked, ranked } from "../src/core/level.ts";
 import { cleanNickname, randomNickname } from "../src/core/nickname.ts";
 import { levelType } from "../src/core/registry.ts";
 import { limitOf, varies } from "../src/core/vary.ts";
@@ -138,7 +138,7 @@ type Next = () => number;
 type Puzzle = {
   levelId: string;
   type: string;
-  label: Difficulty;
+  label: Ranked;
   difficulty: number;
   seed: string;
   limitS: number;
@@ -155,7 +155,7 @@ type Test = {
 };
 
 /** What a test can have, worked out once: `varies` is slow. */
-const examLevels = levels.filter((level) => {
+const examLevels = levels.filter(ranked).filter((level) => {
   const exam = levelType(level.type)?.exam;
   return exam !== undefined && varies(exam, level);
 });

@@ -20,7 +20,10 @@ export const Hint = z.object({
   vi: z.string().min(1).max(200),
 });
 
-export const Difficulty = z.enum(["easy", "medium", "hard"]);
+/** The bands a rank by effort can give. */
+export const Ranked = z.enum(["easy", "medium", "hard"]);
+
+export const Difficulty = Ranked;
 
 export const DIFFICULTY_ORDER: Readonly<Record<Difficulty, number>> = {
   easy: 0,
@@ -73,10 +76,17 @@ export type LevelId = z.infer<typeof LevelId>;
 export type LocaleText = z.infer<typeof LocaleText>;
 export type Credit = z.infer<typeof Credit>;
 export type Hint = z.infer<typeof Hint>;
+export type Ranked = z.infer<typeof Ranked>;
 export type Difficulty = z.infer<typeof Difficulty>;
 export type Level = z.infer<typeof Level>;
 export type LevelFile = z.infer<typeof LevelFile>;
 export type LevelSource = z.infer<typeof LevelSource>;
+
+/** Whether the level is in one of the bands a rank can give. */
+export const ranked = <T extends { difficulty: Difficulty }>(
+  level: T,
+): level is T & { difficulty: Ranked } =>
+  Ranked.safeParse(level.difficulty).success;
 
 /** One row of a type's light list (`/data/types/<type>.json`): no board. */
 export type LevelEntry = Pick<
