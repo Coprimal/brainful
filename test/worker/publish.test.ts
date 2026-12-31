@@ -107,6 +107,15 @@ describe("publishing", () => {
     expect(await stored(path)).toMatchObject({ status: "draft", data: null });
   });
 
+  it("is refused as super hard, and the draft stays one", async () => {
+    const cookie = await signIn("Super hard");
+    const path = await draft(cookie);
+    const before = await stored(path);
+    const sent = publish(path, cookie, board, { difficulty: "superhard" });
+    expect(await answerOf(sent)).toEqual(error(400, "bad-request"));
+    expect(await stored(path)).toEqual(before);
+  });
+
   it("is refused when it is based on an older rev", async () => {
     const cookie = await signIn("Older");
     const path = await draft(cookie);

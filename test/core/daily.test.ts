@@ -63,6 +63,42 @@ test("levels added on the day or later never change its picks", () => {
   }
 });
 
+/** Every pick of the day. */
+const picksOf = (levels: readonly LevelEntry[], day: string) => [
+  puzzleOfDay(levels, day),
+  ...trio(levels, day),
+  puzzleOfWeek(levels, day),
+  puzzleOfMonth(levels, day),
+];
+
+/** As old as the batch and of its types, three super hard levels of each. */
+const superhard = (added: string): LevelEntry[] =>
+  ["gems", "maze", "trail", "blocks"].flatMap((type) =>
+    [1, 2, 3].map((n) =>
+      level(`a-${type}-superhard-${n}`, type, "superhard", added),
+    ),
+  );
+
+test("no pick is ever a super hard level", () => {
+  const levels = [...batch("2026-01-01"), ...superhard("2026-01-01")];
+  for (const day of days("2026-03-01", 60)) {
+    const picks = picksOf(levels, day);
+    expect(picks).toHaveLength(6);
+    for (const picked of picks) {
+      expect(picked, day).not.toBeNull();
+      expect(picked?.difficulty, day).not.toBe("superhard");
+    }
+  }
+});
+
+test("super hard levels in the list never move a pick", () => {
+  const without = batch("2026-01-01");
+  const all = [...without, ...superhard("2026-01-01")];
+  for (const day of days("2026-03-01", 60)) {
+    expect(picksOf(all, day), day).toEqual(picksOf(without, day));
+  }
+});
+
 test("the picks do not depend on the order of the list", () => {
   const levels = batch("2026-01-01");
   const reversed = [...levels].reverse();

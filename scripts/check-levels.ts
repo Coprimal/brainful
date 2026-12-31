@@ -32,9 +32,10 @@ together with \`no\`); each \`no\` unique within its type and at most ${GENERATE
 and no level id starts with "gen-" (generated levels have those, and they are
 not files); no two levels of a type with the same board;
 \`timeLimit\` only on a type that allows it, and where a type lists its
-\`timed\` difficulties on exactly those, never under its \`minSeconds\`; a type
-with a \`unique\` hook needs exactly one solution, any other type a
-\`solution\` that its \`verify\` accepts; an easy level of a type with a
+\`timed\` difficulties on exactly those, never under its \`minSeconds\`; a super
+hard level only in a type that has such levels, and never with a
+\`timeLimit\`; a type with a \`unique\` hook needs exactly one solution, any other
+type a \`solution\` that its \`verify\` accepts; an easy level of a type with a
 \`direct\` hook never needs a guess; where a type has a \`seen\` hook (3D
 boards), no cell the player needs is hidden from all four sides, and an easy
 level shows every cell in the first view; no level can be solved without
@@ -143,7 +144,9 @@ function loadLevels(): Loaded[] {
 /** Tells when a label is not what the type's estimate says; never a failure. */
 function compareRating(path: string, level: LevelFile): void {
   const rating = levelType(level.type)?.rate?.(level.data) ?? "unrated";
-  if (rating === "unrated" || rating.difficulty === level.difficulty) return;
+  // An estimate goes up to hard, so for a super hard level that is no news.
+  const most = level.difficulty === "superhard" ? "hard" : level.difficulty;
+  if (rating === "unrated" || rating.difficulty === most) return;
   const { difficulty, reason, params } = rating;
   const why = reason.en.replace(/\{(\w+)\}/g, (_, name) => `${params?.[name]}`);
   notice(
@@ -403,6 +406,7 @@ function checkDoors(levels: Loaded[]): void {
     ({ level }) =>
       level.no !== undefined &&
       !seen.has(level.id) &&
+      level.difficulty !== "superhard" &&
       typePrice(level.type) === undefined,
   ).length;
   if (without > 0) {

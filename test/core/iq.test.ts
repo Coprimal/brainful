@@ -233,6 +233,32 @@ test("a held level is in no test, even as the only one left", () => {
   expect(pick([held])).toBeUndefined();
 });
 
+test("a super hard level is in no test, even as the only one left", () => {
+  const levels = (["easy", "medium", "hard", "superhard"] as const).map(
+    (difficulty) => ({ id: difficulty, type: "slide", difficulty }),
+  );
+  expect(levels.map(ranked)).toEqual([true, true, true, false]);
+
+  let left = levels.filter(ranked);
+  const pick = () => {
+    const picked = pickLevel({
+      levels: left,
+      wanted: "hard",
+      // Empty, so that only the levels themselves can run out.
+      usedTypes: new Set(),
+      met: new Map(),
+      solved: new Set(),
+      canVary: () => true,
+      barred: () => false,
+      next: () => 0,
+    });
+    left = left.filter((l) => l !== picked);
+    return picked?.id;
+  };
+  expect([pick(), pick(), pick()]).toEqual(["hard", "medium", "easy"]);
+  expect(pick()).toBeUndefined();
+});
+
 test("a barred level comes only when no other level is left", () => {
   const level = (id: string, difficulty: Ranked) => ({
     id,

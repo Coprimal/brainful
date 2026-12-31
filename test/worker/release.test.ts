@@ -203,6 +203,22 @@ it("does not count a band without levels as near its end", () => {
   expect(fewLeft(levels(LOW + 1), "easy-0", [])).toBe(true);
 });
 
+it("does not count the super hard band as near its end", () => {
+  const levels = (difficulty: Level["difficulty"], count: number) =>
+    Array.from({ length: count }, (_, i) => ({
+      ...(allLevels[0] as Level),
+      id: `${difficulty}-${i}`,
+      difficulty,
+    }));
+  const open = [
+    ...BANDS.flatMap((band) => levels(band, LOW + 2)),
+    ...levels("superhard", 3),
+  ];
+  for (const solved of ["easy-0", "superhard-0"]) {
+    expect(fewLeft(open, solved, []), solved).toBe(false);
+  }
+});
+
 it("moves no pick up to the day of the release", async () => {
   const today = todayIs();
   await seed("sums", LOW_RESERVE + BATCH, today);

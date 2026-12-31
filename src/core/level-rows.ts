@@ -90,7 +90,8 @@ SELECT ?1,
     )) AS entry
     FROM levels WHERE type = ?1 AND added IS NOT NULL
     ORDER BY
-      CASE difficulty WHEN 'easy' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END, no
+      CASE difficulty WHEN 'easy' THEN 0 WHEN 'medium' THEN 1
+        WHEN 'hard' THEN 2 ELSE 3 END, no
   )),
   (SELECT count(*) FROM levels WHERE type = ?1 AND added IS NULL)
 WHERE true

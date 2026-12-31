@@ -143,6 +143,33 @@ it("publishes the next levels once a day, with the list and version", async () =
   expect(await stored()).toEqual(after);
 });
 
+it("takes a super hard level, but never one with a time limit", async () => {
+  const type = "superhard";
+  const difficulty = "superhard";
+  await run([insertLevel(row(type, 101, { difficulty }))]);
+  await expect(
+    run([insertLevel(row(type, 102, { difficulty, timeLimit: 60 }))]),
+  ).rejects.toThrow(/CHECK constraint failed: difficulty <> 'superhard'/);
+  expect(await levelsOf(type)).toMatchObject([
+    { no: 101, difficulty, time_limit: null },
+  ]);
+});
+
+it("lists a type's super hard levels after its hard ones", async () => {
+  const type = "ordered";
+  // The harder, the lower its number, so an order by number would show.
+  const bands = ["superhard", "hard", "medium", "easy"];
+  await run(
+    bands.map((difficulty, i) =>
+      insertLevel(row(type, 101 + i, { difficulty })),
+    ),
+  );
+  await raw("UPDATE levels SET added = ? WHERE type = ?", PAST, type);
+  await run(refresh(type));
+  const list: LevelRow[] = JSON.parse((await listOf(type))?.list ?? "");
+  expect(list.map((l) => l.difficulty)).toEqual([...bands].reverse());
+});
+
 it("loads a level only once, also when it is published by then", async () => {
   const before = await seed("again");
   await run([row("again", 101), row("again", 102)].map(insertLevel));

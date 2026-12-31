@@ -52,4 +52,13 @@ describe("nextDoors", () => {
     const added = nextDoors(order, [...first, ...same]);
     expect([...added].sort()).toEqual(ids(same));
   });
+
+  it("makes every other level a door, never a super hard one", () => {
+    const superhard: DoorLevel = {
+      id: "d-superhard",
+      type: "type-0",
+      difficulty: "superhard",
+    };
+    expect(nextDoors([], [superhard, ...first]).sort()).toEqual(ids(first));
+  });
 });

@@ -25,6 +25,8 @@ export type Send = (subject: string, text: string) => Promise<void>;
  * Whether a player who has just solved `levelId` has `LOW` or fewer levels left
  * in any band of its type. Any band, and also after a replay: a band emptied on
  * the day of a release has no first solve left that could open the next one.
+ * Only the super hard band does not count: nobody here knows who plays it, and
+ * a type with a few such levels would open its reserve on every solve.
  * `ledger` was read before that solve.
  */
 export function fewLeft(
@@ -38,6 +40,7 @@ export function fewLeft(
   // Only the bands the type has: one without levels is not near its end.
   const left = new Map<string, number>();
   for (const { id, difficulty } of ofType) {
+    if (difficulty === "superhard") continue;
     left.set(
       difficulty,
       (left.get(difficulty) ?? 0) + (solved.has(id) ? 0 : 1),
