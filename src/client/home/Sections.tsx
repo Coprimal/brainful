@@ -317,13 +317,10 @@ export function TypeCards({ levels }: { levels: Levels }) {
 export function Progress({ levels }: { levels: Levels }) {
   const t = useT();
   const { solves } = useGame();
-  const { superhard } = usePrefs();
   if (BLIND || !levels || Object.keys(solves).length === 0) return null;
-  // Super hard only for a player who turned it on, and never as 0/0.
+  // Super hard also while its switch is off, so that it can be found; never as 0/0.
   const bands = (["easy", "medium", "hard", "superhard"] as const).filter(
-    (d) =>
-      d !== "superhard" ||
-      (superhard && levels.some((l) => l.difficulty === d)),
+    (d) => d !== "superhard" || levels.some((l) => l.difficulty === d),
   );
   return (
     <section class="home__part">
