@@ -49,6 +49,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | hint | indizio |
 | difficulty | difficoltà |
 | Easy / Medium / Hard | Facile / Medio / Difficile |
+| Super hard | Molto difficile |
 | timed (a level against the clock) | A tempo |
 | the clock, the time | il tempo ("il tempo scorre") |
 | time limit | tempo limite |

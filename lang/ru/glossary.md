@@ -26,6 +26,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | held (freezes, stars you have) | в запасе, на счету |
 | hint | подсказка |
 | Easy / Medium / Hard | Лёгкий / Средний / Сложный |
+| Super hard | Очень сложный |
 | timed (a level against the clock) | На время |
 | timer, clock (of a level or a test) | таймер |
 | streak (days in a row) | серия (label "Day streak": Серия дней) |

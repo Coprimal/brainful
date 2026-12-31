@@ -22,6 +22,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | star | estrella |
 | hint | pista |
 | Easy / Medium / Hard | Fácil / Medio / Difícil |
+| Super hard | Muy difícil |
 | difficulty | dificultad |
 | timed (a level against the clock) | Con tiempo |
 | clock, timer | reloj ("el reloj sigue corriendo") |

@@ -51,6 +51,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | earn | もらえる (in sentences), 獲得 (in labels and totals) |
 | hint | ヒント ({n}回) |
 | Easy / Medium / Hard | かんたん / ふつう / むずかしい |
+| Super hard | 超むずかしい |
 | difficulty, how hard | 難易度, むずかしさ |
 | timed (a level against the clock) | 時間制限 |
 | time limit / time left / time's up | 制限時間 / 残り時間 / 時間切れ |

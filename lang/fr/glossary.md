@@ -29,6 +29,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | star | étoile |
 | hint | indice |
 | Easy / Medium / Hard | Facile / Moyen / Difficile |
+| Super hard | Très difficile |
 | timed (a level against the clock) | Chrono |
 | timer, clock (of a level) | chrono |
 | time limit | temps limite |

@@ -30,6 +30,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | solve / solved / not solved | 풀다 / 클리어 / 미클리어; "solved levels": 푼 레벨 |
 | solution | 해답 |
 | Easy / Medium / Hard | 쉬움 / 보통 / 어려움 |
+| Super hard / super hard levels | 매우 어려움 / 매우 어려운 레벨 |
 | difficulty | 난이도 |
 | timed (a level against the clock) | 시간 제한 |
 | clock, timer / time / time limit | 타이머 / 시간 / 제한 시간 |

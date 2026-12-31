@@ -23,6 +23,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | hint | 提示 |
 | solution | 解答 |
 | Easy / Medium / Hard | 簡單 / 中等 / 困難 |
+| Super hard | 超困難 |
 | difficulty | 難度 |
 | timed (a level against the clock) | 限時 |
 | time limit | 時間限制 |

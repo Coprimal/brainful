@@ -26,6 +26,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | solve / solved / not solved | lösen / gelöst / nicht gelöst |
 | solution | Lösung |
 | Easy / Medium / Hard | Leicht / Mittel / Schwer |
+| Super hard | Sehr schwer |
 | difficulty | Schwierigkeit |
 | timed (a level against the clock) | Auf Zeit |
 | clock, timer / time / time limit | Uhr / Zeit / Zeitlimit |

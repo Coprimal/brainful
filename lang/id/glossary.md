@@ -29,6 +29,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | a solve (what a player hands in) | penyelesaian |
 | solution | solusi |
 | Easy / Medium / Hard | Mudah / Sedang / Sulit |
+| Super hard | Sangat sulit |
 | difficulty | tingkat kesulitan (label: Kesulitan) |
 | timed (a level against the clock) | Berwaktu |
 | clock, timer / time / time limit | waktu (Timed Gates: jam) / waktu / batas waktu |

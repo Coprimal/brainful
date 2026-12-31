@@ -50,6 +50,7 @@ Arabic has six plural forms and the site has none: no noun may depend on `{n}`.
 | Solved (a level just finished) | تم الحل |
 | solution, a solve | الحل، الحلول |
 | Easy / Medium / Hard | سهل / متوسط / صعب |
+| Super hard / super hard levels | صعب جدا / المستويات الصعبة جدا |
 | difficulty / difficulties | الصعوبة / درجات الصعوبة |
 | timed (a level against the clock) | ضد الوقت |
 | clock, timer / time / time limit | المؤقت / الوقت / الوقت المحدد |

@@ -27,6 +27,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | hint | 提示 |
 | difficulty | 难度 |
 | Easy / Medium / Hard | 简单 / 中等 / 困难 |
+| Super hard | 超困难 |
 | timed (a level against the clock) | 限时 |
 | time (it took) / time left | 用时 / 剩余时间 |
 | timer / the clock runs, timed | 计时器 / 计时 |

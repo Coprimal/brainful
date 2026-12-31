@@ -23,6 +23,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | star | estrela |
 | hint | dica |
 | Easy / Medium / Hard | Fácil / Médio / Difícil |
+| Super hard | Muito difícil |
 | timed (a level against the clock) | Com tempo |
 | streak (days in a row) | sequência |
 | streak freeze | Protetor de sequência |
