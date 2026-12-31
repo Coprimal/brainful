@@ -3,7 +3,7 @@
 // files and writes the database.
 import { createHash } from "node:crypto";
 import { random } from "../src/core/economy/daily.ts";
-import { Difficulty, type LevelSource } from "../src/core/level.ts";
+import { type LevelSource, Ranked } from "../src/core/level.ts";
 import { GENERATED_FROM } from "../src/core/level-id.ts";
 import type { LevelRow } from "../src/core/level-rows.ts";
 import { bandOf, guesses } from "../src/core/skill.ts";
@@ -25,7 +25,7 @@ type Batch = {
 };
 
 /** How much of a run of released levels is of each band (`bandOf`). */
-const SHARE: Readonly<Record<Difficulty, number>> = {
+const SHARE: Readonly<Record<Ranked, number>> = {
   easy: 0.2,
   medium: 0.5,
   hard: 0.3,
@@ -98,7 +98,7 @@ export function planBatch({
   });
   // Each band spread evenly over the release: its i-th level comes where that
   // many of its share are due.
-  const order = Difficulty.options.flatMap((band) =>
+  const order = Ranked.options.flatMap((band) =>
     planned
       .filter((level) => level.difficulty === band)
       .sort((a, b) => a.luck - b.luck)

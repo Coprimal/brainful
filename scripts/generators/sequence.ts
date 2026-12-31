@@ -2,7 +2,7 @@
 // when the type's own solver reads that same rule from it. The rows that add,
 // take away, multiply or divide are few: they are listed once and picked from.
 import { canonical } from "../../src/core/canonical.ts";
-import type { Difficulty } from "../../src/core/level.ts";
+import type { Ranked } from "../../src/core/level.ts";
 import {
   direct,
   type SequenceData,
@@ -57,7 +57,7 @@ type Shape = {
   others: readonly Kind[];
 };
 
-const SHAPES: Readonly<Record<Difficulty, Shape>> = {
+const SHAPES: Readonly<Record<Ranked, Shape>> = {
   easy: { rows: [3, 3], marked: [0, 0], kinds: [], others: PLAIN },
   medium: { rows: [3, 4], marked: [1, 2], kinds: MIDDLE, others: PLAIN },
   // No plain rows, so that a hard board looks like one: its effort is at least

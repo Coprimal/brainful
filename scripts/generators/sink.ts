@@ -2,7 +2,7 @@
 // and the flag on one of them, so that there is a way. What makes the room a
 // puzzle is measured afterwards, on its fewest moves.
 import { canonical } from "../../src/core/canonical.ts";
-import type { Difficulty } from "../../src/core/level.ts";
+import type { Ranked } from "../../src/core/level.ts";
 import {
   beside,
   canWalk,
@@ -44,7 +44,7 @@ type Shape = {
   steps: number;
 };
 
-const SHAPES: Readonly<Record<Difficulty, Shape>> = {
+const SHAPES: Readonly<Record<Ranked, Shape>> = {
   easy: {
     side: [4, 4],
     gems: [1, 1],
@@ -291,7 +291,7 @@ function bestTurn(data: SinkData): (Solved & { isHome: boolean }) | null {
 
 /** Why the room is not one for `aim`, or undefined when it is. */
 function refusal(
-  aim: Difficulty,
+  aim: Ranked,
   { moves, sinks }: Way,
   effort: number,
   isHome: boolean,

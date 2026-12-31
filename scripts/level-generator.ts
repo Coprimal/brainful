@@ -3,11 +3,7 @@
 // same for the same seed. No side effects: generate-levels.ts reads and writes
 // the files.
 import { random } from "../src/core/economy/daily.ts";
-import {
-  Difficulty,
-  type LevelFile,
-  type LevelSource,
-} from "../src/core/level.ts";
+import { type LevelFile, type LevelSource, Ranked } from "../src/core/level.ts";
 import { bandOf, guesses } from "../src/core/skill.ts";
 import { checkLevel } from "./check-level.ts";
 import { boardHash, planBatch } from "./level-batch.ts";
@@ -23,7 +19,7 @@ export type Generator = {
    */
   make(
     next: () => number,
-    aim: Difficulty,
+    aim: Ranked,
   ):
     | {
         data: unknown;
@@ -51,7 +47,7 @@ type GeneratedLevel = Pick<
 
 /** What came of the tries for one aim. */
 type Tally = {
-  aim: Difficulty;
+  aim: Ranked;
   wanted: number;
   kept: number;
   tries: number;
@@ -74,7 +70,7 @@ const LAST_ID = 9_999;
 const BLIND_SERVER = "http://localhost:5179";
 
 /** The band of each rank by effort in a batch of `count`, the lowest first. */
-const bandsByRank = (count: number): Difficulty[] => {
+const bandsByRank = (count: number): Ranked[] => {
   const ranks = Array.from({ length: count }, (_, effort) => ({
     id: String(effort),
     type: "",
@@ -83,7 +79,7 @@ const bandsByRank = (count: number): Difficulty[] => {
   return [...guesses(ranks).values()].map(bandOf);
 };
 
-const countOf = (bands: readonly Difficulty[], band: Difficulty): number =>
+const countOf = (bands: readonly Ranked[], band: Ranked): number =>
   bands.filter((other) => other === band).length;
 
 /**
@@ -183,7 +179,7 @@ export function makeBatch({
   };
 
   const bands = bandsByRank(count);
-  const tallies = Difficulty.options.map((aim) => {
+  const tallies = Ranked.options.map((aim) => {
     const wanted = countOf(bands, aim);
     const most = wanted && Math.max(LEAST_TRIES, TRIES * wanted);
     const tally: Tally = {
@@ -213,7 +209,7 @@ export function makeBatch({
   }
 
   const levels = checked(files, bands, handMade);
-  const mix = Difficulty.options
+  const mix = Ranked.options
     .map(
       (band) => `${levels.filter((l) => l.difficulty === band).length} ${band}`,
     )
@@ -255,7 +251,7 @@ export function makeBatch({
  */
 function checked(
   files: readonly GeneratedLevel[],
-  bands: readonly Difficulty[],
+  bands: readonly Ranked[],
   handMade: readonly LevelSource[],
 ): (GeneratedLevel & LevelFile)[] {
   const [{ type }] = files;
@@ -328,7 +324,7 @@ function poolLines(generator: Generator): string[] {
 
 /** Three levels of each band to look at. */
 const lookLines = (levels: readonly (GeneratedLevel & LevelFile)[]): string[] =>
-  Difficulty.options.flatMap((band) => {
+  Ranked.options.flatMap((band) => {
     const ofBand = levels
       .filter((level) => level.difficulty === band)
       .sort((a, b) => a.effort - b.effort);

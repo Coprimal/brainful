@@ -6,7 +6,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { join } from "node:path";
 import { z } from "zod";
 import { utcDay } from "../src/core/day.ts";
-import { Difficulty, type LevelFile } from "../src/core/level.ts";
+import { type LevelFile, Ranked } from "../src/core/level.ts";
 import { levelType } from "../src/core/registry.ts";
 import { boardKey, checkLevel, issues } from "./check-level.ts";
 import { readLevelFiles, stamp } from "./level-files.ts";
@@ -15,7 +15,7 @@ const Publish = z.object({
   type: z.string(),
   data: z.unknown(),
   /** What the author was shown; the level gets the type's own rating. */
-  difficulty: Difficulty,
+  difficulty: Ranked,
 });
 
 export type Published =

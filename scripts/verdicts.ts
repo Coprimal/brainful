@@ -6,7 +6,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { join } from "node:path";
 import { z } from "zod";
 import { utcDay } from "../src/core/day.ts";
-import { Difficulty, LevelId } from "../src/core/level.ts";
+import { Difficulty, LevelId, Ranked } from "../src/core/level.ts";
 import { boardKey } from "./check-level.ts";
 import { devPost } from "./publish-level.ts";
 
@@ -14,7 +14,7 @@ const Verdict = z.object({
   id: LevelId,
   /** The difficulty the judge saw; null: none, a blind verdict. */
   label: Difficulty.nullable(),
-  verdict: Difficulty,
+  verdict: Ranked,
   note: z.string().trim().min(1).max(500).optional(),
   /** The day (UTC). */
   at: z.string(),

@@ -2,7 +2,7 @@
 // be solved. The easy ones are few: they are listed once and picked from. How
 // hard a board is comes from the way that solves it.
 import { canonical } from "../../src/core/canonical.ts";
-import type { Difficulty } from "../../src/core/level.ts";
+import type { Ranked } from "../../src/core/level.ts";
 import {
   direct,
   exam,
@@ -39,7 +39,7 @@ const SIZES: readonly Size[] = [
   [4, 4],
 ];
 
-const SHAPES: Readonly<Record<Exclude<Difficulty, "easy">, Shape>> = {
+const SHAPES: Readonly<Record<Exclude<Ranked, "easy">, Shape>> = {
   medium: { sizes: SIZES, walk: [6, 8], moves: 6, notHome: 2 },
   hard: {
     sizes: SIZES.filter(([, columns]) => columns > 2),

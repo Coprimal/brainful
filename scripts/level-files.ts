@@ -4,18 +4,18 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   DIFFICULTY_ORDER,
-  type Difficulty,
   type Level,
   type LevelBody,
   type LevelEntry,
   type LevelFile,
   LevelSource,
+  type Ranked,
 } from "../src/core/level.ts";
 import { levelType, registry } from "../src/core/registry.ts";
 import { bandOf, guesses } from "../src/core/skill.ts";
 
 /** Each band, then the others from the nearest on, the harder one first. */
-const NEAREST: Readonly<Record<Difficulty, readonly Difficulty[]>> = {
+const NEAREST: Readonly<Record<Ranked, readonly Ranked[]>> = {
   easy: ["easy", "medium", "hard"],
   medium: ["medium", "hard", "easy"],
   hard: ["hard", "medium", "easy"],
@@ -25,12 +25,12 @@ const NEAREST: Readonly<Record<Difficulty, readonly Difficulty[]>> = {
  * The band nearest to `first` that `checkLevel` accepts for this level. When
  * there is none it is `first`, and `pnpm levels:check` says what is wrong.
  */
-export function allowedBand(file: LevelSource, first: Difficulty): Difficulty {
+export function allowedBand(file: LevelSource, first: Ranked): Ranked {
   const lt = levelType(file.type);
   const data = lt?.schema.safeParse(file.data);
   if (!lt || !data?.success) return first;
   const limited = file.timeLimit !== undefined;
-  const passes = (band: Difficulty) =>
+  const passes = (band: Ranked) =>
     (lt.timed === undefined || lt.timed.includes(band) === limited) &&
     (band !== "easy" ||
       (lt.direct?.(data.data) !== false && lt.seen?.(data.data) !== "turned"));

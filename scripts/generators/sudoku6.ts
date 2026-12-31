@@ -2,7 +2,7 @@
 // the steps of the aim still fill it again. So no board needs a guess; how hard
 // it is comes from the steps it takes.
 import { canonical } from "../../src/core/canonical.ts";
-import type { Difficulty } from "../../src/core/level.ts";
+import type { Ranked } from "../../src/core/level.ts";
 import {
   direct,
   exam,
@@ -32,7 +32,7 @@ type Shape = {
   scans: number;
 };
 
-const SHAPES: Readonly<Record<Difficulty, Shape>> = {
+const SHAPES: Readonly<Record<Ranked, Shape>> = {
   easy: { givens: [20, 24], upTo: 2, scans: 0 },
   medium: { givens: [14, 17], upTo: 3, scans: 1 },
   hard: { givens: [9, 12], upTo: 4, scans: 3 },
