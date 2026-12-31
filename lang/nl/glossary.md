@@ -24,7 +24,7 @@ The words of this language: use the same one everywhere. The rules for all langu
 | hint | hint |
 | difficulty | moeilijkheid |
 | Easy / Medium / Hard | Makkelijk / Gemiddeld / Moeilijk |
-| Super hard | Zeer moeilijk |
+| Super hard | Heel moeilijk |
 | timed (a level against the clock) | Op tijd |
 | clock, timer / time limit | klok / tijdslimiet |
 | Time's up | De tijd is om |

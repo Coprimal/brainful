@@ -691,7 +691,7 @@
   "levels.none|No levels here yet.": "لا توجد مستويات هنا بعد.",
   "levels.noneShown|No levels of the shown difficulties yet.": "لا توجد مستويات بدرجات الصعوبة المعروضة بعد.",
   "levels.hidden|Some difficulties hidden": "بعض درجات الصعوبة مخفية",
-  "levels.superhardOff|Super hard levels are not among the levels offered to you.": "المستويات الصعبة جدا ليست ضمن المستويات المعروضة عليك.",
+  "levels.superhardOff|Super hard levels are not among the levels offered to you.": "المستويات الصعبة جدا ليست ضمن المستويات المقترحة عليك.",
   "levels.superhardOn|Turn on in Preferences": "تفعيلها من التفضيلات",
   "levels.create|Create": "إنشاء",
   "levels.createTip|Draw your own {type} level and test play it": "ارسم مستواك الخاص من نوع \"{type}\" وجربه",

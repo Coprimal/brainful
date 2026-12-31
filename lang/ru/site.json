@@ -21,7 +21,7 @@
   "prefs.shownNote|For level lists, random levels and the next level. Daily puzzles stay the same.": "Для списков уровней, случайных уровней и следующего уровня. Головоломки дня не меняются.",
   "prefs.oneStays|At least one stays on.": "Хотя бы одна остаётся включённой.",
   "prefs.superhard|Super hard levels": "Очень сложные уровни",
-  "prefs.superhardNote|They take a long time and never have a time limit. Only some puzzle types have them.": "На них уходит много времени, но ограничения времени никогда нет. Они есть только у некоторых видов головоломок.",
+  "prefs.superhardNote|They take a long time and never have a time limit. Only some puzzle types have them.": "На них уходит много времени, но они никогда не бывают на время. Они есть только у некоторых видов головоломок.",
   "prefs.here|These settings stay in this browser.": "Эти настройки хранятся только в этом браузере.",
   "prefs.themes|Board theme": "Тема поля",
   "settings.title|Settings": "Настройки",

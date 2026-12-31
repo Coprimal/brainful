@@ -21,7 +21,7 @@
   "prefs.shownNote|For level lists, random levels and the next level. Daily puzzles stay the same.": "ステージ一覧、ランダム、次のステージに適用されます。毎日のパズルは変わりません。",
   "prefs.oneStays|At least one stays on.": "少なくとも1つはオンのままです。",
   "prefs.superhard|Super hard levels": "超むずかしいステージ",
-  "prefs.superhardNote|They take a long time and never have a time limit. Only some puzzle types have them.": "解くのに時間がかかりますが、制限時間が付くことはありません。一部の種類のパズルにだけあります。",
+  "prefs.superhardNote|They take a long time and never have a time limit. Only some puzzle types have them.": "解くのに時間がかかりますが、制限時間が付くことはありません。一部のパズルの種類にだけあります。",
   "prefs.here|These settings stay in this browser.": "これらの設定は、このブラウザーにだけ保存されます。",
   "prefs.themes|Board theme": "盤面のテーマ",
   "settings.title|Settings": "設定",
