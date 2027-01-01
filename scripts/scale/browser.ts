@@ -313,6 +313,13 @@ const MONTH_BY_CLICK: Visit = {
   start: ".calendar",
   click: `.calendar__head a[href$="month=${lastMonth}"]`,
 };
+/** Its button for all badges is there once they are worked out. */
+const PROFILE: Visit = {
+  name: "Profile, load",
+  path: "/profile",
+  placeholder: ".badges[data-loading], .page-wait",
+  content: ".profile__all",
+};
 const BADGES: Visit = {
   name: "Badges dialog, click on the profile",
   path: "/profile",
@@ -488,7 +495,14 @@ ${machine()}; Chrome ${browser.version()}, CPU slowed down ${SLOWDOWN} times; ${
   };
 
   const guestVisits = [HOME, DAILY, MONTH_BY_ADDRESS, TYPE_PAGE];
-  const playerVisits = [HOME, DAILY, MONTH_BY_CLICK, TYPE_PAGE, BADGES];
+  const playerVisits = [
+    HOME,
+    DAILY,
+    MONTH_BY_CLICK,
+    TYPE_PAGE,
+    PROFILE,
+    BADGES,
+  ];
   await warmUp(browser, [
     "/",
     "/daily",

@@ -1,6 +1,11 @@
 import { isDay, utcDay } from "../day.ts";
 import type { LevelEntry } from "../level.ts";
-import { type DaySolves, puzzleOfDay, trioComplete } from "./daily.ts";
+import {
+  type DaySolves,
+  type Picks,
+  puzzleOfDay,
+  trioComplete,
+} from "./daily.ts";
 import {
   dailyEarn,
   type LedgerEntry,
@@ -39,7 +44,14 @@ export function solveEntries(
     dailyDay?: string;
   },
   state: {
+    /** All levels; with `picks`, those in `daySolves` and this one do. */
     levels: readonly LevelEntry[];
+    /**
+     * The picks of the day of `at` and of `dailyDay`, when `levels` is not the
+     * whole list: a day that is not in it has none. Without it they are worked
+     * out.
+     */
+    picks?: Picks;
     daySolves: DaySolves;
     ledger: readonly LedgerEntry[];
     /** Whether this level was solved before. */
@@ -47,14 +59,16 @@ export function solveEntries(
   },
 ): LedgerEntry[] {
   const { level, at, hinted, dailyDay } = solve;
-  const { levels, ledger } = state;
+  const { levels, picks, ledger } = state;
   const today = utcDay(at);
   const has = new Set(ledger.map((e) => e.id));
   const out: LedgerEntry[] = [];
 
   // The day seeds the pick, so a made-up one could be tried until it fits.
   const isDailyOf = (day: string) =>
-    isDay(day) && day <= today && puzzleOfDay(levels, day)?.id === level.id;
+    isDay(day) &&
+    day <= today &&
+    (picks ? picks[day]?.daily : puzzleOfDay(levels, day)?.id) === level.id;
   const daily = [today, dailyDay ?? today].find(isDailyOf);
   const stars = earnFor({
     difficulty: level.difficulty,
@@ -69,7 +83,14 @@ export function solveEntries(
 
   // These two count any solve, practice included.
   const daySolves = withSolve(state.daySolves, today, level.id);
-  if (!has.has(`trio:${today}`) && trioComplete(daySolves, levels, today)) {
+  const hasTrio = () => {
+    if (!picks) return trioComplete(daySolves, levels, today);
+    const three = picks[today]?.trio ?? [];
+    return (
+      three.length === 3 && three.every((id) => daySolves[today].includes(id))
+    );
+  };
+  if (!has.has(`trio:${today}`) && hasTrio()) {
     out.push(trioEarn(at));
   }
   // The best one, as the badges: a goal that is new here, or a guest's days

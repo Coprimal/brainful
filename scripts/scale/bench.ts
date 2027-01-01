@@ -1,6 +1,9 @@
-// `pnpm scale:bench [--only <row>,...] [--out <file>]`: times every row of
-// rows.ts in node on the made-up site of synthetic.ts, with 100 and with 300
-// published levels of each type, and prints a markdown table. Needs no database.
+// `pnpm scale:bench [--only <row>,...] [--must <row>=<ms>,...]... [--same <file>]
+// [--out <file>]`: times every row of rows.ts in node on the made-up site of
+// synthetic.ts, with 100 and with 300 published levels of each type, and prints a
+// markdown table. Needs no database. `--must`: the most ms that the warm wall
+// median of a row may be. `--same`: a table of `--out` with the same digests.
+// Exit 1: a row is over its ms, or has another digest. Exit 2: nothing is timed.
 //
 // Each row and size gets a node process of its own, one after the other, with
 // the finished inputs on its stdin: making them already runs the daily picks, so
@@ -33,7 +36,8 @@ import {
   serverList,
 } from "./synthetic.ts";
 
-const USAGE = "Usage: pnpm scale:bench [--only <row>,...] [--out <file>]";
+const USAGE =
+  "Usage: pnpm scale:bench [--only <row>,...] [--must <row>=<ms>,...]... [--same <file>] [--out <file>]";
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const SELF = fileURLToPath(import.meta.url);
 
@@ -183,26 +187,73 @@ function measure(name: string) {
   console.log(JSON.stringify(result));
 }
 
+// ---- what is asked of the rows -----------------------------------------------
+
+/** One `<name>=<ms>` of a `--must`; the name may have a "=" too. */
+export function limitOf(text: string): { name: string; ms: number } {
+  const [, name, ms] = text.match(/^(.+)=(\d+(?:\.\d+)?)$/) ?? [];
+  if (!name) throw new Error(`--must takes <name>=<ms>, not "${text}"`);
+  return { name, ms: Number(ms) };
+}
+
+/** The rows of `names` to run, and the most ms that some of them may take. */
+export function chosen(
+  names: readonly string[],
+  given: { only?: string; must?: string[] },
+) {
+  const only = given.only?.split(",") ?? names;
+  const unknown = only.filter((name) => !names.includes(name));
+  if (unknown.length > 0) {
+    throw new Error(
+      `no row ${unknown.join(", ")}; there are ${names.join(", ")}`,
+    );
+  }
+  const must = given.must?.flatMap((m) => m.split(",")).map(limitOf) ?? [];
+  const left = must.filter(({ name }) => !only.includes(name));
+  if (left.length > 0) {
+    throw new Error(
+      `--must names rows that do not run: ${left.map(({ name }) => name).join(", ")}`,
+    );
+  }
+  return { only, must };
+}
+
+/** The digests in the lines of a table, by `<row> at <size>`. */
+function digestsOf(table: string): Map<string, string> {
+  const lines = table.matchAll(/^\| (\S+) \| (\d+) \|.*\| (.*) \|$/gm);
+  return new Map(
+    [...lines].map(([, name, size, digest]) => [`${name} at ${size}`, digest]),
+  );
+}
+
 // ---- the table ---------------------------------------------------------------
 
 function options() {
   try {
     const { values } = parseArgs({
-      options: { only: { type: "string" }, out: { type: "string" } },
+      options: {
+        only: { type: "string" },
+        must: { type: "string", multiple: true },
+        same: { type: "string" },
+        out: { type: "string" },
+      },
     });
-    const only = values.only?.split(",") ?? Object.keys(rows);
-    const unknown = only.filter((name) => !Object.hasOwn(rows, name));
-    if (unknown.length > 0) {
-      throw new Error(
-        `no row ${unknown.join(", ")}; there are ${Object.keys(rows).join(", ")}`,
-      );
+    const { only, must } = chosen(Object.keys(rows), values);
+    const same =
+      values.same === undefined
+        ? undefined
+        : digestsOf(readFileSync(values.same, "utf8"));
+    const isShared = (name: string) =>
+      SIZES.some((size) => same?.has(`${name} at ${size}`));
+    if (same && !only.some(isShared)) {
+      throw new Error(`${values.same} has none of these rows`);
     }
     // Now, not after minutes of timing.
     const out = values.out && resolve(values.out);
     if (out && !existsSync(dirname(out))) {
       throw new Error(`no folder ${dirname(out)}`);
     }
-    return { only, out };
+    return { only, must, same, out };
   } catch (e) {
     console.error(`scale:bench: ${(e as Error).message}\n\n${USAGE}`);
     process.exit(2);
@@ -210,8 +261,9 @@ function options() {
 }
 
 function bench() {
-  const { only, out } = options();
+  const { only, must, same, out } = options();
   const table: string[] = [];
+  const problems: string[] = [];
   const say = (line: string) => {
     console.log(line);
     table.push(line);
@@ -247,9 +299,27 @@ Node ${process.version} on ${cpus()[0].model}; the site of ${DAY}. Times in ms: 
       say(
         `| ${name} | ${size} | ${times.join(" | ")} | ${calls} | ${(heap / 2 ** 20).toFixed(1)} | ${said.join(", ")} |`,
       );
+      for (const { name: judged, ms } of must) {
+        if (judged === name && warm.wall > ms) {
+          problems.push(
+            `over budget: ${name} at ${size}: ${warm.wall.toFixed(3)} ms > ${ms} ms`,
+          );
+        }
+      }
     }
   }
   if (out) writeFileSync(out, `${table.join("\n")}\n`);
+  if (same) {
+    const both = [...digestsOf(table.join("\n"))].filter(([at]) =>
+      same.has(at),
+    );
+    for (const [at, digest] of both) {
+      if (same.get(at) !== digest) problems.push(`another result: ${at}`);
+    }
+    console.log(`scale:bench: ${both.length} results compared`);
+  }
+  for (const problem of problems) console.error(`scale:bench: ${problem}`);
+  if (problems.length > 0) process.exitCode = 1;
 }
 
 // Only when run as a script: another one may take the inputs from here.

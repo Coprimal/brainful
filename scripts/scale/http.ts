@@ -1,13 +1,15 @@
-// `pnpm scale:http [--cold] [--base http://localhost:5179] [--out <file>]`: how
-// long real requests take on a dev server with a database of fill.ts, as a
-// markdown table. Wall time on this Mac, the dev server's own work included:
-// never CPU time. `--cold`: the server has just started and nobody has asked its
-// API anything yet; no answer tells, so only the caller can say it.
+// `pnpm scale:http [--cold] [--must "<text>=<ms>"]... [--base
+// http://localhost:5179] [--out <file>]`: how long real requests take on a dev
+// server with a database of fill.ts, as a markdown table. Wall time on this Mac,
+// the dev server's own work included: never CPU time. `--cold`: the server has
+// just started and nobody has asked its API anything yet; no answer tells, so
+// only the caller can say it. `--must`: the most ms that the median of each row
+// with that text in its name may be, or its one sample.
 //
 // It talks to one address, and first asks for a player that only fill.ts makes,
 // so it never writes into another database. What it spends there: the hourly
 // refit, and one solve of a clone of p365.
-// Exit 1: a row failed. Exit 2: nothing can be timed.
+// Exit 1: a row failed, or is over its `--must`. Exit 2: nothing can be timed.
 import { appendFileSync, existsSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
 import { dirname, resolve } from "node:path";
@@ -18,6 +20,7 @@ import { typePrice } from "../../src/core/economy/rules.ts";
 import type { LevelEntry, LevelFile } from "../../src/core/level.ts";
 import { levelType, registry } from "../../src/core/registry.ts";
 import { readLevelFiles } from "../level-files.ts";
+import { limitOf } from "./bench.ts";
 import { MARKER_ID } from "./synthetic.ts";
 
 // ---- for browser.ts too ------------------------------------------------------
@@ -34,16 +37,35 @@ export function stop(script: string, message: string): never {
   process.exit(2);
 }
 
-/** What a script was asked; `flag` is the one that only it has. */
-export function options(script: string, flag: string) {
+/**
+ * What a script was asked; `flag` is the one that only it has. With the names of
+ * its rows it also takes `--must`.
+ */
+export function options(
+  script: string,
+  flag: string,
+  names: readonly string[] = [],
+) {
+  const canJudge = names.length > 0;
   try {
     const { values } = parseArgs({
       options: {
         base: { type: "string", default: BASE },
         out: { type: "string" },
+        must: { type: "string", multiple: true, default: [] },
         [flag]: { type: "boolean", default: false },
       },
     });
+    const given = values.must as string[];
+    if (given.length > 0 && !canJudge) throw new Error("it takes no --must");
+    const must = given.map(limitOf);
+    for (const { name } of must) {
+      if (!names.some((row) => row.includes(name))) {
+        throw new Error(
+          `no row holds "${name}"; there are ${names.join(", ")}`,
+        );
+      }
+    }
     if (values.base !== BASE) {
       throw new Error(`--base takes only ${BASE}, not ${values.base}`);
     }
@@ -52,11 +74,11 @@ export function options(script: string, flag: string) {
     if (out && !existsSync(dirname(out))) {
       throw new Error(`no folder ${dirname(out)}`);
     }
-    return { isOn: values[flag] === true, out };
+    return { isOn: values[flag] === true, must, out };
   } catch (e) {
     return stop(
       script,
-      `${(e as Error).message}\n\nUsage: pnpm ${script} [--${flag}] [--base ${BASE}] [--out <file>]`,
+      `${(e as Error).message}\n\nUsage: pnpm ${script} [--${flag}]${canJudge ? ' [--must "<text>=<ms>"]...' : ""} [--base ${BASE}] [--out <file>]`,
     );
   }
 }
@@ -180,6 +202,21 @@ export type List = { version: number; levels: LevelEntry[] };
 const SAMPLES = 10;
 /** The board of the rows about boards: all stars, and it can be of one type. */
 const BOARD = "/api/boards/stars-all";
+
+/** The names of the rows, which `--must` looks through before any request. */
+const ROWS = {
+  cold: "cold: GET /api/players/<marker>",
+  levels: "GET /api/levels",
+  levelsOfType: "GET /api/levels?type=",
+  p30: "GET /api/players/<p30 clone>",
+  p365: "GET /api/players/<p365 clone>",
+  board: `GET ${BOARD}?type=`,
+  notDue: "GET /api/difficulty?type=, not due",
+  due: "GET /api/difficulty?type=, the refit due",
+  boardMe: `GET ${BOARD}/me`,
+  progress: "GET /api/progress",
+  submit: "POST /api/attempts/<id>/submit",
+};
 
 const median = (list: readonly number[]) => {
   const sorted = [...list].sort((a, b) => a - b);
@@ -308,7 +345,11 @@ function dueRow(
 
 async function main() {
   const script = "scale:http";
-  const { isOn: isCold, out } = options(script, "cold");
+  const {
+    isOn: isCold,
+    must,
+    out,
+  } = options(script, "cold", Object.values(ROWS));
   const marker = await checkDatabase(script);
 
   const say = printer(out);
@@ -318,7 +359,12 @@ ${machine()}; ${BASE}. All times are wall ms on this Mac, from the call to the l
 
 | request | samples | first wall ms | median wall ms | note |
 | --- | ---: | ---: | ---: | --- |`);
-  const row = async (name: string, run: () => Promise<Cells> | Cells) => {
+  const problems: string[] = [];
+  const row = async (
+    key: keyof typeof ROWS,
+    run: () => Promise<Cells> | Cells,
+  ) => {
+    const name = ROWS[key];
     let cells: Cells;
     try {
       cells = await run();
@@ -330,17 +376,25 @@ ${machine()}; ${BASE}. All times are wall ms on this Mac, from the call to the l
     }
     const { samples, first, median, note } = cells;
     say(`| ${name} | ${samples} | ${first} | ${median} | ${note} |`);
+    // A row without a sample has a word there, which is not a number.
+    const took = samples > 1 ? median : first;
+    for (const { ms } of must.filter((m) => name.includes(m.name))) {
+      if (samples === 0) problems.push(`no time: ${name}: ${took}`);
+      else if (Number(took) > ms) {
+        problems.push(`over budget: ${name}: ${took} > ${ms}`);
+      }
+    }
     return cells;
   };
 
-  await row("cold: GET /api/players/<marker>", () => {
+  await row("cold", () => {
     if (!isCold) return single("not cold", "run without --cold");
     return marker.isKept
       ? single("not cold", "from the 30 s cache, which outlives the server")
       : single(marker.ms, "the first API request since the server started");
   });
-  await row("GET /api/levels", () => several(again("/api/levels"), listNote));
-  await row("GET /api/levels?type=", () =>
+  await row("levels", () => several(again("/api/levels"), listNote));
+  await row("levelsOfType", () =>
     several(again(`/api/levels?type=${TYPES[0]}`), listNote),
   );
   // Another player or type each time: the server keeps an answer for 30 s.
@@ -349,14 +403,14 @@ ${machine()}; ${BASE}. All times are wall ms on this Mac, from the call to the l
       { length: SAMPLES },
       (_, i) => `/api/players/${of}-${String(i + 1).padStart(2, "0")}`,
     );
-  await row("GET /api/players/<p30 clone>", () =>
+  await row("p30", () =>
     several(clones("p30"), () => "another clone each time"),
   );
-  await row("GET /api/players/<p365 clone>", () =>
+  await row("p365", () =>
     several(clones("p365"), () => "another clone each time"),
   );
   const [dueType, ...others] = TYPES.slice(0, SAMPLES + 1);
-  await row(`GET ${BOARD}?type=`, () =>
+  await row("board", () =>
     several(
       others.map((type) => `${BOARD}?type=${type}`),
       () => "another type each time",
@@ -373,23 +427,23 @@ ${machine()}; ${BASE}. All times are wall ms on this Mac, from the call to the l
   const due = await ask<{ levels: unknown[] }>(
     `/api/difficulty?type=${dueType}`,
   ).catch((e: Error) => e);
-  const notDue = await row("GET /api/difficulty?type=, not due", () =>
+  const notDue = await row("notDue", () =>
     several(
       others.map((type) => `/api/difficulty?type=${type}`),
       () => "another type each time",
     ),
   );
-  await row("GET /api/difficulty?type=, the refit due", () => {
+  await row("due", () => {
     if (due instanceof Error) throw due;
     return dueRow(due, fresh, notDue);
   });
 
   const player = await signIn("p365").catch((e: Error) => e);
-  await row(`GET ${BOARD}/me`, () => {
+  await row("boardMe", () => {
     if (player instanceof Error) throw player;
     return several(again(`${BOARD}/me`), () => "as p365", player.cookie);
   });
-  await row("GET /api/progress", () => {
+  await row("progress", () => {
     if (player instanceof Error) throw player;
     const note = (a: Answer<unknown>) => {
       const n = Object.keys((a.body as Progress).solves).length;
@@ -398,10 +452,12 @@ ${machine()}; ${BASE}. All times are wall ms on this Mac, from the call to the l
     };
     return several(again("/api/progress"), note, player.cookie);
   });
-  await row("POST /api/attempts/<id>/submit", () => {
+  await row("submit", () => {
     if (clone instanceof Error) throw clone;
     return submitRow(clone);
   });
+  for (const problem of problems) console.error(`${script}: ${problem}`);
+  if (problems.length > 0) process.exitCode = 1;
 }
 
 // Only when run as a script: browser.ts takes its tools from here.

@@ -1,6 +1,6 @@
-import { addDays, monthStart, weekStart } from "../day.ts";
-import type { Difficulty, LevelEntry } from "../level.ts";
-import { typePrice } from "./rules.ts";
+import { addDays, isDay, monthStart, weekStart } from "../day.ts";
+import type { Difficulty, LevelEntry, Ranked } from "../level.ts";
+import { TYPE_PRICES, typePrice } from "./rules.ts";
 
 // The daily, weekly and monthly picks: the same for everyone, worked out from
 // the date alone. A pick only looks at levels added before its period starts,
@@ -11,6 +11,17 @@ type Pickable = Pick<LevelEntry, "id" | "type" | "difficulty" | "added">;
 
 /** Day -> the ids of the levels solved that day. */
 export type DaySolves = Readonly<Record<string, readonly string[]>>;
+
+/** The ids of a day's four picks; null while there is no level to pick. */
+export type DayPicks = {
+  daily: string | null;
+  trio: readonly string[];
+  week: string | null;
+  month: string | null;
+};
+
+/** Day -> its picks. */
+export type Picks = Readonly<Record<string, DayPicks>>;
 
 /** Random numbers in [0, 1) that depend only on `seed` (FNV-1a, mulberry32). */
 export function random(seed: string): () => number {
@@ -41,35 +52,157 @@ function byId<T extends Pickable>(levels: readonly T[]): readonly T[] {
   return list;
 }
 
+/** Levels by id, and for each the place of its `added` in the index's `days`. */
+type Dated<T> = { levels: T[]; at: number[] };
+
+/** The levels a pick may be of: of one difficulty, or of all three. */
+type Band<T> = Dated<T> & {
+  /** The day of its first batch: the smallest `at`. */
+  first: number;
+  /** By type, in the order of the names. */
+  types: ReadonlyMap<string, Dated<T> & { first: number }>;
+  /**
+   * In row `b`, column `d`: how many levels of the first `b` blocks of `BLOCK`
+   * levels were added on the first `d` days.
+   */
+  counts: Uint32Array;
+  /** The length of a row: the number of days + 1. */
+  width: number;
+};
+
+type Index<T> = {
+  /** The types with a price when it was made. */
+  priced: string;
+  /** Every `added`, once each, in order. */
+  days: readonly string[];
+  bands: Readonly<Record<Ranked | "all", Band<T>>>;
+};
+
+const BLOCK = 128;
+
+function bandOf<T extends Pickable>(
+  levels: T[],
+  days: ReadonlyMap<string, number>,
+): Band<T> {
+  const width = days.size + 1;
+  const counts = new Uint32Array(
+    (Math.ceil(levels.length / BLOCK) + 1) * width,
+  );
+  const at: number[] = [];
+  const types = new Map<string, Dated<T> & { first: number }>();
+  for (const [i, level] of levels.entries()) {
+    const day = days.get(level.added) as number;
+    at.push(day);
+    counts[(Math.floor(i / BLOCK) + 1) * width + day + 1]++;
+    let type = types.get(level.type);
+    if (!type) {
+      type = { levels: [], at: [], first: day };
+      types.set(level.type, type);
+    }
+    type.levels.push(level);
+    type.at.push(day);
+    type.first = Math.min(type.first, day);
+  }
+  // From the levels of one block on one day to those of all up to there.
+  for (let i = width; i < counts.length; i += width) {
+    for (let d = 1, row = 0; d < width; d++) {
+      row += counts[i + d];
+      counts[i + d] = counts[i + d - width] + row;
+    }
+  }
+  return {
+    levels,
+    at,
+    first: Math.min(...[...types.values()].map((type) => type.first)),
+    types: new Map([...types].sort(([a], [b]) => (a < b ? -1 : 1))),
+    counts,
+    width,
+  };
+}
+
+const indexes = new WeakMap<readonly Pickable[], Index<Pickable>>();
+
+/** What the picks need to know of a list, worked out once per list. */
+function indexOf<T extends Pickable>(levels: readonly T[]): Index<T> {
+  const priced = Object.keys(TYPE_PRICES).join(" ");
+  const old = indexes.get(levels) as Index<T> | undefined;
+  if (old?.priced === priced) return old;
+  const all = byId(levels).filter(
+    (l) => l.difficulty !== "superhard" && typePrice(l.type) === undefined,
+  );
+  const days = [...new Set(all.map((l) => l.added))].sort();
+  const places = new Map(days.map((day, i) => [day, i]));
+  const band = (difficulty: Ranked) =>
+    bandOf(
+      all.filter((l) => l.difficulty === difficulty),
+      places,
+    );
+  const index: Index<T> = {
+    priced,
+    days,
+    bands: {
+      all: bandOf(all, places),
+      easy: band("easy"),
+      medium: band("medium"),
+      hard: band("hard"),
+    },
+  };
+  indexes.set(levels, index);
+  return index;
+}
+
+/** The levels of a band added on the first `until` days of the index. */
+type Pool<T> = { band: Band<T>; until: number; size: number };
+
 /**
  * What a period starting on `start` picks from: the levels added before it.
  * While there are none, the first batch ever added (by `day`).
  */
 function poolFor<T extends Pickable>(
-  levels: readonly T[],
+  { days, bands }: Index<T>,
   start: string,
   day: string,
-  difficulty?: Difficulty,
-): T[] {
-  const all = byId(levels).filter(
-    (l) =>
-      (difficulty === undefined || l.difficulty === difficulty) &&
-      l.difficulty !== "superhard" &&
-      typePrice(l.type) === undefined,
-  );
-  const before = all.filter((l) => l.added < start);
-  if (before.length > 0) return before;
-  const first = all
-    .map((l) => l.added)
-    .filter((added) => added <= day)
-    .sort()[0];
-  return all.filter((l) => l.added === first);
+  difficulty: Ranked | "all",
+): Pool<T> {
+  const band = bands[difficulty];
+  const pool = (until: number): Pool<T> => ({
+    band,
+    until,
+    size: band.counts[band.counts.length - band.width + until],
+  });
+  let until = 0;
+  for (let end = days.length; until < end; ) {
+    const mid = (until + end) >> 1;
+    if (days[mid] < start) until = mid + 1;
+    else end = mid;
+  }
+  const before = pool(until);
+  if (before.size > 0) return before;
+  // No level of the band is older than its first batch.
+  return days[band.first] <= day ? pool(band.first + 1) : pool(0);
+}
+
+/** `pick` from a pool, without a pass over its band. */
+function pickFrom<T extends Pickable>(
+  { band, until, size }: Pool<T>,
+  next: () => number,
+): T | null {
+  if (size === 0) return null;
+  const { levels, at, counts, width } = band;
+  const n = Math.floor(next() * size);
+  let row = until; // of the block the level is in
+  while (counts[row + width] <= n) row += width;
+  let left = n - counts[row]; // levels of the pool to pass in that block
+  let i = ((row - until) / width) * BLOCK;
+  while (at[i] >= until || left-- > 0) i++;
+  return levels[i];
 }
 
 export const puzzleOfDay = <T extends Pickable>(
   levels: readonly T[],
   day: string,
-): T | null => pick(poolFor(levels, day, day), random(`day:${day}`));
+): T | null =>
+  pickFrom(poolFor(indexOf(levels), day, day, "all"), random(`day:${day}`));
 
 /** How many looks (`--today-1` and on) the Puzzle of the Day's card has. */
 const LOOKS = 7;
@@ -102,7 +235,8 @@ export function puzzleOfWeek<T extends Pickable>(
   day: string,
 ): T | null {
   const start = weekStart(day);
-  return pick(poolFor(levels, start, day, "hard"), random(`week:${start}`));
+  const pool = poolFor(indexOf(levels), start, day, "hard");
+  return pickFrom(pool, random(`week:${start}`));
 }
 
 /** A hard level for the month that `day` is in. */
@@ -111,7 +245,8 @@ export function puzzleOfMonth<T extends Pickable>(
   day: string,
 ): T | null {
   const start = monthStart(day);
-  return pick(poolFor(levels, start, day, "hard"), random(`month:${start}`));
+  const pool = poolFor(indexOf(levels), start, day, "hard");
+  return pickFrom(pool, random(`month:${start}`));
 }
 
 /**
@@ -122,12 +257,16 @@ export function trio<T extends Pickable>(
   levels: readonly T[],
   day: string,
 ): T[] {
+  const index = indexOf(levels);
   const next = random(`trio:${day}`);
   const pools = (["easy", "medium", "hard"] as const)
-    .map((d) => poolFor(levels, day, day, d))
-    .filter((pool) => pool.length > 0);
-  const types = pools.map((pool) => {
-    const left = [...new Set(pool.map((l) => l.type))].sort();
+    .map((d) => poolFor(index, day, day, d))
+    .filter((pool) => pool.size > 0);
+  const types = pools.map(({ band, until }) => {
+    const left: string[] = [];
+    for (const [type, { first }] of band.types) {
+      if (first < until) left.push(type);
+    }
     const mixed: string[] = [];
     while (left.length > 0) {
       mixed.push(...left.splice(Math.floor(next() * left.length), 1));
@@ -136,23 +275,43 @@ export function trio<T extends Pickable>(
   });
   // The first choice of one type per pool with the most different types.
   let best: string[] = [];
-  const visit = (chosen: string[]) => {
-    const most = new Set(best).size;
-    if (best.length > 0 && most === pools.length) return;
-    if (chosen.length === pools.length) {
-      if (new Set(chosen).size > most) best = chosen;
-      return;
+  let most = 0;
+  /** Whether the search is over: no choice can have more types. */
+  const visit = (chosen: string[]): boolean => {
+    if (chosen.length < pools.length) {
+      return types[chosen.length].some((type) => visit([...chosen, type]));
     }
-    for (const type of types[chosen.length]) visit([...chosen, type]);
+    const different = new Set(chosen).size;
+    if (different > most) {
+      best = chosen;
+      most = different;
+    }
+    return most === pools.length;
   };
   visit([]);
-  return pools.flatMap(
-    (pool, i) =>
-      pick(
-        pool.filter((l) => l.type === best[i]),
-        next,
-      ) ?? [],
-  );
+  return pools.flatMap(({ band, until }, i) => {
+    const type = band.types.get(best[i]);
+    const open = type?.levels.filter((_, n) => type.at[n] < until) ?? [];
+    return pick(open, next) ?? [];
+  });
+}
+
+/** The four picks of each of `days`; a day that is not a real one is left out. */
+export function picksOf(
+  levels: readonly Pickable[],
+  days: Iterable<string>,
+): Picks {
+  const picks: Record<string, DayPicks> = {};
+  for (const day of days) {
+    if (!isDay(day)) continue;
+    picks[day] = {
+      daily: puzzleOfDay(levels, day)?.id ?? null,
+      trio: trio(levels, day).map((l) => l.id),
+      week: puzzleOfWeek(levels, day)?.id ?? null,
+      month: puzzleOfMonth(levels, day)?.id ?? null,
+    };
+  }
+  return picks;
 }
 
 /** Whether all three of the day's trio were solved on that day. */

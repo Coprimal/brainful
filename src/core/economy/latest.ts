@@ -1,9 +1,11 @@
 import { isDay, utcDay } from "../day.ts";
-import type { Badge, PlayerState } from "./badges.ts";
+import { type Badge, type PlayerState, tallyOf } from "./badges.ts";
+import { freezeDays, streakOf } from "./streak.ts";
 
 // When a badge was earned is stored nowhere: it is worked out from the times of
-// the solves and of the ledger. Every count only grows, so the moment it
-// reached its goal can be searched for.
+// the solves and of the ledger. They are played again in order, through one
+// tally, and a badge was earned when its count reached its goal. Only a streak
+// cannot be added up like that: as it only grows, its moment is searched for.
 
 type TimedState = PlayerState & {
   solves: Readonly<Record<string, { at: number }>>;
@@ -16,14 +18,18 @@ export type DatedBadge = {
 };
 
 /**
- * `earned` (badges the player has), the latest first, the undated ones last;
- * only the first `limit` of them, which is much less work.
+ * `earned` (badges the player has), the latest first, the undated ones last.
+ * `limit` cuts that list.
  */
 export function byLatest(
   state: TimedState,
   earned: readonly Badge[],
   limit = Number.POSITIVE_INFINITY,
 ): DatedBadge[] {
+  const { tally, solve, play, pay } = tallyOf(state);
+  const undated = earned.filter((b) => b.count(tally) >= b.goal);
+  const timed = earned.filter((b) => !undated.includes(b));
+
   // Of a level solved again only the day is known: noon is on that day in
   // nearly every time zone.
   const daySolves = Object.entries(state.daySolves).flatMap(([day, ids]) =>
@@ -38,57 +44,58 @@ export function byLatest(
         })
       : [],
   );
-  const solves = Object.entries(state.solves);
-  const times = [
-    ...new Set(
-      [...daySolves, ...state.ledger, ...solves.map(([, s]) => s)].map(
-        ({ at }) => at,
-      ),
-    ),
-  ].sort((a, b) => a - b);
+  const events = [
+    ...daySolves.map(({ day, id, at }) => ({ at, feed: () => play(day, id) })),
+    ...state.ledger.map((row) => ({ at: row.at, feed: () => pay(row) })),
+    ...Object.entries(state.solves).map(([id, first]) => ({
+      at: first.at,
+      feed: () => solve(id, first),
+    })),
+  ].sort((a, b) => a.at - b.at);
 
-  /** The game after the first `n` of the times. */
-  const after = (n: number): PlayerState => {
-    const now = times[n - 1] ?? Number.NEGATIVE_INFINITY;
-    const days: Record<string, string[]> = {};
-    for (const { day, id, at } of daySolves) {
-      if (at > now) continue;
-      days[day] ??= [];
-      days[day].push(id);
-    }
-    return {
-      ...state,
-      solves: Object.fromEntries(solves.filter(([, s]) => s.at <= now)),
-      daySolves: days,
-      ledger: state.ledger.filter((e) => e.at <= now),
-      today: n > 0 ? utcDay(now) : state.today,
-    };
-  };
+  const times: number[] = [];
+  const reached = new Map<Badge, number>();
+  let waiting = timed.filter((b) => b.group !== "streak");
+  for (const [i, { at, feed }] of events.entries()) {
+    feed();
+    if (events[i + 1]?.at === at) continue;
+    times.push(at);
+    waiting = waiting.filter((b) => {
+      if (b.count(tally) < b.goal) return true;
+      reached.set(b, at);
+      return false;
+    });
+  }
 
-  const dated: DatedBadge[] = [];
-  /** Adds the badges of `list`, all earned after `from` and by `to` times. */
-  const visit = (from: number, to: number, list: readonly Badge[]) => {
-    if (list.length === 0 || dated.length >= limit) return;
-    if (to - from <= 1) {
-      dated.push(...list.map((badge) => ({ badge, at: times[to - 1] })));
-      return;
-    }
-    const middle = (from + to) >> 1;
-    const then = after(middle);
-    const had = new Set(list.filter((b) => b.count(then) >= b.goal));
-    visit(
-      middle,
-      to,
-      list.filter((b) => !had.has(b)),
-    );
-    visit(from, middle, [...had]);
+  const streaks = new Map<number, number>();
+  /** The best streak after the first `n` of the times. */
+  const streakAfter = (n: number): number => {
+    const now = times[n - 1];
+    const best =
+      streaks.get(n) ??
+      streakOf(
+        new Set(daySolves.flatMap(({ day, at }) => (at <= now ? day : []))),
+        freezeDays(state.ledger.filter((e) => e.at <= now)),
+        utcDay(now),
+      ).best;
+    streaks.set(n, best);
+    return best;
   };
-  const start = after(0);
-  const undated = earned.filter((b) => b.count(start) >= b.goal);
-  visit(
-    0,
-    times.length,
-    earned.filter((b) => !undated.includes(b)),
-  );
+  for (const badge of timed) {
+    if (badge.group !== "streak" || times.length === 0) continue;
+    let from = 0;
+    let to = times.length;
+    while (to - from > 1) {
+      const middle = (from + to) >> 1;
+      if (streakAfter(middle) >= badge.goal) to = middle;
+      else from = middle;
+    }
+    reached.set(badge, times[to - 1]);
+  }
+
+  const dated = timed
+    // A goal that is never reached here goes with the last time.
+    .map((badge) => ({ badge, at: reached.get(badge) ?? times.at(-1) }))
+    .sort((a, b) => (b.at ?? 0) - (a.at ?? 0));
   return [...dated, ...undated.map((badge) => ({ badge }))].slice(0, limit);
 }

@@ -273,6 +273,17 @@ const picksOf = (levels: readonly Entry[], day: string) =>
     puzzleOfMonth(levels, day),
   ].flatMap((l) => l?.id ?? []);
 
+/** FNV-1a over the characters: a long text in 8 hex digits. */
+function hash(text: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+  }
+  return (h >>> 0).toString(16).padStart(8, "0");
+}
+
+const hashOf = (ids: readonly string[]) => hash(ids.join(" "));
+
 /** Tells two results apart, on any machine. */
 export type Digest = Readonly<Record<string, string | number | boolean>>;
 
@@ -309,7 +320,11 @@ export const rows: Readonly<Record<string, Row>> = {
     const picks = Array.from({ length: 365 }, (_, i) =>
       picksOf(levels, addDays(DAY, -i)),
     ).flat();
-    return { picks: picks.length, levels: new Set(picks).size };
+    return {
+      picks: picks.length,
+      levels: new Set(picks).size,
+      ids: hashOf(picks),
+    };
   }),
 
   // The third solve of the day, which looks up the trio too: a hand-made level,
@@ -319,16 +334,25 @@ export const rows: Readonly<Record<string, Row>> = {
     if (!level) throw new Error("no level is left to solve");
     const at = Date.parse(`${DAY}T12:00:00Z`);
     const { earns, earned, isDaily, few } = submit(levels, level, at, p365);
-    return { level: level.id, rows: earns.length, ...earned, isDaily, few };
+    return {
+      level: level.id,
+      rows: earns.length,
+      ids: hashOf(earns.map((e) => e.id)),
+      ...earned,
+      isDaily,
+      few,
+    };
   }),
 
   // `statsOf` of src/worker/players.ts has the same call.
-  "badges.30": row(["levels", "p30"], ({ levels, p30 }) => ({
-    badges: earnedBadges(stateOf(p30, levels), TYPES).length,
-  })),
-  "badges.365": row(["levels", "p365"], ({ levels, p365 }) => ({
-    badges: earnedBadges(stateOf(p365, levels), TYPES).length,
-  })),
+  "badges.30": row(["levels", "p30"], ({ levels, p30 }) => {
+    const ids = earnedBadges(stateOf(p30, levels), TYPES);
+    return { badges: ids.length, ids: hashOf(ids) };
+  }),
+  "badges.365": row(["levels", "p365"], ({ levels, p365 }) => {
+    const ids = earnedBadges(stateOf(p365, levels), TYPES);
+    return { badges: ids.length, ids: hashOf(ids) };
+  }),
 
   // The player has just sent a challenge: any change of the game costs as much.
   "badges.watch": row(["levels", "p365"], ({ levels, p365 }) => {
@@ -346,7 +370,11 @@ export const rows: Readonly<Record<string, Row>> = {
       .filter(({ badge, count }) => count >= badge.goal)
       .map(({ badge }) => badge);
     const dated = byLatest(state, earned);
-    return { badges: dated.length, latest: dated[0]?.badge.id ?? "" };
+    return {
+      badges: dated.length,
+      latest: dated[0]?.badge.id ?? "",
+      order: hashOf(dated.map(({ badge, at }) => `${badge.id}@${at ?? ""}`)),
+    };
   }),
 
   "refit.all": row(["levels", "counts"], ({ levels, counts }) => {
@@ -375,7 +403,11 @@ export const rows: Readonly<Record<string, Row>> = {
 
   "archive.month": row(["levels"], ({ levels }) => {
     const days = month(levels, DAY);
-    return { days: days.length, last: days[days.length - 1]?.id ?? "" };
+    return {
+      days: days.length,
+      last: days[days.length - 1]?.id ?? "",
+      ids: hashOf(days.flatMap((l) => l?.id ?? [])),
+    };
   }),
 
   // `readGame` of src/worker/economy.ts, after its queries.

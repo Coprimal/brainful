@@ -2,14 +2,17 @@
 // Worker's CPU limit judges on the probe of cpu/, a Worker that is deployed for
 // this and deleted afterwards, and prints which of them it cuts off. The CPU time
 // itself stands in the probe's log (`cloudflare observability tail`).
-// `pnpm scale:cpu --local [--out <file>]`: the same in node, with its CPU time.
+// `pnpm scale:cpu --local [--only <row>,...] [--must <row>=<ms>,...]...
+// [--out <file>]`: the same in node and a few rows more, with their CPU time.
+// `--must`: the most ms that each run of a row after its first may take; exit 1
+// when one is over.
 //
 // Nothing here comes from cpu/: `--local` has to work without that folder.
 import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { sharedInputs } from "./bench.ts";
+import { chosen, sharedInputs } from "./bench.ts";
 import { machine, printer, stop } from "./http.ts";
 import {
   type Inputs,
@@ -22,7 +25,7 @@ import {
 } from "./rows.ts";
 
 const USAGE =
-  "Usage: pnpm scale:cpu (--base https://brainful-scale.<account>.workers.dev | --local) [--out <file>]";
+  "Usage: pnpm scale:cpu (--base https://brainful-scale.<account>.workers.dev | --local [--only <row>,...] [--must <row>=<ms>,...]...) [--out <file>]";
 
 // ---- what is run, and how many requests it may take --------------------------
 
@@ -45,6 +48,13 @@ const PLAN: readonly (readonly [name: string, size: Size])[] = [
   // Far over the limit, to see a row cut off. That may cost the Worker its
   // inputs, so it is the last one.
   ["badges.30", SIZES[0]],
+];
+
+/** The rows of `--local`: no request counts there. */
+const LOCAL: typeof PLAN = [
+  ...PLAN,
+  ["badges.30", SIZES[1]],
+  ...SIZES.map((size) => ["badges.365", size] as const),
 ];
 
 /** Runs of a row that pass. */
@@ -281,34 +291,51 @@ function timed(run: () => unknown) {
   };
 }
 
-function local(say: (line: string) => void) {
+function local(
+  say: (line: string) => void,
+  { only, must }: ReturnType<typeof chosen>,
+) {
   say("| spin n | cpu ms | digest |\n| ---: | ---: | --- |");
   for (const n of spinSizes) {
     const { cpu, digest } = timed(() => ({ x: spin(n) }));
     say(`| ${n} | ${cpu} | ${digest} |`);
   }
 
-  // As the probe holds them: read from JSON, and one copy for all rows.
-  const shared = new Map(
-    [...sharedInputs()].map(([name, input]) => [
-      name,
-      JSON.parse(JSON.stringify(input)),
-    ]),
+  const texts = new Map(
+    [...sharedInputs()].map(([name, input]) => [name, JSON.stringify(input)]),
   );
+  const problems: string[] = [];
   say(
     "\n| row | levels | cpu ms of each run | digest |\n| --- | ---: | ---: | --- |",
   );
-  for (const [name, size] of PLAN) {
+  for (const [name, size] of LOCAL) {
+    if (!only.includes(name)) continue;
     const { needs, run } = rows[name];
+    // Read anew for each row: what the site keeps for a list is not there yet.
     const inputs = Object.fromEntries(
-      needs.map((need) => [need, shared.get(inputName(need, size))]),
+      needs.map((need) => [
+        need,
+        JSON.parse(texts.get(inputName(need, size)) as string),
+      ]),
     ) as Inputs;
     const runs = Array.from({ length: RUNS }, () => timed(() => run(inputs)));
     const digests = new Set(runs.map(({ digest }) => digest));
     say(
       `| ${name} | ${size} | ${runs.map(({ cpu }) => cpu).join(", ")} | ${[...digests].join(" / ")} |`,
     );
+    for (const { name: judged, ms } of must) {
+      if (judged !== name) continue;
+      for (const { cpu } of runs.slice(1)) {
+        if (Number(cpu) > ms) {
+          problems.push(`${name} at ${size}: ${cpu} ms > ${ms} ms`);
+        }
+      }
+    }
   }
+  for (const problem of problems) {
+    console.error(`scale:cpu: over budget: ${problem}`);
+  }
+  if (problems.length > 0) process.exitCode = 1;
 }
 
 // ---- the script --------------------------------------------------------------
@@ -331,30 +358,37 @@ function options() {
       options: {
         base: { type: "string" },
         local: { type: "boolean", default: false },
+        only: { type: "string" },
+        must: { type: "string", multiple: true },
         out: { type: "string" },
       },
     });
     if (values.local === (values.base !== undefined)) {
       throw new Error("it takes either --base or --local");
     }
+    if (!values.local && (values.only ?? values.must) !== undefined) {
+      throw new Error("--only and --must go with --local alone");
+    }
+    const names = [...new Set(LOCAL.map(([name]) => name))];
+    const choice = chosen(names, values);
     const origin = values.base === undefined ? "" : originOf(values.base);
     // Now, not after the run.
     const out = values.out ? resolve(values.out) : "";
     if (out && !existsSync(dirname(out))) {
       throw new Error(`no folder ${dirname(out)}`);
     }
-    return { origin, out };
+    return { origin, out, choice };
   } catch (e) {
     return stop("scale:cpu", `${(e as Error).message}\n\n${USAGE}`);
   }
 }
 
 async function main() {
-  const { origin, out } = options();
+  const { origin, out, choice } = options();
   const say = printer(out);
   say(`# scale:cpu ${origin ? `--base ${origin}` : "--local"}\n`);
   say(`${machine()}\n`);
-  if (!origin) return local(say);
+  if (!origin) return local(say, choice);
   try {
     await probe(sendTo(origin), sharedInputs(), say);
   } catch (e) {
