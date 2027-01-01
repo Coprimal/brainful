@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
+import e01 from "../../levels/balance/b-e01.json";
+import h01 from "../../levels/balance/b-h01.json";
 import type { Level } from "../../src/core/level.ts";
-import { unique, verify } from "../../src/core/types/balance.ts";
+import { direct, unique, verify } from "../../src/core/types/balance.ts";
 import { levelProblem } from "../../src/core/types/balance-sim.ts";
-import { solve } from "../../src/core/types/balance-solve.ts";
+import { solve, tries } from "../../src/core/types/balance-solve.ts";
 
 // A valid 6x6 grid: three of each symbol per row and column, no three equal
 // side by side.
@@ -167,6 +169,21 @@ describe("balance solver", () => {
       expect(levelProblem(none)).toBeUndefined();
       expect(unique(none)).toBe("none");
     }
+  });
+
+  it("is direct when single cells fill the grid", () => {
+    expect(direct(e01.data)).toBe(true);
+    // One solution, but it takes trying a symbol.
+    expect(unique(h01.data)).toBe("unique");
+    expect(direct(h01.data)).toBe(false);
+    expect(direct({ n: 4, givens: EMPTY4 })).toBe(false);
+  });
+
+  it("counts the symbols that have to be tried", () => {
+    type Data = Parameters<typeof tries>[0];
+    expect(tries(e01.data as Data)).toBe(0);
+    expect(tries(h01.data as Data)).toBe(1);
+    expect(tries({ n: 4, givens: EMPTY4 })).toBe(Number.POSITIVE_INFINITY);
   });
 
   it("solves to the one solution, or null", () => {

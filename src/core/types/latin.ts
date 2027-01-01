@@ -6,7 +6,7 @@ import type * as sim from "./latin-sim.ts";
 import { check, levelProblem, MAX_SIZE, MIN_SIZE } from "./latin-sim.ts";
 import { solve } from "./latin-solve.ts";
 
-export { unique } from "./latin-solve.ts";
+export { direct, unique } from "./latin-solve.ts";
 
 // The schema side of the latin type. The rules live in latin-sim.ts without
 // zod; `levelProblem` and `check` stay the authority.

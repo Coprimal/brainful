@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
+import e01 from "../../levels/pipes/i-e01.json";
+import h01 from "../../levels/pipes/i-h01.json";
+import m01 from "../../levels/pipes/i-m01.json";
 import type { Level } from "../../src/core/level.ts";
 import {
+  direct,
   schema,
   solution,
   unique,
@@ -108,5 +112,23 @@ describe("pipes levels", () => {
       expect(["unknown", "unique"]).toContain(unique(DATA, budget));
     expect(unique(DATA, 1)).toBe("unknown");
     expect(solve(DATA, 1)).toBeNull();
+  });
+});
+
+describe("pipes direct", () => {
+  it("is direct when the turns settle on a small board", () => {
+    expect(direct(e01.data)).toBe(true);
+    // One solution, but it takes trying a turn.
+    expect(unique(h01.data)).toBe("unique");
+    expect(direct(h01.data)).toBe(false);
+    // Settles too, but too large to be easy.
+    expect(direct(m01.data)).toBe(false);
+    // Small, with one solution, but it takes trying a turn.
+    const guess = {
+      rows: ["4c44", "17b6", "8f34", "4bac"],
+      source: { x: 1, y: 2 },
+    };
+    expect(unique(guess)).toBe("unique");
+    expect(direct(guess)).toBe(false);
   });
 });

@@ -6,7 +6,7 @@ import type * as sim from "./pipes-sim.ts";
 import { check, levelProblem, MAX_SIZE, SIDES } from "./pipes-sim.ts";
 import { solve } from "./pipes-solve.ts";
 
-export { unique } from "./pipes-solve.ts";
+export { direct, unique } from "./pipes-solve.ts";
 
 // The schema side of the pipes type (Pipes). The rules live in pipes-sim.ts
 // without zod, so the client view shares them without shipping zod. The zod
