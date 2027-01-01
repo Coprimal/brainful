@@ -1,5 +1,12 @@
 import type { Board, State } from "./push-sim.ts";
-import { beside, DIRS, isSolved, MAX_MOVES, step } from "./push-sim.ts";
+import {
+  beside,
+  DIRS,
+  isSolved,
+  MAX_MOVES,
+  startOf,
+  step,
+} from "./push-sim.ts";
 
 // The search of a crate-pushing level: breadth-first over pushes, so it
 // finds the fewest pushes. Where the player stands matters only through the
@@ -223,4 +230,93 @@ export function solve(board: Board, state: State, budget: number): Solved {
     for (const c of here) taken[c] = 0;
   }
   return { kind: "none" };
+}
+
+/**
+ * How many positions can be reached from the start, not beyond a solved one
+ * and without those `solve` knows to be lost at once; null when there are more
+ * than `budget`. Within it `solve` always has an answer, from any of them.
+ */
+export function positionsOf(board: Board, budget = HINT_BUDGET): number | null {
+  const next = neighbours(board);
+  const live = liveCells(board, next);
+  const states = [startOf(board)];
+  const seen = new Set([positionKey(board, states[0])]);
+  // The loop also walks what it adds.
+  for (const state of states) {
+    if (isSolved(board, state)) continue;
+    for (const to of pushesFrom(board, next, state)) {
+      if (!to.crates.every((c) => live[c])) continue;
+      const key = positionKey(board, to);
+      if (seen.has(key)) continue;
+      if (states.length >= budget) return null;
+      seen.add(key);
+      states.push(to);
+    }
+  }
+  return states.length;
+}
+
+/** The states right after each push that can be made from `state`. */
+function pushesFrom(board: Board, next: Int16Array, state: State): State[] {
+  const cells = board.w * board.h;
+  const taken = new Uint8Array(cells);
+  for (const c of state.crates) taken[c] = 1;
+  const area = new Uint8Array(cells);
+  flood(next, taken, state.at, area);
+  return state.crates.flatMap((cell, k) =>
+    BACK.flatMap((back, d) => {
+      const to = next[cell * 4 + d];
+      const behind = next[cell * 4 + back];
+      if (to < 0 || behind < 0 || taken[to] || !area[behind]) return [];
+      const crates = state.crates.slice();
+      crates[k] = to;
+      return [{ at: cell, crates }];
+    }),
+  );
+}
+
+/** The steps from the crates to the spots in the best pairing, added up. */
+export function stepsHome(board: Board, crates: readonly number[]): number {
+  const spots = board.spots.flatMap((spot, i) => (spot ? [i] : []));
+  const best = ([crate, ...rest]: readonly number[], left: number[]): number =>
+    crate === undefined
+      ? 0
+      : Math.min(
+          ...left.map(
+            (spot) =>
+              Math.abs((crate % board.w) - (spot % board.w)) +
+              Math.abs(
+                Math.floor(crate / board.w) - Math.floor(spot / board.w),
+              ) +
+              best(
+                rest,
+                left.filter((other) => other !== spot),
+              ),
+          ),
+        );
+  return best(crates, spots);
+}
+
+/**
+ * Whether one who only makes pushes that bring the crates nearer to the spots
+ * always gets them home, whichever of these pushes is made.
+ */
+export function goesStraightHome(board: Board): boolean {
+  const next = neighbours(board);
+  const known = new Map<string, boolean>();
+  const goes = (state: State): boolean => {
+    const steps = stepsHome(board, state.crates);
+    if (steps === 0) return true;
+    const key = positionKey(board, state);
+    const old = known.get(key);
+    if (old !== undefined) return old;
+    const nearer = pushesFrom(board, next, state).filter(
+      ({ crates }) => stepsHome(board, crates) < steps,
+    );
+    const answer = nearer.length > 0 && nearer.every(goes);
+    known.set(key, answer);
+    return answer;
+  };
+  return goes(startOf(board));
 }
