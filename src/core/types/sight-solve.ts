@@ -38,9 +38,14 @@ function waysOf(d: SightData): string[][] {
   );
 }
 
-type Search = { found: string[][]; spent: boolean };
+type Search = {
+  found: string[][];
+  spent: boolean;
+  /** Rows tried. */
+  steps: number;
+};
 
-function search(d: SightData, limit: number): Search {
+export function search(d: SightData, limit: number): Search {
   const { n } = d;
   const ways = waysOf(d);
   const found: string[][] = [];
@@ -62,7 +67,7 @@ function search(d: SightData, limit: number): Search {
     }
   };
   go([], ways.slice(n));
-  return { found, spent: steps > BUDGET };
+  return { found, spent: steps > BUDGET, steps };
 }
 
 /** The board of a level, or null when there is none or the search gives up. */

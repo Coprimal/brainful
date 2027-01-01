@@ -17,9 +17,19 @@ import {
 export const BUDGET = 200_000;
 
 const UNKNOWN = -1;
-type Result = { found: boolean[][]; spent: boolean };
+type Result = {
+  found: boolean[][];
+  spent: boolean;
+  /** How often a side was tried both ways. */
+  guesses: number;
+};
 
-function search(b: Board, limit: number, budget: number, guess = true): Result {
+export function search(
+  b: Board,
+  limit: number,
+  budget: number,
+  guess = true,
+): Result {
   const found: boolean[][] = [];
   const cells = b.clues.length;
   // The cells (first) and dots (after them) that each side belongs to.
@@ -30,6 +40,7 @@ function search(b: Board, limit: number, budget: number, guess = true): Result {
       for (const e of sides) inGroups[e]?.push(g);
   });
   let left = budget;
+  let guesses = 0;
 
   /** Settles what the numbers and dots in `queue` force; false: impossible. */
   const settle = (val: number[], queue: number[]): boolean => {
@@ -130,6 +141,7 @@ function search(b: Board, limit: number, budget: number, guess = true): Result {
         if (b.clues[i] === want) side = open(b.around[i]);
     side ??= val.indexOf(UNKNOWN);
     if (side < 0) return;
+    guesses++;
     for (const v of [1, 0]) {
       const next = val.slice();
       next[side] = v;
@@ -142,7 +154,7 @@ function search(b: Board, limit: number, budget: number, guess = true): Result {
     b.ends.map(() => UNKNOWN),
     groups.flatMap((_, g) => (g >= cells || (b.clues[g] ?? -1) >= 0 ? g : [])),
   );
-  return { found, spent: left <= 0 };
+  return { found, spent: left <= 0, guesses };
 }
 
 /** The solved lines, or null when there are none or the search gives up. */
