@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
+import e01 from "../../levels/gems/g-e01.json";
+import h01 from "../../levels/gems/g-h01.json";
+import m01 from "../../levels/gems/g-m01.json";
 import type { Level } from "../../src/core/level.ts";
-import { schema, unique, verify } from "../../src/core/types/gems.ts";
+import { direct, schema, unique, verify } from "../../src/core/types/gems.ts";
 import { check, levelProblem } from "../../src/core/types/gems-sim.ts";
-import { solve } from "../../src/core/types/gems-solve.ts";
+import { crossOut, guessesOf, solve } from "../../src/core/types/gems-solve.ts";
 
 // A 5x5 map with exactly one solution, SOLUTION.
 const REGIONS = ["AAAEE", "AAEEE", "DDBEE", "DDDEE", "CCCCC"];
@@ -221,25 +224,87 @@ describe("gems solver", () => {
             ]),
           );
     const all = perms([0, 1, 2, 3, 4]);
+    // The rule of crossOut, one cell at a time: the cells that stay.
+    const crossedOut = (regions: string[]): string[] => {
+      const regionOf = ([x, y]: number[]) =>
+        regions[y as number]?.[x as number];
+      const groupsOf = ([x, y]: number[]) => [
+        `x${x}`,
+        `y${y}`,
+        regionOf([x as number, y as number]) as string,
+      ];
+      const clash = (a: number[], b: number[]) =>
+        a.join() !== b.join() &&
+        (groupsOf(a).some((group) => groupsOf(b).includes(group)) ||
+          a.every((v, i) => Math.abs(v - (b[i] as number)) < 2));
+      const groups = [
+        ...new Set(
+          regions.flatMap((row, y) =>
+            [...row].flatMap((_, x) => groupsOf([x, y])),
+          ),
+        ),
+      ];
+      const left = regions.flatMap((row, y) => [...row].map((_, x) => [x, y]));
+      for (;;) {
+        const i = left.findIndex((a) =>
+          groups.some((group) =>
+            left.every((b) => !groupsOf(b).includes(group) || clash(a, b)),
+          ),
+        );
+        if (i < 0) return left.map(String);
+        left.splice(i, 1);
+      }
+    };
     const seen = new Set<string>();
     for (let k = 0; k < 80; k++) {
       const data = { n, regions: randomMap() };
       expect(levelProblem(data)).toBeUndefined();
-      const count = all.filter(
-        (p) =>
-          check(
-            data,
-            p.map((x, y) => [x, y]),
-          ).ok,
-      ).length;
+      const answers = all
+        .map((p) => p.map((x, y) => [x, y]))
+        .filter((gems) => check(data, gems).ok);
+      const count = answers.length;
       const want = count === 0 ? "none" : count === 1 ? "unique" : "multiple";
       expect(unique(data)).toBe(want);
       seen.add(want);
+      // Crossing out never takes a cell of a solution.
+      const left = crossedOut(data.regions);
+      expect(crossOut(data).left).toBe(left.length);
+      for (const gems of answers)
+        expect(left).toEqual(expect.arrayContaining(gems.map(String)));
+      if (count === 0) expect(direct(data)).toBe(false);
       const first = solve(data);
       expect(first !== null).toBe(count > 0);
       if (first !== null)
         expect(verify(level(data), { gems: first })).toEqual({ ok: true });
     }
     expect([...seen].sort()).toEqual(["multiple", "none", "unique"]);
+  });
+});
+
+describe("gems direct", () => {
+  it("holds for the easy level, not for the medium and the hard one", () => {
+    expect([e01, m01, h01].map(({ data }) => direct(data))).toEqual([
+      true,
+      false,
+      false,
+    ]);
+  });
+
+  it("does not hold for a board of easy size that needs a guess", () => {
+    const regions = ["CCDAA", "CDDDA", "DDDBB", "EDDBB", "EEEEE"];
+    expect(unique({ n: 5, regions })).toBe("unique");
+    expect(direct({ n: 5, regions })).toBe(false);
+    expect(guessesOf({ n: 5, regions })).toBe(2);
+  });
+
+  it("takes no board above 5x5, though crossing out settles it", () => {
+    expect(crossOut(m01.data).left).toBe(7);
+    expect(guessesOf(m01.data)).toBe(0);
+  });
+
+  it("says no to a board without a solution, and to no board", () => {
+    const regions = ["ABCCC", "CCCCC", "DDDDD", "EEEEE", "EEEEE"];
+    expect(direct({ n: 5, regions })).toBe(false);
+    expect(direct(null)).toBe(false);
   });
 });

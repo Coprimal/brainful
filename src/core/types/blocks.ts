@@ -12,7 +12,7 @@ import {
 import { solve } from "./blocks-solve.ts";
 import type { VerifyResult } from "./common.ts";
 
-export { unique } from "./blocks-solve.ts";
+export { direct, unique } from "./blocks-solve.ts";
 
 // The schema side of the blocks type. The rules live in blocks-sim.ts
 // without zod; `levelProblem` and `check` stay the authority.

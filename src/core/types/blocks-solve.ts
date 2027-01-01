@@ -1,6 +1,6 @@
 import type { Rect } from "../rect.ts";
 import type { BlocksData } from "./blocks-sim.ts";
-import { levelProblem } from "./blocks-sim.ts";
+import { check, levelProblem } from "./blocks-sim.ts";
 
 // Counts every candidate rect tried, fitting or not, so it bounds the search.
 // The shipped levels spend under 100 steps and 15,000 random 10x10 boards at
@@ -110,4 +110,90 @@ export function unique(
 export function solve(data: unknown): Rect[] | null {
   if (levelProblem(data) !== undefined) return null;
   return search(data as BlocksData, 1).first;
+}
+
+/** A rect that can belong to a clue, with its cells. */
+type Fit = { rect: Rect; clue: number; cells: number[] };
+
+/** Every rect that can belong to a clue, with that clue. */
+function fitsOf(d: BlocksData): Fit[] {
+  return candidates(d)
+    .flat()
+    .map((rect) => {
+      const cells = Array.from(
+        { length: rect.w * rect.h },
+        (_, i) =>
+          (rect.y + Math.floor(i / rect.w)) * d.w + rect.x + (i % rect.w),
+      );
+      const clue = d.clues.findIndex((c) => cells.includes(c.y * d.w + c.x));
+      return { rect, clue, cells };
+    });
+}
+
+/** Whether two rects cannot both be in a solution. */
+const clash = (a: Fit, b: Fit): boolean =>
+  a.clue === b.clue || a.cells.some((i) => b.cells.includes(i));
+
+/** Draws what is plain among the rects in `from`, until nothing more is. */
+function settle(d: BlocksData, from: readonly Fit[]) {
+  let left = from;
+  for (let rounds = 0; ; rounds++) {
+    // What is left for each number, and for each cell.
+    const groups: Fit[][] = [
+      ...d.clues.map((_, i) => left.filter((f) => f.clue === i)),
+      ...Array.from({ length: d.w * d.h }, (_, i) =>
+        left.filter((f) => f.cells.includes(i)),
+      ),
+    ];
+    const drawn = new Set(
+      groups.flatMap((group) => (group.length === 1 ? group : [])),
+    );
+    const fewer = left.filter((f) =>
+      [...drawn].every((r) => r === f || !clash(r, f)),
+    );
+    const dead = groups.some((group) => group.length === 0);
+    if (dead || fewer.length === left.length) {
+      return { left, groups, drawn, rounds, dead };
+    }
+    left = fewer;
+  }
+}
+
+/**
+ * The plain steps alone: a rect is drawn when it is the only one left for its
+ * number, or the only one left that covers some cell. `rounds` is how often
+ * that goes over the whole board, each time with what the time before left, and
+ * `rects` what it draws.
+ */
+export function plainly(d: BlocksData): { rects: Rect[]; rounds: number } {
+  const { dead, drawn, rounds } = settle(d, fitsOf(d));
+  return { rects: dead ? [] : [...drawn].map((f) => f.rect), rounds };
+}
+
+/**
+ * How many rects have to be tried where the plain steps stop, until each of
+ * them has led to the solution or nowhere. Only for a board with one solution:
+ * one with many takes very long.
+ */
+export function guessesOf(d: BlocksData): number {
+  const after = (from: readonly Fit[]): number => {
+    const { left, groups, dead } = settle(d, from);
+    const [group] = groups
+      .filter((g) => g.length > 1)
+      .sort((a, b) => a.length - b.length);
+    if (dead || !group) return 0;
+    return group.reduce(
+      (sum, rect) =>
+        sum + 1 + after(left.filter((f) => f === rect || !clash(rect, f))),
+      0,
+    );
+  };
+  return after(fitsOf(d));
+}
+
+/** Whether the plain steps (see `plainly`) draw every rectangle. */
+export function direct(data: unknown): boolean {
+  if (levelProblem(data) !== undefined) return false;
+  const d = data as BlocksData;
+  return check(d, plainly(d).rects).ok;
 }
