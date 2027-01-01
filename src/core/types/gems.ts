@@ -7,7 +7,7 @@ import { check, levelProblem, MAX_N, MIN_N } from "./gems-sim.ts";
 
 import { solve } from "./gems-solve.ts";
 
-export { unique } from "./gems-solve.ts";
+export { direct, unique } from "./gems-solve.ts";
 
 // The schema side of the gems type. The rules live in gems-sim.ts without
 // zod; `levelProblem` and `check` stay the authority.

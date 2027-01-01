@@ -8,7 +8,7 @@ import { check, levelProblem, MAX_SIDE } from "./trail-sim.ts";
 import { solve } from "./trail-solve.ts";
 
 export { rate } from "./trail-rate.ts";
-export { another, unique } from "./trail-solve.ts";
+export { another, direct, unique } from "./trail-solve.ts";
 
 // The schema side of the trail type. The rules live in trail-sim.ts without
 // zod; `levelProblem` and `check` stay the authority.

@@ -6,12 +6,15 @@ import type * as sim from "./lights-sim.ts";
 import {
   check,
   levelProblem,
+  lit,
   MAX_COLS,
   MAX_ROWS,
   MAX_TAPS,
+  reach,
+  tap,
 } from "./lights-sim.ts";
 
-import { solve } from "./lights-solve.ts";
+import { solve, unique } from "./lights-solve.ts";
 
 export { unique } from "./lights-solve.ts";
 
@@ -75,6 +78,56 @@ export function verify(level: Level, submission: unknown): VerifyResult {
 export function solution(data: unknown): LightsSubmission | null {
   const taps = solve(data);
   return taps ? { taps } : null;
+}
+
+/** For each lantern, whether it is not yet as in the picture. */
+export function wrongOf(d: LightsData): boolean[] {
+  const target = lit(d.target);
+  return lit(d.start).map((on, i) => on !== target[i]);
+}
+
+/** How many more lanterns a tap on each cell brings right than wrong. */
+export const gainsOf = (d: LightsData, wrong: readonly boolean[]): number[] =>
+  wrong.map((_, i) =>
+    reach(d.w, d.h, i).reduce((sum, c) => sum + (wrong[c] ? 1 : -1), 0),
+  );
+
+/** A tap is plain to see when so many more lanterns come right than wrong. */
+const PLAIN_GAIN = 3;
+
+/**
+ * Whether plain steps lead to the picture: tap where the most lanterns come
+ * right. Where several taps are equally good, each of them must be right.
+ */
+export function plainly(d: LightsData): boolean {
+  const left = new Set(solve(d)?.map(([x, y]) => y * d.w + x));
+  let wrong = wrongOf(d);
+  while (wrong.includes(true)) {
+    const gains = gainsOf(d, wrong);
+    const most = Math.max(...gains);
+    const best = gains.flatMap((gain, i) => (gain === most ? i : []));
+    if (most < PLAIN_GAIN || !best.every((i) => left.has(i))) return false;
+    const i = best[0] as number;
+    left.delete(i);
+    wrong = tap(wrong, d.w, d.h, i);
+  }
+  return true;
+}
+
+/** The most taps of an easy level. */
+const EASY_TAPS = 3;
+
+/** Whether a few plain steps (see `plainly`) are all it takes. */
+export function direct(data: unknown): boolean {
+  if (levelProblem(data) !== undefined) return false;
+  const d = data as LightsData;
+  const taps = solve(d);
+  return (
+    taps !== null &&
+    taps.length <= EASY_TAPS &&
+    unique(d) === "unique" &&
+    plainly(d)
+  );
 }
 
 export const exam: Exam = {

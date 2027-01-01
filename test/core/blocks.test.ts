@@ -1,10 +1,17 @@
 import { describe, expect, it } from "vitest";
+import e01 from "../../levels/blocks/k-e01.json";
+import h01 from "../../levels/blocks/k-h01.json";
+import m01 from "../../levels/blocks/k-m01.json";
 import type { Level } from "../../src/core/level.ts";
 import type { Rect } from "../../src/core/rect.ts";
-import { schema, unique, verify } from "../../src/core/types/blocks.ts";
+import { direct, schema, unique, verify } from "../../src/core/types/blocks.ts";
 import type { BlocksData } from "../../src/core/types/blocks-sim.ts";
 import { check, levelProblem } from "../../src/core/types/blocks-sim.ts";
-import { solve } from "../../src/core/types/blocks-solve.ts";
+import {
+  guessesOf,
+  plainly,
+  solve,
+} from "../../src/core/types/blocks-solve.ts";
 
 // A 4x4 board with exactly one solution, SOLUTION:
 //   ABBC   . 4 . 3
@@ -241,7 +248,7 @@ describe("blocks solver", () => {
       return { w, h, clues };
     };
     // Every tiling whose rects each hold one clue, then judged by check.
-    const count = (d: BlocksData): number => {
+    const tilingsOf = (d: BlocksData): Rect[][] => {
       const { w, h } = d;
       const clueAt = new Set(d.clues.map((c) => c.y * w + c.x));
       const clues = (q: Rect) => {
@@ -252,21 +259,24 @@ describe("blocks solver", () => {
       };
       const used = Array<boolean>(w * h).fill(false);
       const tiling: Rect[] = [];
-      const go = (): number => {
+      const found: Rect[][] = [];
+      const go = (): void => {
         const i = used.indexOf(false);
-        if (i === -1) return check(d, tiling).ok ? 1 : 0;
-        let found = 0;
+        if (i === -1) {
+          if (check(d, tiling).ok) found.push([...tiling]);
+          return;
+        }
         for (const q of rectsAt(w, h, used, i)) {
           if (clues(q) !== 1) continue;
           paint(w, used, q, true);
           tiling.push(q);
-          found += go();
+          go();
           tiling.pop();
           paint(w, used, q, false);
         }
-        return found;
       };
-      return go();
+      go();
+      return found;
     };
     const seen = new Set<string>();
     for (let k = 0; k < 60; k++) {
@@ -277,15 +287,67 @@ describe("blocks solver", () => {
       const q = data.clues.at(-1);
       if (k % 3 === 0 && p && q) [p.n, q.n] = [q.n, p.n];
       expect(levelProblem(data)).toBeUndefined();
-      const n = count(data);
+      const tilings = tilingsOf(data);
+      const n = tilings.length;
       const want = n === 0 ? "none" : n === 1 ? "unique" : "multiple";
       expect(unique(data)).toBe(want);
       seen.add(want);
       const first = solve(data);
       expect(first !== null).toBe(n > 0);
+      // What the plain steps draw is in every solution.
+      if (direct(data)) expect(n).toBe(1);
+      const { rects } = plainly(data);
+      for (const tiling of tilings)
+        expect(tiling).toEqual(expect.arrayContaining(rects));
       if (first !== null)
         expect(verify(level(data), { rects: first })).toEqual({ ok: true });
     }
     expect([...seen].sort()).toEqual(["multiple", "none", "unique"]);
+  });
+});
+
+describe("blocks direct", () => {
+  it("holds for the easy level, not for the medium and the hard one", () => {
+    expect([e01, m01, h01].map(({ data }) => direct(data))).toEqual([
+      true,
+      false,
+      false,
+    ]);
+  });
+
+  it("stops early on the medium and the hard level, with no wrong rectangle", () => {
+    for (const { data } of [m01, h01]) {
+      const { rects } = plainly(data);
+      expect(rects.length).toBeGreaterThan(0);
+      expect(rects.length).toBeLessThan(data.clues.length);
+      expect(unique(data)).toBe("unique");
+      expect(solve(data)).toEqual(expect.arrayContaining(rects));
+    }
+  });
+
+  it("does not hold for a board of easy size that needs a guess", () => {
+    const clues = [
+      { x: 1, y: 0, n: 3 },
+      { x: 3, y: 0, n: 2 },
+      { x: 0, y: 1, n: 4 },
+      { x: 2, y: 2, n: 2 },
+      { x: 3, y: 2, n: 2 },
+      { x: 1, y: 3, n: 2 },
+      { x: 2, y: 3, n: 1 },
+    ];
+    expect(unique({ w: 4, h: 4, clues })).toBe("unique");
+    expect(direct({ w: 4, h: 4, clues })).toBe(false);
+    expect(guessesOf({ w: 4, h: 4, clues })).toBe(2);
+  });
+
+  it("says no to two solutions, to none, and to no board", () => {
+    expect(direct(HALVES)).toBe(false);
+    expect(direct({ ...DATA, w: 3 })).toBe(false);
+    const clues = [
+      { x: 0, y: 0, n: 7 },
+      { x: 3, y: 3, n: 9 },
+    ];
+    expect(direct({ w: 4, h: 4, clues })).toBe(false);
+    expect(direct(null)).toBe(false);
   });
 });

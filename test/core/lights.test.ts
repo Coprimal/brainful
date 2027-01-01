@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
+import e01 from "../../levels/lights/l-e01.json";
+import h01 from "../../levels/lights/l-h01.json";
+import m01 from "../../levels/lights/l-m01.json";
 import type { Level } from "../../src/core/level.ts";
 import {
+  direct,
   MAX_COLS,
   MAX_ROWS,
   MAX_TAPS,
@@ -321,5 +325,90 @@ describe("lights unique and solve", () => {
     // The singular sizes (1×2, 2×3, 1×5, 2×5, ...) really ran.
     expect([...seen].sort()).toEqual(["multiple", "none", "unique"]);
     expect(boards).toBeGreaterThan(100);
+  });
+});
+
+describe("lights direct", () => {
+  /** A dark picture, and the start that these taps turn into it. */
+  const dark = (w: number, h: number, taps: number[]): LightsData => {
+    const target = Array<string>(h).fill(".".repeat(w));
+    const on = replay({ w, h, start: target, target }, taps);
+    const start = target.map((_, y) =>
+      on
+        .slice(y * w, (y + 1) * w)
+        .map((v) => (v ? "*" : "."))
+        .join(""),
+    );
+    return { w, h, start, target };
+  };
+
+  it("holds for the easy level, not for the medium and the hard one", () => {
+    expect([e01, m01, h01].map(({ data }) => direct(data))).toEqual([
+      true,
+      false,
+      false,
+    ]);
+  });
+
+  it("does not hold where the best tap may be the wrong one", () => {
+    // Two opposite corners of a 3×3 board: taps on the other two corners and
+    // in the middle bring as many lanterns right at first.
+    const corners = dark(3, 3, [0, 8]);
+    expect(unique(corners)).toBe("unique");
+    expect(solve(corners)).toHaveLength(2);
+    expect(direct(corners)).toBe(false);
+  });
+
+  it("does not hold where the best tap brings hardly more right than wrong", () => {
+    // Three taps of a 4×5 board; only they are ever the best, by one lantern.
+    const weak = {
+      w: 4,
+      h: 5,
+      start: ["...*", ".**.", "..*.", "...*", "..**"],
+      target: ["....", "....", "....", "....", "...."],
+    };
+    expect(unique(weak)).toBe("unique");
+    expect(solve(weak)).toHaveLength(3);
+    expect(direct(weak)).toBe(false);
+  });
+
+  it("takes three taps at most", () => {
+    // Taps that do not meet: each is a plus by itself.
+    const taps = [0, 3, 13, 16];
+    expect(direct(dark(4, 5, taps.slice(0, 3)))).toBe(true);
+    expect(unique(dark(4, 5, taps))).toBe("unique");
+    expect(direct(dark(4, 5, taps))).toBe(false);
+  });
+
+  it("says no to several tap sets, and to no board", () => {
+    const strip = { w: 2, h: 1, start: [".."], target: ["**"] };
+    expect(direct(strip)).toBe(false);
+    expect(direct(null)).toBe(false);
+  });
+
+  it("holds whichever of the best taps comes first", () => {
+    let held = 0;
+    for (let a = 0; a < 20; a++)
+      for (let b = a + 1; b < 20; b++)
+        for (let c = b + 1; c < 20; c++) {
+          const d = dark(4, 5, [a, b, c]);
+          if (!direct(d)) continue;
+          held++;
+          // Every order of best taps ends at the picture in three taps.
+          const go = (taps: number[]): void => {
+            const board = replay(d, taps);
+            const wrong = differ(board, lit(d.target));
+            expect(wrong === 0).toBe(taps.length === 3);
+            if (wrong === 0) return;
+            const after = board.map((_, i) =>
+              differ(replay(d, [...taps, i]), lit(d.target)),
+            );
+            const least = Math.min(...after);
+            for (const [i, n] of after.entries())
+              if (n === least) go([...taps, i]);
+          };
+          go([]);
+        }
+    expect(held).toBeGreaterThan(5);
   });
 });

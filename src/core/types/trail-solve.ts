@@ -17,10 +17,10 @@ const DIRS: Cell[] = [
   [0, -1],
 ];
 
-type Search = { found: Cell[][]; spent: boolean };
+type Search = { found: Cell[][]; spent: boolean; steps: number };
 
 /** Depth-first search for up to `limit` solutions, all different. */
-function search(d: TrailData, limit: number, budget: number): Search {
+export function search(d: TrailData, limit: number, budget: number): Search {
   const { w, h } = d;
   const k = d.clues.length;
   const clue: number[] = new Array(w * h).fill(0);
@@ -84,7 +84,93 @@ function search(d: TrailData, limit: number, budget: number): Search {
   seen[start] = true;
   stack.push(start);
   go(start, 1, 1);
-  return { found, spent: steps > budget };
+  return { found, spent: steps > budget, steps };
+}
+
+/**
+ * What the plain rules settle, without trying anything out. They look at the
+ * sides between cells, and each round uses what the rounds before settled: the
+ * path crosses two sides of a cell (one of the first and the last number), it
+ * never closes a loop, and no piece of it joins numbers that do not follow each
+ * other, or 1 and the last number while cells are left.
+ */
+export function settle(d: TrailData): {
+  /** The path from 1 on, as far as it is settled. */
+  path: Cell[];
+  rounds: number;
+  /** The sides that stay open. */
+  open: number;
+} {
+  const { w, h, clues } = d;
+  const clue = new Map(clues.map((c) => [c.y * w + c.x, c.n]));
+  /** The two cells of each side that no wall blocks. */
+  const sides: [number, number][] = [];
+  for (let i = 0; i < w * h; i++) {
+    const at: Cell = [i % w, Math.floor(i / w)];
+    const right: Cell = [at[0] + 1, at[1]];
+    const down: Cell = [at[0], at[1] + 1];
+    if (right[0] < w && !blocked(d, at, right)) sides.push([i, i + 1]);
+    if (down[1] < h && !blocked(d, at, down)) sides.push([i, i + w]);
+  }
+  /** Whether the path crosses each side; undefined: open. */
+  const crossed: (boolean | undefined)[] = sides.map(() => undefined);
+  const around = Array.from({ length: w * h }, (_, i) =>
+    [...sides.keys()].filter((s) => sides[s]?.includes(i)),
+  );
+
+  /** The piece that ends in cell `i`, from there on. */
+  const pieceFrom = (i: number): number[] => {
+    const piece = [i];
+    for (const at of piece)
+      for (const s of around[at] ?? []) {
+        const to = sides[s]?.find((j) => j !== at) as number;
+        if (crossed[s] && !piece.includes(to)) piece.push(to);
+      }
+    return piece;
+  };
+  const mayCross = ([a, b]: [number, number]): boolean => {
+    const [from, to] = [pieceFrom(a), pieceFrom(b)];
+    if (from.includes(b)) return false;
+    const met = [...from.reverse(), ...to].flatMap((i) => clue.get(i) ?? []);
+    const step = (met[1] ?? 0) - (met[0] ?? 0);
+    return (
+      met.length < 2 ||
+      (Math.abs(step) === 1 &&
+        met.every((n, k) => k === 0 || n - (met[k - 1] as number) === step) &&
+        (met.length < clues.length || from.length + to.length === w * h))
+    );
+  };
+
+  for (let rounds = 0; ; rounds++) {
+    const news: (readonly [side: number, crossed: boolean])[] = [];
+    for (const [i, all] of around.entries()) {
+      const n = clue.get(i);
+      const wanted = n === 1 || n === clues.length ? 1 : 2;
+      const open = all.filter((s) => crossed[s] === undefined);
+      const left = wanted - all.filter((s) => crossed[s]).length;
+      if (left === 0) news.push(...open.map((s) => [s, false] as const));
+      else if (left === open.length)
+        news.push(...open.map((s) => [s, true] as const));
+    }
+    for (const [s, side] of sides.entries())
+      if (crossed[s] === undefined && !mayCross(side)) news.push([s, false]);
+    if (news.length === 0) {
+      const start = [...clue].find(([, n]) => n === 1)?.[0] as number;
+      return {
+        path: pieceFrom(start).map((i): Cell => [i % w, Math.floor(i / w)]),
+        rounds,
+        open: crossed.filter((c) => c === undefined).length,
+      };
+    }
+    for (const [s, c] of news) crossed[s] = c;
+  }
+}
+
+/** Whether the plain rules alone (see `settle`) draw the whole path. */
+export function direct(data: unknown): boolean {
+  if (levelProblem(data) !== undefined) return false;
+  const d = data as TrailData;
+  return check(d, settle(d).path).ok;
 }
 
 /**
