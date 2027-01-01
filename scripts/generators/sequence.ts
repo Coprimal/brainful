@@ -198,7 +198,7 @@ function drawn(draw: Draw, kind: Kind, n: number, most: number): Numbers {
 const isUp = ({ shown }: Row): boolean => shown[1] > shown[0];
 
 /** A generator for one batch: it gives no row twice and none it is told of. */
-export function makeSequence(): Generator {
+export function maker(): Generator {
   /** The rows of all boards so far, given out or told of. */
   const used = new Set<string>();
   /** The easy ones among those told of. */
