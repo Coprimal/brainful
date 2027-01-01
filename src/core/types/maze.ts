@@ -4,7 +4,10 @@ import { type Exam, relabel, TURNS, turnRows } from "../vary.ts";
 import type { VerifyResult } from "./common.ts";
 import type * as sim from "./maze-sim.ts";
 import {
+  beside,
   check,
+  DIRS,
+  type Dir,
   DOORS,
   KEYS,
   levelProblem,
@@ -70,6 +73,35 @@ export function solution(data: unknown): MazeSubmission | null {
   const maze = parseMaze(data);
   const moves = maze && shortestWalk(maze);
   return moves === null ? null : { moves };
+}
+
+/** A wrong way is seen to be one at a glance: it goes no deeper than this. */
+const GLANCE = 3;
+
+/**
+ * Whether no wrong way has to be followed to see that it is one: no keys, no
+ * doors, and no cell one can get to is far from the shortest walk.
+ */
+export function direct(data: unknown): boolean {
+  const maze = parseMaze(data);
+  if (!maze || [...maze.key, ...maze.door].some((k) => k >= 0)) return false;
+  const next = (at: number, dir: Dir) => beside(maze.w, maze.h, at, dir);
+  let at = maze.start;
+  // How far each cell is from the walk.
+  const far = new Map([[at, 0]]);
+  for (const dir of (shortestWalk(maze) ?? "") as Iterable<Dir>) {
+    at = next(at, dir);
+    far.set(at, 0);
+  }
+  // The loop also walks what it adds.
+  for (const [from, steps] of far) {
+    if (steps > GLANCE) return false;
+    for (const dir of DIRS) {
+      const to = next(from, dir);
+      if (to >= 0 && !maze.walls[to] && !far.has(to)) far.set(to, steps + 1);
+    }
+  }
+  return true;
 }
 
 export const exam: Exam = {

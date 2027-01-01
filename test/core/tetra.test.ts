@@ -3,6 +3,7 @@ import e01 from "../../levels/tetra/te-e01.json";
 import h01 from "../../levels/tetra/te-h01.json";
 import h02 from "../../levels/tetra/te-h02.json";
 import m01 from "../../levels/tetra/te-m01.json";
+import { maker } from "../../scripts/generators/tetra.ts";
 import {
   backOf,
   isSolved,
@@ -67,9 +68,18 @@ describe("tetra verify", () => {
     expect(ok(Array(16).fill("0r+"))).toBe(false);
   });
 
-  it("is easy when one turn is left", () => {
+  it("is easy up to three turns, one of them a row at most", () => {
+    expect(LEVELS.map(({ data }) => direct(data))).toEqual([
+      true,
+      false,
+      false,
+      false,
+    ]);
     expect(direct(level("3b+").data)).toBe(true);
-    expect(direct(level("3b+", "0t+").data)).toBe(false);
+    expect(direct(level("3b+", "0t+").data)).toBe(true);
+    expect(direct(level("3b+", "0t+", "1t-").data)).toBe(true);
+    expect(direct(level("3b+", "0r+").data)).toBe(false);
+    expect(direct(level("3b+", "0t+", "1t-", "2t-").data)).toBe(false);
   });
 });
 
@@ -111,6 +121,37 @@ describe("tetra turns", () => {
       return edge.length / 12;
     });
     expect(found).toEqual(counts);
+  });
+});
+
+describe("tetra boards", () => {
+  const { same, pool } = maker();
+
+  it("are few up to three turns away", () => {
+    let mixes: string[][] = [[]];
+    const met = new Set([same({ mix: [] })]);
+    const counts = [1, 2, 3].map(() => {
+      const next = new Map<string, string[]>();
+      for (const mix of mixes)
+        for (const turn of NAMES) {
+          const name = same({ mix: [...mix, turn] });
+          if (!met.has(name)) next.set(name, [...mix, turn]);
+        }
+      for (const name of next.keys()) met.add(name);
+      mixes = [...next.values()];
+      return mixes.length;
+    });
+    expect(counts).toEqual([4, 15, 76]);
+  });
+
+  it("are the same when the pyramid stands differently or has other colors", () => {
+    const board = same({ mix: ["0r+", "1t+"] });
+    expect(same({ mix: ["1r+", "0t+"] })).toBe(board);
+    expect(same({ mix: ["0r+", "0t+"] })).not.toBe(board);
+  });
+
+  it("give 35 easy and 60 medium levels", () => {
+    expect(pool?.()).toEqual({ "easy boards": 35, "medium boards": 60 });
   });
 });
 

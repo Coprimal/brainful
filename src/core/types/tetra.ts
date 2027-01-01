@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { after, check, isSolved, MAX_TURNS } from "../layers.ts";
+import { after, check, MAX_TURNS } from "../layers.ts";
 import type { Level } from "../level.ts";
 import type { VerifyResult } from "./common.ts";
 import {
@@ -52,11 +52,47 @@ export function solution(data: unknown): TetraSubmission | null {
   return { moves: wayHome(startOf(data as TetraData)) };
 }
 
-/** Easy: one turn away. */
+/** On each side the stickers of its most common color, added up. */
+export function rightOf(s: string): number {
+  const counts = PYRAMID.sideOf.reduce<Record<string, number>[]>(
+    (sides, side, i) => {
+      sides[side] ??= {};
+      sides[side][s[i]] = (sides[side][s[i]] ?? 0) + 1;
+      return sides;
+    },
+    [],
+  );
+  return counts.reduce(
+    (sum, side) => sum + Math.max(...Object.values(side)),
+    0,
+  );
+}
+
+/** The most turns of an easy level, and how many of them may turn a row. */
+const DIRECT = { turns: 3, rows: 1 };
+
+/**
+ * Easy: at most one row to turn, the rest twisted tips, and whoever always
+ * turns what puts the most stickers right gets home on a shortest way.
+ */
 export function direct(data: unknown): boolean {
   if (levelProblem(data)) return false;
   const s = startOf(data as TetraData);
-  return [...PYRAMID.turns.keys()].some((m) =>
-    isSolved(PYRAMID, after(PYRAMID, s, m)),
+  const way = wayHome(s);
+  const rows = way.filter((turn) => turn[1] !== "t").length;
+  return (
+    way.length <= DIRECT.turns &&
+    rows <= DIRECT.rows &&
+    leadsHome(s, way.length)
   );
+}
+
+/** Whether each best turn is on a shortest way, which has `left` turns. */
+function leadsHome(s: string, left: number): boolean {
+  if (left === 0) return true;
+  const ends = [...PYRAMID.turns.keys()].map((m) => after(PYRAMID, s, m));
+  const most = Math.max(...ends.map(rightOf));
+  return ends
+    .filter((q) => rightOf(q) === most)
+    .every((q) => wayHome(q).length === left - 1 && leadsHome(q, left - 1));
 }

@@ -3,6 +3,7 @@ import e01 from "../../levels/faces/fc-e01.json";
 import h01 from "../../levels/faces/fc-h01.json";
 import h02 from "../../levels/faces/fc-h02.json";
 import m01 from "../../levels/faces/fc-m01.json";
+import { maker } from "../../scripts/generators/faces.ts";
 import { quarterTurn } from "../../src/core/iso.ts";
 import {
   backOf,
@@ -79,9 +80,18 @@ describe("faces verify", () => {
     expect(ok(3, Array(9).fill("z1+"))).toBe(false);
   });
 
-  it("is easy when one turn is left", () => {
+  it("is easy when one turn is left, or two about one axis", () => {
+    expect(LEVELS.map(({ data }) => direct(data))).toEqual([
+      true,
+      false,
+      false,
+      false,
+    ]);
     expect(direct(level(2, "z1+").data)).toBe(true);
+    expect(direct(level(2, "z1+", "z1+").data)).toBe(true);
+    expect(direct(level(3, "z0+", "z1-").data)).toBe(true);
     expect(direct(level(2, "z1+", "x1+").data)).toBe(false);
+    expect(direct(level(3, "z0+", "x1-").data)).toBe(false);
   });
 });
 
@@ -149,6 +159,55 @@ describe("faces turns", () => {
       return edge.length / 24;
     });
     expect(found).toEqual(counts);
+  });
+});
+
+describe("faces boards", () => {
+  const { same, pool } = maker();
+  /** The cubes so many turns away at least, however they lie and are colored. */
+  const boardsOf = (size: number, far: number) => {
+    const turns = namesOf(cubeOf(size));
+    let mixes: string[][] = [[]];
+    const met = new Set([same({ size, mix: [] })]);
+    for (let n = 1; n <= far; n++) {
+      const next = new Map<string, string[]>();
+      for (const mix of mixes)
+        for (const turn of turns) {
+          const more = [...mix, turn];
+          const name = same({ size, mix: more });
+          if (!met.has(name)) next.set(name, more);
+        }
+      for (const name of next.keys()) met.add(name);
+      mixes = [...next.values()];
+    }
+    return mixes;
+  };
+
+  it.each([
+    [2, 2, 5, 12],
+    [3, 3, 15, 144],
+  ])("are few up to three turns away, size %i", (size, one, two, three) => {
+    expect([1, 2, 3].map((far) => boardsOf(size, far).length)).toEqual([
+      one,
+      two,
+      three,
+    ]);
+  });
+
+  it("are the same when the cube lies differently or has other colors", () => {
+    // Mixed the same way from the other end of the axis.
+    const board = same({ size: 3, mix: ["x0+", "y1+"] });
+    expect(same({ size: 3, mix: ["x2-", "y1+"] })).toBe(board);
+    expect(same({ size: 3, mix: ["y0+", "z1+"] })).toBe(board);
+    expect(same({ size: 3, mix: ["x1+", "y0+"] })).not.toBe(board);
+  });
+
+  it("give 12 easy and 57 medium levels", () => {
+    expect(pool?.()).toEqual({
+      "easy boards": 12,
+      "medium boards": 57,
+      "of them 3x3x3 with three turns": 32,
+    });
   });
 });
 

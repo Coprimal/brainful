@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
+import e01 from "../../levels/push/p-e01.json";
+import h01 from "../../levels/push/p-h01.json";
+import m01 from "../../levels/push/p-m01.json";
 import type { Level } from "../../src/core/level.ts";
-import { schema, solution, verify } from "../../src/core/types/push.ts";
+import { direct, schema, solution, verify } from "../../src/core/types/push.ts";
 import {
   type Board,
   levelProblem,
@@ -8,7 +11,11 @@ import {
   startOf,
   step,
 } from "../../src/core/types/push-sim.ts";
-import { SOLVE_BUDGET, solve } from "../../src/core/types/push-solve.ts";
+import {
+  positionsOf,
+  SOLVE_BUDGET,
+  solve,
+} from "../../src/core/types/push-solve.ts";
 
 // Maps written here only, never a real level's.
 //
@@ -155,5 +162,45 @@ describe("push solve", () => {
       kind: "found",
       moves: "",
     });
+  });
+});
+
+describe("push direct", () => {
+  it("holds for the easy level, not for the medium and the hard one", () => {
+    expect([e01, m01, h01].map(({ data }) => direct(data))).toEqual([
+      true,
+      false,
+      false,
+    ]);
+  });
+
+  it("does not hold when a push toward the spot leads nowhere", () => {
+    expect(direct({ rows: ["    ", " B  ", "    ", "  .@"] })).toBe(true);
+    // Pushed right first, the crate stands over the wall.
+    const rows = ["    ", " B  ", "  # ", "  .@"];
+    expect(solution({ rows })).not.toBeNull();
+    expect(direct({ rows })).toBe(false);
+  });
+
+  it("does not hold when a crate has to go away from the spots first", () => {
+    const rows = ["    ", "#B#.", "    ", "  @ "];
+    expect(solution({ rows })).not.toBeNull();
+    expect(direct({ rows })).toBe(false);
+  });
+
+  it("takes two crates at most", () => {
+    const rows = ["@B. ", " B. ", " B. "];
+    expect(solution({ rows })).not.toBeNull();
+    expect(direct({ rows })).toBe(false);
+  });
+});
+
+describe("push positions", () => {
+  it("counts them up to the budget, not beyond a solved one", () => {
+    // One crate in a corridor: at the start, then home.
+    expect(positionsOf(board("@B."))).toBe(2);
+    expect(positionsOf(board("@B."), 1)).toBeNull();
+    // The start, either crate home, both home.
+    expect(positionsOf(board(...TWO))).toBe(4);
   });
 });

@@ -4,7 +4,7 @@ import h01 from "../../levels/maze/m-h01.json";
 import m01 from "../../levels/maze/m-m01.json";
 import { canonical } from "../../src/core/canonical.ts";
 import type { Level } from "../../src/core/level.ts";
-import { schema, solution, verify } from "../../src/core/types/maze.ts";
+import { direct, schema, solution, verify } from "../../src/core/types/maze.ts";
 import { levelProblem, parseMaze } from "../../src/core/types/maze-sim.ts";
 
 // Maps written here only, never a real level's.
@@ -67,6 +67,30 @@ describe("maze verify", () => {
         reason: "invalid-level",
       });
     }
+  });
+});
+
+describe("maze direct", () => {
+  it("holds for the easy level, not for the medium and the hard one", () => {
+    expect([e01, m01, h01].map(({ data }) => direct(data))).toEqual([
+      true,
+      false,
+      false,
+    ]);
+  });
+
+  it("takes a wrong way of three steps, not one of four", () => {
+    expect(direct({ rows: ["S..E", ".###", ".###", ".###"] })).toBe(true);
+    expect(direct({ rows: ["S..E", ".###", ".###", ".###", ".###"] })).toBe(
+      false,
+    );
+    // Cells no one can get to are no way at all.
+    expect(direct({ rows: ["SE#....."] })).toBe(true);
+  });
+
+  it("takes no key and no door, however small the map", () => {
+    expect(direct({ rows: ["SaE"] })).toBe(false);
+    expect(direct({ rows: ["SaAE"] })).toBe(false);
   });
 });
 

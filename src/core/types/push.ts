@@ -12,7 +12,7 @@ import {
   parseBoard,
   startOf,
 } from "./push-sim.ts";
-import { SOLVE_BUDGET, solve } from "./push-solve.ts";
+import { goesStraightHome, SOLVE_BUDGET, solve } from "./push-solve.ts";
 
 // The schema side of the push type (Crates). The rules themselves (the map
 // parser, the level guard, one step, the replay) live in push-sim.ts and the
@@ -69,6 +69,22 @@ export function solution(data: unknown): PushSubmission | null {
   if (!board) return null;
   const r = solve(board, startOf(board), SOLVE_BUDGET);
   return r.kind === "found" ? { moves: r.moves } : null;
+}
+
+/** The most crates of an easy level. */
+const DIRECT_CRATES = 2;
+
+/**
+ * Whether no push has to be thought over: few crates, and whoever only brings
+ * them nearer to the spots gets them home.
+ */
+export function direct(data: unknown): boolean {
+  const board = parseBoard(data);
+  return (
+    board !== null &&
+    board.crates.length <= DIRECT_CRATES &&
+    goesStraightHome(board)
+  );
 }
 
 export const exam: Exam = {

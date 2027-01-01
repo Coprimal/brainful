@@ -57,10 +57,22 @@ export function solution(data: unknown): FacesSubmission | null {
   return moves && { moves };
 }
 
-/** Easy: one turn away. */
+/**
+ * Easy: one turn away, or two about the same axis, where only the layers of that
+ * axis are out of line.
+ */
 export function direct(data: unknown): boolean {
   if (levelProblem(data)) return false;
   const cube = cubeOf((data as FacesData).size);
+  const turns = [...cube.turns.keys()];
   const s = startOf(data as FacesData);
-  return [...cube.turns.keys()].some((m) => isSolved(cube, after(cube, s, m)));
+  return turns.some((first) => {
+    const next = after(cube, s, first);
+    return (
+      isSolved(cube, next) ||
+      turns.some(
+        (m) => m[0] === first[0] && isSolved(cube, after(cube, next, m)),
+      )
+    );
+  });
 }
