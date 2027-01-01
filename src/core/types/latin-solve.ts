@@ -6,13 +6,25 @@ import { EMPTY, levelProblem, signCells } from "./latin-sim.ts";
 
 const BUDGET = 200_000;
 
-type Search = { found: number; spent: boolean; first: string[] | null };
+type Search = {
+  found: number;
+  spent: boolean;
+  first: string[] | null;
+  /** Numbers tried where no cell had only one left. */
+  branches: number;
+};
 
 const lowest = (mask: number) => 31 - Math.clz32(mask & -mask);
 const highest = (mask: number) => 31 - Math.clz32(mask);
 
-/** Search for up to `limit` solutions; keeps the first one. */
-function search(d: LatinData, limit: number): Search {
+const count = (mask: number) => {
+  let size = 0;
+  for (let b = mask; b; b &= b - 1) size++;
+  return size;
+};
+
+/** The cells of a level (0 empty) and the numbers that each can still take. */
+function boardOf(d: LatinData) {
   const { n } = d;
   const all = (1 << (n + 1)) - 2; // bits 1..n
   const cells = d.givens.flatMap((row) =>
@@ -55,7 +67,22 @@ function search(d: LatinData, limit: number): Search {
     return mask;
   };
 
+  /** Writes `v` into the empty cell `i`; 0 empties it again. */
+  const put = (i: number, v: number) => {
+    const bit = 1 << (v || cells[i]);
+    rowUsed[Math.floor(i / n)] ^= bit;
+    colUsed[i % n] ^= bit;
+    cells[i] = v;
+  };
+  return { cells, open, put };
+}
+
+/** Search for up to `limit` solutions; keeps the first one. */
+function search(d: LatinData, limit: number): Search {
+  const { n } = d;
+  const { cells, open, put } = boardOf(d);
   let steps = 0;
+  let branches = 0;
   let found = 0;
   let first: string[] | null = null;
   const go = (): void => {
@@ -66,8 +93,7 @@ function search(d: LatinData, limit: number): Search {
     for (let i = 0; i < cells.length; i++) {
       if (cells[i]) continue;
       const m = open(i);
-      let size = 0;
-      for (let b = m; b; b &= b - 1) size++;
+      const size = count(m);
       if (size === 0) return;
       if (size < fewest) {
         fewest = size;
@@ -82,23 +108,53 @@ function search(d: LatinData, limit: number): Search {
       );
       return;
     }
-    const r = Math.floor(at / n);
-    const c = at % n;
     for (let v = 1; v <= n; v++) {
-      const bit = 1 << v;
-      if (!(mask & bit)) continue;
-      cells[at] = v;
-      rowUsed[r] |= bit;
-      colUsed[c] |= bit;
+      if (!(mask & (1 << v))) continue;
+      if (fewest > 1) branches++;
+      put(at, v);
       go();
-      rowUsed[r] &= ~bit;
-      colUsed[c] &= ~bit;
-      cells[at] = 0;
+      put(at, 0);
       if (found >= limit || steps > BUDGET) return;
     }
   };
   go();
-  return { found, spent: steps > BUDGET, first };
+  return { found, spent: steps > BUDGET, first, branches };
+}
+
+/**
+ * Fills the cells that have one number left, round by round, each round from
+ * the board that the last one left. `filled` when that fills the whole board.
+ */
+function singles(d: LatinData): { filled: boolean; rounds: number } {
+  const { cells, open, put } = boardOf(d);
+  for (let rounds = 0; ; rounds++) {
+    const forced = cells.flatMap((v, i) => {
+      const mask = v ? 0 : open(i);
+      return count(mask) === 1 ? [{ i, v: lowest(mask) }] : [];
+    });
+    if (forced.length === 0) {
+      return { filled: !cells.includes(0), rounds };
+    }
+    // Two cells of a board without a solution may want the same number.
+    for (const { i, v } of forced) {
+      if (!(open(i) & (1 << v))) return { filled: false, rounds };
+      put(i, v);
+    }
+  }
+}
+
+/** Whether cells with one number left, signs counted, fill the whole board. */
+export function direct(data: unknown): boolean {
+  if (levelProblem(data) !== undefined) return false;
+  return singles(data as LatinData).filled;
+}
+
+/**
+ * How much work a level with one solution takes: the `rounds` of cells with
+ * one number left, and the `branches` that proving the solution needs.
+ */
+export function work(data: LatinData): { rounds: number; branches: number } {
+  return { rounds: singles(data).rounds, branches: search(data, 2).branches };
 }
 
 /**

@@ -6,7 +6,7 @@ import { check, levelProblem, MAX_N, MIN_N } from "./balance-sim.ts";
 import { solve } from "./balance-solve.ts";
 import type { VerifyResult } from "./common.ts";
 
-export { unique } from "./balance-solve.ts";
+export { direct, unique } from "./balance-solve.ts";
 
 // The schema side of the balance type. The rules live in balance-sim.ts
 // without zod; `levelProblem` and `check` stay the authority.

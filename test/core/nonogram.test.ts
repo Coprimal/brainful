@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
+import e01 from "../../levels/nonogram/n-e01.json";
+import h01 from "../../levels/nonogram/n-h01.json";
 import type { Level } from "../../src/core/level.ts";
 import {
+  byLines,
+  direct,
   schema,
   submissionSchema,
   unique,
@@ -230,6 +234,35 @@ describe("nonogram level data", () => {
       ok: false,
       reason: "clue-mismatch",
     });
+  });
+});
+
+describe("nonogram direct", () => {
+  it("is direct when a small board fills line by line", () => {
+    expect(direct(e01.data)).toBe(true);
+    // One solution, but no line by itself tells anything.
+    const guess = {
+      w: 4,
+      h: 4,
+      rows: [[1], [1], [2], [2]],
+      cols: [[1, 1], [1], [1], [2]],
+    };
+    expect(unique(guess)).toBe("unique");
+    expect(byLines(guess)).toEqual({ passes: 0, open: 16, clash: false });
+    expect(direct(guess)).toBe(false);
+    // Totals that agree, but no picture: the lines run into each other.
+    const none = {
+      w: 5,
+      h: 5,
+      rows: [[2, 1], [5], [2], [4], [3]],
+      cols: [[2, 1], [2], [4], [5], [1, 2]],
+    };
+    expect(unique(none)).toBe("none");
+    expect(byLines(none).clash).toBe(true);
+    expect(direct(none)).toBe(false);
+    // Line by line too, but too large to be easy.
+    expect(byLines(h01.data).open).toBe(0);
+    expect(direct(h01.data)).toBe(false);
   });
 });
 

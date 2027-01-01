@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
+import e01 from "../../levels/latin/q-e01.json";
+import m01 from "../../levels/latin/q-m01.json";
 import type { Level } from "../../src/core/level.ts";
-import { schema, unique, verify } from "../../src/core/types/latin.ts";
+import { direct, schema, unique, verify } from "../../src/core/types/latin.ts";
 import {
   check,
   type LatinData,
@@ -116,5 +118,17 @@ describe("latin levels", () => {
       seen.add(want);
     }
     expect([...seen].sort()).toEqual(["multiple", "none", "unique"]);
+  });
+});
+
+describe("latin direct", () => {
+  it("is direct when cells with one number left fill the board", () => {
+    expect(direct(e01.data)).toBe(true);
+    // One solution, but it takes trying a number.
+    expect(unique(m01.data)).toBe("unique");
+    expect(direct(m01.data)).toBe(false);
+    expect(direct({ n: 4, givens: Array(4).fill("...."), signs: [] })).toBe(
+      false,
+    );
   });
 });

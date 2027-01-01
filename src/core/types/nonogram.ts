@@ -5,7 +5,7 @@ import type { VerifyResult } from "./common.ts";
 import type * as sim from "./nonogram-sim.ts";
 import { check, levelProblem, MAX_SIZE, MIN_SIZE } from "./nonogram-sim.ts";
 
-import { solve } from "./nonogram-solve.ts";
+import { solve, solveLine } from "./nonogram-solve.ts";
 
 export { rate } from "./nonogram-rate.ts";
 export { another, unique } from "./nonogram-solve.ts";
@@ -69,6 +69,64 @@ export function verify(level: Level, submission: unknown): VerifyResult {
 export function solution(data: unknown): NonogramSubmission | null {
   const grid = solve(data);
   return grid ? { grid } : null;
+}
+
+/** Line by line also fills larger boards, which take too long to be easy. */
+const DIRECT_SIZE = 5;
+
+/**
+ * Solves each row and column by itself, over and over, until nothing changes:
+ * the `passes` over all lines that filled a cell or ruled one out, and the
+ * cells still `open` then. `clash` when a line can no longer show its numbers.
+ * `tried` is a cell (row by row) that is filled or ruled out before.
+ */
+export function byLines(
+  { w, h, rows, cols }: NonogramData,
+  tried?: { cell: number; filled: boolean },
+): { passes: number; open: number; clash: boolean } {
+  const cells = new Array<number>(w * h).fill(-1);
+  if (tried) cells[tried.cell] = tried.filled ? 1 : 0;
+  const lines = [
+    ...rows.map((clue, y) => ({
+      clue,
+      at: Array.from({ length: w }, (_, x) => y * w + x),
+    })),
+    ...cols.map((clue, x) => ({
+      clue,
+      at: Array.from({ length: h }, (_, y) => y * w + x),
+    })),
+  ];
+  let passes = 0;
+  let clash = false;
+  for (let changed = true; changed && !clash; ) {
+    changed = false;
+    for (const { clue, at } of lines) {
+      const solved = solveLine(
+        at.map((i) => cells[i]),
+        clue,
+      );
+      if (!solved) {
+        clash = true;
+        break;
+      }
+      for (const [k, v] of solved.entries()) {
+        if (cells[at[k]] === v) continue;
+        cells[at[k]] = v;
+        changed = true;
+      }
+    }
+    if (changed) passes++;
+  }
+  return { passes, open: cells.filter((v) => v === -1).length, clash };
+}
+
+/** A small board that the lines fill one by one. */
+export function direct(data: unknown): boolean {
+  if (levelProblem(data) !== undefined) return false;
+  const d = data as NonogramData;
+  if (d.w > DIRECT_SIZE || d.h > DIRECT_SIZE) return false;
+  const { open, clash } = byLines(d);
+  return open === 0 && !clash;
 }
 
 /** Each clue read from its line's other end. */
