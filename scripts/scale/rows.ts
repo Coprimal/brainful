@@ -22,7 +22,7 @@ import { earnedOf, solveEntries } from "../../src/core/economy/solve.ts";
 import type { Level, LevelEntry } from "../../src/core/level.ts";
 import { isGenerated } from "../../src/core/level-id.ts";
 import { registry } from "../../src/core/registry.ts";
-import { monthOf, ownOf, siteOf } from "../../src/core/site.ts";
+import { monthOf, type Own, ownOf, siteOf } from "../../src/core/site.ts";
 import { fitLevels } from "../../src/core/skill.ts";
 
 // ---- the inputs --------------------------------------------------------------
@@ -247,7 +247,39 @@ function refit(all: readonly Entry[], totals: Inputs["counts"]): string[] {
   return [...types].map(([, fit]) => JSON.stringify(fit));
 }
 
-/** `compare` of `watchBadges` in src/client/badges/unlock.ts. */
+/** `ownFor` of src/client/level/site.ts, answered as src/worker/site.ts does. */
+function ownFor(
+  levels: readonly Entry[],
+  { solves, daySolves, hearts }: Player,
+): Own {
+  const ids = new Set([
+    ...Object.keys(solves),
+    ...Object.values(daySolves).flat(),
+    ...hearts,
+  ]);
+  const days = Object.keys(daySolves);
+  return ownOf(byId(levels), levels, [...ids], days, DAY);
+}
+
+const heldOwn = new WeakMap<readonly Entry[], WeakMap<Player, Own>>();
+
+/**
+ * What a page holds of the player's own levels (`useOwn` of
+ * src/client/level/useSite.ts). It gets them by a request: here the first call
+ * for a list and a player makes them, and is no work of the page.
+ */
+function ownHeld(levels: readonly Entry[], player: Player): Own {
+  const players = heldOwn.get(levels) ?? new WeakMap<Player, Own>();
+  heldOwn.set(levels, players);
+  const own = players.get(player) ?? ownFor(levels, player);
+  players.set(player, own);
+  return own;
+}
+
+/**
+ * `compare` of `watchBadges` in src/client/badges/unlock.ts, once it has the own
+ * levels of both games.
+ */
 function unlocked(from: PlayerState, to: PlayerState): string[] {
   const has = (state: PlayerState) =>
     badgeCounts(state, TYPES).filter((b) => b.count >= b.badge.goal);
@@ -264,8 +296,14 @@ const TYPES = Object.keys(registry);
 /** The player as the badges take them. */
 const stateOf = (
   { solves, daySolves, ledger, hearts, shares }: Player,
-  levels: readonly Entry[],
+  levels: readonly LevelEntry[],
 ) => ({ solves, daySolves, ledger, hearts, shares, levels, today: DAY });
+
+/** The same on a page, which has only the player's own levels and picks. */
+const pageStateOf = (player: Player, { levels, picks }: Own) => ({
+  ...stateOf(player, levels),
+  picks,
+});
 
 /** The ids of the day's, the trio's, the week's and the month's picks. */
 const picksOf = (levels: readonly Entry[], day: string) =>
@@ -359,7 +397,7 @@ export const rows: Readonly<Record<string, Row>> = {
 
   // The player has just sent a challenge: any change of the game costs as much.
   "badges.watch": row(["levels", "p365"], ({ levels, p365 }) => {
-    const from = stateOf(p365, levels);
+    const from = pageStateOf(p365, ownHeld(levels, p365));
     return {
       unlocked: unlocked(from, { ...from, shares: from.shares + 1 }).join(" "),
     };
@@ -368,7 +406,7 @@ export const rows: Readonly<Record<string, Row>> = {
   // The dialog with all badges (src/client/badges/Badges.tsx), and the counts
   // that say which are earned.
   "badges.latest": row(["levels", "p365"], ({ levels, p365 }) => {
-    const state = stateOf(p365, levels);
+    const state = pageStateOf(p365, ownHeld(levels, p365));
     const earned = badgeCounts(state, TYPES)
       .filter(({ badge, count }) => count >= badge.goal)
       .map(({ badge }) => badge);
@@ -420,14 +458,7 @@ export const rows: Readonly<Record<string, Row>> = {
     return { days: days.length, ids: hashOf(days.map((d) => d.level.id)) };
   }),
   "own.365": row(["levels", "p365"], ({ levels, p365 }) => {
-    const { solves, daySolves, hearts } = p365;
-    const ids = new Set([
-      ...Object.keys(solves),
-      ...Object.values(daySolves).flat(),
-      ...hearts,
-    ]);
-    const days = Object.keys(daySolves);
-    const own = ownOf(byId(levels), levels, [...ids], days, DAY);
+    const own = ownFor(levels, p365);
     const picks = Object.values(own.picks).flatMap(
       ({ daily, trio, week, month }) =>
         [daily, ...trio, week, month].flatMap((id) => id ?? []),

@@ -5,7 +5,7 @@ import { App } from "./app";
 import { celebrate, watchBadges } from "./badges/unlock.ts";
 import { countVisit } from "./count.ts";
 import { copyPlain, startLanguage } from "./i18n";
-import { allLevels } from "./level/data.ts";
+import { ownFor } from "./level/site.ts";
 import { account, game } from "./store/game.ts";
 import { startPrefs } from "./store/prefs.ts";
 import { clientTypes } from "./types/registry.ts";
@@ -28,7 +28,7 @@ startLanguage().then(() => {
       game,
       player: () => account.me()?.id,
       admin: () => !isNoAdmin(),
-      levels: allLevels,
+      own: ownFor,
       types: Object.keys(clientTypes),
       now: Date.now,
       hidden: () => document.hidden,

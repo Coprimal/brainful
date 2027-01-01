@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { watchBadges } from "../../src/client/badges/unlock.ts";
 import type { GameState } from "../../src/client/store/game.ts";
+import { picksOf } from "../../src/core/economy/daily.ts";
 import type { LevelEntry } from "../../src/core/level.ts";
 
 const T = Date.UTC(2026, 2, 10, 12);
@@ -33,6 +34,7 @@ function watch(start = EMPTY) {
     hidden: false,
   };
   const shown: string[][] = [];
+  let asked = 0;
   watchBadges({
     game: {
       state: () => state,
@@ -43,7 +45,13 @@ function watch(start = EMPTY) {
     },
     player: () => at.player,
     admin: () => at.admin,
-    levels: () => Promise.resolve(LEVELS),
+    own: async ({ daySolves }) => {
+      asked++;
+      return {
+        levels: LEVELS,
+        picks: picksOf(LEVELS, Object.keys(daySolves)),
+      };
+    },
     types: ["gems"],
     now: () => T,
     hidden: () => at.hidden,
@@ -54,7 +62,7 @@ function watch(start = EMPTY) {
     listener();
     await vi.runAllTimersAsync();
   };
-  return { at, shown, change };
+  return { at, shown, change, asked: () => asked };
 }
 
 beforeEach(() => {
@@ -97,6 +105,15 @@ describe("unlocked badges", () => {
     expect(shown).toEqual([]);
     await change({ ...HEARTED, shares: 1 });
     expect(shown).toEqual([["first-share"]]);
+  });
+
+  it("asks for nothing when the player changes before the count", async () => {
+    const { at, shown, change, asked } = watch();
+    const hearted = change(HEARTED);
+    at.player = undefined; // signed out within the delay
+    await Promise.all([hearted, change({ ...EMPTY })]);
+    expect(asked()).toBe(0);
+    expect(shown).toEqual([]);
   });
 
   it("celebrates neither for a guest nor in admin mode", async () => {

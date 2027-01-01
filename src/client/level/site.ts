@@ -182,13 +182,17 @@ type Held = {
 let held: Held | undefined;
 
 const OWN_KEY = storeKey("own");
+/** Whose levels these are, as the store says: a player's id, null: a guest. */
+let owner: string | null = null;
 
 /** What is held of `day`, at first from the copy when that is of `day`. */
 function heldOn(day: string): Held {
   if (held?.day === day) return held;
   held = { day, levels: new Map(), picks: new Map(), asking: new Map() };
   const copy = parseJson(readText(OWN_KEY));
-  if (isObject(copy) && copy.day === day && isOwn(copy)) {
+  if (isObject(copy) && copy.owner !== owner) {
+    removeText(OWN_KEY);
+  } else if (isObject(copy) && copy.day === day && isOwn(copy)) {
     const { none } = copy as { none?: unknown };
     if (isListOf(none, isText))
       for (const id of none) held.levels.set(id, null);
@@ -203,6 +207,7 @@ function saveOwn({ day, levels, picks }: Held): void {
   writeText(
     OWN_KEY,
     JSON.stringify({
+      owner,
       day,
       levels: entries.flatMap(([, level]) => level ?? []),
       none: entries.flatMap(([id, level]) => (level ? [] : id)),
@@ -353,6 +358,15 @@ export function forgetOwn(): void {
   held = undefined;
   askedFor = new WeakMap();
   removeText(OWN_KEY);
+}
+
+/**
+ * Whose levels are asked for from now on. A copy of another player's goes at
+ * once: one stays behind when the account's own copy could not be stored.
+ */
+export function setOwner(id: string | null): void {
+  owner = id;
+  heldOn(utcDay(Date.now()));
 }
 
 // ---- for a game -------------------------------------------------------------

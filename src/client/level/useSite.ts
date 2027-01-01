@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { addDays, utcDay } from "../../core/day.ts";
 import type { MonthPicks, Own, Site } from "../../core/site.ts";
 import { isStatus } from "../api.ts";
-import { useGame } from "../store/game.ts";
+import { game as store, useGame } from "../store/game.ts";
 import {
   covers,
   type Game,
@@ -133,6 +133,8 @@ export function useOwn(): {
   const load = () => {
     const asked = current.current;
     if (!asked) return;
+    // Another player's by now: the render with the new game asks.
+    if (asked !== store.state()) return;
     if (latest && covers(latest.own, asked)) return;
     ownFor(asked).then(
       (own) => {

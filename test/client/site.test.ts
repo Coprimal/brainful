@@ -165,6 +165,43 @@ it("asks for a player's own levels only what it does not hold, and takes today's
   ]);
 });
 
+it("keeps the copy of a player's own levels for that player alone", async () => {
+  const copy = () => localStorage.getItem("brainful.own");
+  const openAs = async (id: string | null) => {
+    const page = await open();
+    page.setOwner(id);
+    return page;
+  };
+  await (await openAs("a")).own(["slide-01"], []);
+  asked = [];
+  await (await openAs("a")).own(["slide-01"], []);
+  expect(asked).toEqual([]);
+  for (const next of ["b", null]) {
+    await (await openAs("a")).own(["slide-01"], []);
+    expect(copy()).toContain("slide-01");
+    await openAs(next);
+    expect(copy()).toBeNull();
+  }
+});
+
+it("an answer that comes after the player has changed is not stored", async () => {
+  let arrive = () => {};
+  const held = new Promise<void>((done) => {
+    arrive = done;
+  });
+  wait = () => held;
+  const { forgetOwn, own, setOwner } = await open();
+  setOwner("a");
+  const late = own(["slide-01"], []);
+  forgetOwn();
+  setOwner("b");
+  arrive();
+  expect((await late).levels).toHaveLength(1);
+  expect(localStorage.getItem("brainful.own")).toBeNull();
+  await own(["gems-11"], []);
+  expect(localStorage.getItem("brainful.own")).not.toContain("slide-01");
+});
+
 it("own levels are not handed out before they cover the player's game", async () => {
   const { covers, forgetOwn, heldFor, ownFor } = await open();
   const gameOf = (...ids: string[]) => ({

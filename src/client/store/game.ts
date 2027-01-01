@@ -5,7 +5,7 @@ import type { Earned } from "../../core/economy/solve.ts";
 import type { LevelEntry } from "../../core/level.ts";
 import { api, sleep } from "../api.ts";
 import { translate } from "../i18n";
-import { allLevels } from "../level/data.ts";
+import { forgetOwn, own, setOwner } from "../level/site.ts";
 import { toast } from "../ui/Toast";
 import { ACCOUNT_KEY, createAccount, type Me } from "./account.ts";
 import { createGame } from "./facade.ts";
@@ -95,7 +95,11 @@ function shared<T>(name: string, create: () => T): T {
 
 const store = defaultStore();
 export const guest = shared("guest", () =>
-  createGuest({ store, now: Date.now, levels: allLevels }),
+  createGuest({
+    store,
+    now: Date.now,
+    picks: async (days) => (await own([], days)).picks,
+  }),
 );
 export const account = shared("account", () =>
   createAccount({
@@ -106,6 +110,19 @@ export const account = shared("account", () =>
     onSignedOut: () => toast(translate("session.ended")),
   }),
 );
+
+// The levels held are one player's: gone when another one, or none, is signed
+// in. Not at the account's first answer when it only confirms its copy here.
+const playerId = () => account.me()?.id ?? null;
+let player = playerId();
+setOwner(player);
+account.subscribe(() => {
+  const id = playerId();
+  if (id === player) return;
+  player = id;
+  forgetOwn();
+  setOwner(id);
+});
 
 // Another tab of this browser changed the store.
 addEventListener("storage", (e) => {

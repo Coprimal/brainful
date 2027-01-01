@@ -12,7 +12,7 @@
 // one solve of the clone that only it plays as, and a level that the clone and a
 // guest each open.
 // Exit 1: a page failed, or is over its budget. Exit 2: nothing can be measured.
-import { existsSync } from "node:fs";
+import { existsSync, realpathSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -61,6 +61,8 @@ const LONGEST_MS = 900_000;
  * the badges waits after a change (DELAY_MS of src/client/badges/unlock.ts).
  */
 const QUIET_MS = 2000;
+/** The longest wait for that: a page that is never done fails. */
+const MOST_SETTLE_MS = 120_000;
 /** The site's copy of the list of levels, in localStorage. */
 const COPY = "brainful.levels";
 /** All that it keeps of levels there: with it a load asks for less. */
@@ -217,26 +219,51 @@ async function open(browser: Browser, { state }: Visitor, asked?: Asked) {
   const pending = new Set<Request>();
   const api: string[] = [];
   const problems: string[] = [];
+  /** How often a call was sent, answered or failed. */
+  let news = 0;
   context.on("request", (req) => {
     if (!isApi(req.url())) return;
     countCall();
     api.push(new URL(req.url()).pathname);
     pending.add(req);
+    news++;
   });
-  context.on("requestfinished", (req) => pending.delete(req));
+  context.on("requestfinished", (req) => {
+    if (pending.delete(req)) news++;
+  });
   context.on("requestfailed", (req) => {
-    if (pending.delete(req)) problems.push(`no answer to ${req.url()}`);
+    if (!pending.delete(req)) return;
+    news++;
+    problems.push(`no answer to ${req.url()}`);
   });
   context.on("response", (res) => {
     if (isApi(res.url()) && res.status() >= 400) {
       problems.push(`${res.url()} answers ${res.status()}`);
     }
   });
-  /** Until every call is answered and the page has nothing more to do. */
+  /**
+   * Until every call is answered and the page has nothing more to do: the whole
+   * wait again after each answer, for what comes of it may begin a while later.
+   */
   const settle = async () => {
-    for (let seen = -1; seen !== api.length || pending.size > 0; ) {
-      seen = api.length;
-      await page.evaluate((ms) => window.scaleCheck.quiet(ms), QUIET_MS);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const limit = new Promise<never>((_, fail) => {
+      timer = setTimeout(
+        () => fail(new Error(`never quiet in ${MOST_SETTLE_MS} ms`)),
+        MOST_SETTLE_MS,
+      );
+    });
+    try {
+      for (let seen = -1; seen !== news || pending.size > 0; ) {
+        seen = news;
+        const quiet = page.evaluate(
+          (ms) => window.scaleCheck.quiet(ms),
+          QUIET_MS,
+        );
+        await Promise.race([quiet, limit]);
+      }
+    } finally {
+      clearTimeout(timer);
     }
   };
   return { context, page, api, problems, settle };
@@ -683,28 +710,33 @@ ${machine()}; Chrome ${browser.version()}, CPU slowed down ${SLOWDOWN} times; ${
     problems.push(...judge(name, visitor.who, outcome, limits));
   };
 
-  await warmUp(browser, [
-    "/",
-    "/daily",
-    "/archive",
-    `/type/${TYPE}`,
-    ...(isGuestOnly ? [] : ["/profile"]),
-  ]);
-  for (const visit of GUEST_VISITS) await row(GUEST, visit.name, () => visit);
-  if (!isGuestOnly) {
-    const clone = await signIn(BROWSER_CLONE);
-    const player = await playerVisitor(browser, clone.cookie);
-    for (const visit of PLAYER_VISITS) {
-      await row(player, visit.name, () => visit);
+  try {
+    await warmUp(browser, [
+      "/",
+      "/daily",
+      "/archive",
+      `/type/${TYPE}`,
+      ...(isGuestOnly ? [] : ["/profile"]),
+    ]);
+    for (const visit of GUEST_VISITS) await row(GUEST, visit.name, () => visit);
+    if (!isGuestOnly) {
+      const clone = await signIn(BROWSER_CLONE);
+      const player = await playerVisitor(browser, clone.cookie);
+      for (const visit of PLAYER_VISITS) {
+        await row(player, visit.name, () => visit);
+      }
+      await row(player, SOLVE, () => solveVisit(clone.progress));
     }
-    await row(player, SOLVE, () => solveVisit(clone.progress));
+  } finally {
+    // Also what was found before a step that stops the script.
+    for (const problem of problems) console.error(`${SCRIPT}: ${problem}`);
+    if (problems.length > 0) process.exitCode = 1;
   }
-  for (const problem of problems) console.error(`${SCRIPT}: ${problem}`);
-  if (problems.length > 0) process.exitCode = 1;
 }
 
-// Only when run as a script: its rules can be tried without a page.
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// Only as a script, by any path: its rules can be tried without a page.
+const [, script] = process.argv;
+if (script && realpathSync(script) === fileURLToPath(import.meta.url)) {
   await main().catch((e: unknown) =>
     stop(SCRIPT, e instanceof Error ? (e.stack ?? e.message) : String(e)),
   );

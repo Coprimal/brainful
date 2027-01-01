@@ -4,7 +4,7 @@ import {
   badgeCounts,
   type PlayerState,
 } from "../../core/economy/badges.ts";
-import type { LevelEntry } from "../../core/level.ts";
+import type { Own } from "../../core/site.ts";
 import type { GameState } from "../store/game.ts";
 
 // Which badges a change of the game unlocked, and when to celebrate them:
@@ -20,7 +20,8 @@ type Deps = {
   player(): string | undefined;
   /** In admin mode, or it is not known yet. */
   admin(): boolean;
-  levels(): Promise<readonly LevelEntry[]>;
+  /** The levels of a game and the picks of its days. */
+  own(game: GameState): Promise<Own>;
   types: readonly string[];
   now(): number;
   /** Another tab made the change: that one celebrates. */
@@ -28,20 +29,35 @@ type Deps = {
   show(badges: Badge[]): void;
 };
 
+/** All levels and days of two games: one that shrank has lost some. */
+function both(from: GameState, to: GameState): GameState {
+  const daySolves = { ...from.daySolves };
+  for (const [day, ids] of Object.entries(to.daySolves)) {
+    daySolves[day] = [...(daySolves[day] ?? []), ...ids];
+  }
+  return {
+    ...to,
+    solves: { ...from.solves, ...to.solves },
+    daySolves,
+    hearts: [...from.hearts, ...to.hearts],
+  };
+}
+
 /** From now on, calls `show` with the badges each change unlocks. */
 export function watchBadges(deps: Deps): () => void {
-  const { game, player, admin, levels, types, now, hidden, show } = deps;
+  const { game, player, admin, own, types, now, hidden, show } = deps;
   let before = game.state();
   let owner = player();
   /** Once each: a favorite taken back and given again is no news. */
   const shown = new Set<string>();
 
   async function compare(from: GameState, to: GameState, by: typeof owner) {
-    const all = await levels();
+    const { levels, picks } = await own(both(from, to));
     const has = (state: GameState) => {
       const full: PlayerState = {
         ...state,
-        levels: all,
+        levels,
+        picks,
         today: utcDay(now()),
       };
       return badgeCounts(full, types).filter((b) => b.count >= b.badge.goal);
@@ -66,9 +82,11 @@ export function watchBadges(deps: Deps): () => void {
       return;
     }
     if (from === to || hidden() || !owner || admin()) return;
+    const by = owner;
     // Also keeps the count out of the click that made the change.
     setTimeout(() => {
-      compare(from, to, owner).catch(() => {}); // no level list: no party
+      if (by !== player()) return; // theirs are no longer to be asked for
+      compare(from, to, by).catch(() => {}); // without the levels no party
     }, DELAY_MS);
   });
 }

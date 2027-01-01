@@ -1,4 +1,5 @@
 import { isDay, utcDay } from "../../core/day.ts";
+import type { Picks } from "../../core/economy/daily.ts";
 import {
   archiveSpend,
   balance,
@@ -114,8 +115,8 @@ export type Guest = GameBackend & {
 export function createGuest(deps: {
   store: Store | undefined;
   now(): number;
-  /** Every level, for the daily picks. */
-  levels(): Promise<readonly LevelEntry[]>;
+  /** The picks of these UTC days. */
+  picks(days: readonly string[]): Promise<Picks>;
 }): Guest {
   const { store, now } = deps;
   const listeners = new Set<() => void>();
@@ -149,6 +150,10 @@ export function createGuest(deps: {
     changed();
   }
 
+  /** The picks a solve at `at` needs: of that day and of a past one it is for. */
+  const picksFor = (at: number, dailyDay: string | undefined) =>
+    deps.picks([utcDay(at), ...(dailyDay ? [dailyDay] : [])]);
+
   /** Adds a spend, once: an id already in the ledger is paid for. */
   function spend(row: LedgerEntry, more: Partial<GameData> = {}): SpendResult {
     load();
@@ -175,7 +180,7 @@ export function createGuest(deps: {
     },
 
     async start(level, { dailyDay } = {}) {
-      deps.levels().catch(() => {}); // ready by the time it is solved
+      picksFor(now(), dailyDay).catch(() => {}); // ready by the time it is solved
       const id = `${now().toString(36)}-${Math.random().toString(36).slice(2)}`;
       plays.set(id, { level, dailyDay, extensions: 0 });
       return id;
@@ -187,23 +192,21 @@ export function createGuest(deps: {
       plays.delete(playId);
       const at = now();
       const { id } = play.level;
-      // Without the lists the solve still counts, only not as a daily.
-      const levels = await deps.levels().catch(() => []);
+      load();
+      const dailyDay = data.ledger.some((e) => e.id === "archive")
+        ? play.dailyDay
+        : undefined;
+      // Without the picks the solve still counts, only not as a daily.
+      const picks = await picksFor(at, dailyDay).catch(() => ({}));
       load();
       const hinted = data.ledger.some(
         (e) => e.reason === "hint" && e.levelId === id,
       );
       const rows = solveEntries(
+        { level: play.level, at, hinted, dailyDay },
         {
-          level: play.level,
-          at,
-          hinted,
-          dailyDay: data.ledger.some((e) => e.id === "archive")
-            ? play.dailyDay
-            : undefined,
-        },
-        {
-          levels,
+          levels: [],
+          picks,
           daySolves: data.daySolves,
           ledger: data.ledger,
           solved: Object.hasOwn(data.solves, id),

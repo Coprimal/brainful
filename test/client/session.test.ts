@@ -15,6 +15,7 @@ import {
   type Notice,
 } from "../../src/client/store/session.ts";
 import { utcDay } from "../../src/core/day.ts";
+import { picksOf } from "../../src/core/economy/daily.ts";
 import {
   freezeSpend,
   hintSpend,
@@ -113,7 +114,7 @@ function world() {
     const guest = createGuest({
       store,
       now: () => T,
-      levels: async () => [level],
+      picks: async (days) => picksOf([level], days),
     });
     const account = createAccount({
       store,

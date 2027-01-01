@@ -7,7 +7,7 @@ import { openSignIn } from "../account/SignIn";
 import { useAdmin, useAdminAnswer } from "../admin.ts";
 import { addMessages, useLanguage, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
-import { useLevels } from "../level/useLevels.ts";
+import { useOwn } from "../level/useSite.ts";
 import { useGame, useMe } from "../store/game.ts";
 import { clientType, clientTypes } from "../types/registry.ts";
 import { Button } from "../ui/Button";
@@ -93,18 +93,20 @@ function LockedBadges({ few, invite }: { few?: number; invite: boolean }) {
 function OwnBadges({ few }: { few?: number }) {
   const t = useT();
   const state = useGame();
-  const { levels, failed, retry } = useLevels();
+  const { own, failed, retry } = useOwn();
 
   const admin = useAdmin() && !few;
 
   const today = utcDay(Date.now());
+  const player = {
+    ...state,
+    levels: own?.levels ?? [],
+    picks: own?.picks ?? {},
+    today,
+  };
   const all = useMemo(
-    () =>
-      badgeCounts(
-        { ...state, levels: levels ?? [], today },
-        Object.keys(clientTypes),
-      ),
-    [state, levels, today],
+    () => badgeCounts(player, Object.keys(clientTypes)),
+    [state, own, today],
   );
   const earned = all.filter(({ badge, count }) => count >= badge.goal);
   const next = all.filter(
@@ -118,8 +120,7 @@ function OwnBadges({ few }: { few?: number }) {
   const near = ({ badge, count }: (typeof all)[number]) => count / badge.goal;
   const closest = [...next].sort((a, b) => near(b) - near(a));
   const latest = useMemo(
-    () =>
-      few || !levels ? [] : dated({ ...state, levels, today }, all, LATEST),
+    () => (few || !own ? [] : dated(player, all, LATEST)),
     [few, all],
   );
   const shown = few
@@ -127,10 +128,10 @@ function OwnBadges({ few }: { few?: number }) {
     : [...latest, ...closest].slice(0, LATEST);
   const [open, setOpen] = useState(false);
   return (
-    <section class="profile__part" aria-busy={!levels && !failed}>
+    <section class="profile__part" aria-busy={!own && !failed}>
       <h2 class="section-title">
         {t(few ? "badges.next" : "badges.title")}
-        {levels && (
+        {own && (
           <span class="chip">
             {earned.length}/{all.length}
           </span>
@@ -148,14 +149,14 @@ function OwnBadges({ few }: { few?: number }) {
         <ul
           class="badges"
           data-few={few ? "" : undefined}
-          data-loading={levels ? undefined : ""}
+          data-loading={own ? undefined : ""}
         >
           {shown.map((b) => (
             <BadgeItem key={b.badge.id} {...b} full={admin} />
           ))}
         </ul>
       )}
-      {!few && levels && (
+      {!few && own && (
         <Button
           variant="secondary"
           class="profile__all"
@@ -171,7 +172,7 @@ function OwnBadges({ few }: { few?: number }) {
           onClose={() => setOpen(false)}
         >
           <AllBadges
-            earned={() => dated({ ...state, levels: levels ?? [], today }, all)}
+            earned={() => dated(player, all)}
             next={admin ? all.filter((b) => !earned.includes(b)) : next}
             full={admin}
           />

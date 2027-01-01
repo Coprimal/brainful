@@ -4,13 +4,14 @@ import {
   GUEST_KEY,
   readData,
 } from "../../src/client/store/guest.ts";
-import { puzzleOfDay } from "../../src/core/economy/daily.ts";
+import { picksOf, puzzleOfDay, trio } from "../../src/core/economy/daily.ts";
 import {
   archiveSpend,
   hintSpend,
   solveEarn,
   themeSpend,
 } from "../../src/core/economy/ledger.ts";
+import { TRIO_STARS } from "../../src/core/economy/rules.ts";
 import type { LevelEntry } from "../../src/core/level.ts";
 
 const T = Date.UTC(2026, 2, 10, 12);
@@ -40,10 +41,10 @@ function memory(initial?: unknown) {
 
 function guestOf(
   store: Parameters<typeof createGuest>[0]["store"] = memory(),
-  levels = () => Promise.resolve(LEVELS),
+  picks = (days: readonly string[]) => Promise.resolve(picksOf(LEVELS, days)),
 ) {
   const clock = { now: T };
-  const guest = createGuest({ store, now: () => clock.now, levels });
+  const guest = createGuest({ store, now: () => clock.now, picks });
   const solve = async (level: LevelEntry, dailyDay?: string) =>
     guest.solve(await guest.start(level, { dailyDay }), { x: 1 }, 5000);
   return { guest, clock, solve };
@@ -98,6 +99,16 @@ describe("guest solves", () => {
     });
     const paid = await guestOf(owner).solve(level, past);
     expect(paid.ok && paid.earned.daily).toBeGreaterThan(0);
+  });
+
+  it("pays the trio's bonus with the last of the day's three", async () => {
+    const { solve } = guestOf();
+    const bonus: number[] = [];
+    for (const level of trio(LEVELS, "2026-03-10")) {
+      const solved = await solve(level);
+      bonus.push(solved.ok ? solved.earned.trio : -1);
+    }
+    expect(bonus).toEqual([0, 0, TRIO_STARS]);
   });
 
   it("a hint costs the no-hint star, even one taken in an earlier play", async () => {
