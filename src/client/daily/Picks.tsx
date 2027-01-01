@@ -1,16 +1,10 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { monthStart, utcDay, weekStart } from "../../core/day.ts";
-import {
-  type DaySolves,
-  lookOfDay,
-  puzzleOfDay,
-  puzzleOfMonth,
-  puzzleOfWeek,
-  trio,
-} from "../../core/economy/daily.ts";
+import { type DaySolves, lookOfDay } from "../../core/economy/daily.ts";
 import { DAILY_FACTOR, TRIO_STARS } from "../../core/economy/rules.ts";
 import type { LevelEntry } from "../../core/level.ts";
+import type { SitePicks } from "../../core/site.ts";
 import { addMessages, useT } from "../i18n";
 import { levelCode } from "../level/code.ts";
 import { Stars } from "../level/Hints";
@@ -56,7 +50,8 @@ addMessages({
   },
 });
 
-type Levels = readonly LevelEntry[] | undefined;
+/** Undefined until they are here. */
+type Props = { picks: SitePicks | undefined };
 
 /** The time, brought up to date: a tab left open gets the next day's picks. */
 function useNow() {
@@ -72,7 +67,12 @@ function useNow() {
   }, []);
   return now;
 }
-const useToday = () => utcDay(useNow());
+
+/** As of this render: the next day's picks may come before `useNow` looks. */
+function useToday() {
+  useNow();
+  return utcDay(Date.now());
+}
 
 /** Whether the level was solved on `from` or later. */
 const solvedSince = (daySolves: DaySolves, from: string, id: string) =>
@@ -103,14 +103,14 @@ export function NextDay() {
   );
 }
 
-/** Today's puzzle, large; a shape of the same size until the levels load. */
-export function DayCard({ levels }: { levels: Levels }) {
+/** Today's puzzle, large; a shape of the same size until the picks load. */
+export function DayCard({ picks }: Props) {
   const t = useT();
   const { daySolves, solves } = useGame();
   const today = useToday();
   const playHref = usePlayHref();
-  if (!levels) return <div class="skel day day--wait" aria-busy="true" />;
-  const level = puzzleOfDay(levels, today);
+  if (!picks) return <div class="skel day day--wait" aria-busy="true" />;
+  const level = picks.daily;
   if (!level) return <p class="note">{t("daily.none")}</p>;
   const type = clientType(level.type);
   const Art = type?.art;
@@ -205,11 +205,11 @@ export const PicksWaiting = ({ count }: { count: number }) => (
 );
 
 /** The day's three levels and the bonus for all of them. */
-export function Trio({ levels }: { levels: Levels }) {
+export function Trio({ picks }: Props) {
   const t = useT();
   const { daySolves } = useGame();
   const today = useToday();
-  const three = levels && trio(levels, today);
+  const three = picks?.trio;
   const solved = three?.filter((l) =>
     solvedSince(daySolves, today, l.id),
   ).length;
@@ -245,18 +245,18 @@ export function Trio({ levels }: { levels: Levels }) {
 }
 
 /** The week's and the month's puzzle; each gives a badge. */
-export function LongPicks({ levels }: { levels: Levels }) {
+export function LongPicks({ picks }: Props) {
   const t = useT();
   const { daySolves } = useGame();
   const day = useToday();
-  if (!levels) return <PicksWaiting count={2} />;
-  const picks = [
-    ["daily.week", puzzleOfWeek(levels, day), weekStart(day)],
-    ["daily.month", puzzleOfMonth(levels, day), monthStart(day)],
+  if (!picks) return <PicksWaiting count={2} />;
+  const long = [
+    ["daily.week", picks.week, weekStart(day)],
+    ["daily.month", picks.month, monthStart(day)],
   ] as const;
   return (
     <div class="picks picks--two">
-      {picks.map(
+      {long.map(
         ([label, level, from]) =>
           level && (
             <Pick

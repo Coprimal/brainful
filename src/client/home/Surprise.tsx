@@ -1,4 +1,4 @@
-import type { LevelEntry } from "../../core/level.ts";
+import type { Own, Site } from "../../core/site.ts";
 import { RandomButton } from "../daily/RandomButton";
 import { addMessages, useT } from "../i18n";
 import { PIECE } from "../iq/shape.ts";
@@ -21,9 +21,11 @@ const [Left, Right] = [clientTypes.cubes?.art, clientTypes.bubble?.art];
 
 /** A level at random: a banner of its own. */
 export function Surprise({
-  levels,
+  site,
+  own,
 }: {
-  levels: readonly LevelEntry[] | undefined;
+  site: Site | undefined;
+  own: Own | undefined;
 }) {
   const t = useT();
   return (
@@ -46,7 +48,7 @@ export function Surprise({
         <h2 class="surprise__name">{t("home.random")}</h2>
         <p>{t("home.randomText")}</p>
       </div>
-      <RandomButton levels={levels} variant="secondary" size="md" />
+      <RandomButton site={site} own={own} variant="secondary" size="md" />
     </section>
   );
 }

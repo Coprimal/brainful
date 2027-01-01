@@ -13,7 +13,7 @@ import { Surprise } from "../home/Surprise";
 import { addMessages, useT } from "../i18n";
 import { HomeCard } from "../iq/HomeCard";
 import { LoadFailed } from "../level/LevelList";
-import { useLevels } from "../level/useLevels.ts";
+import { useOwn, useSite } from "../level/useSite.ts";
 import { Icon } from "../ui/Icon";
 
 addMessages({
@@ -33,7 +33,8 @@ addMessages({
  */
 export function Home() {
   const t = useT();
-  const { levels, failed, retry } = useLevels();
+  const { site, failed, retry } = useSite();
+  const { own } = useOwn();
   return (
     <section class="page-body home has-aside">
       <Greeting />
@@ -48,9 +49,9 @@ export function Home() {
                 <NextDay />
               </span>
             </h2>
-            <DayCard levels={levels} />
+            <DayCard picks={site?.picks} />
           </section>
-          <Trio levels={levels} />
+          <Trio picks={site?.picks} />
           <section class="home__part">
             <h2 class="section-title">
               {t("home.more")}
@@ -64,22 +65,22 @@ export function Home() {
               <HomeCard />
             </div>
             <div class="home__long">
-              <LongPicks levels={levels} />
+              <LongPicks picks={site?.picks} />
             </div>
           </section>
-          <Surprise levels={levels} />
+          <Surprise site={site} own={own} />
         </>
       )}
-      <TypeCards levels={levels} />
-      <Favorites levels={levels} />
+      <TypeCards site={site} own={own} />
+      <Favorites own={own} />
       <aside class="aside aside--left">
-        <Progress levels={levels} />
+        <Progress site={site} own={own} />
       </aside>
-      {levels && <Badges few={4} />}
+      {site && <Badges few={4} />}
       <aside class="aside">
         <TopFive />
       </aside>
-      <SiteStats levels={levels} />
+      <SiteStats site={site} />
     </section>
   );
 }

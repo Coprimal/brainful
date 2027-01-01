@@ -1,10 +1,11 @@
 import { useState } from "preact/hooks";
-import type { Difficulty, LevelEntry } from "../../core/level.ts";
+import type { Difficulty } from "../../core/level.ts";
+import type { Own, Site } from "../../core/site.ts";
 import { DayCard, LongPicks, NextDay, Trio } from "../daily/Picks";
-import { RandomButton } from "../daily/RandomButton";
+import { RandomButton, unsolved } from "../daily/RandomButton";
 import { addMessages, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
-import { useLevels } from "../level/useLevels.ts";
+import { useOwn, useSite } from "../level/useSite.ts";
 import { useGame } from "../store/game.ts";
 import { offered, usePrefs } from "../store/prefs.ts";
 import { Icon } from "../ui/Icon";
@@ -34,7 +35,8 @@ addMessages({
 /** /daily: the day's puzzle and trio, the week's, the month's, or any. */
 export function Daily() {
   const t = useT();
-  const { levels, failed, retry } = useLevels();
+  const { site, failed, retry } = useSite();
+  const { own } = useOwn();
   return (
     <section class="page-body daily">
       <TabTitle text={t("daily.title")} />
@@ -46,17 +48,17 @@ export function Daily() {
         <LoadFailed onRetry={retry} />
       ) : (
         <>
-          <DayCard levels={levels} />
+          <DayCard picks={site?.picks} />
           <a class="btn btn--secondary btn--sm daily__archive" href="/archive">
             <Icon name="calendar" size={16} />
             {t("daily.archive")}
           </a>
-          <Trio levels={levels} />
+          <Trio picks={site?.picks} />
           <section class="daily__part">
             <h2 class="section-title">{t("daily.long")}</h2>
-            <LongPicks levels={levels} />
+            <LongPicks picks={site?.picks} />
           </section>
-          <RandomLevel levels={levels} />
+          <RandomLevel site={site} own={own} />
         </>
       )}
     </section>
@@ -64,24 +66,27 @@ export function Daily() {
 }
 
 function RandomLevel({
-  levels,
+  site,
+  own,
 }: {
-  levels: readonly LevelEntry[] | undefined;
+  site: Site | undefined;
+  own: Own | undefined;
 }) {
   const t = useT();
   const { solves } = useGame();
   const all = offered(usePrefs());
   // Only some types have super hard levels: no choice without one.
   const choices = all.filter(
-    (d) => d !== "superhard" || levels?.some((l) => l.difficulty === d),
+    (d) =>
+      d !== "superhard" ||
+      (site && Object.values(site.counts).some((bands) => bands[d])),
   );
   const [asked, setDifficulty] = useState<Difficulty>();
   const difficulty = choices.find((d) => d === asked);
-  const none = levels?.every(
-    (l) =>
-      Object.hasOwn(solves, l.id) ||
-      !(difficulty ? [difficulty] : all).includes(l.difficulty),
-  );
+  const none =
+    site &&
+    own &&
+    unsolved(site, own, solves, difficulty ? [difficulty] : all).length === 0;
   return (
     <section class="daily__part">
       <h2 class="section-title">{t("daily.random")}</h2>
@@ -103,7 +108,7 @@ function RandomLevel({
             ))}
           </div>
         )}
-        <RandomButton levels={levels} difficulty={difficulty} />
+        <RandomButton site={site} own={own} difficulty={difficulty} />
       </div>
     </section>
   );

@@ -40,7 +40,7 @@ function typeFiles(type: string): Promise<LevelEntry[]> {
 let all: Promise<LevelEntry[]> | undefined;
 
 /** Every hand-made level; the same array for the whole visit. */
-function allFiles(): Promise<LevelEntry[]> {
+export function allFiles(): Promise<LevelEntry[]> {
   if (!all) {
     all = Promise.all(Object.keys(clientTypes).map(typeFiles)).then((lists) =>
       lists.flat(),

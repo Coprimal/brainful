@@ -1,3 +1,4 @@
+import { useRef } from "preact/hooks";
 import { useLocation } from "preact-iso";
 import {
   addDays,
@@ -6,13 +7,11 @@ import {
   utcDay,
   weekStart,
 } from "../../core/day.ts";
-import { puzzleOfDay } from "../../core/economy/daily.ts";
 import { ARCHIVE_PRICE } from "../../core/economy/rules.ts";
-import type { LevelEntry } from "../../core/level.ts";
 import { useAdmin } from "../admin.ts";
 import { addMessages, useLanguage, useT } from "../i18n";
 import { LoadFailed } from "../level/LevelList";
-import { useLevels } from "../level/useLevels.ts";
+import { useMonth } from "../level/useSite.ts";
 import { BuyButton } from "../shop/BuyButton";
 import { useGame } from "../store/game.ts";
 import { clientType } from "../types/registry.ts";
@@ -54,7 +53,6 @@ addMessages({
 /** /archive: a calendar of the past Puzzles of the Day, ?month=YYYY-MM. */
 export function Archive() {
   const t = useT();
-  const { levels, failed, retry } = useLevels();
   const { ledger } = useGame();
   const admin = useAdmin();
   const open = admin || ledger.some((e) => e.id === "archive");
@@ -77,38 +75,38 @@ export function Archive() {
           />
         </div>
       )}
-      {failed && <LoadFailed onRetry={retry} />}
-      {!failed && !levels && (
-        <div class="skel calendar--wait" aria-busy="true" />
-      )}
-      {levels && (
-        <div inert={!open} class="archive__month">
-          <Month levels={levels} />
-        </div>
-      )}
+      <Month open={open} />
     </section>
   );
 }
 
-function Month({ levels }: { levels: readonly LevelEntry[] }) {
+function Month({ open }: { open: boolean }) {
   const t = useT();
   const language = useLanguage();
   const { month } = useLocation().query;
   const { solves } = useGame();
   const today = utcDay(Date.now());
-  const [first] = [today, ...levels.map((l) => l.added)].sort();
   const asked = `${month}-01`;
-  const start =
-    isDay(asked) && asked >= monthStart(first) && asked <= today
+  const { picks, failed, retry } = useMonth(isDay(asked) ? month : undefined);
+  /** Of the newest answer: for the head while another month is on its way. */
+  const first = useRef<string | undefined>(undefined);
+  if (picks) first.current = picks.first;
+  const firstMonth = first.current && monthStart(first.current);
+  // Until the answer names its month, the one it will name as far as known.
+  const canShow = isDay(asked) && asked >= (firstMonth ?? "") && asked <= today;
+  const start = picks
+    ? `${picks.month}-01`
+    : canShow
       ? asked
       : monthStart(today);
   const next = monthStart(addDays(start, 31));
 
+  const levels = new Map(picks?.days.map((d) => [d.day, d.level]));
   const days = [];
   for (let day = start; day < next; day = addDays(day, 1)) {
-    const level = day >= first && day < today ? puzzleOfDay(levels, day) : null;
+    const level = levels.get(day);
     // Solved on any day: its stars are earned, whichever day it was.
-    const done = level !== null && Object.hasOwn(solves, level.id);
+    const done = level !== undefined && Object.hasOwn(solves, level.id);
     days.push({ day, level, done });
   }
   const past = days.filter((d) => d.level);
@@ -139,81 +137,92 @@ function Month({ levels }: { levels: readonly LevelEntry[] }) {
 
   return (
     <>
-      <div class="calendar__head">
-        {link(
-          monthStart(addDays(start, -1)),
-          start > monthStart(first),
-          "back",
-          "archive.prev",
+      <div inert={!open} class="archive__month">
+        <div class="calendar__head">
+          {link(
+            monthStart(addDays(start, -1)),
+            firstMonth !== undefined && start > firstMonth,
+            "back",
+            "archive.prev",
+          )}
+          <h2 class="section-title">
+            {format({ month: "long", year: "numeric" })(start)}
+          </h2>
+          {link(next, next <= today, "next", "archive.next")}
+        </div>
+        {!picks && !failed && (
+          <div class="skel calendar--wait" aria-busy="true" />
         )}
-        <h2 class="section-title">
-          {format({ month: "long", year: "numeric" })(start)}
-        </h2>
-        {link(next, next <= today, "next", "archive.next")}
+        {picks && (
+          <>
+            <div class="calendar">
+              {Array.from({ length: 7 }, (_, i) => {
+                const day = addDays(weekStart(start), i);
+                return (
+                  <span key={day} class="calendar__weekday" aria-hidden="true">
+                    {weekday(day)}
+                  </span>
+                );
+              })}
+              {days.map(({ day, level, done }, i) => {
+                const at =
+                  i === 0 ? { gridColumnStart: before + 1 } : undefined;
+                const number = Number(day.slice(8));
+                if (day === today) {
+                  return (
+                    <a
+                      key={day}
+                      class="calendar__day is-today"
+                      style={at}
+                      href="/daily"
+                      aria-label={`${long(day)}, ${t("archive.today")}`}
+                    >
+                      {number}
+                    </a>
+                  );
+                }
+                if (!level) {
+                  return (
+                    <span key={day} class="calendar__day" style={at}>
+                      {number}
+                    </span>
+                  );
+                }
+                const type = clientType(level.type);
+                return (
+                  <a
+                    key={day}
+                    class="calendar__day is-past"
+                    data-done={done || undefined}
+                    style={{ ...at, "--card-accent": type?.accent }}
+                    href={`/play/${level.id}?play=1&day=${day}`}
+                    aria-label={[
+                      long(day),
+                      type && t(type.name),
+                      ...(done ? [t("archive.solved")] : []),
+                    ].join(", ")}
+                  >
+                    {number}
+                    <Icon
+                      name={done ? "check" : (type?.icon ?? "calendar")}
+                      size={16}
+                    />
+                  </a>
+                );
+              })}
+            </div>
+            <p class="note">
+              {past.length > 0
+                ? t("archive.count", {
+                    solved: String(past.filter((d) => d.done).length),
+                    total: String(past.length),
+                  })
+                : t("archive.empty")}
+            </p>
+          </>
+        )}
       </div>
-      <div class="calendar">
-        {Array.from({ length: 7 }, (_, i) => {
-          const day = addDays(weekStart(start), i);
-          return (
-            <span key={day} class="calendar__weekday" aria-hidden="true">
-              {weekday(day)}
-            </span>
-          );
-        })}
-        {days.map(({ day, level, done }, i) => {
-          const at = i === 0 ? { gridColumnStart: before + 1 } : undefined;
-          const number = Number(day.slice(8));
-          if (day === today) {
-            return (
-              <a
-                key={day}
-                class="calendar__day is-today"
-                style={at}
-                href="/daily"
-                aria-label={`${long(day)}, ${t("archive.today")}`}
-              >
-                {number}
-              </a>
-            );
-          }
-          if (!level) {
-            return (
-              <span key={day} class="calendar__day" style={at}>
-                {number}
-              </span>
-            );
-          }
-          const type = clientType(level.type);
-          return (
-            <a
-              key={day}
-              class="calendar__day is-past"
-              data-done={done || undefined}
-              style={{ ...at, "--card-accent": type?.accent }}
-              href={`/play/${level.id}?play=1&day=${day}`}
-              aria-label={[
-                long(day),
-                type && t(type.name),
-                ...(done ? [t("archive.solved")] : []),
-              ].join(", ")}
-            >
-              {number}
-              <Icon
-                name={done ? "check" : (type?.icon ?? "calendar")}
-                size={16}
-              />
-            </a>
-          );
-        })}
-      </div>
-      <p class="note">
-        {past.length > 0
-          ? t("archive.count", {
-              solved: String(past.filter((d) => d.done).length),
-              total: String(past.length),
-            })
-          : t("archive.empty")}
-      </p>
+      {failed && <LoadFailed onRetry={retry} />}
     </>
   );
 }

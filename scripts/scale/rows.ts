@@ -257,16 +257,6 @@ function unlocked(from: PlayerState, to: PlayerState): string[] {
     .filter((id) => !old.has(id));
 }
 
-/** `Month` of src/client/pages/Archive.tsx, for the 31 days before `today`. */
-function month(levels: readonly Entry[], today: string) {
-  const [first] = [today, ...levels.map((l) => l.added)].sort();
-  const days = [];
-  for (let day = addDays(today, -31); day < today; day = addDays(day, 1)) {
-    days.push(day >= first ? puzzleOfDay(levels, day) : null);
-  }
-  return days;
-}
-
 // ---- the rows ----------------------------------------------------------------
 
 const TYPES = Object.keys(registry);
@@ -412,15 +402,6 @@ export const rows: Readonly<Record<string, Row>> = {
     };
     const copy = JSON.stringify({ day: DAY, version, levels });
     return { bytes: text.length, levels: levels.length, copy: copy.length };
-  }),
-
-  "archive.month": row(["levels"], ({ levels }) => {
-    const days = month(levels, DAY);
-    return {
-      days: days.length,
-      last: days[days.length - 1]?.id ?? "",
-      ids: hashOf(days.flatMap((l) => l?.id ?? [])),
-    };
   }),
 
   // The answers of src/worker/site.ts: `GET /api/site`, `GET /api/picks` and

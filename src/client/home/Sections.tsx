@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from "preact/hooks";
-import { utcDay } from "../../core/day.ts";
 import { levelsSolved } from "../../core/doors.ts";
 import { typePrice } from "../../core/economy/rules.ts";
-import type { LevelEntry } from "../../core/level.ts";
-import { isNew } from "../../core/site.ts";
+import type { Own, Site } from "../../core/site.ts";
 import { streakNow } from "../account/PlayerBar";
 import { api } from "../api.ts";
 import { BoardRows, boardHref, TABS, useBoard } from "../boards/Board";
 import { Pick } from "../daily/Picks";
+import { countOf, solvedCounts } from "../daily/RandomButton";
 import { addMessages, useT } from "../i18n";
 import { Stars } from "../level/Hints";
 import { BLIND } from "../level/verdict.ts";
@@ -81,7 +80,10 @@ addMessages({
   },
 });
 
-export type Levels = readonly LevelEntry[] | undefined;
+/** Each is undefined until it is here. */
+type Props = { site: Site | undefined; own: Own | undefined };
+
+const sum = (numbers: readonly number[]) => numbers.reduce((a, b) => a + b, 0);
 
 /**
  * A player's greeting, and what they have so far once there is something. A
@@ -149,7 +151,7 @@ function releaseView() {
  * One card per puzzle type, by name: how far the player is and what is new.
  * The switch leaves only the 3D ones, the search those with a name like it.
  */
-export function TypeCards({ levels }: { levels: Levels }) {
+export function TypeCards({ site, own }: Props) {
   const t = useT();
   const { solves } = useGame();
   const { only3d } = usePrefs();
@@ -160,7 +162,7 @@ export function TypeCards({ levels }: { levels: Levels }) {
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => releaseView, []);
   const types = useTypesByName();
-  const today = utcDay(Date.now());
+  const solved = own && solvedCounts(own, solves);
   const offered = only3d ? types.filter(([, type]) => type.is3d) : types;
   const named = searchNames(offered, query, ([, type]) => t(type.name));
   // Nothing in the player's language: maybe a name in another one
@@ -251,9 +253,10 @@ export function TypeCards({ levels }: { levels: Levels }) {
           </li>
         )}
         {shown.map(([id, type], i) => {
-          const all = levels?.filter((l) => l.type === id) ?? [];
-          const done = all.filter((l) => Object.hasOwn(solves, l.id)).length;
-          const fresh = all.filter((l) => isNew(l, today)).length;
+          const all = countOf(site?.counts[id]);
+          // The counts may be a little older than the player's levels.
+          const done = Math.min(countOf(solved?.[id]), all);
+          const fresh = site?.fresh[id] ?? 0;
           const Art = type.art;
           return (
             <li
@@ -267,7 +270,7 @@ export function TypeCards({ levels }: { levels: Levels }) {
                 href={`/type/${id}`}
                 style={{
                   "--card-accent": type.accent,
-                  "--done": String(all.length > 0 ? done / all.length : 0),
+                  "--done": String(all > 0 ? done / all : 0),
                 }}
               >
                 <span class="tcard__art">
@@ -283,8 +286,8 @@ export function TypeCards({ levels }: { levels: Levels }) {
                       <Icon name="lock" size={14} title={t("home.locked")} />
                       <Stars n={typePrice(id) ?? 0} />
                     </>
-                  ) : levels ? (
-                    `${done}/${all.length}`
+                  ) : site && own ? (
+                    `${done}/${all}`
                   ) : (
                     "\u00a0"
                   )}
@@ -306,41 +309,40 @@ export function TypeCards({ levels }: { levels: Levels }) {
 }
 
 /** A bar per difficulty; nothing before the first solve. */
-export function Progress({ levels }: { levels: Levels }) {
+export function Progress({ site, own }: Props) {
   const t = useT();
   const { solves } = useGame();
-  if (BLIND || !levels || Object.keys(solves).length === 0) return null;
+  if (BLIND || !site || !own || Object.keys(solves).length === 0) return null;
+  const all = Object.values(site.counts);
+  const solved = Object.values(solvedCounts(own, solves));
   // Super hard also while its switch is off, so that it can be found; never as 0/0.
-  const bands = (["easy", "medium", "hard", "superhard"] as const).filter(
-    (d) => d !== "superhard" || levels.some((l) => l.difficulty === d),
-  );
+  const bands = (["easy", "medium", "hard", "superhard"] as const)
+    .map((difficulty) => {
+      const total = sum(all.map((counts) => counts[difficulty] ?? 0));
+      const done = sum(solved.map((counts) => counts[difficulty] ?? 0));
+      return { difficulty, total, done: Math.min(done, total) };
+    })
+    .filter((b) => b.difficulty !== "superhard" || b.total > 0);
   return (
     <section class="home__part">
       <h2 class="section-title">{t("home.progress")}</h2>
       <div class="tally">
-        {bands.map((difficulty) => {
-          const all = levels.filter((l) => l.difficulty === difficulty);
-          const done = all.filter((l) => Object.hasOwn(solves, l.id)).length;
-          return (
-            <div key={difficulty} class="tally__row">
-              <span>{t(`difficulty.${difficulty}`)}</span>
-              <span
-                class={`tally__bar tally__bar--${difficulty}`}
-                aria-hidden="true"
-              >
-                {done > 0 && (
-                  <span
-                    class="tally__done"
-                    style={{ "--done": done / all.length }}
-                  />
-                )}
-              </span>
-              <strong>
-                {done}/{all.length}
-              </strong>
-            </div>
-          );
-        })}
+        {bands.map(({ difficulty, total, done }) => (
+          <div key={difficulty} class="tally__row">
+            <span>{t(`difficulty.${difficulty}`)}</span>
+            <span
+              class={`tally__bar tally__bar--${difficulty}`}
+              aria-hidden="true"
+            >
+              {done > 0 && (
+                <span class="tally__done" style={{ "--done": done / total }} />
+              )}
+            </span>
+            <strong>
+              {done}/{total}
+            </strong>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -349,11 +351,11 @@ export function Progress({ levels }: { levels: Levels }) {
 const FEW = 6;
 
 /** The levels with a heart, the latest first; nothing without one. */
-export function Favorites({ levels }: { levels: Levels }) {
+export function Favorites({ own }: Omit<Props, "site">) {
   const t = useT();
   const { hearts, solves } = useGame();
   const [all, setAll] = useState(false);
-  const byId = new Map(levels?.map((l) => [l.id, l]));
+  const byId = new Map(own?.levels.map((l) => [l.id, l]));
   const liked = [...hearts].reverse().flatMap((id) => byId.get(id) ?? []);
   if (liked.length === 0) return null;
   return (
@@ -426,7 +428,7 @@ export function TopFive({
 }
 
 /** How big the place is: levels, types, what is new, players. */
-export function SiteStats({ levels }: { levels: Levels }) {
+export function SiteStats({ site }: Omit<Props, "own">) {
   const t = useT();
   const [players, setPlayers] = useState(0);
   useEffect(() => {
@@ -438,12 +440,11 @@ export function SiteStats({ levels }: { levels: Levels }) {
       })
       .catch(() => {}); // one number less
   }, []);
-  if (!levels) return null;
-  const today = utcDay(Date.now());
+  if (!site) return null;
   const stats = [
-    [levels.length, "home.levels"],
+    [sum(Object.values(site.counts).map(countOf)), "home.levels"],
     [Object.keys(clientTypes).length, "home.kinds"],
-    [levels.filter((l) => isNew(l, today)).length, "home.newLevels"],
+    [sum(Object.values(site.fresh)), "home.newLevels"],
     [players, "home.players"],
   ] as const;
   return (

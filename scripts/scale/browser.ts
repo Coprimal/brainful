@@ -1,13 +1,21 @@
 /// <reference lib="dom" />
-// `pnpm scale:browser [--guest-only] [--base http://localhost:5179]
+// `pnpm scale:browser [--guest-only] [--must <text>]...
+// [--requests guest=<n>,player=<n>] [--base http://localhost:5179]
 // [--out <file>]`: what the site's pages cost in the Chrome of this Mac, its
 // CPU slowed down 4 times, on a database of fill.ts, as a markdown table.
 // `--guest-only`: for a built site, which has no dev sign-in. Needs a server
-// without admin mode (BRAINFUL_ADMIN=0).
+// without admin mode (BRAINFUL_ADMIN=0). `--must`: each row with that text in
+// its name must keep to the budgets below; `all`: every row. `--requests`: the
+// most calls to the API that a visitor's load of Home may send.
 //
 // Like http.ts it never writes into another database; what it spends there is
-// one solve of the clone that only it plays as.
-// Exit 1: a page failed. Exit 2: nothing can be measured.
+// one solve of the clone that only it plays as, and a level that the clone and a
+// guest each open.
+// Exit 1: a page failed, or is over its budget. Exit 2: nothing can be measured.
+import { existsSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 import {
   type Browser,
   type BrowserContextOptions,
@@ -28,7 +36,6 @@ import {
   type List,
   machine,
   madeLevels,
-  options,
   type Progress,
   printer,
   room,
@@ -39,6 +46,12 @@ import {
 
 const SCRIPT = "scale:browser";
 const SLOWDOWN = 4;
+/** The budgets: the most ms of a task after the first paint, or after a click, */
+const MOST_TASK_MS = 250;
+/** from a click to its placeholder, or to the content if there was none, */
+const MOST_REACTION_MS = 100;
+/** and from a click to its content. */
+const MOST_CONTENT_MS = 1000;
 /** The most calls that one row may send: they must fit the server's limit. */
 const ROW_CALLS = 40;
 /** The Badges dialog alone can take minutes. */
@@ -50,6 +63,8 @@ const LONGEST_MS = 900_000;
 const QUIET_MS = 2000;
 /** The site's copy of the list of levels, in localStorage. */
 const COPY = "brainful.levels";
+/** All that it keeps of levels there: with it a load asks for less. */
+const COPIES = [COPY, "brainful.site", "brainful.own"];
 
 // ---- in the page -------------------------------------------------------------
 
@@ -125,11 +140,16 @@ function pageTools({ placeholder, content, isClick }: Asked) {
     result: () => {
       const own = tasks.filter((t) => t.end > from);
       const lengths = own.map((t) => t.end - t.start);
+      const paint = performance.getEntriesByName("first-paint")[0];
+      const since = isClick ? from : (paint?.startTime ?? 0);
+      const later = tasks.filter((t) => t.start >= since);
       return {
         placeholderAt,
         contentAt,
         tasks: lengths.length,
         longest: Math.max(0, ...lengths),
+        /** Of those that began after the first paint, or after the click. */
+        longestAfter: Math.max(0, ...later.map((t) => t.end - t.start)),
         sum: lengths.reduce((sum, ms) => sum + ms, 0),
       };
     },
@@ -148,7 +168,19 @@ type Visit = {
   /** What comes before the timed click. */
   prepare?(page: Page): Promise<void>;
   note?: string;
+  /** Of the budgets, only the one for the time to its reaction is for it. */
+  isReactionOnly?: boolean;
 } & Omit<Asked, "isClick">;
+
+/** What a row is judged by. */
+type Measured = {
+  isClick: boolean;
+  isReactionOnly?: boolean;
+  longestAfter: number;
+  placeholderAt?: number;
+  contentAt?: number;
+  requests: number;
+};
 
 type Visitor = { who: string; state: BrowserContextOptions["storageState"] };
 
@@ -210,8 +242,12 @@ async function open(browser: Browser, { state }: Visitor, asked?: Asked) {
   return { context, page, api, problems, settle };
 }
 
-/** The cells of a visit's row. */
-async function measure(browser: Browser, visitor: Visitor, visit: Visit) {
+/** The cells of a visit's row, and what it is judged by. */
+async function measure(
+  browser: Browser,
+  visitor: Visitor,
+  visit: Visit,
+): Promise<{ cells: (string | number)[]; measured: Measured }> {
   await room(ROW_CALLS);
   const { path, start, prepare, click } = visit;
   const { placeholder, content } = visit;
@@ -247,21 +283,29 @@ async function measure(browser: Browser, visitor: Visitor, visit: Visit) {
       (key) => localStorage.getItem(key)?.length,
       COPY,
     );
-    const { placeholderAt, contentAt, tasks, longest, sum } =
-      await page.evaluate(() => window.scaleCheck.result());
+    const result = await page.evaluate(() => window.scaleCheck.result());
+    const { placeholderAt, contentAt, tasks, longest, sum } = result;
+    const { longestAfter } = result;
     const ms = (at: number | undefined) => at?.toFixed(0) ?? "none";
     const called = [...new Set(api)].map((p) =>
       p.replace("/api/", "").replace(/^(attempts)\/[^/]+/, "$1/<id>"),
     );
-    return [
+    const after = isClick ? "" : `after the first paint: ${ms(longestAfter)}`;
+    const cells = [
       ms(longest),
       `${ms(sum)} (${tasks})`,
       ms(placeholderAt),
       ms(contentAt),
       api.length,
       copy === undefined ? "no" : `${Math.round(copy / 1000)} kB`,
-      [visit.note, called.join(", ")].filter(Boolean).join("; "),
+      [visit.note, after, called.join(", ")].filter(Boolean).join("; "),
     ];
+    const { isReactionOnly } = visit;
+    const requests = api.length;
+    return {
+      cells,
+      measured: { ...result, isClick, isReactionOnly, requests },
+    };
   } finally {
     await context.close();
   }
@@ -288,6 +332,17 @@ const DAILY: Visit = {
   click: '.nav a[href="/daily"]',
   placeholder: ".page-wait, .daily .skel",
   content: ".daily a.day",
+};
+/** It opens a level of any type, whose own cost is not this row's to judge. */
+const RANDOM: Visit = {
+  name: "Random level, click on Daily",
+  path: "/daily",
+  start: ".daily .levels__tools .btn:not([disabled])",
+  click: ".daily .levels__tools .btn:not([disabled])",
+  placeholder:
+    '.daily .levels__tools .btn[aria-busy="true"], .page-wait, .skel-level',
+  content: ".shell__board",
+  isReactionOnly: true,
 };
 const TYPE_PAGE: Visit = {
   name: "A type's page, click on Home",
@@ -383,6 +438,114 @@ async function solveVisit({ solves }: Progress): Promise<Visit> {
 /** The clone has solved too much: the database must be filled again. */
 class Refill extends Error {}
 
+const GUEST_VISITS = [HOME, DAILY, RANDOM, MONTH_BY_ADDRESS, TYPE_PAGE];
+/** The solve comes after them. */
+const PLAYER_VISITS = [
+  HOME,
+  DAILY,
+  RANDOM,
+  MONTH_BY_CLICK,
+  TYPE_PAGE,
+  PROFILE,
+  BADGES,
+];
+
+// ---- the budgets -------------------------------------------------------------
+
+type Limits = {
+  /** Texts in the names of the rows to judge, or "all". */
+  must: readonly string[];
+  /** The most requests of a load of Home. */
+  requests: readonly { isGuest: boolean; most: number }[];
+};
+
+/** What the script was asked; throws if it cannot be done. */
+export function readFlags(args: string[]) {
+  const { values } = parseArgs({
+    args,
+    options: {
+      "guest-only": { type: "boolean", default: false },
+      must: { type: "string", multiple: true, default: [] },
+      requests: { type: "string", multiple: true, default: [] },
+      base: { type: "string", default: BASE },
+      out: { type: "string" },
+    },
+  });
+  const { must, base, "guest-only": isGuestOnly } = values;
+  const visits = isGuestOnly
+    ? GUEST_VISITS
+    : [...GUEST_VISITS, ...PLAYER_VISITS];
+  const names = new Set(visits.map((v) => v.name));
+  if (!isGuestOnly) names.add(SOLVE);
+  for (const text of must) {
+    if (text !== "all" && ![...names].some((name) => name.includes(text))) {
+      throw new Error(
+        `no row holds "${text}"; there are ${[...names].join("; ")}`,
+      );
+    }
+  }
+  const requests = values.requests
+    .flatMap((text) => text.split(","))
+    .map((text) => {
+      const [, who, most] = text.match(/^(guest|player)=(\d+)$/) ?? [];
+      if (!who) {
+        throw new Error(`--requests takes guest=<n>,player=<n>, not "${text}"`);
+      }
+      if (who === "player" && isGuestOnly) {
+        throw new Error("--requests names the player, who is not measured");
+      }
+      return { isGuest: who === "guest", most: Number(most) };
+    });
+  if (base !== BASE) throw new Error(`--base takes only ${BASE}, not ${base}`);
+  // Now, not after minutes of measuring.
+  const out = values.out ? resolve(values.out) : "";
+  if (out && !existsSync(dirname(out))) {
+    throw new Error(`no folder ${dirname(out)}`);
+  }
+  return { isGuestOnly, out, limits: { must, requests } };
+}
+
+/** What is wrong with a row, or with the word that it has for its numbers. */
+export function judge(
+  name: string,
+  who: string,
+  row: Measured | "FAILED" | "refill",
+  { must, requests }: Limits,
+): string[] {
+  const isNamed = must.some((text) => text === "all" || name.includes(text));
+  if (typeof row === "string") {
+    return isNamed ? [`no time: ${name}, ${who}: ${row}`] : [];
+  }
+  const over = (what: string, value: number, most: number) =>
+    value > most
+      ? [`over budget: ${name}, ${who}: ${what} ${value} > ${most}`]
+      : [];
+  const overMs = (what: string, ms: number, most: number) =>
+    over(what, Number(ms.toFixed(1)), most);
+
+  const { isClick, isReactionOnly, longestAfter } = row;
+  const { placeholderAt, contentAt = Number.POSITIVE_INFINITY } = row;
+  const found: string[] = [];
+  if (isNamed && !isReactionOnly) {
+    const what = `longest task after the ${isClick ? "click" : "first paint"}`;
+    found.push(...overMs(what, longestAfter, MOST_TASK_MS));
+  }
+  if (isNamed && isClick) {
+    const what = placeholderAt === undefined ? "first content" : "placeholder";
+    found.push(...overMs(what, placeholderAt ?? contentAt, MOST_REACTION_MS));
+  }
+  if (isNamed && isClick && !isReactionOnly) {
+    found.push(...overMs("content", contentAt, MOST_CONTENT_MS));
+  }
+  if (name === HOME.name) {
+    for (const { isGuest, most } of requests) {
+      if (isGuest !== (who === GUEST.who)) continue;
+      found.push(...over("/api/* requests", row.requests, most));
+    }
+  }
+  return found;
+}
+
 // ---- the table ---------------------------------------------------------------
 
 const GUEST: Visitor = {
@@ -399,7 +562,10 @@ const GUEST: Visitor = {
   },
 };
 
-/** The clone as a visitor who comes back: signed in, with the game's copy. */
+/**
+ * The clone as a visitor who comes back: signed in, with the game's copy but
+ * none of its levels.
+ */
 async function playerVisitor(browser: Browser, cookie: string) {
   const [name, value] = cookie.split("=");
   const signedIn: Visitor = {
@@ -426,7 +592,9 @@ async function playerVisitor(browser: Browser, cookie: string) {
   const state = await context.storageState();
   await context.close();
   for (const origin of state.origins) {
-    origin.localStorage = origin.localStorage.filter((e) => e.name !== COPY);
+    origin.localStorage = origin.localStorage.filter(
+      (e) => !COPIES.includes(e.name),
+    );
   }
   return { ...signedIn, state };
 }
@@ -441,8 +609,19 @@ async function warmUp(browser: Browser, paths: readonly string[]) {
   }
 }
 
+function flags() {
+  try {
+    return readFlags(process.argv.slice(2));
+  } catch (e) {
+    return stop(
+      SCRIPT,
+      `${(e as Error).message}\n\nUsage: pnpm ${SCRIPT} [--guest-only] [--must <text>]... [--requests guest=<n>,player=<n>] [--base ${BASE}] [--out <file>]`,
+    );
+  }
+}
+
 async function main() {
-  const { isOn: isGuestOnly, out } = options(SCRIPT, "guest-only");
+  const { isGuestOnly, out, limits } = flags();
   await checkDatabase(SCRIPT);
   const { body: admin } = await ask<{ admin: boolean }>("/api/admin");
   if (admin.admin) {
@@ -458,13 +637,18 @@ async function main() {
     args: ["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost"],
   });
   try {
-    await table(browser, isGuestOnly, out);
+    await table(browser, isGuestOnly, out, limits);
   } finally {
     await browser.close();
   }
 }
 
-async function table(browser: Browser, isGuestOnly: boolean, out: string) {
+async function table(
+  browser: Browser,
+  isGuestOnly: boolean,
+  out: string,
+  limits: Limits,
+) {
   const say = printer(out);
   const { levels } = (await ask<List>("/api/levels")).body;
   say(`# ${SCRIPT}${isGuestOnly ? " --guest-only" : ""}
@@ -473,14 +657,18 @@ ${machine()}; Chrome ${browser.version()}, CPU slowed down ${SLOWDOWN} times; ${
 
 | page | visitor | longest task ms | long tasks ms | placeholder ms | content ms | /api/* requests | localStorage copy | note |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |`);
+  const problems: string[] = [];
   const row = async (
     visitor: Visitor,
     name: string,
     visit: () => Visit | Promise<Visit>,
   ) => {
     let cells: (string | number)[];
+    let outcome: Parameters<typeof judge>[2];
     try {
-      cells = await measure(browser, visitor, await visit());
+      const taken = await measure(browser, visitor, await visit());
+      cells = taken.cells;
+      outcome = taken.measured;
     } catch (e) {
       const isRefill = e instanceof Refill;
       const [why] = (e as Error).message.split("\n");
@@ -488,21 +676,13 @@ ${machine()}; Chrome ${browser.version()}, CPU slowed down ${SLOWDOWN} times; ${
         console.error(`${SCRIPT}: ${name}: ${why}`);
         process.exitCode = 1;
       }
-      const word = isRefill ? "refill" : "FAILED";
-      cells = [word, "-", "-", "-", "-", "-", why];
+      outcome = isRefill ? "refill" : "FAILED";
+      cells = [outcome, "-", "-", "-", "-", "-", why];
     }
     say(`| ${name} | ${visitor.who} | ${cells.join(" | ")} |`);
+    problems.push(...judge(name, visitor.who, outcome, limits));
   };
 
-  const guestVisits = [HOME, DAILY, MONTH_BY_ADDRESS, TYPE_PAGE];
-  const playerVisits = [
-    HOME,
-    DAILY,
-    MONTH_BY_CLICK,
-    TYPE_PAGE,
-    PROFILE,
-    BADGES,
-  ];
   await warmUp(browser, [
     "/",
     "/daily",
@@ -510,15 +690,22 @@ ${machine()}; Chrome ${browser.version()}, CPU slowed down ${SLOWDOWN} times; ${
     `/type/${TYPE}`,
     ...(isGuestOnly ? [] : ["/profile"]),
   ]);
-  for (const visit of guestVisits) await row(GUEST, visit.name, () => visit);
-  if (isGuestOnly) return;
-
-  const clone = await signIn(BROWSER_CLONE);
-  const player = await playerVisitor(browser, clone.cookie);
-  for (const visit of playerVisits) await row(player, visit.name, () => visit);
-  await row(player, SOLVE, () => solveVisit(clone.progress));
+  for (const visit of GUEST_VISITS) await row(GUEST, visit.name, () => visit);
+  if (!isGuestOnly) {
+    const clone = await signIn(BROWSER_CLONE);
+    const player = await playerVisitor(browser, clone.cookie);
+    for (const visit of PLAYER_VISITS) {
+      await row(player, visit.name, () => visit);
+    }
+    await row(player, SOLVE, () => solveVisit(clone.progress));
+  }
+  for (const problem of problems) console.error(`${SCRIPT}: ${problem}`);
+  if (problems.length > 0) process.exitCode = 1;
 }
 
-await main().catch((e: unknown) =>
-  stop(SCRIPT, e instanceof Error ? (e.stack ?? e.message) : String(e)),
-);
+// Only when run as a script: its rules can be tried without a page.
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  await main().catch((e: unknown) =>
+    stop(SCRIPT, e instanceof Error ? (e.stack ?? e.message) : String(e)),
+  );
+}
