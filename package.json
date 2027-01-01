@@ -28,7 +28,11 @@
     "levels:load": "node scripts/load-levels.ts",
     "levels:stamp": "node scripts/stamp-levels.ts",
     "levels:verdicts": "node scripts/list-verdicts.ts",
-    "mobile:check": "node scripts/mobile-check.ts"
+    "mobile:check": "node scripts/mobile-check.ts",
+    "scale:bench": "node scripts/scale/bench.ts",
+    "scale:fill": "node scripts/scale/fill.ts",
+    "scale:http": "node scripts/scale/http.ts",
+    "scale:browser": "node scripts/scale/browser.ts"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "5.3.1",
