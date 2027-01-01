@@ -16,8 +16,10 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { utcDay } from "../../src/core/day.ts";
+import { doorNo } from "../../src/core/doors.ts";
 import { typePrice } from "../../src/core/economy/rules.ts";
 import type { LevelEntry, LevelFile } from "../../src/core/level.ts";
+import { LEVEL_ID } from "../../src/core/level-id.ts";
 import { levelType, registry } from "../../src/core/registry.ts";
 import { readLevelFiles } from "../level-files.ts";
 import { limitOf } from "./bench.ts";
@@ -177,6 +179,7 @@ export type Progress = {
   me: { id: string };
   solves: Record<string, unknown>;
   daySolves: Record<string, string[]>;
+  hearts: string[];
 };
 
 /** Signs in on the dev site as a player of fill.ts, never as a new one. */
@@ -210,6 +213,9 @@ const ROWS = {
   levelsOfType: "GET /api/levels?type=",
   p30: "GET /api/players/<p30 clone>",
   p365: "GET /api/players/<p365 clone>",
+  site: "GET /api/site?day=",
+  picks: "GET /api/picks?month=",
+  own: "POST /api/own (365 days)",
   board: `GET ${BOARD}?type=`,
   notDue: "GET /api/difficulty?type=, not due",
   due: "GET /api/difficulty?type=, the refit due",
@@ -236,16 +242,22 @@ const single = (value: number | string, note: string): Cells => ({
   note,
 });
 
-/** A row with a sample for each path. */
+/**
+ * A row with a sample for each path. `isShared`: all but the first may come from
+ * the 30 s cache.
+ */
 async function several(
   paths: readonly string[],
   note: (last: Answer<unknown>) => string,
-  cookie?: string,
+  {
+    isShared = false,
+    ...call
+  }: { isShared?: boolean; post?: unknown; cookie?: string } = {},
 ): Promise<Cells> {
   const answers: Answer<unknown>[] = [];
   for (const path of paths) {
-    const answer = await ask(path, { cookie });
-    if (answer.isKept) {
+    const answer = await ask(path, call);
+    if (answer.isKept && !(isShared && answers.length > 0)) {
       throw new Error(`${path} came from the 30 s cache: wait and run again`);
     }
     answers.push(answer);
@@ -263,6 +275,19 @@ const again = (path: string) => Array<string>(SAMPLES).fill(path);
 const size = ({ bytes }: Answer<unknown>) => `${Math.round(bytes / 1000)} kB`;
 const listNote = (a: Answer<unknown>) =>
   `${(a.body as List).levels.length} levels, ${size(a)}`;
+
+/** The body of `POST /api/own` for all that the player has. */
+function ownBody({ solves, daySolves, hearts }: Progress) {
+  const ids = new Set([
+    ...Object.keys(solves),
+    ...Object.values(daySolves).flat(),
+    ...hearts,
+  ]);
+  return {
+    ids: [...ids].filter((id) => LEVEL_ID.test(id) && doorNo(id) === null),
+    days: Object.keys(daySolves),
+  };
+}
 
 const playedToday = ({ daySolves }: Progress) =>
   daySolves[utcDay(Date.now())]?.length ?? 0;
@@ -409,6 +434,25 @@ ${machine()}; ${BASE}. All times are wall ms on this Mac, from the call to the l
   await row("p365", () =>
     several(clones("p365"), () => "another clone each time"),
   );
+  const today = utcDay(Date.now());
+  const sharedNote = () => "first: worked out; then the 30 s cache";
+  await row("site", () =>
+    several(again(`/api/site?day=${today}`), sharedNote, { isShared: true }),
+  );
+  await row("picks", () =>
+    several(again(`/api/picks?month=${today.slice(0, 7)}`), sharedNote, {
+      isShared: true,
+    }),
+  );
+  await row("own", async () => {
+    const { name, progress } = await signIn("p365-01");
+    const post = ownBody(progress);
+    const note = (a: Answer<unknown>) => {
+      const { levels } = a.body as { levels: unknown[] };
+      return `all of ${name}: ${levels.length} levels, ${post.days.length} days, ${size(a)}`;
+    };
+    return several(again("/api/own"), note, { post });
+  });
   const [dueType, ...others] = TYPES.slice(0, SAMPLES + 1);
   await row("board", () =>
     several(
@@ -441,7 +485,9 @@ ${machine()}; ${BASE}. All times are wall ms on this Mac, from the call to the l
   const player = await signIn("p365").catch((e: Error) => e);
   await row("boardMe", () => {
     if (player instanceof Error) throw player;
-    return several(again(`${BOARD}/me`), () => "as p365", player.cookie);
+    return several(again(`${BOARD}/me`), () => "as p365", {
+      cookie: player.cookie,
+    });
   });
   await row("progress", () => {
     if (player instanceof Error) throw player;
@@ -450,7 +496,9 @@ ${machine()}; ${BASE}. All times are wall ms on this Mac, from the call to the l
       if (n !== 3000) throw new Error(`p365 has ${n} solves, not 3000`);
       return `as p365: ${n} solves, ${size(a)}`;
     };
-    return several(again("/api/progress"), note, player.cookie);
+    return several(again("/api/progress"), note, {
+      cookie: player.cookie,
+    });
   });
   await row("submit", () => {
     if (clone instanceof Error) throw clone;

@@ -54,7 +54,9 @@ const PLAN: readonly (readonly [name: string, size: Size])[] = [
 const LOCAL: typeof PLAN = [
   ...PLAN,
   ["badges.30", SIZES[1]],
-  ...SIZES.map((size) => ["badges.365", size] as const),
+  ...["badges.365", "site.day", "picks.month", "own.365"].flatMap((name) =>
+    SIZES.map((size) => [name, size] as const),
+  ),
 ];
 
 /** Runs of a row that pass. */

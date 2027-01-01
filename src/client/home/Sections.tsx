@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "preact/hooks";
-import { addDays, utcDay } from "../../core/day.ts";
+import { utcDay } from "../../core/day.ts";
 import { levelsSolved } from "../../core/doors.ts";
 import { typePrice } from "../../core/economy/rules.ts";
 import type { LevelEntry } from "../../core/level.ts";
+import { isNew } from "../../core/site.ts";
 import { streakNow } from "../account/PlayerBar";
 import { api } from "../api.ts";
 import { BoardRows, boardHref, TABS, useBoard } from "../boards/Board";
@@ -83,16 +84,6 @@ addMessages({
 export type Levels = readonly LevelEntry[] | undefined;
 
 /**
- * The day of the first public release: its own levels are never "new". Not
- * released yet, so nothing is; set the real date when the site goes public.
- */
-const LAUNCH = "9999-12-31";
-
-/** Added after the launch and in the last 7 days, today included. */
-const isNew = (level: LevelEntry) =>
-  level.added > LAUNCH && level.added > addDays(utcDay(Date.now()), -7);
-
-/**
  * A player's greeting, and what they have so far once there is something. A
  * guest's page starts with the puzzles: its heading is for screen readers.
  */
@@ -169,6 +160,7 @@ export function TypeCards({ levels }: { levels: Levels }) {
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => releaseView, []);
   const types = useTypesByName();
+  const today = utcDay(Date.now());
   const offered = only3d ? types.filter(([, type]) => type.is3d) : types;
   const named = searchNames(offered, query, ([, type]) => t(type.name));
   // Nothing in the player's language: maybe a name in another one
@@ -261,7 +253,7 @@ export function TypeCards({ levels }: { levels: Levels }) {
         {shown.map(([id, type], i) => {
           const all = levels?.filter((l) => l.type === id) ?? [];
           const done = all.filter((l) => Object.hasOwn(solves, l.id)).length;
-          const fresh = all.filter(isNew).length;
+          const fresh = all.filter((l) => isNew(l, today)).length;
           const Art = type.art;
           return (
             <li
@@ -447,10 +439,11 @@ export function SiteStats({ levels }: { levels: Levels }) {
       .catch(() => {}); // one number less
   }, []);
   if (!levels) return null;
+  const today = utcDay(Date.now());
   const stats = [
     [levels.length, "home.levels"],
     [Object.keys(clientTypes).length, "home.kinds"],
-    [levels.filter(isNew).length, "home.newLevels"],
+    [levels.filter((l) => isNew(l, today)).length, "home.newLevels"],
     [players, "home.players"],
   ] as const;
   return (

@@ -22,6 +22,7 @@ import { earnedOf, solveEntries } from "../../src/core/economy/solve.ts";
 import type { Level, LevelEntry } from "../../src/core/level.ts";
 import { isGenerated } from "../../src/core/level-id.ts";
 import { registry } from "../../src/core/registry.ts";
+import { monthOf, ownOf, siteOf } from "../../src/core/site.ts";
 import { fitLevels } from "../../src/core/skill.ts";
 
 // ---- the inputs --------------------------------------------------------------
@@ -142,6 +143,18 @@ function ofType(levels: readonly Entry[], type: string): readonly Entry[] {
     held.set(levels, types);
   }
   return types.get(type) ?? [];
+}
+
+const heldById = new WeakMap<readonly Entry[], ReadonlyMap<string, Entry>>();
+
+/** `byId` of the catalogue, which the server makes when it reads its list. */
+function byId(levels: readonly Entry[]): ReadonlyMap<string, Entry> {
+  let map = heldById.get(levels);
+  if (!map) {
+    map = new Map(levels.map((entry) => [entry.id, entry]));
+    heldById.set(levels, map);
+  }
+  return map;
 }
 
 /** `listLevels` of src/worker/catalogue.ts, up to the text of its answer. */
@@ -408,6 +421,37 @@ export const rows: Readonly<Record<string, Row>> = {
       last: days[days.length - 1]?.id ?? "",
       ids: hashOf(days.flatMap((l) => l?.id ?? [])),
     };
+  }),
+
+  // The answers of src/worker/site.ts: `GET /api/site`, `GET /api/picks` and
+  // `POST /api/own`.
+  "site.day": row(["levels"], ({ levels }) => {
+    const { counts, picks } = siteOf(levels, DAY);
+    const all = Object.values(counts).flatMap((ofType) =>
+      Object.values(ofType),
+    );
+    const { daily, trio, week, month } = picks;
+    const ids = [daily, ...trio, week, month].flatMap((l) => l?.id ?? []);
+    return { levels: all.reduce((sum, n) => sum + n, 0), picks: hashOf(ids) };
+  }),
+  "picks.month": row(["levels"], ({ levels }) => {
+    const { days } = monthOf(levels, DAY.slice(0, 7), DAY);
+    return { days: days.length, ids: hashOf(days.map((d) => d.level.id)) };
+  }),
+  "own.365": row(["levels", "p365"], ({ levels, p365 }) => {
+    const { solves, daySolves, hearts } = p365;
+    const ids = new Set([
+      ...Object.keys(solves),
+      ...Object.values(daySolves).flat(),
+      ...hearts,
+    ]);
+    const days = Object.keys(daySolves);
+    const own = ownOf(byId(levels), levels, [...ids], days, DAY);
+    const picks = Object.values(own.picks).flatMap(
+      ({ daily, trio, week, month }) =>
+        [daily, ...trio, week, month].flatMap((id) => id ?? []),
+    );
+    return { levels: own.levels.length, picks: hashOf(picks) };
   }),
 
   // `readGame` of src/worker/economy.ts, after its queries.

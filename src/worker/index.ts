@@ -21,6 +21,7 @@ import { playRoute } from "./play.ts";
 import { playerPage } from "./players.ts";
 import { logout, renewalCookie } from "./session.ts";
 import { isPlayPage, sharePage } from "./share-page.ts";
+import { monthPicks, own, site } from "./site.ts";
 import { countPlay, countVisit, listVisits } from "./visits.ts";
 import { voteLevel } from "./votes.ts";
 
@@ -58,6 +59,15 @@ const route = async (request: Request, env: Env): Promise<Response> => {
   }
   if (pathname === "/api/levels") {
     return method === "GET" ? listLevels(request, env) : wrongMethod("GET");
+  }
+  if (pathname === "/api/site") {
+    return method === "GET" ? site(request, env) : wrongMethod("GET");
+  }
+  if (pathname === "/api/picks") {
+    return method === "GET" ? monthPicks(request, env) : wrongMethod("GET");
+  }
+  if (pathname === "/api/own") {
+    return method === "POST" ? own(request, env) : wrongMethod("POST");
   }
   const levelId = /^\/api\/levels\/([^/]+)$/.exec(pathname)?.[1];
   if (levelId) {
