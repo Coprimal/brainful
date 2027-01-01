@@ -168,7 +168,7 @@ function rated(
   };
 }
 
-export const slide: Generator = {
+const slide: Generator = {
   make(next, aim) {
     const shape = aim === "easy" ? null : SHAPES[aim];
     return rated(shape ? mixed(next, shape) : pick(next, EASY), shape);
@@ -177,3 +177,5 @@ export const slide: Generator = {
   same,
   pool: () => ({ "easy pool": EASY.length }),
 };
+
+export const maker = (): Generator => ({ ...slide });

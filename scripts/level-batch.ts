@@ -25,8 +25,8 @@ type Batch = {
 };
 
 /**
- * How much of a run of released levels is of each band (`bandOf`); a super hard
- * level counts as hard.
+ * How much of a run of released levels is of each band (`bandOf`) where the
+ * rank gives the bands; a super hard level counts as hard.
  */
 const SHARE: Readonly<Record<Ranked, number>> = {
   easy: 0.2,
@@ -43,7 +43,8 @@ export function boardHash(type: string, data: unknown): string | undefined {
 /**
  * `levels` are of one type, `earlier` all rows of that type, and
  * `handMadeKeys` gives the hand-made level of each `boardHash`. Nothing about
- * an earlier row changes. The same `seed` always gives the same order.
+ * an earlier row changes. The same `seed` always gives the same order. When
+ * any level is marked easy, medium or hard, all of them must bring a band.
  */
 export function planBatch({
   levels,
@@ -58,6 +59,9 @@ export function planBatch({
 }): Batch {
   const skipped: string[] = [];
   const refused: Batch["refused"] = [];
+  const hasOwnBands = levels.some(
+    ({ difficulty }) => difficulty !== undefined && difficulty !== "superhard",
+  );
   const keyOf = new Map(earlier.map((row) => [row.id, row.key]));
   const idOf = new Map(earlier.map((row) => [row.key, row.id]));
   const fresh = levels.flatMap((file) => {
@@ -66,6 +70,9 @@ export function planBatch({
       refused.push({ id, reason });
       return [];
     };
+    if (hasOwnBands && file.difficulty === undefined) {
+      return refuse("its band is missing");
+    }
     const key = boardHash(file.type, file.data);
     if (key === undefined) return refuse("its data is not valid");
     if (keyOf.get(id) === key) {
@@ -109,12 +116,15 @@ export function planBatch({
   });
   // Each band spread evenly over the release: its i-th level comes where that
   // many of its share are due.
-  const order = Ranked.options.flatMap((band) =>
-    planned
-      .filter((level) => (ranked(level) ? level.difficulty : "hard") === band)
+  const order = Ranked.options.flatMap((band) => {
+    const ofBand = planned.filter(
+      (level) => (ranked(level) ? level.difficulty : "hard") === band,
+    );
+    const share = hasOwnBands ? ofBand.length / planned.length : SHARE[band];
+    return ofBand
       .sort((a, b) => a.luck - b.luck)
-      .map((level, i) => ({ ...level, due: (i + 0.5) / SHARE[band] })),
-  );
+      .map((level, i) => ({ ...level, due: (i + 0.5) / share }));
+  });
   order.sort((a, b) => a.due - b.due);
 
   const last = Math.max(GENERATED_FROM - 1, ...earlier.map((row) => row.no));

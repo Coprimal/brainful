@@ -21,8 +21,9 @@ const USAGE = `Usage:
   pnpm levels:load <folder> [--publish <n>] [--remote <database-id>] [--dry-run]
 
 Loads <folder>/levels/<type>/gen-<type>-<4 digits>.json. A file has an
-\`effort\` and no \`no\`, \`added\` or \`hints\`. Its \`difficulty\` can only be
-"superhard"; without one, its band comes from its \`effort\`.`;
+\`effort\` and no \`no\`, \`added\` or \`hints\`. Without a \`difficulty\` its band
+comes from its \`effort\`. "superhard" can stand in some files of a type,
+another \`difficulty\` only when all of them have one.`;
 
 /** Rows in one call to the database. */
 const CHUNK = 25;
@@ -66,17 +67,16 @@ function options() {
 // ---- files -----------------------------------------------------------------
 
 /**
- * What a generator may write: the loader sets the number, the day and the band,
- * but for a level that its generator marks as super hard.
+ * What a generator may write: the loader sets the number and the day, and the
+ * band where the file has none.
  */
-const GeneratedFile = z.strictObject({
-  ...LevelSource.omit({
+const GeneratedFile = z.strictObject(
+  LevelSource.omit({
     no: true,
     added: true,
     hints: true,
   }).required({ effort: true }).shape,
-  difficulty: z.literal("superhard").optional(),
-});
+);
 type Loaded = {
   path: string;
   raw: unknown;

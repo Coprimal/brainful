@@ -1,7 +1,26 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { boardHash, planBatch } from "../../scripts/level-batch.ts";
+import type { Ranked } from "../../src/core/level.ts";
 
-const TYPE = "lights"; // allows every band for every board
+/**
+ * `lights` without its easy rule, so that it allows every band for every board
+ * of these tests.
+ */
+vi.mock("../../src/core/registry.ts", async (importOriginal) => {
+  const real =
+    await importOriginal<typeof import("../../src/core/registry.ts")>();
+  return {
+    ...real,
+    levelType: (type: string) => {
+      const found = real.levelType(type);
+      return found && type === "lights"
+        ? { ...found, direct: undefined }
+        : found;
+    },
+  };
+});
+
+const TYPE = "lights";
 
 /** Another board for each number from 1 to 255. */
 const board = (n: number) => ({
@@ -153,5 +172,43 @@ describe("planBatch", () => {
     expect(rows).toHaveLength(20);
     const marked = rows.filter((row) => row.difficulty === "superhard");
     expect(marked.map((row) => row.id)).toEqual(["gen-lights-0040"]);
+  });
+
+  it("numbers levels without bands of their own in an order that stays", () => {
+    const { rows } = plan({ levels: batch(1, 20) });
+    expect(rows.map((row) => row.effort)).toEqual([
+      6, 15, 3, 7, 11, 19, 10, 2, 17, 13, 14, 20, 1, 5, 8, 16, 9, 4, 18, 12,
+    ]);
+  });
+
+  /** 1 easy, 2 medium and 7 hard of every 10. */
+  const ownBand = (n: number): Ranked =>
+    n <= 2 ? "easy" : n <= 6 ? "medium" : "hard";
+  const own = batch(1, 20).map((l) => ({
+    ...l,
+    difficulty: ownBand(l.effort),
+  }));
+
+  it("keeps the bands that all levels bring, and mixes them by their shares", () => {
+    const { rows, refused } = plan({ levels: own });
+    expect(refused).toEqual([]);
+    expect(rows).toHaveLength(20);
+    for (const { effort, difficulty } of rows) {
+      expect(difficulty).toBe(ownBand(effort));
+    }
+    const half = rows.slice(0, 10).map((row) => row.difficulty);
+    expect(
+      ["easy", "medium", "hard"].map(
+        (band) => half.filter((b) => b === band).length,
+      ),
+    ).toEqual([1, 2, 7]);
+  });
+
+  it("refuses a level without a band among levels that bring theirs", () => {
+    const { rows, refused } = plan({ levels: [...own, level(21)] });
+    expect(rows).toHaveLength(20);
+    expect(refused).toEqual([
+      { id: "gen-lights-0021", reason: "its band is missing" },
+    ]);
   });
 });

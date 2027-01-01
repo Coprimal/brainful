@@ -104,7 +104,7 @@ const effortOf = (empty: number, technique: number): number =>
   PER_EMPTY * empty +
   Math.min(MOST_TECHNIQUE, Math.round(technique / TECHNIQUE_UNIT));
 
-export const sudoku6: Generator = {
+const sudoku6: Generator = {
   make(next, aim) {
     const { givens, upTo, scans } = SHAPES[aim];
     const shuffled = shuffler(next);
@@ -143,3 +143,5 @@ export const sudoku6: Generator = {
   },
   same: (data) => canonical(standard(data)),
 };
+
+export const maker = (): Generator => ({ ...sudoku6 });

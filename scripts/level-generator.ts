@@ -6,12 +6,12 @@ import { random } from "../src/core/economy/daily.ts";
 import {
   Difficulty,
   type LevelFile,
-  type LevelSource,
+  LevelSource,
   Ranked,
 } from "../src/core/level.ts";
 import { levelType } from "../src/core/registry.ts";
 import { bandOf, guesses } from "../src/core/skill.ts";
-import { checkLevel } from "./check-level.ts";
+import { checkLevel, issues } from "./check-level.ts";
 import { boardHash, planBatch } from "./level-batch.ts";
 import { allowedBand, withBands } from "./level-files.ts";
 
@@ -20,6 +20,7 @@ type Made =
   | {
       data: unknown;
       effort: number;
+      timeLimit?: number;
       prompt?: string;
       facts?: Record<string, number>;
     }
@@ -29,9 +30,10 @@ export type Generator = {
   /**
    * One board for the recipe `aim`, from `next` alone; or why this try gave
    * none, a short text out of a fixed few: the report counts them. `effort` is
-   * a whole number from 0 to 9999. `prompt` names one of the type's hand-made
-   * prompts by its English text. `facts` are the numbers the recipe is about,
-   * for the report alone; they decide nothing.
+   * a whole number from 0 to 9999. `timeLimit` is in whole seconds, for a type
+   * that allows one. `prompt` names one of the type's hand-made prompts by its
+   * English text. `facts` are the numbers the recipe is about, for the report
+   * alone; they decide nothing.
    */
   make(next: () => number, aim: Ranked): Made;
   /**
@@ -40,10 +42,23 @@ export type Generator = {
    */
   superhard?(next: () => number): Made;
   /**
+   * How many levels of each band a batch has, for a type with too few boards
+   * for the usual shares; not together with `superhard`. Each file then says
+   * its band, which is its aim.
+   */
+  bands?: Readonly<Record<Ranked, number>>;
+  /**
    * The least canonical text over the type's own variants: equal = the same
    * board.
    */
   same(data: unknown): string;
+  /**
+   * The effort of a board from its data alone, so that the report can put the
+   * hand-made levels beside the new ones. Exactly what `make` and `superhard`
+   * give the same board, which is checked for each board kept; for a hand-made
+   * level a whole number too, which may be above 9999.
+   */
+  effortOf?(data: unknown): number;
   /** What bounds the number of boards, for the report (name -> count). */
   pool?(): Record<string, number>;
   /** Told every hand-made and known board once, before the first `make`. */
@@ -52,11 +67,11 @@ export type Generator = {
 
 /**
  * What a level file holds; load-levels.ts takes nothing else. Only a super hard
- * level has a `difficulty`.
+ * level has a `difficulty`, or all levels of a type with its own `bands`.
  */
 type GeneratedLevel = Pick<
   LevelSource,
-  "id" | "type" | "difficulty" | "prompt" | "credit" | "data"
+  "id" | "type" | "difficulty" | "timeLimit" | "prompt" | "credit" | "data"
 > & { effort: number };
 
 /** What came of the tries for one aim. */
@@ -72,6 +87,16 @@ type Tally = {
   /** The generator's own effort of each board kept. */
   efforts: number[];
 };
+
+/** What is known of a board kept and not written into its file. */
+type Kept = {
+  aim: Difficulty;
+  /** The generator's own. */
+  effort: number;
+};
+
+/** A hand-made level by the generator's `effortOf`. */
+type Measured = { id: string; band?: Difficulty; effort: number };
 
 /** Tries for each board wanted of an aim, and the least for the whole aim. */
 const TRIES = 400;
@@ -141,6 +166,14 @@ export function makeBatch({
         : `${type}: the type has super hard levels, but its generator has no recipe for them`,
     );
   }
+  const own = generator.bands;
+  if (own && hasRecipe) {
+    throw new Error(`${type}: a type with super hard levels has no own bands`);
+  }
+  const sum = own && own.easy + own.medium + own.hard;
+  if (sum !== undefined && count !== sum) {
+    throw new Error(`${type}: its bands add up to ${sum} levels, not ${count}`);
+  }
   if (start < 1 || count < 1 || start + count - 1 > LAST_ID) {
     throw new Error(
       `${type}: ${count} levels from number ${start} on do not fit 1 to ${LAST_ID}`,
@@ -160,6 +193,9 @@ export function makeBatch({
     );
   };
 
+  // Before the boards are made, which can take long.
+  const measured = measuredLevels(type, generator, handMade);
+
   /** The boards that are taken, as `same` gives them -> why one is discarded. */
   const taken = new Map<string, string>();
   const take = (data: unknown, reason: string) => {
@@ -171,6 +207,8 @@ export function makeBatch({
   for (const data of known) take(data, "twin of a known run");
 
   const files: GeneratedLevel[] = [];
+  /** In the order of `files`. */
+  const kept: Kept[] = [];
   const efforts = new Set<number>();
   /** Keeps the board of one try, or gives the reason why not. */
   const attempt = (tally: Tally): string | undefined => {
@@ -182,7 +220,7 @@ export function makeBatch({
         : generator.make(next, aim);
     if (!made) return "no recipe";
     if ("no" in made) return made.no;
-    const { data, effort } = made;
+    const { data, effort, timeLimit } = made;
     if (!Number.isInteger(effort) || effort < 0 || effort > MAX_EFFORT) {
       throw new Error(
         `${type}: the generator's effort ${effort} is not a whole number from 0 to ${MAX_EFFORT}`,
@@ -191,8 +229,9 @@ export function makeBatch({
     const file: GeneratedLevel = {
       id: `gen-${type}-${String(start + files.length).padStart(4, "0")}`,
       type,
-      ...(aim === "superhard" && { difficulty: aim }),
+      ...((own || aim === "superhard") && { difficulty: aim }),
       effort,
+      ...(timeLimit !== undefined && { timeLimit }),
       prompt: promptOf(made.prompt),
       credit: { name: "Brainful" },
       data,
@@ -209,9 +248,16 @@ export function makeBatch({
     // any later run.
     file.effort += (mayBeEasy ? 0 : above) + random(`${type} ${same}`)();
     if (efforts.has(file.effort)) return "same effort as another";
+    const again = generator.effortOf ? generator.effortOf(data) : effort;
+    if (again !== effort) {
+      throw new Error(
+        `${type}: the generator gives a board the effort ${effort}, but its effortOf says ${again}`,
+      );
+    }
     efforts.add(file.effort);
     taken.set(same, "twin in this batch");
     files.push(file);
+    kept.push({ aim, effort });
     tally.efforts.push(effort);
     for (const [name, value] of Object.entries(made.facts ?? {})) {
       facts.set(name, [...(facts.get(name) ?? []), value]);
@@ -219,7 +265,9 @@ export function makeBatch({
     return undefined;
   };
 
-  const bands = bandsByRank(count);
+  const bands = own
+    ? Ranked.options.flatMap((band) => Array<Ranked>(own[band]).fill(band))
+    : bandsByRank(count);
   const hard = countOf(bands, "hard");
   const supers = hasRecipe ? Math.round(hard * SUPER_OF_HARD) : 0;
   const wantedOf: Readonly<Record<Difficulty, number>> = {
@@ -259,7 +307,7 @@ export function makeBatch({
     );
   }
 
-  const levels = checked(files, bands, handMade);
+  const levels = checked(files, kept, bands, handMade);
   const mix = aims
     .map(
       (band) => `${levels.filter((l) => l.difficulty === band).length} ${band}`,
@@ -281,6 +329,7 @@ export function makeBatch({
         ...poolLines(generator),
         "",
         `- bands: ${mix}`,
+        ...gateLines(levels, kept, tallies, measured),
         spreadLine(tallies),
         "",
         ...lookLines(levels),
@@ -297,6 +346,26 @@ export function makeBatch({
   };
 }
 
+/** The efforts of the hand-made levels; undefined without `effortOf`. */
+function measuredLevels(
+  type: string,
+  generator: Generator,
+  handMade: readonly LevelSource[],
+): Measured[] | undefined {
+  if (!generator.effortOf) return undefined;
+  const measured: Measured[] = [];
+  for (const { id, difficulty, data } of handMade) {
+    const effort = generator.effortOf(data);
+    if (!Number.isInteger(effort) || effort < 0) {
+      throw new Error(
+        `${type}: effortOf gives the hand-made level ${id} ${effort}, not a whole number from 0 up`,
+      );
+    }
+    measured.push({ id, band: difficulty, effort });
+  }
+  return measured;
+}
+
 /**
  * The files with their bands, once they pass what load-levels.ts will ask of
  * them. `bands` are those of the ranks, so the counts are right as well: a
@@ -304,6 +373,7 @@ export function makeBatch({
  */
 function checked(
   files: readonly GeneratedLevel[],
+  kept: readonly Kept[],
   bands: readonly Ranked[],
   handMade: readonly LevelSource[],
 ): (GeneratedLevel & LevelFile)[] {
@@ -331,9 +401,19 @@ function checked(
     ...levels.flatMap((level, i) => {
       const { id, difficulty } = level;
       const rank = ranked.get(id);
-      const expected = rank === "hard" ? (files[i].difficulty ?? rank) : rank;
+      const isSuper = files[i].difficulty === "superhard";
+      const expected = isSuper && rank === "hard" ? "superhard" : rank;
       const all = [difficulty, loaded.get(id) ?? "none", expected];
+      const { error } = LevelSource.safeParse(files[i]);
+      const { aim } = kept[i];
       return [
+        ...(error ? [`${id}: ${issues(error)}`] : []),
+        // The limit was chosen for the aim.
+        ...(level.timeLimit !== undefined && difficulty !== aim
+          ? [
+              `${id}: its time limit is for ${aim}, but its band is ${difficulty}`,
+            ]
+          : []),
         ...checkLevel(level, files[i]).map(
           ({ rule, msg }) => `${id}: [${rule}] ${msg}`,
         ),
@@ -370,6 +450,48 @@ const triedLines = (tallies: readonly Tally[]): string[] =>
       ),
     ];
   });
+
+/** What shows that the recipes and the effort fit each other. */
+function gateLines(
+  levels: readonly LevelFile[],
+  kept: readonly Kept[],
+  tallies: readonly Tally[],
+  measured: readonly Measured[] | undefined,
+): string[] {
+  const astray = levels.filter((l, i) => l.difficulty !== kept[i].aim);
+  const overlaps = tallies.flatMap((low, i) =>
+    tallies.slice(i + 1).flatMap((high) => {
+      const [most, least] = [
+        Math.max(...low.efforts),
+        Math.min(...high.efforts),
+      ];
+      return most >= least
+        ? [`${low.aim} up to ${most}, ${high.aim} from ${least}`]
+        : [];
+    }),
+  );
+  const lines = [
+    `- boards whose band is not their aim: ${astray.length}`,
+    `- aims that overlap: ${overlaps.join("; ") || "none"}`,
+  ];
+  if (!measured) return [...lines, "- hand-made: not measured"];
+  const easier = levels.filter(({ difficulty }, i) => {
+    const below =
+      Difficulty.options[Difficulty.options.indexOf(difficulty) - 1];
+    return measured.some(
+      ({ band, effort }) =>
+        band !== undefined && band === below && kept[i].effort <= effort,
+    );
+  });
+  const names = measured.map(
+    ({ id, band, effort }) => `${id} ${band ?? "without a band"} ${effort}`,
+  );
+  return [
+    ...lines,
+    `- hand-made: ${names.join(", ")}`,
+    `- boards easier than a hand-made level of the band below: ${easier.length}`,
+  ];
+}
 
 /** How much more work the hard recipe's top board is than its lowest one. */
 function spreadLine(tallies: readonly Tally[]): string {
