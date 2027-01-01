@@ -38,9 +38,14 @@ function layings(d: FleetData, length: number): number[][] {
   return out;
 }
 
-type Search = { found: string[][]; spent: boolean };
+type Search = {
+  found: string[][];
+  spent: boolean;
+  /** Layings tried. */
+  steps: number;
+};
 
-function search(d: FleetData, limit: number): Search {
+export function search(d: FleetData, limit: number): Search {
   const h = d.rows.length;
   const w = d.rows[0]?.length ?? 0;
   const numbers = numbersOf(d);
@@ -86,7 +91,7 @@ function search(d: FleetData, limit: number): Search {
     }
   };
   go(0, 0);
-  return { found, spent: steps > BUDGET };
+  return { found, spent: steps > BUDGET, steps };
 }
 
 /** The board of a level, or null when there is none or the search gives up. */
