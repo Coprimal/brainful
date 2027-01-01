@@ -184,19 +184,43 @@ it("keeps the copy of a player's own levels for that player alone", async () => 
   }
 });
 
+it("the game's store forgets the own levels when the player changes, not when one is confirmed", async () => {
+  const me = { id: "a", nickname: "A", avatar: "", hidden: false };
+  vi.stubGlobal("addEventListener", () => {});
+  vi.stubGlobal("fetch", async () => Response.json({ me }));
+  localStorage.setItem("brainful.account.v1", JSON.stringify({ me }));
+  const copy = JSON.stringify({
+    owner: "a",
+    day: TODAY,
+    levels: [],
+    picks: {},
+  });
+  localStorage.setItem("brainful.own", copy);
+  await open();
+  const { account } = await import("../../src/client/store/game.ts");
+  await account.sync();
+  expect(account.me()?.id).toBe("a");
+  expect(localStorage.getItem("brainful.own")).toBe(copy);
+  await account.signOut();
+  expect(localStorage.getItem("brainful.own")).toBeNull();
+});
+
 it("an answer that comes after the player has changed is not stored", async () => {
   let arrive = () => {};
   const held = new Promise<void>((done) => {
     arrive = done;
   });
   wait = () => held;
-  const { forgetOwn, own, setOwner } = await open();
+  const { covers, forgetOwn, own, setOwner } = await open();
   setOwner("a");
   const late = own(["slide-01"], []);
   forgetOwn();
   setOwner("b");
   arrive();
   expect((await late).levels).toHaveLength(1);
+  // Nor handed out to the next player.
+  const game = { solves: { "slide-01": {} }, daySolves: {}, hearts: [] };
+  expect(covers(await late, game)).toBe(false);
   expect(localStorage.getItem("brainful.own")).toBeNull();
   await own(["gems-11"], []);
   expect(localStorage.getItem("brainful.own")).not.toContain("slide-01");

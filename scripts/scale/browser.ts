@@ -27,6 +27,7 @@ import { z } from "zod";
 import { addDays, monthStart, utcDay } from "../../src/core/day.ts";
 import type { LevelEntry, LevelFile } from "../../src/core/level.ts";
 import { levelType } from "../../src/core/registry.ts";
+import type { Site } from "../../src/core/site.ts";
 import {
   ask,
   BASE,
@@ -63,10 +64,8 @@ const LONGEST_MS = 900_000;
 const QUIET_MS = 2000;
 /** The longest wait for that: a page that is never done fails. */
 const MOST_SETTLE_MS = 120_000;
-/** The site's copy of the list of levels, in localStorage. */
-const COPY = "brainful.levels";
-/** All that it keeps of levels there: with it a load asks for less. */
-const COPIES = [COPY, "brainful.site", "brainful.own"];
+/** What the site keeps of levels in localStorage: with it a load asks for less. */
+const COPIES = ["brainful.site", "brainful.own"];
 
 // ---- in the page -------------------------------------------------------------
 
@@ -289,10 +288,11 @@ async function measure(
       if (start) await page.waitForSelector(start);
       await settle();
       await prepare?.(page);
-      await page.evaluate((key) => {
-        localStorage.removeItem(key); // whether the click writes it again
+      await page.evaluate((keys) => {
+        // Whether the click writes them again.
+        for (const key of keys) localStorage.removeItem(key);
         window.scaleCheck.arm();
-      }, COPY);
+      }, COPIES);
       api.length = 0;
       // By its place alone: a board draws over its own cells.
       await page.locator(click).first().click({ force: true });
@@ -307,8 +307,12 @@ async function measure(
     }
     if (problems.length > 0) throw new Error(problems.join("; "));
     const copy = await page.evaluate(
-      (key) => localStorage.getItem(key)?.length,
-      COPY,
+      (keys) =>
+        keys.reduce(
+          (sum, key) => sum + (localStorage.getItem(key)?.length ?? 0),
+          0,
+        ),
+      COPIES,
     );
     const result = await page.evaluate(() => window.scaleCheck.result());
     const { placeholderAt, contentAt, tasks, longest, sum } = result;
@@ -324,7 +328,7 @@ async function measure(
       ms(placeholderAt),
       ms(contentAt),
       api.length,
-      copy === undefined ? "no" : `${Math.round(copy / 1000)} kB`,
+      copy === 0 ? "no" : `${Math.round(copy / 1000)} kB`,
       [visit.note, after, called.join(", ")].filter(Boolean).join("; "),
     ];
     const { isReactionOnly } = visit;
@@ -677,10 +681,14 @@ async function table(
   limits: Limits,
 ) {
   const say = printer(out);
-  const { levels } = (await ask<List>("/api/levels")).body;
+  const today = utcDay(Date.now());
+  const { counts } = (await ask<Site>(`/api/site?day=${today}`)).body;
+  const levels = Object.values(counts)
+    .flatMap((ofType) => Object.values(ofType))
+    .reduce((sum, n) => sum + n, 0);
   say(`# ${SCRIPT}${isGuestOnly ? " --guest-only" : ""}
 
-${machine()}; Chrome ${browser.version()}, CPU slowed down ${SLOWDOWN} times; ${BASE}, ${levels.length} generated levels. Each row is one sample, in a browser with an empty cache; its long tasks (over 50 ms) are wall ms of the slowed main thread, with their number. The times to the placeholder and to the content are wall ms from the click, or from the start of a load, to the first frame that shows it; "none": no frame showed a placeholder. The copy is \`${COPY}\`: its size when this load or click wrote it.
+${machine()}; Chrome ${browser.version()}, CPU slowed down ${SLOWDOWN} times; ${BASE}, ${levels} published levels. Each row is one sample, in a browser with an empty cache; its long tasks (over 50 ms) are wall ms of the slowed main thread, with their number. The times to the placeholder and to the content are wall ms from the click, or from the start of a load, to the first frame that shows it; "none": no frame showed a placeholder. The copy is \`${COPIES.join("` and `")}\` together: their size when this load or click wrote them.
 
 | page | visitor | longest task ms | long tasks ms | placeholder ms | content ms | /api/* requests | localStorage copy | note |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |`);

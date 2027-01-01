@@ -9,7 +9,7 @@
 // the finished inputs on its stdin: making them already runs the daily picks, so
 // a first call after that in the same process would not be a cold one.
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -105,10 +105,6 @@ export function sharedInputs(): Map<string, Inputs[keyof Inputs]> {
     });
     inputs.set(inputName("levels", size), levels);
     inputs.set(inputName("lists.text", size), [" 1 0 []", ...lists].join("\n"));
-    inputs.set(
-      inputName("all.text", size),
-      JSON.stringify({ version: 1, levels: generated }),
-    );
   }
   inputs.set("made", serverList({ made, rows: [] }));
 
@@ -323,7 +319,7 @@ Node ${process.version} on ${cpus()[0].model}; the site of ${DAY}. Times in ms: 
 }
 
 // Only when run as a script: another one may take the inputs from here.
-if (process.argv[1] === SELF) {
+if (process.argv[1] && realpathSync(process.argv[1]) === SELF) {
   const [flag, name] = process.argv.slice(2);
   if (flag === "--row") measure(name);
   else bench();

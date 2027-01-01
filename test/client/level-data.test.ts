@@ -30,7 +30,7 @@ const ANSWER = {
     entry("gen-slide-0003", 103, "hard"),
   ],
 };
-const MORE = {
+const MORE: typeof ANSWER = {
   version: 2,
   levels: [...ANSWER.levels, entry("gen-slide-0004", 104, "easy")],
 };
@@ -41,7 +41,12 @@ const page = () =>
 
 /** The `/api/levels` addresses asked for, and what each of them answers. */
 let asked: string[];
-let answer: () => Response | Promise<Response>;
+let answer: (type: string | null) => Response | Promise<Response>;
+/** As the server does: only the levels of the type asked for. */
+const listOf =
+  ({ version, levels }: typeof ANSWER) =>
+  (type: string | null) =>
+    Response.json({ version, levels: levels.filter((l) => l.type === type) });
 
 /** A page just opened: nothing in memory, what is stored stays. */
 const open = () => {
@@ -53,11 +58,11 @@ const ids = (levels: readonly LevelEntry[]) => levels.map((l) => l.id);
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"], now: NOON });
   asked = [];
-  answer = () => Response.json(ANSWER);
+  answer = listOf(ANSWER);
   vi.stubGlobal("fetch", async (path: string) => {
     if (path.startsWith("/api/levels")) {
       asked.push(path);
-      return answer();
+      return answer(new URL(path, "https://x.test").searchParams.get("type"));
     }
     const type = /^\/data\/types\/(.+)\.json$/.exec(path)?.[1] ?? "";
     return Response.json(FILES[type] ?? []);
@@ -90,8 +95,7 @@ describe("level lists", () => {
 
   it("end with a type's super hard levels, whatever their number", async () => {
     const superhard = entry("gen-slide-0006", 4, "superhard");
-    answer = () =>
-      Response.json({ version: 3, levels: [superhard, ...ANSWER.levels] });
+    answer = listOf({ version: 3, levels: [superhard, ...ANSWER.levels] });
     const { typeLevels } = await open();
     expect(ids(await typeLevels("slide")).slice(-3)).toEqual([
       "s-2",
@@ -100,21 +104,21 @@ describe("level lists", () => {
     ]);
   });
 
-  it("ask once for all types, and not again while the list is new", async () => {
-    const { allLevels, typeLevels } = await open();
-    const [all] = await Promise.all([allLevels(), allLevels()]);
-    expect(ids(all).sort()).toEqual(
-      ids([...FILES.slide, ...FILES.gems, ...ANSWER.levels]).sort(),
-    );
+  it("ask once for a type, and not again while the list is new", async () => {
+    const { typeLevels } = await open();
+    const [list] = await Promise.all([
+      typeLevels("slide"),
+      typeLevels("slide"),
+    ]);
+    expect(await typeLevels("slide")).toBe(list);
+    expect(asked).toEqual(["/api/levels?type=slide"]);
     expect(await typeLevels("gems")).toHaveLength(2);
-    // The same array: the daily picks sort it once.
-    expect(await allLevels()).toBe(all);
-    expect(asked).toEqual(["/api/levels"]);
+    expect(asked).toEqual(["/api/levels?type=slide", "/api/levels?type=gems"]);
   });
 
   it("hand out an aged list at once, the new one later", async () => {
-    const { allLevels, datedLevels, typeLevels } = await open();
-    const old = await allLevels();
+    const { typeLevels } = await open();
+    const old = await typeLevels("slide");
     vi.setSystemTime(AGED);
     let arrive = (_: Response) => {};
     answer = () =>
@@ -122,13 +126,12 @@ describe("level lists", () => {
         arrive = done;
       });
     // The server has not answered yet.
-    expect(await allLevels()).toBe(old);
-    expect(ids(await typeLevels("slide"))).not.toContain("gen-slide-0004");
-    const renewed = datedLevels(true);
-    arrive(Response.json(MORE));
-    expect(ids((await renewed).levels)).toContain("gen-slide-0004");
-    expect(ids(await typeLevels("slide"))).toContain("gen-slide-0004");
-    expect(asked).toEqual(["/api/levels", "/api/levels"]);
+    expect(await typeLevels("slide")).toBe(old);
+    arrive(listOf(MORE)("slide"));
+    await vi.waitFor(async () =>
+      expect(ids(await typeLevels("slide"))).toContain("gen-slide-0004"),
+    );
+    expect(asked).toEqual(["/api/levels?type=slide", "/api/levels?type=slide"]);
   });
 
   it.each([
@@ -136,24 +139,23 @@ describe("level lists", () => {
     ["is not JSON", page],
   ])("reject as a whole when the answer %s", async (_, bad) => {
     answer = bad;
-    const { allLevels, typeLevels } = await open();
-    await expect(allLevels()).rejects.toThrow();
+    const { typeLevels } = await open();
     await expect(typeLevels("slide")).rejects.toThrow();
   });
 
-  it("use today's copy when the server fails, never an earlier day's", async () => {
-    const all = await (await open()).allLevels();
+  it("fall back to this visit's list of the day alone when the server fails", async () => {
+    localStorage.setItem("brainful.levels", "the copy of an earlier version");
+    const { typeLevels } = await open();
+    expect(localStorage.getItem("brainful.levels")).toBeNull();
+    const list = await typeLevels("slide");
     answer = down;
-    const later = await open();
-    expect(await later.allLevels()).toEqual(all);
-    expect(await later.typeLevels("slide")).toHaveLength(7);
-
+    vi.setSystemTime(AGED);
+    expect(await typeLevels("slide")).toBe(list);
+    await vi.waitFor(() => expect(asked).toHaveLength(2));
+    expect(await typeLevels("slide")).toBe(list);
+    await expect(typeLevels("gems")).rejects.toThrow();
     vi.setSystemTime(MIDNIGHT);
-    // Neither the list in memory nor the stored one.
-    await expect(later.allLevels()).rejects.toThrow();
-    const nextDay = await open();
-    await expect(nextDay.allLevels()).rejects.toThrow();
-    await expect(nextDay.typeLevels("slide")).rejects.toThrow();
+    await expect(typeLevels("slide")).rejects.toThrow();
   });
 
   it("are the files alone while the switch is off", async () => {
@@ -161,13 +163,7 @@ describe("level lists", () => {
       GENERATED: false,
     }));
     try {
-      const { allLevels, levelBody, typeLevels } = await open();
-      expect(ids(await allLevels()).sort()).toEqual([
-        "g-1",
-        "s-1",
-        "s-2",
-        "s-3",
-      ]);
+      const { levelBody, typeLevels } = await open();
       expect(await typeLevels("slide")).toEqual(FILES.slide);
       await levelBody("gen-slide-0001");
       expect(asked).toEqual([]);

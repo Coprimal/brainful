@@ -50,8 +50,8 @@ async function seed(type: string, count: number, published: number) {
 
 const idsNow = async () => (await catalogue(env)).all.map((l) => l.id);
 
-const listed = async (query = "") => {
-  const res = await get(`/api/levels${query}`);
+const listed = async (type: string) => {
+  const res = await get(`/api/levels?type=${type}`);
   expect(res.status).toBe(200);
   const [, age] =
     /^private, max-age=(\d+)$/.exec(res.headers.get("Cache-Control") ?? "") ??
@@ -75,17 +75,17 @@ it("has the hand-made levels alone while the table is empty", async () => {
     })),
   );
   expect((await catalogue(env)).all).toBe(all);
-  expect(await listed()).toEqual([]);
+  expect(await listed(board.type)).toEqual([]);
 });
 
 it("shows a reserve level nowhere", async () => {
   const [open, reserve] = (await seed("sums", 2, 1)) as [Level, Level];
   expect(await idsNow()).toContain(open.id);
   expect(await idsNow()).not.toContain(reserve.id);
-  for (const query of ["", "?type=sums"]) {
-    expect((await listed(query)).map((l) => l.id)).toEqual([open.id]);
-  }
-  expect(await listed("?type=unknown")).toEqual([]);
+  expect((await listed("sums")).map((l) => l.id)).toEqual([open.id]);
+  expect(await listed("unknown")).toEqual([]);
+  // The list of all types is gone.
+  expect((await get("/api/levels")).status).toBe(400);
 
   const cookie = await signIn("Curious");
   /** What the three addresses that take an id say about it. */
@@ -108,7 +108,7 @@ it("lists, serves and counts a published level like a hand-made one", async () =
   // No reserve: a solve near the end of a type may release some of it.
   const [level] = await seed("latin", 1, 1);
   const { id, type, no, difficulty } = level;
-  expect(await listed("?type=latin")).toEqual([
+  expect(await listed("latin")).toEqual([
     { id, type, no, difficulty, added: PAST, guess: GUESS },
   ]);
   const { level: served } = (await (await get(`/api/levels/${id}`)).json()) as {

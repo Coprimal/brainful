@@ -80,16 +80,13 @@ export type Inputs = {
    * with a space between them.
    */
   "lists.text": string;
-  /** The body of `GET /api/levels`. */
-  "all.text": string;
 };
 export type Need = keyof Inputs;
 
 /** The name the input goes by: `levels-<size>`, `lists-<size>.text`, `p365`. */
 export function inputName(need: Need, size: Size): string {
   if (need === "levels") return `levels-${size}`;
-  if (need === "lists.text") return `lists-${size}.text`;
-  return need === "all.text" ? `all-${size}.text` : need;
+  return need === "lists.text" ? `lists-${size}.text` : need;
 }
 
 // ---- copies of the site's own code -------------------------------------------
@@ -423,24 +420,9 @@ export const rows: Readonly<Record<string, Row>> = {
     return { types: fits.length, chars: fits.join("").length };
   }),
 
-  "list.all": row(["levels"], ({ levels }) => ({
-    chars: listText(levels).length,
-  })),
   "list.type": row(["levels"], ({ levels }) => ({
     chars: listText(ofType(levels, levels[levels.length - 1].type)).length,
   })),
-
-  // `ask` of src/client/level/data.ts for all types, up to the text of its copy:
-  // there is no localStorage here to write it to. All texts are ASCII.
-  "client.parse": row(["all.text"], (inputs) => {
-    const text = inputs["all.text"];
-    const { version, levels } = JSON.parse(text) as {
-      version: number;
-      levels: LevelEntry[];
-    };
-    const copy = JSON.stringify({ day: DAY, version, levels });
-    return { bytes: text.length, levels: levels.length, copy: copy.length };
-  }),
 
   // The answers of src/worker/site.ts: `GET /api/site`, `GET /api/picks` and
   // `POST /api/own`.

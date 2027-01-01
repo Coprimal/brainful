@@ -129,6 +129,18 @@ describe("guest solves", () => {
     });
   });
 
+  it("pays today's stars when the archive day cannot load", async () => {
+    const past = "2026-03-01";
+    const owner = memory({ ledger: [archiveSpend(T - DAY_MS)] });
+    const { solve } = guestOf(owner, (days) =>
+      days.includes(past)
+        ? Promise.reject(new Error("offline"))
+        : Promise.resolve(picksOf(LEVELS, days)),
+    );
+    const solved = await solve(daily, past);
+    expect(solved.ok && solved.earned.daily).toBeGreaterThan(0);
+  });
+
   it("still counts a solve when the level lists cannot load", async () => {
     const { guest, solve } = guestOf(memory(), () =>
       Promise.reject(new Error("offline")),

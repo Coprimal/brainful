@@ -1,6 +1,6 @@
 import type { Level, LevelEntry } from "../core/level.ts";
 import { isGenerated, LEVEL_ID } from "../core/level-id.ts";
-import { json, logError, NO_STORE } from "./api.ts";
+import { badRequest, json, logError, NO_STORE } from "./api.ts";
 import { allLevels, levels } from "./levels.ts";
 
 // The published levels, for every request handler: the hand-made ones from the
@@ -160,9 +160,9 @@ const DAY_SECONDS = 86_400;
 
 /**
  * `GET /api/levels?type=` → `{ version, levels }`: the published generated
- * levels without their boards, of all types when none is asked for. The
- * hand-made ones are static files. No browser keeps the list past its UTC day:
- * the next day's picks may need a level released after it was read.
+ * levels of one type without their boards; 400 without a type. The hand-made
+ * ones are static files. No browser keeps the list past its UTC day: it
+ * misses a level released since it was read.
  */
 export async function listLevels(
   request: Request,
@@ -171,10 +171,9 @@ export async function listLevels(
   // Taken before the read, which may end on the next day.
   const now = Date.now() / 1000;
   const type = new URL(request.url).searchParams.get("type");
-  const { version, all, ofType } = await catalogue(env);
-  const levels = (type === null ? all : ofType(type)).filter((entry) =>
-    isGenerated(entry.id),
-  );
+  if (type === null) return badRequest();
+  const { version, ofType } = await catalogue(env);
+  const levels = ofType(type).filter((entry) => isGenerated(entry.id));
   const maxAge = Math.min(
     LIST_AGE,
     Math.floor(DAY_SECONDS - (now % DAY_SECONDS)),

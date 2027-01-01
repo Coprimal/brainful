@@ -342,11 +342,12 @@ export async function own(
   ids: readonly string[],
   days: readonly string[],
 ): Promise<Own> {
+  const into = askedFor; // before the wait: `forgetOwn` begins a new one
   let answer: Own = { levels: [], picks: {} };
   if (ids.length + days.length > 0) {
     answer = await (GENERATED ? heldOwn : fileOwn)(ids, days);
   }
-  askedFor.set(answer, { ids: new Set(ids), days: new Set(days) });
+  into.set(answer, { ids: new Set(ids), days: new Set(days) });
   return answer;
 }
 

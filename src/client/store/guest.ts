@@ -150,9 +150,18 @@ export function createGuest(deps: {
     changed();
   }
 
-  /** The picks a solve at `at` needs: of that day and of a past one it is for. */
-  const picksFor = (at: number, dailyDay: string | undefined) =>
-    deps.picks([utcDay(at), ...(dailyDay ? [dailyDay] : [])]);
+  /** The days whose picks a solve at `at` needs: its own and a past one it is for. */
+  const daysFor = (at: number, dailyDay: string | undefined) => [
+    utcDay(at),
+    ...(dailyDay ? [dailyDay] : []),
+  ];
+  /** Each day on its own: one that fails is left out, the other still counts. */
+  async function picksFor(at: number, dailyDay: string | undefined) {
+    const found = await Promise.all(
+      daysFor(at, dailyDay).map((day) => deps.picks([day]).catch(() => ({}))),
+    );
+    return Object.assign({}, ...found) as Picks;
+  }
 
   /** Adds a spend, once: an id already in the ledger is paid for. */
   function spend(row: LedgerEntry, more: Partial<GameData> = {}): SpendResult {
@@ -180,7 +189,8 @@ export function createGuest(deps: {
     },
 
     async start(level, { dailyDay } = {}) {
-      picksFor(now(), dailyDay).catch(() => {}); // ready by the time it is solved
+      // Ready by the time it is solved, in one request for both days.
+      deps.picks(daysFor(now(), dailyDay)).catch(() => {});
       const id = `${now().toString(36)}-${Math.random().toString(36).slice(2)}`;
       plays.set(id, { level, dailyDay, extensions: 0 });
       return id;
@@ -197,7 +207,7 @@ export function createGuest(deps: {
         ? play.dailyDay
         : undefined;
       // Without the picks the solve still counts, only not as a daily.
-      const picks = await picksFor(at, dailyDay).catch(() => ({}));
+      const picks = await picksFor(at, dailyDay);
       load();
       const hinted = data.ledger.some(
         (e) => e.reason === "hint" && e.levelId === id,

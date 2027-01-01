@@ -10,7 +10,12 @@
 // so it never writes into another database. What it spends there: the hourly
 // refit, and one solve of a clone of p365.
 // Exit 1: a row failed, or is over its `--must`. Exit 2: nothing can be timed.
-import { appendFileSync, existsSync, writeFileSync } from "node:fs";
+import {
+  appendFileSync,
+  existsSync,
+  realpathSync,
+  writeFileSync,
+} from "node:fs";
 import { cpus } from "node:os";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -40,15 +45,14 @@ export function stop(script: string, message: string): never {
 }
 
 /**
- * What a script was asked; `flag` is the one that only it has. With the names of
- * its rows it also takes `--must`.
+ * What a script was asked; `flag` is the one that only it has, `names` are those
+ * of its rows, for `--must`.
  */
 export function options(
   script: string,
   flag: string,
-  names: readonly string[] = [],
+  names: readonly string[],
 ) {
-  const canJudge = names.length > 0;
   try {
     const { values } = parseArgs({
       options: {
@@ -58,9 +62,7 @@ export function options(
         [flag]: { type: "boolean", default: false },
       },
     });
-    const given = values.must as string[];
-    if (given.length > 0 && !canJudge) throw new Error("it takes no --must");
-    const must = given.map(limitOf);
+    const must = (values.must as string[]).map(limitOf);
     for (const { name } of must) {
       if (!names.some((row) => row.includes(name))) {
         throw new Error(
@@ -80,7 +82,7 @@ export function options(
   } catch (e) {
     return stop(
       script,
-      `${(e as Error).message}\n\nUsage: pnpm ${script} [--${flag}]${canJudge ? ' [--must "<text>=<ms>"]...' : ""} [--base ${BASE}] [--out <file>]`,
+      `${(e as Error).message}\n\nUsage: pnpm ${script} [--${flag}] [--must "<text>=<ms>"]... [--base ${BASE}] [--out <file>]`,
     );
   }
 }
@@ -209,7 +211,6 @@ const BOARD = "/api/boards/stars-all";
 /** The names of the rows, which `--must` looks through before any request. */
 const ROWS = {
   cold: "cold: GET /api/players/<marker>",
-  levels: "GET /api/levels",
   levelsOfType: "GET /api/levels?type=",
   p30: "GET /api/players/<p30 clone>",
   p365: "GET /api/players/<p365 clone>",
@@ -322,7 +323,9 @@ async function submitRow(
       solutionOf(l) !== undefined,
   );
   if (!level) throw new Error(`${name} has solved every hand-made level`);
-  const version = async () => (await ask<List>("/api/levels")).body.version;
+  // A type's list has the version of them all.
+  const version = async () =>
+    (await ask<List>(`/api/levels?type=${TYPES[0]}`)).body.version;
 
   const before = await version();
   const { body: attempt } = await ask<{ id: string }>("/api/attempts", {
@@ -418,7 +421,6 @@ ${machine()}; ${BASE}. All times are wall ms on this Mac, from the call to the l
       ? single("not cold", "from the 30 s cache, which outlives the server")
       : single(marker.ms, "the first API request since the server started");
   });
-  await row("levels", () => several(again("/api/levels"), listNote));
   await row("levelsOfType", () =>
     several(again(`/api/levels?type=${TYPES[0]}`), listNote),
   );
@@ -509,4 +511,9 @@ ${machine()}; ${BASE}. All times are wall ms on this Mac, from the call to the l
 }
 
 // Only when run as a script: browser.ts takes its tools from here.
-if (process.argv[1] === fileURLToPath(import.meta.url)) await main();
+if (
+  process.argv[1] &&
+  realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  await main();
+}

@@ -8,7 +8,7 @@
 // when one is over.
 //
 // Nothing here comes from cpu/: `--local` has to work without that folder.
-import { existsSync } from "node:fs";
+import { existsSync, realpathSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -39,7 +39,6 @@ const AT_BOTH = [
   "picks.day",
   "submit.core",
   "refit.all",
-  "list.all",
   "list.type",
   "ledger.read",
 ];
@@ -399,4 +398,9 @@ async function main() {
 }
 
 // Only when run as a script: `probe` can also run on a probe in node.
-if (process.argv[1] === fileURLToPath(import.meta.url)) await main();
+if (
+  process.argv[1] &&
+  realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  await main();
+}

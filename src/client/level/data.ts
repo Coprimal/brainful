@@ -2,7 +2,7 @@ import { utcDay } from "../../core/day.ts";
 import type { LevelBody, LevelEntry } from "../../core/level.ts";
 import { isGenerated } from "../../core/level-id.ts";
 import { api, isStatus } from "../api.ts";
-import { parseJson, readText, storeKey, writeText } from "../store/storage.ts";
+import { removeText, storeKey } from "../store/storage.ts";
 import { clientTypes } from "../types/registry.ts";
 import { GENERATED } from "./generated.ts";
 
@@ -78,69 +78,50 @@ const isAnswer = (v: unknown): v is Answer => {
   return typeof version === "number" && Array.isArray(levels);
 };
 
-/** In place of a type: the levels of all types. */
-const ALL = "";
-/** The latest answer for each type asked about, and for `ALL`. */
+/** The latest answer for each type. */
 const parts = new Map<string, Part>();
 const requests = new Map<string, Promise<void>>();
 
-/** The latest answer for `ALL`, with its UTC day: for when the server fails. */
-const COPY_KEY = storeKey("levels");
-
-function copyOf(day: string): Answer | undefined {
-  const copy = parseJson(readText(COPY_KEY));
-  return isAnswer(copy) && (copy as { day?: unknown }).day === day
-    ? copy
-    : undefined;
-}
+// Earlier versions kept a copy of the list of all types, up to 2 MB.
+removeText(storeKey("levels"));
 
 /** Fills `parts`; without an answer, with what there is of today. */
 async function ask(type: string): Promise<void> {
   const at = Date.now();
-  const query = type === ALL ? "" : `?type=${encodeURIComponent(type)}`;
+  const path = `/api/levels?type=${encodeURIComponent(type)}`;
   try {
-    const answer = await api("GET", `/api/levels${query}`);
-    if (!isAnswer(answer)) throw new Error("/api/levels: not a list");
+    const answer = await api("GET", path);
+    if (!isAnswer(answer)) throw new Error(`${path}: not a list`);
     const { version, levels } = answer;
-    if (type === ALL) {
-      parts.clear(); // it has every type, and is newer
-      writeText(COPY_KEY, JSON.stringify({ day: utcDay(at), version, levels }));
-    }
     parts.set(type, { version, levels, at });
   } catch (e) {
     const now = Date.now();
-    const old =
-      [parts.get(type), parts.get(ALL)].find(
-        (part) => part && staleness(part.at, now) !== "day",
-      ) ?? copyOf(utcDay(now));
-    // Never the files alone: a pick from half the levels would be a wrong one.
-    if (!old) throw e;
+    const old = parts.get(type);
+    // Never the files alone: they are not all of the type's levels.
+    if (!old || staleness(old.at, now) === "day") throw e;
     // As if new: a server that fails is not asked again on every play.
     parts.set(type, { ...old, at: now });
   }
 }
 
 /**
- * The generated levels, at least those of `type`. A list of today that is only
- * old is handed out at once and asked for again behind it, unless `renew`.
+ * The generated levels of `type`. A list of today that is only old is handed
+ * out at once and asked for again behind it.
  */
-async function generated(type: string, renew = false): Promise<Part> {
+async function generated(type: string): Promise<Answer> {
   // More than once only when midnight passed during the request.
   for (;;) {
-    const now = Date.now();
-    // The type's own first: an answer for `ALL` clears it, so it is newer.
-    const kept = [parts.get(type), parts.get(ALL)];
-    const fresh = kept.find((part) => part && !staleness(part.at, now));
-    if (fresh) return fresh;
-    let request = requests.get(ALL) ?? requests.get(type);
+    const kept = parts.get(type);
+    const age = kept && staleness(kept.at, Date.now());
+    if (kept && !age) return kept;
+    let request = requests.get(type);
     if (!request) {
       request = ask(type).finally(() => requests.delete(type));
       requests.set(type, request);
     }
-    const old = kept.find((part) => part && staleness(part.at, now) === "age");
-    if (old && !renew) {
+    if (kept && age === "age") {
       request.catch(() => {}); // nobody waits for it
-      return old;
+      return kept;
     }
     await request;
   }
@@ -148,58 +129,32 @@ async function generated(type: string, renew = false): Promise<Part> {
 
 // ---- both -------------------------------------------------------------------
 
-/** The latest list of each type, and of `ALL`. */
+/** The latest list of each type. */
 const merged = new Map<string, Answer>();
-
-/** The hand-made and the generated levels: the same array for a version. */
-async function merge(
-  type: string,
-  files: Promise<LevelEntry[]>,
-  arrange: (all: LevelEntry[]) => LevelEntry[],
-  renew = false,
-): Promise<{ levels: LevelEntry[]; at: number }> {
-  const [handMade] = await Promise.all([files, generated(type, renew)]);
-  // Again, for nothing unless the files came after midnight.
-  const { version, levels, at } = await generated(type);
-  let list = merged.get(type);
-  if (list?.version !== version) {
-    list = { version, levels: arrange([...handMade, ...levels]) };
-    merged.set(type, list);
-  }
-  return { levels: list.levels, at };
-}
 
 const BANDS = ["easy", "medium", "hard", "superhard"] as const;
 
-/** A type's levels, easy to hard, then by number. */
+/**
+ * A type's levels, hand-made and generated, easy to hard, then by number: the
+ * same array for a version.
+ */
 export async function typeLevels(type: string): Promise<LevelEntry[]> {
   if (!GENERATED) return typeFiles(type);
-  const { levels } = await merge(type, typeFiles(type), (all) =>
-    BANDS.flatMap((band) =>
-      all
-        .filter((l) => l.type === type && l.difficulty === band)
-        .sort((a, b) => a.no - b.no),
-    ),
-  );
-  return levels;
-}
-
-/**
- * Every level of every type, and when the generated ones were asked for.
- * `renew`: waits for the new list when the one of today is old.
- */
-export async function datedLevels(renew = false): Promise<{
-  levels: LevelEntry[];
-  at: number;
-}> {
-  return GENERATED
-    ? merge(ALL, allFiles(), (all) => all, renew)
-    : { levels: await allFiles(), at: Date.now() };
-}
-
-/** Every level of every type; the same array while there are no new ones. */
-export async function allLevels(): Promise<LevelEntry[]> {
-  return (await datedLevels()).levels;
+  const [handMade] = await Promise.all([typeFiles(type), generated(type)]);
+  // Again, for nothing unless the files came after midnight.
+  const { version, levels } = await generated(type);
+  let list = merged.get(type);
+  if (list?.version !== version) {
+    const all = [...handMade, ...levels];
+    list = {
+      version,
+      levels: BANDS.flatMap((band) =>
+        all.filter((l) => l.difficulty === band).sort((a, b) => a.no - b.no),
+      ),
+    };
+    merged.set(type, list);
+  }
+  return list.levels;
 }
 
 /**
