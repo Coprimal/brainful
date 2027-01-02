@@ -418,6 +418,7 @@ function longer(
         board: d,
         plan,
         timed,
+        // May be the state that `walk.swings` keeps: copy it before a change.
         state: end,
         path: [...walk.path, ...path],
         swings: new Map(),
@@ -746,7 +747,8 @@ function missable(bare: AcornData, gems: readonly Place[]): Place[] {
   const first = start(bare);
   const stops = new Map([[keyOf(first), first]]);
   const ways = new Map<string, { path: Place[]; end: string }[]>();
-  // The loop goes on to the rests that it adds.
+  // The loop goes on to the rests that it adds. It has no limit of its own: `make`
+  // asks `isCalm` first, which refuses a board with too many rests.
   for (const [key, state] of stops) {
     const swings = useful(bare, state).map((action) => {
       const { path, end } = swingOf(bare, after(bare, state, action));

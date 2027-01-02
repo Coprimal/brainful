@@ -457,7 +457,7 @@ function drawn(
     effort: effortFrom(yard, study),
     prompt: promptOf(yard.gems.length),
     facts: {
-      cells: yard.ground.length,
+      size: Math.max(yard.w, yard.h),
       springs: yard.springs,
       gems: yard.gems.length,
       bounces: hops,
@@ -467,6 +467,13 @@ function drawn(
     },
   };
 }
+
+/**
+ * All easy levels that come out of this and are played differently: 20,000 tries
+ * of four seeds gave so many, the last 10,000 no new one. To be counted again
+ * when the easy recipe changes.
+ */
+const EASY_POOL = 34;
 
 /** `played`: the levels given out and known so far, as `playsOf` says them. */
 const bounce = (played: Set<string>): Generator => ({
@@ -505,6 +512,7 @@ const bounce = (played: Set<string>): Generator => ({
     return texts.sort((a, b) => (a < b ? -1 : 1))[0];
   },
   effortOf,
+  pool: () => ({ "easy boards": EASY_POOL }),
 });
 
 export const maker = (): Generator => bounce(new Set());

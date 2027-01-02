@@ -539,7 +539,8 @@ const DRAWS = 20;
 
 /**
  * All easy boards that come out of this, by `same`: among 20,000 made from fresh
- * seeds were so many different ones, and none only once.
+ * seeds were so many different ones, and none only once. To be counted again when
+ * the easy recipe changes.
  */
 const EASY_POOL = 72;
 

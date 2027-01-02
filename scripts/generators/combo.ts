@@ -532,6 +532,10 @@ function hiddenAtStart(data: ComboData, aim: Ranked): number {
   );
 }
 
+/**
+ * By the room itself, for as long as it is in use. This is right only because a
+ * room is never changed in place: each change makes a new one.
+ */
 const shownWays = new WeakMap<ComboData, string>();
 
 /** The moves of the shown way; a room is solved once for all that ask. */
